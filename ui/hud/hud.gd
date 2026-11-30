@@ -268,6 +268,7 @@ func _build() -> void:
 	cut_in = CutIn.new()
 	cut_in.name = "CutIn"
 	add_child(cut_in)
+	move_child(cut_in, 0) # Boss intentions, counters and controls always draw above the painting.
 
 	evolution = EvolutionShow.new()
 	evolution.name = "Evolution"
@@ -496,7 +497,8 @@ func _on_ultimate_pressed() -> void:
 
 func _on_ultimate_used() -> void:
 	_hide_ultimate()
-	cut_in.play(CONFIG.cut_in_time)
+	cut_in.play(CONFIG.cut_in_time, [boss_bar, boss_tactic, guard_coach, companion_guard,
+			combat_readout, ultimate_button, ultimate_label, banner, resonance_icon, resonance_label])
 
 
 func _on_pause_pressed() -> void:

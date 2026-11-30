@@ -2,6 +2,16 @@
 
 Updated: 2026-11-30 (Hong Kong). Version: **0.9.1 development source**.
 
+## Three illustrated ultimates
+
+The knight raises a gilded blade, the mage drops a painted star at the chosen enemy, and the archer's five arrows carry their own wind wakes. Each ready button shows the matching seal. The translated skill name stays on one line above the fight. Boss intentions and usable controls retain drawing priority. [Play](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [Watch all three native takes](https://doggy-knight-playtest.quantumprediction.chatgpt.site/ultimates/)
+
+This branch starts on [draft #40](https://github.com/QuantumPrediction/DoggyKnight/pull/40) at `085e6ba4cce580be125ef2688136fce91559d957`. Across three matched 360×640 encounters, all 276 combat ticks matched. The initial build shifted experience pickup scatter on two classes. The final particle sequence restores the original pickup positions and collection on every sampled tick. All three final frames also match the control pixel for pixel. At release the enemy arrow contributes 74, 62 and 52 visible pixels near the knight, mage and archer respectively at the measured contrast threshold. The control measured zero in all three cases. Godot passed 1,062/1,062 and browser tests 11/11. Exit warnings persist. [Matched scenes, rejected attempt and repeat instructions](validation/ultimate-art/README.md) · [Eight presentation areas and remaining gaps](validation/ultimate-art/surfaces.md)
+
+[Draft #41](https://github.com/QuantumPrediction/DoggyKnight/pull/41) contains public implementation `d1b3a7c32f737523e0299a5b3b4a93d5f3fa897a`, tree `5826722361dd504a045b31c2cc0fc600fa976874`. Public playtest v15 uses Site source `3d847aa875c0c552028c8355259802ef5fb082af`. Chromium played each 360×640 film to its 2.05-second end and compiled and verified the published six-chapter package. The cloud browser lacks WebGL 2 for normal gameplay. [Release evidence](validation/ultimate-art/checks.json)
+
+Next external check is an unprompted cast under crossing fire on a physical phone, with the first missed warning and device recorded. The next independent visual candidate is the workshop's equipped-versus-preview silhouette at equal scale. Mobile performance and player interpretation are open. Provisional quality remains 6–6.5/10.
+
 ## Hearing the first chapter's two committed attacks
 
 `codex/committed-attack-audio` continues [draft #39](https://github.com/QuantumPrediction/DoggyKnight/pull/39) at `efc3d34896c022e86fe027367204874c75aa269e`, tree `b583a636f857854a816fdfc1916fa2e76f44aa8e`. A nearby committed scarecrow sweep now has two dry wood contacts. An archer's drawn string sounds when its lane stops tracking. Their separate voices survive a busy effects pool. Players can practise both from pause or listen on the web. [Play](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [Hear the two cues](https://doggy-knight-playtest.quantumprediction.chatgpt.site/music/#combat) · [Native guide at 360×640](validation/attack-sounds/guide.png)

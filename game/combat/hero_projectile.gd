@@ -43,6 +43,15 @@ func _ready() -> void:
 		_tex = _flight_frames[0]
 	else:
 		_tex = StoryArt.object_icon("hero_arrow")
+		if ultimate:
+			var trail := Sprite2D.new()
+			trail.name = "WindWake"
+			trail.texture = UltimateArt.stroke(&"archer")
+			trail.scale = Vector2(23, 16) / trail.texture.get_size()
+			trail.position = Vector2(-15, 0)
+			trail.z_as_relative = false
+			trail.z_index = -4
+			add_child(trail)
 	rotation = direction.angle()
 	z_index = 2
 
@@ -98,7 +107,8 @@ func _physics_process(delta: float) -> void:
 func _hit(host: GoldiePlayer, enemy: Node2D, amount: int) -> void:
 	hit_ids.append(enemy.get_instance_id())
 	hits += 1
-	host._strike(enemy, amount, host.tuning.knockback_speed * 0.35)
+	var style := DamageNumber.Style.ULTIMATE if ultimate else DamageNumber.Style.NORMAL
+	host._strike(enemy, amount, host.tuning.knockback_speed * 0.35, style)
 	host.last_swing_hits += 1
 	host.last_swing_damage = amount
 	if not ultimate:

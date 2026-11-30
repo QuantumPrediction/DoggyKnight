@@ -98,6 +98,14 @@ def package(raw, site):
         if digest.digest() != hashlib.sha256((raw / name).read_bytes()).digest():
             raise ValueError("Packed bytes changed for " + name)
     build_music_room(site)
+    gallery = site / "ultimates"
+    gallery.mkdir()
+    shutil.copy2(WEB / "ultimates/index.html", gallery / "index.html")
+    for role in ("knight", "mage", "archer"):
+        for ext in (".mp4", ".webp"):
+            shutil.copy2(WEB / "ultimates" / (role + ext), gallery / (role + ext))
+        paired = role + "-paired.webp"
+        shutil.copy2(ROOT / "docs/validation/ultimate-art" / paired, gallery / paired)
     return sum(p.stat().st_size for p in site.rglob("*") if p.is_file())
 
 

@@ -8,6 +8,7 @@ var _kind: String = ""
 var _tex: Texture2D
 var _last_size := Vector2.ZERO
 var _code: String = ""
+var _ultimate_role: StringName
 
 func _ready() -> void:
 	_source = get_parent() as Control
@@ -28,7 +29,8 @@ func _update() -> void:
 	else:
 		original = _source.get("texture") as Texture2D
 	var path := original.resource_path if original != null else ""
-	if path != _path:
+	var role := GameState.hero_class
+	if path != _path or (_kind == "ultimate" and _ultimate_role != role):
 		_path = path
 		_kind = ""
 		_tex = null
@@ -60,7 +62,8 @@ func _update() -> void:
 				_kind = "image"
 			elif _code.begins_with("ultimate_"):
 				_kind = "ultimate"
-				_tex = StoryArt.ui_icon("ultimate")
+				_ultimate_role = role
+				_tex = UltimateArt.seal(role)
 			elif _code == "cutin_goldie":
 				_kind = "cutin"
 				_tex = StoryArt.motion_pose(GameState.hero_class, 5)
@@ -83,8 +86,13 @@ func _draw() -> void:
 	var rect := Rect2(Vector2.ZERO, _last_size)
 	match _kind:
 		"ultimate":
-			draw_style_box(_box(Color("193b3a"), Color("e2bc70")), rect)
-			draw_texture_rect(_tex, rect.grow(-2), false, Color("d4b888") if _code.ends_with("pressed") else Color.WHITE)
+			var index := UltimateArt.index(_ultimate_role)
+			var pressed := _code.ends_with("pressed")
+			draw_style_box(_box(UltimateArt.ENAMEL[index], UltimateArt.FOIL[index]), rect)
+			var face := rect.grow(-3 if pressed else -1)
+			if pressed:
+				face.position.y += 1
+			draw_texture_rect(_tex, face, false, Color("d4c9b1") if pressed else Color.WHITE)
 		"image":
 			if _tex != null:
 				draw_texture_rect(_tex, rect, false)

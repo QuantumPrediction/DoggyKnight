@@ -515,7 +515,7 @@ func can_use_ultimate() -> bool:
 
 
 ## 王者之劍:以金毛為中心的大範圍斬擊。忠誠度未滿時不做任何事,傳回 false。
-## 演出(AP6):按下的一刻忠誠度歸零、發 ultimate_used;畫面變暗、金毛舉劍、天上降下光柱,
+## 按下時扣除忠誠度並發 ultimate_used。場地淡暗，職業筆觸在角色身邊聚集。
 ## 所有敵人停住;ultimate_windup 秒後斬下(ultimate_burst、大震動、heavy 震動),
 ## 範圍內的敵人受到攻擊力 × ultimate_damage_mult 的傷害。整段時間金毛無敵、不能移動。
 func use_ultimate() -> bool:
@@ -533,12 +533,14 @@ func use_ultimate() -> bool:
 	for node in get_tree().get_nodes_in_group(ENEMY_GROUP):
 		if node.has_method(&"apply_hitstop"):
 			node.call(&"apply_hitstop", windup + feel.ultimate_freeze_after)
+	# Below GroundFx (-10) and live enemy marks (-1), above the illustrated ground (-100).
 	_ult_overlay = CombatFx.tint(self, Color(0.03, 0.0, 0.1, feel.ultimate_dark_alpha),
-			maxf(feel.ultimate_dark_time, windup + 0.2), 0.08, 0.35, ULT_Z - 1)
+			maxf(feel.ultimate_dark_time, windup + 0.2), 0.08, 0.35, -12)
 	if _ult_overlay != null:
-		_ult_overlay.pillar = true
-		_ult_overlay.pillar_at = global_position
-		_ult_overlay.pillar_width = feel.ultimate_pillar_width
+		_ult_overlay.charge_role = loadout.id
+		_ult_overlay.charge_at = global_position
+		_ult_overlay.charge_facing = facing
+		_ult_overlay.charge_seconds = windup
 	z_index = ULT_Z
 	# 舉劍:停在攻擊動畫的第一格,身體拉高。
 	_play(&"attack", true)
@@ -576,28 +578,22 @@ func _ultimate_strike() -> void:
 	var damage := CombatMath.player_damage(GameState.player_stats, GameState.next_level_bonus,
 			tuning.ultimate_damage_mult)
 	var targets := _enemies_in_radius(tuning.ultimate_radius)
+	var burst_at := global_position
 	if loadout.id != &"knight":
-		_class_ultimate()
+		burst_at = _class_ultimate()
 		targets.clear()
 	Sfx.play(&"ultimate")
 	CombatFx.haptic(feel.haptic_ultimate)
 	CombatFx.trauma(self, feel.trauma_ultimate)
 	if loadout.id == &"knight":
-		var size := tuning.ultimate_radius * 2.0
-		var fx_frames := CombatFx.frames(&"ultimate_slash", self)
-		var fx_scale := 2.5
-		if fx_frames != null and fx_frames.get_frame_count(&"default") > 0:
-			fx_scale = size / maxf(1.0, fx_frames.get_frame_texture(&"default", 0).get_width())
-		CombatFx.spawn(self, &"ultimate_slash", global_position, 0.0, Vector2.ONE * fx_scale)
-		CombatFx.ring(self, global_position, 8.0, tuning.ultimate_radius, 0.4, Color(1.0, 0.86, 0.35, 0.95), 3.0)
-	# 白色閃光與爆發的光點放在暗幕之上、金毛之下,不會蓋住金毛。
-	var overlay_ok := _ult_overlay != null and is_instance_valid(_ult_overlay) and _ult_overlay.is_inside_tree()
-	var flash := CombatFx.ring(self, global_position, 4.0, tuning.ultimate_radius * 0.8, 0.18, Color(1, 1, 1, 0.5), 1.0, false, true)
-	if flash != null and overlay_ok:
-		flash.reparent(_ult_overlay)
-		flash.z_index = 0
-	CombatFx.particles(self, &"ultimate_burst", global_position, not overlay_ok, true,
-			_ult_overlay if overlay_ok else null)
+		UltimateImprint.place(self, loadout.id, global_position, tuning.ultimate_radius, facing)
+		CombatFx.ring(self, global_position, 8.0, tuning.ultimate_radius, 0.4, Color("efc46ab0"), 1.5, true)
+	# Keep the burst at the original point in the event sequence. Particle creation
+	# shares engine randomness with pickup scatter. Only the painting and anchor vary.
+	var burst := CombatFx.particles(self, &"ultimate_burst", burst_at, true, true)
+	if burst != null and loadout.id != &"knight":
+		burst.scale = Vector2.ONE * (0.27 if loadout.id == &"archer" else 0.52)
+		burst.modulate = Color("a4d4bd") if loadout.id == &"archer" else Color("b3b3fc")
 	sprite.play()
 	sprite.scale = Vector2(1.2, 0.85)
 	sprite.position = Vector2.ZERO
@@ -1265,7 +1261,7 @@ func projectile_impact_damage(mult: float, is_ultimate: bool) -> int:
 	return CombatMath.player_damage(GameState.player_stats, GameState.next_level_bonus, mult)
 
 
-func _class_ultimate() -> void:
+func _class_ultimate() -> Vector2:
 	var target := _nearest_enemy(GameState.player_stats.attack_range)
 	if target != null:
 		_face_toward(target.global_position)
@@ -1273,14 +1269,15 @@ func _class_ultimate() -> void:
 		for i in loadout.ultimate_projectiles:
 			var angle := (float(i) - float(loadout.ultimate_projectiles - 1) * 0.5) * loadout.ultimate_spread
 			HeroProjectile.launch(self, facing.rotated(angle), loadout.ultimate_mult, true)
-		return
+		return global_position
 	var center := target.global_position if target != null else global_position
 	var damage := projectile_impact_damage(loadout.ultimate_mult, true)
-	CombatFx.ring(self, center, 6.0, loadout.ultimate_radius, 0.5, loadout.accent, 2.0)
-	CombatFx.spawn(self, &"magic_orb", center, 0.0, Vector2.ONE * 3.0)
+	CombatFx.ring(self, center, 6.0, loadout.ultimate_radius, 0.5, loadout.accent, 1.5, true)
+	UltimateImprint.place(self, loadout.id, center, loadout.ultimate_radius, facing)
 	for enemy in get_tree().get_nodes_in_group(ENEMY_GROUP):
 		if _is_valid_target(enemy) and center.distance_to(enemy.global_position) - _radius_of(enemy) <= loadout.ultimate_radius:
-			_strike(enemy, damage, tuning.ultimate_knockback_speed * 0.5)
+			_strike(enemy, damage, tuning.ultimate_knockback_speed * 0.5, DamageNumber.Style.ULTIMATE)
+	return center
 
 
 func focus_fraction() -> float:

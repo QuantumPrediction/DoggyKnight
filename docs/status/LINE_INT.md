@@ -1,4 +1,14 @@
-# 整合進度　首章兩種敵方起手聲
+# 整合進度　三職必殺技
+
+2026-11-30 香港。以[草稿 #40](https://github.com/QuantumPrediction/DoggyKnight/pull/40) 的 `085e6ba4cce580be125ef2688136fce91559d957` 為對照，完成騎士金弧、法師落星、弓手五箭的正式演出。就緒按鈕各有職業紋章，完整招式名在戰場上方展開，連擊出現時仍留在原位。[網頁試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [三職原速實錄](https://doggy-knight-playtest.quantumprediction.chatgpt.site/ultimates/)
+
+三職 276 幀戰鬥軌跡、經驗珠散落與收取均與對照吻合。舊版角色附近在出招一幀測得的箭線像素皆為 0，現為 74／62／52。原速影片共 21 個比對時點逐像素一致。全套 1,062/1,062，網頁 11/11。保留首版 71／64 幀經驗珠差異、弓手初次 X11 警告與全套退出時的資源訊息。[逐幀與失敗記錄](../validation/ultimate-art/README.md) · [畫面巡查](../validation/ultimate-art/surfaces.md)
+
+[草稿 #41](https://github.com/QuantumPrediction/DoggyKnight/pull/41) 的公開實作為 `d1b3a7c32f737523e0299a5b3b4a93d5f3fa897a`，受測 tree `5826722361dd504a045b31c2cc0fc600fa976874`。公開 v15 的網站來源為 `3d847aa875c0c552028c8355259802ef5fb082af`。三段影片都在公開頁播至 2.05 秒結尾。引擎編譯和六章封包驗證均通過；本次雲端 Chromium 缺少 WebGL 2，戰鬥畫面由 Linux 原生遊戲核對。[發佈檢查](../validation/ultimate-art/checks.json)
+
+下輪可比較工坊「身上」與「試穿」的武器輪廓；手機需另錄未經提示首次施放、第一個看漏的警示及幀時間。目標玩家 0，暫評 6–6.5/10。
+
+## 上輪　首章兩種敵方起手聲
 
 2026-11-30 香港。`codex/committed-attack-audio` 接續[草稿 #39](https://github.com/QuantumPrediction/DoggyKnight/pull/39) 的 `efc3d34896c022e86fe027367204874c75aa269e`。貼近角色的揮棒起手和箭線鎖定，各有一種原創短音。可在暫停選單點選動作重聽。首章 seed19 兩路共 15,989 個觀測幀與原版吻合，新錄得 201 次近戰、33 次弓兵聲音啟播。神射通過 1-4，後續到模擬時限。遊騎保留三次倒下。[網頁試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [聲音及動作](https://doggy-knight-playtest.quantumprediction.chatgpt.site/music/#combat) · [逐招、混音與畫面](../validation/attack-sounds/README.md)
 

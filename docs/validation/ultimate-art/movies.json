@@ -1,0 +1,191 @@
+{
+  "knight": {
+    "count": 123,
+    "stages": {
+      "charge": {
+        "frame": 42,
+        "t": 10
+      },
+      "clear": {
+        "frame": 122,
+        "t": 90
+      },
+      "follow": {
+        "frame": 58,
+        "t": 26
+      },
+      "onset": {
+        "frame": 32,
+        "t": 0
+      },
+      "ready": {
+        "frame": 31,
+        "t": -1
+      },
+      "settle": {
+        "frame": 76,
+        "t": 44
+      },
+      "strike": {
+        "frame": 52,
+        "t": 20
+      }
+    },
+    "poster": {
+      "phase": "strike",
+      "frame": 52,
+      "t": 20,
+      "rgb_sha256": "f08de142fb91c6be2dce637a933ae128310a0ddc5f079aa40a127f175ba9eb58"
+    },
+    "paired_native_rgb_identical": {
+      "charge": true,
+      "clear": true,
+      "follow": true,
+      "onset": true,
+      "ready": true,
+      "settle": true,
+      "strike": true
+    },
+    "fps": 60,
+    "width": 360,
+    "height": 640,
+    "encoded": {
+      "codec_name": "h264",
+      "width": 360,
+      "height": 640,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "60/1",
+      "duration": "2.050000",
+      "nb_read_frames": "123"
+    },
+    "mp4_sha256": "c718bd34bc71e02277159ec8abec3ab26bfacc43f806597583316975ee569158",
+    "faststart": true,
+    "poster_sha256": "1d1ae23d152b525db9f898e99309791d069aa832c81f8071a21410ce2a89cbd8"
+  },
+  "mage": {
+    "count": 123,
+    "stages": {
+      "charge": {
+        "frame": 42,
+        "t": 10
+      },
+      "clear": {
+        "frame": 122,
+        "t": 90
+      },
+      "follow": {
+        "frame": 58,
+        "t": 26
+      },
+      "onset": {
+        "frame": 32,
+        "t": 0
+      },
+      "ready": {
+        "frame": 31,
+        "t": -1
+      },
+      "settle": {
+        "frame": 76,
+        "t": 44
+      },
+      "strike": {
+        "frame": 52,
+        "t": 20
+      }
+    },
+    "poster": {
+      "phase": "strike",
+      "frame": 52,
+      "t": 20,
+      "rgb_sha256": "41788302ae2a0b709c83c3ed28e48c97b77f6a41f1aec30ba032d70023c6f3d1"
+    },
+    "paired_native_rgb_identical": {
+      "charge": true,
+      "clear": true,
+      "follow": true,
+      "onset": true,
+      "ready": true,
+      "settle": true,
+      "strike": true
+    },
+    "fps": 60,
+    "width": 360,
+    "height": 640,
+    "encoded": {
+      "codec_name": "h264",
+      "width": 360,
+      "height": 640,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "60/1",
+      "duration": "2.050000",
+      "nb_read_frames": "123"
+    },
+    "mp4_sha256": "54c41d9c9cba9e6f327fefbd7cd14ab6840b25a85292f9024ea7b0a047611542",
+    "faststart": true,
+    "poster_sha256": "bb36039cf97ec755cfd18a7969eb2cceda1459c662389a1222fa597df9307c09"
+  },
+  "archer": {
+    "count": 123,
+    "stages": {
+      "charge": {
+        "frame": 42,
+        "t": 10
+      },
+      "clear": {
+        "frame": 122,
+        "t": 90
+      },
+      "follow": {
+        "frame": 58,
+        "t": 26
+      },
+      "onset": {
+        "frame": 32,
+        "t": 0
+      },
+      "ready": {
+        "frame": 31,
+        "t": -1
+      },
+      "settle": {
+        "frame": 76,
+        "t": 44
+      },
+      "strike": {
+        "frame": 52,
+        "t": 20
+      }
+    },
+    "poster": {
+      "phase": "follow",
+      "frame": 58,
+      "t": 26,
+      "rgb_sha256": "cd905b00cb94ce944e8af15923dec204c61f8530c29694a4f44f7aebd21007c0"
+    },
+    "paired_native_rgb_identical": {
+      "charge": true,
+      "clear": true,
+      "follow": true,
+      "onset": true,
+      "ready": true,
+      "settle": true,
+      "strike": true
+    },
+    "fps": 60,
+    "width": 360,
+    "height": 640,
+    "encoded": {
+      "codec_name": "h264",
+      "width": 360,
+      "height": 640,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "60/1",
+      "duration": "2.050000",
+      "nb_read_frames": "123"
+    },
+    "mp4_sha256": "2e6e91efeaaf7b1b8239ed81ec78b46ec6f9e616b687931e60e143ea6200ec19",
+    "faststart": true,
+    "poster_sha256": "ce40c89153880100a0bb08e666af6db6e16fa2bed763af315007e51cba22bcd5"
+  }
+}
