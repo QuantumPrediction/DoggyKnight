@@ -1,0 +1,150 @@
+{
+  "date_hong_kong": "2026-11-30",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "renderer": "Linux X11 / GL Compatibility / Mesa llvmpipe",
+  "dimensions_px": [
+    360,
+    640
+  ],
+  "baseline": {
+    "source_commit": "1b00f40f88bfe50b9eba548f03b9a885cf467563",
+    "source_tree": "0508a35118cc9ae27ca0f3234366f1db211610c4",
+    "web_version": 11,
+    "web_site_source": "e92559ac4c63c120749438ce1d2ffc2f606fc651",
+    "public_file_check": "passed; this browser lacks WebGL 2",
+    "input": "agent operated ordinary keyboard and pointer in the native main scene from an empty profile; normal difficulty, mage, spellweaver and optional borrowed shield; no fixed seed, scripted policy or forced hits",
+    "log_sha256": "e5f7d583ce9be6933f88fec9aa61c1b463cb370012cce144ae8cd39d03c1c167",
+    "final_save_sha256": "06ca077b79b4a2772bae39028dccd949c8381949ccac96924eed70b65aa76331",
+    "rooms": [
+      {
+        "room": "1-1",
+        "result_display_seconds": 44,
+        "defeats": 16,
+        "displayed_level": 3,
+        "stars": 3,
+        "paid_revives": 0
+      },
+      {
+        "room": "1-2",
+        "result_display_seconds": 52,
+        "defeats": 24,
+        "displayed_level": 4,
+        "stars": 2,
+        "paid_revives": 0
+      },
+      {
+        "room": "1-3",
+        "result_display_seconds": 62,
+        "defeats": 33,
+        "displayed_level": 6,
+        "stars": 2,
+        "paid_revives": 0
+      },
+      {
+        "room": "1-4",
+        "result_display_seconds": 66,
+        "defeats": 38,
+        "displayed_level": 8,
+        "stars": 2,
+        "paid_revives": 1
+      },
+      {
+        "room": "1-5",
+        "result_display_seconds": 71,
+        "defeats": 34,
+        "displayed_level": 10,
+        "stars": 2,
+        "paid_revives": 1
+      },
+      {
+        "room": "1-6",
+        "result_display_seconds": 38,
+        "defeats": 7,
+        "displayed_level": 10,
+        "stars": 2,
+        "paid_revives": 0
+      }
+    ],
+    "failures": [
+      {
+        "room": "1-4",
+        "failure_screen": "0:07 / 1 defeat",
+        "snacks": 39
+      },
+      {
+        "room": "1-5",
+        "failure_screen": "0:38 / 16 defeats",
+        "snacks": 47
+      }
+    ],
+    "revived_log_discrepancy": "The original PlayLog closes its clock on failure and writes -1 for duration_sec and wall_sec on both subsequent clears. Room scores above use settled results; timings are distinct from wall time.",
+    "room_1_4_confirmed_combinations": {
+      "wind_arc": 7,
+      "star_arc": 4,
+      "wind_star": 1
+    },
+    "jacket_comparison": {
+      "raw_images": [
+        "jacket-rank-1.png",
+        "jacket-rank-5.png"
+      ],
+      "cost_coins": 100,
+      "figure_crop_xyxy_exclusive": [
+        47,
+        132,
+        145,
+        240
+      ],
+      "changed_pixels_in_figure": 1083,
+      "figure_difference_bounds_xyxy_exclusive": [
+        64,
+        160,
+        104,
+        200
+      ],
+      "changed_pixels_full_width_below_y308": 0,
+      "visible_comparison": "活力 75 → 80，兩個外觀模式相同"
+    }
+  },
+  "candidate": {
+    "files_sha256": {
+      "game/flow/flow_main.gd": "ed3c66de2ccecfb14e210522af4babb244302bb495b4b12e528c7dd2c3d6c9a1",
+      "ui/hud/hud.gd": "0e3d2e144eeb8142a9fc2ab2b6828c0115f268e1cc34efb054b2e6899d351b67",
+      "ui/hud/companion_guard_control.gd": "ee99c535769e5df99540c91e70290493859e8ea28738fd84fa9201cff9cfd48a",
+      "ui/hud/combat_readout.gd": "82565787499c8dd3a45e28a48543f20409844895e375c658d13ac41c1c9cbbbf",
+      "tests/line_b/test_guard_learning_flow.gd": "4c6d94a77d3b048af88d70f403135568e03150987883f6417614d72c3018a0ed"
+    },
+    "retest": "Normal inputs from the existing seed-19 marksman trial. Cleared 1-4 without a down (negative exposure). Continued to 1-5, failed at 0:18 / 8 defeats, clicked 47-snack revive and clicked the shield at window coordinate (225,548). The dog displayed 我來守護！ and the button displayed 受保護 2.7s. Different class and run from the baseline; not a matched combat or balance comparison.",
+    "fixture_sha256": "7066f2853ad0e9daa51c631feb7f985dbead60f16672f52ef5499ef6884124b5",
+    "baseline_tests": "6 passed, 2 failed (new regression cases), 0 broken files",
+    "candidate_tests": "8 passed, 0 failed, 0 broken files",
+    "full_regression": "1046 passed, 0 failed, 0 broken files; shutdown leak diagnostics retained in full-suite-tail.txt",
+    "full_regression_log_sha256": "8869135e38b2e9adb0bbd21304c12909caf253bb96931955e600993f092c0e22"
+  },
+  "original_png_sha256": {
+    "01-meadow-result.png": "53ba9147d99e14d9b49b622ad5a1c22b98375afdc0c923a0584192922fc491cc",
+    "02-wheat-result.png": "845594cd9f0c8943c9b94ac6c1f3d863db6a4a3517b75084b7a3e432818d83ad",
+    "03-old-friend-result.png": "8cd34b22582a60b81b3f9d6c7bba88092433c529a6c16edb241cfa80894556e1",
+    "04-encirclement-result.png": "ff0171dceaa34bfa361fff0a9128d187c1ae489e69766c0289a53d36aac0ee0b",
+    "05-ravens-result.png": "93dbc4da2e0e2ef2ca4ac86ab17ea6c438e4e216e719c5ff19ad754180cf4865",
+    "06-black-knight-result.png": "53044e75210b7cb4b2937e95fdf43665d3362dffcb66b91173759982d4ac01b6",
+    "handshake-rank-2.png": "7385d1e5cb076a61d3cbbbe93673404d30d21ef3d35ba2e8e7e84587b04d630f",
+    "handshake-rank-3-and-comet.png": "ac2b88ba65311c92936c593d8052a9ec81ceef6e813c3b4fed64156c8a1941ea",
+    "jacket-rank-1.png": "9276e40c45aa5c50b26f17eebf9bb26fee2b4e7cc1f00c2887ccd96b80cc8d55",
+    "jacket-rank-5.png": "15d0ffd9295b785407069453e1de2804a290dbe38251e740cf94801f6afa05c8",
+    "mage-encirclement-down.png": "f327d67556073c8c4b6c645d13e69eb38620ac2c981c1b080330204dfbd1861a",
+    "mage-encirclement-revived-key-guard.png": "3f5b39c02bb6ff74ba5b1681c2dc11da224c50adc9a475410d48da852841de17",
+    "mage-encirclement-crossfire.png": "2763cde950b048e871d9bbfb7a720bea868e32c2eb9470d2d823e0586244457f",
+    "mage-ravens-down.png": "148973d2ccb4c982350659ab12813ee15c76ce704cc271d95bbd74ce17d8743c",
+    "mage-ravens-revived.png": "0a7b43cb9bd9a4d84fd68882d4557e1d2b984f130b111c183d11c1cc23c58743",
+    "mage-starfall-banner.png": "532fd055239653603ad8e3a23fdff095f50af1a59ec1f7e6337e78236ead2391",
+    "mage-boss-guard.png": "787943af9aa8e944d6c45fda40998cd773808c17ba9129c480cb2b19a8554078",
+    "mage-boss-story.png": "a2739886439b13ba72b2f3642102d77b03f0847b3483327bd02309541ea095fb",
+    "archer-encirclement-no-down.png": "c7cc553d0155270153c50c528b4575245ef6b7b62f96859ad635f35c094582d2",
+    "archer-ravens-before.png": "724ed89b29fb0c72971bd8aca0940d3002f96f763a94baf4270d439aec0a2817",
+    "archer-ravens-down.png": "773a82d89e25a4504cf66eb422a44d14f0eff3bf50f93097d4dbb4f49a66cf89",
+    "archer-ravens-revived.png": "e35ba562e485005a14ee47c13a67b26e7840046760296cca78aee8ed79d27b49",
+    "archer-ravens-click-guard.png": "d17ca3ac012c625e0ac98c903373de4f5dfcc2c5baeb351c86bd99b137d0811e"
+  },
+  "target_players": 0
+}

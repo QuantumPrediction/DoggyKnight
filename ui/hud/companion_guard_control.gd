@@ -87,6 +87,12 @@ func _on_downed() -> void:
 	_downed = true
 	_refresh()
 
+func resume_after_revive() -> void:
+	_ended = false
+	_downed = false
+	_on_state(&"unavailable", 0.0, 0.0)
+	EventBus.companion_guard_status_requested.emit()
+
 func _on_vigor(current: int, _maximum: int) -> void:
 	if current > 0 and _downed:
 		_downed = false
