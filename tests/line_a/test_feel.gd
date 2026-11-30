@@ -199,7 +199,9 @@ func test_ultimate_darkens_freezes_enemies_then_strikes() -> void:
 		if child is ScreenTint:
 			overlay = child
 	assert_not_null(overlay, "畫面變暗")
-	assert_true(overlay.pillar, "光柱")
+	assert_eq(overlay.charge_role, player.loadout.id, "蓄力筆觸對應實際職業")
+	assert_eq(overlay.charge_seconds, player.feel.ultimate_windup, "蓄力演出依正式計時")
+	assert_true(overlay.z_index < -1, "敵方預警仍在暗幕之上")
 	assert_true(player.z_index > overlay.z_index, "金毛在暗幕之上,不會被蓋住")
 	assert_true(enemy._hitstop_left > 0.0 and far._hitstop_left > 0.0, "所有敵人短暫停頓")
 	assert_true(player.invuln_left > 0.0, "蓄力時無敵")

@@ -113,6 +113,13 @@ func _check() -> void:
 			push_error("Missing playable attack card: " + technique)
 			quit(1)
 			return
+	for sheet: String in ["folios", "relics"]:
+		var plate := load("res://assets/illustrated/ultimates/%s.png" % sheet) as Texture2D
+		var expected := Vector2(480, 480) if sheet == "folios" else Vector2(384, 256)
+		if plate == null or plate.get_size() != expected:
+			push_error("Missing ultimate artwork: " + sheet)
+			quit(1)
+			return
 	var marks := load("res://assets/illustrated/techniques/combination_marks.webp") as Texture2D
 	if marks == null or marks.get_size() != Vector2(288, 96) or tr("UI_LANDED_PAIRS") != "本關連攜":
 		push_error("Missing pair impact marks or room recap")

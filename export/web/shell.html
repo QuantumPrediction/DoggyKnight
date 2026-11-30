@@ -24,7 +24,8 @@
     progress::-webkit-progress-value { background: #f1c66c }
     progress::-moz-progress-bar { background: #f1c66c }
     button { justify-self: start; background: #f1c66c; color: #1d281c; border: 0; border-radius: .35rem; min-height: 44px; padding: .5rem 1.4rem; font: 600 1rem system-ui, sans-serif; cursor: pointer; }
-    #music-link { justify-self: start; padding: .6rem 0; color: #ffdf9d; text-underline-offset: .22em; }
+    .extras { display:flex; gap:.2rem 1rem; flex-wrap:wrap; margin-top:.35rem; }
+    .extras a { display:inline-flex; align-items:center; min-height:44px; color: #ffdf9d; text-underline-offset: .22em; }
     [hidden] { display: none !important }
     noscript { position: fixed; inset: auto 1rem 1rem; text-align:center; background:#15231b; padding:1rem }
   </style>
@@ -38,7 +39,7 @@
         <p id="status" role="status">正在載入冒險…</p>
         <progress id="progress" max="1" aria-label="遊戲載入進度"></progress>
         <button id="retry" hidden>再開一次</button>
-        <a id="music-link" href="music/">六章配樂與戰鬥聲音</a>
+        <nav class="extras" aria-label="遊戲試看與試聽"><a href="ultimates/">必殺技實錄</a><a id="music-link" href="music/">六章配樂與戰鬥聲音</a></nav>
       </section>
     </div>
   </main>

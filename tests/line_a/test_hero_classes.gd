@@ -44,6 +44,7 @@ func test_arrows_travel_before_damage_and_pierce_in_spatial_order() -> void:
 	var near_hp := near.hp
 	var far_hp := far.hp
 	var shot := HeroProjectile.launch(player, Vector2.RIGHT)
+	assert_false(shot.has_node("WindWake"))
 	assert_eq(near.hp, near_hp, "launch does not deal instant hitscan damage")
 	shot._physics_process(0.4)
 	assert_eq(near.hp, near_hp - 9)
@@ -92,6 +93,7 @@ func test_ranged_ultimate_is_class_specific_and_does_not_refill_itself() -> void
 	assert_eq(shots.size(), 5)
 	for shot in shots:
 		assert_true(shot.ultimate)
+		assert_true(shot.has_node("WindWake"), "尾跡隨實際箭矢回收")
 		shot._physics_process(0.25)
 	assert_almost_eq(player.loyalty, 0.0)
 
@@ -150,3 +152,12 @@ func test_flying_shot_expires_after_player_is_freed() -> void:
 	player = null
 	shot._physics_process(0.01)
 	assert_true(shot.is_queued_for_deletion())
+
+func test_starfall_paint_uses_resolved_center_even_without_a_target() -> void:
+	load_class(&"mage")
+	player._class_ultimate()
+	var marks := get_tree().get_nodes_in_group(&"combat_fx").filter(func(node: Node) -> bool: return node is UltimateImprint)
+	assert_eq(marks.size(), 1)
+	assert_eq(marks[0].global_position, player.global_position)
+	assert_eq(marks[0].radius, player.loadout.ultimate_radius)
+	assert_eq(get_tree().get_nodes_in_group(&"damage_number").size(), 0, "空放不產生命中數字")

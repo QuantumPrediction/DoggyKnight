@@ -131,3 +131,28 @@ func _touch_catchers(node: Node, out: Array[Control]) -> void:
 			if ctl.is_visible_in_tree() and ctl.mouse_filter != Control.MOUSE_FILTER_IGNORE:
 				out.append(ctl)
 		_touch_catchers(c, out)
+
+
+func test_ultimate_folio_stays_put_on_combo_and_does_not_cover_combat() -> void:
+	var cut: CutIn = hud.get("cut_in")
+	EventBus.ultimate_used.emit()
+	await wait_frames(3)
+	var original := cut.folio_rect
+	assert_true(original.has_area())
+	var arena := Rect2(SafeArea.get_game_rect().position + Layout.ARENA_RECT.position, Layout.ARENA_RECT.size)
+	assert_false(original.intersects(arena))
+	EventBus.combo_changed.emit(5)
+	await wait_frames(4)
+	assert_eq(cut.folio_rect, original, "連擊在命中時出現，招式名仍停在原位置")
+	assert_false(original.intersects((hud.get("pause_button") as Control).get_global_rect()))
+	assert_eq(cut.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+
+
+func test_ultimate_folio_respects_boss_and_safe_insets() -> void:
+	var game := Rect2(0, 0, 180, 320)
+	var safe := Rect2(0, 24, 180, 286)
+	var busy: Array[Rect2] = [Rect2(0, 42, 180, 37)]
+	var slot := CutIn.available_rect(safe, game, busy)
+	assert_true(not slot.has_area() or (safe.encloses(slot) and not slot.intersects(Layout.ARENA_RECT)))
+	busy.append(Rect2(0, 288, 180, 32))
+	assert_false(CutIn.available_rect(safe, game, busy).has_area(), "沒有空位時保留頭目意圖與觸控位置")
