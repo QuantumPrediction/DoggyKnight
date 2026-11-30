@@ -1,4 +1,15 @@
-# 整合進度　首章實玩與復活護陣
+# 整合進度　六章配樂與升級卡
+
+2026-11-30 香港。`codex/chapter-scores-and-upgrade-cards` 接續 [#38](https://github.com/QuantumPrediction/DoggyKnight/pull/38) 的 `04da56b0eed2b94a520d2576162c96c0aa25af85`。六章各有一首探索曲、一首頭目曲，各配同長戰況聲部。十二首共約 13 分 55 秒，試聽頁可直接播放整首。舊音訊原樣對照，主奏與戰況層落後 56–92 毫秒的起播從 3/48 次降至 0/48 次，新配樂 12 次起播亦未錄得逾 2 毫秒偏移。24 條 Ogg 重建後逐檔相同，Web 封裝內音訊封包逐一吻合。[六章試聽](https://doggy-knight-playtest.quantumprediction.chatgpt.site/music/) · [曲目、驗證與原始失敗](../validation/chapter-score/README.md)
+
+[草稿 #39](https://github.com/QuantumPrediction/DoggyKnight/pull/39) 已公開。受測程式提交 `c0b118b50b2b1522f4a091f250f43e38fe8a4613`，tree `9ab1e89db779d624656201c76d6045011a080011`。公開試玩 v13 的網站來源為 `b481dfba644359e1112c7e02706373463c0f7863`。遊戲回歸 1,048/1,048，網頁測試 9/9。Chromium 逐首點播，十二首都推進至少八秒，公開引擎及六章資料檢查亦通過。首次逾時及翻譯鍵修正前的失敗已留存。[網頁檔案與逐曲驗證](../validation/chapter-score/web-validation.json)
+
+法師「握手」依實際命中數顯示 4、3、2 下及雙倍傷害。梅林額外一級及上限同樣反映在卡面。彗星印的兩項連攜各自一行，八項升級卡專測通過。[360×640 畫面](../validation/chapter-score/mage-upgrade-cards.png)
+
+下一輪請在手機喇叭及耳機記錄高戰況配樂下，玩家第一次聽漏哪個敵方警示、所在章節及時間。目標玩家和聆聽評審仍 0，暫評 6–6.5/10。
+
+## 上輪　首章實玩與復活護陣
+
 
 2026-11-30 香港。分支 `codex/revive-combat-controls` 接續[草稿 #37](https://github.com/QuantumPrediction/DoggyKnight/pull/37) 的 `1b00f40f88bfe50b9eba548f03b9a885cf467563`。用空存檔選普通法師、連咒和借盾，在 Linux 360×640 以鍵盤和指標玩到第一章完。六關結算依次為 0:44、0:52、1:02、1:06、1:11、0:38，共 13/18 星。1-4 和 1-5 各倒下一次，各花 39 和 47 個遊戲零食復活。1-4 戰報實際列出風刃連雷 7 次、落星引雷 4 次、風刃落星 1 次。[逐關成績、原圖指紋與來源](../validation/chapter-one-hands-on/checks.json) · [交叉火線](../validation/chapter-one-hands-on/frames/mage-encirclement-crossfire.png) · [連攜戰報](../validation/chapter-one-hands-on/frames/04-encirclement-result.png)
 

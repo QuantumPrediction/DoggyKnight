@@ -1,6 +1,6 @@
 # 黃金騎士 · The Golden Knight 網頁試玩
 
-[直接開始冒險](https://doggy-knight-playtest.quantumprediction.chatgpt.site/)
+[直接開始冒險](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [六章完整配樂](https://doggy-knight-playtest.quantumprediction.chatgpt.site/music/)
 
 主線共六章、三十六關。打倒章末頭目後可直接前往下一章，也可回標題休息。再次按「繼續冒險」會保留已領取的頭目獎勵。第六章打完後，翻開終幕即可進入製作名單。
 
@@ -8,16 +8,16 @@
 
 ## 從原專案建置
 
-使用 Godot 4.7.2 stable、相同版本的官方單執行緒 Web release 範本、Python 3 與 fontTools、ImageMagick 7，以及 Debian 的 `fonts-noto-cjk` 常規繁中黑體與宋體。環境變數 `GODOT` 可指定引擎路徑。在專案根目錄執行以下命令。
+使用 Godot 4.7.2 stable、相同版本的官方單執行緒 Web release 範本、Python 3 與 fontTools、ImageMagick 7、支援 libmp3lame 的 FFmpeg，以及 Debian 的 `fonts-noto-cjk` 常規繁中黑體與宋體。環境變數 `GODOT` 可指定引擎路徑。在專案根目錄執行以下命令。
 
 ```sh
 python3 export/build_web.py
 node --test tests/web/*.test.cjs
 ```
 
-把 `export/build/web/` 完整放到靜態 HTTPS 網站，入口為 `index.html`。此建置在暫存目錄重匯入美術和字體，使用遊戲原有的場景、AI、六章資料和存檔流程。大型繪本圖與庫存圖集使用 0.84 品質，近期動作圖、攻擊提示、特效及介面圖示保留無損。音樂優先沿用已有的 Ogg 版本，保留三首只有 WAV 的音軌。
+把 `export/build/web/` 完整放到靜態 HTTPS 網站，入口為 `index.html`。此建置在暫存目錄重匯入美術和字體，使用遊戲原有的場景、AI、六章資料和存檔流程。大型繪本圖與庫存圖集使用 0.84 品質，近期動作圖、攻擊提示、特效及介面圖示保留無損。遊戲內使用六章原始雙聲部 Ogg，靜態試聽頁則以 192 kb/s 立體聲 MP3 播放完整樂曲。頭目試聽包含最高戰況伴奏。玩家開啟試聽頁並按下播放時才載入曲目。
 
-引擎與遊戲資料拆成 17 個 gzip 檔，以內容指紋作檔名。在本版，全部靜態檔案合計 65,877,538 bytes，當中引擎壓縮後 10,115,449 bytes、遊戲資料 54,637,574 bytes。一般開局會直接載入標題。若要診斷公開站，可另外執行[檔案檢查](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?check=1)，它會讀回全套資料、比對 SHA-256 並在該瀏覽器編譯引擎。需要支援 WebGL 2 的瀏覽器才可遊玩。
+引擎與遊戲資料拆成 18 個 gzip 檔，以內容指紋作檔名。在本版，全部靜態檔案合計 95,271,437 bytes，當中引擎壓縮後 10,115,449 bytes、遊戲資料 63,678,105 bytes。一般開局會直接載入標題。若要診斷公開站，可另外執行[檔案檢查](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?check=1)，它會讀回全套資料、比對 SHA-256 並在該瀏覽器編譯引擎。需要支援 WebGL 2 的瀏覽器才可遊玩。
 
 ## 試玩觀察
 

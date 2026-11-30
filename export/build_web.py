@@ -10,6 +10,8 @@ import subprocess
 import sys
 import tempfile
 
+from web_music import build_music_room
+
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "export/web"
 PART_SIZE = 6 * 1024 * 1024
@@ -95,6 +97,7 @@ def package(raw, site):
             digest.update(gzip.decompress((site / part).read_bytes()))
         if digest.digest() != hashlib.sha256((raw / name).read_bytes()).digest():
             raise ValueError("Packed bytes changed for " + name)
+    build_music_room(site)
     return sum(p.stat().st_size for p in site.rglob("*") if p.is_file())
 
 

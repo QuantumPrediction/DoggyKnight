@@ -2,6 +2,14 @@
 
 Updated: 2026-11-30 (Hong Kong). Version: **0.9.1 development source**.
 
+## Six chapter scores and readable upgrade choices
+
+On `codex/chapter-scores-and-upgrade-cards`, based on [draft #38](https://github.com/QuantumPrediction/DoggyKnight/pull/38) at `04da56b0eed2b94a520d2576162c96c0aa25af85`, each chapter now has an independent exploration score and a boss score. Twelve 32-bar compositions use recorded chamber instruments, with twelve sample-aligned adaptive layers. A shared mixer start fixed a persistent 56–92 ms offset found in 3/48 controlled launches, down to 0/48 with identical audio and 0/12 on the new masters. All 24 Oggs were independently rebuilt byte-for-byte and every shipped Web packet matched its source. [Listen to the full scores](https://doggy-knight-playtest.quantumprediction.chatgpt.site/music/) · [Score list, measurements and playback evidence](validation/chapter-score/README.md)
+
+[Draft #39](https://github.com/QuantumPrediction/DoggyKnight/pull/39) records the tested game commit `c0b118b50b2b1522f4a091f250f43e38fe8a4613`, tree `9ab1e89db779d624656201c76d6045011a080011`. Web v13 is live from Site source `b481dfba644359e1112c7e02706373463c0f7863`. Godot 1,048/1,048 and web 9/9 passed. A Chromium player actually started all twelve public streams. The engine and six-chapter payload passed the public integrity check. The earlier suite timeout, translation prefix failure and original audio timing failures are recorded. [Web validation](validation/chapter-score/web-validation.json)
+
+The mage's Handshake card now shows every 4, 3 or 2 **landed hits**, including a capped two-rank Merlin pick. The three-choice menu fits two simultaneous synergy hints and preserves the choice hit areas on a notched display. The actual chapter-one frame and the new staged 360×640 frame are linked in the evidence. Next, check whether players can hear the earliest danger cue at full musical pressure on phone speakers and headphones. Target listeners remain at zero and the provisional overall rating stays 6–6.5/10.
+
 ## Chapter one played through with ordinary controls
 
 On branch `codex/revive-combat-controls`, based on [draft #37](https://github.com/QuantumPrediction/DoggyKnight/pull/37) at `1b00f40f88bfe50b9eba548f03b9a885cf467563` (tree `0508a35118cc9ae27ca0f3234366f1db211610c4`), a fresh normal mage cleared all six rooms of chapter one with keyboard and pointer. The settled reports gave 13/18 stars. The mage used earned snacks to revive in 1-4 and 1-5. Both times the shield button and tactical panel disappeared for the rest of the room. The ranged crossfire still happened and the keyboard could still call the dog. The Black Knight fell in 38 seconds. [Six room results and original frame hashes](validation/chapter-one-hands-on/checks.json) · [Boss](validation/chapter-one-hands-on/frames/mage-boss-guard.png) · [Chapter clear](validation/chapter-one-hands-on/frames/06-black-knight-result.png)

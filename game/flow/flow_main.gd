@@ -709,6 +709,8 @@ func _open_session(level: LevelData, index: int, arriving: Array[StringName], en
 	# 介面先建立,才收得到主角進場時發出的 vigor_changed。
 	_hud = _add_ui(FlowParts.HUD, _hud_layer)
 	_trick_choice = _add_ui(FlowParts.TRICK_CHOICE, _overlay_layer)
+	if _trick_choice is TrickChoiceMenu:
+		_trick_choice.progression = progression
 	var event_scene := FlowParts.optional_scene(FlowParts.EVENT_CHOICE, use_stand_ins)
 	_event_ui = event_scene.instantiate() if event_scene != null else null
 	if _event_ui != null:

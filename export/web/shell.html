@@ -24,6 +24,7 @@
     progress::-webkit-progress-value { background: #f1c66c }
     progress::-moz-progress-bar { background: #f1c66c }
     button { justify-self: start; background: #f1c66c; color: #1d281c; border: 0; border-radius: .35rem; min-height: 44px; padding: .5rem 1.4rem; font: 600 1rem system-ui, sans-serif; cursor: pointer; }
+    #music-link { justify-self: start; padding: .6rem 0; color: #ffdf9d; text-underline-offset: .22em; }
     [hidden] { display: none !important }
     noscript { position: fixed; inset: auto 1rem 1rem; text-align:center; background:#15231b; padding:1rem }
   </style>
@@ -37,6 +38,7 @@
         <p id="status" role="status">正在載入冒險…</p>
         <progress id="progress" max="1" aria-label="遊戲載入進度"></progress>
         <button id="retry" hidden>再開一次</button>
+        <a id="music-link" href="music/">試聽六章配樂</a>
       </section>
     </div>
   </main>

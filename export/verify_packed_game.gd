@@ -23,6 +23,20 @@ func _check() -> void:
 		push_error("Missing production arena")
 		quit(1)
 		return
+	var score_layers := 0
+	var source_root := settings_path.get_base_dir()
+	for chapter in range(1, 7):
+		var suffix := "" if chapter == 1 else "_%d" % chapter
+		for kind: String in ["field", "boss"]:
+			for layer: String in ["", "_pressure"]:
+				var relative := "assets/music/%s%s%s.ogg" % [kind, suffix, layer]
+				var packed := load("res://" + relative) as AudioStreamOggVorbis
+				var original := AudioStreamOggVorbis.load_from_file(source_root.path_join(relative))
+				if packed == null or original == null or not _same_audio(packed, original):
+					push_error("Packed chapter music differs from the master: " + relative)
+					quit(1)
+					return
+				score_layers += 1
 	var checked: int = 0
 	for chapter: int in range(1, 7):
 		var episode: Resource = load("res://data/levels/chapter_%d.tres" % chapter)
@@ -120,7 +134,12 @@ func _check() -> void:
 		push_error("Desktop pause menu exceeds the base game viewport")
 		quit(1)
 		return
-	print("PACK_OK: 6 chapters, %d levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, %d illustrated textures, production UI; tests excluded" % [checked, art_count])
+	print("PACK_OK: 6 chapters, %d levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, %d illustrated textures, production UI, %d music layers match the source audio packets; tests excluded" % [checked, art_count, score_layers])
 	pause.queue_free()
 	await process_frame
 	quit(0)
+
+func _same_audio(packed: AudioStreamOggVorbis, source: AudioStreamOggVorbis) -> bool:
+	var a := packed.packet_sequence
+	var b := source.packet_sequence
+	return a.get("sampling_rate") == b.get("sampling_rate") and a.get("granule_positions") == b.get("granule_positions") and a.get("packet_data") == b.get("packet_data")

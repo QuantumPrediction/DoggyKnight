@@ -2,7 +2,7 @@ extends Node
 ## 背景音樂(Autoload 名稱:Music)。DEV_PLAN 4.10、CP6。擁有者:C 線。
 ##
 ## 用法(任何線):Music.play(&"field")、Music.stop()、Music.set_ducked(true)、Music.refresh()
-## 曲目檔:assets/music/<id>.ogg,由 tools/audio/compose_score.py 作曲與合成。
+## 六章戰鬥曲:tools/audio/render_chapter_scores.py;標題、營地與故事曲:tools/audio/compose_score.py。
 ## 戰鬥另有等長的 <id>_pressure.ogg;舊 WAV 保留作相容後備與短曲。
 ## 找不到檔案時安靜略過,所以各線不必等 C 線。
 ##
@@ -87,14 +87,20 @@ func play(track: StringName, fade: float = -1.0) -> void:
 	else:
 		player.volume_db = SILENT_DB
 		_fade(_active, _target_db(track), fade, false, true)
-	player.play()
-	# Matching-length stems are started together; a wave change never restarts them.
 	var stem := _stream(StringName(String(track) + "_pressure")) if _is_battle(track) else null
-	_rhythm[_active].stop()
-	_rhythm[_active].stream = stem
-	_rhythm[_active].volume_db = SILENT_DB
-	if stem != null:
-		_rhythm[_active].play()
+	var rhythm := _rhythm[_active]
+	rhythm.stop()
+	rhythm.stream = stem
+	rhythm.volume_db = SILENT_DB
+	if stem == null:
+		player.play()
+		return
+	# Load both assets before starting. An intervening mixer block would leave the
+	# adaptive accents behind the base for the entire loop. Only the starts share the lock.
+	AudioServer.lock()
+	player.play()
+	rhythm.play()
+	AudioServer.unlock()
 
 
 
