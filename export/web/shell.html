@@ -39,7 +39,7 @@
         <p id="status" role="status">正在載入冒險…</p>
         <progress id="progress" max="1" aria-label="遊戲載入進度"></progress>
         <button id="retry" hidden>再開一次</button>
-        <nav class="extras" aria-label="遊戲試看與試聽"><a href="trials/">無盡戰績</a><a href="armory/">工坊試穿</a><a href="ultimates/">必殺技實錄</a><a id="music-link" href="music/">六章配樂與戰鬥聲音</a></nav>
+        <nav class="extras" aria-label="遊戲試看與試聽"><a href="camp/">營火同伴</a><a href="trials/">無盡戰績</a><a href="armory/">工坊試穿</a><a href="ultimates/">必殺技實錄</a><a id="music-link" href="music/">六章配樂與戰鬥聲音</a></nav>
       </section>
     </div>
   </main>
@@ -108,11 +108,16 @@
         starting = false;
         return;
       }
+      const campVisit = new URLSearchParams(location.search).get('visit') === 'camp';
       const missing = Engine.getMissingFeatures({ threads: false });
       if (missing.length) {
         starting = false;
         const features = missing.map(item => item.split(' - ')[0]).join('、');
         showMessage('這個瀏覽器缺少 ' + features + '。請用支援 WebGL 2 的新版瀏覽器開啟連結。');
+        if (campVisit) {
+          retry.textContent = '看營地實拍';
+          retry.onclick = () => location.assign('camp/');
+        }
         console.warn('Missing game features: ' + features);
         return;
       }
@@ -121,6 +126,7 @@
       await engine.startGame({
         canvas,
         locale: 'zh_TW',
+        args: campVisit ? ['res://game/camp/fireside_visit.tscn'] : [],
         onProgress(loaded, total) {
           if (total > 0) {
             progress.value = loaded / total;
@@ -130,7 +136,13 @@
         onExit(code) {
           enginePending = false;
           starting = false;
-          showMessage(code === 0 ? '已離開遊戲。' : '遊戲中斷了，可以重新開啟。');
+          if (campVisit && code === 0) {
+            showMessage('營火探訪已結束。');
+            retry.textContent = '開始冒險';
+            retry.onclick = () => location.assign(location.pathname);
+          } else {
+            showMessage(code === 0 ? '已離開遊戲。' : '遊戲中斷了，可以重新開啟。');
+          }
         },
       });
       if (!enginePending) return;

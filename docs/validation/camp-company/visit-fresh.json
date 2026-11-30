@@ -1,0 +1,15 @@
+{
+  "after": {
+    "user://save.json": "",
+    "user://save.json.bak": "",
+    "user://save.json.tmp": ""
+  },
+  "before": {
+    "user://save.json": "",
+    "user://save.json.bak": "",
+    "user://save.json.tmp": ""
+  },
+  "closed": true,
+  "profile": "fresh",
+  "tristan_reacted": true
+}

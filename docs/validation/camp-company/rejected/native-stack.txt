@@ -1,0 +1,35 @@
+handle_crash: Program crashed with signal 11
+Engine version: Godot Engine v4.7.2.stable.official (ed1daf0bf001b61586d9930840f2f1394092c079)
+Dumping the backtrace. Please include this when reporting the bug on: https://github.com/godotengine/godot/issues
+Load address: 400000
+
+[1] 7fa64ec80d70 (libc.so.6+3fd70) - /lib/x86_64-linux-gnu/libc.so.6(+0x3fd70) [0x7fa64ec80d70]
+[2] 4610171 (main+4210171) - godot() [0x4610171]
+[3] afa5b3 (main+6fa5b3) - godot() [0xafa5b3]
+[4] 9b9ec4 (main+5b9ec4) - godot() [0x9b9ec4]
+[5] 9be642 (main+5be642) - godot() [0x9be642]
+[6] 9d4363 (main+5d4363) - godot() [0x9d4363]
+[7] 48f714b (main+44f714b) - godot() [0x48f714b]
+[8] 468c83d (main+428c83d) - godot() [0x468c83d]
+[9] 468cbc4 (main+428cbc4) - godot() [0x468cbc4]
+[10] 497f6e4 (main+457f6e4) - godot() [0x497f6e4]
+[11] af77bd (main+6f77bd) - godot() [0xaf77bd]
+[12] 9b9ec4 (main+5b9ec4) - godot() [0x9b9ec4]
+[13] 9be642 (main+5be642) - godot() [0x9be642]
+[14] 9d4363 (main+5d4363) - godot() [0x9d4363]
+[15] 48f714b (main+44f714b) - godot() [0x48f714b]
+[16] 468c83d (main+428c83d) - godot() [0x468c83d]
+[17] 468cbc4 (main+428cbc4) - godot() [0x468cbc4]
+[18] 497f6e4 (main+457f6e4) - godot() [0x497f6e4]
+[19] 2b51224 (main+2751224) - godot() [0x2b51224]
+[20] 5661f9 (main+1661f9) - godot() [0x5661f9]
+[21] 42c157 (main+2c157) - godot() [0x42c157]
+[22] 7fa64ec6aca8 (libc.so.6+29ca8) - /lib/x86_64-linux-gnu/libc.so.6(+0x29ca8) [0x7fa64ec6aca8]
+[23] 7fa64ec6ad65 (libc.so.6+29d65) - /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x85) [0x7fa64ec6ad65]
+[24] 48a6da (main+8a6da) - godot() [0x48a6da]
+-- END OF C++ BACKTRACE --
+================================================================
+GDScript backtrace (most recent call first):
+    [0] test_zones_and_bubbles_fit_every_phone (res://tests/line_d/test_camp_v27.gd:246)
+    [1] wait_frames (res://tests/framework/test_case.gd:69)
+-- END OF GDSCRIPT BACKTRACE --

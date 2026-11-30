@@ -2,6 +2,14 @@
 
 Updated: 2026-12-01 (Hong Kong). Version: **0.9.1 development source**.
 
+## Fireside companions
+
+The companion button opens a visitor book for the people actually present in each of the twelve camps. Seven painted portraits lead to the actors already by the fire. Tristan plays his harp and speaks from his original lines; Morgana casts in silence. The chapter-four web shortcut uses the real camp in an isolated session. [Visit the camp](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=camp) · [Native screenshots](https://doggy-knight-playtest.quantumprediction.chatgpt.site/camp/)
+
+The first exported candidate dropped all eleven visitor lines for Tristan, Gawain and the Lady of the Lake while their animations still played. The corrected release retains the translation IDs. Across two portrait sizes, the shipped pack and the earlier source control matched on 78 actor reactions, 24 entry rectangles and all twelve camp rosters. Fresh and existing save fixtures survived the visit. Godot passed 1,070/1,070, including the camp tests (64/64). Web checks passed 14/14. An intermediate full regression crashed in the camp viewport test. Its unsymbolized stack and binary fingerprint are retained. The final run still reports resources at exit. [Reproduction and known limits](validation/camp-company/README.md) · [Validation](validation/camp-company/checks.json)
+
+Next, reconcile chapter identity on the title and in the gallery. At full unlock the subtitle still refers to chapter six when selecting chapters one through five, and 24 of 36 gallery captions use other names than the campaign. The three minigames' result controls and zero-reward wording also remain open. Target-player feedback and physical-device evidence are still missing. The provisional overall score stays at 6–6.5/10. [Chapter-by-chapter observations](validation/camp-company/chapter-audit.json)
+
 ## Endless trial records
 
 On the endless defeat screen, the knight’s trial plaque shows waves cleared, personal best and how this run compares with the record on entry. A run that starts at a best of 41 and clears 43 says it improved by two. Reviving and clearing one more still belongs to the same run and shows a gain of three. Story defeats retain the sleeping knight and their original options. [Trial screenshots](https://doggy-knight-playtest.quantumprediction.chatgpt.site/trials/) · [Matched native runs and retained candidates](validation/endless-record/README.md)
