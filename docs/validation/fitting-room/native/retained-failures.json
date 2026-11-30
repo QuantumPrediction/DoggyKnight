@@ -1,0 +1,158 @@
+{
+  "original_renderer": "Godot 4.7.2 X11 GL Compatibility",
+  "control": {
+    "starting_commit": "91095ce46c1471708d05c50d061ae2bf71da1765",
+    "starting_tree": "516a988ec27cc9f023c0423c7038759f5436a2a5",
+    "git_diff_of_tracked_game_ui_core_data_project_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "probe_source_sha256": "010f9447b676f30c0eb1fd03e53b6ba46f6cee77b1f2bc6acac4baf2b2819c19",
+    "file": "first-control.json.gz",
+    "bytes": 499373,
+    "raw_sha256": "e07643b995c63683d025ad5d9d0f9054582386fca2ba9db3d454813ba0e128c2",
+    "gzip_sha256": "69b9b3dec6f02399a57a4baddaabe025312ebfbc4e7417bfb914d0a7759e5b6a"
+  },
+  "rejected_candidate": {
+    "starting_commit": "91095ce46c1471708d05c50d061ae2bf71da1765",
+    "starting_tree": "516a988ec27cc9f023c0423c7038759f5436a2a5",
+    "git_diff_of_tracked_game_ui_core_data_project_sha256": "995bbbc9bde3eea821ec226fb514ea01e30b5ede383179e3cd668dfdf3135883",
+    "probe_source_sha256": "010f9447b676f30c0eb1fd03e53b6ba46f6cee77b1f2bc6acac4baf2b2819c19",
+    "file": "rejected-first-candidate.json.gz",
+    "bytes": 542970,
+    "raw_sha256": "67253e5300b26db26c3ac3976fdc004f5d820e606eed7a59b84cec0ed3729653",
+    "gzip_sha256": "994f0309d776edc7dffd36ce77baf0d7327eca1e89140baba867959dd1256dd9"
+  },
+  "retained_source_stat_mismatches": 40,
+  "rejected_geometry": [
+    {
+      "key": "owned/native360/knight/owned_epic_next",
+      "failure": "initial figures clipped"
+    },
+    {
+      "key": "owned/native360/knight/owned_epic_max",
+      "failure": "initial figures clipped"
+    },
+    {
+      "key": "owned/native360/mage/owned_epic_next",
+      "failure": "initial figures clipped"
+    },
+    {
+      "key": "owned/native360/mage/owned_epic_max",
+      "failure": "initial figures clipped"
+    },
+    {
+      "key": "owned/native360/archer/owned_epic_next",
+      "failure": "initial figures clipped"
+    },
+    {
+      "key": "owned/native360/archer/owned_epic_max",
+      "failure": "initial figures clipped"
+    }
+  ],
+  "rejected_crop_comparisons": [
+    {
+      "key": "owned/native360/knight/owned_epic_mid→owned_epic_max",
+      "failure": "could not compare like-for-like rendered EquippedHero"
+    },
+    {
+      "key": "owned/native360/knight/owned_epic_mid→owned_epic_max",
+      "failure": "could not compare like-for-like rendered Hero"
+    },
+    {
+      "key": "owned/native360/mage/owned_epic_mid→owned_epic_max",
+      "failure": "could not compare like-for-like rendered EquippedHero"
+    },
+    {
+      "key": "owned/native360/mage/owned_epic_mid→owned_epic_max",
+      "failure": "could not compare like-for-like rendered Hero"
+    },
+    {
+      "key": "owned/native360/archer/owned_epic_mid→owned_epic_max",
+      "failure": "could not compare like-for-like rendered EquippedHero"
+    },
+    {
+      "key": "owned/native360/archer/owned_epic_mid→owned_epic_max",
+      "failure": "could not compare like-for-like rendered Hero"
+    }
+  ],
+  "incorrect_first_fixture_rank_assumptions": [
+    {
+      "key": "owned/native360/knight/equipped_common_mid",
+      "level": 3,
+      "profile_to_rank": {},
+      "visible_rows": {
+        "attack_interval": [
+          "0.490 秒",
+          "0.485 秒"
+        ]
+      }
+    },
+    {
+      "key": "owned/native360/mage/equipped_common_mid",
+      "level": 3,
+      "profile_to_rank": {},
+      "visible_rows": {
+        "attack_range": [
+          "95.9",
+          "97.2"
+        ]
+      }
+    },
+    {
+      "key": "owned/native360/archer/equipped_common_mid",
+      "level": 3,
+      "profile_to_rank": {},
+      "visible_rows": {
+        "attack_range": [
+          "136.9",
+          "140.4"
+        ]
+      }
+    },
+    {
+      "key": "owned/notched390/knight/equipped_common_mid",
+      "level": 3,
+      "profile_to_rank": {},
+      "visible_rows": {
+        "attack_interval": [
+          "0.490 秒",
+          "0.485 秒"
+        ]
+      }
+    },
+    {
+      "key": "owned/notched390/mage/equipped_common_mid",
+      "level": 3,
+      "profile_to_rank": {},
+      "visible_rows": {
+        "attack_range": [
+          "95.9",
+          "97.2"
+        ]
+      }
+    },
+    {
+      "key": "owned/notched390/archer/equipped_common_mid",
+      "level": 3,
+      "profile_to_rank": {},
+      "visible_rows": {
+        "attack_range": [
+          "136.9",
+          "140.4"
+        ]
+      }
+    }
+  ],
+  "notes_zh": [
+    "首輪候選在 360×640 上，三職都能開啟已擁有的史詩武器。捲至按鈕切換下一鍛或滿鍛時，角色區上緣高出可視區 18 實像素，六個狀態淘汰。",
+    "首輪探針把已穿 Lv.3 打開時右方預設的下一鍛 Lv.4 誤作 Lv.3，留下六個表面數值差異。修正探針後，兩版都先記錄進場狀態，另實際點 Lv.3 按鈕再比對持有等級。",
+    "較早的獨立控制工作樹缺兩份 Godot 匯入產生的 zh_TW 翻譯，標題文字初始化中斷，未取得截圖。補齊同一版本的翻譯後才開始有效對照。",
+    "引擎正常結束仍回報資源／ObjectDB 釋放警示。保留原始基準與最終候選結束訊息。"
+  ],
+  "control_exit_messages": [
+    "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+    "ERROR: 2 resources still in use at exit (run with --verbose for details)."
+  ],
+  "candidate_exit_messages": [
+    "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+    "ERROR: 2 resources still in use at exit (run with --verbose for details)."
+  ]
+}

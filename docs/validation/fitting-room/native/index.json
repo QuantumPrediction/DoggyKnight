@@ -1,0 +1,136 @@
+{
+  "source_inputs": {
+    "control": {
+      "game/equipment/equipment_preview.gd": "2d0dd77599f83e568262a1f98b0bab0d3c9831c10de9b1d235fd512565fa3a29",
+      "ui/equipment/equipment_screen.gd": "2d833606cf272e42295f0ec93b3432d151cd15805e2e0bbe3ffbb25756c35532",
+      "ui/equipment/atelier_art.gd": "aae1440712fcb2c5790d0c56648e7b536e74e765c5ca334edfca49eb662fb6a3",
+      "ui/illustrated/worn_gear_preview.gd": "faf876a163f93f96ddd6e26b92b11faecf51093bd591d516db548f6634c98b8f",
+      "ui/illustrated/worn_gear.gd": "66c78de311760454ec56fe8636c343c3b91a043a1dc29a00d371f4c137cf9a20",
+      "game/equipment/equipment_inventory.gd": "483041ea87636d691c47e52787db46ff711a4ef35c9c49b46f5edeb41101be22",
+      "data/equipment/catalog.tres": "dbec5ee990976b4857988dd275721c3e3ea263901dcf417bd179b3a1fda245b3",
+      "project.godot": "4b5bf4338cc68dc3a094398e3ee156392bec7a4a59652261d5957a95cd2489b5"
+    },
+    "candidate": {
+      "game/equipment/equipment_preview.gd": "593c63c9d7dfbb5aae0d6d532b833426b1fef25bacbdde599aba8a54a9acfc69",
+      "ui/equipment/equipment_screen.gd": "6c26c16c0c072527cf53f9990a7889911713bc9225300612a45a788992b59b66",
+      "ui/equipment/atelier_art.gd": "e061b03cbd6889330064da77a44f54483bde5239e3bf63183a20b9aa0a054fa5",
+      "ui/illustrated/worn_gear_preview.gd": "faf876a163f93f96ddd6e26b92b11faecf51093bd591d516db548f6634c98b8f",
+      "ui/illustrated/worn_gear.gd": "66c78de311760454ec56fe8636c343c3b91a043a1dc29a00d371f4c137cf9a20",
+      "assets/illustrated/equipment/fitting_gallery.webp": "f8c0e24b84325871c3c9147d1471dc5da4dd5a28313e221243613fd581555942",
+      "assets/illustrated/equipment/fitting_gallery.webp.import": "b6528171095a8f833484a317c5572daed92a11097cd50466e0b7cb9527bd2c2a",
+      "game/equipment/equipment_inventory.gd": "483041ea87636d691c47e52787db46ff711a4ef35c9c49b46f5edeb41101be22",
+      "data/equipment/catalog.tres": "dbec5ee990976b4857988dd275721c3e3ea263901dcf417bd179b3a1fda245b3",
+      "project.godot": "4b5bf4338cc68dc3a094398e3ee156392bec7a4a59652261d5957a95cd2489b5"
+    }
+  },
+  "captures": {
+    "control": {
+      "starting_commit": "91095ce46c1471708d05c50d061ae2bf71da1765",
+      "starting_tree": "516a988ec27cc9f023c0423c7038759f5436a2a5",
+      "git_diff_of_tracked_game_ui_core_data_project_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "probe_source_sha256": "08e239b11606698bc2b03b6b23c41f3ff055e256d14a2e00e16b4e1fa7570d79",
+      "file": "control.json.gz",
+      "bytes": 535088,
+      "raw_sha256": "6e4ba77b19abb94f2ab4ea548b44a6e6b2ff5ed0916f64557b066ed836a8bfa1",
+      "gzip_sha256": "39fe139661e4bc9644493a9618afa16a702bf49e8a58d0e5caf5b9628b2c69e6"
+    },
+    "candidate": {
+      "starting_commit": "91095ce46c1471708d05c50d061ae2bf71da1765",
+      "starting_tree": "516a988ec27cc9f023c0423c7038759f5436a2a5",
+      "git_diff_of_tracked_game_ui_core_data_project_sha256": "839b1158915857cd9738da43d67f5d589e4c363b2aca9e9caaa09dcd3e6f4f71",
+      "probe_source_sha256": "08e239b11606698bc2b03b6b23c41f3ff055e256d14a2e00e16b4e1fa7570d79",
+      "file": "candidate.json.gz",
+      "bytes": 563027,
+      "raw_sha256": "fa49d6f9b4020e74101ad4c85844e201edcb5e5ec2f72a8aee2229d86cb2b40c",
+      "gzip_sha256": "fcdb42b4b9a3122b19a8c65cc0b379fa29f9daaa2f18d57e2d8b275332e09466"
+    },
+    "first-control": {
+      "starting_commit": "91095ce46c1471708d05c50d061ae2bf71da1765",
+      "starting_tree": "516a988ec27cc9f023c0423c7038759f5436a2a5",
+      "git_diff_of_tracked_game_ui_core_data_project_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "probe_source_sha256": "010f9447b676f30c0eb1fd03e53b6ba46f6cee77b1f2bc6acac4baf2b2819c19",
+      "file": "first-control.json.gz",
+      "bytes": 499373,
+      "raw_sha256": "e07643b995c63683d025ad5d9d0f9054582386fca2ba9db3d454813ba0e128c2",
+      "gzip_sha256": "69b9b3dec6f02399a57a4baddaabe025312ebfbc4e7417bfb914d0a7759e5b6a"
+    },
+    "rejected-first-candidate": {
+      "starting_commit": "91095ce46c1471708d05c50d061ae2bf71da1765",
+      "starting_tree": "516a988ec27cc9f023c0423c7038759f5436a2a5",
+      "git_diff_of_tracked_game_ui_core_data_project_sha256": "995bbbc9bde3eea821ec226fb514ea01e30b5ede383179e3cd668dfdf3135883",
+      "probe_source_sha256": "010f9447b676f30c0eb1fd03e53b6ba46f6cee77b1f2bc6acac4baf2b2819c19",
+      "file": "rejected-first-candidate.json.gz",
+      "bytes": 542970,
+      "raw_sha256": "67253e5300b26db26c3ac3976fdc004f5d820e606eed7a59b84cec0ed3729653",
+      "gzip_sha256": "994f0309d776edc7dffd36ce77baf0d7327eca1e89140baba867959dd1256dd9"
+    },
+    "edge-control-headless": {
+      "starting_commit": "91095ce46c1471708d05c50d061ae2bf71da1765",
+      "starting_tree": "516a988ec27cc9f023c0423c7038759f5436a2a5",
+      "git_diff_of_tracked_game_ui_core_data_project_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "probe_source_sha256": "08e239b11606698bc2b03b6b23c41f3ff055e256d14a2e00e16b4e1fa7570d79",
+      "file": "edge-control-headless.json.gz",
+      "bytes": 43502,
+      "raw_sha256": "2f06bd39cf9d8aaecd3d0a75ae9c7a893e98f21e8c8a04178930e1db6526dcf6",
+      "gzip_sha256": "e01973db8aca61ddf283474e65a22bc2176ac75778e1c494880490bec05e7e1b"
+    },
+    "edge-candidate-headless": {
+      "starting_commit": "91095ce46c1471708d05c50d061ae2bf71da1765",
+      "starting_tree": "516a988ec27cc9f023c0423c7038759f5436a2a5",
+      "git_diff_of_tracked_game_ui_core_data_project_sha256": "839b1158915857cd9738da43d67f5d589e4c363b2aca9e9caaa09dcd3e6f4f71",
+      "probe_source_sha256": "08e239b11606698bc2b03b6b23c41f3ff055e256d14a2e00e16b4e1fa7570d79",
+      "file": "edge-candidate-headless.json.gz",
+      "bytes": 42735,
+      "raw_sha256": "2cec7ca582e9f813374f5103bf587b161ec28866d62e32776457c5944ef2b480",
+      "gzip_sha256": "fac78335cd67ad6587bf195a758288d6cc2a23646b6bbfff3cc9ec69a5f82ca5"
+    },
+    "comparison": {
+      "file": "comparison.json.gz",
+      "bytes": 91434,
+      "raw_sha256": "236d7a817653235bd8311d4d4ae7b491d34a7ad696008e2acb5ea1e94957f563",
+      "gzip_sha256": "b7d7176f5f04edcfe31ca0f32277f20406d5dbf6e7dfc68eba66317795119ac5"
+    },
+    "bonus-audit": {
+      "file": "bonus-audit.json.gz",
+      "bytes": 57121,
+      "raw_sha256": "8da1b6d4533727b9dd23cde90992b8608c48989b9816587529bec9fceb533cc2",
+      "gzip_sha256": "2658c439d92840e4ba586fab6aae62ad10992b70a75654c52555f73c7b7c81ad"
+    }
+  },
+  "rejected_image": {
+    "png": "owned_native360_knight_owned_epic_max.png",
+    "png_sha256": "43be554483a4f3ccb4382b247111379ac1b20ecc6f9d26eb23d7b7b2ba6c5f7f",
+    "lossless_webp": "rejected-360-clipped-knight.webp",
+    "lossless_webp_sha256": "9f3a8da403f3656a99024a2a4b002343f5bf1ecc5c5efd0c952003700dd34767"
+  },
+  "native_renderers": [
+    "OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+    "OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)"
+  ],
+  "probe_versions_published": {
+    "capture": "08e239b11606698bc2b03b6b23c41f3ff055e256d14a2e00e16b4e1fa7570d79",
+    "edge": "9221226087c9f7138798fb5d244c26335b64e74d2ce68fefc2c557d72aa5d9d2",
+    "comparison": "32f6d8a79c2b121be1fede89297f4d693d46ad112140240867d9af5e626b0bcc",
+    "bonuses": "32143ba7c0fd524da4dcf20583de4e796f02f003f46a9ae622727be169706548"
+  },
+  "paired_screens": 60,
+  "figures_checked": 78,
+  "rank_change_pixel_checks": 18,
+  "mismatches_before_after": [
+    46,
+    0
+  ],
+  "states": [
+    84,
+    90
+  ],
+  "physical_input_count": [
+    170,
+    176
+  ],
+  "intentionally_rearranged_owned_action_states": 39,
+  "pointers": {
+    "raw_records": "Gzip files preserve the engine records byte for byte. All 120 final-render PNG digests are in png-sha256.json. The probe drives scripted menu input on Linux. A phone and human participants are outside this capture."
+  },
+  "native_active_bonus_and_effect_text_checks": 84
+}

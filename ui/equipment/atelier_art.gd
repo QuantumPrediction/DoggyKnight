@@ -3,6 +3,7 @@ extends RefCounted
 
 const CABINETS: Texture2D = preload("res://assets/illustrated/equipment/atelier_cabinets.webp")
 const EMBLEMS: Texture2D = preload("res://assets/illustrated/equipment/atelier_emblems.webp")
+const FITTING_GALLERY: Texture2D = preload("res://assets/illustrated/equipment/fitting_gallery.webp")
 const CABINET_ROWS := {"common": 0, "epic": 1, "owned": 2}
 const EMBLEM_CELLS := {"coins": 0, "gems": 1, "shards": 2, "weapon": 3, "armor": 4, "treasure_a": 5, "treasure_b": 5}
 
@@ -18,8 +19,11 @@ static func emblem(id: String) -> Texture2D:
 	return _tile(EMBLEMS, 3, 2, EMBLEM_CELLS[id])
 
 static func case_art(kind: String) -> TextureRect:
+	return _display(_tile(CABINETS, 1, 3, CABINET_ROWS[kind]))
+
+static func _display(texture: Texture2D) -> TextureRect:
 	var picture := TextureRect.new()
-	picture.texture = _tile(CABINETS, 1, 3, CABINET_ROWS[kind])
+	picture.texture = texture
 	picture.stretch_mode = TextureRect.STRETCH_SCALE
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
@@ -28,6 +32,22 @@ static func case_art(kind: String) -> TextureRect:
 	picture.clip_contents = true
 	picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return picture
+
+static func fitting_gallery() -> TextureRect:
+	var display := _display(FITTING_GALLERY)
+	display.name = "FittingRoom"
+	display.custom_minimum_size.y = 72
+	for side in range(2):
+		var figure := WornGearPreview.new()
+		figure.name = "EquippedHero" if side == 0 else "Hero"
+		display.add_child(figure)
+		figure.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		var center := 0.28 if side == 0 else 0.72
+		figure.set_anchor_and_offset(SIDE_LEFT, center - 0.21, 0)
+		figure.set_anchor_and_offset(SIDE_RIGHT, center + 0.21, 0)
+		figure.set_anchor_and_offset(SIDE_TOP, 0.055, 0)
+		figure.set_anchor_and_offset(SIDE_BOTTOM, 0.86, 0)
+	return display
 
 static func shelf(kind: String) -> TextureRect:
 	var picture := case_art(kind)

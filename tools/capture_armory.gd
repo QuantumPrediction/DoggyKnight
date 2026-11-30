@@ -39,6 +39,14 @@ func shot(label: String) -> void:
 			for label_node in caption.find_children("*", "Label", true, false):
 				if not stage.grow(0.5).encloses((label_node as Control).get_global_rect()):
 					record.caption_inside_cabinet = false
+		var left := body.get_node_or_null("FittingRoom/EquippedHero") as Control
+		if left != null:
+			var right := body.get_node("FittingRoom/Hero") as Control
+			var stage := left.get_parent() as Control
+			var names := body.get_node("FittingCaptions") as Control
+			record["aligned_figures"] = left.size.is_equal_approx(right.size) and is_equal_approx(left.global_position.y, right.global_position.y) and left.get_global_rect().end.x <= right.global_position.x
+			record["figures_in_cabinet"] = stage.get_global_rect().encloses(left.get_global_rect()) and stage.get_global_rect().encloses(right.get_global_rect())
+			record["captions_below_figures"] = right.get_global_rect().end.y <= names.global_position.y
 		var visible_cards := 0
 		for item in body.find_children("Item_*", "Button", true, false):
 			if (screen.get("_body_scroll") as Control).get_global_rect().encloses((item as Control).get_global_rect()):
@@ -131,8 +139,6 @@ func capture_atelier() -> void:
 	await shot("shop_01_common")
 	screen.get("_list").find_child("Item_training_sword", true, false).pressed.emit()
 	await shot("shop_02_try_lv1")
-	screen.get("_details").get_node("FittingOptions/current").pressed.emit()
-	await shot("shop_03_current")
 	screen.get("_details").get_node("FittingOptions/max").pressed.emit()
 	await shot("shop_04_common_max")
 	screen.back()
@@ -157,7 +163,10 @@ func capture_atelier() -> void:
 	var good := retained
 	for check in checks:
 		good = good and check.root_inside_safe and check.actions_inside_safe and check.scroll_height > 0
-		good = good and check.get("caption_clears_figure", false) and check.get("caption_inside_cabinet", false)
+		if check.has("aligned_figures"):
+			good = good and check.aligned_figures and check.figures_in_cabinet and check.captions_below_figures
+		else:
+			good = good and check.get("caption_clears_figure", false) and check.get("caption_inside_cabinet", false)
 	var file := FileAccess.open(out.path_join("shop_layout.json"), FileAccess.WRITE)
 	file.store_string(JSON.stringify({"checkpoints": checks, "try_on_preserved_profile": retained}, "\t") + "\n")
 	file.close()

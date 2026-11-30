@@ -106,6 +106,13 @@ def package(raw, site):
             shutil.copy2(WEB / "ultimates" / (role + ext), gallery / (role + ext))
         paired = role + "-paired.webp"
         shutil.copy2(ROOT / "docs/validation/ultimate-art" / paired, gallery / paired)
+    armory = site / "armory"
+    armory.mkdir()
+    shutil.copy2(WEB / "armory/index.html", armory / "index.html")
+    for role in ("knight", "mage", "archer"):
+        for version in ("before", "after"):
+            image = f"{role}-{version}.webp"
+            shutil.copy2(ROOT / "docs/validation/fitting-room/gallery" / image, armory / image)
     return sum(p.stat().st_size for p in site.rglob("*") if p.is_file())
 
 

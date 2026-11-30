@@ -49,12 +49,17 @@ func test_current_and_max_fitting_are_read_only_then_real_trade_uses_the_actual_
 	_shop_item(screen, "training_sword").pressed.emit()
 	var figure: WornGearPreview = screen._details.get_node("FittingRoom/Hero")
 	assert_eq(figure._appearance.weapon_grade, 1)
-	screen._details.get_node("FittingOptions/current").pressed.emit()
-	figure = screen._details.get_node("FittingRoom/Hero")
-	assert_eq(figure._appearance.weapon_grade, 0)
+	var equipped: WornGearPreview = screen._details.get_node("FittingRoom/EquippedHero")
+	assert_eq(equipped._appearance.weapon_grade, 0)
+	assert_true(is_same(equipped._painting, figure._painting))
+	assert_true(_stats_copy(screen).contains("攻擊  10 → 11"))
 	screen._details.get_node("FittingOptions/max").pressed.emit()
 	figure = screen._details.get_node("FittingRoom/Hero")
 	assert_true(figure._appearance.weapon_grade > 1)
+	assert_eq(equipped._appearance.weapon_grade, 0)
+	assert_true(_stats_copy(screen).contains("攻擊  10 → 12"))
+	assert_true(_stats_copy(screen).contains("0.500 秒 → 0.480 秒"))
+	assert_eq((screen._details.get_node("FittingCaptions/Preview") as Label).text, "試穿 · Lv.5")
 	assert_eq(GameState.equipment, before)
 	_find_button(screen._actions, "140 金幣").pressed.emit()
 	assert_eq(GameState.equipment, before)
@@ -105,9 +110,13 @@ func test_cabinet_copy_clears_the_figure_and_epic_purchase_stays_in_safe_area() 
 	assert_true(is_same(options, screen._details.get_node("FittingOptions")))
 	var cabinet := screen._details.get_node("FittingRoom") as Control
 	var picture := cabinet.get_node("Hero") as Control
-	caption = cabinet.get_node("Caption") as Control
-	assert_true(picture.get_global_rect().end.x <= caption.get_global_rect().position.x)
-	assert_true(cabinet.get_global_rect().encloses(caption.get_global_rect()))
+	var left := cabinet.get_node("EquippedHero") as Control
+	assert_true(left.size.is_equal_approx(picture.size))
+	assert_true(is_equal_approx(left.global_position.y, picture.global_position.y))
+	assert_true(left.get_global_rect().end.x <= picture.global_position.x)
+	assert_true(cabinet.get_global_rect().encloses(left.get_global_rect()))
+	assert_true(cabinet.get_global_rect().encloses(picture.get_global_rect()))
+	assert_true(picture.get_global_rect().end.y <= screen._details.get_node("FittingCaptions").global_position.y)
 	assert_true(SafeArea.get_safe_rect().encloses(screen._actions.get_global_rect()))
 	assert_true(SafeArea.get_safe_rect().encloses(screen._root.get_global_rect()))
 
@@ -139,3 +148,35 @@ func test_maximum_wallet_keeps_all_three_exact_balances_inside_the_safe_area() -
 		assert_true(safe.encloses(box.get_global_rect()))
 		var balance := box.find_children("*", "Label", true, false)[0] as Label
 		assert_true(balance.text.ends_with(str(EquipmentInventory.LIMIT)))
+
+func _stats_copy(screen: EquipmentScreen) -> String:
+	var lines: PackedStringArray = []
+	for child: Label in screen._details.get_node("FittingStats").get_children():
+		lines.append(child.text)
+	return "\n".join(lines)
+
+func test_owned_rank_next_and_cap_use_the_two_real_profiles_and_distinct_options() -> void:
+	var screen := await _enter_workshop()
+	var p := EquipmentInventory.defaults()
+	p.owned = {"training_sword": 3, "quilted_vest": 1}
+	p.loadouts = {"knight": {"weapon": "training_sword", "armor": "quilted_vest"}}
+	GameState.equipment = p
+	screen.show_item("training_sword")
+	var buttons := screen._details.get_node("FittingOptions")
+	assert_eq(buttons.get_child_count(), 3)
+	assert_true((buttons.get_node("next") as Button).button_pressed)
+	var before := p.duplicate(true)
+	(buttons.get_node("try") as Button).pressed.emit()
+	assert_true(_stats_copy(screen).contains("基礎屬性相同"))
+	(buttons.get_node("max") as Button).pressed.emit()
+	assert_true(_stats_copy(screen).contains("攻擊間隔"))
+	assert_eq(GameState.equipment, before)
+	p.owned.training_sword = 4
+	screen.show_item("training_sword")
+	buttons = screen._details.get_node("FittingOptions")
+	assert_eq(buttons.get_child_count(), 2)
+	assert_true((buttons.get_node("max") as Button).button_pressed)
+	p.owned.training_sword = 5
+	screen.show_item("training_sword")
+	assert_eq(screen._details.get_node("FittingOptions").get_child_count(), 1)
+	assert_true(_stats_copy(screen).contains("基礎屬性相同"))

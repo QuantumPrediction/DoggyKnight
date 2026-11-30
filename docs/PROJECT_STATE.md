@@ -2,6 +2,16 @@
 
 Updated: 2026-11-30 (Hong Kong). Version: **0.9.1 development source**.
 
+## Two live fittings in the royal armory
+
+The workshop now puts the current and proposed outfit on adjacent stands. Both use the same battle idle pose. Selecting an owned item, its next forge or the cap updates the worn art, departure statistics, triggered effects and set or element changes together. On the knight’s training sword, the old Lv.5 preview still displayed 10 → 11 attack. The new preview shows 10 → 12 and a 0.500 → 0.480 second attack interval. Buying still awards Lv.1. [Play](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [Compare the three native fittings](https://doggy-knight-playtest.quantumprediction.chatgpt.site/armory/)
+
+Based on [draft #41](https://github.com/QuantumPrediction/DoggyKnight/pull/41) at `91095ce46c1471708d05c50d061ae2bf71da1765`. Two viewport sizes, three classes and 60 paired Linux screenshots. The first candidate clipped the top of the figures on six owned-item states. The final layout fits both figures in all 78 measured views. Eighteen rank changes preserved every pixel of the equipped figure while changing the projected figure. There were 46 inaccurate rank-specific stat displays on the control and zero on the candidate. An independent 84-state comparison matched all item, set and resonance effect rows. [Validation, rejected screen and repeat instructions](validation/fitting-room/README.md)
+
+Full Godot regression 1,063/1,063, workshop suite 57/57, browser checks 12/12. The web export loaded the new art and all 36 levels. The full suite still reports exit leaks. [Build receipt](validation/fitting-room/checks.json)
+
+The presentation audit traced 14 registered screens and their subviews. Next, show the actual run wave and record when an endless run ends. The camp companion button and the chapter picker also have reproducible gaps. Real target players remain at zero, and the provisional overall estimate remains 6–6.5/10. [Surface inventory](validation/fitting-room/surfaces.md)
+
 ## Three illustrated ultimates
 
 The knight raises a gilded blade, the mage drops a painted star at the chosen enemy, and the archer's five arrows carry their own wind wakes. Each ready button shows the matching seal. The translated skill name stays on one line above the fight. Boss intentions and usable controls retain drawing priority. [Play](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [Watch all three native takes](https://doggy-knight-playtest.quantumprediction.chatgpt.site/ultimates/)

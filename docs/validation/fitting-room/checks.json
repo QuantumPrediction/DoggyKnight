@@ -1,0 +1,55 @@
+{
+  "total_bytes": 106958693,
+  "files": 65,
+  "payload": {
+    "index.wasm": {
+      "raw_bytes": 39514754,
+      "compressed_bytes": 10115449,
+      "parts": 7,
+      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
+    },
+    "index.pck": {
+      "raw_bytes": 68612100,
+      "compressed_bytes": 64435471,
+      "parts": 11,
+      "sha256": "52a348f9e67cd73babd1002ff485203ce9d37e4a75e8aca84343d6bbc03d7d29"
+    }
+  },
+  "gallery_files": 7,
+  "pack_verification": "PACK_OK: 6 chapters, 36 rooms with story, 24 original music layers; fitting_gallery.webp 720x320",
+  "source_commit": "7c6fc590993fa2d3a137f34d21383b4c403cb23d",
+  "site_version": 16,
+  "godot": {
+    "engine": "4.7.2.stable.official.ed1daf0bf",
+    "full": 1063,
+    "failed": 0,
+    "broken": 0,
+    "equipment": 57,
+    "exit_warnings": {
+      "CanvasItem_RIDs": 3,
+      "ObjectDB_instances": 27,
+      "resources": 21,
+      "GodotBody2D_RID": 1,
+      "DummyTexture_RID": 1
+    }
+  },
+  "web_tests": {
+    "passed": 12,
+    "failed": 0
+  },
+  "import_notes": "The first clean staging import reported missing generated translations/theme resources. The second import completed, and the exported PCK passed the independent packed-game check.",
+  "publication": {
+    "status": "succeeded",
+    "site_version": 16,
+    "source": "7c6fc590993fa2d3a137f34d21383b4c403cb23d",
+    "homepage": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/",
+    "gallery": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/armory/",
+    "gallery_buttons_tested": 6,
+    "all_six_decoded": [
+      360,
+      640
+    ],
+    "engine_and_six_chapters": "檔案檢查通過。引擎已編譯，六章遊戲資料完整。",
+    "browser_rendering": "Cloud Chromium reported WebGL 2 unavailable. Game scenes were captured in native Godot on Linux."
+  }
+}
