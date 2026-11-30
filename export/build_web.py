@@ -113,6 +113,12 @@ def package(raw, site):
         for version in ("before", "after"):
             image = f"{role}-{version}.webp"
             shutil.copy2(ROOT / "docs/validation/fitting-room/gallery" / image, armory / image)
+    trials = site / "trials"
+    trials.mkdir()
+    shutil.copy2(WEB / "trials/index.html", trials / "index.html")
+    for case in ("record", "below", "tie", "first", "before-record"):
+        image = case + ".webp"
+        shutil.copy2(ROOT / "docs/validation/endless-record/frames" / image, trials / image)
     return sum(p.stat().st_size for p in site.rglob("*") if p.is_file())
 
 

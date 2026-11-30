@@ -107,6 +107,11 @@ func _check() -> void:
 			push_error("Missing class or workshop artwork: " + asset)
 			quit(1)
 			return
+	var folio := load("res://assets/illustrated/endless/trial_folio.webp") as Texture2D
+	if folio == null or folio.get_size() != Vector2(600, 270) or tr("UI_TRIAL_IMPROVED_RECORD") % 2 != "突破紀錄 · 多 2 波":
+		push_error("Missing endless trial artwork or localized record comparison")
+		quit(1)
+		return
 	var alcoves := load("res://assets/illustrated/equipment/fitting_gallery.webp") as Texture2D
 	if alcoves == null or alcoves.get_size() != Vector2(720, 320):
 		push_error("Missing twin fitting gallery")

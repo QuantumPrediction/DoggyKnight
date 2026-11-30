@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111e2b">
+<title>無盡試煉戰績 · 黃金騎士</title>
+<link rel="icon" href="../index.icon.png">
+<style>
+*{box-sizing:border-box}
+html{background:#0f1c29;color:#f4edda;color-scheme:dark}
+body{margin:0;background:linear-gradient(145deg,#203044,transparent 48rem);font-family:Georgia,"Noto Serif TC","Songti TC",serif}
+main{max-width:62rem;margin:auto;padding:1rem clamp(1rem,4vw,3rem) 3rem}
+nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #746749;padding-bottom:.5rem}
+nav span{font-style:italic;color:#d8bf8e}
+a{color:#f6cf87;text-underline-offset:.25em}nav a{display:inline-flex;align-items:center;min-height:44px;font:1rem system-ui,sans-serif}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(1.5rem,5vw,5rem);align-items:center;padding-top:1.7rem}
+h1{font-size:clamp(2.3rem,5vw,3.7rem);font-weight:600;margin:0 0 1rem;line-height:1.15}
+p,summary,figcaption{font:1rem/1.65 system-ui,sans-serif}p{color:#d7dddf}
+fieldset{border:0;border-top:1px solid #746749;padding:1rem 0 0;margin:1.5rem 0 0}
+legend{font-size:1rem;color:#e4d4ae;padding-right:.5rem}form{margin:0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+label{position:relative;display:block}
+input{position:absolute;opacity:0;inset:0;margin:0}
+label span{display:flex;align-items:center;justify-content:center;border:1px solid #667481;border-radius:3px;min-height:46px;padding:.45rem .6rem;font:1rem system-ui,sans-serif;cursor:pointer}
+input:checked+span{color:#1c2730;background:#eed29a;border-color:#f5ddae}input:focus-visible+span,a:focus-visible{outline:3px solid #fbdf9a;outline-offset:3px}
+figure{margin:0;max-width:360px;width:100%;justify-self:center}
+img{display:block;width:100%;height:auto}figcaption{color:#dbc9a1;margin-top:.5rem;text-align:center}
+details{margin-top:1.5rem}summary{cursor:pointer;color:#d9c9a4;padding:.5rem 0}details img{max-width:260px;margin:.6rem 0}
+@media(max-width:680px){section{grid-template-columns:1fr;padding-top:1.2rem;gap:1rem}fieldset{margin-top:.8rem}h1{margin-bottom:.4rem}p{margin:.4rem 0}}
+</style></head>
+<body><main>
+<nav aria-label="遊戲"><a href="../">回到遊戲</a><span lang="en">The Golden Knight</span></nav>
+<section><div><h1>無盡試煉戰績</h1>
+<p>這一局走了多遠？用四個固定戰況切換遊戲實拍，看看戰績頁如何記下第一次清除一波、追平和突破。</p>
+<form hidden id="picker"><fieldset><legend>選擇戰況</legend><div class="choices">
+<label><input type="radio" name="state" value="record" checked><span>突破紀錄</span></label>
+<label><input type="radio" name="state" value="below"><span>距離最佳</span></label>
+<label><input type="radio" name="state" value="tie"><span>追平紀錄</span></label>
+<label><input type="radio" name="state" value="first"><span>首次紀錄</span></label>
+</div></fieldset></form>
+<details><summary>查看同一場 43 波的舊版畫面</summary><a href="before-record.webp"><img loading="lazy" src="before-record.webp" width="360" height="640" alt="舊版倒下頁只列用時與擊倒數"></a></details></div>
+<figure><a id="full" href="record.webp"><img id="frame" width="360" height="640" src="record.webp" alt="清除 43 波，比入場紀錄多 2 波"></a><figcaption id="caption" aria-live="polite">清除 43 波，比入場紀錄多 2 波。</figcaption></figure></section></main>
+<script>
+const captions = {
+  record: '清除 43 波，比入場紀錄多 2 波。',
+  below: '清除 37 波，距離個人最佳還差 4 波。',
+  tie: '清除 41 波，追平個人最佳。',
+  first: '首次清除 1 波，立下第一筆紀錄。'
+};
+const picker = document.getElementById('picker');
+picker.hidden = false;
+picker.addEventListener('change', event => {
+  const key = event.target.value;
+  if (!Object.hasOwn(captions, key)) return;
+  const frame = document.getElementById('frame');
+  const path = key + '.webp';
+  frame.src = path;
+  frame.alt = captions[key];
+  document.getElementById('full').href = path;
+  document.getElementById('caption').textContent = captions[key];
+});
+</script></body></html>

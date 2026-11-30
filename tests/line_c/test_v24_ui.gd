@@ -322,6 +322,66 @@ func _failure(result: Dictionary) -> Control:
 	return f
 
 
+func test_endless_folio_compares_completed_waves_to_the_start_of_this_run() -> void:
+	var f := _failure({"mode": &"endless"})
+	var record := f.find_child("EndlessRecord", true, false) as Control
+	var wave := record.find_child("WavesCleared", true, false) as Label
+	var best := record.find_child("PersonalBest", true, false) as Label
+	var status := record.find_child("RecordStatus", true, false) as Label
+	for row: Array in [
+		[0, 0, tr("UI_TRIAL_WAIT_FIRST")],
+		[0, 41, tr("UI_TRIAL_BELOW_RECORD") % 41],
+		[5, 0, tr("UI_TRIAL_FIRST_RECORD")],
+		[43, 41, tr("UI_TRIAL_IMPROVED_RECORD") % 2],
+		[41, 41, tr("UI_TRIAL_TIED_RECORD")],
+		[37, 41, tr("UI_TRIAL_BELOW_RECORD") % 4],
+	]:
+		var current := int(row[0])
+		var previous := int(row[1])
+		var result := {"mode": &"endless", "endless_wave": current, "endless_previous_best": previous,
+			"endless_best": maxi(previous, current), "endless_new_best": current > previous}
+		var unchanged := result.duplicate(true)
+		f.call("setup", result)
+		assert_true(record.is_visible_in_tree())
+		assert_eq(wave.text, tr("UI_TRIAL_CLEARED_TOTAL") % current)
+		assert_eq(best.text, tr("UI_TRIAL_PERSONAL_BEST") % maxi(current, previous))
+		assert_eq(status.text, row[2])
+		for label: Label in [wave, best, status]:
+			var bundled := preload("res://assets/fonts/StorySerif.otf") if label == wave else preload("res://assets/fonts/StorySans.otf")
+			for c in label.text:
+				assert_true(bundled.has_char(c.unicode_at(0)), "內置字體涵蓋 " + c)
+		assert_eq(result, unchanged)
+	f.call("setup", {"endless_wave": 43, "endless_best": 43, "endless_new_best": true})
+	assert_eq(status.text, tr("UI_NEW_BEST"), "舊快照沒有入場紀錄可供計算差值")
+	f.call("setup", {"time_sec": 68, "kills": 11})
+	assert_false(record.is_visible_in_tree())
+	assert_true((f.get("title_label") as Label).is_visible_in_tree())
+	assert_true((f.get("tip_label") as Label).is_visible_in_tree())
+	assert_eq((f.get("kills_value") as Label).text, "11")
+
+func test_endless_folio_leaves_revive_and_both_exit_actions_in_the_safe_area() -> void:
+	var f := _failure({"mode": &"endless", "endless_wave": 12345, "endless_best": 12345,
+		"endless_previous_best": 123, "endless_new_best": true, "can_revive": true, "revive_cost": 12})
+	await wait_frames(4)
+	var record := f.find_child("EndlessRecord", true, false) as Control
+	var safe := SafeArea.get_safe_rect()
+	var plate := record as TextureRect
+	assert_eq(plate.stretch_mode, TextureRect.STRETCH_SCALE)
+	assert_true(absf(plate.size.aspect() - plate.texture.get_size().aspect()) < 0.04, "完整框與徽章維持原稿比例")
+	for key in ["revive_button", "retry_button", "title_button"]:
+		var button := f.get(key) as Button
+		assert_true(button.is_visible_in_tree())
+		assert_true(safe.encloses(button.get_global_rect()))
+		assert_false(button.get_global_rect().intersects(record.get_global_rect()))
+	assert_true((f.get("revive_hint") as Label).is_visible_in_tree())
+	assert_false((f.get("tip_label") as Label).is_visible_in_tree())
+	for name_ in ["RecordTitle", "WavesCleared", "PersonalBest", "RecordStatus"]:
+		var label := record.find_child(name_, true, false) as Label
+		assert_true(record.get_global_rect().grow(-3).encloses(label.get_global_rect()), "四行皆避開銅邊")
+		var required := label.get_theme_font("font").get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size"))
+		assert_true(required.x <= label.size.x, "完整顯示 " + label.text)
+
+
 func test_failure_revive_button_only_when_allowed() -> void:
 	var f := _failure({"time_sec": 10.0, "kills": 3})
 	assert_false((f.get("revive_button") as Button).visible, "沒有 can_revive 就不顯示")

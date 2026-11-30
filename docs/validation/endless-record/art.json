@@ -1,0 +1,34 @@
+{
+  "generator": "GPT Image, 2026-12-01 Hong Kong",
+  "direction": "A carved retriever knight, laurel branches, star and moon above a midnight camp. Reserve the indigo enamel on the right for live wave counts.",
+  "processing": "ImageMagick Lanczos downsample to 600x270, strip metadata, WebP quality 90. The first 600x200 candidate cropped the left crest on a 288x130 physical-pixel plaque.",
+  "assets": [
+    {
+      "file": "docs/validation/endless-record/source/first-cropped-folio.png",
+      "sha256": "33fb04f625d3721c3dac8decfba451a8d6fe42388053fa454bb996e1fc4e87b8",
+      "pixels": [
+        2172,
+        724
+      ],
+      "bytes": 2312101
+    },
+    {
+      "file": "docs/validation/endless-record/source/trial-folio.png",
+      "sha256": "3d28b605f3a8abbd9e6f3287811e4704f8258b65fe2925ca02d7b77ebd5c9df0",
+      "pixels": [
+        1868,
+        842
+      ],
+      "bytes": 2091478
+    },
+    {
+      "file": "assets/illustrated/endless/trial_folio.webp",
+      "sha256": "ab21460f820f77dc93395ae0b632efc6bd9210d4c411c27bd910964652a4e09e",
+      "pixels": [
+        600,
+        270
+      ],
+      "bytes": 26392
+    }
+  ]
+}

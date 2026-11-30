@@ -19,6 +19,7 @@ signal retry_pressed
 signal title_pressed
 signal revive_pressed
 
+const EndlessRecordFolio := preload("res://ui/screens/endless_record.gd")
 const PANEL_WIDTH: float = 160.0
 const TIP_COUNT: int = 20
 ## 每章可以抽的提示編號(docs/STORY.md 第 6、13、18 節);沒有列出的章用全部 1 至 TIP_COUNT。
@@ -46,6 +47,9 @@ var tip_index: int = 0
 
 var _result: Dictionary = {}
 var _panel: PanelContainer
+var _summary: BoxContainer
+var _sleeping: Label
+var _record: EndlessRecordFolio
 var _tip: Control
 var _stars: CPUParticles2D
 var _time: float = 0.0
@@ -65,17 +69,24 @@ func _ready() -> void:
 
 	title_label = UiKit.label(tr("UI_LEVEL_FAILED"), &"")
 	box.add_child(title_label)
+	_summary = BoxContainer.new()
+	_summary.vertical = true
+	_summary.add_theme_constant_override(&"separation", 4)
+	box.add_child(_summary)
 	var goldie := UiKit.sprite_box("res://assets/sprites/goldie/goldie_frames.tres", &"sleep", 2)
 	goldie.name = "SleepingGoldie"
 	var goldie_row := CenterContainer.new()
 	goldie_row.add_child(goldie)
-	box.add_child(goldie_row)
-	box.add_child(UiKit.label(tr("UI_SLEEPING"), &"LabelSoft"))
+	_summary.add_child(goldie_row)
+	_sleeping = UiKit.label(tr("UI_SLEEPING"), &"LabelSoft")
+	_summary.add_child(_sleeping)
 
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override(&"h_separation", 10)
-	box.add_child(grid)
+	grid.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_summary.add_child(grid)
 	time_value = _stat_row(grid, tr("UI_TIME"))
 	kills_value = _stat_row(grid, tr("UI_KILLS"))
 	_tip = _tip_row()
@@ -219,6 +230,19 @@ func _stat_row(grid: GridContainer, title: String) -> Label:
 func _apply() -> void:
 	time_value.text = UiKit.format_time(float(_result.get("time_sec", 0.0)))
 	kills_value.text = str(int(_result.get("kills", 0)))
+	var endless: bool = _result.get("mode", &"endless" if _result.has("endless_wave") else &"story") == &"endless"
+	title_label.visible = not endless
+	_sleeping.visible = not endless
+	_summary.vertical = not endless
+	if endless and _record == null:
+		_record = EndlessRecordFolio.new()
+		var box := _summary.get_parent()
+		box.add_child(_record)
+		box.move_child(_record, 0)
+	if _record != null:
+		_record.visible = endless
+		if endless:
+			_record.present(_result)
 	var can_revive := bool(_result.get("can_revive", false))
 	revive_button.visible = can_revive
 	revive_hint.visible = can_revive

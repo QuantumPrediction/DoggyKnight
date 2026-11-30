@@ -65,7 +65,7 @@ extends Node
 ##     它發 closed 時收起並存檔。
 ##   - 無盡試煉:標題的 endless_pressed(GameState.mode = &"endless",通關後才有)→ start_endless():
 ##     EndlessWaves 一波接一波產生,每 5 波頭目、每 10 波抉擇事件;倒下(沒有復活)就結束,
-##     「再試一次」= 新的一輪無盡試煉。每清一波就更新 GameState.endless_best 並存檔。
+##     「再試一次」= 新的一輪無盡試煉。每清一波就把最佳波數存檔；本局入場前的紀錄留給 HUD 與結算比較。
 ##
 ## v2.6 三章(DEV_PLAN 4.13、第 19 節 BV3 至 BV6):
 ##   - chapters[N - 1] = 第 N 章(data/levels/chapter_<N>.tres)。每章是獨立的一輪(等級 1、沒有把戲;
@@ -878,7 +878,7 @@ func _on_level_finished(victory: bool) -> void:
 ##   mode(&"story" / &"endless")、snacks(零食總數)、snacks_earned(這一關得到的,含過關獎勵)、
 ##   snack_bonus(過關獎勵)、revive_cost、can_revive(失敗畫面顯示「用 N 個零食復活」)、
 ##   event_tone(這一關選了 "merlin" / "morgana";沒有事件時 "")、
-##   無盡試煉:endless_wave(清了幾波)、endless_best、endless_new_best
+##   無盡試煉:endless_wave(清了幾波)、endless_previous_best(入場紀錄)、endless_best、endless_new_best
 ##   (level_id = &"endless"、level_name = "LEVEL_ENDLESS"、level_index = -1、level_count = 0、
 ##   star_goals 是空的)。
 func _build_result(victory: bool) -> Dictionary:
@@ -968,6 +968,7 @@ func _build_endless_result() -> Dictionary:
 		"can_revive": _can_revive(cost),
 		"event_tone": String(level_events.last_choice.get("tone", "")),
 		"endless_wave": cleared,
+		"endless_previous_best": _endless_best_before,
 		"endless_best": GameState.endless_best,
 		"endless_new_best": cleared > _endless_best_before,
 		"chapter": 0,
