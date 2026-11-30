@@ -101,5 +101,37 @@
     ],
     "title_contrast_ratio": 9.9
   },
-  "physical_listeners": 0
+  "physical_listeners": 0,
+  "publication": {
+    "draft_pr": 40,
+    "tested_commit": "01bcce97ede95810df82a5e746a6cfb0686d2b9c",
+    "tested_tree": "bc8dc736c6ddb3283c7630cb650fec586050e335",
+    "web_version": 14,
+    "site_source": "616ee9fdba9ab34b7cfc2676695dd6d1dfff677a",
+    "deployment": "succeeded",
+    "browser": "Chromium",
+    "listening_room": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/music/#combat",
+    "selected_via": "normal button clicks",
+    "samples": [
+      {
+        "id": "straw_windup",
+        "duration_s": 0.212993,
+        "current_time_s": 0.212993,
+        "ended": true,
+        "audio_error": null,
+        "painted_pose_width": 192
+      },
+      {
+        "id": "bow_lock",
+        "duration_s": 0.230998,
+        "current_time_s": 0.230998,
+        "ended": true,
+        "audio_error": null,
+        "painted_pose_width": 192
+      }
+    ],
+    "public_file_check": "檔案檢查通過。引擎已編譯，六章遊戲資料完整。",
+    "normal_entry_in_this_cloud_browser": "這個瀏覽器缺少 WebGL2。請用支援 WebGL 2 的新版瀏覽器開啟連結。",
+    "physical_listening": false
+  }
 }

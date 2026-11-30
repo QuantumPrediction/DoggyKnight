@@ -8,6 +8,8 @@ Updated: 2026-11-30 (Hong Kong). Version: **0.9.1 development source**.
 
 Paired 1-4 cautious seed19 runs matched complete reports, all 15,989 observed ticks and attack traces. The candidate started 201 sweep and 33 bow sounds, with 31 ticks to the swing damage test and 23 to arrow launch for audible attacks that resolved. Marksman cleared 1-4 and later reached the simulation cap. Outrider still went down three times. Both cues’ strongest 50 ms clear the full-pressure field score folded to mono in the measured 300–4,000 Hz band. Their opening 50 ms can fall below the music. A hard exit 30 ms into a playing effect can list its WAV under either build. [Replay, mix measurements, tests and exit cases](validation/attack-sounds/README.md)
 
+[Draft #40](https://github.com/QuantumPrediction/DoggyKnight/pull/40) contains the tested implementation `01bcce97ede95810df82a5e746a6cfb0686d2b9c`, tree `bc8dc736c6ddb3283c7630cb650fec586050e335`. Public playtest v14 uses Site source `616ee9fdba9ab34b7cfc2676695dd6d1dfff677a`. Godot passed 1,059/1,059 and the browser tests passed 10/10. Both public WAVs played to their ends in Chromium. The public file check compiled the engine and verified the six-chapter data. This browser lacks WebGL 2 for normal gameplay. The native Linux capture used pointer input. [Checks and retained first-run failures](validation/attack-sounds/checks.json)
+
 Next, use the first unprompted round to capture the first missed or confused cue on a physical phone speaker and on headphones. The recorded Outrider tick window 11206–11265 contains seven starts in one second for a later repeat. Target-player and physical listening evidence are still at zero. Provisional quality remains 6–6.5/10.
 
 ## Six chapter scores and readable upgrade choices

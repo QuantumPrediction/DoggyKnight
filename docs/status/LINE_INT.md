@@ -2,6 +2,8 @@
 
 2026-11-30 香港。`codex/committed-attack-audio` 接續[草稿 #39](https://github.com/QuantumPrediction/DoggyKnight/pull/39) 的 `efc3d34896c022e86fe027367204874c75aa269e`。貼近角色的揮棒起手和箭線鎖定，各有一種原創短音。可在暫停選單點選動作重聽。首章 seed19 兩路共 15,989 個觀測幀與原版吻合，新錄得 201 次近戰、33 次弓兵聲音啟播。神射通過 1-4，後續到模擬時限。遊騎保留三次倒下。[網頁試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [聲音及動作](https://doggy-knight-playtest.quantumprediction.chatgpt.site/music/#combat) · [逐招、混音與畫面](../validation/attack-sounds/README.md)
 
+[草稿 #40](https://github.com/QuantumPrediction/DoggyKnight/pull/40) 的受測提交為 `01bcce97ede95810df82a5e746a6cfb0686d2b9c`，tree `bc8dc736c6ddb3283c7630cb650fec586050e335`。公開試玩 v14 的網站來源為 `616ee9fdba9ab34b7cfc2676695dd6d1dfff677a`。遊戲 1,059/1,059、網頁 10/10。Chromium 在公開頁將兩個短音播至結尾，亦通過引擎編譯與六章資料核對。此瀏覽器缺少 WebGL 2；暫停選單以 Linux 原生畫面及指標操作驗證。[測試、首輪失敗及公開結果](../validation/attack-sounds/checks.json)
+
 下輪在手機喇叭及耳機做首輪無提示觀察，記首次聽漏或混淆的音、反應和裝置。一秒七聲的遊騎 t11206–11265 留作之後重聽。配樂最密處的首 50 毫秒，木棒與弓聲都可能低於配樂。目標玩家與實際聆聽評審 0，暫評 6–6.5/10。
 
 ## 上輪　六章配樂與升級卡
