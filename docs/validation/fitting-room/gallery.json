@@ -1,0 +1,44 @@
+{
+  "knight": {
+    "before": {
+      "source": "fresh_native360_knight_epic_armor_max.png",
+      "source_sha256": "2a975a697c33da7a9b40ec055f08f0bcacb9cfa01e987b63d1f29063652218e8",
+      "webp_sha256": "6d25f050f013c37e012b3f721920837ae829e6669dde21c76c072f68844618e5",
+      "rgb_sha256": "520b305cd95fd5f0d6279ef12cf3a2ee84daf007f6c302a6ee20c6d93c399f86"
+    },
+    "after": {
+      "source": "fresh_native360_knight_epic_armor_max.png",
+      "source_sha256": "cd789f551edecbb436737709985519a3e117b4684c5b3089a0ffa866c642c1e2",
+      "webp_sha256": "d8c8b33d821b6bb82c2f90c03fe910e741d44eea17ca7511b1a7868b1b7bece0",
+      "rgb_sha256": "3e9dc07d15d35092a50576e4265b0af74fbfdfb917ab4191295690ce7c949bc7"
+    }
+  },
+  "mage": {
+    "before": {
+      "source": "fresh_native360_mage_epic_max.png",
+      "source_sha256": "6b215b3add3b358b556e09486eacbe33bd67914233124aaf1e007e1a7898f695",
+      "webp_sha256": "2504e262855a0dec5704faa812b70289a43f0201021c23a9e0880896b628b536",
+      "rgb_sha256": "87a7a645b33431676f2da606516198d00254af855c337c7a55ab4ebe39ec4d77"
+    },
+    "after": {
+      "source": "fresh_native360_mage_epic_max.png",
+      "source_sha256": "dc4f043bcb9ad50e6c825bf81c8f258d2ac6c42246b753c1af668e6fd81bff68",
+      "webp_sha256": "414d7182b5b6acfdb84709a06c49db1add676a647531ebb47ff1e0257a006e11",
+      "rgb_sha256": "3df8d6f76f47623889f2171c0f4daff9b1c413ec5ce9eb9de7328ba478a68a64"
+    }
+  },
+  "archer": {
+    "before": {
+      "source": "fresh_native360_archer_epic_armor_max.png",
+      "source_sha256": "cea2dfff077fc0efee562868c3386781698dd1cbba413bc34a602be640033235",
+      "webp_sha256": "82866dc31b7584bb20ec1025118bf3c8a81272d7c9ececa393c35b43a4afda35",
+      "rgb_sha256": "7300c11990bf13fbe3e048243bf5036e3a30ff24e78f429ccb80cad9faada820"
+    },
+    "after": {
+      "source": "fresh_native360_archer_epic_armor_max.png",
+      "source_sha256": "f4e20334cb8e914762b41a75adc7335a1682ca1e36de5663c9b135ccc4c3b1c0",
+      "webp_sha256": "46a3884ee1eb8e2a05300090bfd2f8cdabe91933c2a66201c11149bd8741b34e",
+      "rgb_sha256": "c126a8f57f79c48948806e43131a8383b5e19d21d701e3b06e948cf42f8f3dc1"
+    }
+  }
+}

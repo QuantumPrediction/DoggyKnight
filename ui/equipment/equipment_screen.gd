@@ -9,6 +9,8 @@ var selected: String = "training_sword"
 var _root: VBoxContainer
 var _classes: HBoxContainer
 var _tabs: HBoxContainer
+var _banner_title: Label
+var _banner_meta: Label
 var _wallet: HBoxContainer
 var _list: VBoxContainer
 var _details: VBoxContainer
@@ -64,11 +66,16 @@ func _ready() -> void:
 	painting.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	painting.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	banner.add_child(painting)
-	var title := _label("軍械工坊", 17, GOLD)
-	title.add_theme_font_override("font", TITLE_FONT)
-	title.position = Vector2(5, 5)
-	title.size = Vector2(94, 23)
-	banner.add_child(title)
+	_banner_title = _label("軍械工坊", 17, GOLD)
+	_banner_title.add_theme_font_override("font", TITLE_FONT)
+	_banner_title.position = Vector2(5, 5)
+	_banner_title.size = Vector2(98, 24)
+	banner.add_child(_banner_title)
+	_banner_meta = _label("", 7, CREAM)
+	_banner_meta.position = Vector2(5, 21)
+	_banner_meta.size = Vector2(94, 12)
+	_banner_meta.add_theme_constant_override("outline_size", 2)
+	banner.add_child(_banner_meta)
 	_wallet = HBoxContainer.new()
 	_wallet.add_theme_constant_override("separation", 4)
 	_root.add_child(_wallet)
@@ -455,46 +462,86 @@ func _item_card(entry: Dictionary, profile: Dictionary) -> Button:
 	box.add_child(type_label)
 	return button
 
+func _set_banner(entry: Dictionary = {}) -> void:
+	_banner_meta.visible = not entry.is_empty()
+	if entry.is_empty():
+		_banner_title.text = "軍械工坊"
+		_banner_title.add_theme_font_size_override("font_size", 17)
+		_banner_title.position.y = 5
+	else:
+		_banner_title.text = entry.name
+		_banner_title.add_theme_font_size_override("font_size", 13)
+		_banner_title.position.y = 1
+		_banner_meta.text = ("普通" if entry.quality == "common" else "史詩") + _piece_type(entry) + " · " + SET_NAMES[entry.group]
+
 func _fitting_room(entry: Dictionary, profile: Dictionary) -> void:
-	var owned := maxi(1, int(profile.owned.get(entry.id, 0)))
+	var owned := int(profile.owned.get(entry.id, 0))
 	var maximum := EquipmentInventory.cap(entry)
-	if owned == maximum and _fitting_mode == "max":
-		_fitting_mode = "try"
-	var display := _dressing_case(_details)
-	var copy := AtelierArt.caption(display)
-	_case_text(copy, "%s%s · %s" % ["普通" if entry.quality == "common" else "史詩", _piece_type(entry), SET_NAMES[entry.group]], 7, GOLD)
-	_case_text(copy, entry.name, 11, CREAM, true)
-	_case_text(copy, "", 7, CREAM).name = "ViewLabel"
+	_set_banner(entry)
+	var display := AtelierArt.fitting_gallery()
+	_details.add_child(display)
+	(display.get_node("EquippedHero") as WornGearPreview).set_appearance(StringName(hero), profile)
+	var captions := HBoxContainer.new()
+	captions.name = "FittingCaptions"
+	captions.add_theme_constant_override("separation", 0)
+	_details.add_child(captions)
+	var equipped: String = profile.loadouts.get(hero, {}).get(_preview_slot, "")
+	for side in ["Equipped", "Preview"]:
+		var caption := _label("", 8, CREAM if side == "Equipped" else GOLD)
+		caption.name = side
+		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		captions.add_child(caption)
+		if side == "Equipped":
+			caption.text = "身上 · Lv.%d" % int(profile.owned[equipped]) if equipped != "" else "身上 · 初始配裝"
+			caption.accessibility_name = caption.text + " " + str(EquipmentInventory.item(equipped).get("name", ""))
 	var row := HBoxContainer.new()
 	row.name = "FittingOptions"
 	row.add_theme_constant_override("separation", 2)
 	_details.add_child(row)
-	var modes := {"current": "目前配裝", "try": "試穿 Lv.%d" % owned}
+	var modes := {"try": ("持有 Lv.%d" % owned if owned > 0 else "買入 Lv.1")}
+	if owned > 0 and owned + 1 < maximum:
+		modes["next"] = "下一鍛 Lv.%d" % (owned + 1)
 	if owned < maximum:
-		modes["max"] = "滿級 Lv.%d" % maximum
+		modes["max"] = "滿鍛 Lv.%d" % maximum
+	if not modes.has(_fitting_mode):
+		_fitting_mode = "try"
 	for mode: String in modes:
 		var button := _button(modes[mode], _choose_fitting.bind(mode))
 		button.name = StringName(mode)
+		button.toggle_mode = true
+		button.accessibility_name = "試穿" + modes[mode]
 		row.add_child(button)
+	var stats := VBoxContainer.new()
+	stats.name = "FittingStats"
+	stats.add_theme_constant_override("separation", 1)
+	_details.add_child(stats)
 	_choose_fitting(_fitting_mode)
 
 func _choose_fitting(mode: String) -> void:
 	_fitting_mode = mode
-	var room := _details.get_node("FittingRoom")
 	var profile := GameState.equipment
-	var max_level := EquipmentInventory.cap(EquipmentInventory.item(selected))
-	var level := max_level if mode == "max" else maxi(1, int(profile.owned.get(selected, 0)))
-	var projected := profile if mode == "current" else EquipmentPreview.candidate(profile, hero, selected, _preview_slot, level)
-	(room.get_node("Hero") as WornGearPreview).set_appearance(StringName(hero), projected)
-	var view_label := room.find_child("ViewLabel", true, false) as Label
-	var state := "目前配裝" if mode == "current" else "試穿 Lv.%d / %d" % [level, max_level]
-	view_label.text = HERO_NAMES[hero] + " · " + state
+	var level := maxi(1, int(profile.owned.get(selected, 0)))
+	if mode == "max":
+		level = EquipmentInventory.cap(EquipmentInventory.item(selected))
+	elif mode == "next":
+		level += 1
+	var projected := EquipmentPreview.candidate(profile, hero, selected, _preview_slot, level)
+	(_details.get_node("FittingRoom/Hero") as WornGearPreview).set_appearance(StringName(hero), projected)
+	(_details.get_node("FittingCaptions/Preview") as Label).text = "試穿 · Lv.%d" % level
 	for button: Button in _details.get_node("FittingOptions").get_children():
+		button.set_pressed_no_signal(button.name == mode)
 		_skin(button, button.name == mode)
+	var stats := _details.get_node("FittingStats") as VBoxContainer
+	_clear(stats)
+	_comparison_rows(EquipmentPreview.compare_loadouts(profile, projected, hero), stats)
+	var effect := EquipmentInventory.effect_text(EquipmentInventory.item(selected), level)
+	if not effect.is_empty():
+		stats.add_child(_label("試穿本件 · " + effect, 8, CREAM))
 
 func _details_refresh() -> void:
 	_clear(_details)
 	_clear(_actions)
+	_set_banner()
 	_actions.visible = _showing_details
 	_classes.visible = not _showing_details
 	_tabs.visible = not _showing_details
@@ -532,19 +579,21 @@ func _details_refresh() -> void:
 			slots.add_child(choose)
 	var can_forge := level > 0 and level < EquipmentInventory.cap(entry)
 	var equipped: bool = profile.loadouts.get(hero, {}).get(_preview_slot, "") == selected
-	var upgrading := can_forge and equipped
-	_details.add_child(_label("鍛造 Lv.%d → %d" % [level, level + 1] if upgrading else "換入%s · 與目前配裝比較" % SLOT_NAMES[_preview_slot], 9, GOLD))
-	var comparison := EquipmentPreview.compare(profile, hero, selected, _preview_slot, upgrading)
-	_comparison_rows(comparison)
-	if can_forge and not equipped:
-		_details.add_child(_label("鍛造後（假設裝在此欄）", 9, GOLD))
-		_comparison_rows(EquipmentPreview.compare(profile, hero, selected, _preview_slot, true))
+	if entry.slot == "treasure":
+		var upgrading := can_forge and equipped
+		_details.add_child(_label("鍛造 Lv.%d → %d" % [level, level + 1] if upgrading else "換入%s · 與目前配裝比較" % SLOT_NAMES[_preview_slot], 9, GOLD))
+		var comparison := EquipmentPreview.compare(profile, hero, selected, _preview_slot, upgrading)
+		_comparison_rows(comparison)
+		if can_forge and not equipped:
+			_details.add_child(_label("鍛造後（假設裝在此欄）", 9, GOLD))
+			_comparison_rows(EquipmentPreview.compare(profile, hero, selected, _preview_slot, true))
 	_details.add_child(_label(entry.desc, 8))
-	var effects := EquipmentInventory.effect_text(entry, maxi(1, level))
-	if not effects.is_empty():
-		_details.add_child(_label(effects, 8, CREAM))
-		if can_forge:
-			_details.add_child(_label("下一級：" + EquipmentInventory.effect_text(entry, level + 1), 8, GREEN))
+	if entry.slot == "treasure":
+		var effects := EquipmentInventory.effect_text(entry, maxi(1, level))
+		if not effects.is_empty():
+			_details.add_child(_label(effects, 8, CREAM))
+			if can_forge:
+				_details.add_child(_label("下一級：" + EquipmentInventory.effect_text(entry, level + 1), 8, GREEN))
 	_details.add_child(_label("出發屬性含永久訓練及套裝；不含當局把戲、暴擊及觸發加成。數值沿用實際取整規則。", 7, MUTED))
 	if not _confirm.is_empty():
 		_actions.add_child(_label(str(_confirm.message), 9, GOLD))
@@ -564,7 +613,7 @@ func _details_refresh() -> void:
 			button.disabled = not unlocked or not affordable
 			buy.add_child(button)
 		var note := _purchase_note(entry, profile) if unlocked else "第 %d 章開放" % int(entry.chapter)
-		_actions.add_child(_label(note, 7, MUTED))
+		_actions.add_child(_label(note + (" · 取得 Lv.1" if unlocked else ""), 7, MUTED))
 	else:
 		if can_forge:
 			var cost := EquipmentInventory.upgrade_cost(entry, level)
@@ -575,9 +624,12 @@ func _details_refresh() -> void:
 				_actions.add_child(_label("還差 %d 金幣 / %d 星鐵" % [maxi(0, int(cost.coins) - int(profile.coins)), maxi(0, int(cost.shards) - int(profile.shards))], 7, MUTED))
 		else:
 			_actions.add_child(_label("鍛造已完成 · 最高 Lv.%d" % EquipmentInventory.cap(entry), 8, GOLD))
-		_actions.add_child(_button(("卸下" if equipped else "裝備至") + SLOT_NAMES[_preview_slot], _execute.bind("unequip" if equipped else "equip", _preview_slot, "coins")))
+		var loadout_actions := HBoxContainer.new()
+		loadout_actions.add_theme_constant_override("separation", 3)
+		_actions.add_child(loadout_actions)
+		loadout_actions.add_child(_button(("卸下" if equipped else "裝備至") + SLOT_NAMES[_preview_slot], _execute.bind("unequip" if equipped else "equip", _preview_slot, "coins")))
 		if element != "":
-			_actions.add_child(_button("元素刻印 · 免費改配", _open_elements))
+			loadout_actions.add_child(_button("元素刻印 · 免費改配", _open_elements))
 
 func _purchase_note(entry: Dictionary, profile: Dictionary) -> String:
 	var coins := maxi(0, int(entry.coins) - int(profile.coins))
@@ -690,7 +742,9 @@ func _stat_text(key: String, value: float) -> String:
 		"damage_taken_mult", "exp_mult": return "%.1f%%" % (value * 100)
 		_: return "%.1f" % value
 
-func _comparison_rows(comparison: Dictionary) -> void:
+func _comparison_rows(comparison: Dictionary, parent: VBoxContainer = null) -> void:
+	if parent == null:
+		parent = _details
 	if comparison.is_empty():
 		return
 	var before: StatBlock = comparison.before
@@ -703,9 +757,9 @@ func _comparison_rows(comparison: Dictionary) -> void:
 			continue
 		changed += 1
 		var better := value < old if key in ["attack_interval", "damage_taken_mult"] else value > old
-		_details.add_child(_label("%s  %s → %s" % [STAT_NAMES[key], _stat_text(key, old), _stat_text(key, value)], 8, GREEN if better else RED))
+		parent.add_child(_label("%s  %s → %s" % [STAT_NAMES[key], _stat_text(key, old), _stat_text(key, value)], 8, GREEN if better else RED))
 	if changed == 0:
-		_details.add_child(_label("基礎屬性相同；請比較下方特效。", 8, MUTED))
+		parent.add_child(_label("基礎屬性相同", 8, MUTED))
 	var old_effects: Dictionary = comparison.before_bonuses.effects
 	var new_effects: Dictionary = comparison.after_bonuses.effects
 	var effect_keys: Array = old_effects.keys()
@@ -719,25 +773,25 @@ func _comparison_rows(comparison: Dictionary) -> void:
 			continue
 		var before_text := EquipmentInventory.effect_text({"effects": {key: old}}, 1)
 		var after_text := EquipmentInventory.effect_text({"effects": {key: value}}, 1)
-		_details.add_child(_label(before_text + " → " + after_text, 8, GREEN if value > old else RED))
+		parent.add_child(_label(before_text + " → " + after_text, 8, GREEN if value > old else RED))
 	var previous: Dictionary = comparison.before_bonuses.sets
 	var next: Dictionary = comparison.after_bonuses.sets
 	var old_element: String = comparison.before_bonuses.resonance
 	var next_element: String = comparison.after_bonuses.resonance
 	if old_element != next_element:
 		if old_element != "":
-			_details.add_child(_label("失去 " + str(EquipmentInventory.RULES.elements[old_element].title) + " 共鳴", 8, RED))
+			parent.add_child(_label("失去 " + str(EquipmentInventory.RULES.elements[old_element].title) + " 共鳴", 8, RED))
 		if next_element != "":
-			_details.add_child(_label("啟動 " + str(EquipmentInventory.RULES.elements[next_element].title) + " 共鳴", 8, GREEN))
+			parent.add_child(_label("啟動 " + str(EquipmentInventory.RULES.elements[next_element].title) + " 共鳴", 8, GREEN))
 	elif next_element != "":
-		_details.add_child(_label(str(EquipmentInventory.RULES.elements[next_element].title) + " · 共鳴維持", 7, ElementArt.color(next_element)))
+		parent.add_child(_label(str(EquipmentInventory.RULES.elements[next_element].title) + " · 共鳴維持", 7, ElementArt.color(next_element)))
 	for group: String in SET_NAMES:
 		var old_active := int(previous.get(group, 0)) >= 2
 		var active := int(next.get(group, 0)) >= 2
 		if old_active != active:
-			_details.add_child(_label("%s%s：%s" % ["啟動 " if active else "失去 ", SET_NAMES[group], SET_EFFECTS[group]], 8, GREEN if active else RED))
+			parent.add_child(_label("%s%s：%s" % ["啟動 " if active else "失去 ", SET_NAMES[group], SET_EFFECTS[group]], 8, GREEN if active else RED))
 		elif int(next.get(group, 0)) > 0:
-			_details.add_child(_label("%s %d/2 · %s" % [SET_NAMES[group], mini(2, int(next[group])), SET_EFFECTS[group] if active else "再一件啟動"], 7, GOLD if active else MUTED))
+			parent.add_child(_label("%s %d/2 · %s" % [SET_NAMES[group], mini(2, int(next[group])), SET_EFFECTS[group] if active else "再一件啟動"], 7, GOLD if active else MUTED))
 
 func _ask(action: String, slot: String, currency: String) -> void:
 	var entry := EquipmentInventory.item(selected)
@@ -770,6 +824,7 @@ func _execute(action: String, slot: String, currency: String, id: String = "", c
 	refresh()
 
 func _help() -> void:
+	_set_banner()
 	_choosing_element = false
 	_showing_details = true
 	_confirm.clear()
@@ -799,6 +854,9 @@ func show_item(id: String) -> void:
 	for slot: String in EquipmentInventory.SLOTS:
 		if GameState.equipment.loadouts.get(hero, {}).get(slot, "") == id:
 			_preview_slot = slot
+	var owned := int(GameState.equipment.owned.get(id, 0))
+	if entry.slot != "treasure" and GameState.equipment.loadouts.get(hero, {}).get(_preview_slot, "") == id and owned < EquipmentInventory.cap(entry):
+		_fitting_mode = "max" if owned + 1 == EquipmentInventory.cap(entry) else "next"
 	_confirm.clear()
 	_showing_details = true
 	_list.hide()

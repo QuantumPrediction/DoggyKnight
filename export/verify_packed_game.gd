@@ -107,6 +107,11 @@ func _check() -> void:
 			push_error("Missing class or workshop artwork: " + asset)
 			quit(1)
 			return
+	var alcoves := load("res://assets/illustrated/equipment/fitting_gallery.webp") as Texture2D
+	if alcoves == null or alcoves.get_size() != Vector2(720, 320):
+		push_error("Missing twin fitting gallery")
+		quit(1)
+		return
 	for technique: String in ["arc_rune", "starfall", "gale_disc"]:
 		var card: Resource = load("res://data/tricks/%s.tres" % technique)
 		if card == null or card.icon == null or card.max_level != 3:

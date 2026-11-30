@@ -1,4 +1,14 @@
-# 整合進度　三職必殺技
+# 整合進度　軍械工坊雙人試穿
+
+從[草稿 #41](https://github.com/QuantumPrediction/DoggyKnight/pull/41) 的 `91095ce46c1471708d05c50d061ae2bf71da1765` 接續。工坊左邊穿身上裝備、右邊試穿買入／持有／下一鍛／滿鍛等級。數值及特效跟隨實際試穿版本。首輪 360×640 的三職已持有史詩狀態都有裁切，已改用短橫額及並排操作。兩個尺寸共 60 對原生畫面、78 個雙人展示均完整；指定等級數值錯置由 46 次降至 0 次。預覽滿鍛後買入只得 Lv.1。[網頁試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [三職實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/armory/) · [紀錄及重跑](../validation/fitting-room/README.md)
+
+[草稿 #42](https://github.com/QuantumPrediction/DoggyKnight/pull/42) 的實作提交 `3954870f8103a083d454ee0f02b5bfde9f3bb0c7`，完整 tree `df02cc2a29a9bb602085576b6de2c3cbbb98b03b`。公開試玩 v16 網站來源 `7c6fc590993fa2d3a137f34d21383b4c403cb23d`。公開 Chromium 實點三職新舊版本，六張照片均解碼；引擎編譯及六章檔案指紋通過。該環境缺少 WebGL 2。
+
+全套遊戲 1,063/1,063、裝備專項 57/57、網頁 12/12。封包另核對六章 36 關與 24 層音樂。遊戲全套離場仍報資源及 RID 警告。[建置指紋](../validation/fitting-room/checks.json)
+
+下輪先將無盡模式已有的本輪波數、最佳成績及破紀錄狀態接到倒下頁。之後依序處理營地同伴按鈕與選章地標。真人試玩、Windows／手機／手把及聆聽驗收仍待進行，暫評 6–6.5/10。[十四個正式場景及動態介面盤點](../validation/fitting-room/surfaces.md)
+
+## 上輪　三職必殺技
 
 2026-11-30 香港。以[草稿 #40](https://github.com/QuantumPrediction/DoggyKnight/pull/40) 的 `085e6ba4cce580be125ef2688136fce91559d957` 為對照，完成騎士金弧、法師落星、弓手五箭的正式演出。就緒按鈕各有職業紋章，完整招式名在戰場上方展開，連擊出現時仍留在原位。[網頁試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [三職原速實錄](https://doggy-knight-playtest.quantumprediction.chatgpt.site/ultimates/)
 
