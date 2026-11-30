@@ -18,7 +18,7 @@ extends Resource
 ## 自動轉向:站在圓桌中心右邊的人朝左、左邊的人朝右(大家都看著營火與圓桌)。
 @export var auto_face: bool = true
 ## 點他時隨機說的話(翻譯鍵)。一輪說完才重複,不會連續兩次說同一句。空白 = 只做動作、不說話。
-@export var lines: PackedStringArray = []
+@export var lines: Array[StringName] = []
 ## 被點時的音效與音高(例如高文用低音的 bark)。
 @export var sfx: StringName = &""
 @export var sfx_pitch: float = 1.0

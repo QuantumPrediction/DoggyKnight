@@ -1,0 +1,146 @@
+{
+  "control 360-c1-1-open": {
+    "file": "frames/control-360-c1-1-open.webp",
+    "pixels": [
+      360,
+      640
+    ],
+    "png_sha256": "41b6de57162c39a42f7b461c48c7cb84fbf3ebd7c405bf2c0dc83f344952feac",
+    "webp_sha256": "a8b277a817a4ea97d741ee4e8cefc6630a069816349b5a67ec88fd9665e3c776"
+  },
+  "control 360-c4-1-open": {
+    "file": "frames/before.webp",
+    "pixels": [
+      360,
+      640
+    ],
+    "png_sha256": "f638c619b01e77f944d33707b1f3641ba1c2f5b6f98f485aadb4f53eab142771",
+    "webp_sha256": "a005024f25e436bf255f088609ce31b20c468cf364dc5015445dc2b62c15a582"
+  },
+  "control 360-c6-2-open": {
+    "file": "frames/control-360-c6-2-open.webp",
+    "pixels": [
+      360,
+      640
+    ],
+    "png_sha256": "4420fc61cfb88f869a21671075990d089acf7b4ef40f5dc0e48e3cf901bab727",
+    "webp_sha256": "d24e2b3430fee81c47c99353ccb21e8f295a7737224c5c7cd6194a138a04fc4b"
+  },
+  "control 390-c1-1-open": {
+    "file": "frames/control-390-c1-1-open.webp",
+    "pixels": [
+      390,
+      844
+    ],
+    "png_sha256": "6903e7bdcdb0432a3622c22679a80552e5eff5f8b09ef8fd5488f5188156ec5c",
+    "webp_sha256": "f84a968e09e65b7c1ff20e1c7a90ef2e8f26824e7ba5bbc32adffcaab2b3ccd1"
+  },
+  "control 390-c4-1-open": {
+    "file": "frames/control-390-c4-1-open.webp",
+    "pixels": [
+      390,
+      844
+    ],
+    "png_sha256": "c409336d82e8d768062bd1ffb085625c926a860929e64abf54b6e3800625738d",
+    "webp_sha256": "d9bc6a342f0f0a0a2d7efb627936fad90f48b2dc4a1169efda743574ebf4067a"
+  },
+  "control 390-c6-2-open": {
+    "file": "frames/control-390-c6-2-open.webp",
+    "pixels": [
+      390,
+      844
+    ],
+    "png_sha256": "4e460a7fa1d7a0e88cf2ddf0a6059037bff6ff8db89abf510e480b81abfbb407",
+    "webp_sha256": "661f579ff9a787b45a717a95afbb52f1b1a88e3f19cb39148ae4f3305d45c4f1"
+  },
+  "candidate 360-c1-1-open": {
+    "file": "frames/merlin.webp",
+    "pixels": [
+      360,
+      640
+    ],
+    "png_sha256": "a9e0eb6989864af6e30a57e5022ea389ec21bfe42466bf227aae68ff61a97f3d",
+    "webp_sha256": "c74ac1d71ceaad29a1d4030d7071f558d5093267b522df9ffa5d2befffd0850a"
+  },
+  "candidate 360-c4-1-open": {
+    "file": "frames/company.webp",
+    "pixels": [
+      360,
+      640
+    ],
+    "png_sha256": "f557e6cd572dd0fad598a26f15b03727336f94a7c6ff3caf3c71d579154dc75c",
+    "webp_sha256": "128e1e203de24e6cc1620e4bd67ee7b521505a669f0053422c13b0cb0afa0a9a"
+  },
+  "candidate 360-c4-1-tristan": {
+    "file": "frames/tristan.webp",
+    "pixels": [
+      360,
+      640
+    ],
+    "png_sha256": "0efb5bb9d617d9e893353c8e1bd5060d0f4d7fde30edae834b1becd330820943",
+    "webp_sha256": "990d7dc8b02e928e7b5cada5b7602de73f19a737e457199bc001e7648d2e90a9"
+  },
+  "candidate 360-c6-2-morgana": {
+    "file": "frames/morgana.webp",
+    "pixels": [
+      360,
+      640
+    ],
+    "png_sha256": "43a3078a7d44187677d6fc879a29ee49f2b7157ca9471a9c518cccd1fc556a99",
+    "webp_sha256": "4622ea0b65a8c3c205f21ea18adfde5617cea035ead9ca049dd87ed94b4c8293"
+  },
+  "candidate 360-c6-2-open": {
+    "file": "frames/round-table.webp",
+    "pixels": [
+      360,
+      640
+    ],
+    "png_sha256": "a18e1994e82c89d84e7674308a60fc6c023a9902a422275355768d3ed13e5caf",
+    "webp_sha256": "ed2fdd238c30e279fda56b30e3a0f23a94eff9936329986a815367aa4c7ff7e4"
+  },
+  "candidate 390-c1-1-open": {
+    "file": "frames/candidate-390-c1-1-open.webp",
+    "pixels": [
+      390,
+      844
+    ],
+    "png_sha256": "5579aa08658d3e35f3903d95476ed7eaf6cf76d246d416003da0fce3899be98b",
+    "webp_sha256": "0ff0a425159a4344547cd903799509648321d877dfba27af421ed35e843e63f6"
+  },
+  "candidate 390-c4-1-open": {
+    "file": "frames/candidate-390-c4-1-open.webp",
+    "pixels": [
+      390,
+      844
+    ],
+    "png_sha256": "859fb51d9544965270282870dfaa08207b316d110cf83489baeeee55bce900b0",
+    "webp_sha256": "2ff2d1d99445de4aff54fa17fade31d3ba8b80c936b2c1f3f6a7060e4266f966"
+  },
+  "candidate 390-c4-1-tristan": {
+    "file": "frames/candidate-390-c4-1-tristan.webp",
+    "pixels": [
+      390,
+      844
+    ],
+    "png_sha256": "a6e846436c16ea665ddfa0cf93262b34ef74051d6ce2f1f87329999e32631737",
+    "webp_sha256": "0c548f0833038c8ef244650fe676d6769d8610acefd32c8709cc04f9a43cb22e"
+  },
+  "candidate 390-c6-2-morgana": {
+    "file": "frames/candidate-390-c6-2-morgana.webp",
+    "pixels": [
+      390,
+      844
+    ],
+    "png_sha256": "b64623c66594aa32821b978fa9d3f52a19ea302f06ec77c63c0b93594be96733",
+    "webp_sha256": "d6e539abbef484c097dc0050905230c30d6ea27af9e197b4555eb5b790c977e0"
+  },
+  "candidate 390-c6-2-open": {
+    "file": "frames/candidate-390-c6-2-open.webp",
+    "pixels": [
+      390,
+      844
+    ],
+    "png_sha256": "c4a3834dadd45902e9908ba42b979bd2ba7cb8411c6c9901c91e415aeec6bcd8",
+    "webp_sha256": "f2f21139f8a3f8ab9b4df7819f3a291e52042af33c553d4abd8b1c7b8ea4051e"
+  }
+}

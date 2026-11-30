@@ -1750,6 +1750,10 @@ func _has_unbanked_level() -> bool:
 func _open_equipment() -> void:
 	if state not in [State.TITLE, State.CAMP] or _equipment_screen != null or _switching or _story_playing:
 		return
+	if _camp is Camp:
+		if not _camp.is_menu_visible():
+			return
+		_camp.set_armory_open(true)
 	_equipment_screen = EquipmentScreen.new()
 	_equipment_screen.commit = _equipment_transaction
 	_equipment_screen.closed.connect(_close_equipment)
@@ -1774,6 +1778,8 @@ func _close_equipment() -> void:
 	if _equipment_screen != null:
 		_equipment_screen.queue_free()
 		_equipment_screen = null
+		if _camp is Camp and not _camp.is_queued_for_deletion():
+			_camp.set_armory_open(false)
 
 
 func _show_guard_lesson(replay: bool) -> void:

@@ -107,6 +107,45 @@ func _check() -> void:
 			push_error("Missing class or workshop artwork: " + asset)
 			quit(1)
 			return
+	var portraits := load("res://assets/illustrated/camp/fireside_portraits.webp") as Texture2D
+	var visit := load("res://game/camp/fireside_visit.tscn") as PackedScene
+	if portraits == null or portraits.get_size() != Vector2(768, 384) or visit == null:
+		push_error("Missing fireside visit or camp portraits")
+		quit(1)
+		return
+	var visit_scene := visit.instantiate()
+	root.add_child(visit_scene)
+	var book := visit_scene.find_child("CampCompany", true, false)
+	if book == null or PackedStringArray(book.get("members")) != PackedStringArray(["merlin", "bulldog", "tristan"]):
+		push_error("Packed camp visit cannot reach its real cast")
+		quit(1)
+		return
+	var camp = visit_scene.get_node("Camp")
+	var greetings := {
+		"tristan": ["CAMP_TRISTAN_01", "CAMP_TRISTAN_02", "CAMP_TRISTAN_03", "CAMP_TRISTAN_04"],
+		"gawain": ["CAMP_GAWAIN_01", "CAMP_GAWAIN_02", "CAMP_GAWAIN_03", "CAMP_GAWAIN_04"],
+		"morgana": [],
+		"lady_lake": ["CAMP_LADY_01", "CAMP_LADY_02", "CAMP_LADY_04"],
+	}
+	for friend in camp.config.friends:
+		if not greetings.has(friend.id) or PackedStringArray(friend.lines) != PackedStringArray(greetings[friend.id]):
+			push_error("Packed camp dialogue differs for " + String(friend.id))
+			quit(1)
+			return
+		greetings.erase(friend.id)
+	if not greetings.is_empty():
+		push_error("Packed camp cast incomplete")
+		quit(1)
+		return
+	var replies: Array[String] = []
+	camp.friend_spoke.connect(func(_id: StringName, line: String): replies.append(line))
+	book.find_child("tristan", true, false).pressed.emit()
+	var words := book.find_child("Words", true, false) as Label
+	if replies.size() != 1 or replies[0].is_empty() or words.text != tr(replies[0]):
+		push_error("The exported harpist animates without a matching caption")
+		quit(1)
+		return
+	visit_scene.free()
 	var folio := load("res://assets/illustrated/endless/trial_folio.webp") as Texture2D
 	if folio == null or folio.get_size() != Vector2(600, 270) or tr("UI_TRIAL_IMPROVED_RECORD") % 2 != "突破紀錄 · 多 2 波":
 		push_error("Missing endless trial artwork or localized record comparison")

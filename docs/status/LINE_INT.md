@@ -1,4 +1,14 @@
-# 整合進度　無盡試煉戰績
+# 整合進度　營火同伴
+
+2026-12-01 香港。從[草稿 #43](https://github.com/QuantumPrediction/DoggyKnight/pull/43) 的 `88bc2b8a75dc13d3be4d4138b2be17917cf31a62` 接續。六章十二個營地的「同伴」已接到場景內的人物。名冊有七位的原創肖像，崔斯坦彈琴，摩根娜施法；台詞及冷卻沿用場內人物。第四章的獨立短訪可直接玩，離開後可以開始一般冒險。[營地短訪](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=camp) · [遊戲實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/camp/)
+
+首個準備發佈的 PCK 漏掉三位訪客共十一句台詞。改用具名翻譯鍵陣列後，最終匯出檔核對全部十一句，手動操作也能連續讀到崔斯坦兩句不同回應。兩個直向尺寸共 24 對營地，控制及出貨檔的 78 次人物與台詞、動作均相同。完整 Godot 1,070/1,070、營地 64/64、網頁 14/14。中間版一次 SIGSEGV 及離場警告已留存，全解析度 GPT Image 原稿的 GitHub 上傳被拒，原稿留在本地。[驗證、未通過的候選與原始堆疊](../validation/camp-company/README.md)
+
+下一輪先處理章名。全解鎖後選第一至五章，標題副標仍寫第六章，圖鑑 36 頁中有 24 頁章名與主線不一致。另保留三種小遊戲結算的按鍵及滿狀態獎勵文字。目標玩家 0 人，實體手機、手把、Windows、聆聽、長局及市場證據仍缺，整體暫評 6–6.5/10。[逐頁核對](../validation/camp-company/chapter-audit.json)
+
+[草稿 #44](https://github.com/QuantumPrediction/DoggyKnight/pull/44) 的受測提交為 `9281c09111da5f41acf398286ee82211656fe4cb`，tree `c1d1a43a1e730799a0015e6bf4218246119640f9`。公開試玩 v18 的網站來源為 `273e6a9ec7522b2422108721b5fce024ac8dfea1`。營地頁四張 360×640 圖片均已解碼，公開引擎編譯及六章資料校驗通過；此 Chromium 缺 WebGL 2，已實際點按「看營地實拍」回到相簿。
+
+## 上輪　無盡試煉戰績
 
 2026-12-01 香港。`codex/endless-trial-record` 以[草稿 #42](https://github.com/QuantumPrediction/DoggyKnight/pull/42) 的 `507518dbe882a26c7ca6af5123e5b2d363226c81` 為起點。試煉倒下時，金毛徽章旁顯示本輪已清波數、個人最佳及距離。先前最佳 41 波時，本局 43 波即顯示突破 2 波；復活再清一波顯示突破 3 波。[試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [戰績實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/trials/) · [測試條件](../validation/endless-record/README.md)
 

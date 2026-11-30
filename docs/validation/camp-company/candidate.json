@@ -1,0 +1,847 @@
+{
+  "cases": [
+    {
+      "chapter": 1,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "merlin"
+      ],
+      "reactions": {
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_03",
+          "motion": "cast"
+        }
+      },
+      "stop": 1
+    },
+    {
+      "chapter": 1,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "merlin",
+        "bulldog"
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_05",
+          "motion": "cast"
+        }
+      },
+      "stop": 2
+    },
+    {
+      "chapter": 2,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "merlin",
+        "bulldog",
+        "lancelot"
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_04",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_06",
+          "motion": "cast"
+        }
+      },
+      "stop": 1
+    },
+    {
+      "chapter": 2,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "merlin",
+        "bulldog",
+        "lancelot"
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_04",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_05",
+          "motion": "cast"
+        }
+      },
+      "stop": 2
+    },
+    {
+      "chapter": 3,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "lady_lake",
+        "bulldog",
+        "lancelot"
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "lady_lake": {
+          "actor": "lady_lake",
+          "line": "CAMP_LADY_01",
+          "motion": "cast"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_02",
+          "motion": "lance"
+        }
+      },
+      "stop": 1
+    },
+    {
+      "chapter": 3,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "lady_lake",
+        "bulldog",
+        "lancelot"
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "lady_lake": {
+          "actor": "lady_lake",
+          "line": "CAMP_LADY_03",
+          "motion": "cast"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_01",
+          "motion": "lance"
+        }
+      },
+      "stop": 2
+    },
+    {
+      "chapter": 4,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "merlin",
+        "bulldog",
+        "tristan"
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_02",
+          "motion": "cast"
+        },
+        "tristan": {
+          "actor": "tristan",
+          "line": "CAMP_TRISTAN_01",
+          "motion": "play"
+        }
+      },
+      "stop": 1
+    },
+    {
+      "chapter": 4,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "merlin",
+        "bulldog",
+        "tristan"
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_02",
+          "motion": "cast"
+        },
+        "tristan": {
+          "actor": "tristan",
+          "line": "CAMP_TRISTAN_03",
+          "motion": "play"
+        }
+      },
+      "stop": 2
+    },
+    {
+      "chapter": 5,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "merlin",
+        "lancelot",
+        "gawain"
+      ],
+      "reactions": {
+        "gawain": {
+          "actor": "gawain",
+          "line": "CAMP_GAWAIN_04",
+          "motion": "slam"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_04",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_05",
+          "motion": "cast"
+        }
+      },
+      "stop": 1
+    },
+    {
+      "chapter": 5,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "merlin",
+        "lancelot",
+        "gawain"
+      ],
+      "reactions": {
+        "gawain": {
+          "actor": "gawain",
+          "line": "CAMP_GAWAIN_01",
+          "motion": "slam"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_01",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_06",
+          "motion": "cast"
+        }
+      },
+      "stop": 2
+    },
+    {
+      "chapter": 6,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "merlin",
+        "bulldog",
+        "lancelot",
+        "tristan",
+        "gawain"
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "gawain": {
+          "actor": "gawain",
+          "line": "CAMP_GAWAIN_04",
+          "motion": "slam"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_04",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_06",
+          "motion": "cast"
+        },
+        "tristan": {
+          "actor": "tristan",
+          "line": "CAMP_TRISTAN_04",
+          "motion": "play"
+        }
+      },
+      "stop": 1
+    },
+    {
+      "chapter": 6,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "merlin",
+        "bulldog",
+        "lancelot",
+        "tristan",
+        "gawain",
+        "morgana",
+        "lady_lake"
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "gawain": {
+          "actor": "gawain",
+          "line": "CAMP_GAWAIN_04",
+          "motion": "slam"
+        },
+        "lady_lake": {
+          "actor": "lady_lake",
+          "line": "CAMP_LADY_01",
+          "motion": "cast"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_02",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_06",
+          "motion": "cast"
+        },
+        "morgana": {
+          "actor": "morgana",
+          "line": "",
+          "motion": "cast"
+        },
+        "tristan": {
+          "actor": "tristan",
+          "line": "CAMP_TRISTAN_04",
+          "motion": "play"
+        }
+      },
+      "stop": 2
+    },
+    {
+      "chapter": 1,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "merlin"
+      ],
+      "reactions": {
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_03",
+          "motion": "cast"
+        }
+      },
+      "stop": 1
+    },
+    {
+      "chapter": 1,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "merlin",
+        "bulldog"
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_05",
+          "motion": "cast"
+        }
+      },
+      "stop": 2
+    },
+    {
+      "chapter": 2,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "merlin",
+        "bulldog",
+        "lancelot"
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_04",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_06",
+          "motion": "cast"
+        }
+      },
+      "stop": 1
+    },
+    {
+      "chapter": 2,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "merlin",
+        "bulldog",
+        "lancelot"
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_04",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_05",
+          "motion": "cast"
+        }
+      },
+      "stop": 2
+    },
+    {
+      "chapter": 3,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "lady_lake",
+        "bulldog",
+        "lancelot"
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "lady_lake": {
+          "actor": "lady_lake",
+          "line": "CAMP_LADY_01",
+          "motion": "cast"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_02",
+          "motion": "lance"
+        }
+      },
+      "stop": 1
+    },
+    {
+      "chapter": 3,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "lady_lake",
+        "bulldog",
+        "lancelot"
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "lady_lake": {
+          "actor": "lady_lake",
+          "line": "CAMP_LADY_03",
+          "motion": "cast"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_01",
+          "motion": "lance"
+        }
+      },
+      "stop": 2
+    },
+    {
+      "chapter": 4,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "merlin",
+        "bulldog",
+        "tristan"
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_02",
+          "motion": "cast"
+        },
+        "tristan": {
+          "actor": "tristan",
+          "line": "CAMP_TRISTAN_01",
+          "motion": "play"
+        }
+      },
+      "stop": 1
+    },
+    {
+      "chapter": 4,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "merlin",
+        "bulldog",
+        "tristan"
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_02",
+          "motion": "cast"
+        },
+        "tristan": {
+          "actor": "tristan",
+          "line": "CAMP_TRISTAN_03",
+          "motion": "play"
+        }
+      },
+      "stop": 2
+    },
+    {
+      "chapter": 5,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "merlin",
+        "lancelot",
+        "gawain"
+      ],
+      "reactions": {
+        "gawain": {
+          "actor": "gawain",
+          "line": "CAMP_GAWAIN_04",
+          "motion": "slam"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_04",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_05",
+          "motion": "cast"
+        }
+      },
+      "stop": 1
+    },
+    {
+      "chapter": 5,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "merlin",
+        "lancelot",
+        "gawain"
+      ],
+      "reactions": {
+        "gawain": {
+          "actor": "gawain",
+          "line": "CAMP_GAWAIN_01",
+          "motion": "slam"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_01",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_06",
+          "motion": "cast"
+        }
+      },
+      "stop": 2
+    },
+    {
+      "chapter": 6,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "merlin",
+        "bulldog",
+        "lancelot",
+        "tristan",
+        "gawain"
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "gawain": {
+          "actor": "gawain",
+          "line": "CAMP_GAWAIN_04",
+          "motion": "slam"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_04",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_06",
+          "motion": "cast"
+        },
+        "tristan": {
+          "actor": "tristan",
+          "line": "CAMP_TRISTAN_04",
+          "motion": "play"
+        }
+      },
+      "stop": 1
+    },
+    {
+      "chapter": 6,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "members": [
+        "merlin",
+        "bulldog",
+        "lancelot",
+        "tristan",
+        "gawain",
+        "morgana",
+        "lady_lake"
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "gawain": {
+          "actor": "gawain",
+          "line": "CAMP_GAWAIN_04",
+          "motion": "slam"
+        },
+        "lady_lake": {
+          "actor": "lady_lake",
+          "line": "CAMP_LADY_01",
+          "motion": "cast"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_02",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_06",
+          "motion": "cast"
+        },
+        "morgana": {
+          "actor": "morgana",
+          "line": "",
+          "motion": "cast"
+        },
+        "tristan": {
+          "actor": "tristan",
+          "line": "CAMP_TRISTAN_04",
+          "motion": "play"
+        }
+      },
+      "stop": 2
+    }
+  ],
+  "display": "X11",
+  "engine": "4.7.2-stable (official)",
+  "failures": [],
+  "screens": {
+    "360-c1-1-open": "a9e0eb6989864af6e30a57e5022ea389ec21bfe42466bf227aae68ff61a97f3d",
+    "360-c4-1-open": "f557e6cd572dd0fad598a26f15b03727336f94a7c6ff3caf3c71d579154dc75c",
+    "360-c4-1-tristan": "0efb5bb9d617d9e893353c8e1bd5060d0f4d7fde30edae834b1becd330820943",
+    "360-c6-2-morgana": "43a3078a7d44187677d6fc879a29ee49f2b7157ca9471a9c518cccd1fc556a99",
+    "360-c6-2-open": "a18e1994e82c89d84e7674308a60fc6c023a9902a422275355768d3ed13e5caf",
+    "390-c1-1-open": "5579aa08658d3e35f3903d95476ed7eaf6cf76d246d416003da0fce3899be98b",
+    "390-c4-1-open": "859fb51d9544965270282870dfaa08207b316d110cf83489baeeee55bce900b0",
+    "390-c4-1-tristan": "a6e846436c16ea665ddfa0cf93262b34ef74051d6ce2f1f87329999e32631737",
+    "390-c6-2-morgana": "b64623c66594aa32821b978fa9d3f52a19ea302f06ec77c63c0b93594be96733",
+    "390-c6-2-open": "c4a3834dadd45902e9908ba42b979bd2ba7cb8411c6c9901c91e415aeec6bcd8"
+  }
+}

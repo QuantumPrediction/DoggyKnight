@@ -1,10 +1,12 @@
 # 黃金騎士 · The Golden Knight 網頁試玩
 
-[直接開始冒險](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [三職必殺技原速實錄](https://doggy-knight-playtest.quantumprediction.chatgpt.site/ultimates/) · [六章完整配樂](https://doggy-knight-playtest.quantumprediction.chatgpt.site/music/) · [戰鬥聲音試聽](https://doggy-knight-playtest.quantumprediction.chatgpt.site/music/#combat)
+[直接開始冒險](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [直接到第四章營火](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=camp) · [營地實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/camp/) · [三職必殺技原速實錄](https://doggy-knight-playtest.quantumprediction.chatgpt.site/ultimates/) · [六章完整配樂](https://doggy-knight-playtest.quantumprediction.chatgpt.site/music/) · [戰鬥聲音試聽](https://doggy-knight-playtest.quantumprediction.chatgpt.site/music/#combat)
 
 主線共六章、三十六關。打倒章末頭目後可直接前往下一章，也可回標題休息。再次按「繼續冒險」會保留已領取的頭目獎勵。第六章打完後，翻開終幕即可進入製作名單。
 
 第一個選單可以選騎士、法師或弓箭手。「以此職業出征」按原有編隊開局。「挑戰更多敵人」在第一、第二關各加四隻敵方稻草人。繼續冒險會保留這局的選擇。以 WASD、方向鍵或按住拖曳移動，停步後會自動攻擊射程內的敵人。Esc 或右上角按鈕可以暫停。關卡進度保存在同一瀏覽器的網站資料中，回來時選「繼續冒險」。清除網站資料會刪去這台裝置的存檔。
+
+營火短訪直接打開第四章第一站的正式營地。選肖像可與在場的同伴互動，從角色頁返回名冊再返回即可結束。按「開始冒險」會重新打開正式遊戲。這趟短訪不載入冒險存檔，瀏覽器缺少 WebGL 2 時可選「看營地實拍」。
 
 ## 從原專案建置
 
@@ -17,7 +19,7 @@ node --test tests/web/*.test.cjs
 
 把 `export/build/web/` 完整放到靜態 HTTPS 網站，入口為 `index.html`。此建置在暫存目錄重匯入美術和字體，使用遊戲原有的場景、AI、六章資料和存檔流程。大型繪本圖與庫存圖集使用 0.84 品質，近期動作圖、攻擊提示、特效及介面圖示保留無損。遊戲內使用六章原始雙聲部 Ogg，靜態試聽頁則以 192 kb/s 立體聲 MP3 播放完整樂曲。頭目試聽包含最高戰況伴奏。玩家開啟試聽頁並按下播放時才載入曲目。
 
-引擎與遊戲資料拆成 18 個 gzip 檔，以內容指紋作檔名。在本版，全部靜態檔案合計 107,565,929 bytes，當中引擎壓縮後 10,115,449 bytes、遊戲資料 64,547,023 bytes。三職影片、必殺定格、工坊試穿及無盡試煉戰績由各示範頁按需載入。[查看四種戰績與同場舊版](https://doggy-knight-playtest.quantumprediction.chatgpt.site/trials/) · [切換工坊新舊實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/armory/)
+引擎與遊戲資料拆成 19 個 gzip 檔，以內容指紋作檔名。在本版，全部靜態檔案合計 109,143,814 bytes，當中引擎壓縮後 10,115,449 bytes、遊戲資料 65,061,819 bytes。三職影片、必殺定格、工坊試穿、無盡試煉戰績及營地同伴畫面由各示範頁按需載入。[查看四種戰績與同場舊版](https://doggy-knight-playtest.quantumprediction.chatgpt.site/trials/) · [切換工坊新舊實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/armory/)
 
 一般開局會直接載入標題。若要診斷公開站，可另外執行[檔案檢查](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?check=1)，它會讀回全套資料、比對 SHA-256 並在該瀏覽器編譯引擎。需要支援 WebGL 2 的瀏覽器才可遊玩。
 

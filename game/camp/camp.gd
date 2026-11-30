@@ -5,7 +5,7 @@ extends Node
 ## 夜裡的圓桌與營火,卸下盔甲的金毛趴在火旁搖尾巴;第 3 關以後鬥牛犬也坐在火旁。三個入口:
 ## - 小遊戲「拉扯王室卷軸」(玩完回到這裡,獎勵已套用到 GameState)
 ## - 訓練(v2.4 DV1):打開 game/camp/training.tscn(用零食買永久升級),關掉後回到選單
-## - 同伴(預留,按下顯示「即將開放」)
+## - 同伴：從火邊實際在場的人中選一位，交談、聽琴或看他施法。
 ## - 繼續冒險:發出 EventBus.camp_left。營地不會自己消失,由 B 線的流程移除。
 ## 點金毛可以摸摸頭:冒愛心、播 pet、手機輕震,滿意度小幅增加(每次營地有上限,見 CampConfig)。
 ##
@@ -33,6 +33,8 @@ extends Node
 ##   (tap_friend(),訊號 friend_spoke)。
 ## - 場景:第四章海灘營火與星空、第五章雪山小屋與溫泉蒸氣、第六章秋天山丘上的野外圓桌(CampChapterScenes)。
 ## - 小遊戲:第四章起三個輪流(加上「接住跳跳魚」FishMinigame,見 CampConfig.minigame_rotation_counts)。
+
+const Company := preload("res://game/camp/camp_company.gd")
 
 const DEFAULT_GOLDIE_FRAMES_PATH: String = "res://game/camp/art/camp_goldie_frames.tres"
 const FALLBACK_GOLDIE_FRAMES_PATH: String = "res://assets/sprites/goldie/goldie_frames.tres"
@@ -63,6 +65,7 @@ signal friend_spoke(id: StringName, key: String)
 ## v2.4:訓練介面打開、關閉;在訓練裡買了一級(B 線想立即套用時可以聽這個)。
 signal training_opened(training: CampTraining)
 signal training_closed()
+signal company_closed()
 signal training_upgraded(id: StringName, new_level: int)
 
 @export var config: CampConfig
@@ -103,6 +106,7 @@ var _bonus_label: Label
 var _menu: VBoxContainer
 var _minigame_button: Button
 var _training_button: Button
+var _company: CampCompany
 var _companion_button: Button
 var _continue_button: Button
 var _toast: Label
@@ -170,6 +174,8 @@ func _ready() -> void:
 		Music.play(config.music_track)
 	EventBus.camp_entered.emit()
 	_start_story()
+	if not _story_playing:
+		_minigame_button.grab_focus(true)
 
 
 func _load_defaults() -> void:
@@ -213,6 +219,36 @@ func _load_defaults() -> void:
 		var snack := load(SNACK_FRAMES_PATH) as SpriteFrames
 		if snack != null and snack.has_animation(&"default") and snack.get_frame_count(&"default") > 0:
 			_snack_texture = snack.get_frame_texture(&"default", 0)
+
+
+## Keep pad events local to the camp controls that currently own focus.
+func _input(event: InputEvent) -> void:
+	if not event is InputEventJoypadButton or _menu == null:
+		return
+	var owner := get_viewport().gui_get_focus_owner()
+	var controls: Control = _company if _company != null else _menu
+	if owner == null or not controls.is_visible_in_tree() or not controls.is_ancestor_of(owner):
+		return
+	var pad := event as InputEventJoypadButton
+	var action: StringName
+	match pad.button_index:
+		JOY_BUTTON_A: action = &"ui_accept"
+		JOY_BUTTON_B when _company != null:
+			if pad.pressed:
+				_company.back()
+			get_viewport().set_input_as_handled()
+			return
+		JOY_BUTTON_DPAD_LEFT: action = &"ui_left"
+		JOY_BUTTON_DPAD_RIGHT: action = &"ui_right"
+		JOY_BUTTON_DPAD_UP: action = &"ui_up"
+		JOY_BUTTON_DPAD_DOWN: action = &"ui_down"
+		_: return
+	if not pad.is_action(action):
+		var mapped := InputEventAction.new()
+		mapped.action = action
+		mapped.pressed = pad.pressed
+		get_viewport().push_input(mapped, true)
+		get_viewport().set_input_as_handled()
 
 
 func _process(delta: float) -> void:
@@ -382,7 +418,7 @@ func story_path() -> String:
 
 ## 按下「拉扯王室卷軸」。測試與沙盒也可以直接呼叫。
 func open_minigame() -> void:
-	if has_left or _minigame != null or _story_playing or _training != null:
+	if has_left or not _menu.visible or _minigame != null or _story_playing or _training != null:
 		return
 	Sfx.play(&"ui_tap")
 	if config.minigame_plays_per_visit > 0 and minigame_plays >= config.minigame_plays_per_visit:
@@ -408,7 +444,7 @@ func open_minigame() -> void:
 
 ## 按下「訓練」(v2.4 DV1):打開訓練介面,蓋在營地上面;關掉後回到選單。
 func open_training() -> void:
-	if has_left or _minigame != null or _story_playing or _training != null:
+	if has_left or not _menu.visible or _minigame != null or _story_playing or _training != null:
 		return
 	if config.training_scene == null:
 		Sfx.play(&"ui_tap")
@@ -424,22 +460,93 @@ func open_training() -> void:
 	_toast.visible = false
 	_toast_left = 0.0
 	_merlin_bubble.hide_bubble()
+	_menu.hide()
 	_root.add_child(_training)
 	_root.move_child(_fade, -1)
 	training_opened.emit(_training)
 
 
-## 按下「同伴」(預留入口)。
+## Only characters whose camp actors are present get a seat. The chapter-five crystal ball is scenery.
+func company_members() -> Array[StringName]:
+	var ids: Array[StringName] = []
+	if is_merlin_visible():
+		ids.append(&"lady_lake" if is_lady_hosting() else &"merlin")
+	if is_bulldog_visible():
+		ids.append(&"bulldog")
+	if is_lancelot_visible():
+		ids.append(&"lancelot")
+	for id in friend_ids():
+		if is_friend_visible(id):
+			ids.append(id)
+	return ids
+
+
 func open_companion() -> void:
-	if has_left or _story_playing or _training != null:
+	if has_left or not _menu.visible or _story_playing or _training != null or _minigame != null or _company != null:
+		return
+	var members := company_members()
+	if members.is_empty():
 		return
 	Sfx.play(&"ui_tap")
-	_show_toast(tr("UI_COMING_SOON"))
+	_menu.hide()
+	_toast.hide()
+	_toast_left = 0.0
+	_merlin_bubble.hide_bubble()
+	_refresh_stats()
+	_company = Company.new()
+	_company.visit_requested.connect(_visit_company)
+	_company.closed.connect(_close_company)
+	_root.add_child(_company)
+	_company.present(members)
+
+
+func _visit_company(id: StringName) -> void:
+	if _company == null or not _company.members.has(id):
+		return
+	var line := ""
+	match id:
+		&"merlin":
+			line = tap_merlin()
+		&"lady_lake" when is_lady_hosting():
+			line = tap_merlin()
+		&"bulldog":
+			if tap_bulldog():
+				line = "CAMP_BULLDOG_BARK"
+		&"lancelot":
+			line = tap_lancelot()
+		_:
+			var before := friend_taps
+			line = tap_friend(id)
+			if id == &"morgana" and friend_taps > before and line.is_empty():
+				line = "UI_CAMP_MORGANA_GESTURE"
+	if not line.is_empty():
+		# Preserve the stage action and give the player time to read its original line.
+		_merlin_bubble.hide_bubble()
+		_company.show_response(id, tr(line))
+
+
+func _close_company() -> void:
+	if _company == null:
+		return
+	_company.hide()
+	_company.queue_free()
+	_company = null
+	_menu.show()
+	_companion_button.grab_focus(true)
+	_refresh_stats()
+	company_closed.emit()
+
+
+func set_armory_open(value: bool) -> void:
+	_menu.visible = not value
+	if not value:
+		var equipment := _menu.find_child("EquipmentButton", true, false) as Button
+		equipment.grab_focus(true)
 
 
 ## 按下「繼續冒險」。
 func leave_camp() -> void:
-	if has_left or _minigame != null or _story_playing or _training != null:
+	if has_left or not _menu.visible or _minigame != null or _story_playing or _training != null:
 		return
 	has_left = true
 	Sfx.play(&"ui_tap")
@@ -473,15 +580,16 @@ func pet_goldie() -> bool:
 
 
 ## 點鬥牛犬:「汪!」
-func tap_bulldog() -> void:
+func tap_bulldog() -> bool:
 	if has_left or _minigame != null or not is_bulldog_visible() or _story_playing or _training != null:
-		return
+		return false
 	if _bark_left > config.bulldog_bark_sec * 0.5:
-		return
+		return false
 	_bark_left = config.bulldog_bark_sec
 	_bulldog_hop = 0.3
 	Sfx.play(&"bark")
 	Haptics.play(&"light")
+	return true
 
 
 ## 點梅林:施法、閃光、magic 音效、輕震,對話泡泡說一句 CAMP_MERLIN_XX。
@@ -539,7 +647,7 @@ func tap_friend(id: StringName) -> String:
 	if friend.data.sfx != &"":
 		Sfx.play(friend.data.sfx, 0.0, friend.data.sfx_pitch)
 	Haptics.play(&"light")
-	var key := _next_line(id, friend.data.lines)
+	var key := _next_line(id, PackedStringArray(friend.data.lines))
 	if key != "":
 		_merlin_bubble.show_text(tr(key), friend.speech_anchor(), config.merlin_bubble_sec)
 	friend_spoke.emit(id, key)
@@ -601,6 +709,7 @@ func _end_story() -> void:
 	_intro = 0.0      # 選單從下面滑出來
 	_animate_menu()
 	_refresh_stats()
+	_minigame_button.grab_focus(true)
 	story_finished.emit()
 
 
@@ -708,7 +817,9 @@ func _on_training_closed() -> void:
 		return
 	_training.queue_free()
 	_training = null
+	_menu.show()
 	_refresh_stats()
+	_training_button.grab_focus(true)
 	_intro = 0.0      # 選單再滑出來一次
 	_animate_menu()
 	training_closed.emit()
@@ -1011,6 +1122,7 @@ func _build() -> void:
 	var half := Vector2(floorf((config.button_size.x - config.button_gap * 2.0) / 3.0), config.button_size.y)
 	_training_button = _make_menu_button("TrainingButton", tr("CAMP_TRAINING"), Color("3a5a8a"), Color("12243a"), open_training, middle, half)
 	_companion_button = _make_menu_button("CompanionButton", tr("UI_CAMP_COMPANION"), Color("5a5670"), Color("24203a"), open_companion, middle, half)
+	_companion_button.disabled = company_members().is_empty()
 	_make_menu_button("EquipmentButton", "軍械", Color("7b6336"), Color("302518"), func() -> void: EventBus.equipment_requested.emit(), middle, half)
 	if MinigameUi.has_shared_theme():
 		_companion_button.theme_type_variation = &"ButtonAlt"
@@ -1050,6 +1162,8 @@ func _make_menu_button(node_name: String, text: String, fill: Color, border: Col
 		parent: Container = null, min_size: Vector2 = Vector2.ZERO) -> Button:
 	var button := MinigameUi.make_button(text, min_size if min_size != Vector2.ZERO else config.button_size, config.button_font_size, fill, border)
 	button.name = node_name
+	button.focus_mode = Control.FOCUS_ALL
+	button.add_theme_stylebox_override(&"focus", Company.focus_outline())
 	button.pressed.connect(action)
 	# 按下時壓扁一下、放開時彈回來
 	button.button_down.connect(func() -> void: _squash(button, 0.92))
@@ -1287,7 +1401,7 @@ func _draw_front() -> void:
 	var weather := Rect2(0, top, SafeArea.get_screen_size().x, maxf(_menu_rest.y - 4.0 - top, 1.0))
 	CampChapterScenes.draw_front(_front, GameState.chapter, _time, weather, palette)
 	# 鬥牛犬的「汪!」
-	if _bark_left > 0.0 and is_bulldog_visible():
+	if _bark_left > 0.0 and is_bulldog_visible() and _company == null:
 		var at := (_bulldog_spot + Vector2(10, -34)).round()
 		var box := Rect2(at - Vector2(14, 8), Vector2(28, 15))
 		_front.draw_rect(box.grow(1), MinigameUi.INK)

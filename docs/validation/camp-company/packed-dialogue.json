@@ -1,0 +1,43 @@
+{
+  "prior": {
+    "pck_sha256": "dbf7af5a743e99c413374aff9da5bf3b626b1a81442b4eb09e91cd76fcdc84db",
+    "spoken_entries": {
+      "tristan": [],
+      "gawain": [],
+      "morgana": [],
+      "lady_lake": []
+    }
+  },
+  "corrected": {
+    "pck_sha256": "f7fcfd8014b94fdecde05f4350bc99e738383a4a9068dc3d770f2174917b9db6",
+    "spoken_entries": {
+      "tristan": [
+        "CAMP_TRISTAN_01",
+        "CAMP_TRISTAN_02",
+        "CAMP_TRISTAN_03",
+        "CAMP_TRISTAN_04"
+      ],
+      "gawain": [
+        "CAMP_GAWAIN_01",
+        "CAMP_GAWAIN_02",
+        "CAMP_GAWAIN_03",
+        "CAMP_GAWAIN_04"
+      ],
+      "morgana": [],
+      "lady_lake": [
+        "CAMP_LADY_01",
+        "CAMP_LADY_02",
+        "CAMP_LADY_04"
+      ]
+    }
+  },
+  "manual_release_readback": {
+    "initial": "Tristan animated. Two direct visits left the biography in the detail panel. Merlin spoke.",
+    "corrected": [
+      "CAMP_TRISTAN_02",
+      "CAMP_TRISTAN_04"
+    ],
+    "input": "Native X11 desktop, actual click, then click Visit, Escape twice. Web PCK loaded as main pack. Dummy audio."
+  },
+  "criteria": "Read the literal key lists from CampConfig.friends and match a real selected character signal to the displayed text in the exported game."
+}

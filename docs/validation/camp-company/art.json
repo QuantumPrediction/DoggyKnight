@@ -1,0 +1,33 @@
+{
+  "generator": "GPT Image",
+  "date_hong_kong": "2026-12-01",
+  "prompt": "Use case: illustration-story. A production asset for the existing portrait-oriented Arthurian storybook RPG \"The Golden Knight\": one horizontal 2:1 sheet of EIGHT square illustrated vignettes, in EXACTLY four equal-width columns and two equal-height rows, edge to edge, no gutters, all centers on the regular grid. Each cell is an independent, unlettered woodcut-and-gouache miniature, rendered on dark midnight teal, with a delicate single warm bronze rim well INSIDE its cell. Dramatic amber campfire sidelight, rich colored pencil marks on coarse print, simple strong silhouettes and tactile enamel colors. Healthy expressive animals, subtly asymmetrical, seen three-quarter at rest together around a friendly fire. Tight head and shoulders, clearly distinguishable even at 64px; leave small headroom inside every cell. Top row left to right: 1) Merlin, tiny elderly WHITE SHIH TZU with drooping moustache-like fur, round brass spectacles, navy pointed hat with two golden stars; 2) Bedivere, sturdy cream-and-tan English bulldog in steel gorget with blue cross shield edge; 3) Lancelot, ginger SHIBA INU, mischievously proud, polished silver light helmet with long sapphire plume and a slender lance; 4) Tristan, fawn-and-white CORGI, huge ears, light blue feather cap, cheek by his little WOODEN HARP. Bottom row left to right: 5) Gawain, huge shaggy SAINT BERNARD with rich brown ears, orange mantle, small wooden rescue barrel below chin; 6) Lady of the Lake, gentle snow-white SAMOYED, pale aqua flowing stole, water droplets and a tiny spring of reeds; 7) Morgana, an elegant reddish FOX enchantress wearing a plum hood, SILVER CRESCENT staff at her shoulder; 8) a still life of a small amber campfire, embers and three split logs, no character. No type, lettering, numbers, UI buttons, sheet title, modern gloss, or watermark. Rims and sky blend at edges; do not let one vignette extend across a neighboring cell. The result is artwork, not a screen layout.",
+  "processing": "Resample the entire 2:1 illustration to 768 × 384 for an atlas of eight 192 × 192 cells. WebP quality 91. Godot keeps each portrait square and uses the eighth cell as the book's campfire.",
+  "source": {
+    "size": [
+      1774,
+      887
+    ],
+    "sha256": "71bc4477a7e01afa32352a1045c8523279ddd1929270cc65456e17fb717ac5af",
+    "availability": "Original full-resolution PNG retained locally. GitHub rejected the upload of this 3,654,462-byte master. No reason was supplied.",
+    "bytes": 3654462
+  },
+  "runtime": {
+    "file": "assets/illustrated/camp/fireside_portraits.webp",
+    "size": [
+      768,
+      384
+    ],
+    "sha256": "4329de7d60356eed19aa2c9b24c3f109fa65253d973e484161502a1333314a74"
+  },
+  "cells": [
+    "merlin",
+    "bulldog",
+    "lancelot",
+    "tristan",
+    "gawain",
+    "lady_lake",
+    "morgana",
+    "campfire"
+  ]
+}

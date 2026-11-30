@@ -19,13 +19,14 @@ async function visit(options = {}) {
     static getMissingFeatures() { return options.missing || []; }
     async startGame(config) {
       page.exit = config.onExit;
+      page.args = Array.from(config.args);
       if (options.start) await options.start(page);
     }
   }
   runInNewContext(script, {
     document: { getElementById: id => controls[id] }, URLSearchParams, Engine,
     ResizeObserver: class { observe() {} }, devicePixelRatio: 1,
-    location: { pathname: '/play/', search: options.search || '', reload: () => page.reloads++ },
+    location: { pathname: '/play/', search: options.search || '', assign: path => { page.destination = path; }, reload: () => page.reloads++ },
     navigator: { onLine: options.online !== false },
     sessionStorage: {
       getItem: key => values.get(key),
@@ -86,4 +87,25 @@ test('an exit during startup cancels a scheduled reload and keeps its status', a
   } });
   assert.equal(page.reloads, 0);
   assert.match(page.controls.status.textContent, /遊戲中斷/);
+});
+
+test('the fixed camp visit returns to the ordinary adventure on a clean exit', async () => {
+  const camp = await visit({ search: '?visit=camp' });
+  assert.deepEqual(camp.args, ['res://game/camp/fireside_visit.tscn']);
+  camp.exit(0);
+  assert.equal(camp.controls.status.textContent, '營火探訪已結束。');
+  assert.equal(camp.controls.retry.textContent, '開始冒險');
+  camp.controls.retry.onclick();
+  assert.equal(camp.destination, '/play/');
+  for (const search of ['', '?visit=res://tests/test_runner.tscn', '?visit=other']) {
+    assert.deepEqual((await visit({ search })).args, []);
+  }
+  assert.equal((await visit({ search: '?check=1&visit=camp' })).args, undefined);
+  const unsupported = await visit({ search: '?visit=camp', missing: ['WebGL 2'] });
+  assert.equal(unsupported.controls.retry.textContent, '看營地實拍');
+  unsupported.controls.retry.onclick();
+  assert.equal(unsupported.destination, 'camp/');
+  const interrupted = await visit({ search: '?visit=camp' });
+  interrupted.exit(1);
+  assert.match(interrupted.controls.status.textContent, /遊戲中斷/);
 });

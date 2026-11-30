@@ -1,5 +1,5 @@
 extends TestCase
-## D1 營地:進入時發 camp_entered、按「繼續冒險」發 camp_left、小遊戲來回、預留入口。
+## D1 營地:進入時發 camp_entered、按「繼續冒險」發 camp_left、小遊戲來回、同伴入口。
 
 const CAMP_SCENE := preload("res://game/camp/camp.tscn")
 
@@ -51,15 +51,16 @@ func test_continue_button_is_wired() -> void:
 	assert_eq(left.count, 1)
 
 
-func test_companion_entry_shows_coming_soon() -> void:
+func test_companion_entry_opens_the_camp_cast() -> void:
 	_enter()
 	var button := _camp.find_child("CompanionButton", true, false) as Button
 	assert_eq(button.text, tr("UI_CAMP_COMPANION"))
 	button.pressed.emit()
-	var toast := _camp.find_child("Toast", true, false) as Label
-	assert_true(toast.visible, "顯示提示")
-	assert_eq(toast.text, tr("UI_COMING_SOON"))
-	assert_null(_camp.get_minigame(), "沒有開啟任何東西")
+	var book := _camp.find_child("CampCompany", true, false) as CampCompany
+	assert_not_null(book)
+	assert_eq(book.members, _camp.company_members())
+	assert_false(_camp.is_menu_visible())
+	assert_false((_camp.find_child("Toast", true, false) as Label).visible)
 
 
 func test_minigame_round_trip() -> void:
