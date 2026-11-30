@@ -31,7 +31,7 @@ static func card_description(card: TrickData, owned: Array) -> String:
 	if partners.is_empty():
 		var clue: String = {&"arc_rune": "TECH_HINT_ARC", &"starfall": "TECH_HINT_STAR", &"gale_disc": "TECH_HINT_GALE"}[card.id]
 		partners.append(TranslationServer.translate(clue))
-	return base + "\n" + "、".join(partners)
+	return base + "\n" + "\n".join(partners)
 
 
 ## Reserve a spare ordinary slot at the first level-up, and a partner at odd levels

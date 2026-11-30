@@ -1,3 +1,4 @@
+class_name TrickChoiceMenu
 extends "res://ui/common/choice_card_menu.gd"
 ## 升級選把戲(C9,DEV_PLAN 4.4、4.9)。B 線把它放在第 20 層 CanvasLayer。
 ##
@@ -9,10 +10,12 @@ extends "res://ui/common/choice_card_menu.gd"
 ## v2.4(CV1):TrickData.is_evolution 的卡片是金色的「進化!」樣式:金色卡片、金色緞帶標記、
 ## 大圖示下面顯示合成它的兩個把戲小圖示(甲 + 乙),卡片會閃金光。
 
+const ABILITY_TUNING: AbilityTuning = preload("res://data/player/ability_tuning.tres")
 const INPUT_DELAY: float = 0.35
 const CARD_SIZE: Vector2 = Vector2(168, 54)
 const CARD_GAP: float = 6.0
 
+var progression: RunProgression
 var _ids: Array[StringName] = []
 var _title: PanelContainer
 var _title_label: Label
@@ -63,7 +66,7 @@ func show_options(options: Array) -> void:
 	tt.tween_property(_title, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	for i in cards.size():
 		var card := cards[i]
-		card.pivot_offset = CARD_SIZE * 0.5
+		card.pivot_offset = card.size * 0.5
 		card.scale = Vector2(0.0, 1.0)
 		card.modulate = Color(2.0, 2.0, 2.0, 0.0)
 		var t := card.create_tween()
@@ -91,9 +94,12 @@ static func learned_count(id: StringName) -> int:
 
 
 ## 卡片右上角的標記文字(依把戲資料):進化把戲是「進化!」,其他同 badge_text。
-static func badge_text_for(trick: TrickData) -> String:
+static func badge_text_for(trick: TrickData, bonus: int = 0) -> String:
 	if trick != null and trick.is_evolution:
 		return tr_static("UI_TRICK_EVOLVE")
+	if trick != null and bonus > 0:
+		var current := learned_count(trick.id)
+		return tr_static("UI_TRICK_LEVEL") % (current + trick.levels_granted(current, bonus))
 	if trick != null and learned_count(trick.id) == 0 and not AttackTechniques.pair_hints(trick.id, GameState.active_tricks).is_empty():
 		return tr_static("UI_TECH_PAIR")
 	return badge_text(trick.id if trick != null else &"")
@@ -151,7 +157,16 @@ func _make_card(trick: TrickData) -> Button:
 	name_label.position = Vector2(text_x, 4)
 	name_label.size = Vector2(text_w, 14)
 	card.add_child(name_label)
-	var desc := UiKit.wrapped_label(AttackTechniques.card_description(trick, GameState.active_tricks), text_w, &"LabelSoft")
+	var bonus := progression.bonus_trick_levels if progression != null else 0
+	var description := AttackTechniques.card_description(trick, GameState.active_tricks)
+	if trick.id == &"shake":
+		var current := learned_count(trick.id)
+		var target := current + trick.levels_granted(current, bonus)
+		var interval := ABILITY_TUNING.shake_interval(target)
+		var frequency := tr("UI_SHAKE_FIRST") % interval if current == 0 else tr("UI_SHAKE_RANK") % [ABILITY_TUNING.shake_interval(current), interval]
+		var damage := String.num(ABILITY_TUNING.shake_damage(target), 2).trim_suffix(".00").trim_suffix(".0")
+		description = frequency + "\n" + tr("UI_SHAKE_DAMAGE") % damage
+	var desc := UiKit.wrapped_label(description, text_w, &"LabelSoft")
 	desc.name = "Description"
 	desc.add_theme_font_size_override(&"font_size", 9)
 	desc.add_theme_constant_override(&"line_spacing", 0)
@@ -177,7 +192,7 @@ func _make_card(trick: TrickData) -> Button:
 	tag.content_margin_top = 1
 	tag.content_margin_bottom = 1
 	badge.add_theme_stylebox_override(&"panel", tag)
-	var badge_label := UiKit.label(badge_text_for(trick), &"LabelLight")
+	var badge_label := UiKit.label(badge_text_for(trick, bonus), &"LabelLight")
 	badge_label.add_theme_font_size_override(&"font_size", 8)
 	badge_label.name = "Text"
 	badge.add_child(badge_label)
@@ -230,11 +245,18 @@ func _layout() -> void:
 		return
 	var safe := SafeArea.get_safe_rect()
 	_title.size = _title.get_minimum_size()
-	var total_h := _title.size.y + 8.0 + cards.size() * CARD_SIZE.y + maxf(0, cards.size() - 1) * CARD_GAP
+	var total_h := _title.size.y + 8.0 + maxf(0, cards.size() - 1) * CARD_GAP
+	for card in cards:
+		var desc := card.get_node("Description") as Label
+		var height := maxf(CARD_SIZE.y, desc.position.y + desc.get_minimum_size().y + 4.0)
+		card.size = Vector2(CARD_SIZE.x, height)
+		desc.size.y = height - desc.position.y - 4.0
+		if not card.has_node("Parents"):
+			(card.get_node("CardIcon") as Control).position.y = floorf((height - 32.0) * 0.5)
+		total_h += height
 	var top := floorf(safe.position.y + (safe.size.y - total_h) * 0.45)
 	_title.position = Vector2(floorf(safe.get_center().x - _title.size.x * 0.5), top)
 	var y := top + _title.size.y + 8.0
 	for card in cards:
-		card.size = CARD_SIZE
 		card.position = Vector2(floorf(safe.get_center().x - CARD_SIZE.x * 0.5), y)
-		y += CARD_SIZE.y + CARD_GAP
+		y += card.size.y + CARD_GAP

@@ -33,3 +33,6 @@ Thumbs.db
 
 # Claude Code 工作階段的暫存工作副本
 /.claude/worktrees/
+
+# Python audio and web build tools
+__pycache__/

@@ -1,0 +1,716 @@
+{
+  "project": "Versilian Studios Chamber Orchestra 2, Community Edition",
+  "repository": "https://github.com/sgossner/VSCO-2-CE",
+  "revision": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "mapping_revision": "6dd651d55dde97fd4028699be9d4481f26917891",
+  "license": "CC0-1.0",
+  "mappings": {
+    "violin": "SViolinVib.sfz",
+    "viola": "ViolaEnsSusVib.sfz",
+    "cello": "CelloEnsSusVib.sfz",
+    "bass": "ContrabassSusNV.sfz",
+    "flute": "FluteSusVib.sfz",
+    "oboe": "OboeSusVib.sfz",
+    "clarinet": "ClarinetSus.sfz",
+    "bassoon": "BassoonSus.sfz",
+    "horn": "FHornSus.sfz",
+    "trumpet": "TrumpetSus.sfz",
+    "harp": "Harp.sfz",
+    "bell": "Glockenspiel.sfz",
+    "pizz": "CelloEnsPizz.sfz",
+    "timpani": "Timpani.sfz",
+    "snare": "GM-StylePerc.sfz",
+    "cymbal": "GM-StylePerc.sfz"
+  },
+  "instruments": {
+    "violin": [
+      {
+        "file": "violin/57.wav",
+        "midi": 57,
+        "tune_cents": 0,
+        "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A3_p.wav",
+        "bytes": 2911130,
+        "git_blob": "7122b440f4dbd148a81319fca1d04a550710cef3",
+        "sha256": "8daa4ca0eba8a834814435047e36b47826e730a7796c325966323f53debc9e46"
+      },
+      {
+        "file": "violin/64.wav",
+        "midi": 64,
+        "tune_cents": 0,
+        "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E4_p.wav",
+        "bytes": 2600174,
+        "git_blob": "99279ebc21258ab48aae6eb63d1eb7538f28d306",
+        "sha256": "57c5aec0678a5d582d87ab33cd2f8954fea26ffd04c932eb6753d6a78e08736b"
+      },
+      {
+        "file": "violin/69.wav",
+        "midi": 69,
+        "tune_cents": 0,
+        "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A4_p.wav",
+        "bytes": 2612122,
+        "git_blob": "e8667671328e1cfcd769a7624c26fac133ad7b0f",
+        "sha256": "0d05607b46b78690893006d5aa7923ac304c7fb497df1e96536dc88ac5ac487f"
+      },
+      {
+        "file": "violin/76.wav",
+        "midi": 76,
+        "tune_cents": 0,
+        "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E5_p.wav",
+        "bytes": 2517094,
+        "git_blob": "670865e19772aceab538850ea7a0d1a86024d955",
+        "sha256": "c60c3bcfc64ea00ebf8d97b16f2876c892393839a017a945c5e557359b6369a4"
+      },
+      {
+        "file": "violin/81.wav",
+        "midi": 81,
+        "tune_cents": 0,
+        "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A5_p.wav",
+        "bytes": 2562122,
+        "git_blob": "5eb8185d8ca9b3f34110654c2779e587de513921",
+        "sha256": "204834bfb91ee62d53d3b2c9e9d37928617f643922f434323508a15a70ee591c"
+      }
+    ],
+    "viola": [
+      {
+        "file": "viola/48.wav",
+        "midi": 48,
+        "tune_cents": 0,
+        "path": "Strings/Viola Section/susvib/ViolaEns_susvib_C2_v2_1.wav",
+        "bytes": 3318188,
+        "git_blob": "7851268d881b226650cba4ef1d4e9578ae212099",
+        "sha256": "09db4ed2c8eda02d1f6a27258a2292b56e65e94ecc0337265bbbac5d9978dc92"
+      },
+      {
+        "file": "viola/55.wav",
+        "midi": 55,
+        "tune_cents": 0,
+        "path": "Strings/Viola Section/susvib/ViolaEns_susvib_G2_v2_1.wav",
+        "bytes": 3637364,
+        "git_blob": "e8b4cc651229723bc4dcb781d715d6b995b5589d",
+        "sha256": "e3552ebd2d1ac5d089cd2424d31ea88be8d887643311cb23abf5b416838ce2ba"
+      },
+      {
+        "file": "viola/62.wav",
+        "midi": 62,
+        "tune_cents": 0,
+        "path": "Strings/Viola Section/susvib/ViolaEns_susvib_D3_v2_1.wav",
+        "bytes": 3596756,
+        "git_blob": "2f6d74aa54f4f23889de311ff85d9f704fb600b9",
+        "sha256": "f941028c5d5e854b4391669056f0f639799f80ac7c8da3939c7788b1a394d16c"
+      },
+      {
+        "file": "viola/69.wav",
+        "midi": 69,
+        "tune_cents": 0,
+        "path": "Strings/Viola Section/susvib/ViolaEns_susvib_A3_v2_1.wav",
+        "bytes": 2861282,
+        "git_blob": "b479361fe3bed076db011092b8d48bca54daf83f",
+        "sha256": "35984c7bfffe781d8e33bee045f66427a827794ff5c53c3d3bb82baeee3272dd"
+      },
+      {
+        "file": "viola/76.wav",
+        "midi": 76,
+        "tune_cents": 0,
+        "path": "Strings/Viola Section/susvib/ViolaEns_susvib_E4_v2_1.wav",
+        "bytes": 2559086,
+        "git_blob": "c0e669461ba50854dd80e68767604a6f57471cc2",
+        "sha256": "29899afd4513761c3f1e3a4cc56f5c11cdb4de2b204f9f1467946327362e4bd7"
+      }
+    ],
+    "cello": [
+      {
+        "file": "cello/36.wav",
+        "midi": 36,
+        "tune_cents": 0,
+        "path": "Strings/Cello Section/susvib/susvib_C1_v1_1.wav",
+        "bytes": 2347376,
+        "git_blob": "ff87d1ae488d87189f33a0d18550d3bcde012f3d",
+        "sha256": "abdcea431f384e135c469b0f3e4ac2a437f282f521dc5bcbe22abc221536e8de"
+      },
+      {
+        "file": "cello/43.wav",
+        "midi": 43,
+        "tune_cents": 0,
+        "path": "Strings/Cello Section/susvib/susvib_G1_v1_1.wav",
+        "bytes": 2161700,
+        "git_blob": "42a2731d11a4749c3026f0618e21a8c9370c2024",
+        "sha256": "9e5d24e8e28d6c7f650f9bb2b33d43c13e341a8bd33124c64e23881378b181ba"
+      },
+      {
+        "file": "cello/50.wav",
+        "midi": 50,
+        "tune_cents": 0,
+        "path": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+        "bytes": 2550956,
+        "git_blob": "8076f809d4f6a8057f3835e12d22751a25e39252",
+        "sha256": "e8640dec9febc6e39fcf06b19d2c95a85d5ff8c38f13c9879e69f551eaf38ab8"
+      },
+      {
+        "file": "cello/57.wav",
+        "midi": 57,
+        "tune_cents": 0,
+        "path": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+        "bytes": 2336738,
+        "git_blob": "76df6b474aff133b2ac9d96bf2466cb6fd865c72",
+        "sha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284"
+      },
+      {
+        "file": "cello/64.wav",
+        "midi": 64,
+        "tune_cents": 0,
+        "path": "Strings/Cello Section/susvib/susvib_E3_v1_1.wav",
+        "bytes": 2456672,
+        "git_blob": "63f4d6df3a25fb95f417b5d45b5f8bf6a11107bf",
+        "sha256": "d2f961e30bf64021cf4acbd88e0e7a1fd1840943ae78c62a711bcce3d109216e"
+      },
+      {
+        "file": "cello/71.wav",
+        "midi": 71,
+        "tune_cents": 0,
+        "path": "Strings/Cello Section/susvib/susvib_B3_v1_1.wav",
+        "bytes": 1690082,
+        "git_blob": "16d846690d7c4d385f3cfc8f1fe25873d6bd5b01",
+        "sha256": "bd25d66c1c4e73f5827bf3b931244e51ec8388594d8004529a762be81258097f"
+      }
+    ],
+    "bass": [
+      {
+        "file": "bass/28.wav",
+        "midi": 28,
+        "tune_cents": 0,
+        "path": "Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_E0_v1_rr1.wav",
+        "bytes": 2852456,
+        "git_blob": "3ec46c827e37588c7f5eed288055e85b75171a08",
+        "sha256": "b510c6c2eb4fb0acba5eaaaa703ebe19025cad3749f645c41f883e4217b338fa"
+      },
+      {
+        "file": "bass/36.wav",
+        "midi": 36,
+        "tune_cents": 0,
+        "path": "Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_C1_v1_rr1.wav",
+        "bytes": 1458252,
+        "git_blob": "e8b4cd7952603319926b7ad8d1ac363c07f61a67",
+        "sha256": "c930941735e707b109878f4734110412ebe26b983c2b3e300510175aedf5e61c"
+      },
+      {
+        "file": "bass/42.wav",
+        "midi": 42,
+        "tune_cents": 0,
+        "path": "Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_F#1_v1_rr1.wav",
+        "bytes": 1322048,
+        "git_blob": "7bcbf7236cdee6c05b998b43bfe3d845d8a07837",
+        "sha256": "a678ba2e2399b7da502628962575e904127d5f5a2a68a6ab6c4237c7281dee4b"
+      },
+      {
+        "file": "bass/49.wav",
+        "midi": 49,
+        "tune_cents": 0,
+        "path": "Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_C#2_v1_rr1.wav",
+        "bytes": 1162724,
+        "git_blob": "6c81a4f26d83527e775f705a8888cde24224e75e",
+        "sha256": "2bbc1f013bf4725dc45dde12d1a83c71bf6681920824932059799c1d4c7e1a4b"
+      }
+    ],
+    "flute": [
+      {
+        "file": "flute/60.wav",
+        "midi": 60,
+        "tune_cents": 0,
+        "path": "Woodwinds/Flute/susvib/LDFlute_susvib_C3_v1_1.wav",
+        "bytes": 2088144,
+        "git_blob": "50220315ef8ca85e92b8809f6c0e15a0c4954cce",
+        "sha256": "073631c8442b275d803e608e840c2ce6cad3b08320018e08510cf3cb57373154"
+      },
+      {
+        "file": "flute/69.wav",
+        "midi": 69,
+        "tune_cents": 0,
+        "path": "Woodwinds/Flute/susvib/LDFlute_susvib_A3_v1_1.wav",
+        "bytes": 2117124,
+        "git_blob": "1e8972d4e28dbf8b48e348b93c7862f29b0edfab",
+        "sha256": "4ea04a7a2ba152752e1b475798619a62f2546f54972caa6ddcd88f29a2046c81"
+      },
+      {
+        "file": "flute/76.wav",
+        "midi": 76,
+        "tune_cents": 0,
+        "path": "Woodwinds/Flute/susvib/LDFlute_susvib_E4_v1_2.wav",
+        "bytes": 1828944,
+        "git_blob": "5df7941f73d2de88cfe8890d52031b4e3fa2b8b4",
+        "sha256": "84c1ecc4e989f25ca72d50dd2f9a5a7d6dfee5084468bfc0e83a33950ec0ce4d"
+      },
+      {
+        "file": "flute/81.wav",
+        "midi": 81,
+        "tune_cents": 0,
+        "path": "Woodwinds/Flute/susvib/LDFlute_susvib_A4_v1_1.wav",
+        "bytes": 1942296,
+        "git_blob": "1202232193c565a79618a1696913714e9fe1ad20",
+        "sha256": "cf3c1c30943b8b8ef8b5b9ced89430c014987a037204098d002f86e424391ba9"
+      },
+      {
+        "file": "flute/88.wav",
+        "midi": 88,
+        "tune_cents": 0,
+        "path": "Woodwinds/Flute/susvib/LDFlute_susvib_E5_v1_2.wav",
+        "bytes": 1858836,
+        "git_blob": "45c715c6e1ca72e4535b9723a030024fea16f40a",
+        "sha256": "87aa10af26ddb9cfbfda1f93831c7031d2f4564f260b71209796a7bc485ec6d4"
+      }
+    ],
+    "oboe": [
+      {
+        "file": "oboe/58.wav",
+        "midi": 58,
+        "tune_cents": 0,
+        "path": "Woodwinds/Oboe/Vib/Oboe_Vib_A#2_v1_Main.wav",
+        "bytes": 1962784,
+        "git_blob": "8123a9c433d1c021b708f6cf71561755f70799cb",
+        "sha256": "d88a2a3666593725a95303d7c326a52ad57c303b4eb3d5c0a8853ce9f4738d7e"
+      },
+      {
+        "file": "oboe/65.wav",
+        "midi": 65,
+        "tune_cents": 0,
+        "path": "Woodwinds/Oboe/Vib/Oboe_Vib_F3_v1_Main.wav",
+        "bytes": 1141364,
+        "git_blob": "87e942dcb4b42530959fa73fa2f9136af9d53214",
+        "sha256": "8daec6f8cb527d791e8edca753a09d46ba4e93fd7de7be5c4766e984f03506fc"
+      },
+      {
+        "file": "oboe/70.wav",
+        "midi": 70,
+        "tune_cents": 0,
+        "path": "Woodwinds/Oboe/Vib/Oboe_Vib_A#3_v1_Main.wav",
+        "bytes": 1190800,
+        "git_blob": "11e415092b541e1b50288f8b6f6adab99bf78cad",
+        "sha256": "22d57ff6221651755e9f4d46852194d5c7df2ed5b7819b47f36aa3c5e0d4c920"
+      },
+      {
+        "file": "oboe/77.wav",
+        "midi": 77,
+        "tune_cents": 0,
+        "path": "Woodwinds/Oboe/Vib/Oboe_Vib_F4_v1_Main.wav",
+        "bytes": 1465564,
+        "git_blob": "9deac7dbdfc715dd85fbef34d904eb271d20370f",
+        "sha256": "370bb0f4ede3b7dee9bee34b9127232ca506db5964b450a7aa6bb7d49977c6ab"
+      },
+      {
+        "file": "oboe/82.wav",
+        "midi": 82,
+        "tune_cents": 0,
+        "path": "Woodwinds/Oboe/Vib/Oboe_Vib_A#4_v1_Main.wav",
+        "bytes": 1238560,
+        "git_blob": "8ba804ac6a7bdd5ef50aa6fe86fc00d0410fcde4",
+        "sha256": "562f006e39ad06b88a7a3c3cea02b96805e69fe0501ee53be7c74fd2bfef2e72"
+      }
+    ],
+    "clarinet": [
+      {
+        "file": "clarinet/50.wav",
+        "midi": 50,
+        "tune_cents": 0,
+        "path": "Woodwinds/Clarinet/susLong/DCClar_susLong_D2_v2_rr1_sum.wav",
+        "bytes": 1689164,
+        "git_blob": "e435f825232aff390c93e0462d9e93e9e488d7ed",
+        "sha256": "b1a793ff45d8f068dd83b591924b1a29bbece98e6e8177b31fc003f2f426fe00"
+      },
+      {
+        "file": "clarinet/58.wav",
+        "midi": 58,
+        "tune_cents": 0,
+        "path": "Woodwinds/Clarinet/susLong/DCClar_susLong_A#2_v2_rr1_sum.wav",
+        "bytes": 1909388,
+        "git_blob": "4ab307dd0c82ce0900eb7439bdb8d0a1008d4034",
+        "sha256": "82be872b7915c833e06910846e3398b55591f69bfe6474c39dd4051742db2700"
+      },
+      {
+        "file": "clarinet/65.wav",
+        "midi": 65,
+        "tune_cents": 0,
+        "path": "Woodwinds/Clarinet/susLong/DCClar_susLong_F3_v2_rr1_sum.wav",
+        "bytes": 2069572,
+        "git_blob": "1a445b0610a060c571574916d140344fc60922b2",
+        "sha256": "3c9a237651cd049cacdf4052ef85ff406da1d9e5d4f59439c20f45a7578ff431"
+      },
+      {
+        "file": "clarinet/74.wav",
+        "midi": 74,
+        "tune_cents": 0,
+        "path": "Woodwinds/Clarinet/susLong/DCClar_susLong_D4_v2_rr1_sum.wav",
+        "bytes": 2047596,
+        "git_blob": "9efaf747591d3c39b7b6e87a077963a1ac71ae45",
+        "sha256": "4bdc53f3ef917cc9146e10cec5eb33744524e8b510c4a39c080dc5c774b3c956"
+      },
+      {
+        "file": "clarinet/82.wav",
+        "midi": 82,
+        "tune_cents": 0,
+        "path": "Woodwinds/Clarinet/susLong/DCClar_susLong_A#4_v2_rr1_sum.wav",
+        "bytes": 1823220,
+        "git_blob": "4250227b229f8f94ea73ecb3ff4e996bfa1cf91b",
+        "sha256": "569e902693e7d04ecd20507f0a3dd0be92a7a3cdf14ab685d89aefacff2a34cb"
+      }
+    ],
+    "bassoon": [
+      {
+        "file": "bassoon/37.wav",
+        "midi": 37,
+        "tune_cents": 0,
+        "path": "Woodwinds/Bassoon/sus/PSBassoon_C#1_v1_1.wav",
+        "bytes": 1090836,
+        "git_blob": "b79ee313cb48502ab0aa8dec46bc9fb5e4077988",
+        "sha256": "fa4a7503610fa847815e8369d30eb14e99dccbcbf3a5948dab79055dddca9140"
+      },
+      {
+        "file": "bassoon/45.wav",
+        "midi": 45,
+        "tune_cents": 0,
+        "path": "Woodwinds/Bassoon/sus/PSBassoon_A1_v1_1.wav",
+        "bytes": 1590160,
+        "git_blob": "cb1109d73a34b69c08b52a2398fb0ba4b775f852",
+        "sha256": "6d123ad58cd31d085d0d6c16f498e5ef9305f7fd0f25b1788968de6e00089c26"
+      },
+      {
+        "file": "bassoon/55.wav",
+        "midi": 55,
+        "tune_cents": 0,
+        "path": "Woodwinds/Bassoon/sus/PSBassoon_G2_v1_1.wav",
+        "bytes": 1509644,
+        "git_blob": "1802d35ea36b486169050595296b758b41b3bfc7",
+        "sha256": "ab779b251e22d0e39dfacd9b760d032ab9c3381eda89c86236c28ae14cfbfcf4"
+      },
+      {
+        "file": "bassoon/63.wav",
+        "midi": 63,
+        "tune_cents": 0,
+        "path": "Woodwinds/Bassoon/sus/PSBassoon_D#3_v1_1.wav",
+        "bytes": 1524036,
+        "git_blob": "f11eba53f3d278cb38b79af9d62b5b769393bbdd",
+        "sha256": "b615ff978c0e61ed49eaff82178b2a3cb87398d561ac3a83355ba745529f8cc8"
+      },
+      {
+        "file": "bassoon/69.wav",
+        "midi": 69,
+        "tune_cents": 0,
+        "path": "Woodwinds/Bassoon/sus/PSBassoon_A3_v1_1.wav",
+        "bytes": 1713280,
+        "git_blob": "59c1fb41b41670807ad44d06d0f54fecac4fa0ae",
+        "sha256": "a029039844afafbf1aff59870d47401fd3a253b9edb47f35122651f6140b9a63"
+      }
+    ],
+    "horn": [
+      {
+        "file": "horn/43.wav",
+        "midi": 43,
+        "tune_cents": 0,
+        "path": "Brass/F Horn/sus/MOHorn_sus_G1_v2_1.wav",
+        "bytes": 1300556,
+        "git_blob": "e09ff9550c6ed4b660baeaba5497040ca7add35e",
+        "sha256": "5f0c30569c0e6b77dc0d70a84cb13e1423dbc8bdbf6c47b54bd8a1f46518aa68"
+      },
+      {
+        "file": "horn/50.wav",
+        "midi": 50,
+        "tune_cents": 0,
+        "path": "Brass/F Horn/sus/MOHorn_sus_D2_v3_1.wav",
+        "bytes": 1746204,
+        "git_blob": "aec5cfdb8e2532338f69f6726c77c1d8e5044f0d",
+        "sha256": "0ed065bfe87f9391c175850bb898132b7deb0e834ee10310819198382dacfd7b"
+      },
+      {
+        "file": "horn/57.wav",
+        "midi": 57,
+        "tune_cents": 0,
+        "path": "Brass/F Horn/sus/MOHorn_sus_A2_v2_1.wav",
+        "bytes": 2542000,
+        "git_blob": "5ea35c7b0bf50d85195ba726380e611817f4ba9a",
+        "sha256": "8fab29daee8570e8a272b373e7ad906bbe6b4845c1994897e45112e71233c708"
+      },
+      {
+        "file": "horn/60.wav",
+        "midi": 60,
+        "tune_cents": 0,
+        "path": "Brass/F Horn/sus/MOHorn_sus_C3_v3_1.wav",
+        "bytes": 2114316,
+        "git_blob": "69e3187ccc4d4338931d412a9f50978ca576db5c",
+        "sha256": "75156ce041d9c60e4de0099b4c6d81cafffd34f45be7bca3e6fa7ebff0eadb80"
+      },
+      {
+        "file": "horn/74.wav",
+        "midi": 74,
+        "tune_cents": 0,
+        "path": "Brass/F Horn/sus/MOHorn_sus_D4_v1_1.wav",
+        "bytes": 1445100,
+        "git_blob": "0d13acd769ecdfc234c416fe859a4eda9aac2f22",
+        "sha256": "2866520e737f3826ee9f53693f148109a9cc2d2e54235db0b92f78b2c100b8f7"
+      }
+    ],
+    "trumpet": [
+      {
+        "file": "trumpet/53.wav",
+        "midi": 53,
+        "tune_cents": 0,
+        "path": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_F2_v1_rr1.wav",
+        "bytes": 2204420,
+        "git_blob": "31229c3ab9801808ee11cd278d11247b1c2ef9aa",
+        "sha256": "abda84b86c7eb12a236e976230bbde9898c709f39ba992424b5426bf612c915b"
+      },
+      {
+        "file": "trumpet/60.wav",
+        "midi": 60,
+        "tune_cents": 0,
+        "path": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_C3_v1_rr1.wav",
+        "bytes": 2677040,
+        "git_blob": "efc0c148e06d6cf1b2c5e65efc568635e4fac38f",
+        "sha256": "fc49adedf0922c42583145eedd7ba4707cf97a92fb446b73bf160003190efebe"
+      },
+      {
+        "file": "trumpet/67.wav",
+        "midi": 67,
+        "tune_cents": 0,
+        "path": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_G3_v1_rr1.wav",
+        "bytes": 3010072,
+        "git_blob": "129e67aa9df78209517b461e38d8d1176a0e2861",
+        "sha256": "949446498df4e1402f00023c91bd45c3b9a793ce8076a871b800e76ce144d4fa"
+      },
+      {
+        "file": "trumpet/74.wav",
+        "midi": 74,
+        "tune_cents": 0,
+        "path": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_D4_v1_rr1.wav",
+        "bytes": 2878200,
+        "git_blob": "5270a6927aa41b90f804df59b9888449aa01a2bb",
+        "sha256": "fa4a3f77ead22cb58afdaa1732b9b6c8ec6033708ae339df6446a56c1b7cc8e9"
+      },
+      {
+        "file": "trumpet/81.wav",
+        "midi": 81,
+        "tune_cents": 0,
+        "path": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_A4_v1_rr1.wav",
+        "bytes": 2528080,
+        "git_blob": "544285c24f712f098254f0f4677cb96e9c272081",
+        "sha256": "f720df13ae0eef9889692283a4ea9033ef4d4826ded3f47dbe81a0dd2585a3cf"
+      }
+    ],
+    "harp": [
+      {
+        "file": "harp/35.wav",
+        "midi": 35,
+        "tune_cents": 0,
+        "path": "Strings/Harp/KSHarp_B1_mf.wav",
+        "bytes": 2284022,
+        "git_blob": "bb26292fd8b4d4d7f95703c69667c8f2234eebc8",
+        "sha256": "284034807efbb429cb63f6fb744834b18e6281a4914e6460de0a5818b5d0d0e6"
+      },
+      {
+        "file": "harp/45.wav",
+        "midi": 45,
+        "tune_cents": 0,
+        "path": "Strings/Harp/KSHarp_A2_mf.wav",
+        "bytes": 2007670,
+        "git_blob": "265383d75cb23b2882ca297e6c50908e3ec8247a",
+        "sha256": "1df9f4d138ca3931fcb458bcdf01304cadf2e5f4eef67bbc17b0e42c0e60fce6"
+      },
+      {
+        "file": "harp/55.wav",
+        "midi": 55,
+        "tune_cents": 0,
+        "path": "Strings/Harp/KSHarp_G3_mf.wav",
+        "bytes": 1806874,
+        "git_blob": "a2f7fcc2bce81d039d9c0c529a94159f589f36e1",
+        "sha256": "62600eb1b37bc2829ca65351f7ca7e506c9ae472abd5bea0765a8b8fa7df2772"
+      },
+      {
+        "file": "harp/62.wav",
+        "midi": 62,
+        "tune_cents": 0,
+        "path": "Strings/Harp/KSHarp_D4_mf.wav",
+        "bytes": 1921690,
+        "git_blob": "342eec5072e2c0a7fb7cb03b6f5b46d84ed6ac69",
+        "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
+      },
+      {
+        "file": "harp/69.wav",
+        "midi": 69,
+        "tune_cents": 0,
+        "path": "Strings/Harp/KSHarp_A4_mf.wav",
+        "bytes": 2143618,
+        "git_blob": "acbece38a84e886cb5516e0f29d6ff5d38900fe1",
+        "sha256": "3665f3975cad4a33f46784aa4f896f4b4319ba2b7831e892d975bc38c9f09f23"
+      },
+      {
+        "file": "harp/76.wav",
+        "midi": 76,
+        "tune_cents": 0,
+        "path": "Strings/Harp/KSHarp_E5_mf.wav",
+        "bytes": 1171586,
+        "git_blob": "20675907d698db011d0c8bc72cf9af4e7a1ac971",
+        "sha256": "95dd9ddb0bd15bee7687906e00f25aafcaa43020cc9501f0e8b6cabf0e9a53ec"
+      },
+      {
+        "file": "harp/86.wav",
+        "midi": 86,
+        "tune_cents": 0,
+        "path": "Strings/Harp/KSHarp_D6_mf.wav",
+        "bytes": 687750,
+        "git_blob": "f66e88f651740695e4971c3197e6a1d61d6380c1",
+        "sha256": "b040b61fb279efa1a9b9c60dcbd8626a37f57ffb30f3b50747a2123ee4db5bd2"
+      }
+    ],
+    "bell": [
+      {
+        "file": "bell/67.wav",
+        "midi": 67,
+        "tune_cents": 0,
+        "path": "Percussion/Glock/glock_medium_G4.wav",
+        "bytes": 1271310,
+        "git_blob": "a7d9ca6c68e4c56327d83f0653ee3e16e4810265",
+        "sha256": "6c4649b13e24fa01e4634edad8fe8edf18aef33facc5d49fe53097b376bac4da"
+      },
+      {
+        "file": "bell/79.wav",
+        "midi": 79,
+        "tune_cents": 0,
+        "path": "Percussion/Glock/glock_medium_G5.wav",
+        "bytes": 1226714,
+        "git_blob": "dbaf80bc3975016095de3a611a202b581931311c",
+        "sha256": "7045c0ef7260e2f1ad11a64406cf7575ed898d1207a91104d33d78caefac63e4"
+      },
+      {
+        "file": "bell/91.wav",
+        "midi": 91,
+        "tune_cents": 0,
+        "path": "Percussion/Glock/glock_medium_G6.wav",
+        "bytes": 843122,
+        "git_blob": "e95738492bdc207b11ad32891a9a1ea090b6719e",
+        "sha256": "a2ba94e59119cd5272c1161fc8b8fbfb94c7b44de45a9a6cc5973b1c332103af"
+      }
+    ],
+    "pizz": [
+      {
+        "file": "pizz/36.wav",
+        "midi": 36,
+        "tune_cents": 0,
+        "path": "Strings/Cello Section/pizzT/pizzT_C1_v2_RR1.wav",
+        "bytes": 981176,
+        "git_blob": "e863415fcc1daf43bb56c7ad2990774f66c1cb98",
+        "sha256": "eb757d0688c447d609e9583c3943b9b51f5dee3c8b309ef6e03cac0c36910f15"
+      },
+      {
+        "file": "pizz/43.wav",
+        "midi": 43,
+        "tune_cents": 0,
+        "path": "Strings/Cello Section/pizzT/pizzT_G1_v2_RR1.wav",
+        "bytes": 884180,
+        "git_blob": "9e6b7510899020e0deffdf7cd84ebc207057ec27",
+        "sha256": "a12366cff3dd68c4a1622bd504161caa9ed18d23f9d03ed413936a0829188cf1"
+      },
+      {
+        "file": "pizz/50.wav",
+        "midi": 50,
+        "tune_cents": 0,
+        "path": "Strings/Cello Section/pizzT/pizzT_D2_v2_RR1.wav",
+        "bytes": 770222,
+        "git_blob": "55891f1ec98c1742b27e0b7565c0ef2f027e9bbc",
+        "sha256": "5f80f5fd2f8f3f2cc33b8e7cdba1c5984b5a8158d6d34cd03fe48ae46b335461"
+      },
+      {
+        "file": "pizz/57.wav",
+        "midi": 57,
+        "tune_cents": 0,
+        "path": "Strings/Cello Section/pizzT/pizzT_A2_v2_RR1.wav",
+        "bytes": 748484,
+        "git_blob": "72e0f0d5d328ff59c7b0227a451c1a226b892265",
+        "sha256": "187df4d1d5621877d32cbfb3d174dcacb85aa59caf3359d9ce398bec4f7ccf56"
+      },
+      {
+        "file": "pizz/64.wav",
+        "midi": 64,
+        "tune_cents": 0,
+        "path": "Strings/Cello Section/pizzT/pizzT_E3_v2_RR1.wav",
+        "bytes": 613436,
+        "git_blob": "81e7e715c82c068767246b948aa5720bdacd61ba",
+        "sha256": "ad072009df18f24c4ae0b2fd4b8cbf803a1ba1d195fcae5ea8c882111e9555b3"
+      },
+      {
+        "file": "pizz/71.wav",
+        "midi": 71,
+        "tune_cents": 0,
+        "path": "Strings/Cello Section/pizzT/pizzT_B3_v2_RR1.wav",
+        "bytes": 528038,
+        "git_blob": "37e30848e2c86eeb1a7fd6f704fc33b23c4afa4b",
+        "sha256": "016e6cc084ae4e60eb52b0a60ffada2314211f1eb5bcc95c6a73b64ac0afbde8"
+      }
+    ],
+    "timpani": [
+      {
+        "file": "timpani/42.wav",
+        "midi": 42,
+        "tune_cents": 0,
+        "path": "Percussion/Timpani/Timpani1_Hit_v1_rr1_Sum.wav",
+        "bytes": 559976,
+        "git_blob": "77c36162c32a539649022e5917e0aa764a9c081b",
+        "sha256": "a43d60795e9eab808866c22b6b6b42a64d3a13f6754838f0100a0a1e9a3029cd"
+      },
+      {
+        "file": "timpani/46.wav",
+        "midi": 46,
+        "tune_cents": 0,
+        "path": "Percussion/Timpani/Timpani2_Hit_v3_rr1_Sum.wav",
+        "bytes": 1895164,
+        "git_blob": "23f38123671e904b64b45c694deec814daff98ce",
+        "sha256": "69e5d604effd3f29c86117d22ad2335f73e43f5d47868dc57d8fa593975ee241"
+      },
+      {
+        "file": "timpani/49.wav",
+        "midi": 49,
+        "tune_cents": 0,
+        "path": "Percussion/Timpani/Timpani3_Hit_v3_rr1_Sum.wav",
+        "bytes": 1608252,
+        "git_blob": "1996b4911a0c0a0d6f8ef7e5efd823fbcc7612ff",
+        "sha256": "46cd2ba3798f9e3a6be515b13dbc37d2ef65c82afb0d0e9e34121e4524bfcd3a"
+      },
+      {
+        "file": "timpani/52.wav",
+        "midi": 52,
+        "tune_cents": 0,
+        "path": "Percussion/Timpani/Timpani4_Hit_v3_rr1_Sum.wav",
+        "bytes": 1012976,
+        "git_blob": "198b2582307137805b0fccef4e7eb71a4398e953",
+        "sha256": "05170757d30297aa680bfbc082c6e438deb1d1d72c5e757610d0b1bbd525968f"
+      },
+      {
+        "file": "timpani/54.wav",
+        "midi": 54,
+        "tune_cents": 0,
+        "path": "Percussion/Timpani/Timpani5_Hit_v3_rr1_Sum.wav",
+        "bytes": 1036528,
+        "git_blob": "52b8d8441ff31e3870572cdbba0ae317c201bfe9",
+        "sha256": "da8212316bb05e3c06c730d6a67ae4b3c8ed90ca5ec8c52410cb9d0cde1bddb4"
+      }
+    ],
+    "snare": [
+      {
+        "file": "snare/38.wav",
+        "midi": 38,
+        "tune_cents": 0,
+        "path": "Percussion/Snare2-HitSN_v5_rr1_Sum.wav",
+        "bytes": 360722,
+        "git_blob": "102f740d546c8f147847ea4243b7c75b6eaa3119",
+        "sha256": "8deb654b739f6dfb01f192b7043a9aad92b7973995246252571240fe712d0876"
+      }
+    ],
+    "cymbal": [
+      {
+        "file": "cymbal/49.wav",
+        "midi": 49,
+        "tune_cents": 0,
+        "path": "Percussion/cymbal-crash1_mp_rr1.wav",
+        "bytes": 1253390,
+        "git_blob": "41338062a3c8c9510959464334b38bbdcdfd1677",
+        "sha256": "36d5beaaaa28cd4865a71647f89743ba4e7f5f76a3a3bc011548ead7303050fc"
+      }
+    ]
+  }
+}

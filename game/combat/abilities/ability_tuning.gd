@@ -104,3 +104,12 @@ extends Resource
 @export_group("嗅嗅 sniff(暴擊;拾取範圍由 B 線套用)")
 @export var sniff_crit_chance: float = 0.08      ## 每層暴擊率
 @export var crit_multiplier: float = 1.5
+
+
+func shake_interval(rank: int) -> int:
+	return maxi(shake_every_min, shake_every - (rank - 1))
+
+
+func shake_damage(rank: int) -> float:
+	var extra := maxi(0, rank - 1 - (shake_every - shake_every_min))
+	return shake_multiplier + shake_multiplier_per_extra_stack * float(extra)

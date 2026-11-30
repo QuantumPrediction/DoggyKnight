@@ -1,0 +1,1502 @@
+{
+  "scope": "Decoded stereo PCM. Engineering checks only. No listener or device results.",
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "audit_sha256": "10f14ffb72f84d3587e1d1aa35ce0acfcb70ebc556362e7bae0f88514cc1a44b",
+  "playback_source_sha256": "e834df467b57c2fb319b3a5abecc8365f497f1d35b3f7ac7f11b8880b3738abf",
+  "config_sha256": "9bd4eceb446618c3a706e84e4f4ab47cbce1a1e5b88e58b9c076eb11b237340f",
+  "method": {
+    "max_mix_pressure_relative_dB": -3.0,
+    "mix_measured_before_deck": true,
+    "shipped_normal_deck_dB": -9,
+    "peak_limit_dBTP": -1.0,
+    "mono_loss_limit_dB": 3.0,
+    "min_exclusive_duration_s": 58.0,
+    "seam_window_each_side_s": 0.25,
+    "seam_local_p99_multiplier": 3.0,
+    "seam_absolute_floor": 0.002,
+    "seam_fraction": "largest channel wrap step divided by max(floor,multiplier*local p99). Limit 1.",
+    "mono_loss": "power of L,R compared with equal-weight (L+R)/2 in both channels."
+  },
+  "baseline_ref": "04da56b0eed2b94a520d2576162c96c0aa25af85",
+  "baseline": {
+    "total_bytes": 14232134,
+    "failures": [],
+    "cues": {
+      "field": {
+        "duration_s": 73.846156,
+        "assets": {
+          "field": {
+            "sha256": "3c138eda6bf16d64867a58092a13fc3e58a6f735953c06378e96142c06791fb0",
+            "bytes": 827185,
+            "rate": 32000,
+            "frames": 2363077
+          },
+          "field_pressure": {
+            "sha256": "89c143613cb93c3da1fc9735b0ccb9fb513aa080c18b8e155a4c82e0e4c7eb84",
+            "bytes": 636827,
+            "rate": 32000,
+            "frames": 2363077
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -17.0,
+            "true_peak_dBTP": -6.7,
+            "mono_loss_dB": 0.05,
+            "seam_fraction": 0.089
+          },
+          "pressure": {
+            "I_LUFS": -33.4,
+            "true_peak_dBTP": -14.2,
+            "mono_loss_dB": 0.01,
+            "seam_fraction": 0.059
+          },
+          "max_mix": {
+            "I_LUFS": -17.0,
+            "true_peak_dBTP": -6.5,
+            "mono_loss_dB": 0.05,
+            "seam_fraction": 0.094
+          }
+        }
+      },
+      "boss": {
+        "duration_s": 61.935469,
+        "assets": {
+          "boss": {
+            "sha256": "16b8f90be95901dd943bfe097448fe6ee783a336a492ac1f315e11e834a66e58",
+            "bytes": 388126,
+            "rate": 32000,
+            "frames": 1981935
+          },
+          "boss_pressure": {
+            "sha256": "ee4219b1063c0c74138f39914b0423a89fe95c14cf3e831c37db4599cba83115",
+            "bytes": 574945,
+            "rate": 32000,
+            "frames": 1981935
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -19.0,
+            "true_peak_dBTP": -8.3,
+            "mono_loss_dB": 0.06,
+            "seam_fraction": 0.102
+          },
+          "pressure": {
+            "I_LUFS": -25.4,
+            "true_peak_dBTP": -11.6,
+            "mono_loss_dB": 0.03,
+            "seam_fraction": 0.097
+          },
+          "max_mix": {
+            "I_LUFS": -18.2,
+            "true_peak_dBTP": -7.2,
+            "mono_loss_dB": 0.05,
+            "seam_fraction": 0.072
+          }
+        }
+      },
+      "field_2": {
+        "duration_s": 76.8,
+        "assets": {
+          "field_2": {
+            "sha256": "b43ce9a9555e5a03d8e0d34c6eecb380f14311d64e41a32d43c8756309359785",
+            "bytes": 610662,
+            "rate": 32000,
+            "frames": 2457600
+          },
+          "field_2_pressure": {
+            "sha256": "35f661b95957c6b5f9ad78ffa28a154d619d805afe7b552308ae624712eebc68",
+            "bytes": 632028,
+            "rate": 32000,
+            "frames": 2457600
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -20.0,
+            "true_peak_dBTP": -7.8,
+            "mono_loss_dB": 0.09,
+            "seam_fraction": 0.031
+          },
+          "pressure": {
+            "I_LUFS": -33.5,
+            "true_peak_dBTP": -14.2,
+            "mono_loss_dB": 0.01,
+            "seam_fraction": 0.065
+          },
+          "max_mix": {
+            "I_LUFS": -19.9,
+            "true_peak_dBTP": -7.0,
+            "mono_loss_dB": 0.08,
+            "seam_fraction": 0.028
+          }
+        }
+      },
+      "boss_2": {
+        "duration_s": 64.0,
+        "assets": {
+          "boss_2": {
+            "sha256": "3c04342d80f3b8de5daa8240af5b1dc426e60200eddbf6c887a6dfe3910e0c82",
+            "bytes": 424903,
+            "rate": 32000,
+            "frames": 2048000
+          },
+          "boss_2_pressure": {
+            "sha256": "b04c862bdd600a376d0a126d81877c321c53a0746b4533b2d8da9b0c6577b6af",
+            "bytes": 609164,
+            "rate": 32000,
+            "frames": 2048000
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -19.0,
+            "true_peak_dBTP": -8.8,
+            "mono_loss_dB": 0.06,
+            "seam_fraction": 0.021
+          },
+          "pressure": {
+            "I_LUFS": -25.6,
+            "true_peak_dBTP": -10.8,
+            "mono_loss_dB": 0.04,
+            "seam_fraction": 0.116
+          },
+          "max_mix": {
+            "I_LUFS": -18.3,
+            "true_peak_dBTP": -7.6,
+            "mono_loss_dB": 0.05,
+            "seam_fraction": 0.022
+          }
+        }
+      },
+      "field_3": {
+        "duration_s": 87.272719,
+        "assets": {
+          "field_3": {
+            "sha256": "b90648887e580d1217916d7315beef0ab4f99fa7524ffbeb1b9d01c92cb667bb",
+            "bytes": 933545,
+            "rate": 32000,
+            "frames": 2792727
+          },
+          "field_3_pressure": {
+            "sha256": "2962edf8988246c7848f1d3bc5c52dd377923c6e0c7932e6e7c11726d9b13857",
+            "bytes": 668606,
+            "rate": 32000,
+            "frames": 2792727
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -17.3,
+            "true_peak_dBTP": -7.8,
+            "mono_loss_dB": 0.04,
+            "seam_fraction": 0.055
+          },
+          "pressure": {
+            "I_LUFS": -34.0,
+            "true_peak_dBTP": -13.6,
+            "mono_loss_dB": 0.01,
+            "seam_fraction": 0.074
+          },
+          "max_mix": {
+            "I_LUFS": -17.2,
+            "true_peak_dBTP": -6.9,
+            "mono_loss_dB": 0.04,
+            "seam_fraction": 0.061
+          }
+        }
+      },
+      "boss_3": {
+        "duration_s": 66.206906,
+        "assets": {
+          "boss_3": {
+            "sha256": "3238e8608d759372c3630e8e8cdc3cbc252d0c0851705236c0882ed2750f02e8",
+            "bytes": 672182,
+            "rate": 32000,
+            "frames": 2118621
+          },
+          "boss_3_pressure": {
+            "sha256": "acb39e334492ea14bbf5f6463f5c9cb41a32040f00ed36cb26903a9d0b9cda2f",
+            "bytes": 621887,
+            "rate": 32000,
+            "frames": 2118621
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -17.4,
+            "true_peak_dBTP": -7.0,
+            "mono_loss_dB": 0.05,
+            "seam_fraction": 0.033
+          },
+          "pressure": {
+            "I_LUFS": -26.1,
+            "true_peak_dBTP": -10.4,
+            "mono_loss_dB": 0.03,
+            "seam_fraction": 0.127
+          },
+          "max_mix": {
+            "I_LUFS": -16.9,
+            "true_peak_dBTP": -6.5,
+            "mono_loss_dB": 0.04,
+            "seam_fraction": 0.063
+          }
+        }
+      },
+      "field_4": {
+        "duration_s": 71.111125,
+        "assets": {
+          "field_4": {
+            "sha256": "76d5b667b7c6d5b6f9f34d778d3074218f376d67a6215c14baa52840bf14e107",
+            "bytes": 531268,
+            "rate": 32000,
+            "frames": 2275556
+          },
+          "field_4_pressure": {
+            "sha256": "67365dc8b3c810b7402f83ffb9fca6e90bb9e052871d81e80340ebfba60cd095",
+            "bytes": 621535,
+            "rate": 32000,
+            "frames": 2275556
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -20.0,
+            "true_peak_dBTP": -8.3,
+            "mono_loss_dB": 0.08,
+            "seam_fraction": 0.033
+          },
+          "pressure": {
+            "I_LUFS": -33.3,
+            "true_peak_dBTP": -14.5,
+            "mono_loss_dB": 0.01,
+            "seam_fraction": 0.052
+          },
+          "max_mix": {
+            "I_LUFS": -19.9,
+            "true_peak_dBTP": -7.8,
+            "mono_loss_dB": 0.08,
+            "seam_fraction": 0.029
+          }
+        }
+      },
+      "boss_4": {
+        "duration_s": 60.0,
+        "assets": {
+          "boss_4": {
+            "sha256": "6c505ece13b301fadb06ffb23778fbcf32a489ad92db27fc60f99325e19850f7",
+            "bytes": 361236,
+            "rate": 32000,
+            "frames": 1920000
+          },
+          "boss_4_pressure": {
+            "sha256": "eeda44942eb07be137a10df06e0cf70c0e519642343ea430d6a585a1f720a285",
+            "bytes": 553320,
+            "rate": 32000,
+            "frames": 1920000
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -18.7,
+            "true_peak_dBTP": -8.1,
+            "mono_loss_dB": 0.07,
+            "seam_fraction": 0.048
+          },
+          "pressure": {
+            "I_LUFS": -25.3,
+            "true_peak_dBTP": -11.0,
+            "mono_loss_dB": 0.03,
+            "seam_fraction": 0.035
+          },
+          "max_mix": {
+            "I_LUFS": -17.9,
+            "true_peak_dBTP": -6.2,
+            "mono_loss_dB": 0.05,
+            "seam_fraction": 0.018
+          }
+        }
+      },
+      "field_5": {
+        "duration_s": 81.702125,
+        "assets": {
+          "field_5": {
+            "sha256": "7121566b0dda5521966ecc81c57645093cada2015637982feb9d6f3d892449c2",
+            "bytes": 573794,
+            "rate": 32000,
+            "frames": 2614468
+          },
+          "field_5_pressure": {
+            "sha256": "647e029f9b3b91395bfd251b4a997589385202f0469e0f93b0e1369ca70202e0",
+            "bytes": 661153,
+            "rate": 32000,
+            "frames": 2614468
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -19.8,
+            "true_peak_dBTP": -7.8,
+            "mono_loss_dB": 0.08,
+            "seam_fraction": 0.042
+          },
+          "pressure": {
+            "I_LUFS": -33.8,
+            "true_peak_dBTP": -12.8,
+            "mono_loss_dB": 0.01,
+            "seam_fraction": 0.068
+          },
+          "max_mix": {
+            "I_LUFS": -19.7,
+            "true_peak_dBTP": -7.0,
+            "mono_loss_dB": 0.08,
+            "seam_fraction": 0.037
+          }
+        }
+      },
+      "boss_5": {
+        "duration_s": 59.076937,
+        "assets": {
+          "boss_5": {
+            "sha256": "ef0796593889974ed553b4a9c6eb03b2b1ed9e0984398923f03e2c51e1866ccf",
+            "bytes": 370896,
+            "rate": 32000,
+            "frames": 1890462
+          },
+          "boss_5_pressure": {
+            "sha256": "d3c4ecb07df24ee84bf503326ef83cc74ce08e0d98be7ace3f60dc80b6d911f5",
+            "bytes": 566214,
+            "rate": 32000,
+            "frames": 1890462
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -19.0,
+            "true_peak_dBTP": -8.4,
+            "mono_loss_dB": 0.07,
+            "seam_fraction": 0.026
+          },
+          "pressure": {
+            "I_LUFS": -25.4,
+            "true_peak_dBTP": -10.8,
+            "mono_loss_dB": 0.03,
+            "seam_fraction": 0.054
+          },
+          "max_mix": {
+            "I_LUFS": -18.3,
+            "true_peak_dBTP": -6.9,
+            "mono_loss_dB": 0.06,
+            "seam_fraction": 0.021
+          }
+        }
+      },
+      "field_6": {
+        "duration_s": 75.294125,
+        "assets": {
+          "field_6": {
+            "sha256": "7e7940d7171e9cba5d00232f08034058bff1d9043d8b9425f04def8cc92e514a",
+            "bytes": 821805,
+            "rate": 32000,
+            "frames": 2409412
+          },
+          "field_6_pressure": {
+            "sha256": "7b4f3ba265e68c5489c394af9edaa2903b8fc36874073209fa395ad3e9434e70",
+            "bytes": 640939,
+            "rate": 32000,
+            "frames": 2409412
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -17.0,
+            "true_peak_dBTP": -6.8,
+            "mono_loss_dB": 0.04,
+            "seam_fraction": 0.045
+          },
+          "pressure": {
+            "I_LUFS": -33.5,
+            "true_peak_dBTP": -14.1,
+            "mono_loss_dB": 0.01,
+            "seam_fraction": 0.061
+          },
+          "max_mix": {
+            "I_LUFS": -17.0,
+            "true_peak_dBTP": -6.5,
+            "mono_loss_dB": 0.04,
+            "seam_fraction": 0.05
+          }
+        }
+      },
+      "boss_6": {
+        "duration_s": 60.952375,
+        "assets": {
+          "boss_6": {
+            "sha256": "dccc8f5d92f2dbe4fbcd7a3cfc998f1cd1d923c3fc4bbf9e2ccc0e5c2b1334f4",
+            "bytes": 365805,
+            "rate": 32000,
+            "frames": 1950476
+          },
+          "boss_6_pressure": {
+            "sha256": "e45017e38580da00ae23bf17bc95ad85d3a209c81d0192c7f949351d63c9077e",
+            "bytes": 564109,
+            "rate": 32000,
+            "frames": 1950476
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -18.9,
+            "true_peak_dBTP": -8.2,
+            "mono_loss_dB": 0.07,
+            "seam_fraction": 0.016
+          },
+          "pressure": {
+            "I_LUFS": -25.9,
+            "true_peak_dBTP": -10.8,
+            "mono_loss_dB": 0.04,
+            "seam_fraction": 0.132
+          },
+          "max_mix": {
+            "I_LUFS": -18.2,
+            "true_peak_dBTP": -6.1,
+            "mono_loss_dB": 0.06,
+            "seam_fraction": 0.073
+          }
+        }
+      }
+    }
+  },
+  "candidate": {
+    "total_bytes": 19755623,
+    "failures": [],
+    "cues": {
+      "field": {
+        "duration_s": 64.0,
+        "assets": {
+          "field": {
+            "sha256": "e8fb2d0edcb6824763dfc618f559c88786888a41242616c099ddb4adc50f3131",
+            "bytes": 822250,
+            "rate": 44100,
+            "frames": 2822400
+          },
+          "field_pressure": {
+            "sha256": "8350bf4fe8d071b11cf93066d2cfa759e6ba1a3c59cb347101fd06e94d69683c",
+            "bytes": 676956,
+            "rate": 44100,
+            "frames": 2822400
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -16.1,
+            "true_peak_dBTP": -3.2,
+            "mono_loss_dB": 1.22,
+            "seam_fraction": 0.097
+          },
+          "pressure": {
+            "I_LUFS": -21.6,
+            "true_peak_dBTP": -5.7,
+            "mono_loss_dB": 0.73,
+            "seam_fraction": 0.288
+          },
+          "max_mix": {
+            "I_LUFS": -15.7,
+            "true_peak_dBTP": -3.1,
+            "mono_loss_dB": 1.16,
+            "seam_fraction": 0.141
+          }
+        }
+      },
+      "boss": {
+        "duration_s": 67.964603,
+        "assets": {
+          "boss": {
+            "sha256": "9c2fbaf8796997b28acc65c27c15765814469e9339926c0985ffef6ffabefdbb",
+            "bytes": 763296,
+            "rate": 44100,
+            "frames": 2997239
+          },
+          "boss_pressure": {
+            "sha256": "416179080752649cd5b3c99de82d98f4f396fc3d2fccc4a51d3deb982a4db141",
+            "bytes": 783099,
+            "rate": 44100,
+            "frames": 2997239
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -16.3,
+            "true_peak_dBTP": -4.0,
+            "mono_loss_dB": 0.71,
+            "seam_fraction": 0.002
+          },
+          "pressure": {
+            "I_LUFS": -22.1,
+            "true_peak_dBTP": -4.7,
+            "mono_loss_dB": 0.74,
+            "seam_fraction": 0.157
+          },
+          "max_mix": {
+            "I_LUFS": -15.8,
+            "true_peak_dBTP": -3.9,
+            "mono_loss_dB": 0.71,
+            "seam_fraction": 0.072
+          }
+        }
+      },
+      "field_2": {
+        "duration_s": 72.452834,
+        "assets": {
+          "field_2": {
+            "sha256": "3976ab2f81bbd1252b8855abd785a0d4714b0c216d04c06d482de727c0307ab9",
+            "bytes": 870634,
+            "rate": 44100,
+            "frames": 3195170
+          },
+          "field_2_pressure": {
+            "sha256": "5f121d4f860ab5745e8b11669481fce681277b95a7622f98d4ae8a5e4af7310c",
+            "bytes": 833661,
+            "rate": 44100,
+            "frames": 3195170
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -16.3,
+            "true_peak_dBTP": -2.0,
+            "mono_loss_dB": 0.75,
+            "seam_fraction": 0.021
+          },
+          "pressure": {
+            "I_LUFS": -22.9,
+            "true_peak_dBTP": -6.5,
+            "mono_loss_dB": 0.79,
+            "seam_fraction": 0.056
+          },
+          "max_mix": {
+            "I_LUFS": -15.9,
+            "true_peak_dBTP": -2.0,
+            "mono_loss_dB": 0.75,
+            "seam_fraction": 0.022
+          }
+        }
+      },
+      "boss_2": {
+        "duration_s": 61.276599,
+        "assets": {
+          "boss_2": {
+            "sha256": "a9b9cf36bb7d382f6757e043c433015168fbbdb272c39a84ad9a6e3bdb2b16ba",
+            "bytes": 777679,
+            "rate": 44100,
+            "frames": 2702298
+          },
+          "boss_2_pressure": {
+            "sha256": "a44bc985402120c02264fc21b28e15cef5973c25410d507f229a372bcef6f86f",
+            "bytes": 706843,
+            "rate": 44100,
+            "frames": 2702298
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -16.4,
+            "true_peak_dBTP": -2.8,
+            "mono_loss_dB": 1.0,
+            "seam_fraction": 0.055
+          },
+          "pressure": {
+            "I_LUFS": -22.9,
+            "true_peak_dBTP": -7.6,
+            "mono_loss_dB": 0.75,
+            "seam_fraction": 0.011
+          },
+          "max_mix": {
+            "I_LUFS": -16.0,
+            "true_peak_dBTP": -2.2,
+            "mono_loss_dB": 0.96,
+            "seam_fraction": 0.055
+          }
+        }
+      },
+      "field_3": {
+        "duration_s": 94.117642,
+        "assets": {
+          "field_3": {
+            "sha256": "6f05af98d5ca73f4f46435e87558e603c41006875fa5df6bd87b9c2baf8b2853",
+            "bytes": 1184704,
+            "rate": 44100,
+            "frames": 4150588
+          },
+          "field_3_pressure": {
+            "sha256": "ba8ff66d6105fda43e4db950afebf523cca2c6a468075ff9ccea302b37e40b71",
+            "bytes": 974221,
+            "rate": 44100,
+            "frames": 4150588
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -16.2,
+            "true_peak_dBTP": -4.5,
+            "mono_loss_dB": 1.08,
+            "seam_fraction": 0.247
+          },
+          "pressure": {
+            "I_LUFS": -21.7,
+            "true_peak_dBTP": -7.3,
+            "mono_loss_dB": 0.67,
+            "seam_fraction": 0.059
+          },
+          "max_mix": {
+            "I_LUFS": -15.7,
+            "true_peak_dBTP": -3.4,
+            "mono_loss_dB": 1.03,
+            "seam_fraction": 0.187
+          }
+        }
+      },
+      "boss_3": {
+        "duration_s": 65.242721,
+        "assets": {
+          "boss_3": {
+            "sha256": "3a74ef2c8e6e997c579af2de28297f0ca0213ed0ec1eeb329f74114cd753b530",
+            "bytes": 823941,
+            "rate": 44100,
+            "frames": 2877204
+          },
+          "boss_3_pressure": {
+            "sha256": "8a726a3fc1cc166939f53738a02f8fa5e2e12cc26d1da6c568a6036e1a27b0f1",
+            "bytes": 739563,
+            "rate": 44100,
+            "frames": 2877204
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -15.8,
+            "true_peak_dBTP": -3.6,
+            "mono_loss_dB": 0.82,
+            "seam_fraction": 0.031
+          },
+          "pressure": {
+            "I_LUFS": -22.0,
+            "true_peak_dBTP": -6.6,
+            "mono_loss_dB": 0.7,
+            "seam_fraction": 0.128
+          },
+          "max_mix": {
+            "I_LUFS": -15.3,
+            "true_peak_dBTP": -2.4,
+            "mono_loss_dB": 0.8,
+            "seam_fraction": 0.03
+          }
+        }
+      },
+      "field_4": {
+        "duration_s": 63.296712,
+        "assets": {
+          "field_4": {
+            "sha256": "44fdf9b511dd5d2a83189cbe9061b944003cb43eac0703db8389c0cbc02a966a",
+            "bytes": 778264,
+            "rate": 44100,
+            "frames": 2791385
+          },
+          "field_4_pressure": {
+            "sha256": "a491f17d7774b45b197f2a96386357e04c1ea8c8265f3ce847ac1a8d652817fb",
+            "bytes": 680963,
+            "rate": 44100,
+            "frames": 2791385
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -15.8,
+            "true_peak_dBTP": -4.0,
+            "mono_loss_dB": 0.75,
+            "seam_fraction": 0.158
+          },
+          "pressure": {
+            "I_LUFS": -21.9,
+            "true_peak_dBTP": -5.5,
+            "mono_loss_dB": 0.62,
+            "seam_fraction": 0.037
+          },
+          "max_mix": {
+            "I_LUFS": -15.3,
+            "true_peak_dBTP": -3.3,
+            "mono_loss_dB": 0.73,
+            "seam_fraction": 0.158
+          }
+        }
+      },
+      "boss_4": {
+        "duration_s": 69.189184,
+        "assets": {
+          "boss_4": {
+            "sha256": "6284b2491eb58d67aede05e2fd393d758e93c384ba3c522dfc04645c7b24e8d8",
+            "bytes": 830879,
+            "rate": 44100,
+            "frames": 3051243
+          },
+          "boss_4_pressure": {
+            "sha256": "ad33be01013cc64cb97d4adcb6613bf799e80829568ecb7380e43017f0892960",
+            "bytes": 765412,
+            "rate": 44100,
+            "frames": 3051243
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -16.2,
+            "true_peak_dBTP": -3.3,
+            "mono_loss_dB": 0.79,
+            "seam_fraction": 0.032
+          },
+          "pressure": {
+            "I_LUFS": -22.3,
+            "true_peak_dBTP": -7.1,
+            "mono_loss_dB": 1.12,
+            "seam_fraction": 0.024
+          },
+          "max_mix": {
+            "I_LUFS": -15.7,
+            "true_peak_dBTP": -2.8,
+            "mono_loss_dB": 0.83,
+            "seam_fraction": 0.036
+          }
+        }
+      },
+      "field_5": {
+        "duration_s": 66.976735,
+        "assets": {
+          "field_5": {
+            "sha256": "f56d62211ee208e393df4437299df3e19673d8ff978f94a391de69acb9ceca6c",
+            "bytes": 822854,
+            "rate": 44100,
+            "frames": 2953674
+          },
+          "field_5_pressure": {
+            "sha256": "d87b07b0213a7eaedb589d677547e87fa7b58fce9670ba114f0050c218c4fb97",
+            "bytes": 802699,
+            "rate": 44100,
+            "frames": 2953674
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -16.2,
+            "true_peak_dBTP": -3.4,
+            "mono_loss_dB": 0.92,
+            "seam_fraction": 0.127
+          },
+          "pressure": {
+            "I_LUFS": -22.0,
+            "true_peak_dBTP": -6.5,
+            "mono_loss_dB": 0.91,
+            "seam_fraction": 0.01
+          },
+          "max_mix": {
+            "I_LUFS": -15.7,
+            "true_peak_dBTP": -2.2,
+            "mono_loss_dB": 0.92,
+            "seam_fraction": 0.085
+          }
+        }
+      },
+      "boss_5": {
+        "duration_s": 60.0,
+        "assets": {
+          "boss_5": {
+            "sha256": "4fe8ea197a311c1383aa755b051485c74c84214b7b496b2f264991bc9282a7d6",
+            "bytes": 753319,
+            "rate": 44100,
+            "frames": 2646000
+          },
+          "boss_5_pressure": {
+            "sha256": "d7168202141ecebdb1eafc06640b1e00c4aa84ac4aa45f63b61cf99d38970885",
+            "bytes": 749962,
+            "rate": 44100,
+            "frames": 2646000
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -16.2,
+            "true_peak_dBTP": -4.7,
+            "mono_loss_dB": 0.88,
+            "seam_fraction": 0.204
+          },
+          "pressure": {
+            "I_LUFS": -22.5,
+            "true_peak_dBTP": -4.8,
+            "mono_loss_dB": 0.92,
+            "seam_fraction": 0.076
+          },
+          "max_mix": {
+            "I_LUFS": -15.8,
+            "true_peak_dBTP": -3.1,
+            "mono_loss_dB": 0.89,
+            "seam_fraction": 0.222
+          }
+        }
+      },
+      "field_6": {
+        "duration_s": 85.333333,
+        "assets": {
+          "field_6": {
+            "sha256": "f24653586b00716383a5f0b10d46dc436ad577d6daa1a3100821ccf86e3b6592",
+            "bytes": 1020554,
+            "rate": 44100,
+            "frames": 3763200
+          },
+          "field_6_pressure": {
+            "sha256": "3333cbda7cc49b6818acbe345ba693debc9c0982bb33354db738b88d6b98ff07",
+            "bytes": 976068,
+            "rate": 44100,
+            "frames": 3763200
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -16.8,
+            "true_peak_dBTP": -2.3,
+            "mono_loss_dB": 0.75,
+            "seam_fraction": 0.08
+          },
+          "pressure": {
+            "I_LUFS": -22.6,
+            "true_peak_dBTP": -7.5,
+            "mono_loss_dB": 0.62,
+            "seam_fraction": 0.012
+          },
+          "max_mix": {
+            "I_LUFS": -16.2,
+            "true_peak_dBTP": -2.0,
+            "mono_loss_dB": 0.72,
+            "seam_fraction": 0.075
+          }
+        }
+      },
+      "boss_6": {
+        "duration_s": 65.084739,
+        "assets": {
+          "boss_6": {
+            "sha256": "521433957c01c4f48bca26f79b4dd5692c87b6ea59373790b91bd385cbb6d793",
+            "bytes": 805684,
+            "rate": 44100,
+            "frames": 2870237
+          },
+          "boss_6_pressure": {
+            "sha256": "c728dee6dc266b8321c6fe1f4299c8ad2211d6946da43d013f95732945868b98",
+            "bytes": 812118,
+            "rate": 44100,
+            "frames": 2870237
+          }
+        },
+        "signal": {
+          "base": {
+            "I_LUFS": -16.3,
+            "true_peak_dBTP": -4.0,
+            "mono_loss_dB": 0.95,
+            "seam_fraction": 0.183
+          },
+          "pressure": {
+            "I_LUFS": -22.4,
+            "true_peak_dBTP": -4.9,
+            "mono_loss_dB": 0.81,
+            "seam_fraction": 0.259
+          },
+          "max_mix": {
+            "I_LUFS": -15.8,
+            "true_peak_dBTP": -2.9,
+            "mono_loss_dB": 0.93,
+            "seam_fraction": 0.204
+          }
+        }
+      }
+    }
+  },
+  "native": {
+    "chapters": [
+      {
+        "boss_playback": {
+          "base_sha256": "9c2fbaf8796997b28acc65c27c15765814469e9339926c0985ffef6ffabefdbb",
+          "length_s": 67.9646,
+          "pcm": {
+            "frames": 12288,
+            "peak": 0.113574,
+            "rms": 0.043566
+          },
+          "pressure_sha256": "416179080752649cd5b3c99de82d98f4f396fc3d2fccc4a51d3deb982a4db141",
+          "startup_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "track": "boss"
+        },
+        "chapter": 1,
+        "field_playback": {
+          "base_sha256": "e8fb2d0edcb6824763dfc618f559c88786888a41242616c099ddb4adc50f3131",
+          "length_s": 64.0,
+          "pcm": {
+            "frames": 12288,
+            "peak": 0.1482547,
+            "rms": 0.0462199
+          },
+          "pressure_sha256": "8350bf4fe8d071b11cf93066d2cfa759e6ba1a3c59cb347101fd06e94d69683c",
+          "startup_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "track": "field"
+        },
+        "midboss": "boss",
+        "room_tracks": [
+          "field",
+          "field",
+          "field",
+          "field",
+          "field",
+          "boss"
+        ]
+      },
+      {
+        "boss_playback": {
+          "base_sha256": "a9b9cf36bb7d382f6757e043c433015168fbbdb272c39a84ad9a6e3bdb2b16ba",
+          "length_s": 61.2766,
+          "pcm": {
+            "frames": 8192,
+            "peak": 0.0882427,
+            "rms": 0.0269945
+          },
+          "pressure_sha256": "a44bc985402120c02264fc21b28e15cef5973c25410d507f229a372bcef6f86f",
+          "startup_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "track": "boss_2"
+        },
+        "chapter": 2,
+        "field_playback": {
+          "base_sha256": "3976ab2f81bbd1252b8855abd785a0d4714b0c216d04c06d482de727c0307ab9",
+          "length_s": 72.45284,
+          "pcm": {
+            "frames": 12288,
+            "peak": 0.1701333,
+            "rms": 0.0420365
+          },
+          "pressure_sha256": "5f121d4f860ab5745e8b11669481fce681277b95a7622f98d4ae8a5e4af7310c",
+          "startup_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "track": "field_2"
+        },
+        "midboss": "boss_2",
+        "room_tracks": [
+          "field_2",
+          "field_2",
+          "field_2",
+          "field_2",
+          "field_2",
+          "boss_2"
+        ]
+      },
+      {
+        "boss_playback": {
+          "base_sha256": "3a74ef2c8e6e997c579af2de28297f0ca0213ed0ec1eeb329f74114cd753b530",
+          "length_s": 65.24272,
+          "pcm": {
+            "frames": 12288,
+            "peak": 0.1690872,
+            "rms": 0.0574345
+          },
+          "pressure_sha256": "8a726a3fc1cc166939f53738a02f8fa5e2e12cc26d1da6c568a6036e1a27b0f1",
+          "startup_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "track": "boss_3"
+        },
+        "chapter": 3,
+        "field_playback": {
+          "base_sha256": "6f05af98d5ca73f4f46435e87558e603c41006875fa5df6bd87b9c2baf8b2853",
+          "length_s": 94.11765,
+          "pcm": {
+            "frames": 12288,
+            "peak": 0.1474995,
+            "rms": 0.0397327
+          },
+          "pressure_sha256": "ba8ff66d6105fda43e4db950afebf523cca2c6a468075ff9ccea302b37e40b71",
+          "startup_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "track": "field_3"
+        },
+        "midboss": "boss_3",
+        "room_tracks": [
+          "field_3",
+          "field_3",
+          "field_3",
+          "field_3",
+          "field_3",
+          "boss_3"
+        ]
+      },
+      {
+        "boss_playback": {
+          "base_sha256": "6284b2491eb58d67aede05e2fd393d758e93c384ba3c522dfc04645c7b24e8d8",
+          "length_s": 69.18919,
+          "pcm": {
+            "frames": 8192,
+            "peak": 0.1804414,
+            "rms": 0.041093
+          },
+          "pressure_sha256": "ad33be01013cc64cb97d4adcb6613bf799e80829568ecb7380e43017f0892960",
+          "startup_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "track": "boss_4"
+        },
+        "chapter": 4,
+        "field_playback": {
+          "base_sha256": "44fdf9b511dd5d2a83189cbe9061b944003cb43eac0703db8389c0cbc02a966a",
+          "length_s": 63.29671,
+          "pcm": {
+            "frames": 12288,
+            "peak": 0.1134252,
+            "rms": 0.0448067
+          },
+          "pressure_sha256": "a491f17d7774b45b197f2a96386357e04c1ea8c8265f3ce847ac1a8d652817fb",
+          "startup_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "track": "field_4"
+        },
+        "midboss": "boss_4",
+        "room_tracks": [
+          "field_4",
+          "field_4",
+          "field_4",
+          "field_4",
+          "field_4",
+          "boss_4"
+        ]
+      },
+      {
+        "boss_playback": {
+          "base_sha256": "4fe8ea197a311c1383aa755b051485c74c84214b7b496b2f264991bc9282a7d6",
+          "length_s": 60.0,
+          "pcm": {
+            "frames": 12288,
+            "peak": 0.1453831,
+            "rms": 0.0454358
+          },
+          "pressure_sha256": "d7168202141ecebdb1eafc06640b1e00c4aa84ac4aa45f63b61cf99d38970885",
+          "startup_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "track": "boss_5"
+        },
+        "chapter": 5,
+        "field_playback": {
+          "base_sha256": "f56d62211ee208e393df4437299df3e19673d8ff978f94a391de69acb9ceca6c",
+          "length_s": 66.97674,
+          "pcm": {
+            "frames": 12288,
+            "peak": 0.1206992,
+            "rms": 0.0320572
+          },
+          "pressure_sha256": "d87b07b0213a7eaedb589d677547e87fa7b58fce9670ba114f0050c218c4fb97",
+          "startup_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "track": "field_5"
+        },
+        "midboss": "boss_5",
+        "room_tracks": [
+          "field_5",
+          "field_5",
+          "field_5",
+          "field_5",
+          "field_5",
+          "boss_5"
+        ]
+      },
+      {
+        "boss_playback": {
+          "base_sha256": "521433957c01c4f48bca26f79b4dd5692c87b6ea59373790b91bd385cbb6d793",
+          "length_s": 65.08474,
+          "pcm": {
+            "frames": 12288,
+            "peak": 0.1275855,
+            "rms": 0.0347146
+          },
+          "pressure_sha256": "c728dee6dc266b8321c6fe1f4299c8ad2211d6946da43d013f95732945868b98",
+          "startup_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "track": "boss_6"
+        },
+        "chapter": 6,
+        "field_playback": {
+          "base_sha256": "f24653586b00716383a5f0b10d46dc436ad577d6daa1a3100821ccf86e3b6592",
+          "length_s": 85.33334,
+          "pcm": {
+            "frames": 8192,
+            "peak": 0.14232,
+            "rms": 0.0373659
+          },
+          "pressure_sha256": "3333cbda7cc49b6818acbe345ba693debc9c0982bb33354db738b88d6b98ff07",
+          "startup_skew_ms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "track": "field_6"
+        },
+        "midboss": "boss_6",
+        "room_tracks": [
+          "field_6",
+          "field_6",
+          "field_6",
+          "field_6",
+          "field_6",
+          "boss_6"
+        ]
+      }
+    ],
+    "controls": {
+      "danger": {
+        "deck_dB": -9.0,
+        "position_s": 9.254,
+        "pressure": 1.0,
+        "stem_dB": -12.0
+      },
+      "muted_pcm": {
+        "frames": 12288,
+        "peak": 0.0,
+        "rms": 0.0
+      },
+      "paused": {
+        "deck_dB": -19.0,
+        "position_s": 10.275,
+        "pressure": 1.0,
+        "stem_dB": -22.0
+      },
+      "quiet": {
+        "deck_dB": -9.0,
+        "position_s": 6.374,
+        "pressure": 0.0,
+        "stem_dB": -60.0
+      },
+      "resume": {
+        "deck_dB": -9.0,
+        "position_s": 13.248,
+        "pressure": 0.0,
+        "stem_dB": -60.0
+      },
+      "unmuted_pcm": {
+        "frames": 12288,
+        "peak": 0.1103068,
+        "rms": 0.0338657
+      }
+    },
+    "driver": "Dummy",
+    "engine": "4.7.2-stable (official)",
+    "failures": [],
+    "mix_rate": 44100.0,
+    "playback_source_sha256": "e834df467b57c2fb319b3a5abecc8365f497f1d35b3f7ac7f11b8880b3738abf",
+    "probe_sha256": "e4cb687f4661f1ba7ff62b4d6048118b8b78e3bbddce4c02e88470bae1400fd6"
+  },
+  "cold_start_control": {
+    "baseline_runtime_sha256": "092ee7033d2db2d19e51cfb387688431cab4668a1ac8c9533ff656b39f8fe17b",
+    "fixed_runtime_sha256": "e834df467b57c2fb319b3a5abecc8365f497f1d35b3f7ac7f11b8880b3738abf",
+    "method": "Each log is a fresh Godot process with twelve chapter cue launches. The controlled reads lock the mixer and sample five positions per cue. Lists retain every read of cues exceeding 2 ms. Original and fixed controls use identical original assets.",
+    "original": [
+      {
+        "log": "controlled-before-0.log",
+        "cue_starts": 12,
+        "offsets_above_2ms": {},
+        "other_findings": []
+      },
+      {
+        "log": "controlled-before-1.log",
+        "cue_starts": 12,
+        "offsets_above_2ms": {
+          "boss": [
+            92.0,
+            92.0,
+            92.0,
+            92.0,
+            92.0
+          ],
+          "field_2": [
+            92.0,
+            92.0,
+            92.0,
+            92.0,
+            92.0
+          ]
+        },
+        "other_findings": []
+      },
+      {
+        "log": "controlled-before-2.log",
+        "cue_starts": 12,
+        "offsets_above_2ms": {
+          "field_3": [
+            56.0,
+            56.0,
+            56.0,
+            56.0,
+            56.0
+          ]
+        },
+        "other_findings": []
+      },
+      {
+        "log": "controlled-before-3.log",
+        "cue_starts": 12,
+        "offsets_above_2ms": {},
+        "other_findings": []
+      }
+    ],
+    "fixed": [
+      {
+        "log": "controlled-fixed-0.log",
+        "cue_starts": 12,
+        "offsets_above_2ms": {},
+        "other_findings": []
+      },
+      {
+        "log": "controlled-fixed-1.log",
+        "cue_starts": 12,
+        "offsets_above_2ms": {},
+        "other_findings": []
+      },
+      {
+        "log": "controlled-fixed-2.log",
+        "cue_starts": 12,
+        "offsets_above_2ms": {},
+        "other_findings": []
+      },
+      {
+        "log": "controlled-fixed-3.log",
+        "cue_starts": 12,
+        "offsets_above_2ms": {},
+        "other_findings": []
+      }
+    ],
+    "exploratory": [
+      {
+        "log": "native-old.log",
+        "cue_starts": 12,
+        "offsets_above_2ms": {
+          "field_3": [
+            92.0
+          ],
+          "boss_3": [
+            92.0
+          ]
+        },
+        "other_findings": [
+          "Probe fingerprint differs from the current locked-position reader or is unavailable"
+        ]
+      },
+      {
+        "log": "sync-before-0.log",
+        "cue_starts": 12,
+        "offsets_above_2ms": {
+          "boss_4": [
+            92.0,
+            92.0,
+            92.0,
+            92.0,
+            92.0
+          ]
+        },
+        "other_findings": [
+          "Probe fingerprint differs from the current locked-position reader or is unavailable"
+        ]
+      },
+      {
+        "log": "sync-before-1.log",
+        "cue_starts": 12,
+        "offsets_above_2ms": {
+          "field_5": [
+            92.0,
+            92.0,
+            92.0,
+            92.0,
+            92.0
+          ]
+        },
+        "other_findings": [
+          "Probe fingerprint differs from the current locked-position reader or is unavailable"
+        ]
+      },
+      {
+        "log": "sync-before-2.log",
+        "cue_starts": 12,
+        "offsets_above_2ms": {},
+        "other_findings": [
+          "Probe fingerprint differs from the current locked-position reader or is unavailable"
+        ]
+      },
+      {
+        "log": "sync-before-3.log",
+        "cue_starts": 12,
+        "offsets_above_2ms": {
+          "boss_4": [
+            60.0,
+            56.0,
+            56.0,
+            56.0,
+            56.0
+          ],
+          "boss_5": [
+            92.0,
+            92.0,
+            92.0,
+            92.0,
+            92.0
+          ]
+        },
+        "other_findings": [
+          "Probe fingerprint differs from the current locked-position reader or is unavailable"
+        ]
+      },
+      {
+        "log": "sync-fixed-0.log",
+        "cue_starts": 12,
+        "offsets_above_2ms": {},
+        "other_findings": [
+          "field: stale or missing Godot import",
+          "field: native and decoded files differ",
+          "field_pressure: native and decoded files differ",
+          "Probe fingerprint differs from the current locked-position reader or is unavailable"
+        ]
+      },
+      {
+        "log": "sync-fixed-1.log",
+        "cue_starts": 12,
+        "offsets_above_2ms": {},
+        "other_findings": [
+          "field: stale or missing Godot import",
+          "field: native and decoded files differ",
+          "field_pressure: native and decoded files differ",
+          "Probe fingerprint differs from the current locked-position reader or is unavailable"
+        ]
+      },
+      {
+        "log": "sync-fixed-2.log",
+        "cue_starts": 12,
+        "offsets_above_2ms": {},
+        "other_findings": [
+          "field: stale or missing Godot import",
+          "boss: stale or missing Godot import",
+          "field_2: stale or missing Godot import",
+          "boss_2: stale or missing Godot import",
+          "boss_3: stale or missing Godot import",
+          "field_4: stale or missing Godot import",
+          "field: native and decoded files differ",
+          "field_pressure: native and decoded files differ",
+          "boss: native and decoded files differ",
+          "boss_pressure: native and decoded files differ",
+          "field_2: native and decoded files differ",
+          "field_2_pressure: native and decoded files differ",
+          "boss_2: native and decoded files differ",
+          "boss_2_pressure: native and decoded files differ",
+          "boss_3: native and decoded files differ",
+          "field_4: native and decoded files differ",
+          "field_4_pressure: native and decoded files differ",
+          "Probe fingerprint differs from the current locked-position reader or is unavailable"
+        ]
+      },
+      {
+        "log": "sync-fixed-3.log",
+        "cue_starts": 12,
+        "offsets_above_2ms": {
+          "boss": [
+            0.0,
+            0.0,
+            0.0,
+            -10.0,
+            0.0
+          ],
+          "boss_5": [
+            0.0,
+            0.0,
+            -10.0,
+            0.0,
+            0.0
+          ]
+        },
+        "other_findings": [
+          "field: stale or missing Godot import",
+          "boss: stale or missing Godot import",
+          "field_2: stale or missing Godot import",
+          "boss_2: stale or missing Godot import",
+          "boss_3: stale or missing Godot import",
+          "field_4: stale or missing Godot import",
+          "field: native and decoded files differ",
+          "field_pressure: native and decoded files differ",
+          "boss: native and decoded files differ",
+          "boss_pressure: native and decoded files differ",
+          "field_2: native and decoded files differ",
+          "field_2_pressure: native and decoded files differ",
+          "boss_2: native and decoded files differ",
+          "boss_2_pressure: native and decoded files differ",
+          "boss_3: native and decoded files differ",
+          "field_4: native and decoded files differ",
+          "field_4_pressure: native and decoded files differ",
+          "Probe fingerprint differs from the current locked-position reader or is unavailable"
+        ]
+      }
+    ]
+  }
+}

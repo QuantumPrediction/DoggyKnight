@@ -218,11 +218,9 @@ func apply_trick(trick: TrickData) -> void:
 	if trick.is_evolution:
 		_evolve(trick)
 		return
-	var copies := 1 + maxi(0, bonus_trick_levels)
+	var copies := trick.levels_granted(TrickDeck.count_in(GameState.active_tricks, trick.id), bonus_trick_levels)
 	bonus_trick_levels = 0
 	for i in copies:
-		if i > 0 and trick.max_level > 0 and TrickDeck.count_in(GameState.active_tricks, trick.id) >= trick.max_level:
-			break
 		GameState.active_tricks.append(trick.id)
 		if not trick.stat_modifiers.is_empty():
 			TrickDeck.apply_modifiers(GameState.player_stats, GameState.base_stats(), trick.stat_modifiers,
