@@ -94,6 +94,8 @@ var _petals: CPUParticles2D
 var _buttons: VBoxContainer
 var _equipment_button: Button
 var _gallery_button: Button
+var _journal: ChapterJournal
+var _chapter_seal: TextureRect
 var _version: Label
 var _time: float = 0.0
 var _logo_rest: Vector2 = Vector2.ZERO
@@ -202,16 +204,10 @@ func _ready() -> void:
 	add_child(_version)
 	_version.add_theme_font_size_override(&"font_size", 7)
 
-	_gallery_button = UiKit.button("美術巡覽", &"ButtonAlt", Vector2(58, 24))
+	_gallery_button = UiKit.button(tr("UI_JOURNAL_OPEN"), &"ButtonAlt", Vector2(58, 24))
 	_gallery_button.name = "ArtGalleryButton"
 	_gallery_button.add_theme_font_size_override(&"font_size", 9)
-	_gallery_button.pressed.connect(func() -> void:
-		if get_node_or_null("ArtGallery") != null:
-			return
-		var gallery := CanvasLayer.new()
-		gallery.set_script(load("res://ui/illustrated/art_gallery.gd"))
-		gallery.name = "ArtGallery"
-		add_child(gallery))
+	_gallery_button.pressed.connect(_open_journal)
 	add_child(_gallery_button)
 	_equipment_button = UiKit.button("裝備與商店", &"ButtonAlt", Vector2(70, 24))
 	_equipment_button.add_theme_font_size_override("font_size", 9)
@@ -223,6 +219,24 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 	_play_intro()
+
+
+func _open_journal() -> void:
+	if is_instance_valid(_journal):
+		return
+	_journal = preload("res://ui/illustrated/chapter_journal.tscn").instantiate() as ChapterJournal
+	_journal.chapter = chosen_chapter()
+	_journal.closed.connect(func() -> void:
+		_journal = null
+		_gallery_button.grab_focus(true))
+	add_child(_journal)
+
+
+func close_journal() -> bool:
+	if not is_instance_valid(_journal):
+		return false
+	_journal.close()
+	return true
 
 
 ## 章節選擇列(v2.6):◀ [鎖頭] 章名 ▶。
@@ -246,6 +260,14 @@ func _build_chapter_select() -> void:
 	inner.add_theme_constant_override(&"separation", 2)
 	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_child(inner)
+	_chapter_seal = TextureRect.new()
+	_chapter_seal.name = "ChapterSeal"
+	_chapter_seal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_chapter_seal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_chapter_seal.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_chapter_seal.custom_minimum_size = Vector2(16, 16)
+	_chapter_seal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inner.add_child(_chapter_seal)
 	var lock_tex: Texture2D = null
 	if ResourceLoader.exists("res://assets/ui/icon_lock.png"):
 		lock_tex = load("res://assets/ui/icon_lock.png") as Texture2D
@@ -285,7 +307,9 @@ func select_chapter(n: int) -> void:
 	selected_chapter = clampi(n, 1, GameState.CHAPTER_COUNT)
 	var locked := is_chapter_locked(selected_chapter)
 	if chapter_label != null:
-		chapter_label.text = _chapter_name(selected_chapter)
+		_subtitle.text = _chapter_name(selected_chapter)
+		chapter_label.text = _subtitle.text
+		_chapter_seal.texture = ChapterJournal.seal_for(selected_chapter)
 		chapter_label.theme_type_variation = &"LabelSoft" if locked else &""
 		chapter_lock.visible = locked
 		prev_chapter_button.disabled = selected_chapter <= 1
@@ -541,6 +565,7 @@ func _layout() -> void:
 	_logo.position.x = _logo_rest.x
 	if not _intro_done:
 		_logo.position.y = _logo_rest.y
+	_subtitle.visible = not chapter_select.visible
 	_subtitle.size = _subtitle.get_minimum_size()
 	_subtitle.position = Vector2(floorf(cx - _subtitle.size.x * 0.5), _logo_rest.y + _logo.size.y + 4.0)
 	for i in _clouds.size():
@@ -563,10 +588,11 @@ func _layout() -> void:
 	_bulldog.position = _goldie.position + Vector2(-44, 24)
 	_merlin.position = _goldie.position + Vector2(62, 22)
 	_cleared_label.size = _cleared_label.get_minimum_size()
-	_cleared_label.position = Vector2(floorf(cx - _cleared_label.size.x * 0.5), _subtitle.position.y + _subtitle.size.y + 1.0)
-	var cap := Rect2(_subtitle.position, _subtitle.size)
-	if _cleared_label.visible:
-		cap = cap.merge(Rect2(_cleared_label.position, _cleared_label.size))
+	var cleared_y := _subtitle.position.y + (_subtitle.size.y + 1.0 if _subtitle.visible else 0.0)
+	_cleared_label.position = Vector2(floorf(cx - _cleared_label.size.x * 0.5), cleared_y)
+	var cap := Rect2(_cleared_label.position, _cleared_label.size) if _cleared_label.visible else Rect2(_subtitle.position, _subtitle.size)
+	if _subtitle.visible and _cleared_label.visible:
+		cap = cap.merge(Rect2(_subtitle.position, _subtitle.size))
 	cap = cap.grow_individual(5, 0, 5, 1)
 	_caption_bg.position = cap.position.floor()
 	_caption_bg.size = cap.size.ceil()

@@ -11,6 +11,7 @@ import sys
 import tempfile
 
 from web_music import build_music_room
+from web_journal import build_journal
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "export/web"
@@ -76,7 +77,7 @@ def write_parts(raw, site, name, mime):
     return {"size": source.stat().st_size, "type": mime, "sha256": digest.hexdigest(), "parts": files}
 
 
-def package(raw, site):
+def package(raw, site, journal_index):
     (site / "payload").mkdir(parents=True)
     for name in ("index.html", "index.png", "index.icon.png", "index.apple-touch-icon.png",
                  "index.audio.worklet.js", "index.audio.position.worklet.js"):
@@ -98,6 +99,7 @@ def package(raw, site):
         if digest.digest() != hashlib.sha256((raw / name).read_bytes()).digest():
             raise ValueError("Packed bytes changed for " + name)
     build_music_room(site)
+    build_journal(site, journal_index)
     gallery = site / "ultimates"
     gallery.mkdir()
     shutil.copy2(WEB / "ultimates/index.html", gallery / "index.html")
@@ -147,8 +149,9 @@ def main():
         godot("--path", project, "--import")
         godot("--path", project, "--export-release", "Web", raw / "index.html")
         godot("--path", verify, "--main-pack", raw / "index.pck", "--script",
-              ROOT / "export/verify_packed_game.gd", env=dict(os.environ, XDG_DATA_HOME=str(verify)))
-        size = package(raw, site)
+              ROOT / "export/verify_packed_game.gd", env=dict(os.environ, XDG_DATA_HOME=str(verify),
+                  JOURNAL_WEB_INDEX=str(verify / "journal.json")))
+        size = package(raw, site, verify / "journal.json")
         # A failed build never edits the destination. Refuse to replace unrelated files.
         if output.exists():
             allowed = {p.name for p in site.iterdir()}

@@ -146,6 +146,10 @@ func _check() -> void:
 		quit(1)
 		return
 	visit_scene.free()
+	if not _check_journal():
+		push_error("The packed chapter journal differs from the campaign")
+		quit(1)
+		return
 	var folio := load("res://assets/illustrated/endless/trial_folio.webp") as Texture2D
 	if folio == null or folio.get_size() != Vector2(600, 270) or tr("UI_TRIAL_IMPROVED_RECORD") % 2 != "突破紀錄 · 多 2 波":
 		push_error("Missing endless trial artwork or localized record comparison")
@@ -207,3 +211,52 @@ func _same_audio(packed: AudioStreamOggVorbis, source: AudioStreamOggVorbis) -> 
 	var a := packed.packet_sequence
 	var b := source.packet_sequence
 	return a.get("sampling_rate") == b.get("sampling_rate") and a.get("granule_positions") == b.get("granule_positions") and a.get("packet_data") == b.get("packet_data")
+
+## The optional web index is projected from the same packed UI that players open.
+func _check_journal() -> bool:
+	var scene := load("res://ui/illustrated/chapter_journal.tscn") as PackedScene
+	if scene == null or tr("UI_JOURNAL_FIRST_WAVE") != "一般首波":
+		return false
+	var book = scene.instantiate()
+	root.add_child(book)
+	var chapters := []
+	for c in range(1, 7):
+		var data: Resource = load("res://data/levels/chapter_%d.tres" % c)
+		book.select_chapter(c)
+		var title: String = book._caption.text
+		if title != tr(data.display_name) or title == data.display_name:
+			return false
+		var record := {"title": title, "rooms": []}
+		for slot in data.level_count():
+			var room: Resource = data.get_level(slot)
+			book.select_level(slot)
+			var place: String = book._place.text
+			var enemies := PackedStringArray()
+			var ids := []
+			for spawn in room.waves[0].spawns:
+				if spawn.count > 0 and not ids.has(spawn.enemy_id):
+					ids.append(spawn.enemy_id)
+					var enemy: Resource = load("res://data/enemies/%s.tres" % spawn.enemy_id)
+					if enemy == null or tr(enemy.display_name) == enemy.display_name:
+						return false
+					enemies.append(tr(enemy.display_name))
+			if place != tr(room.display_name) or place == room.display_name or enemies.is_empty() or book._enemy_names.text != "\n".join(enemies):
+				return false
+			var images := []
+			for figure in book._figures.get_children():
+				images.append(_journal_region(figure.texture))
+			record.rooms.append({"title": place, "enemies": enemies, "figures": images, "world": _journal_region(book._locations.texture)})
+		chapters.append(record)
+	book.free()
+	var output := OS.get_environment("JOURNAL_WEB_INDEX")
+	if not output.is_empty():
+		var file := FileAccess.open(output, FileAccess.WRITE)
+		if file == null:
+			return false
+		file.store_string(JSON.stringify(chapters, "\t"))
+	print("JOURNAL_OK: 36 packed chapter names, locations and first waves")
+	return true
+
+func _journal_region(tex: AtlasTexture) -> Dictionary:
+	var r := tex.region
+	return {"sheet": tex.atlas.resource_path.get_file(), "box": [r.position.x, r.position.y, r.end.x, r.end.y]}

@@ -1572,6 +1572,8 @@ func _on_back_requested() -> void:
 				pass              # 訓練介面自己處理返回鍵(發 closed);不詢問離開
 			elif _credits != null:
 				_close_credits()
+			elif _screen != null and _screen.has_method(&"close_journal") and _screen.call(&"close_journal"):
+				pass
 			elif _screen != null and _screen.has_method(&"close_class_select") and _screen.call(&"close_class_select"):
 				pass
 			elif platform_name == "Android":
