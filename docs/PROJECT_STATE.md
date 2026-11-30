@@ -1,6 +1,14 @@
 # The Golden Knight — current project state
 
-Updated: 2026-11-30 (Hong Kong). Version: **0.9.1 development source**.
+Updated: 2026-12-01 (Hong Kong). Version: **0.9.1 development source**.
+
+## Endless trial records
+
+On the endless defeat screen, the knight’s trial plaque shows waves cleared, personal best and how this run compares with the record on entry. A run that starts at a best of 41 and clears 43 says it improved by two. Reviving and clearing one more still belongs to the same run and shows a gain of three. Story defeats retain the sleeping knight and their original options. [Trial screenshots](https://doggy-knight-playtest.quantumprediction.chatgpt.site/trials/) · [Matched native runs and retained candidates](validation/endless-record/README.md)
+
+Branch `codex/endless-trial-record` continues [draft #42](https://github.com/QuantumPrediction/DoggyKnight/pull/42) at `507518dbe882a26c7ca6af5123e5b2d363226c81`. The new audit covers all twelve chapter camps and all three camp minigame results. The companion menu returned the same placeholder twelve times despite working in-world conversations. Keyboard Enter and a simulated controller A press did not dismiss any of the three minigame results, while touch worked on all three. Next, connect the camp companion menu to the cast present at each stop. Target-player count remains zero, with an independent overall score pending. Provisional estimate remains 6–6.5/10. [Camp and minigame audit](validation/endless-record/surfaces.md)
+
+The full Godot regression passed 1,067/1,067 and web tests passed 13/13. Nine states on two Linux viewport sizes produced 18 paired comparisons, with both story controls pixel-identical. The full suite still reports exit leaks. [Test and build receipt](validation/endless-record/checks.json)
 
 ## Two live fittings in the royal armory
 

@@ -1,4 +1,12 @@
-# 整合進度　軍械工坊雙人試穿
+# 整合進度　無盡試煉戰績
+
+2026-12-01 香港。`codex/endless-trial-record` 以[草稿 #42](https://github.com/QuantumPrediction/DoggyKnight/pull/42) 的 `507518dbe882a26c7ca6af5123e5b2d363226c81` 為起點。試煉倒下時，金毛徽章旁顯示本輪已清波數、個人最佳及距離。先前最佳 41 波時，本局 43 波即顯示突破 2 波；復活再清一波顯示突破 3 波。[試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [戰績實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/trials/) · [測試條件](../validation/endless-record/README.md)
+
+下輪優先接通六章十二個營地的「同伴」入口，依在場角色提供已有互動。之後處理三種小遊戲結算無法用 Enter／模擬手把 A 離開的問題，需驗證觸控、鍵盤和真正手把。真人、實體手機、獨立複核及市場證據仍待補，暫評 6–6.5/10。[額外介面覆測](../validation/endless-record/surfaces.md)
+
+九個狀態、兩個尺寸共 18 對原生畫面，兩個故事控制逐像素相同。完整 Godot 1,067/1,067、無盡流程 8/8、結算 22/22、網頁 13/13。保留兩次失敗候選及離場警告。[建置及實拍指紋](../validation/endless-record/checks.json)
+
+## 上輪　軍械工坊雙人試穿
 
 從[草稿 #41](https://github.com/QuantumPrediction/DoggyKnight/pull/41) 的 `91095ce46c1471708d05c50d061ae2bf71da1765` 接續。工坊左邊穿身上裝備、右邊試穿買入／持有／下一鍛／滿鍛等級。數值及特效跟隨實際試穿版本。首輪 360×640 的三職已持有史詩狀態都有裁切，已改用短橫額及並排操作。兩個尺寸共 60 對原生畫面、78 個雙人展示均完整；指定等級數值錯置由 46 次降至 0 次。預覽滿鍛後買入只得 Lv.1。[網頁試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [三職實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/armory/) · [紀錄及重跑](../validation/fitting-room/README.md)
 

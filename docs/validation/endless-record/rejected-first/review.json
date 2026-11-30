@@ -1,0 +1,20 @@
+{
+  "failure": "The first candidate passed all state and navigation checks, but the native card cropped both side rails of the GPT Image heraldic frame. It was rejected during visual review.",
+  "source_sha256": {
+    "tools/capture.gd": "d48b96a73fb4e0e9931e3a650606269f4c1bfa86c01a13d9e3cc3c3d1540adce",
+    "../../../assets/illustrated/endless/trial_folio.webp": "1d1389685d19e983bbeb568ce67b3b9961201fa130cd4d21908c49d049d47c84"
+  },
+  "source_png_sha256": "5ebb34b561c9d400ed5c48771c2114ac79cb60255805206fb53199fc4a6c4190",
+  "card_physical_px": [
+    36.0,
+    44.0,
+    288.0,
+    130.0
+  ],
+  "source_width_fraction": 0.7384615384615385,
+  "earlier_headless_failures": {
+    "control": "The first fixture loaded the production main scene before autoloads were registered. Deferred loading fixed EventBus resolution. This was a fixture error.",
+    "candidate": "An early UI candidate did not compile because the endless local type could not be inferred. Godot reported SCRIPT ERROR, yielding no usable states. Both logs are preserved."
+  },
+  "source_fingerprint_note": "The first capture predates logging the new folio script hash. Tracked flow, screen, translation and artwork hashes plus the full observed frame and card rectangle are archived. Subsequent native runs include the new script hash."
+}

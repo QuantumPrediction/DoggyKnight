@@ -1,0 +1,136 @@
+{
+  "scope": "Compare final publication source against the immediately preceding third candidate after the i18n key convention fix. Source hashes are recorded separately from the control base HEAD.",
+  "pre_rename_source_sha256": {
+    "game/flow/flow_main.gd": "37c9a54e32fb9f5cfa1e284e283085fec30d26ed72ebab271cd047798cd11f41",
+    "ui/screens/failure.gd": "4f9706a725fdac86be91aa5b166fb5d2cd162e885bdb31febb1711140c591d71",
+    "i18n/strings.csv": "e4101094238c7035cc6fbf0cd1cb8e94d0003082e6e176f4077ca46f2b7bc254",
+    "docs/validation/endless-record/tools/capture.gd": "d48b96a73fb4e0e9931e3a650606269f4c1bfa86c01a13d9e3cc3c3d1540adce",
+    "assets/illustrated/endless/trial_folio.webp": "ab21460f820f77dc93395ae0b632efc6bd9210d4c411c27bd910964652a4e09e",
+    "ui/screens/endless_record.gd": "b46b7b10b79a10fb77be32155bc55732dd2fe781a753ab4d01b881baf2c47509"
+  },
+  "all_result_fields_labels_geometry_and_clicks_identical": true,
+  "complete_frames_with_identical_png_bytes": 16,
+  "full_result_panels_with_identical_rgb": 18,
+  "observations": {
+    "base360-below.png": {
+      "pre_rename_png_sha256": "6eb1af2c96f6b3cb1207bf8a25e886fc4edaccce00bdee89fb7b772cd000e3b2",
+      "publication_png_sha256": "6eb1af2c96f6b3cb1207bf8a25e886fc4edaccce00bdee89fb7b772cd000e3b2",
+      "differing_rgb_pixels": 0,
+      "differing_pixels_in_full_result_panel": 0
+    },
+    "base360-record.png": {
+      "pre_rename_png_sha256": "59e392df5255dba3e3f1f0c0aea051076e87fbdcd1b9e65614ad1464c40136c8",
+      "publication_png_sha256": "59e392df5255dba3e3f1f0c0aea051076e87fbdcd1b9e65614ad1464c40136c8",
+      "differing_rgb_pixels": 0,
+      "differing_pixels_in_full_result_panel": 0
+    },
+    "base360-tie.png": {
+      "pre_rename_png_sha256": "88aef4d7da5d0fd6d8f1106bca727c8e985e177f3972dc7c802a3fcb04b5a55a",
+      "publication_png_sha256": "88aef4d7da5d0fd6d8f1106bca727c8e985e177f3972dc7c802a3fcb04b5a55a",
+      "differing_rgb_pixels": 0,
+      "differing_pixels_in_full_result_panel": 0
+    },
+    "base360-first.png": {
+      "pre_rename_png_sha256": "f01805deb118ac2af7394a0e49cd429a6a9ce40ab4e69109645661705bc61673",
+      "publication_png_sha256": "f01805deb118ac2af7394a0e49cd429a6a9ce40ab4e69109645661705bc61673",
+      "differing_rgb_pixels": 0,
+      "differing_pixels_in_full_result_panel": 0
+    },
+    "base360-zero.png": {
+      "pre_rename_png_sha256": "f8323e01a50f4d09d389a49f004bfc96f74ec5d03711901ef9cd3d2d128dcd78",
+      "publication_png_sha256": "f8323e01a50f4d09d389a49f004bfc96f74ec5d03711901ef9cd3d2d128dcd78",
+      "differing_rgb_pixels": 0,
+      "differing_pixels_in_full_result_panel": 0
+    },
+    "base360-zero-prior.png": {
+      "pre_rename_png_sha256": "521370e44a172d7f6171a0b9054807cdb8d282e404ee440532713ddbc4938add",
+      "publication_png_sha256": "521370e44a172d7f6171a0b9054807cdb8d282e404ee440532713ddbc4938add",
+      "differing_rgb_pixels": 0,
+      "differing_pixels_in_full_result_panel": 0
+    },
+    "base360-revive-offer.png": {
+      "pre_rename_png_sha256": "61c11e835debc7d081931335fb13fb3e38ae5661df3919e370340df00d7acb61",
+      "publication_png_sha256": "61c11e835debc7d081931335fb13fb3e38ae5661df3919e370340df00d7acb61",
+      "differing_rgb_pixels": 0,
+      "differing_pixels_in_full_result_panel": 0
+    },
+    "base360-second-down.png": {
+      "pre_rename_png_sha256": "f4f20d601c87d5c33e1be72930b97cbd21e2a9f7c426d4c66086b5fd9ff4602c",
+      "publication_png_sha256": "22d917a541202dbdf7cd5a6f9d2e0688007003a06d6bc01637721d3faacbd322",
+      "differing_rgb_pixels": 495,
+      "differing_pixels_in_full_result_panel": 0
+    },
+    "base360-story.png": {
+      "pre_rename_png_sha256": "07cd1ca8c97e560c02b2b77508acb120704fb2532a309bc734f35005f6bd2344",
+      "publication_png_sha256": "07cd1ca8c97e560c02b2b77508acb120704fb2532a309bc734f35005f6bd2344",
+      "differing_rgb_pixels": 0,
+      "differing_pixels_in_full_result_panel": 0
+    },
+    "notch390-below.png": {
+      "pre_rename_png_sha256": "e90a666338bf8a30409831eeb73ebd9c53822950d42f26918b628e166f5329e3",
+      "publication_png_sha256": "e90a666338bf8a30409831eeb73ebd9c53822950d42f26918b628e166f5329e3",
+      "differing_rgb_pixels": 0,
+      "differing_pixels_in_full_result_panel": 0
+    },
+    "notch390-record.png": {
+      "pre_rename_png_sha256": "a684d847ca3fc272e5bf5d3c689b31540dcd160b9be564bddc932f3936107a72",
+      "publication_png_sha256": "a684d847ca3fc272e5bf5d3c689b31540dcd160b9be564bddc932f3936107a72",
+      "differing_rgb_pixels": 0,
+      "differing_pixels_in_full_result_panel": 0
+    },
+    "notch390-tie.png": {
+      "pre_rename_png_sha256": "6d848fccc59debe75f49428585f7643c44c48457b31050942556e769eb03e3e4",
+      "publication_png_sha256": "6d848fccc59debe75f49428585f7643c44c48457b31050942556e769eb03e3e4",
+      "differing_rgb_pixels": 0,
+      "differing_pixels_in_full_result_panel": 0
+    },
+    "notch390-first.png": {
+      "pre_rename_png_sha256": "d1f45a70033a9f7a6a04d89ba2eac322c97132b00563208e6447d70a0838843b",
+      "publication_png_sha256": "d1f45a70033a9f7a6a04d89ba2eac322c97132b00563208e6447d70a0838843b",
+      "differing_rgb_pixels": 0,
+      "differing_pixels_in_full_result_panel": 0
+    },
+    "notch390-zero.png": {
+      "pre_rename_png_sha256": "7b9725ddc27778665b701b61535a4eed66d22f634f06dbcabf49380fc340910c",
+      "publication_png_sha256": "7b9725ddc27778665b701b61535a4eed66d22f634f06dbcabf49380fc340910c",
+      "differing_rgb_pixels": 0,
+      "differing_pixels_in_full_result_panel": 0
+    },
+    "notch390-zero-prior.png": {
+      "pre_rename_png_sha256": "109c414393bf385365c182454e13efecf39f273f126377e83fc61a53293997a8",
+      "publication_png_sha256": "109c414393bf385365c182454e13efecf39f273f126377e83fc61a53293997a8",
+      "differing_rgb_pixels": 0,
+      "differing_pixels_in_full_result_panel": 0
+    },
+    "notch390-revive-offer.png": {
+      "pre_rename_png_sha256": "3c36d862009ed76d3954e9158c06c7a1c40298ff296b0057d16fb9973a1e92e3",
+      "publication_png_sha256": "3c36d862009ed76d3954e9158c06c7a1c40298ff296b0057d16fb9973a1e92e3",
+      "differing_rgb_pixels": 0,
+      "differing_pixels_in_full_result_panel": 0
+    },
+    "notch390-second-down.png": {
+      "pre_rename_png_sha256": "f65de35cd8a0a88a63dc436f211098e4e9fa22cfb34e02d9c7376171eb8156f8",
+      "publication_png_sha256": "df37e1b200f4aee6f9ed798d3d906e3745492aad99d53c49296e86e0a314611b",
+      "differing_rgb_pixels": 400,
+      "differing_pixels_in_full_result_panel": 0
+    },
+    "notch390-story.png": {
+      "pre_rename_png_sha256": "7bba9bb6ed6a734b0f4429ed45095d74860999c6bdc06cea4e3a79c4d222fb1c",
+      "publication_png_sha256": "7bba9bb6ed6a734b0f4429ed45095d74860999c6bdc06cea4e3a79c4d222fb1c",
+      "differing_rgb_pixels": 0,
+      "differing_pixels_in_full_result_panel": 0
+    }
+  },
+  "pre_rename_engine_log": [
+    "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+    "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+    "     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)",
+    "OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)",
+    "",
+    "NATIVE_RECORD_RESULT 18 / []",
+    "WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+    "   at: cleanup (core/object/object.cpp:2536)",
+    "ERROR: 3 resources still in use at exit (run with --verbose for details).",
+    "   at: clear (core/io/resource.cpp:822)"
+  ]
+}
