@@ -1,0 +1,134 @@
+{
+  "engine": "4.7.2-stable (official)",
+  "renderer": [
+    "X11",
+    "X11"
+  ],
+  "source_manifest_sha256": [
+    "79cdea6b412a80cfffd65a45e7c6d093c72637bc4f87f2d7e2f04262e8aa1879",
+    "6bc249fbb0b9fddf4824b35391fe654d798b062f737cf96a5d8bf43536c5832d"
+  ],
+  "raw_sha256": [
+    "bead66b7f962fda683ad0bd7577c6b8b6708a8af0f45deb892a180c38da615e1",
+    "245e6756f129010ee889cd68f011fd7c54f7ee0af171197a6346614b3f07b716"
+  ],
+  "pack_sha256": [
+    null,
+    null
+  ],
+  "fixture_count": 8,
+  "matched_title_gate_rows": 48,
+  "matched_visits": 288,
+  "identical_saved_bytes_before_after": 8,
+  "matched_departures": [
+    [
+      "360-complete",
+      "6-1"
+    ],
+    [
+      "360-fresh",
+      "1-1"
+    ],
+    [
+      "360-legacy",
+      "2-1"
+    ],
+    [
+      "360-partial",
+      "3-1"
+    ],
+    [
+      "390-complete",
+      "6-1"
+    ],
+    [
+      "390-fresh",
+      "1-1"
+    ],
+    [
+      "390-legacy",
+      "2-1"
+    ],
+    [
+      "390-partial",
+      "3-1"
+    ]
+  ],
+  "catalog_by_chapter": {
+    "第一章 石中劍": [
+      "1-1 石中劍之丘",
+      "1-2 麥田小徑",
+      "1-3 老朋友",
+      "1-4 稻草人包圍網",
+      "1-5 烏鴉之林",
+      "1-6 黑騎士之橋"
+    ],
+    "第二章 圓桌騎士": [
+      "2-1 城下町",
+      "2-2 城堡中庭",
+      "2-3 王家書庫",
+      "2-4 城牆之上",
+      "2-5 魔法花園",
+      "2-6 綠色禮拜堂"
+    ],
+    "第三章 湖中仙女": [
+      "3-1 迷霧湖畔",
+      "3-2 妖精森林",
+      "3-3 月光石陣",
+      "3-4 水晶洞窟",
+      "3-5 摩根娜之塔",
+      "3-6 塔頂"
+    ],
+    "第四章 沉沒之國": [
+      "4-1 金色沙灘",
+      "4-2 海邊懸崖",
+      "4-3 海盜船",
+      "4-4 海底珊瑚礁",
+      "4-5 沉沒之城",
+      "4-6 海底宮殿"
+    ],
+    "第五章 紅龍與白龍": [
+      "5-1 雪原",
+      "5-2 冰之洞窟",
+      "5-3 溫泉谷",
+      "5-4 雪崩山道",
+      "5-5 火山口",
+      "5-6 雙龍之巢"
+    ],
+    "第六章 卡姆蘭之戰": [
+      "6-1 卡姆蘭平原",
+      "6-2 影之營地",
+      "6-3 被佔領的城下町",
+      "6-4 王座大廳",
+      "6-5 阿瓦隆之門",
+      "6-6 阿瓦隆之丘"
+    ]
+  },
+  "unmet_design": {
+    "control": {
+      "back_android": 8,
+      "gallery_chapter_copy": 288,
+      "gallery_place_copy": 288,
+      "title_subtitle_selection": 30,
+      "title_two_chapter_captions": 36
+    },
+    "candidate": {}
+  },
+  "mismatches": [],
+  "screens": [
+    {
+      "360-gallery-6-6": "81f347c943236e10e464b302953697fb8fb24cc49f56516b84666be8f2fd9e45",
+      "360-gallery-1-4": "89728a4f54c87f9de21fab92990efb7b86cf0950153b7bf674305e8612cdb1b6",
+      "360-title-locked": "ef668cbcea0b009b1c1751280e2421d4a6e858d29935f7f7809051b5995b9ae7",
+      "390-gallery-4-3": "c1352f451e494dd1dda3b32fd01fccfd48d6403a66b0c84c39ce6eea7b20c464",
+      "390-gallery-3-6": "e45ca50505713b2626f15cfd25198da791c9e4f46c5d9617029ed982d2b8f28a"
+    },
+    {
+      "360-gallery-6-6": "5237e5ff30fc04e0b5a0db26d04d42d4f3bd8a257de532f6b27cede99997e558",
+      "360-gallery-1-4": "4e6ee6af713642c93020588c5ebb2e88b65b1e908d625c55d4e077cabf5e4475",
+      "360-title-locked": "115fc0b71f1efd80f84cc52a23631778e6c3c53b6d2e68a20a01dacade9567aa",
+      "390-gallery-4-3": "93dad5659e521eefb3acb27890043d9bb72dac97ea4a55458d7f87d6ea6ca68e",
+      "390-gallery-3-6": "84dbf7c076129f511de965bfcfb146b9d2f5424d13593afb44d0853d1601b9b4"
+    }
+  ]
+}

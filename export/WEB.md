@@ -10,7 +10,7 @@
 
 ## 從原專案建置
 
-使用 Godot 4.7.2 stable、相同版本的官方單執行緒 Web release 範本、Python 3 與 fontTools、ImageMagick 7、支援 libmp3lame 的 FFmpeg，以及 Debian 的 `fonts-noto-cjk` 常規繁中黑體與宋體。環境變數 `GODOT` 可指定引擎路徑。在專案根目錄執行以下命令。
+使用 Godot 4.7.2 stable、相同版本的官方單執行緒 Web release 範本、Python 3、Pillow 與 fontTools、ImageMagick 7、支援 libmp3lame 的 FFmpeg，以及 Debian 的 `fonts-noto-cjk` 常規繁中黑體與宋體。環境變數 `GODOT` 可指定引擎路徑。在專案根目錄執行以下命令。
 
 ```sh
 python3 export/build_web.py
@@ -22,6 +22,10 @@ node --test tests/web/*.test.cjs
 引擎與遊戲資料拆成 19 個 gzip 檔，以內容指紋作檔名。在本版，全部靜態檔案合計 109,143,814 bytes，當中引擎壓縮後 10,115,449 bytes、遊戲資料 65,061,819 bytes。三職影片、必殺定格、工坊試穿、無盡試煉戰績及營地同伴畫面由各示範頁按需載入。[查看四種戰績與同場舊版](https://doggy-knight-playtest.quantumprediction.chatgpt.site/trials/) · [切換工坊新舊實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/armory/)
 
 一般開局會直接載入標題。若要診斷公開站，可另外執行[檔案檢查](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?check=1)，它會讀回全套資料、比對 SHA-256 並在該瀏覽器編譯引擎。需要支援 WebGL 2 的瀏覽器才可遊玩。
+
+## 旅途圖鑑
+
+[翻閱六章三十六關](https://doggy-knight-playtest.quantumprediction.chatgpt.site/chapters/)可依章、關分享地點；這個入口只載入圖頁。[遊戲內圖鑑](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=journal)使用跟標題相同的 Godot 場景，可用觸控、鍵盤或方向鍵與確認鍵翻頁。不支援 WebGL 2 的裝置可以從同一入口改用圖頁。
 
 ## 試玩觀察
 

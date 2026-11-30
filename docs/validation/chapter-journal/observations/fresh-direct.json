@@ -1,0 +1,14 @@
+{
+  "after": {
+    "save.json": "",
+    "save.json.bak": "",
+    "save.json.tmp": ""
+  },
+  "before": {
+    "save.json": "",
+    "save.json.bak": "",
+    "save.json.tmp": ""
+  },
+  "foes": "紅龍\n白龍",
+  "profile": "fresh"
+}

@@ -2,6 +2,14 @@
 
 Updated: 2026-12-01 (Hong Kong). Version: **0.9.1 development source**.
 
+## Six-chapter travel journal
+
+The title and gallery now use the campaign's actual chapter names. Each of the 36 locations keeps the whole painting in proportion, with a new enamel chapter seal, six landscape thumbnails and the real ordinary first-wave enemy roster. The old gallery showed the chapter boss even at locations where the ordinary opening wave had only scarecrows or crabs. The last dragon encounter now shows both dragons. Opening the journal from a locked chapter preserves the adventure gate. The system Back button closes the journal and restores focus to its title button.
+
+The control is [draft #44](https://github.com/QuantumPrediction/DoggyKnight/pull/44) at `5bfc23adcd7de1d8e23b8bd124c62e4de2eca786`. Linux/X11 and the exported PCK matched on 48 chapter choices, 288 location visits and eight real departures across four save states and two screen sizes. Godot passed 1,072/1,072 and the web suite 15/15. The lightweight illustrated web journal uses names, first waves and art regions verified against the actual exported game. The next candidate is Morgana's transition banner; two different moves currently show identical text. Native shutdown warnings remain, as do the unverified hardware, player and market gates. Provisional quality remains 6–6.5/10. [Comparison, frames and remaining evidence](validation/chapter-journal/README.md)
+
+Public trial v19 runs Site source `a01d41259eb2e19196a428c319afb99ffd9c9323`. Each of the 36 public pages displayed its correct selected location and eventually decoded every visible image. Chromium compiled the public engine and validated the PCK. Its missing WebGL 2 path led to the illustrated book. GitHub automatic approval declined an opaque compressed raw log; readable results, failed sample IDs and fingerprints are in the repository. [Browse the six chapters](https://doggy-knight-playtest.quantumprediction.chatgpt.site/chapters/)
+
 ## Fireside companions
 
 The companion button opens a visitor book for the people actually present in each of the twelve camps. Seven painted portraits lead to the actors already by the fire. Tristan plays his harp and speaks from his original lines; Morgana casts in silence. The chapter-four web shortcut uses the real camp in an isolated session. [Visit the camp](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=camp) · [Native screenshots](https://doggy-knight-playtest.quantumprediction.chatgpt.site/camp/)

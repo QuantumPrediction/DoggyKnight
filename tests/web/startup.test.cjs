@@ -109,3 +109,18 @@ test('the fixed camp visit returns to the ordinary adventure on a clean exit', a
   interrupted.exit(1);
   assert.match(interrupted.controls.status.textContent, /遊戲中斷/);
 });
+
+test('the fixed journal opens read-only and offers all chapters without WebGL', async () => {
+  const journal = await visit({ search: '?visit=journal' });
+  assert.deepEqual(journal.args, ['res://ui/illustrated/chapter_journal.tscn']);
+  journal.exit(0);
+  assert.equal(journal.controls.status.textContent, '已收起旅途圖鑑。');
+  journal.controls.retry.onclick();
+  assert.equal(journal.destination, '/play/');
+  const fallback = await visit({ search: '?visit=journal', missing: ['WebGL 2'] });
+  assert.equal(fallback.controls.retry.textContent, '翻閱六章圖鑑');
+  fallback.controls.retry.onclick();
+  assert.equal(fallback.destination, 'chapters/');
+  assert.equal((await visit({ search: '?check=1&visit=journal' })).args, undefined);
+  assert.deepEqual((await visit({ search: '?visit=constructor' })).args, []);
+});

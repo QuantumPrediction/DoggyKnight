@@ -1,0 +1,82 @@
+{
+  "before-360-gallery-1-4.webp": {
+    "png_sha256": "89728a4f54c87f9de21fab92990efb7b86cf0950153b7bf674305e8612cdb1b6",
+    "webp_sha256": "d735f9111f5015859b6d6673e3ab94b5bb68ff913bf1bae7fd7ca199b4ed2861",
+    "pixels": [
+      360,
+      640
+    ]
+  },
+  "after-360-gallery-1-4.webp": {
+    "png_sha256": "b713d57a516f58bcf7b8a47a88edb780d6e62eb0541e60142345fcf867d24a8d",
+    "webp_sha256": "7941933614b98fef22087dd410900385b7112641cadef4b09f357503358b2143",
+    "pixels": [
+      360,
+      640
+    ]
+  },
+  "before-360-gallery-6-6.webp": {
+    "png_sha256": "81f347c943236e10e464b302953697fb8fb24cc49f56516b84666be8f2fd9e45",
+    "webp_sha256": "a4122256ceea54cb6533ace1c9f9efc2286354317a6dbcd9665b2512b27b1949",
+    "pixels": [
+      360,
+      640
+    ]
+  },
+  "after-360-gallery-6-6.webp": {
+    "png_sha256": "604e588c674b4d0d86d9b826d05432984e0c267d76433fcaacdd87106954260a",
+    "webp_sha256": "97c1963316e3b5609e6aa437004275ed572ee36d36bea9834a05fe78237b3ea9",
+    "pixels": [
+      360,
+      640
+    ]
+  },
+  "before-360-title-locked.webp": {
+    "png_sha256": "ef668cbcea0b009b1c1751280e2421d4a6e858d29935f7f7809051b5995b9ae7",
+    "webp_sha256": "4ba5785973a5dc559f20ecfc84b3543793f180a4986d5ac6aded135add273a9a",
+    "pixels": [
+      360,
+      640
+    ]
+  },
+  "after-360-title-locked.webp": {
+    "png_sha256": "53f658bbbcf4eeed46710312a41042adc56517388a41a17d1d93787996e911e6",
+    "webp_sha256": "c118d457b1c96ba3ccac7b39830112a42dff0fd6103626dd36e8f53dca1bacda",
+    "pixels": [
+      360,
+      640
+    ]
+  },
+  "before-390-gallery-3-6.webp": {
+    "png_sha256": "e45ca50505713b2626f15cfd25198da791c9e4f46c5d9617029ed982d2b8f28a",
+    "webp_sha256": "2f1263854fc9283d8a7b821733730acc5299351f8cecbc6ee6ed4b0c6d4e6aaa",
+    "pixels": [
+      390,
+      844
+    ]
+  },
+  "after-390-gallery-3-6.webp": {
+    "png_sha256": "3b5bf6b26e2825462b91127ed6d5ca79b2b42f161bf0f5ccbdaf0c91f2cd5065",
+    "webp_sha256": "330106a525864fc1eb900550683d630ca2a63455e11cbf27072955f2f193ee61",
+    "pixels": [
+      390,
+      844
+    ]
+  },
+  "before-390-gallery-4-3.webp": {
+    "png_sha256": "c1352f451e494dd1dda3b32fd01fccfd48d6403a66b0c84c39ce6eea7b20c464",
+    "webp_sha256": "d9e4a2df1aacacac56cf55435bd69ee68ac745f8be6ee4ccdfe91cadd47ec5dd",
+    "pixels": [
+      390,
+      844
+    ]
+  },
+  "after-390-gallery-4-3.webp": {
+    "png_sha256": "f789e16282417ca63b919fc36eefb04266890ee9c82311044262dda976a7e1e8",
+    "webp_sha256": "8f68785e6431fb6b917bfb09b6db219d2c09ce4bfaa9074acc0363c53a3d02ad",
+    "pixels": [
+      390,
+      844
+    ]
+  }
+}

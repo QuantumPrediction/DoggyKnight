@@ -1,4 +1,12 @@
-# 整合進度　營火同伴
+# 整合進度　六章旅途圖鑑
+
+2026-12-01 香港。從[草稿 #44](https://github.com/QuantumPrediction/DoggyKnight/pull/44) 的 `5bfc23adcd7de1d8e23b8bd124c62e4de2eca786` 接續。六章三十六關共用正式章名、關名和一般首波名冊。六枚原創章徽、六個可點地景縮圖及整幅直向插畫已接到玩家可開啟的圖鑑。瀏覽鎖定章保留出征及存檔狀態，按系統返回會先收起圖鑑。
+
+完整 Godot 1,072/1,072、網頁 15/15。用四種存檔、兩個尺寸比對 288 次翻關、48 個出征選擇、8 次正式進場；控制的 8 次返回均誤開退出確認，出貨檔 8 次均正確。獨立入口另測空白與既有存檔。下輪先比較 3-6 摩根娜分身和旋轉月光的轉階提示。尚無目標玩家，手機、手把、Windows、聆聽、長局及市場待測，暫評 6–6.5/10。[實拍、配對紀錄與未解問題](../validation/chapter-journal/README.md)
+
+公開試玩 v19 的網站來源為 `a01d41259eb2e19196a428c319afb99ffd9c9323`。正式網站逐頁操作六章 36 關，每頁圖片均完成解碼，公開引擎與資料校驗通過。這台 Chromium 回報缺 WebGL 2，實際按下替代按鈕即可翻到第一關。GitHub 自動審批拒絕公開不可檢視的壓縮原始紀錄，倉庫保留明文比對、失敗樣本及指紋。[從雙龍之巢翻圖鑑](https://doggy-knight-playtest.quantumprediction.chatgpt.site/chapters/?chapter=5&room=6)
+
+## 上輪　營火同伴
 
 2026-12-01 香港。從[草稿 #43](https://github.com/QuantumPrediction/DoggyKnight/pull/43) 的 `88bc2b8a75dc13d3be4d4138b2be17917cf31a62` 接續。六章十二個營地的「同伴」已接到場景內的人物。名冊有七位的原創肖像，崔斯坦彈琴，摩根娜施法；台詞及冷卻沿用場內人物。第四章的獨立短訪可直接玩，離開後可以開始一般冒險。[營地短訪](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=camp) · [遊戲實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/camp/)
 

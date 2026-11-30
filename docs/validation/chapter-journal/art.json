@@ -1,0 +1,36 @@
+{
+  "tool": "GPT Image",
+  "purpose": "Six original enamel chapter seals for The Golden Knight",
+  "master": {
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "52d9ae6dba44616ebf009e9ee8ea81a286235fa9aa88f9c231fefac2fa8ec1bd"
+  },
+  "runtime": {
+    "path": "assets/illustrated/journal/chapter_seals.webp",
+    "size": [
+      576,
+      384
+    ],
+    "sha256": "814cbe08ede0bf3b01c65dca8666de84f13f945ed6c380f48f42f72ea7d7d020",
+    "cells": [
+      3,
+      2
+    ],
+    "cell_size": [
+      192,
+      192
+    ]
+  },
+  "subjects": [
+    "石中劍",
+    "圓桌",
+    "湖中之劍",
+    "水下拱門",
+    "紅白雙龍",
+    "殘冠與蘋果花"
+  ],
+  "prompt": "Use case: illustration-story. One production game asset for the Arthurian storybook adventure The Golden Knight: a landscape 3:2 atlas, EXACTLY three columns by two rows, six equally sized square cells, edge-to-edge, with no gutters. Each cell is its own antique enameled metal travel badge from the same well-loved expedition journal. Fixed orthographic front view. Every centered silhouette fits inside a circle of diameter 76 percent of its cell, with generous safe room. A subtle worn gilded rim, dark smoked petrol-green solid field common to all six, miniature hand-engraved storybook gouache, clear shapes, warm ivory highlights, restrained painterly gilt. Upper row left to right: a single silver sword lodged in a mossy stone with a gold sunburst (chapter I); a small circular oak Round Table seen obliquely, ring of three contrasting high-backed chairs and one deep red pennant (chapter II); a luminous ivory hand emerging from teal lake ripples holding a slim sword with one reed and reflected moon (chapter III). Lower row left to right: the drowned arch of an old undersea palace, coral branches with a teal wave curling above it (chapter IV); a red dragon and white dragon facing one another around a snowy peak, both heads distinct in silhouette (chapter V); a torn crimson pennon and a fallen golden crown beneath one white apple blossom at a sunset battlefield (chapter VI). Render all six art pieces equally large. These are small in-game stamps seen at 70–96 screen pixels; prioritize instantly different shapes and strong light-dark contrast. No text, numbers, lettering, words, pawprints, logos, watermarks, characters outside a cell, heavy shadow, surrounding book or grid lines. Entire picture is the atlas."
+}
