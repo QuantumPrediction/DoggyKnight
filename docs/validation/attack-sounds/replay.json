@@ -1,0 +1,336 @@
+{
+  "schema": 1,
+  "baseline_git": "efc3d34896c022e86fe027367204874c75aa269e",
+  "environment": {
+    "engine": "4.7.2.stable.official.ed1daf0bf",
+    "driver": "Linux headless, Dummy",
+    "physics_hz": 60
+  },
+  "recipe": "Use docs/validation/r03a/anchors/archer_route{0,1}_s19_cautious.command.json with the current --path, committed_audio_replay.tscn as scene, --audio-driver Dummy, a fresh XDG_DATA_HOME and an absolute per-run --report path. On #39 overlay only that same observer scene/script. Per-run report.json.windows.jsonl comes from the existing failed-swing probe. The digest covers every sampled 1-4 LEVEL physics tick with a present player, including ticks between warnings; no game inputs were added.",
+  "limit": "The two deterministic archer routes share one seed and one cautious input policy. Simulated physics ticks precede damage and projectile creation. They do not measure the moment a loudspeaker emits an onset or a human recognizes a sound. Unresolved melee warnings can result from interrupting or clearing the actor after its genuine commitment. Time limits and failed attempts are retained.",
+  "source_sha256": {
+    "game/actors/enemies/scarecrow.gd": "07c8c6740c2fe1f9836ccf524a0587de59533897c0ccf4c6cf933555b9145b62",
+    "game/actors/enemies/scarecrow_archer.gd": "56f106283510d5dbe61c725cccd14c209c1387e67fbc9fcd0c91eea012cb61c3",
+    "game/actors/enemies/enemy_base.gd": "1189766ad297f51f184bba013ba990dca80d5cdf273c110370af38af7a3d9b2e",
+    "ui/audio/sfx.gd": "c7de6df92262190937505d0da8e0e34454adb6b51a2c9e7dc60f599f6173b1f7",
+    "assets/sfx/straw_windup.wav": "868c974bffc1d8f6f98a1dfb09879597d93bef2a5101cfee411df8ac9b9fe43a",
+    "assets/sfx/bow_lock.wav": "6564ecee4661f299ecb0c21938c4cf60ad34868ce1db8eeab9c5b8d94a8b388e",
+    "tools/audio/committed_audio_replay.gd": "f449ea9e5a3efb3942e23401c189a1847a51feaa78449845ee3f371d444760ae",
+    "tools/audio/committed_audio_replay.tscn": "c11d16d5c6bc916edb4db3de9386965aa5d20a3ab4629dea0e54015d5930a1ce"
+  },
+  "cases": [
+    {
+      "route": 0,
+      "actual_outcome": "simulation_limit",
+      "downs": 0,
+      "room_1_4_attempts": [
+        {
+          "victory": true,
+          "damage_taken": 96,
+          "time_sec": 75.5333333333303,
+          "kills": 34
+        }
+      ],
+      "ticks_1_4": 4652,
+      "gameplay_comparisons": {
+        "ticks": true,
+        "physics_sha256": true,
+        "melee": true,
+        "bow": true,
+        "report.json": true,
+        "report.json.windows.jsonl": true
+      },
+      "all_ticks_sha256": "050b4d2b01524232e7d04a8195de1182b78267868a354311a1db46814ea9552c",
+      "complete_report_sha256": "e87d65e9e505eec8e4f5862700a5c00ca984d182be8c31e5c69f927b0ce23fe8",
+      "melee_window_file_sha256": "6e714cc5b939cbcc1d20f26baefb23ef04bce0a13853b21df936a9c81ddd45dc",
+      "bow_track_starts": 10,
+      "tracking_disappeared_before_lock": 0,
+      "bow_locked_but_no_release": 0,
+      "bow_lead_all_ticks": {
+        "23": 10
+      },
+      "melee_lead_all_ticks": {
+        "31": 81
+      },
+      "control_voice_starts": 0,
+      "candidate_voice_starts": 63,
+      "cues": {
+        "bow_lock": {
+          "committed": 10,
+          "near_hero_at_observation": 10,
+          "outside_margin": 0,
+          "candidate_started": 9,
+          "outside_margin_starts": 0,
+          "near_without_start": 1,
+          "near_without_start_reasons": {
+            "same_family_within_8_ticks": 1
+          },
+          "starts_by_enemy": {
+            "scarecrow_archer": 9
+          },
+          "starts_once_on_recorded_commit_frame": true,
+          "resolved_after_start": 9,
+          "did_not_resolve_after_start": 0,
+          "not_aimed_at_hero_started": 0,
+          "lead_for_resolved_starts_ticks": {
+            "23": 9
+          }
+        },
+        "straw_windup": {
+          "committed": 84,
+          "near_hero_at_observation": 62,
+          "outside_margin": 22,
+          "candidate_started": 54,
+          "outside_margin_starts": 0,
+          "near_without_start": 8,
+          "near_without_start_reasons": {
+            "same_family_within_8_ticks": 8
+          },
+          "starts_by_enemy": {
+            "scarecrow": 54
+          },
+          "starts_once_on_recorded_commit_frame": true,
+          "resolved_after_start": 52,
+          "did_not_resolve_after_start": 2,
+          "not_aimed_at_hero_started": 27,
+          "lead_for_resolved_starts_ticks": {
+            "31": 52
+          }
+        }
+      },
+      "same_tick_both_families": [
+        3716
+      ],
+      "examples": {
+        "bow_lock": {
+          "cue": "bow_lock",
+          "enemy": "scarecrow_archer",
+          "id": "17682.1",
+          "t": 593,
+          "resolved_tick": 616
+        },
+        "straw_windup": {
+          "cue": "straw_windup",
+          "enemy": "scarecrow",
+          "id": "17391.1",
+          "t": 272,
+          "resolved_tick": 303
+        }
+      },
+      "old_engine_exit": 1,
+      "new_engine_exit": 1,
+      "old_cues_file_sha256": "a57fc2d156d5d7f2d687f984bdff944d9032a15a561effd8a8d5515ef01c059b",
+      "new_cues_file_sha256": "e00ce4823174019d39cf2a24094e6f25b5c3ae32cf2c448759b2ff5ab3433353",
+      "exit_warnings": {
+        "control": [
+          "WARNING: 17 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 7 resources still in use at exit (run with --verbose for details)."
+        ],
+        "candidate": [
+          "WARNING: 27 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 11 resources still in use at exit (run with --verbose for details)."
+        ]
+      },
+      "densest_cue_windows": {
+        "60_ticks": {
+          "first_tick": 3349,
+          "last_tick": 3408,
+          "voice_starts": 6,
+          "families": {
+            "straw_windup": 5,
+            "bow_lock": 1
+          }
+        },
+        "300_ticks": {
+          "first_tick": 3219,
+          "last_tick": 3518,
+          "voice_starts": 22,
+          "families": {
+            "straw_windup": 20,
+            "bow_lock": 2
+          }
+        }
+      },
+      "previous_examples": {
+        "17197.2": {
+          "commit_tick": 370,
+          "swing_tick": 401,
+          "starts_in_preceding_7_ticks_or_same_tick": [
+            {
+              "cue": "straw_windup",
+              "enemy": "scarecrow",
+              "id": "17197.2",
+              "t": 370
+            }
+          ]
+        }
+      },
+      "cue_archive": "route0-cues.json.gz",
+      "common_report": "route0-report.json.gz"
+    },
+    {
+      "route": 1,
+      "actual_outcome": "down_limit",
+      "downs": 3,
+      "room_1_4_attempts": [
+        {
+          "victory": false,
+          "damage_taken": 121,
+          "time_sec": 41.3833333333323,
+          "kills": 11
+        },
+        {
+          "victory": false,
+          "damage_taken": 127,
+          "time_sec": 70.6166666666639,
+          "kills": 24
+        },
+        {
+          "victory": false,
+          "damage_taken": 129,
+          "time_sec": 73.3666666666638,
+          "kills": 24
+        }
+      ],
+      "ticks_1_4": 11337,
+      "gameplay_comparisons": {
+        "ticks": true,
+        "physics_sha256": true,
+        "melee": true,
+        "bow": true,
+        "report.json": true,
+        "report.json.windows.jsonl": true
+      },
+      "all_ticks_sha256": "a22302283035b378a5a363b5a74ebc525c41532ebcf35464b6e05f2638b84fd3",
+      "complete_report_sha256": "5c53c2429aba094dcbdac892a210ca86aa29ec72af583d9c62b0bc15b6a2efe9",
+      "melee_window_file_sha256": "681057c8b90b46dba8714af1825ca444c14cb8336926bfc39fc6f6f6ab46e5bc",
+      "bow_track_starts": 26,
+      "tracking_disappeared_before_lock": 0,
+      "bow_locked_but_no_release": 0,
+      "bow_lead_all_ticks": {
+        "23": 26
+      },
+      "melee_lead_all_ticks": {
+        "31": 285,
+        "64": 2
+      },
+      "control_voice_starts": 0,
+      "candidate_voice_starts": 171,
+      "cues": {
+        "bow_lock": {
+          "committed": 26,
+          "near_hero_at_observation": 26,
+          "outside_margin": 0,
+          "candidate_started": 24,
+          "outside_margin_starts": 0,
+          "near_without_start": 2,
+          "near_without_start_reasons": {
+            "downed": 1,
+            "same_family_within_8_ticks": 1
+          },
+          "starts_by_enemy": {
+            "scarecrow_archer": 24
+          },
+          "starts_once_on_recorded_commit_frame": true,
+          "resolved_after_start": 24,
+          "did_not_resolve_after_start": 0,
+          "not_aimed_at_hero_started": 0,
+          "lead_for_resolved_starts_ticks": {
+            "23": 24
+          }
+        },
+        "straw_windup": {
+          "committed": 309,
+          "near_hero_at_observation": 195,
+          "outside_margin": 114,
+          "candidate_started": 147,
+          "outside_margin_starts": 0,
+          "near_without_start": 48,
+          "near_without_start_reasons": {
+            "same_family_within_8_ticks": 48
+          },
+          "starts_by_enemy": {
+            "scarecrow": 147
+          },
+          "starts_once_on_recorded_commit_frame": true,
+          "resolved_after_start": 140,
+          "did_not_resolve_after_start": 7,
+          "not_aimed_at_hero_started": 65,
+          "lead_for_resolved_starts_ticks": {
+            "31": 140
+          }
+        }
+      },
+      "same_tick_both_families": [
+        11124
+      ],
+      "examples": {
+        "bow_lock": {
+          "cue": "bow_lock",
+          "enemy": "scarecrow_archer",
+          "id": "17682.1",
+          "t": 603,
+          "resolved_tick": 626
+        },
+        "straw_windup": {
+          "cue": "straw_windup",
+          "enemy": "scarecrow",
+          "id": "17197.1",
+          "t": 280,
+          "resolved_tick": 311
+        }
+      },
+      "old_engine_exit": 1,
+      "new_engine_exit": 1,
+      "old_cues_file_sha256": "aebdb68cea154ab62fd701da8ac0d9ec248d4a75313faeb2a389b2cbb606751e",
+      "new_cues_file_sha256": "fc91bf673b4c3ee8bb136c15dfe38034aac1daf581426c63dc8576cb31f53891",
+      "exit_warnings": {
+        "control": [
+          "WARNING: 22 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 10 resources still in use at exit (run with --verbose for details)."
+        ],
+        "candidate": []
+      },
+      "densest_cue_windows": {
+        "60_ticks": {
+          "first_tick": 11206,
+          "last_tick": 11265,
+          "voice_starts": 7,
+          "families": {
+            "bow_lock": 1,
+            "straw_windup": 6
+          }
+        },
+        "300_ticks": {
+          "first_tick": 4250,
+          "last_tick": 4549,
+          "voice_starts": 19,
+          "families": {
+            "straw_windup": 19
+          }
+        }
+      },
+      "previous_examples": {
+        "17197.2": {
+          "commit_tick": 372,
+          "swing_tick": 403,
+          "starts_in_preceding_7_ticks_or_same_tick": [
+            {
+              "cue": "straw_windup",
+              "enemy": "scarecrow",
+              "id": "17488.2",
+              "t": 365
+            }
+          ]
+        },
+        "20980.1": {
+          "commit_tick": 5078,
+          "swing_tick": 5109,
+          "starts_in_preceding_7_ticks_or_same_tick": []
+        }
+      },
+      "cue_archive": "route1-cues.json.gz",
+      "common_report": "route1-report.json.gz"
+    }
+  ]
+}

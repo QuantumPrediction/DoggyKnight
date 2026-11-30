@@ -612,6 +612,18 @@ func _show_telegraph(telegraph: AttackTelegraph) -> void:
 	add_child(_telegraph)
 
 
+## Sound follows the committed mark, including a sweep aimed at a companion that
+## also reaches Goldie. Count one extra body radius for a near miss at the edge.
+func _play_committed_cue(id: StringName) -> void:
+	if not is_instance_valid(_telegraph) or not _telegraph.is_visible_damage_warning():
+		return
+	var hero := get_tree().get_first_node_in_group(PLAYER_GROUP) as GoldiePlayer
+	if not is_instance_valid(hero) or hero.is_queued_for_deletion() or hero.is_downed() or hero.celebrating:
+		return
+	if _telegraph.overlaps_body(hero.global_position, 2.0 * hero.tuning.body_radius):
+		Sfx.play_attack_cue(id, self)
+
+
 func _clear_telegraph() -> void:
 	if _telegraph != null and is_instance_valid(_telegraph):
 		_telegraph.queue_free()

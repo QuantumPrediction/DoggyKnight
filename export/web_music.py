@@ -3,6 +3,7 @@ import csv
 from html import escape
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -52,6 +53,12 @@ def build_music_room(site):
                         f'width="64" height="64" loading="lazy"><div><p>{escape(chapter_label)}</p>'
                         f'<h3>{escape(title)}</h3></div></header>{"".join(buttons)}</section>')
     template = (ROOT / "export/web/music.html").read_text()
+    for cue, sheet, column in [("straw_windup", "scarecrow_swing", 0), ("bow_lock", "archer_draw", 1)]:
+        # Side view of the exact pose used on the audible physics transition.
+        subprocess.run(["magick", str(art / "motion" / (sheet + ".png")), "-crop",
+                        f"192x192+{column * 192}+0", "+repage", "-strip", "-define", "webp:lossless=true",
+                        str(target / f"{cue}.webp")], check=True)
+        shutil.copyfile(ROOT / "assets/sfx" / f"{cue}.wav", target / f"{cue}.wav")
     first = escape(SCORES["field"].title)
     (target / "index.html").write_text(template.replace("{{TRACKS}}", "\n".join(chapters))
                                       .replace("{{FIRST_TITLE}}", first))

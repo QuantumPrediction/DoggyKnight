@@ -39,13 +39,22 @@
     button:hover { background: #2b4037; }
     :focus-visible { outline: 3px solid #fed780; outline-offset: 2px; }
     .error { color: #ffcdad; margin-top: .5rem; }
+    #combat { margin-top: 2rem; scroll-margin-top: 1rem; }
+    #combat h2 { margin-bottom: .3rem; }
+    #combat p { color: var(--muted); }
+    .cues { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,18rem),1fr)); gap: .5rem 1.5rem; }
+    .cues button { align-items: center; }
+    .cues img { width: 4rem; height: 4rem; object-fit: contain; background: #e2d2ae; border-radius: .25rem; }
+    .cues button span { color: var(--ink); flex: 1; font-size: 1rem; }
+    .cues small { display: block; color: var(--muted); }
+    .player > img.pose { object-fit: contain; background: #e2d2ae; }
     @media (max-width: 39rem) { .shelf { grid-template-columns: 1fr; gap: 1.25rem; } .player { grid-template-columns: 1fr; } .player > img { height: 8rem; min-height: 0; } }
   </style>
 </head>
 <body>
   <main>
     <nav><span class="brand">黃金騎士</span><a href="../">進入遊戲</a></nav>
-    <div class="intro"><h1>六章配樂</h1><p>六章十二首，可聆聽完整的探索與頭目戰樂曲。</p></div>
+    <div class="intro"><h1>六章配樂</h1><p>探索與頭目戰的十二首樂曲，另附<a href="#combat">戰鬥聲音試聽</a>。</p></div>
     <section class="player" aria-label="試聽播放器">
       <img id="art" src="chapter-1.webp" alt="">
       <div class="controls">
@@ -55,6 +64,13 @@
       </div>
     </section>
     <div class="shelf" aria-label="六章曲目">{{TRACKS}}</div>
+    <section id="combat" aria-labelledby="combat-name">
+      <h2 id="combat-name">戰鬥聲音</h2><p>點一下聽原聲，再點一次可重聽。遊戲中也可暫停試聽。</p>
+      <div class="cues">
+        <button type="button" data-cue="straw_windup" data-sample="true" data-title="稻草人抬棒" data-place="近身" data-kind="揮棒起手" aria-pressed="false"><img src="straw_windup.webp" alt=""><span>試聽揮棒<small>兩聲木響，走出紅色扇形。</small></span></button>
+        <button type="button" data-cue="bow_lock" data-sample="true" data-title="弓兵鎖定" data-place="遠射" data-kind="箭線固定" aria-pressed="false"><img src="bow_lock.webp" alt=""><span>試聽弓弦<small>弓弦拉緊，橫移離開箭線。</small></span></button>
+      </div>
+    </section>
   </main>
   <script>
     const audio = document.querySelector('#audio');
@@ -64,16 +80,21 @@
     selected.setAttribute('aria-pressed', 'true');
     for (const song of songs) {
       song.addEventListener('click', () => {
+        const sample = song.dataset.sample === 'true';
         if (song !== selected) {
           selected.setAttribute('aria-pressed', 'false');
           selected = song;
           song.setAttribute('aria-pressed', 'true');
           const {cue, chapter, place, kind, title} = song.dataset;
-          document.querySelector('#art').src = 'chapter-' + chapter + '.webp';
+          const art = document.querySelector('#art');
+          art.src = (sample ? cue : 'chapter-' + chapter) + '.webp';
+          art.className = sample ? 'pose' : '';
           document.querySelector('#place').textContent = place + ' · ' + kind;
           document.querySelector('#name').textContent = title;
           audio.setAttribute('aria-label', title);
-          audio.src = cue + '.mp3';
+          audio.src = cue + (sample ? '.wav' : '.mp3');
+        } else if (sample) {
+          audio.currentTime = 0;
         }
         error.textContent = '';
         audio.play().catch(reason => {
