@@ -51,5 +51,11 @@
     ],
     "engine_and_six_chapters": "檔案檢查通過。引擎已編譯，六章遊戲資料完整。",
     "browser_rendering": "Cloud Chromium reported WebGL 2 unavailable. Game scenes were captured in native Godot on Linux."
+  },
+  "game_source": {
+    "draft_pr": "https://github.com/QuantumPrediction/DoggyKnight/pull/42",
+    "parent": "91095ce46c1471708d05c50d061ae2bf71da1765",
+    "implementation": "3954870f8103a083d454ee0f02b5bfde9f3bb0c7",
+    "tree": "df02cc2a29a9bb602085576b6de2c3cbbb98b03b"
   }
 }
