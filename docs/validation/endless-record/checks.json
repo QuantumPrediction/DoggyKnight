@@ -96,5 +96,30 @@
       "sha256": "f8df8d65a2c4319645d15d0e0c7f6e6a129086f8b6fede97f8b63508e1de7e76",
       "bytes": 1326
     }
+  },
+  "game_source": {
+    "implementation": "e2c8b5c418d9986e69e23d854f30f73ea00ae8fa",
+    "tree": "969da9a6e7cee77686c9946c14305044e6b4982e",
+    "draft_pr": "https://github.com/QuantumPrediction/DoggyKnight/pull/43"
+  },
+  "public_playtest": {
+    "version": 17,
+    "source_sha": "feff3fb4cd68c5fe52f7cc51ffd3c682ec5ae602",
+    "status": "succeeded",
+    "homepage": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/",
+    "gallery": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/trials/",
+    "gallery_images_decoded_at": [
+      360,
+      640
+    ],
+    "decoded_files": [
+      "below.webp",
+      "tie.webp",
+      "first.webp",
+      "record.webp",
+      "before-record.webp"
+    ],
+    "public_file_check": "檔案檢查通過。引擎已編譯，六章遊戲資料完整。",
+    "public_chromium_gameplay": "WebGL 2 unavailable. All result scenes exercised and captured in native Linux."
   }
 }

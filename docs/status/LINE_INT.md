@@ -6,6 +6,8 @@
 
 九個狀態、兩個尺寸共 18 對原生畫面，兩個故事控制逐像素相同。完整 Godot 1,067/1,067、無盡流程 8/8、結算 22/22、網頁 13/13。保留兩次失敗候選及離場警告。[建置及實拍指紋](../validation/endless-record/checks.json)
 
+[草稿 #43](https://github.com/QuantumPrediction/DoggyKnight/pull/43) 的公開實作為 `e2c8b5c418d9986e69e23d854f30f73ea00ae8fa`，完整 tree `969da9a6e7cee77686c9946c14305044e6b4982e`。試玩 v17 的網站來源為 `feff3fb4cd68c5fe52f7cc51ffd3c682ec5ae602`。公開戰績頁五張 360×640 圖片均已解碼，引擎編譯及六章檔案校驗通過。本次 Chromium 缺少 WebGL 2，遊戲畫面取自 Linux 原生實跑。
+
 ## 上輪　軍械工坊雙人試穿
 
 從[草稿 #41](https://github.com/QuantumPrediction/DoggyKnight/pull/41) 的 `91095ce46c1471708d05c50d061ae2bf71da1765` 接續。工坊左邊穿身上裝備、右邊試穿買入／持有／下一鍛／滿鍛等級。數值及特效跟隨實際試穿版本。首輪 360×640 的三職已持有史詩狀態都有裁切，已改用短橫額及並排操作。兩個尺寸共 60 對原生畫面、78 個雙人展示均完整；指定等級數值錯置由 46 次降至 0 次。預覽滿鍛後買入只得 Lv.1。[網頁試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [三職實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/armory/) · [紀錄及重跑](../validation/fitting-room/README.md)

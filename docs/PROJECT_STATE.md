@@ -10,6 +10,8 @@ Branch `codex/endless-trial-record` continues [draft #42](https://github.com/Qua
 
 The full Godot regression passed 1,067/1,067 and web tests passed 13/13. Nine states on two Linux viewport sizes produced 18 paired comparisons, with both story controls pixel-identical. The full suite still reports exit leaks. [Test and build receipt](validation/endless-record/checks.json)
 
+[Draft #43](https://github.com/QuantumPrediction/DoggyKnight/pull/43) contains tested implementation `e2c8b5c418d9986e69e23d854f30f73ea00ae8fa`, tree `969da9a6e7cee77686c9946c14305044e6b4982e`. Public playtest v17 runs site source `feff3fb4cd68c5fe52f7cc51ffd3c682ec5ae602`. On the published gallery Chromium decoded all five 360×640 frames. The public engine compiled and the six-chapter data passed the file check. The browser reported WebGL 2 unavailable for live gameplay.
+
 ## Two live fittings in the royal armory
 
 The workshop now puts the current and proposed outfit on adjacent stands. Both use the same battle idle pose. Selecting an owned item, its next forge or the cap updates the worn art, departure statistics, triggered effects and set or element changes together. On the knight’s training sword, the old Lv.5 preview still displayed 10 → 11 attack. The new preview shows 10 → 12 and a 0.500 → 0.480 second attack interval. Buying still awards Lv.1. [Play](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [Compare the three native fittings](https://doggy-knight-playtest.quantumprediction.chatgpt.site/armory/)
