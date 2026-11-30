@@ -1,6 +1,14 @@
 # The Golden Knight — current project state
 
-Updated: 2026-11-27 (Hong Kong). Version: **0.9.1 development source**.
+Updated: 2026-11-30 (Hong Kong). Version: **0.9.1 development source**.
+
+## Chapter one played through with ordinary controls
+
+On branch `codex/revive-combat-controls`, based on [draft #37](https://github.com/QuantumPrediction/DoggyKnight/pull/37) at `1b00f40f88bfe50b9eba548f03b9a885cf467563` (tree `0508a35118cc9ae27ca0f3234366f1db211610c4`), a fresh normal mage cleared all six rooms of chapter one with keyboard and pointer. The settled reports gave 13/18 stars. The mage used earned snacks to revive in 1-4 and 1-5. Both times the shield button and tactical panel disappeared for the rest of the room. The ranged crossfire still happened and the keyboard could still call the dog. The Black Knight fell in 38 seconds. [Six room results and original frame hashes](validation/chapter-one-hands-on/checks.json) · [Boss](validation/chapter-one-hands-on/frames/mage-boss-guard.png) · [Chapter clear](validation/chapter-one-hands-on/frames/06-black-knight-result.png)
+
+The confirmed revive now asks the existing HUD for current player and companion states. The two added real-flow regressions failed on #37 and passed on the candidate, including a room without a companion. The candidate passed all 1,046 tests. In a second native session a marksman cleared 1-4 without going down, then paid 47 snacks in 1-5, clicked the restored shield and received 2.7 seconds of displayed protection. The readout also returned. The public v11 file check passed. Its normal entry could not render in this cloud Chromium because WebGL 2 was unavailable. Both play sessions used Linux X11 at 360×640. [Mage after revival](validation/chapter-one-hands-on/frames/mage-ravens-revived.png) · [Marksman after the click](validation/chapter-one-hands-on/frames/archer-ravens-click-guard.png) · [Test summary and exit warnings](validation/chapter-one-hands-on/full-suite-tail.txt)
+
+Next, make the Handshake upgrade card show its real rank-dependent landed-hit interval (4, 3, 2) and fit the full dual-partner text on a 360×640 screen. The fitting-room and campaign observations are in [the integration handoff](status/LINE_INT.md). The game log recorded −1 seconds for both rooms completed after revival. Keep the original failed entries and use the settled in-game reports for this run. Target-player count remains zero. Physical phones, listening, retention and independent review remain open. Provisional quality remains 6–6.5/10.
 
 ## Confirmed combat combinations
 

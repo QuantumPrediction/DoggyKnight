@@ -809,6 +809,12 @@ func _on_boss_intent(enemy_id: StringName, intent: StringName, remaining: float)
 	relayout()
 
 
+## The paid revive keeps the current arena and HUD. A full retry creates new ones.
+func resume_after_revive() -> void:
+	combat_readout.resume_after_revive()
+	companion_guard.resume_after_revive()
+
+
 func show_guard_lesson() -> void:
 	guard_coach.begin()
 	relayout()

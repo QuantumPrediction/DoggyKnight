@@ -1,4 +1,19 @@
-# 整合進度　實戰連攜印記與過關戰報
+# 整合進度　首章實玩與復活護陣
+
+2026-11-30 香港。分支 `codex/revive-combat-controls` 接續[草稿 #37](https://github.com/QuantumPrediction/DoggyKnight/pull/37) 的 `1b00f40f88bfe50b9eba548f03b9a885cf467563`。用空存檔選普通法師、連咒和借盾，在 Linux 360×640 以鍵盤和指標玩到第一章完。六關結算依次為 0:44、0:52、1:02、1:06、1:11、0:38，共 13/18 星。1-4 和 1-5 各倒下一次，各花 39 和 47 個遊戲零食復活。1-4 戰報實際列出風刃連雷 7 次、落星引雷 4 次、風刃落星 1 次。[逐關成績、原圖指紋與來源](../validation/chapter-one-hands-on/checks.json) · [交叉火線](../validation/chapter-one-hands-on/frames/mage-encirclement-crossfire.png) · [連攜戰報](../validation/chapter-one-hands-on/frames/04-encirclement-result.png)
+
+**本輪修正。** 在這兩關，復活後護陣觸控鈕和戰術提示消失，1-4 用 Q 仍能發動。兩個控制項在收到失敗事件後一直沿用「已結束」狀態。現在由正式流程確認復活後才重新取得角色與盾犬狀態。兩項新增回歸在原版失敗，候選專項 8/8、全套 1,046/1,046。神射重測從既有 seed19 存檔出發，1-4 通過且沒有倒下；在 1-5 倒下後花 47 零食，用指標點原位置 (225, 548)，盾犬回應，並顯示「受保護 2.7s」。測試也覆蓋同一觸控矩形、無同伴的關卡，以及勝利後繼續隱藏。保留退出資源警告。[舊版兩項失敗](../validation/chapter-one-hands-on/baseline-guard.txt) · [候選專項](../validation/chapter-one-hands-on/candidate-guard.txt) · [法師復活](../validation/chapter-one-hands-on/frames/mage-ravens-revived.png) · [神射復活](../validation/chapter-one-hands-on/frames/archer-ravens-revived.png) · [點盾後](../validation/chapter-one-hands-on/frames/archer-ravens-click-guard.png)
+
+**待改進的玩家體驗**
+
+- 選牌。「握手」Lv2、Lv3 都寫「每第 4 下攻擊雙倍傷害」。正式規則按打中次數算，一至三級分別每 4、3、2 下觸發。彗星印已有兩個搭配時，最後一個「星」溢出卡邊。下一輪先讓每張牌寫清本次升級的差額，再用兩個搭配、三級把戲、同一畫幅驗收。[二級](../validation/chapter-one-hands-on/frames/handshake-rank-2.png) · [三級與溢字](../validation/chapter-one-hands-on/frames/handshake-rank-3-and-comet.png)
+- 工坊。在營地花 100 金幣買林地皮甲並裝備。買前比較 Lv1 和 Lv5 的法師，人物變化集中在肩胸的 40×40 像素範圍，兩次下方都寫「活力 75 → 80」。外觀確實換級，購買比較沿用當前入手等級。下一輪可分清「買入 Lv1」和「鍛至 Lv5」，並把滿級輪廓帶進戰鬥。用相同姿勢、相同鏡頭及移動中盲辨驗收。[Lv1](../validation/chapter-one-hands-on/frames/jacket-rank-1.png) · [Lv5](../validation/chapter-one-hands-on/frames/jacket-rank-5.png)
+- 演出與遭遇。法師「星落術」沿用劍形按鈕，切入橫幅把名稱斷成兩行。第一版可用落星或杖首圖示，完整排出術名，重複施放時觀察敵方預警可見性。1-4 的交叉箭線已會迫使人移動；首兩關的開放場地較相近，可以先試一個麥田缺口配合烏鴉進場，觀察玩家是否改走另一條路。[必殺橫幅](../validation/chapter-one-hands-on/frames/mage-starfall-banner.png) · [黑騎士預警](../validation/chapter-one-hands-on/frames/mage-boss-guard.png)
+- 開場與重試。略過序章後，1-1 拔劍對話另有一次略過。可先讓玩家走近劍、停步打出第一發，再續看繪本。黑騎士倒下只剩空盔甲的揭曉值得保留。戰報顯示受傷星的上限，已有的 `damage_taken` 可用來解釋差幾點。原始遊玩日誌在兩次復活後通關均記 −1 秒；本輪用六張結算原圖核對，後續分析復活時長前應單獨處理日誌。[原始日誌](../validation/chapter-one-hands-on/mage-playlog.jsonl) · [結局揭曉](../validation/chapter-one-hands-on/frames/mage-boss-story.png)
+
+公開 v11 的引擎及遊戲檔案檢查成功，本輪雲端 Chromium 缺 WebGL 2。上述操作為維護者代理實玩。神射重測和法師流程的職業與輸入不同。目標玩家 0，實體手機、聆聽、留存及獨立評審待驗，維持暫評 6–6.5/10。既有 6–8 人無提示方案仍可接續。
+
+## 前輪　實戰連攜印記與過關戰報
 
 [草稿 #37](https://github.com/QuantumPrediction/DoggyKnight/pull/37) 疊在 #36。公開實作 `7e097c6094aef82c36988ccdb8617d471f4153e9` 與本地受測提交 `06b5d50a65e624444671720dd657fb009469ee0c` 共用 tree `e1a83193f8d30d5ce236eca296d4690c5659afd7`。同一公開試玩網址已更新至 v11，公開頁面重新載入驗證通過。
 

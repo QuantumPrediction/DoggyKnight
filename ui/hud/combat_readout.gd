@@ -89,6 +89,10 @@ func _on_ended(_id: StringName) -> void:
 func _on_downed() -> void:
 	hide()
 
+func resume_after_revive() -> void:
+	_ended = false
+	EventBus.player_combat_status_requested.emit()
+
 func _draw() -> void:
 	draw_style_box(_panel, Rect2(Vector2.ZERO, size))
 	if warning_active:

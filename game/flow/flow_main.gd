@@ -1424,6 +1424,7 @@ func _on_failure_revive() -> void:
 	progression.resume_level()
 	rewards.resume_level()
 	_set_state(State.LEVEL)
+	FlowParts.call_if_present(_hud, &"resume_after_revive")
 	_music(&"play", [BOSS_MUSIC if _endless_boss_music else _level_track(_current_level())])
 	save_now()
 
