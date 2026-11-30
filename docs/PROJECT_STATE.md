@@ -10,6 +10,8 @@ The first exported candidate dropped all eleven visitor lines for Tristan, Gawai
 
 Next, reconcile chapter identity on the title and in the gallery. At full unlock the subtitle still refers to chapter six when selecting chapters one through five, and 24 of 36 gallery captions use other names than the campaign. The three minigames' result controls and zero-reward wording also remain open. Target-player feedback and physical-device evidence are still missing. The provisional overall score stays at 6–6.5/10. [Chapter-by-chapter observations](validation/camp-company/chapter-audit.json)
 
+[Draft #44](https://github.com/QuantumPrediction/DoggyKnight/pull/44) contains tested implementation `9281c09111da5f41acf398286ee82211656fe4cb`, tree `c1d1a43a1e730799a0015e6bf4218246119640f9`. Public web v18 runs site source `273e6a9ec7522b2422108721b5fce024ac8dfea1`. Four 360×640 screenshots decoded and the public engine/data check passed. This Chromium session lacks WebGL 2; its gallery fallback worked.
+
 ## Endless trial records
 
 On the endless defeat screen, the knight’s trial plaque shows waves cleared, personal best and how this run compares with the record on entry. A run that starts at a best of 41 and clears 43 says it improved by two. Reviving and clearing one more still belongs to the same run and shows a gain of three. Story defeats retain the sleeping knight and their original options. [Trial screenshots](https://doggy-knight-playtest.quantumprediction.chatgpt.site/trials/) · [Matched native runs and retained candidates](validation/endless-record/README.md)

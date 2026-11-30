@@ -118,5 +118,30 @@
     "res://game/camp/fireside_visit.gd": "574871a6fe1bd47b03a2988929a248c998678d825f81b2e7675e8dc58b9361bb",
     "res://export/web/shell.html": "a382b5caf1af461ae79b364374b40bdc8f0e245e0fd2db16f7cc046d21b6565f",
     "res://export/verify_packed_game.gd": "5451d29e9b1265ec93ebc877eeeb394bb1a1857e329e3c52d111f19b11cf9c98"
+  },
+  "tested_game_source": {
+    "commit": "9281c09111da5f41acf398286ee82211656fe4cb",
+    "tree": "c1d1a43a1e730799a0015e6bf4218246119640f9",
+    "pr": "https://github.com/QuantumPrediction/DoggyKnight/pull/44",
+    "base": "codex/endless-trial-record"
+  },
+  "public_playtest": {
+    "version": 18,
+    "site_source": "273e6a9ec7522b2422108721b5fce024ac8dfea1",
+    "deployment_status": "succeeded",
+    "url": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=camp",
+    "gallery": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/camp/",
+    "images_decoded_at": [
+      360,
+      640
+    ],
+    "images": [
+      "company.webp",
+      "tristan.webp",
+      "merlin.webp",
+      "round-table.webp"
+    ],
+    "file_check": "檔案檢查通過。引擎已編譯，六章遊戲資料完整。",
+    "browser_gameplay": "The test browser reported WebGL 2 unavailable. The visible fallback opened the public gallery. The identical PCK was exercised on native Linux."
   }
 }
