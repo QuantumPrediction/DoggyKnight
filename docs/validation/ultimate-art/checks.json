@@ -49,5 +49,30 @@
   },
   "target_players": 0,
   "physical_phone_frame_times": null,
-  "independent_quality_score": null
+  "independent_quality_score": null,
+  "implementation": {
+    "draft_pr": 41,
+    "base_pr": 40,
+    "public_commit": "d1b3a7c32f737523e0299a5b3b4a93d5f3fa897a",
+    "local_equivalent_commit": "801d4622860a6571657842ce22810a7a8afeea84",
+    "tree": "5826722361dd504a045b31c2cc0fc600fa976874"
+  },
+  "public": {
+    "site": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/",
+    "version": 15,
+    "source_commit": "3d847aa875c0c552028c8355259802ef5fb082af",
+    "gallery": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/ultimates/",
+    "test_browser": "cloud Chromium",
+    "three_videos_played_to_end": true,
+    "each_duration_s": 2.05,
+    "decoded_size": [
+      360,
+      640
+    ],
+    "media_errors": 0,
+    "public_wasm_compiled": true,
+    "public_six_chapter_data_verified": true,
+    "ordinary_gameplay_in_cloud_browser": "WebGL 2 unavailable",
+    "native_gameplay_fixture": "Linux X11 GL Compatibility llvmpipe"
+  }
 }

@@ -4,6 +4,8 @@
 
 三職 276 幀戰鬥軌跡、經驗珠散落與收取均與對照吻合。舊版角色附近在出招一幀測得的箭線像素皆為 0，現為 74／62／52。原速影片共 21 個比對時點逐像素一致。全套 1,062/1,062，網頁 11/11。保留首版 71／64 幀經驗珠差異、弓手初次 X11 警告與全套退出時的資源訊息。[逐幀與失敗記錄](../validation/ultimate-art/README.md) · [畫面巡查](../validation/ultimate-art/surfaces.md)
 
+[草稿 #41](https://github.com/QuantumPrediction/DoggyKnight/pull/41) 的公開實作為 `d1b3a7c32f737523e0299a5b3b4a93d5f3fa897a`，受測 tree `5826722361dd504a045b31c2cc0fc600fa976874`。公開 v15 的網站來源為 `3d847aa875c0c552028c8355259802ef5fb082af`。三段影片都在公開頁播至 2.05 秒結尾。引擎編譯和六章封包驗證均通過；本次雲端 Chromium 缺少 WebGL 2，戰鬥畫面由 Linux 原生遊戲核對。[發佈檢查](../validation/ultimate-art/checks.json)
+
 下輪可比較工坊「身上」與「試穿」的武器輪廓；手機需另錄未經提示首次施放、第一個看漏的警示及幀時間。目標玩家 0，暫評 6–6.5/10。
 
 ## 上輪　首章兩種敵方起手聲
