@@ -13,6 +13,10 @@ var haptics_button: Button
 var title_button: Button
 var lesson_button: Button
 var _panel: PanelContainer
+var _menu: VBoxContainer
+var _guide_button: Button
+const AttackSoundGuide := preload("res://ui/pause/attack_sound_guide.gd")
+var _guide: AttackSoundGuide
 
 
 func _ready() -> void:
@@ -24,6 +28,7 @@ func _ready() -> void:
 	_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(_panel)
 	var box := VBoxContainer.new()
+	_menu = box
 	box.add_theme_constant_override(&"separation", 4)
 	_panel.add_child(box)
 	var title := UiKit.label(tr("UI_PAUSED"), &"LabelTitle")
@@ -49,14 +54,24 @@ func _ready() -> void:
 	resume_button.name = "ResumeButton"
 	resume_button.pressed.connect(func() -> void: EventBus.resume_requested.emit())
 	box.add_child(resume_button)
-	sound_button = UiKit.button("", &"ButtonAlt")
+	var audio_switches := HBoxContainer.new()
+	audio_switches.add_theme_constant_override(&"separation", 4)
+	box.add_child(audio_switches)
+	sound_button = UiKit.button("", &"ButtonAlt", Vector2(60, 26))
 	sound_button.name = "SoundButton"
+	sound_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sound_button.pressed.connect(toggle_sound)
-	box.add_child(sound_button)
-	music_button = UiKit.button("", &"ButtonAlt")
+	audio_switches.add_child(sound_button)
+	music_button = UiKit.button("", &"ButtonAlt", Vector2(60, 26))
 	music_button.name = "MusicButton"
+	music_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	music_button.pressed.connect(toggle_music)
-	box.add_child(music_button)
+	audio_switches.add_child(music_button)
+	_guide_button = UiKit.button(tr("UI_THREAT_GUIDE"), &"ButtonAlt")
+	_guide_button.pressed.connect(func() -> void:
+		_menu.hide()
+		_guide.open())
+	box.add_child(_guide_button)
 	haptics_button = UiKit.button("", &"ButtonAlt")
 	haptics_button.name = "HapticsButton"
 	haptics_button.pressed.connect(toggle_haptics)
@@ -65,6 +80,14 @@ func _ready() -> void:
 	title_button.name = "TitleButton"
 	title_button.pressed.connect(func() -> void: EventBus.quit_to_title_requested.emit())
 	box.add_child(title_button)
+	_guide = AttackSoundGuide.new()
+	_guide.hide()
+	_panel.add_child(_guide)
+	_guide.closed.connect(func() -> void:
+		_guide.hide()
+		_menu.show()
+		if UiKit.uses_keyboard_hints():
+			_guide_button.grab_focus())
 	_refresh_sound()
 	visible = false
 	EventBus.game_paused.connect(_on_game_paused)
@@ -73,6 +96,8 @@ func _ready() -> void:
 
 
 func _on_game_paused(paused: bool) -> void:
+	_guide.hide()
+	_menu.show()
 	visible = paused
 	if paused:
 		_refresh_sound()

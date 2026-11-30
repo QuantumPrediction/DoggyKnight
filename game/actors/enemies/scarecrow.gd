@@ -187,6 +187,7 @@ func _start_telegraph(to_target: Vector2, call_friends: bool = true) -> void:
 	_show_telegraph(AttackTelegraph.make_sector(attack_radius * visual_scale, _attack_dir,
 			deg_to_rad(attack_half_angle_deg)))
 	_telegraph.global_position = _attack_origin
+	_play_committed_cue(&"straw_windup")
 	warning_committed.emit(_telegraph)
 	if call_friends:
 		_call_pincer(target)

@@ -25,6 +25,14 @@ func _check() -> void:
 		return
 	var score_layers := 0
 	var source_root := settings_path.get_base_dir()
+	for cue: String in ["straw_windup", "bow_lock"]:
+		var path := "assets/sfx/%s.wav" % cue
+		var packaged := load("res://" + path) as AudioStreamWAV
+		var reference := AudioStreamWAV.load_from_file(source_root.path_join(path), {"compress/mode": 2})
+		if packaged == null or reference == null or packaged.format != AudioStreamWAV.FORMAT_QOA or packaged.data != reference.data or packaged.mix_rate != reference.mix_rate or packaged.stereo or packaged.loop_mode != AudioStreamWAV.LOOP_DISABLED:
+			push_error("Packed enemy cue differs from the original: " + path)
+			quit(1)
+			return
 	for chapter in range(1, 7):
 		var suffix := "" if chapter == 1 else "_%d" % chapter
 		for kind: String in ["field", "boss"]:

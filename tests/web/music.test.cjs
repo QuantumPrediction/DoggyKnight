@@ -16,6 +16,7 @@ function room(play) {
     element({ cue: 'field', chapter: 1, place: '石中劍', kind: '探索', title: '小徑上的金色腳印' }),
     element({ cue: 'boss_3', chapter: 3, place: '湖中仙女', kind: '頭目', title: '鏡塔裡的兩個名字' }),
     element({ cue: 'field_6', chapter: 6, place: '卡姆蘭之戰', kind: '探索', title: '旗影下的歸途' }),
+    element({ cue: 'bow_lock', sample: 'true', place: '遠射', kind: '箭線固定', title: '弓兵鎖定' }),
   ];
   const nodes = Object.fromEntries(['audio', 'art', 'place', 'name', 'error'].map(key => [key, element()]));
   nodes.audio.play = play;
@@ -57,4 +58,18 @@ test('a late playback failure cannot replace the currently selected cue status',
   pending[1](new Error('failed current cue'));
   await new Promise(setImmediate);
   assert.ok(r.error.textContent.includes('重試'));
+});
+
+test('a combat sample replays from its onset, then yields the same player to the score', () => {
+  const r = room(() => Promise.resolve());
+  r.songs[3].click();
+  assert.equal(r.audio.src, 'bow_lock.wav');
+  assert.equal(r.art.src, 'bow_lock.webp');
+  r.audio.currentTime = 0.10;
+  r.songs[3].click();
+  assert.equal(r.audio.currentTime, 0);
+  r.songs[0].click();
+  assert.equal(r.audio.src, 'field.mp3');
+  assert.equal(r.art.className, '');
+  assert.equal(r.songs[3].attributes['aria-pressed'], 'false');
 });

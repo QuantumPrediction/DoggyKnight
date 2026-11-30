@@ -90,8 +90,11 @@ func _ai(delta: float) -> void:
 			if progress < aim_track_ratio and _is_valid_victim(target):
 				_aim_at(target.global_position)
 			if _telegraph != null:
+				var was_locked := _telegraph.aim_locked
 				_telegraph.progress = progress
 				_telegraph.aim_locked = progress >= aim_track_ratio
+				if not was_locked and _telegraph.aim_locked and _phase_left > 0.0:
+					_play_committed_cue(&"bow_lock")
 			if _phase_left <= 0.0:
 				_release()
 		Phase.RELEASE:
@@ -191,6 +194,8 @@ func _start_aim() -> void:
 	_telegraph.show_aim_lock = true
 	_telegraph.aim_locked = aim_track_ratio <= 0.0
 	_aim_at(target.global_position)
+	if _telegraph.aim_locked and _phase_left > 0.0:
+		_play_committed_cue(&"bow_lock")
 
 
 func _aim_at(point: Vector2) -> void:

@@ -21,6 +21,13 @@ const IDS: Array[StringName] = [
 const VOICES: int = 12
 const MIN_INTERVAL: float = 0.04
 const MAX_SAME: int = 3
+## Separate voices let a bow lock and a close sweep sound together in a busy fight.
+signal attack_cue_played(id: StringName, source: Node2D)
+
+const ATTACK_CUE_GAIN_DB := {&"straw_windup": -4.0, &"bow_lock": -7.0}
+const SAME_CUE_INTERVAL: float = 0.12
+var _attack_voices: Dictionary[StringName, AudioStreamPlayer] = {}
+var _next_cue_frame: Dictionary[StringName, int] = {}
 ## 每次播放時音高隨機變化的幅度(只套用在常重複的音效)。
 const PITCH_JITTER: Dictionary = {
 	&"swing": 0.06, &"hit": 0.08, &"enemy_down": 0.06, &"pickup": 0.04, &"scroll": 0.08, &"crit": 0.04,
@@ -45,6 +52,37 @@ func _ready() -> void:
 		_playing_id.append(&"")
 	for id in IDS:
 		_stream(id)       # 先載入,第一次播放時不會卡頓
+	for id: StringName in ATTACK_CUE_GAIN_DB:
+		var voice := AudioStreamPlayer.new()
+		voice.stream = _stream(id)
+		voice.volume_db = ATTACK_CUE_GAIN_DB[id]
+		voice.max_polyphony = 2
+		add_child(voice)
+		_attack_voices[id] = voice
+	get_tree().scene_changed.connect(_stop_attack_cues)
+	EventBus.player_downed.connect(_stop_attack_cues)
+	EventBus.level_started.connect(func(_id: StringName) -> void: _stop_attack_cues())
+	EventBus.game_paused.connect(func(paused: bool) -> void:
+		if paused:
+			_stop_attack_cues())
+
+
+func play_attack_cue(id: StringName, source: Node2D) -> void:
+	if not GameState.sound_on or get_tree().paused:
+		return
+	var voice: AudioStreamPlayer = _attack_voices.get(id)
+	var frame := Engine.get_physics_frames()
+	if voice == null or voice.stream == null or frame < _next_cue_frame.get(id, 0):
+		return
+	_next_cue_frame[id] = frame + ceili(SAME_CUE_INTERVAL * Engine.physics_ticks_per_second)
+	voice.play()
+	attack_cue_played.emit(id, source)
+
+
+func _stop_attack_cues() -> void:
+	for voice: AudioStreamPlayer in _attack_voices.values():
+		voice.stop()
+	_next_cue_frame.clear()
 
 
 func play(id: StringName, volume_db: float = 0.0, pitch: float = 1.0) -> void:
@@ -73,6 +111,7 @@ func play(id: StringName, volume_db: float = 0.0, pitch: float = 1.0) -> void:
 func stop_all() -> void:
 	for p in _players:
 		p.stop()
+	_stop_attack_cues()
 
 
 ## 這個 id 有沒有對應的音效檔(測試用)。

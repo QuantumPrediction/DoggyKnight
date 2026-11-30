@@ -1,4 +1,10 @@
-# 整合進度　六章配樂與升級卡
+# 整合進度　首章兩種敵方起手聲
+
+2026-11-30 香港。`codex/committed-attack-audio` 接續[草稿 #39](https://github.com/QuantumPrediction/DoggyKnight/pull/39) 的 `efc3d34896c022e86fe027367204874c75aa269e`。貼近角色的揮棒起手和箭線鎖定，各有一種原創短音。可在暫停選單點選動作重聽。首章 seed19 兩路共 15,989 個觀測幀與原版吻合，新錄得 201 次近戰、33 次弓兵聲音啟播。神射通過 1-4，後續到模擬時限。遊騎保留三次倒下。[網頁試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [聲音及動作](https://doggy-knight-playtest.quantumprediction.chatgpt.site/music/#combat) · [逐招、混音與畫面](../validation/attack-sounds/README.md)
+
+下輪在手機喇叭及耳機做首輪無提示觀察，記首次聽漏或混淆的音、反應和裝置。一秒七聲的遊騎 t11206–11265 留作之後重聽。配樂最密處的首 50 毫秒，木棒與弓聲都可能低於配樂。目標玩家與實際聆聽評審 0，暫評 6–6.5/10。
+
+## 上輪　六章配樂與升級卡
 
 2026-11-30 香港。`codex/chapter-scores-and-upgrade-cards` 接續 [#38](https://github.com/QuantumPrediction/DoggyKnight/pull/38) 的 `04da56b0eed2b94a520d2576162c96c0aa25af85`。六章各有一首探索曲、一首頭目曲，各配同長戰況聲部。十二首共約 13 分 55 秒，試聽頁可直接播放整首。舊音訊原樣對照，主奏與戰況層落後 56–92 毫秒的起播從 3/48 次降至 0/48 次，新配樂 12 次起播亦未錄得逾 2 毫秒偏移。24 條 Ogg 重建後逐檔相同，Web 封裝內音訊封包逐一吻合。[六章試聽](https://doggy-knight-playtest.quantumprediction.chatgpt.site/music/) · [曲目、驗證與原始失敗](../validation/chapter-score/README.md)
 
