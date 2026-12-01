@@ -1,0 +1,138 @@
+--- a/game/camp/training.gd
++++ b/game/camp/training.gd
+@@ -14 +14 @@
+-## 升級演出包含音效、輕震和粒子。手記另保留最近一次已購訓練與實際花費。
++## 升級演出(star_burst、sparkle、level_up 音效、輕震、那一列閃光、「Lv.N!」浮起、零食數遞減)。
+@@ -24 +23,0 @@
+-const EMBLEM_RECT := Rect2(4, 1, 29, 29)
+@@ -43,2 +41,0 @@
+-## The adventure commits to its active SaveStore and announces the new wallet after success.
+-var commit_purchase: Callable
+@@ -49,0 +47 @@
++var _fx: Control
+@@ -66,0 +65,4 @@
++var _floaters: Array[Dictionary] = []
++var _shown_snacks: float = 0.0
++var _counter_from: float = 0.0
++var _counter_left: float = 0.0
+@@ -80,0 +83 @@
++	_shown_snacks = snacks()
+@@ -98,0 +102,7 @@
++	if _counter_left > 0.0:
++		_counter_left = maxf(0.0, _counter_left - delta)
++		var t := 1.0 - _counter_left / maxf(config.counter_sec, 0.01)
++		_shown_snacks = lerpf(_counter_from, snacks(), t)
++	else:
++		_shown_snacks = snacks()
++	_snack_label.text = str(roundi(_shown_snacks))
+@@ -103,0 +114,4 @@
++	for f: Dictionary in _floaters:
++		f["age"] = float(f["age"]) + delta
++	_floaters = _floaters.filter(func(f: Dictionary) -> bool: return float(f["age"]) < config.floater_sec)
++	_fx.queue_redraw()
+@@ -163 +176,0 @@
+-	var old_levels: Dictionary = s.meta_upgrades.duplicate() if commit_purchase.is_valid() else {}
+@@ -169,8 +182 @@
+-	if commit_purchase.is_valid():
+-		if not commit_purchase.call():
+-			s.snacks = before
+-			s.meta_upgrades = old_levels
+-			_hint.text = tr("TRAINING_SAVE_FAILED")
+-			refresh()
+-			return false
+-	elif s == get_node_or_null(^"/root/GameState"):
++	if s == get_node_or_null(^"/root/GameState"):
+@@ -179 +185 @@
+-	_celebrate(id, new_level)
++	_celebrate(id, new_level, spent, float(before))
+@@ -208 +214,3 @@
+-	_snack_label.text = str(snacks())
++	if _counter_left <= 0.0:
++		_shown_snacks = snacks()
++		_snack_label.text = str(snacks())
+@@ -229 +236,0 @@
+-		_layout_row(id)
+@@ -243 +250 @@
+-func _celebrate(id: StringName, new_level: int) -> void:
++func _celebrate(id: StringName, new_level: int, spent: int, before: float) -> void:
+@@ -247,3 +254,11 @@
+-	var emblem := _rows[id]["fx"] as Control
+-	_spawn(_star_burst, emblem, Vector2(16, 14))
+-	_spawn(_sparkle, emblem, Vector2(_rank_point(new_level - 1).x - emblem.position.x, 22))
++	var row := _rows[id]["row"] as Control
++	var origin := row.global_position - _fx.global_position
++	_spawn(_star_burst, origin + Vector2(18, row.size.y * 0.5))
++	_spawn(_sparkle, origin + _rank_point(new_level - 1))
++	_floaters.append({"text": tr("TRAINING_LEVEL_UP") % new_level, "pos": origin + Vector2(72, 15),
++			"age": 0.0, "color": config.level_up_color})
++	if spent > 0:
++		_floaters.append({"text": "-%d" % spent, "pos": _snack_label.global_position - _fx.global_position + Vector2(13, 4),
++				"age": 0.0, "color": config.spend_color})
++	_counter_from = before
++	_counter_left = config.counter_sec
+@@ -252 +267 @@
+-func _spawn(scene: PackedScene, emblem: Control, at: Vector2) -> void:
++func _spawn(scene: PackedScene, at: Vector2) -> void:
+@@ -255,7 +270,4 @@
+-	var effect := scene.instantiate()
+-	if effect is Node2D:
+-		(effect as Node2D).position = at.round()
+-		(effect as Node2D).z_index = 0
+-	if effect is CPUParticles2D:
+-		(effect as CPUParticles2D).local_coords = true
+-	emblem.add_child(effect)
++	var fx := scene.instantiate()
++	if fx is Node2D:
++		(fx as Node2D).position = at.round()
++	_fx.add_child(fx)
+@@ -334,0 +347,7 @@
++	_fx = Control.new()
++	_fx.name = "Fx"
++	_fx.set_anchors_preset(Control.PRESET_FULL_RECT)
++	_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
++	_fx.draw.connect(_draw_fx)
++	add_child(_fx)
++
+@@ -376,7 +394,0 @@
+-	var fx := Control.new()
+-	fx.name = "Fx"
+-	fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+-	fx.clip_contents = true
+-	fx.position = EMBLEM_RECT.position
+-	fx.size = EMBLEM_RECT.size
+-	row.add_child(fx)
+@@ -392 +404 @@
+-	_rows[id] = {"row": row, "name": title, "effect": effect, "price": price, "reason": reason, "button": button, "entry": e, "fx": fx}
++	_rows[id] = {"row": row, "name": title, "effect": effect, "price": price, "reason": reason, "button": button, "entry": e}
+@@ -457 +469 @@
+-	var list_top := top + 64
++	var list_top := top + 66
+@@ -474 +486 @@
+-	(r["effect"] as Label).size = Vector2(maxf(1, w - 42), 16)
++	(r["effect"] as Label).size = Vector2(maxf(1, tag.position.x - 38), 16)
+@@ -479,2 +491,2 @@
+-	(r["reason"] as Label).position = Vector2(tag.position.x - 47, 3)
+-	(r["reason"] as Label).size = Vector2(45, 16)
++	(r["reason"] as Label).position = Vector2(w - 47, 20)
++	(r["reason"] as Label).size = Vector2(46, 15)
+@@ -488 +500 @@
+-	return Vector2(7 + index * 5.5, 33)
++	return Vector2(79 + index * 6, 11)
+@@ -516 +528 @@
+-	var emblem := EMBLEM_RECT
++	var emblem := Rect2(2, (row.size.y - 34) * 0.5, 34, 34)
+@@ -529 +541 @@
+-		row.draw_rect(emblem, Color(1, 0.87, 0.49, 0.24 * t))
++		row.draw_rect(emblem, Color(1, 0.87, 0.49, 0.28 * t))
+@@ -532,0 +545,11 @@
++
++
++func _draw_fx() -> void:
++	var font := _title.get_theme_font(&"font")
++	for f: Dictionary in _floaters:
++		var age := float(f["age"])
++		var t := age / maxf(config.floater_sec, 0.01)
++		var alpha := clampf(1.0 - (t - 0.6) / 0.4, 0.0, 1.0)
++		var pos := ((f["pos"] as Vector2) + Vector2(0, -roundf(minf(t, 0.5) * 2.0 * 12.0))).round()
++		_fx.draw_string_outline(font, pos, f["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, MinigameUi.FONT_S, 4, Color(MinigameUi.INK, alpha))
++		_fx.draw_string(font, pos, f["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, MinigameUi.FONT_S, Color(f["color"] as Color, alpha))

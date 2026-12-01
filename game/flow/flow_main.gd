@@ -213,6 +213,8 @@ var _camp: Node
 var _dialogue_box: Node
 var _event_ui: Node
 var _training: Node
+var _training_title_was_visible := false
+var _notifying_saved_training := false
 
 
 func _ready() -> void:
@@ -1001,6 +1003,8 @@ func _enter_camp() -> void:
 		_start_level(_level_index + 1)
 		return
 	_camp.name = "Camp"
+	if _camp.has_signal(&"training_opened"):
+		_camp.connect(&"training_opened", _bind_training_purchase)
 	_camp_holder.add_child(_camp)
 
 
@@ -1530,12 +1534,33 @@ func _open_training() -> void:
 	_training = scene.instantiate() if scene != null else null
 	if _training == null:
 		return
+	if _screen is Control:
+		_training_title_was_visible = (_screen as Control).visible
+		(_screen as Control).hide()
+	_bind_training_purchase(_training)
 	_training.name = "Training"
 	_screen_layer.add_child(_training)
 	for signal_name: StringName in [&"closed", &"close_pressed", &"back_pressed"]:
 		if _training.has_signal(signal_name):
 			_training.connect(signal_name, _close_training)
 	_training.tree_exiting.connect(_on_training_gone.bind(_training))
+
+
+func _bind_training_purchase(panel: Node) -> void:
+	if &"commit_purchase" in panel:
+		panel.set(&"commit_purchase", _commit_training_purchase)
+
+
+func _commit_training_purchase() -> bool:
+	# save_now also updates the camp checkpoint. Restore it if the atomic file write fails.
+	var previous_checkpoint := _checkpoint.duplicate(true)
+	if not save_now():
+		_checkpoint = previous_checkpoint
+		return false
+	_notifying_saved_training = true
+	EventBus.snacks_changed.emit(GameState.snacks)
+	_notifying_saved_training = false
+	return true
 
 
 func _close_training() -> void:
@@ -1548,13 +1573,23 @@ func _remove_training() -> void:
 	var node := _training
 	_training = null
 	_free_node(node)
+	_restore_training_launcher()
 	save_now()
+
+
+func _restore_training_launcher() -> void:
+	if _screen is Control:
+		(_screen as Control).visible = _training_title_was_visible
+		var launcher := _screen.find_child("TrainingButton", true, false) as Button
+		if launcher != null and launcher.is_visible_in_tree():
+			launcher.grab_focus(true)
 
 
 ## 訓練介面自己移除了自己(沒有發 closed):一樣存檔。
 func _on_training_gone(node: Node) -> void:
 	if _training == node:
 		_training = null
+		_restore_training_launcher()
 		save_now()
 
 
@@ -1619,7 +1654,7 @@ func _on_snacks_changed(_total: int) -> void:
 	if _has_unbanked_level() and _total < _last_snack_balance:
 		_checkpoint["snacks"] = maxi(0, int(_checkpoint.get("snacks", 0)) + _total - _last_snack_balance)
 	_last_snack_balance = _total
-	if (state == State.TITLE or state == State.CAMP) and save_store != null:
+	if state in [State.TITLE, State.CAMP] and save_store != null and not _notifying_saved_training:
 		save_now()
 
 

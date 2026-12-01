@@ -1,4 +1,12 @@
-# 整合進度　營地小遊戲
+# 整合進度　訓練手記
+
+2026-12-01 香港。分支 `codex/illustrated-training-manual` 疊在[草稿 #47](https://github.com/QuantumPrediction/DoggyKnight/pull/47)。標題與正式營地共用五項能力插畫、等級刻度、差額和實際花費。結帳寫入中斷時保住原有零食，重試只升一次。
+
+四個入口／尺寸組合各十份測試存檔。方向與 Tab 的 128 個觀察均能留在手記內，20 組正常交易與 v22 一致。保留首版文字重合、舊版誤開圖鑑、拒寫後帳本不同及成功提示蓋字的案例。下一輪優先首章過關卡的零食所得，八次入帳都正確但卡片沒有列出。目標玩家 0 人，實機與外部評審待補。[試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=training) · [驗證紀錄](../validation/training-manual/README.md)
+
+公開 v23 的全套測試 1,082/1,082、網頁 18/18。Linux 兩個尺寸逐幀覆核，最終 260/260 幀的餘額與磁碟一致，徽章外無變動；50e612c 候選仍有梅林星光越界，已保存。離場資源警告仍在。[發佈與原生畫面指紋](../validation/training-manual/checks.json)
+
+## 上輪　營地小遊戲
 
 2026-12-01 香港。[草稿 #47](https://github.com/QuantumPrediction/DoggyKnight/pull/47) 接續[草稿 #46](https://github.com/QuantumPrediction/DoggyKnight/pull/46) 的 `69fba46119b2f3cbed07c9a0611af6f1957f0ded`。王室卷軸、叫醒騎士和跳跳魚各有專屬插畫，成績卡顯示實際獎勵或滿值提示。返回鍵於卡片淡入期間固定，離開時焦點回到原營地遊戲。三個短訪入口使用正式遊戲，獨立進度留在記憶體。[三款試玩和原生實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/camp/#pastimes)
 

@@ -457,10 +457,8 @@ func open_training() -> void:
 	Sfx.play(&"ui_tap")
 	_training.closed.connect(_on_training_closed)
 	_training.upgraded.connect(func(id: StringName, level: int) -> void: training_upgraded.emit(id, level))
-	_toast.visible = false
 	_toast_left = 0.0
-	_merlin_bubble.hide_bubble()
-	_menu.hide()
+	_set_camp_visible(false)
 	_root.add_child(_training)
 	_root.move_child(_fade, -1)
 	training_opened.emit(_training)
@@ -818,8 +816,7 @@ func _on_training_closed() -> void:
 		return
 	_training.queue_free()
 	_training = null
-	_menu.show()
-	_refresh_stats()
+	_set_camp_visible(true)
 	_training_button.grab_focus(true)
 	_intro = 0.0      # 選單再滑出來一次
 	_animate_menu()
