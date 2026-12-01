@@ -129,6 +129,8 @@ def package(raw, site, journal_index):
     for activity in ("scroll", "wake", "fish"):
         image = activity + ".webp"
         shutil.copy2(ROOT / "docs/validation/camp-keepsakes/frames" / image, camp / image)
+    for image in ("training.webp", "strength.webp"):
+        shutil.copy2(ROOT / "docs/validation/training-manual/frames" / image, camp / image)
     return sum(p.stat().st_size for p in site.rglob("*") if p.is_file())
 
 

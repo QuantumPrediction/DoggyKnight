@@ -1,0 +1,1031 @@
+{
+  "engine": "4.7.2-stable (official)",
+  "display": "headless; X11 screenshots have separate hashes",
+  "entry_states": {
+    "title": 1,
+    "camp": 5
+  },
+  "sizes": {
+    "360x640": "180x320 logical",
+    "390x844": "195x422 logical, simulated notch x0 y24 w195 h388"
+  },
+  "flow": "External SceneTree drives real FlowMain. A unique controlled on-disk save is read for each fixture. CAMP load uses the title Continue control and a pending camp after completing chapter 1 room 2. Purchases, traversal and dismissal use input events. No buy(), save_now() or upgraded.emit() is called by the probe.",
+  "source_of_input": {
+    "keys": "viewport key down/up, including echo replay",
+    "pad": "viewport synthetic joypad buttons",
+    "mouse": "viewport mouse press/release",
+    "touch": "Input.parse_input_event with screen coordinates and input flushing, including engine mouse emulation"
+  },
+  "additional_feedback_evidence": "fx-evidence.json records two rejected visual-feedback builds and the final 65-frame test.",
+  "not_field_evidence": "Linux, fixed 60 Hz; synthetic input, simulated notch; no human gamepad or phone measurement.",
+  "original_pack_sha256": "b4aebac3839c84f52683f34304ab5abf58b922d78757e4da8c9c93586d15cb0f",
+  "final_pack_sha256": "bf71e7ac18b9773aff0984b21c9d8a54714ab29cd0a5b47eef2ff7c4ecdd9150",
+  "final_probe_sha256": "c072c0da05d908184a620ddad11ceba5e5ec1bfa5d919d3b8e3f15ffd2713e18",
+  "final_comparator_sha256": "cd69af68df5415b6e1055604e8b42b60c6da6274f7a0db59edbac4dcf6184574",
+  "final_source_sha256": {
+    "game/camp/training.gd": "8de8a95d45ed57cefe0d1b442fe050e86048327d8dee0e5f031fe3b14b9d7baf",
+    "game/camp/camp.gd": "5b56acd53ddc2e50d57e6688cea11de36a7a5471937e2c804600d4bd84f1250f",
+    "game/camp/training_shop.gd": "a6be05be27abc3b3d26fb5fa1add3947b29e136e5b87610923c0433a1ae9f810",
+    "game/camp/training_config.tres": "995d9bb0f069bb1a585c507603be14f720cebe36b5d8bdba2e2b656d5c535ad9",
+    "data/progression/meta_upgrades.tres": "3c41a8442a585a74abead4fd33fea384fa687aa74033c421f9573ded3e782c35",
+    "game/flow/flow_main.gd": "8e6891ad2024b5ccc49f9a391d565702e82509cfa28470f3d43c31aefb29522c",
+    "game/flow/save_store.gd": "f0030b2d5f8c3f43a234f276a5d448ce8188de8ff6481eec70c6be15220c52c4",
+    "ui/screens/title.gd": "7bcf1bb83e55d598175a55749369a81e25be8c4335d6b69c257815300303d34f",
+    "i18n/strings.csv": "36dc095b7380a2b212880917925e5b08c38ecd7fc45b8cd37707d4f2009b2b8a",
+    "assets/illustrated/camp/training_insignia.webp": "1a430c7c5e74770bc85941a36e8fb6bcbbd310d2ec6ac32d1c96e8b195b5b5e6"
+  },
+  "records_sha256": {
+    "title-360": {
+      "original_pack": "03db6755d5413e0f1d655d3784548d3456a49e49f1ca74835aea146be5f40431",
+      "candidate_source": "2e096561981fb13c1f089bbac9866eae03dd5cff71a86df1f2ac9e5614546c0f",
+      "candidate_pack": "2e096561981fb13c1f089bbac9866eae03dd5cff71a86df1f2ac9e5614546c0f",
+      "source_pack_byte_equal": true
+    },
+    "camp-360": {
+      "original_pack": "fc3a948fa8b641beaed138584c0f532b872e25fdc091b3bc47b5fc0cd2743738",
+      "candidate_source": "670e7fab476e782b1eaba28c51d4606b2c7d712887296d201a6f72504474a46c",
+      "candidate_pack": "670e7fab476e782b1eaba28c51d4606b2c7d712887296d201a6f72504474a46c",
+      "source_pack_byte_equal": true
+    },
+    "title-390": {
+      "original_pack": "6ea27cd5dfcb3c44f0f5c0e0231a4cd0634d61b932c331aa646c4c65b57aa797",
+      "candidate_source": "8dcae5d7e1b3bb82d6e5b8ec312afc8376b44cbc487c40b393323955936248c3",
+      "candidate_pack": "8dcae5d7e1b3bb82d6e5b8ec312afc8376b44cbc487c40b393323955936248c3",
+      "source_pack_byte_equal": true
+    },
+    "camp-390": {
+      "original_pack": "146aac9eb35ce263ed714a771ff47cfaa4518f139f2076768c35db7888e1f87e",
+      "candidate_source": "e7afacd12f04b084fd1ef8dd83c70989c8804b0e66f8f6ec78cd751cf376cccd",
+      "candidate_pack": "e7afacd12f04b084fd1ef8dd83c70989c8804b0e66f8f6ec78cd751cf376cccd",
+      "source_pack_byte_equal": true
+    }
+  },
+  "checks": {
+    "original": {
+      "coverage": {
+        "pass": 68,
+        "total": 68
+      },
+      "modal": {
+        "pass": 72,
+        "total": 160
+      },
+      "geometry": {
+        "pass": 784,
+        "total": 784
+      },
+      "economy": {
+        "pass": 644,
+        "total": 644
+      },
+      "lettering": {
+        "pass": 240,
+        "total": 240
+      },
+      "navigation": {
+        "pass": 0,
+        "total": 128
+      },
+      "activation": {
+        "pass": 0,
+        "total": 12
+      },
+      "persistence": {
+        "pass": 4,
+        "total": 24
+      }
+    },
+    "candidate": {
+      "coverage": {
+        "pass": 68,
+        "total": 68
+      },
+      "modal": {
+        "pass": 160,
+        "total": 160
+      },
+      "geometry": {
+        "pass": 856,
+        "total": 856
+      },
+      "economy": {
+        "pass": 644,
+        "total": 644
+      },
+      "lettering": {
+        "pass": 300,
+        "total": 300
+      },
+      "navigation": {
+        "pass": 128,
+        "total": 128
+      },
+      "activation": {
+        "pass": 36,
+        "total": 36
+      },
+      "persistence": {
+        "pass": 24,
+        "total": 24
+      }
+    }
+  },
+  "normal_pairs": {
+    "count": 20,
+    "different": []
+  },
+  "normal_sample_ledger_title360": {
+    "empty": {
+      "initial_wallet": 0,
+      "final_wallet": 0,
+      "disk_wallet": 0,
+      "levels_before": {
+        "agility": 0,
+        "loyalty": 0,
+        "luck": 0,
+        "strength": 0,
+        "vitality": 0
+      },
+      "levels_after": {
+        "agility": 0,
+        "loyalty": 0,
+        "luck": 0,
+        "strength": 0,
+        "vitality": 0
+      },
+      "wallet_events": [],
+      "upgrade_events": []
+    },
+    "affordable": {
+      "initial_wallet": 100,
+      "final_wallet": 52,
+      "disk_wallet": 52,
+      "levels_before": {
+        "agility": 0,
+        "loyalty": 0,
+        "luck": 0,
+        "strength": 0,
+        "vitality": 0
+      },
+      "levels_after": {
+        "agility": 1,
+        "loyalty": 1,
+        "luck": 1,
+        "strength": 1,
+        "vitality": 1
+      },
+      "wallet_events": [
+        90,
+        80,
+        72,
+        64,
+        52
+      ],
+      "upgrade_events": [
+        [
+          "vitality",
+          1
+        ],
+        [
+          "strength",
+          1
+        ],
+        [
+          "agility",
+          1
+        ],
+        [
+          "loyalty",
+          1
+        ],
+        [
+          "luck",
+          1
+        ]
+      ]
+    },
+    "near_cap": {
+      "initial_wallet": 380,
+      "final_wallet": 0,
+      "disk_wallet": 0,
+      "levels_before": {
+        "agility": 4,
+        "loyalty": 4,
+        "luck": 4,
+        "strength": 4,
+        "vitality": 4
+      },
+      "levels_after": {
+        "agility": 5,
+        "loyalty": 5,
+        "luck": 5,
+        "strength": 5,
+        "vitality": 5
+      },
+      "wallet_events": [
+        300,
+        220,
+        155,
+        90,
+        0
+      ],
+      "upgrade_events": [
+        [
+          "vitality",
+          5
+        ],
+        [
+          "strength",
+          5
+        ],
+        [
+          "agility",
+          5
+        ],
+        [
+          "loyalty",
+          5
+        ],
+        [
+          "luck",
+          5
+        ]
+      ]
+    },
+    "max": {
+      "initial_wallet": 200,
+      "final_wallet": 200,
+      "disk_wallet": 200,
+      "levels_before": {
+        "agility": 5,
+        "loyalty": 5,
+        "luck": 5,
+        "strength": 5,
+        "vitality": 5
+      },
+      "levels_after": {
+        "agility": 5,
+        "loyalty": 5,
+        "luck": 5,
+        "strength": 5,
+        "vitality": 5
+      },
+      "wallet_events": [],
+      "upgrade_events": []
+    },
+    "strength_25": {
+      "initial_wallet": 25,
+      "final_wallet": 15,
+      "disk_wallet": 15,
+      "levels_before": {
+        "agility": 0,
+        "loyalty": 0,
+        "luck": 0,
+        "strength": 0,
+        "vitality": 0
+      },
+      "levels_after": {
+        "agility": 0,
+        "loyalty": 0,
+        "luck": 0,
+        "strength": 1,
+        "vitality": 0
+      },
+      "wallet_events": [
+        15
+      ],
+      "upgrade_events": [
+        [
+          "strength",
+          1
+        ]
+      ]
+    }
+  },
+  "interrupted_write_and_retry": {
+    "title-360/interrupted_save": {
+      "original": {
+        "interrupted": {
+          "memory_wallet": 15,
+          "disk_wallet": 25,
+          "memory_strength": 1,
+          "disk_strength": 0,
+          "spend_signals": [
+            15
+          ],
+          "upgrade_signals": [
+            [
+              "strength",
+              1
+            ]
+          ]
+        },
+        "hint": {
+          "text": "用零食訓練，效果永遠保留！",
+          "visible": true
+        },
+        "partial_temp_after_interruption": true,
+        "retry": {
+          "wallet": 15,
+          "disk_wallet": 25,
+          "strength": 1,
+          "disk_strength": 0,
+          "wallet_events": [
+            15
+          ],
+          "upgrades": [
+            [
+              "strength",
+              1
+            ]
+          ],
+          "hint": {
+            "text": "用零食訓練，效果永遠保留！",
+            "visible": true
+          },
+          "partial_temp": true
+        }
+      },
+      "candidate": {
+        "interrupted": {
+          "memory_wallet": 25,
+          "disk_wallet": 25,
+          "memory_strength": 0,
+          "disk_strength": 0,
+          "spend_signals": [],
+          "upgrade_signals": []
+        },
+        "hint": {
+          "text": "未能存檔，零食已保留",
+          "visible": true
+        },
+        "partial_temp_after_interruption": true,
+        "retry": {
+          "wallet": 15,
+          "disk_wallet": 15,
+          "strength": 1,
+          "disk_strength": 1,
+          "wallet_events": [
+            15
+          ],
+          "upgrades": [
+            [
+              "strength",
+              1
+            ]
+          ],
+          "hint": {
+            "text": "力量升至 1 級 · 零食 −10",
+            "visible": true
+          },
+          "partial_temp": false
+        }
+      }
+    },
+    "camp-360/interrupted_save": {
+      "original": {
+        "interrupted": {
+          "memory_wallet": 15,
+          "disk_wallet": 25,
+          "memory_strength": 1,
+          "disk_strength": 0,
+          "spend_signals": [
+            15
+          ],
+          "upgrade_signals": [
+            [
+              "strength",
+              1
+            ]
+          ]
+        },
+        "hint": {
+          "text": "用零食訓練，效果永遠保留！",
+          "visible": true
+        },
+        "partial_temp_after_interruption": true,
+        "retry": {
+          "wallet": 15,
+          "disk_wallet": 25,
+          "strength": 1,
+          "disk_strength": 0,
+          "wallet_events": [
+            15
+          ],
+          "upgrades": [
+            [
+              "strength",
+              1
+            ]
+          ],
+          "hint": {
+            "text": "用零食訓練，效果永遠保留！",
+            "visible": true
+          },
+          "partial_temp": true
+        }
+      },
+      "candidate": {
+        "interrupted": {
+          "memory_wallet": 25,
+          "disk_wallet": 25,
+          "memory_strength": 0,
+          "disk_strength": 0,
+          "spend_signals": [],
+          "upgrade_signals": []
+        },
+        "hint": {
+          "text": "未能存檔，零食已保留",
+          "visible": true
+        },
+        "partial_temp_after_interruption": true,
+        "retry": {
+          "wallet": 15,
+          "disk_wallet": 15,
+          "strength": 1,
+          "disk_strength": 1,
+          "wallet_events": [
+            15
+          ],
+          "upgrades": [
+            [
+              "strength",
+              1
+            ]
+          ],
+          "hint": {
+            "text": "力量升至 1 級 · 零食 −10",
+            "visible": true
+          },
+          "partial_temp": false
+        }
+      }
+    },
+    "title-390/interrupted_save": {
+      "original": {
+        "interrupted": {
+          "memory_wallet": 15,
+          "disk_wallet": 25,
+          "memory_strength": 1,
+          "disk_strength": 0,
+          "spend_signals": [
+            15
+          ],
+          "upgrade_signals": [
+            [
+              "strength",
+              1
+            ]
+          ]
+        },
+        "hint": {
+          "text": "用零食訓練，效果永遠保留！",
+          "visible": true
+        },
+        "partial_temp_after_interruption": true,
+        "retry": {
+          "wallet": 15,
+          "disk_wallet": 25,
+          "strength": 1,
+          "disk_strength": 0,
+          "wallet_events": [
+            15
+          ],
+          "upgrades": [
+            [
+              "strength",
+              1
+            ]
+          ],
+          "hint": {
+            "text": "用零食訓練，效果永遠保留！",
+            "visible": true
+          },
+          "partial_temp": true
+        }
+      },
+      "candidate": {
+        "interrupted": {
+          "memory_wallet": 25,
+          "disk_wallet": 25,
+          "memory_strength": 0,
+          "disk_strength": 0,
+          "spend_signals": [],
+          "upgrade_signals": []
+        },
+        "hint": {
+          "text": "未能存檔，零食已保留",
+          "visible": true
+        },
+        "partial_temp_after_interruption": true,
+        "retry": {
+          "wallet": 15,
+          "disk_wallet": 15,
+          "strength": 1,
+          "disk_strength": 1,
+          "wallet_events": [
+            15
+          ],
+          "upgrades": [
+            [
+              "strength",
+              1
+            ]
+          ],
+          "hint": {
+            "text": "力量升至 1 級 · 零食 −10",
+            "visible": true
+          },
+          "partial_temp": false
+        }
+      }
+    },
+    "camp-390/interrupted_save": {
+      "original": {
+        "interrupted": {
+          "memory_wallet": 15,
+          "disk_wallet": 25,
+          "memory_strength": 1,
+          "disk_strength": 0,
+          "spend_signals": [
+            15
+          ],
+          "upgrade_signals": [
+            [
+              "strength",
+              1
+            ]
+          ]
+        },
+        "hint": {
+          "text": "用零食訓練，效果永遠保留！",
+          "visible": true
+        },
+        "partial_temp_after_interruption": true,
+        "retry": {
+          "wallet": 15,
+          "disk_wallet": 25,
+          "strength": 1,
+          "disk_strength": 0,
+          "wallet_events": [
+            15
+          ],
+          "upgrades": [
+            [
+              "strength",
+              1
+            ]
+          ],
+          "hint": {
+            "text": "用零食訓練，效果永遠保留！",
+            "visible": true
+          },
+          "partial_temp": true
+        }
+      },
+      "candidate": {
+        "interrupted": {
+          "memory_wallet": 25,
+          "disk_wallet": 25,
+          "memory_strength": 0,
+          "disk_strength": 0,
+          "spend_signals": [],
+          "upgrade_signals": []
+        },
+        "hint": {
+          "text": "未能存檔，零食已保留",
+          "visible": true
+        },
+        "partial_temp_after_interruption": true,
+        "retry": {
+          "wallet": 15,
+          "disk_wallet": 15,
+          "strength": 1,
+          "disk_strength": 1,
+          "wallet_events": [
+            15
+          ],
+          "upgrades": [
+            [
+              "strength",
+              1
+            ]
+          ],
+          "hint": {
+            "text": "力量升至 1 級 · 零食 −10",
+            "visible": true
+          },
+          "partial_temp": false
+        }
+      }
+    }
+  },
+  "rejected_typography_candidate": {
+    "training_gd_sha256": "8f15e9645b284a80a7abdeb5432226d54069e5216c51b024bd842ee95d8b4daf",
+    "layout_probe_sha256": "a17594d5a05d336b48b8280a137e455f9b4f63fdff3649501777ee1428672997",
+    "why": "The narrow screen auto-grew text labels; each fit its own label while the shortage notice and effect shared text space. Clearance below 2 logical px failed. Width is measured from the actual theme font. The candidate's effect is left aligned and its notice centered. This is a typographic envelope measurement, not a count of occluded pixels or a player readability verdict.",
+    "checks": {
+      "pass": 288,
+      "total": 300
+    },
+    "failed": [
+      {
+        "place": "title-360/empty",
+        "test": "vitality Effect vs Reason 2 logical px type clearance",
+        "observed": {
+          "texts": [
+            "活力上限 +0%→+10%",
+            "還差 10"
+          ],
+          "horizontal_gap": -8.5,
+          "vertical_gap": -9.0,
+          "text_bodies": [
+            [
+              42.0,
+              91.0,
+              99.0,
+              10
+            ],
+            [
+              132.5,
+              92.0,
+              31.0,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "place": "title-360/empty",
+        "test": "agility Effect vs Reason 2 logical px type clearance",
+        "observed": {
+          "texts": [
+            "移動速度 +0%→+5%",
+            "還差 8"
+          ],
+          "horizontal_gap": 0.0,
+          "vertical_gap": -9.0,
+          "text_bodies": [
+            [
+              42.0,
+              173.0,
+              93.0,
+              10
+            ],
+            [
+              135.0,
+              174.0,
+              26.0,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "place": "title-360/empty",
+        "test": "loyalty Effect vs Reason 2 logical px type clearance",
+        "observed": {
+          "texts": [
+            "忠誠累積 +0%→+10%",
+            "還差 8"
+          ],
+          "horizontal_gap": -6.0,
+          "vertical_gap": -9.0,
+          "text_bodies": [
+            [
+              42.0,
+              214.0,
+              99.0,
+              10
+            ],
+            [
+              135.0,
+              215.0,
+              26.0,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "place": "title-360/empty",
+        "test": "luck Effect vs Reason 2 logical px type clearance",
+        "observed": {
+          "texts": [
+            "寶箱零食 +0%→+15%",
+            "還差 12"
+          ],
+          "horizontal_gap": -8.5,
+          "vertical_gap": -9.0,
+          "text_bodies": [
+            [
+              42.0,
+              255.0,
+              99.0,
+              10
+            ],
+            [
+              132.5,
+              256.0,
+              31.0,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "place": "camp-360/empty",
+        "test": "vitality Effect vs Reason 2 logical px type clearance",
+        "observed": {
+          "texts": [
+            "活力上限 +0%→+10%",
+            "還差 10"
+          ],
+          "horizontal_gap": -8.5,
+          "vertical_gap": -9.0,
+          "text_bodies": [
+            [
+              42.0,
+              91.0,
+              99.0,
+              10
+            ],
+            [
+              132.5,
+              92.0,
+              31.0,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "place": "camp-360/empty",
+        "test": "agility Effect vs Reason 2 logical px type clearance",
+        "observed": {
+          "texts": [
+            "移動速度 +0%→+5%",
+            "還差 8"
+          ],
+          "horizontal_gap": 0.0,
+          "vertical_gap": -9.0,
+          "text_bodies": [
+            [
+              42.0,
+              173.0,
+              93.0,
+              10
+            ],
+            [
+              135.0,
+              174.0,
+              26.0,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "place": "camp-360/empty",
+        "test": "loyalty Effect vs Reason 2 logical px type clearance",
+        "observed": {
+          "texts": [
+            "忠誠累積 +0%→+10%",
+            "還差 8"
+          ],
+          "horizontal_gap": -6.0,
+          "vertical_gap": -9.0,
+          "text_bodies": [
+            [
+              42.0,
+              214.0,
+              99.0,
+              10
+            ],
+            [
+              135.0,
+              215.0,
+              26.0,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "place": "camp-360/empty",
+        "test": "luck Effect vs Reason 2 logical px type clearance",
+        "observed": {
+          "texts": [
+            "寶箱零食 +0%→+15%",
+            "還差 12"
+          ],
+          "horizontal_gap": -8.5,
+          "vertical_gap": -9.0,
+          "text_bodies": [
+            [
+              42.0,
+              255.0,
+              99.0,
+              10
+            ],
+            [
+              132.5,
+              256.0,
+              31.0,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "place": "title-390/empty",
+        "test": "vitality Effect vs Reason 2 logical px type clearance",
+        "observed": {
+          "texts": [
+            "活力上限 +0%→+10%",
+            "還差 10"
+          ],
+          "horizontal_gap": -0.5,
+          "vertical_gap": -9.0,
+          "text_bodies": [
+            [
+              48.0,
+              115.0,
+              99.0,
+              10
+            ],
+            [
+              146.5,
+              116.0,
+              31.0,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "place": "title-390/empty",
+        "test": "luck Effect vs Reason 2 logical px type clearance",
+        "observed": {
+          "texts": [
+            "寶箱零食 +0%→+15%",
+            "還差 12"
+          ],
+          "horizontal_gap": -0.5,
+          "vertical_gap": -9.0,
+          "text_bodies": [
+            [
+              48.0,
+              279.0,
+              99.0,
+              10
+            ],
+            [
+              146.5,
+              280.0,
+              31.0,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "place": "camp-390/empty",
+        "test": "vitality Effect vs Reason 2 logical px type clearance",
+        "observed": {
+          "texts": [
+            "活力上限 +0%→+10%",
+            "還差 10"
+          ],
+          "horizontal_gap": -0.5,
+          "vertical_gap": -9.0,
+          "text_bodies": [
+            [
+              48.0,
+              115.0,
+              99.0,
+              10
+            ],
+            [
+              146.5,
+              116.0,
+              31.0,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "place": "camp-390/empty",
+        "test": "luck Effect vs Reason 2 logical px type clearance",
+        "observed": {
+          "texts": [
+            "寶箱零食 +0%→+15%",
+            "還差 12"
+          ],
+          "horizontal_gap": -0.5,
+          "vertical_gap": -9.0,
+          "text_bodies": [
+            [
+              48.0,
+              279.0,
+              99.0,
+              10
+            ],
+            [
+              146.5,
+              280.0,
+              31.0,
+              9
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "second_layout_before_transaction_fix": {
+    "training_gd_sha256": "30e0bfd48d7af177a166ae83e790d454e82bb4c4d94b9850d5a74ee18049c320",
+    "pack_sha256": "d7d8437a6d375698faa40e97b38a034fa6b11ebdb91e8d96c562274fe1c7fd79",
+    "lettering": {
+      "pass": 300,
+      "total": 300
+    },
+    "interrupted_title_360": {
+      "before": {
+        "memory_wallet": 25,
+        "disk_wallet": 25
+      },
+      "after": {
+        "memory_wallet": 15,
+        "disk_wallet": 25,
+        "memory_strength": 1,
+        "disk_strength": 0,
+        "spend_signals": [
+          15
+        ],
+        "upgrade_signals": [
+          [
+            "strength",
+            1
+          ]
+        ]
+      },
+      "partial_temp_present": true
+    },
+    "notes": "The reflow removed all twelve clearance failures. The interrupted save still committed rank and wallet in memory; no retry was sampled using this older probe."
+  },
+  "launcher_result": {
+    "title-360": {
+      "original_opened_with": "mouse",
+      "final_opened_with": "enter",
+      "final_first_focus": "vitality",
+      "final_return": {
+        "active_background": [],
+        "closed": true,
+        "count": 1,
+        "focus": "launcher",
+        "launcher": true,
+        "state": 1
+      }
+    },
+    "camp-360": {
+      "original_opened_with": "enter",
+      "final_opened_with": "enter",
+      "final_first_focus": "vitality",
+      "final_return": {
+        "active_background": [],
+        "closed": true,
+        "count": 1,
+        "focus": "launcher",
+        "launcher": true,
+        "state": 5
+      }
+    },
+    "title-390": {
+      "original_opened_with": "mouse",
+      "final_opened_with": "enter",
+      "final_first_focus": "vitality",
+      "final_return": {
+        "active_background": [],
+        "closed": true,
+        "count": 1,
+        "focus": "launcher",
+        "launcher": true,
+        "state": 1
+      }
+    },
+    "camp-390": {
+      "original_opened_with": "enter",
+      "final_opened_with": "enter",
+      "final_first_focus": "vitality",
+      "final_return": {
+        "active_background": [],
+        "closed": true,
+        "count": 1,
+        "focus": "launcher",
+        "launcher": true,
+        "state": 5
+      }
+    }
+  }
+}

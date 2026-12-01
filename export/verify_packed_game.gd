@@ -55,6 +55,37 @@ func _check_pastimes() -> bool:
 	return true
 
 
+func _check_training_visit() -> bool:
+	var atlas := load("res://assets/illustrated/camp/training_insignia.webp") as Texture2D
+	var scene: Node = load("res://game/camp/pastime_visit.tscn").instantiate()
+	if atlas == null or atlas.get_size() != Vector2(576, 384):
+		scene.free()
+		return false
+	var file := "user://save.json"
+	var before := FileAccess.get_sha256(file) if FileAccess.file_exists(file) else ""
+	scene.set("activity", "training")
+	root.add_child(scene)
+	await process_frame
+	var flow = scene.get_node("Main")
+	var camp = flow.get_camp()
+	var training = camp.get_training()
+	var valid: bool = training != null and training.snacks() == 25
+	if valid:
+		var row: Button = training.get_buy_button(&"strength")
+		valid = not row.disabled and training.buy(&"strength") and training.snacks() == 15
+		valid = valid and row.disabled and training.level_of(&"strength") == 1
+		valid = valid and row.get_parent().get_node("Reason").text == "還差 5"
+		valid = valid and flow.save_store.read().snacks == 15 and flow.save_store.read().meta_upgrades.get("strength") == 1
+		training.close()
+		valid = valid and camp.get_training() == null and root.gui_get_focus_owner() == camp.find_child("TrainingButton", true, false)
+	scene.free()
+	var after := FileAccess.get_sha256(file) if FileAccess.file_exists(file) else ""
+	if valid and before == after:
+		print("TRAINING_OK packed five-stat manual, 25 to 15, one permanent rank, isolated visit and return")
+		return true
+	return false
+
+
 func _check() -> void:
 	var source := ConfigFile.new()
 	var settings_path: String = get_script().resource_path.get_base_dir().get_base_dir().path_join("project.godot")
@@ -198,6 +229,10 @@ func _check() -> void:
 		quit(1)
 		return
 	visit_scene.free()
+	if not await _check_training_visit():
+		push_error("Packed training visit, ledger or launcher focus failed")
+		quit(1)
+		return
 	if not await _check_pastimes():
 		push_error("Packed camp games, localized results or isolated save failed")
 		quit(1)

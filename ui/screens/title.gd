@@ -451,6 +451,8 @@ func setup(has_save: bool) -> void:
 	if is_node_ready():
 		_apply_save_state()
 		_layout()
+		if get_viewport().gui_get_focus_owner() == null:
+			(continue_button if _has_save else new_game_button).grab_focus(false)
 
 
 func _apply_save_state() -> void:

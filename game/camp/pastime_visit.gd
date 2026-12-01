@@ -3,7 +3,7 @@ extends Node
 ## lives only in this process, including any purchases or departures afterwards.
 
 const ADVENTURE := preload("res://game/flow/main.tscn")
-const CHAPTER := {"scroll": 1, "wake": 2, "fish": 4}
+const CHAPTER := {"scroll": 1, "wake": 2, "fish": 4, "training": 1}
 
 class VisitStore extends SaveStore:
 	var session: Dictionary
@@ -25,6 +25,7 @@ func _ready() -> void:
 	var store := VisitStore.new()
 	store.write_data({
 		"chapter": chapter, "chapters_cleared": chapter - 1, "level_index": 2,
+		"snacks": 25 if activity == "training" else 0,
 		"camp_pending": true, "tutorial_done": true, "guard_lesson_done": true,
 	})
 	var adventure := ADVENTURE.instantiate() as FlowMain
@@ -37,4 +38,7 @@ func _ready() -> void:
 		if camp.is_story_playing():
 			await camp.story_finished
 	camp.finish_intro()
-	camp.open_minigame()
+	if activity == "training":
+		camp.open_training()
+	else:
+		camp.open_minigame()

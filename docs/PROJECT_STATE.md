@@ -2,6 +2,14 @@
 
 Updated: 2026-12-01 (Hong Kong). Version: **0.9.1 development source**.
 
+## An illustrated permanent training manual
+
+On `codex/illustrated-training-manual`, based on draft #47 at `78473a0a6e070f646844751a0c88f97db5858710`, the title and campaign camps share a five-discipline field manual. Purchases show the true balance, current and next effect, shortfall and rank. A failed save keeps the old wallet and rank and can be retried. The training visit has its own temporary 25 snacks. [Play the visit](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=training) · [Native comparison and reproduction](validation/training-manual/README.md)
+
+The shipped pack passes 1,082/1,082 game tests and 18/18 web tests. Across 260 native rendered purchase frames both the saved balance and every pixel outside the selected emblem matched the settled state. The current browser supports the gallery fallback. Linux exit-resource warnings remain. [v23 build and frame fingerprints](validation/training-manual/checks.json)
+
+New observations cover 14 registered interfaces, six chapters, 36 room definitions and three camp games. Four fresh first-chapter runs produced eight result screens in which earned snacks were credited correctly and omitted from the report. On the short display even the gold and next-stop footer initially require scrolling. The next bounded candidate is to show actual earnings, including the already-counted clear bonus, in the first view. The target-player count is still zero. The overall working assessment is 6–6.5/10 pending independent review and device play. [First-chapter ledger and viewport evidence](validation/training-manual/surfaces.md)
+
 ## A keepsake from each camp game
 
 The royal scroll, the knights’ wake-up game and the jumping fish now each end with an illustrated keepsake, the player's score and the rewards actually banked. The return button stays in place throughout the reveal and restores focus to the camp game. Goldie and the piled fish remain visible as he celebrates. Each activity also has an independent browser visit through the real camp. The visit uses in-memory progress and can return to the normal camp menu. [Try the three camp games](https://doggy-knight-playtest.quantumprediction.chatgpt.site/camp/#pastimes)

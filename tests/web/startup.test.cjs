@@ -100,6 +100,16 @@ test('each camp game starts an isolated visit with a fixed activity argument', a
   assert.equal(unsupported.destination, 'camp/#pastimes');
 });
 
+test('training opens its own visit and offers the matching illustrated fallback', async () => {
+  const training = await visit({ search: '?visit=training' });
+  assert.deepEqual(training.args, ['res://game/camp/pastime_visit.tscn', '--', 'training']);
+  training.exit(0);
+  assert.match(training.controls.status.textContent, /訓練短訪/);
+  const fallback = await visit({ search: '?visit=training', missing: ['WebGL 2'] });
+  fallback.controls.retry.onclick();
+  assert.equal(fallback.destination, 'camp/#training');
+});
+
 test('the fixed camp visit returns to the ordinary adventure on a clean exit', async () => {
   const camp = await visit({ search: '?visit=camp' });
   assert.deepEqual(camp.args, ['res://game/camp/fireside_visit.tscn']);

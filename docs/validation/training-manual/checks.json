@@ -1,0 +1,138 @@
+{
+  "base": {
+    "pr": 47,
+    "head": "78473a0a6e070f646844751a0c88f97db5858710",
+    "tree": "b3352ff6ef89eb88e53736fa51d473ecaa1f3e6b",
+    "site_v22_source": "d42cadb04fc8adf07159a12f9017b44355548798"
+  },
+  "game_pack": {
+    "old_pck": "b4aebac3839c84f52683f34304ab5abf58b922d78757e4da8c9c93586d15cb0f",
+    "new_pck": "bf71e7ac18b9773aff0984b21c9d8a54714ab29cd0a5b47eef2ff7c4ecdd9150",
+    "new_size": 70186680,
+    "wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+    "icu": "64e407b570a21a4b740531a14cd95f0cefc46cef3d8224fd09a0dd386fb7016a",
+    "transport_and_engine_unchanged": true,
+    "unchanged_prior_files": 134,
+    "unchanged_journal_images": 69,
+    "unique_new_bytes": 66126032,
+    "new_payload_count": 12
+  },
+  "site_version": 23,
+  "site_source": "e6ff031415c0f6f5fa63e62136fb9acaa28c11ec",
+  "native_engine": "4.7.2.stable.official.ed1daf0bf",
+  "native_engine_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "frozen_source": {
+    "game/camp/camp.gd": "5b56acd53ddc2e50d57e6688cea11de36a7a5471937e2c804600d4bd84f1250f",
+    "game/camp/training.gd": "8de8a95d45ed57cefe0d1b442fe050e86048327d8dee0e5f031fe3b14b9d7baf",
+    "game/camp/training_config.gd": "11394d0f16c524176204f962a3f5b51c3f53c5076f781b56759b7dbf74dc029d",
+    "game/camp/training_config.tres": "995d9bb0f069bb1a585c507603be14f720cebe36b5d8bdba2e2b656d5c535ad9",
+    "game/camp/pastime_visit.gd": "3bc2fa9c14026ca9ae9fa5878b8268fb385cc782aa9e06b449d8ad9f1ec23df7",
+    "ui/screens/title.gd": "7bcf1bb83e55d598175a55749369a81e25be8c4335d6b69c257815300303d34f",
+    "game/flow/flow_main.gd": "8e6891ad2024b5ccc49f9a391d565702e82509cfa28470f3d43c31aefb29522c",
+    "i18n/strings.csv": "36dc095b7380a2b212880917925e5b08c38ecd7fc45b8cd37707d4f2009b2b8a",
+    "assets/illustrated/camp/training_insignia.webp": "1a430c7c5e74770bc85941a36e8fb6bcbbd310d2ec6ac32d1c96e8b195b5b5e6",
+    "assets/illustrated/camp/training_insignia.webp.import": "d7e4d926163e575485a7ba7ad181240def993a73a6d009a0d3e4645836940dc8",
+    "export/web/shell.html": "42420e6632f5993693c14e3819461f44270b55b1cf3165485b7fccf5509d48b5"
+  },
+  "published_frames": {
+    "training-before.webp": {
+      "version": "v22",
+      "input": "camp-360-strength-25-before.png",
+      "size": [
+        360,
+        640
+      ],
+      "source_png_sha256": "1d3a24c5bf17a71a17e7f7a5082bda0cbb11bc0da524f2e94cf76362b342ce54",
+      "webp_sha256": "1402ede69ab59da2071029dcec4e9869b7b415eb58b5e7fb275461148845fab2",
+      "rgb_identical": true
+    },
+    "strength-before.webp": {
+      "version": "v22",
+      "input": "camp-360-strength-15-after.png",
+      "size": [
+        360,
+        640
+      ],
+      "source_png_sha256": "7d5888b22f0b88c18bf0c7699ecd8c52cef31eb036a6a9fd4e6039a5dc1673a4",
+      "webp_sha256": "65f881c625202307a15b81e0770bcbf99b3542f2e4056bcf0033d55d9e1d7938",
+      "rgb_identical": true
+    },
+    "training.webp": {
+      "version": "v23",
+      "input": "camp-360-strength-25-before.png",
+      "size": [
+        360,
+        640
+      ],
+      "source_png_sha256": "1464f9fde6641d4d14a9374004b8cd21b32e63188956873fafdee1d57aae22d4",
+      "webp_sha256": "bb304b12f92fc273e0644171de4b538f0c7ccf87fb4b717d78b073d7a1a465f8",
+      "rgb_identical": true
+    },
+    "strength.webp": {
+      "version": "v23",
+      "input": "camp-360-strength-15-after.png",
+      "size": [
+        360,
+        640
+      ],
+      "source_png_sha256": "1e55c940154f5b8812ddedb108181a61d29c2c9677ab8ca575f15e3fe3f445ab",
+      "webp_sha256": "0016f336104ffa303e764ff48ce588652924f768176d87c6aa33a0b36bf87f6a",
+      "rgb_identical": true
+    },
+    "shortfalls.webp": {
+      "version": "v23",
+      "input": "camp-360-empty.png",
+      "size": [
+        360,
+        640
+      ],
+      "source_png_sha256": "5f0e18ba1c868d56da8fa6f9aae5c030ca90557a41c4aa633e887cf335bfbbe8",
+      "webp_sha256": "843d1073b41b4a634b35c788759aa5d423a98ffc5cc9596763f9c2f56091eff7",
+      "rgb_identical": true
+    },
+    "mastered.webp": {
+      "version": "v23",
+      "input": "title-390-max.png",
+      "size": [
+        390,
+        844
+      ],
+      "source_png_sha256": "5efeea470b67cac5f8bf0768f3fa8313fa17dbbf49b65d696f03edc6df4edbd4",
+      "webp_sha256": "3f7a01e3f54d373b02b6d80a47eeefb3de09343341412682829630afa772de91",
+      "rgb_identical": true
+    }
+  },
+  "isolated_visit_with_empty_and_existing_player_save": {
+    "empty": {
+      "before": {},
+      "after": {}
+    },
+    "existing": {
+      "before": {
+        "save.json": "31c0b0edbcaad8ca69b775e4e97ce6687ae81c9c5b131fb2aa52b858caf0cfcd",
+        "save.json.bak": "649a17376e3d395e37b60cab86b64c23795930dbe8e843ffdc0dcacbe2f9eb38",
+        "save.json.tmp": "2863eb645f852ef60560cea0268b4f0e228d3d5f5d96d92c5ae0071397c8c28a"
+      },
+      "after": {
+        "save.json": "31c0b0edbcaad8ca69b775e4e97ce6687ae81c9c5b131fb2aa52b858caf0cfcd",
+        "save.json.bak": "649a17376e3d395e37b60cab86b64c23795930dbe8e843ffdc0dcacbe2f9eb38",
+        "save.json.tmp": "2863eb645f852ef60560cea0268b4f0e228d3d5f5d96d92c5ae0071397c8c28a"
+      }
+    }
+  },
+  "regression": {
+    "game": 1082,
+    "failed": 0,
+    "broken_files": 0,
+    "web": 18,
+    "exit_resource_warnings": true
+  },
+  "field_evidence": {
+    "target_players": 0,
+    "linux_640_844": true,
+    "browser_actual_combat": false,
+    "webgl2_available_in_test_browser": false,
+    "physical_mobile_gamepad_windows": false,
+    "independent_score": false
+  }
+}
