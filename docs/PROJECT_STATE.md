@@ -8,7 +8,7 @@ Branch `codex/morgana-spell-signs` continues [draft #45](https://github.com/Quan
 
 Eight matched encounters across two Linux sizes gave 2,910 byte-identical physics samples between the two shipped packs. The early layout clipped its caption, and the first recording accidentally left a card in front of the fight. Both failures are indexed. All eight final encounters assert that no menu covers combat. Godot passed 1,076/1,076 and the web suite 16/16. Native shutdown warnings persist. Three camp minigames still strand keyboard and simulated controller users at the result; next, add a focused return action and restore the launching menu item. Target players remain at zero and the overall estimate stays at 6–6.5/10. [Receipts, images and next step](validation/morgana-spells/README.md)
 
-Public trial v20 uses site source `1f018dc79303d61b5884188f2acb131a7bdfb2b3`. Both 360×640 takes played in Chromium. The public engine compiled and the six-chapter PCK verified. This browser lacks WebGL 2 and opened the illustrated fallback. The game captures are from native Linux using that same PCK.
+[Draft #46](https://github.com/QuantumPrediction/DoggyKnight/pull/46) contains verified implementation `338b8611424e20bf7994333195962a5a5eaed0bd`, tree `b306537c01bc7ac6426cfc684037d864d38079b1`. Public trial v20 uses site source `1f018dc79303d61b5884188f2acb131a7bdfb2b3`. Both 360×640 takes played in Chromium. The public engine compiled and the six-chapter PCK verified. This browser lacks WebGL 2 and opened the illustrated fallback. The game captures are from native Linux using that same PCK.
 
 ## Six-chapter travel journal
 
