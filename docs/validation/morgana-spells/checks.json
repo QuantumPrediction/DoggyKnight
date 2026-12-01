@@ -1,0 +1,290 @@
+{
+  "base_commit": "d40b71cc55f90d820859328180298cbfe047c2e1",
+  "base_tree": "12276c511f2d9626684208438ea8f7cb1a431b46",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "godot_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "packaged_site": {
+    "old_pck": "32df0bdb71850d80a1f2e94546b6edfeb6fd6cdaf6ce67c07156565d00ca1517",
+    "new_pck": "c0f468121b17eba5aea9d2501277a18885a3fd396fe7ab5a3d2af5956a338c66",
+    "new_size": 69678576,
+    "wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+    "icu": "64e407b570a21a4b740531a14cd95f0cefc46cef3d8224fd09a0dd386fb7016a",
+    "transport_and_engine_unchanged": true,
+    "unchanged_prior_files": 126,
+    "unchanged_journal_images": 63,
+    "unique_new_bytes": 66237538,
+    "new_payload_count": 12
+  },
+  "formal_source": "f766019bdbf88ba9527f757add871d2fa90de79124f11a766c21f42708e75ccd",
+  "formal_release": "179ce16bd1bed0a55db9039fc940b54c5e29b32e5b180c6a30645d09e40a3015",
+  "sources": {
+    "game/flow/flow_main.gd": "c6313aa8a9e94ffe115a09b8e6e27c2f2f41b185025b32f2ecc93ceedba60194",
+    "game/flow/level_session.gd": "64a65ff416c8529d3f12178db377d05b49a2592280c12d282daa9764db762ed3",
+    "game/actors/enemies/enemy_base.gd": "1189766ad297f51f184bba013ba990dca80d5cdf273c110370af38af7a3d9b2e",
+    "game/actors/enemies/boss_base.gd": "c59e0d0b9b0084e04e83149f9f3dcb1d4d5b5273f849810fdca1bb6361deeedb",
+    "game/actors/enemies/morgana.gd": "0dbf095d7d44396a54cd14e79538b4535f92a9b0ddaba11529cc3e6eb6296316",
+    "game/actors/enemies/black_knight.gd": "04ddc889a11383d7f79889fb8b7912f51850d93206d3bcf85544f9c48f3b2be1",
+    "game/combat/attack_telegraph.gd": "a38e6f1f940aec0d801b4cbccd38b9f0743e065a6268e95094c56dbc83377a34",
+    "game/combat/difficulty_scaling.gd": "9569b081db7bde4faf90d75433d7c3c6106339afb5818cce4bf48a8a55c8ac7f",
+    "ui/hud/hud.gd": "d99e128cd85ce598de372186b75e0a68827a5097adcc947835c72e11f7f4c956",
+    "ui/hud/boss_bar.gd": "db2c4be4f2304108a2cfc274bb5fc4b2ba4fa808ff8d67880643533489e0876a",
+    "i18n/strings.csv": "bc6e926786de56c9e3cff6358f62396586aa9811cbb9bea910543c23afcf0af0",
+    "data/levels/level_3_6.tres": "e549f602fc72e4f359162fe40ad5cd89c4adbfea45fff787f3f93d26c6d32420",
+    "data/levels/level_1_6.tres": "d39f20bce57c20fd8da1bbf749fb0fcafc2189c77854f4c95504e7b2619e1344",
+    "data/enemies/morgana.tres": "10ab85dee2494404d57122855172fd5339392574d4ac81673aa4a40079bd0b2b",
+    "data/enemies/black_knight.tres": "95b52317a1a783ef7c670481a2a4fa0d2e708aa520fae145cdcf84d21505e95e",
+    "data/enemies/difficulty_scaling.tres": "5851768a4cadbc892e0697d6eaf5dc0b76619e7c3f5d54b865f6eba04d4fa352",
+    "core/event_bus.gd": "1e6e33092dd3611da1f80c344fac2d3efd58d402f102370f0f0fa745233cd80a",
+    "ui/hud/morgana_spell_sign.gd": "718d674deec92873025ce542b1d51477a36a7f2f1a3e38a71088ddd9f894f7c7",
+    "assets/illustrated/bosses/morgana_spell_seals.webp": "3630cdcff019ee0bec0b71a737b33315c847728ee49df5f5d09c83ade5d2e8d4"
+  },
+  "fixed_frame_pairs": [
+    {
+      "capture": "360-staged-first_cue",
+      "size": [
+        360,
+        640
+      ],
+      "tick": 44,
+      "old_png_sha256": "3b755dc662cd856d9e2fdec56e4201694329771a0f0b46574fc045615c21cb1f",
+      "new_png_sha256": "157e7655fed51b1539efc0999af9d4c0683ae1af8577e37ff469ff29ce9488c1",
+      "cue_rect_px": [
+        156,
+        88,
+        184,
+        28
+      ],
+      "old_visible_banner": "強敵出現！",
+      "changed_pixels": 5016,
+      "changed_y_intervals_px_inclusive": [
+        [
+          88,
+          115
+        ]
+      ],
+      "changes_outside_sign_and_prior_banner": 0
+    },
+    {
+      "capture": "360-staged-second_cue",
+      "size": [
+        360,
+        640
+      ],
+      "tick": 218,
+      "old_png_sha256": "4daec0a460ed5d4eeba745273f7deb8236e93b2ab99fbd76eee6864693fbc85f",
+      "new_png_sha256": "bec06931da02a96f15365800173a57e03e3aed9cdd81e1419fa97df530e03ed4",
+      "cue_rect_px": [
+        156,
+        88,
+        184,
+        28
+      ],
+      "old_visible_banner": "摩根娜認真起來了！",
+      "changed_pixels": 17568,
+      "changed_y_intervals_px_inclusive": [
+        [
+          88,
+          115
+        ],
+        [
+          148,
+          199
+        ]
+      ],
+      "changes_outside_sign_and_prior_banner": 0
+    },
+    {
+      "capture": "390-direct-first_cue",
+      "size": [
+        390,
+        844
+      ],
+      "tick": 44,
+      "old_png_sha256": "15d7a9d98cf03a2c7be79bd6e6fc0508df4ab567611c5d70024eee1eb5556a8d",
+      "new_png_sha256": "1522c4262755df2f8301e9f08b9b41735bbffc6f8596a8d3cc8a2e7534ec1def",
+      "cue_rect_px": [
+        170,
+        136,
+        184,
+        28
+      ],
+      "old_visible_banner": "強敵出現！",
+      "changed_pixels": 5016,
+      "changed_y_intervals_px_inclusive": [
+        [
+          136,
+          163
+        ]
+      ],
+      "changes_outside_sign_and_prior_banner": 0
+    },
+    {
+      "capture": "390-staged-first_cue",
+      "size": [
+        390,
+        844
+      ],
+      "tick": 44,
+      "old_png_sha256": "b1be6f26dca70581ccf7858aaf3801e59329fe149f20f831cec2240da4abb07c",
+      "new_png_sha256": "ba75c82bb2c36ec649aaddf93a7160948cb4d4437ac3710b73090c85ab90ad32",
+      "cue_rect_px": [
+        170,
+        136,
+        184,
+        28
+      ],
+      "old_visible_banner": "強敵出現！",
+      "changed_pixels": 5016,
+      "changed_y_intervals_px_inclusive": [
+        [
+          136,
+          163
+        ]
+      ],
+      "changes_outside_sign_and_prior_banner": 0
+    },
+    {
+      "capture": "390-staged-second_cue",
+      "size": [
+        390,
+        844
+      ],
+      "tick": 218,
+      "old_png_sha256": "b2030a5e9a23a90caaebfb2e6ff32740ad8669fee81430adb2f239d265945d83",
+      "new_png_sha256": "ac681ffc344353faabffd3b166b9e53ab3dc7b976f5f321cfcb9ea09edbd90f4",
+      "cue_rect_px": [
+        170,
+        136,
+        184,
+        28
+      ],
+      "old_visible_banner": "摩根娜認真起來了！",
+      "changed_pixels": 17568,
+      "changed_y_intervals_px_inclusive": [
+        [
+          136,
+          163
+        ],
+        [
+          196,
+          247
+        ]
+      ],
+      "changes_outside_sign_and_prior_banner": 0
+    }
+  ],
+  "recordings": {
+    "mirrors": {
+      "mp4_sha256": "d7dad89ec96742b40b5b8e97227fe89a009d261af8fe548bce7baf23ca5adcd2",
+      "poster_sha256": "b717714bbe2db099c8778e1d9d0dcb4ff7eb8c90d0ff3d5eea14894efc9344a1",
+      "poster_source_frame": 20,
+      "poster_source_sha256": "3abd85a05d4acb347a6aa48d5486dbdc390505494a0d5bdfa5e36e31ba6a8c3c",
+      "encoding": {
+        "codec_name": "h264",
+        "width": 360,
+        "height": 640,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "12/1",
+        "duration": "2.583333",
+        "nb_frames": "31"
+      }
+    },
+    "moon": {
+      "mp4_sha256": "4adb6ff617a17c790f7fb89914f5fe66e1cedee82ab70b16cc9a1f7a3fa8271e",
+      "poster_sha256": "651332d7c4c69e860734bf3b576877ca97824b14e64019b6574a6c590f997568",
+      "poster_source_frame": 23,
+      "poster_source_sha256": "80957f828403f07855d30e7be4d91468d86a4c504600bc5153531229b5ca513a",
+      "encoding": {
+        "codec_name": "h264",
+        "width": 360,
+        "height": 640,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "12/1",
+        "duration": "3.666667",
+        "nb_frames": "44"
+      }
+    }
+  },
+  "tests": [
+    {
+      "file": "target.log",
+      "sha256": "eb52b92cea6ae5a6f6f6ac99696f9e3b7da0e10085a68aa439505d43a6fbd5c3",
+      "totals": [
+        "4 tests, 1 failed, 0 broken files"
+      ]
+    },
+    {
+      "file": "full.log",
+      "sha256": "586f19f31b48169fe1fb262d1be14bf6638e4cfdb6c7466d62ac5e8e00a20dde",
+      "totals": [
+        "1076 tests, 1 failed, 0 broken files"
+      ]
+    },
+    {
+      "file": "target-final.log",
+      "sha256": "c977899e20ab0830215647546d6f5f5d4a3452ba254d9dc32213c575f62f0c9c",
+      "totals": [
+        "4 tests, 0 failed, 0 broken files"
+      ]
+    },
+    {
+      "file": "full-final.log",
+      "sha256": "a035cfbc3e4e9878bc7dfe79eabac9d1deff78ed743d8e03cf8c4149a9e11a81",
+      "totals": [
+        "1076 tests, 0 failed, 0 broken files"
+      ]
+    },
+    {
+      "file": "web-tests.log",
+      "sha256": "87241a44f5a3ea489aaf1f66a1a505454fc3cb614b6dfbee3081b33572eaca19",
+      "totals": [
+        "ℹ tests 16",
+        "ℹ pass 16",
+        "ℹ fail 0"
+      ]
+    }
+  ],
+  "retained_failures": {
+    "initial_label_height_logical_px": 17,
+    "max_label_height_logical_px": 14,
+    "first_raw_render_modal": "sword_glow",
+    "covered_capture_sha256": {
+      "360-staged-first_cue": "b26eb514a951db72aa1c24c193e5fe20923a633ee2bc8bb0b83245cd1c284c48",
+      "360-staged-second_cue": "ee853756b420199a6ccebe206b943d93d44052304ff42c806c76317515434099"
+    },
+    "invalid_probe_sha256": "6acf9e2f5e5daf7d568d8fdc14ede900f8e21041cbf776ca421c13f3ee649c8b",
+    "first_selector": "FlowMain.choose_event(0)",
+    "corrected_selector": "get_trick_choice().choose(0) through the visible card, then assert all modal panels are closed every tick",
+    "official_web_template_archive": "Not locally installed; official release transfer failed. Fresh web PCK used the same 4.7.2 verified shipped JS and WASM and the same embedded ICU."
+  },
+  "exit_observations": [
+    "WARNING: 3 RIDs of type \"CanvasItem\" were leaked.",
+    "WARNING: 27 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+    "ERROR: 21 resources still in use at exit (run with --verbose for details).",
+    "ERROR: 1 RID allocations of type 'P11GodotBody2D' were leaked at exit.",
+    "ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit."
+  ],
+  "tested_display": "Linux/X11 GL Compatibility, Godot native, isolated profiles, 360×640 and 390×844 with simulated safe inset",
+  "target_players": 0,
+  "public_site": {
+    "version": 20,
+    "source_commit": "1f018dc79303d61b5884188f2acb131a7bdfb2b3",
+    "url": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/chapters/?chapter=3&room=6#spells",
+    "played_in_chromium": {
+      "mirrors": [
+        360,
+        640,
+        2.583333
+      ],
+      "moon": [
+        360,
+        640,
+        3.666667
+      ]
+    },
+    "public_engine_compiled_and_six_chapter_data_verified": true,
+    "webgl2_in_this_browser": false,
+    "fallback_opened": "1-1 石中劍之丘",
+    "native_candidate_pack_sha256": "c0f468121b17eba5aea9d2501277a18885a3fd396fe7ab5a3d2af5956a338c66"
+  }
+}

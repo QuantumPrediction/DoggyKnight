@@ -26,6 +26,14 @@ h2{font-size:clamp(1.5rem,3.6vw,2.8rem);line-height:1.3;font-weight:600;margin:0
 .rooms button[aria-current="page"]{border:2px solid #f5cb7e;background:#d5b47b;color:#261e13;padding:calc(.28rem - 1px)}
 .rooms img{display:block;width:100%;height:clamp(2.7rem,7vw,5.3rem);object-fit:cover;object-position:center top}
 .rooms span{display:block;margin:.28rem .18rem .15rem;font-size:.88rem;overflow-wrap:anywhere;line-height:1.35}
+#spells{margin:2.5rem auto 0;padding-top:1.5rem;border-top:1px solid #8a7955;scroll-margin-top:1rem}
+#spells:not([hidden]){display:grid;grid-template-columns:minmax(10rem,19rem) minmax(0,1fr);align-items:center;gap:clamp(1rem,4vw,3.5rem)}
+#spells video{display:block;width:100%;height:auto;max-height:70vh;aspect-ratio:9/16;object-fit:contain;background:#0d1b1c}
+#spells h2{margin:.2rem 0 .9rem}#spells fieldset{display:flex;flex-wrap:wrap;gap:.5rem;border:0;margin:0;padding:0}
+#spells button{font:inherit;color:#f1dfb5;background:#233938;border:1px solid #978356;border-radius:.2rem;cursor:pointer;padding:.4rem .85rem;min-height:44px}
+#spells button[aria-pressed="true"]{color:#281e12;background:#e1bc7c;border-color:#f9dba6}
+#spells legend{padding:0 0 .4rem;color:#e3cb9c;font-size:.9rem}.replay-link{margin-top:.8rem}.take{font-size:.85rem;color:#d4c59e;margin-bottom:0}
+@media(max-width:600px){#spells:not([hidden]){display:flex;flex-direction:column-reverse;align-items:stretch}#spells video{width:auto;max-width:100%;align-self:center}#spells{margin-top:1.5rem}}
 @media(max-width:600px){header{min-height:3.5rem}.facing{padding:.85rem}.rooms{grid-template-columns:repeat(3,minmax(0,1fr))}#land{max-height:26rem}#foes{min-height:2.5rem}#foes img{height:2.65rem;width:2.65rem}h2{margin-bottom:.8rem}.meet{padding-top:.65rem}.rooms span{font-size:.82rem}#names{font-size:.92rem}}
 @media(max-width:355px){header,main{width:94vw}.facing{padding:.55rem}.game-link{font-size:.78rem}#chapter{font-size:.85rem}}
 </style>
@@ -36,15 +44,22 @@ h2{font-size:clamp(1.5rem,3.6vw,2.8rem);line-height:1.3;font-weight:600;margin:0
 <div class="toolbar"><h1>旅途圖鑑</h1><select id="chapters" aria-label="選擇章節"></select></div>
 <article aria-labelledby="room"><figure class="picture"><img id="land" width="310" height="785" alt=""></figure>
 <div class="facing"><img id="seal" width="192" height="192" alt=""><p id="chapter"></p><h2 id="room" aria-live="polite"></h2>
-<div class="meet"><h3>一般首波</h3><div id="foes" aria-hidden="true"></div><p id="names"></p></div></div></article>
+<div class="meet"><h3>一般首波</h3><div id="foes" aria-hidden="true"></div><p id="names"></p></div><a id="spell-link" class="replay-link" href="#spells" hidden>觀看頭目施法實錄</a></div></article>
 <nav class="rooms" id="rooms" aria-label="本章六個地點"></nav>
+<section id="spells" hidden aria-labelledby="spells-title">
+<video id="spell-video" controls playsinline muted preload="none" width="360" height="640" aria-labelledby="spells-title" aria-describedby="spell-caption"></video>
+<div><h2 id="spells-title">摩根娜的施法</h2>
+<fieldset><legend>選擇招式</legend><button type="button" data-spell="mirrors" aria-pressed="false">鏡像分身</button><button type="button" data-spell="moon" aria-pressed="false">旋轉月光</button></fieldset>
+<p id="spell-caption" aria-live="polite"></p><p class="take">遊戲實錄 · 原速無聲</p></div></section>
 <noscript>請開啟 JavaScript 以翻閱六章地點。</noscript>
 </main>
 <script type="application/json" id="campaign">__PACKED_CHAPTERS__</script>
+<script src="spell-replay.js"></script>
 <script>
 'use strict';
 const chapters = JSON.parse(document.getElementById('campaign').textContent);
 const byId = id => document.getElementById(id);
+const replay = createSpellReplay(byId('spells'), byId('spell-link'));
 const picker = byId('chapters');
 const query = new URLSearchParams(location.search);
 function indexOfPage(value, size) {
@@ -85,6 +100,9 @@ function show(c, r) {
   const url = new URL(location.href);
   url.searchParams.set('chapter', String(c + 1));
   url.searchParams.set('room', String(r + 1));
+  const atTower = c === 2 && r === 5;
+  replay.show(atTower);
+  if (!atTower && url.hash === '#spells') url.hash = '';
   history.replaceState(null, '', url);
 }
 picker.addEventListener('change', () => show(Number(picker.value), 0));

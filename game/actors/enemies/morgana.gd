@@ -83,6 +83,7 @@ var _phase_left: float = 0.0
 var _tell_total: float = 1.0
 var _move_index: int = 0
 var _after_shift: StringName = &""
+var _announced_spell: StringName = &""
 var _ring_left: float = 0.0
 var _teleport_to: Vector2 = Vector2.ZERO
 var _fan_dirs: Array[Vector2] = []
@@ -175,6 +176,15 @@ func _ai(delta: float) -> void:
 				_end_shift()
 
 
+## The first shift and its following tell are one continuous cue. A single hit can
+## cross both thresholds; synchronous replacement leaves only the actual next spell.
+func _announce_spell(next: StringName) -> void:
+	if next == _announced_spell:
+		return
+	_announced_spell = next
+	EventBus.boss_intent_changed.emit(&"morgana", next, 0.0 if next == &"" else maxf(_phase_left, 0.0))
+
+
 func _progress() -> float:
 	return 1.0 - _phase_left / maxf(_tell_total, 0.001)
 
@@ -210,6 +220,7 @@ func _next_move() -> void:
 
 
 func _go_idle() -> void:
+	_announce_spell(&"")
 	phase = Phase.IDLE
 	var t := idle_time
 	if boss_phase >= 3:
@@ -225,6 +236,7 @@ func _go_idle() -> void:
 
 
 func _start_recover(seconds: float) -> void:
+	_announce_spell(&"")
 	_clear_marks()
 	phase = Phase.RECOVER
 	_phase_left = rest(seconds)
@@ -438,6 +450,7 @@ func _release_fan() -> void:
 func _start_clones() -> void:
 	moves_started[&"clone"] += 1
 	_begin_tell(Phase.CLONE_TELL, clone_telegraph, &"cast")
+	_announce_spell(&"clone")
 	_clone_points.clear()
 	var center := target.global_position if target != null else Layout.ARENA_RECT.get_center()
 	for i in clone_count:
@@ -462,6 +475,7 @@ func _start_beam_tell() -> void:
 		return
 	moves_started[&"beam"] += 1
 	_begin_tell(Phase.BEAM_TELL, beam_telegraph, &"cast")
+	_announce_spell(&"beam")
 	_beam_sign = 1.0 if rng.randf() < 0.5 else -1.0
 	var to_target := (target.global_position - global_position).angle()
 	beam_angle = to_target + _beam_sign * deg_to_rad(beam_lead_deg)
@@ -555,6 +569,7 @@ func _shift(next: StringName) -> void:
 	phase = Phase.SHIFT
 	_phase_left = shift_time
 	_after_shift = next
+	_announce_spell(next)
 	_ring_left = 0.0
 	_hitstop_left = 0.0
 	_play(&"cast", true)
@@ -613,6 +628,7 @@ func _cancel_attack() -> void:
 
 
 func _on_defeat_started() -> void:
+	_announce_spell(&"")
 	_clear_marks()
 	_end_beam()
 	_fizzle_flames()
@@ -639,6 +655,7 @@ func _on_died() -> void:
 
 
 func _exit_tree() -> void:
+	_announce_spell(&"")
 	_end_beam()
 
 

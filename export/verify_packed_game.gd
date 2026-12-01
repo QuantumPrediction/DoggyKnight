@@ -107,6 +107,10 @@ func _check() -> void:
 			push_error("Missing class or workshop artwork: " + asset)
 			quit(1)
 			return
+	if not _check_morgana_spells():
+		push_error("Packed Morgana spell captions or artwork do not match their casts")
+		quit(1)
+		return
 	var portraits := load("res://assets/illustrated/camp/fireside_portraits.webp") as Texture2D
 	var visit := load("res://game/camp/fireside_visit.tscn") as PackedScene
 	if portraits == null or portraits.get_size() != Vector2(768, 384) or visit == null:
@@ -260,3 +264,28 @@ func _check_journal() -> bool:
 func _journal_region(tex: AtlasTexture) -> Dictionary:
 	var r := tex.region
 	return {"sheet": tex.atlas.resource_path.get_file(), "box": [r.position.x, r.position.y, r.end.x, r.end.y]}
+
+func _check_morgana_spells() -> bool:
+	var sign_art := load("res://assets/illustrated/bosses/morgana_spell_seals.webp") as Texture2D
+	if sign_art == null or sign_art.get_size() != Vector2(384, 192):
+		return false
+	var hud = load("res://ui/hud/hud.tscn").instantiate()
+	root.add_child(hud)
+	var bus := root.get_node("EventBus")
+	bus.boss_appeared.emit(&"morgana")
+	bus.boss_hp_changed.emit(650, 1950)
+	var sign = hud.get_node("BossBar/SpellSign")
+	var valid := true
+	var expected := {&"clone":"鏡像・一擊打散", &"beam":"月光・避開扇面"}
+	for intent: StringName in expected:
+		bus.boss_intent_changed.emit(&"morgana", intent, 1.0)
+		var icon: AtlasTexture = sign.get_node("Seal").texture
+		var region := Rect2(0 if intent == &"clone" else 192, 0, 192, 192)
+		valid = valid and sign.visible and sign.get_node("Words").text == expected[intent]
+		valid = valid and icon.atlas == sign_art and icon.region == region
+	bus.boss_intent_changed.emit(&"morgana", &"", 0.0)
+	valid = valid and not sign.visible
+	hud.free()
+	if valid:
+		print("SPELL_OK: two distinct translated cues and atlas cells, then a clean dismissal")
+	return valid
