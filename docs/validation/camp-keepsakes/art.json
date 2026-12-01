@@ -1,0 +1,36 @@
+{
+  "generator": "GPT Image",
+  "source_dimensions": [
+    2172,
+    724
+  ],
+  "source_sha256": "b1eda301271eaa6febf9b386095db929ccaf58c2819e378200fa75f55d7ac8df",
+  "source_prompt": "Create a production-ready transparent inventory illustration atlas for The Golden Knight, a fine illustrated Arthurian adventure about a golden retriever knight. Wide landscape canvas, one straight row of exactly THREE equally spaced completely separate objects in three equal square cells. Center each object in its own third and leave generous transparent gutters and margins. Their heights should match and fill each cell. NO labels, numbers, letters, borders, frames, panels, backgrounds, cast shadows on a surface, stars, or interface. These are three charming original camp keepsakes: (left) an ivory royal parchment curling diagonally, carved mahogany scroll finials, a deep vermilion wax seal stamped with a dog paw and trailing red ribbon, unlettered ink flourishes only; (middle) a round drowsy knight's kettle helmet with a lifted visor, midnight blue enamel, crescent brass brow and one long floppy cornflower plume with a dangling little round gold waking bell, the helmet and bell form one clean silhouette; (right) an exuberant little golden fish with a broad copper fan tail leaping over a small blue-green glazed camp bowl, two small turquoise drops connect the composition. Spirit of a hand-painted 1930s children's adventure book. Intimate brush and ink, matte gouache, worn gilt edges in warm evening light. Lovely irregular outlines and real materials; not photorealistic, no vector UI icon look, no plastic 3D or glow. Distinct large graphic silhouettes so that each reads instantly when downsampled to 48 pixels. Nothing connects any two cells. True transparent background.",
+  "asset": "assets/illustrated/camp/pastime_keepsakes.webp",
+  "asset_sha256": "6596d83e29ce8275ac5e894c3ad2e30d177e910e3bdb9404eb86db95efe9a3e1",
+  "atlas_size": [
+    768,
+    256
+  ],
+  "cells": [
+    "scroll",
+    "wake",
+    "fish"
+  ],
+  "source_x_ranges_inclusive": [
+    [
+      0,
+      699
+    ],
+    [
+      700,
+      1469
+    ],
+    [
+      1470,
+      2171
+    ]
+  ],
+  "conversion": "Trim each transparent crop, fit into 248×248, center on its own transparent 256×256 cell and export joined cells as lossless WebP.",
+  "rejected_conversion": "An intermediate crop lost the third object through inherited image gravity. It was discarded before assigning the texture to the game."
+}

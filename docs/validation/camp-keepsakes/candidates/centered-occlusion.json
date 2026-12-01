@@ -1,0 +1,90 @@
+{
+  "checks": [
+    {
+      "gate": "six matched high-score results",
+      "observed": 6,
+      "threshold": 6,
+      "pass": true
+    },
+    {
+      "gate": "360 scroll merlin card area <= v20",
+      "observed": 1.4296,
+      "threshold": 0.0,
+      "pass": false
+    },
+    {
+      "gate": "360 scroll goldie card area <= v20",
+      "observed": 8.3969,
+      "threshold": 0.0635,
+      "pass": false
+    },
+    {
+      "gate": "360 scroll speech and tail clear",
+      "observed": 54.0,
+      "threshold": "> 0 logical px",
+      "pass": true
+    },
+    {
+      "gate": "360 wake does not newly cover any knight head anchor",
+      "observed": 3,
+      "threshold": 3,
+      "pass": true
+    },
+    {
+      "gate": "360 fish dog entirely clear of the plaque",
+      "observed": 74.1935,
+      "threshold": 0.0,
+      "pass": false
+    },
+    {
+      "gate": "360 fish bowl center clear of the plaque",
+      "observed": true,
+      "threshold": false,
+      "pass": false
+    },
+    {
+      "gate": "390 scroll merlin card area <= v20",
+      "observed": 0.0,
+      "threshold": 0.0,
+      "pass": true
+    },
+    {
+      "gate": "390 scroll goldie card area <= v20",
+      "observed": 0.0635,
+      "threshold": 0.0635,
+      "pass": true
+    },
+    {
+      "gate": "390 scroll speech and tail clear",
+      "observed": 59.0,
+      "threshold": "> 0 logical px",
+      "pass": true
+    },
+    {
+      "gate": "390 wake does not newly cover any knight head anchor",
+      "observed": 3,
+      "threshold": 3,
+      "pass": true
+    },
+    {
+      "gate": "390 fish dog entirely clear of the plaque",
+      "observed": 19.3548,
+      "threshold": 0.0,
+      "pass": false
+    },
+    {
+      "gate": "390 fish bowl center clear of the plaque",
+      "observed": true,
+      "threshold": false,
+      "pass": false
+    }
+  ],
+  "failures": [
+    "360 scroll merlin card area <= v20",
+    "360 scroll goldie card area <= v20",
+    "360 fish dog entirely clear of the plaque",
+    "360 fish bowl center clear of the plaque",
+    "390 fish dog entirely clear of the plaque",
+    "390 fish bowl center clear of the plaque"
+  ]
+}

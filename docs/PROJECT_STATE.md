@@ -2,6 +2,14 @@
 
 Updated: 2026-12-01 (Hong Kong). Version: **0.9.1 development source**.
 
+## A keepsake from each camp game
+
+The royal scroll, the knights’ wake-up game and the jumping fish now each end with an illustrated keepsake, the player's score and the rewards actually banked. The return button stays in place throughout the reveal and restores focus to the camp game. Goldie and the piled fish remain visible as he celebrates. Each activity also has an independent browser visit through the real camp. The visit uses in-memory progress and can return to the normal camp menu. [Try the three camp games](https://doggy-knight-playtest.quantumprediction.chatgpt.site/camp/#pastimes)
+
+Branch `codex/fireside-keepsakes` builds on [draft #46](https://github.com/QuantumPrediction/DoggyKnight/pull/46) at `69fba46119b2f3cbed07c9a0611af6f1957f0ded`. On two portrait sizes the published game data matched 30/30 formal outcomes and six in-play captures against v20. Successful returns rose from 6 to 30, restored menu focus from 0 to 30. Result-card overflows fell from 16 to zero. In 606 consecutive result frames the final card and button stayed fixed. The wake game still has three background heads behind its result card. Godot 1,079/1,079 and web 17/17 passed. Exit resource warnings remain. Public playtest v21 source is `d32c299c65d9a7ce2340890e3a85b245f6fe69ce`. [Paired screenshots, failed candidates and fingerprints](validation/camp-keepsakes/README.md)
+
+Across the 14 registered player-facing scenes, permanent training is the next demonstrated problem. Five purchases and Back cannot receive keyboard focus. On the title path a confirmation can open the journal behind the training panel. Mouse purchasing correctly spent 10 snacks once and raised attack by 8%. Fix modal navigation and return focus with the existing economy as the control. Target players remain at zero. Windows, real phones and controllers, listening, long sessions and market response still need independent review. The provisional overall assessment remains 6–6.5/10. [Cross-game review and training observations](validation/camp-keepsakes/surface-audit.md)
+
 ## Morgana's mirror and moon
 
 Branch `codex/morgana-spell-signs` continues [draft #45](https://github.com/QuantumPrediction/DoggyKnight/pull/45) at `d40b71cc55f90d820859328180298cbfe047c2e1`. Two original painted seals and short Traditional Chinese instructions share the boss name row. The tower's real phase decision now distinguishes a one-hit mirror from a sweeping beam at the start of the shift. In the staged third-chapter fight, each signal precedes its distinct floor shape by 72 physics ticks (1.2 seconds). The ordinary boss entrance banner can still briefly cover Morgana. [Watch both actual attacks](https://doggy-knight-playtest.quantumprediction.chatgpt.site/chapters/?chapter=3&room=6#spells)

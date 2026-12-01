@@ -1,0 +1,1350 @@
+{
+  "probe_sha256": "0c173dc74ec38593ee79fc9744a25864188a15bf133a02496214447501851b4f",
+  "engine": "4.7.2-stable (official)",
+  "driver": "headless",
+  "dimensions": [
+    [
+      360,
+      640
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "activities": {
+    "fish": [
+      "res://assets/illustrated/camp/pastime_keepsakes.webp",
+      [
+        512.0,
+        0.0,
+        256.0,
+        256.0
+      ]
+    ],
+    "scroll": [
+      "res://assets/illustrated/camp/pastime_keepsakes.webp",
+      [
+        0.0,
+        0.0,
+        256.0,
+        256.0
+      ]
+    ],
+    "wake": [
+      "res://assets/illustrated/camp/pastime_keepsakes.webp",
+      [
+        256.0,
+        0.0,
+        256.0,
+        256.0
+      ]
+    ]
+  },
+  "pairs": 30,
+  "identical_formal_outcomes": 30,
+  "playing_ticks": 27000,
+  "input_before": 6,
+  "input_after": 30,
+  "returned_focus_after": 30,
+  "panel_overruns_before": 16,
+  "panel_overruns_after": 0,
+  "zero_reward_wording_before": 12,
+  "zero_reward_wording_after": 0,
+  "cases": [
+    {
+      "case": "360-fish-enter",
+      "formal_control": "e70d7745f6e09542fe2dfbd9ce14de19aa742093832a6af56cb8e5d643d63ca5",
+      "formal_candidate": "e70d7745f6e09542fe2dfbd9ce14de19aa742093832a6af56cb8e5d643d63ca5",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 100,
+      "grade": 3,
+      "bank": {
+        "bonus": 0.15,
+        "satisfaction": 40,
+        "snacks": 21,
+        "vigor": 100
+      },
+      "credited": {
+        "bonus": 0.15,
+        "satisfaction": 30,
+        "snacks": 10,
+        "vigor": 95
+      },
+      "input": "enter",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": true,
+      "limited": false,
+      "reward_display_before": "活力 +95\n滿意度 +30\n下一關攻擊 +15%\n零食 +10",
+      "reward_display_after": "活力 +95\n滿意度 +30\n下一關攻擊 +15%\n零食 +10",
+      "prior_overrun": [
+        {
+          "name": "@Label@219",
+          "bottom": 28.0
+        }
+      ],
+      "candidate_overrun": [],
+      "before_screens": {
+        "playing": {},
+        "result": {}
+      },
+      "after_screens": {
+        "playing": {},
+        "result": {}
+      },
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "360-fish-mouse",
+      "formal_control": "1920173393663e41f10cc2efed6f8af39249a02501338561ae324a27b6569de6",
+      "formal_candidate": "1920173393663e41f10cc2efed6f8af39249a02501338561ae324a27b6569de6",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 100,
+      "grade": 3,
+      "bank": {
+        "bonus": 0.15,
+        "satisfaction": 100,
+        "snacks": 21,
+        "vigor": 100
+      },
+      "credited": {
+        "bonus": 0.15,
+        "satisfaction": 3,
+        "snacks": 10,
+        "vigor": 5
+      },
+      "input": "mouse",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": false,
+      "limited": true,
+      "reward_display_before": "活力 +5\n滿意度 +3\n下一關攻擊 +15%\n零食 +10",
+      "reward_display_after": "活力 +5\n滿意度 +3\n下一關攻擊 +15%\n零食 +10",
+      "prior_overrun": [
+        {
+          "name": "@Label@275",
+          "bottom": 28.0
+        }
+      ],
+      "candidate_overrun": [],
+      "before_screens": {},
+      "after_screens": {},
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "360-fish-pad_a",
+      "formal_control": "33d89b5fe9792152d055c228e1e08c57e884f503b1937c8724f457cd41e6b8c5",
+      "formal_candidate": "33d89b5fe9792152d055c228e1e08c57e884f503b1937c8724f457cd41e6b8c5",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 29,
+      "grade": 0,
+      "bank": {
+        "bonus": 0.0,
+        "satisfaction": 100,
+        "snacks": 11,
+        "vigor": 100
+      },
+      "credited": {
+        "bonus": 0.0,
+        "satisfaction": 0,
+        "snacks": 0,
+        "vigor": 0
+      },
+      "input": "pad_a",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": false,
+      "limited": true,
+      "reward_display_before": "滿意度 +0",
+      "reward_display_after": "活力與滿意度已滿",
+      "prior_overrun": [],
+      "candidate_overrun": [],
+      "before_screens": {
+        "result": {}
+      },
+      "after_screens": {
+        "result": {}
+      },
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "360-fish-space",
+      "formal_control": "022a9a7f76a783239712f4c8bf40342782e0bacda109b0d14fad035bc1852b55",
+      "formal_candidate": "022a9a7f76a783239712f4c8bf40342782e0bacda109b0d14fad035bc1852b55",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 56,
+      "grade": 1,
+      "bank": {
+        "bonus": 0.05,
+        "satisfaction": 100,
+        "snacks": 14,
+        "vigor": 100
+      },
+      "credited": {
+        "bonus": 0.05,
+        "satisfaction": 0,
+        "snacks": 3,
+        "vigor": 0
+      },
+      "input": "space",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": false,
+      "limited": true,
+      "reward_display_before": "滿意度 +0\n下一關攻擊 +5%\n零食 +3",
+      "reward_display_after": "活力與滿意度已滿\n下一關攻擊 +5%\n零食 +3",
+      "prior_overrun": [
+        {
+          "name": "@Label@243",
+          "bottom": 9.0
+        }
+      ],
+      "candidate_overrun": [],
+      "before_screens": {},
+      "after_screens": {},
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "360-fish-touch",
+      "formal_control": "ed17c07fe717f4fac4c4b572bc4fe544cbf09e5635c813b08691f1f6980aa1ac",
+      "formal_candidate": "ed17c07fe717f4fac4c4b572bc4fe544cbf09e5635c813b08691f1f6980aa1ac",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 29,
+      "grade": 0,
+      "bank": {
+        "bonus": 0.0,
+        "satisfaction": 15,
+        "snacks": 11,
+        "vigor": 30
+      },
+      "credited": {
+        "bonus": 0.0,
+        "satisfaction": 5,
+        "snacks": 0,
+        "vigor": 25
+      },
+      "input": "touch",
+      "old_return": true,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": true,
+      "limited": false,
+      "reward_display_before": "活力 +25\n滿意度 +5",
+      "reward_display_after": "活力 +25\n滿意度 +5",
+      "prior_overrun": [],
+      "candidate_overrun": [],
+      "before_screens": {},
+      "after_screens": {},
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "360-scroll-enter",
+      "formal_control": "e954c194909c97a1ea11911023a682ed7bb28156488745201b1791b4a4c363a7",
+      "formal_candidate": "e954c194909c97a1ea11911023a682ed7bb28156488745201b1791b4a4c363a7",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 227,
+      "grade": 2,
+      "bank": {
+        "bonus": 0.1,
+        "satisfaction": 30,
+        "snacks": 17,
+        "vigor": 80
+      },
+      "credited": {
+        "bonus": 0.1,
+        "satisfaction": 20,
+        "snacks": 6,
+        "vigor": 75
+      },
+      "input": "enter",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": true,
+      "limited": false,
+      "reward_display_before": "活力 +75\n滿意度 +20\n下一關攻擊 +10%\n零食 +6",
+      "reward_display_after": "活力 +75\n滿意度 +20\n下一關攻擊 +10%\n零食 +6",
+      "prior_overrun": [
+        {
+          "name": "@Label@29",
+          "bottom": 28.0
+        }
+      ],
+      "candidate_overrun": [],
+      "before_screens": {
+        "playing": {},
+        "result": {}
+      },
+      "after_screens": {
+        "playing": {},
+        "result": {}
+      },
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "360-scroll-mouse",
+      "formal_control": "178bca5d9ffbdaeecf02228c0284f9f71b1c214c3a6148c2f96147c2c6e564f4",
+      "formal_candidate": "178bca5d9ffbdaeecf02228c0284f9f71b1c214c3a6148c2f96147c2c6e564f4",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 227,
+      "grade": 2,
+      "bank": {
+        "bonus": 0.1,
+        "satisfaction": 100,
+        "snacks": 17,
+        "vigor": 100
+      },
+      "credited": {
+        "bonus": 0.1,
+        "satisfaction": 3,
+        "snacks": 6,
+        "vigor": 5
+      },
+      "input": "mouse",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": false,
+      "limited": true,
+      "reward_display_before": "活力 +5\n滿意度 +3\n下一關攻擊 +10%\n零食 +6",
+      "reward_display_after": "活力 +5\n滿意度 +3\n下一關攻擊 +10%\n零食 +6",
+      "prior_overrun": [
+        {
+          "name": "@Label@77",
+          "bottom": 28.0
+        }
+      ],
+      "candidate_overrun": [],
+      "before_screens": {},
+      "after_screens": {},
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "360-scroll-pad_a",
+      "formal_control": "822f76d474150661d11f298e005fc718a777108cce78dbf84fa2097c871b93e7",
+      "formal_candidate": "822f76d474150661d11f298e005fc718a777108cce78dbf84fa2097c871b93e7",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 0,
+      "grade": 0,
+      "bank": {
+        "bonus": 0.0,
+        "satisfaction": 100,
+        "snacks": 11,
+        "vigor": 100
+      },
+      "credited": {
+        "bonus": 0.0,
+        "satisfaction": 0,
+        "snacks": 0,
+        "vigor": 0
+      },
+      "input": "pad_a",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": false,
+      "limited": true,
+      "reward_display_before": "滿意度 +0",
+      "reward_display_after": "活力與滿意度已滿",
+      "prior_overrun": [],
+      "candidate_overrun": [],
+      "before_screens": {
+        "result": {}
+      },
+      "after_screens": {
+        "result": {}
+      },
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "360-scroll-space",
+      "formal_control": "d6c535771f9129b3a56f4ef5458b8ad0a68d43a17b9b83420de70873a6a08046",
+      "formal_candidate": "d6c535771f9129b3a56f4ef5458b8ad0a68d43a17b9b83420de70873a6a08046",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 90,
+      "grade": 1,
+      "bank": {
+        "bonus": 0.05,
+        "satisfaction": 100,
+        "snacks": 14,
+        "vigor": 100
+      },
+      "credited": {
+        "bonus": 0.05,
+        "satisfaction": 0,
+        "snacks": 3,
+        "vigor": 0
+      },
+      "input": "space",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": false,
+      "limited": true,
+      "reward_display_before": "滿意度 +0\n下一關攻擊 +5%\n零食 +3",
+      "reward_display_after": "活力與滿意度已滿\n下一關攻擊 +5%\n零食 +3",
+      "prior_overrun": [
+        {
+          "name": "@Label@47",
+          "bottom": 9.0
+        }
+      ],
+      "candidate_overrun": [],
+      "before_screens": {},
+      "after_screens": {},
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "360-scroll-touch",
+      "formal_control": "e462ce88029dd5ae5b11a85a00c0f1f906e4554d419f3bd3ba39bbe5077f68da",
+      "formal_candidate": "e462ce88029dd5ae5b11a85a00c0f1f906e4554d419f3bd3ba39bbe5077f68da",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 0,
+      "grade": 0,
+      "bank": {
+        "bonus": 0.0,
+        "satisfaction": 15,
+        "snacks": 11,
+        "vigor": 30
+      },
+      "credited": {
+        "bonus": 0.0,
+        "satisfaction": 5,
+        "snacks": 0,
+        "vigor": 25
+      },
+      "input": "touch",
+      "old_return": true,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": true,
+      "limited": false,
+      "reward_display_before": "活力 +25\n滿意度 +5",
+      "reward_display_after": "活力 +25\n滿意度 +5",
+      "prior_overrun": [],
+      "candidate_overrun": [],
+      "before_screens": {},
+      "after_screens": {},
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "360-wake-enter",
+      "formal_control": "74bdcb4914fe4bae30b733f8bcbabb3dc14117c018b4e71e14bec753c3587cfa",
+      "formal_candidate": "74bdcb4914fe4bae30b733f8bcbabb3dc14117c018b4e71e14bec753c3587cfa",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 100,
+      "grade": 3,
+      "bank": {
+        "bonus": 0.15,
+        "satisfaction": 40,
+        "snacks": 21,
+        "vigor": 100
+      },
+      "credited": {
+        "bonus": 0.15,
+        "satisfaction": 30,
+        "snacks": 10,
+        "vigor": 95
+      },
+      "input": "enter",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": true,
+      "limited": false,
+      "reward_display_before": "活力 +95\n滿意度 +30\n下一關攻擊 +15%\n零食 +10",
+      "reward_display_after": "活力 +95\n滿意度 +30\n下一關攻擊 +15%\n零食 +10",
+      "prior_overrun": [
+        {
+          "name": "@Label@111",
+          "bottom": 28.0
+        }
+      ],
+      "candidate_overrun": [],
+      "before_screens": {
+        "playing": {},
+        "result": {}
+      },
+      "after_screens": {
+        "playing": {},
+        "result": {}
+      },
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "360-wake-mouse",
+      "formal_control": "1916442a7bad41e08d58bd250764aee3855fce68f518deb5ebc9d26aaa3ad42d",
+      "formal_candidate": "1916442a7bad41e08d58bd250764aee3855fce68f518deb5ebc9d26aaa3ad42d",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 100,
+      "grade": 3,
+      "bank": {
+        "bonus": 0.15,
+        "satisfaction": 100,
+        "snacks": 21,
+        "vigor": 100
+      },
+      "credited": {
+        "bonus": 0.15,
+        "satisfaction": 3,
+        "snacks": 10,
+        "vigor": 5
+      },
+      "input": "mouse",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": false,
+      "limited": true,
+      "reward_display_before": "活力 +5\n滿意度 +3\n下一關攻擊 +15%\n零食 +10",
+      "reward_display_after": "活力 +5\n滿意度 +3\n下一關攻擊 +15%\n零食 +10",
+      "prior_overrun": [
+        {
+          "name": "@Label@173",
+          "bottom": 28.0
+        }
+      ],
+      "candidate_overrun": [],
+      "before_screens": {},
+      "after_screens": {},
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "360-wake-pad_a",
+      "formal_control": "7b79cd88f289151abacafd83d6a5430756e07cabbe0d47b00e94d12a0d231b89",
+      "formal_candidate": "7b79cd88f289151abacafd83d6a5430756e07cabbe0d47b00e94d12a0d231b89",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 0,
+      "grade": 0,
+      "bank": {
+        "bonus": 0.0,
+        "satisfaction": 100,
+        "snacks": 11,
+        "vigor": 100
+      },
+      "credited": {
+        "bonus": 0.0,
+        "satisfaction": 0,
+        "snacks": 0,
+        "vigor": 0
+      },
+      "input": "pad_a",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": false,
+      "limited": true,
+      "reward_display_before": "滿意度 +0",
+      "reward_display_after": "活力與滿意度已滿",
+      "prior_overrun": [],
+      "candidate_overrun": [],
+      "before_screens": {
+        "result": {}
+      },
+      "after_screens": {
+        "result": {}
+      },
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "360-wake-space",
+      "formal_control": "d49fe6ad82ec16644c33cace230ad5f29bd094a46d4423d61c61309d29e1c342",
+      "formal_candidate": "d49fe6ad82ec16644c33cace230ad5f29bd094a46d4423d61c61309d29e1c342",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 28,
+      "grade": 0,
+      "bank": {
+        "bonus": 0.0,
+        "satisfaction": 100,
+        "snacks": 11,
+        "vigor": 100
+      },
+      "credited": {
+        "bonus": 0.0,
+        "satisfaction": 0,
+        "snacks": 0,
+        "vigor": 0
+      },
+      "input": "space",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": false,
+      "limited": true,
+      "reward_display_before": "滿意度 +0",
+      "reward_display_after": "活力與滿意度已滿",
+      "prior_overrun": [],
+      "candidate_overrun": [],
+      "before_screens": {},
+      "after_screens": {},
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "360-wake-touch",
+      "formal_control": "295790d39818eb310cbdeb7b9043fdf25daa0d7c4c6fe14ff533deba4f6d74f5",
+      "formal_candidate": "295790d39818eb310cbdeb7b9043fdf25daa0d7c4c6fe14ff533deba4f6d74f5",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 0,
+      "grade": 0,
+      "bank": {
+        "bonus": 0.0,
+        "satisfaction": 15,
+        "snacks": 11,
+        "vigor": 30
+      },
+      "credited": {
+        "bonus": 0.0,
+        "satisfaction": 5,
+        "snacks": 0,
+        "vigor": 25
+      },
+      "input": "touch",
+      "old_return": true,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": true,
+      "limited": false,
+      "reward_display_before": "活力 +25\n滿意度 +5",
+      "reward_display_after": "活力 +25\n滿意度 +5",
+      "prior_overrun": [],
+      "candidate_overrun": [],
+      "before_screens": {},
+      "after_screens": {},
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "390-fish-enter",
+      "formal_control": "a1961a5654c5dbc762801ab3b0da662323b585506a4c1b2a26af2bcde13180a0",
+      "formal_candidate": "a1961a5654c5dbc762801ab3b0da662323b585506a4c1b2a26af2bcde13180a0",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 100,
+      "grade": 3,
+      "bank": {
+        "bonus": 0.15,
+        "satisfaction": 40,
+        "snacks": 21,
+        "vigor": 100
+      },
+      "credited": {
+        "bonus": 0.15,
+        "satisfaction": 30,
+        "snacks": 10,
+        "vigor": 95
+      },
+      "input": "enter",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": true,
+      "limited": false,
+      "reward_display_before": "活力 +95\n滿意度 +30\n下一關攻擊 +15%\n零食 +10",
+      "reward_display_after": "活力 +95\n滿意度 +30\n下一關攻擊 +15%\n零食 +10",
+      "prior_overrun": [
+        {
+          "name": "@Label@219",
+          "bottom": 28.0
+        }
+      ],
+      "candidate_overrun": [],
+      "before_screens": {
+        "playing": {},
+        "result": {}
+      },
+      "after_screens": {
+        "playing": {},
+        "result": {}
+      },
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "390-fish-mouse",
+      "formal_control": "eda64a51402f2e9848312064ddc1f3f622fb177368379f42929a053d82fc75d4",
+      "formal_candidate": "eda64a51402f2e9848312064ddc1f3f622fb177368379f42929a053d82fc75d4",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 100,
+      "grade": 3,
+      "bank": {
+        "bonus": 0.15,
+        "satisfaction": 100,
+        "snacks": 21,
+        "vigor": 100
+      },
+      "credited": {
+        "bonus": 0.15,
+        "satisfaction": 3,
+        "snacks": 10,
+        "vigor": 5
+      },
+      "input": "mouse",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": false,
+      "limited": true,
+      "reward_display_before": "活力 +5\n滿意度 +3\n下一關攻擊 +15%\n零食 +10",
+      "reward_display_after": "活力 +5\n滿意度 +3\n下一關攻擊 +15%\n零食 +10",
+      "prior_overrun": [
+        {
+          "name": "@Label@275",
+          "bottom": 28.0
+        }
+      ],
+      "candidate_overrun": [],
+      "before_screens": {},
+      "after_screens": {},
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "390-fish-pad_a",
+      "formal_control": "290778318a8fa9334f871bffde830d515661e1682084f9b3b5254804196d872f",
+      "formal_candidate": "290778318a8fa9334f871bffde830d515661e1682084f9b3b5254804196d872f",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 23,
+      "grade": 0,
+      "bank": {
+        "bonus": 0.0,
+        "satisfaction": 100,
+        "snacks": 11,
+        "vigor": 100
+      },
+      "credited": {
+        "bonus": 0.0,
+        "satisfaction": 0,
+        "snacks": 0,
+        "vigor": 0
+      },
+      "input": "pad_a",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": false,
+      "limited": true,
+      "reward_display_before": "滿意度 +0",
+      "reward_display_after": "活力與滿意度已滿",
+      "prior_overrun": [],
+      "candidate_overrun": [],
+      "before_screens": {
+        "result": {}
+      },
+      "after_screens": {
+        "result": {}
+      },
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "390-fish-space",
+      "formal_control": "45d60cee01e25f22e4a9428237b37d1fa78652a6696ac033b39e6be654057eba",
+      "formal_candidate": "45d60cee01e25f22e4a9428237b37d1fa78652a6696ac033b39e6be654057eba",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 56,
+      "grade": 1,
+      "bank": {
+        "bonus": 0.05,
+        "satisfaction": 100,
+        "snacks": 14,
+        "vigor": 100
+      },
+      "credited": {
+        "bonus": 0.05,
+        "satisfaction": 0,
+        "snacks": 3,
+        "vigor": 0
+      },
+      "input": "space",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": false,
+      "limited": true,
+      "reward_display_before": "滿意度 +0\n下一關攻擊 +5%\n零食 +3",
+      "reward_display_after": "活力與滿意度已滿\n下一關攻擊 +5%\n零食 +3",
+      "prior_overrun": [
+        {
+          "name": "@Label@243",
+          "bottom": 9.0
+        }
+      ],
+      "candidate_overrun": [],
+      "before_screens": {},
+      "after_screens": {},
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "390-fish-touch",
+      "formal_control": "1fb2f61565cdbd97b77ebb8892e1d87fdf3a5abe80216389b4a31befad6ad014",
+      "formal_candidate": "1fb2f61565cdbd97b77ebb8892e1d87fdf3a5abe80216389b4a31befad6ad014",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 23,
+      "grade": 0,
+      "bank": {
+        "bonus": 0.0,
+        "satisfaction": 15,
+        "snacks": 11,
+        "vigor": 30
+      },
+      "credited": {
+        "bonus": 0.0,
+        "satisfaction": 5,
+        "snacks": 0,
+        "vigor": 25
+      },
+      "input": "touch",
+      "old_return": true,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": true,
+      "limited": false,
+      "reward_display_before": "活力 +25\n滿意度 +5",
+      "reward_display_after": "活力 +25\n滿意度 +5",
+      "prior_overrun": [],
+      "candidate_overrun": [],
+      "before_screens": {},
+      "after_screens": {},
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "390-scroll-enter",
+      "formal_control": "0330fc6e6863ddef3bb3f6c61f8eccec273a9fa5048f9a9ee1cce1729f6cc8ab",
+      "formal_candidate": "0330fc6e6863ddef3bb3f6c61f8eccec273a9fa5048f9a9ee1cce1729f6cc8ab",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 227,
+      "grade": 2,
+      "bank": {
+        "bonus": 0.1,
+        "satisfaction": 30,
+        "snacks": 17,
+        "vigor": 80
+      },
+      "credited": {
+        "bonus": 0.1,
+        "satisfaction": 20,
+        "snacks": 6,
+        "vigor": 75
+      },
+      "input": "enter",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": true,
+      "limited": false,
+      "reward_display_before": "活力 +75\n滿意度 +20\n下一關攻擊 +10%\n零食 +6",
+      "reward_display_after": "活力 +75\n滿意度 +20\n下一關攻擊 +10%\n零食 +6",
+      "prior_overrun": [
+        {
+          "name": "@Label@29",
+          "bottom": 28.0
+        }
+      ],
+      "candidate_overrun": [],
+      "before_screens": {
+        "playing": {},
+        "result": {}
+      },
+      "after_screens": {
+        "playing": {},
+        "result": {}
+      },
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "390-scroll-mouse",
+      "formal_control": "cf8063e8bb4f89d0a42bf34be3adb663c12c0446dba6f010da87e4468e8cdf21",
+      "formal_candidate": "cf8063e8bb4f89d0a42bf34be3adb663c12c0446dba6f010da87e4468e8cdf21",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 227,
+      "grade": 2,
+      "bank": {
+        "bonus": 0.1,
+        "satisfaction": 100,
+        "snacks": 17,
+        "vigor": 100
+      },
+      "credited": {
+        "bonus": 0.1,
+        "satisfaction": 3,
+        "snacks": 6,
+        "vigor": 5
+      },
+      "input": "mouse",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": false,
+      "limited": true,
+      "reward_display_before": "活力 +5\n滿意度 +3\n下一關攻擊 +10%\n零食 +6",
+      "reward_display_after": "活力 +5\n滿意度 +3\n下一關攻擊 +10%\n零食 +6",
+      "prior_overrun": [
+        {
+          "name": "@Label@77",
+          "bottom": 28.0
+        }
+      ],
+      "candidate_overrun": [],
+      "before_screens": {},
+      "after_screens": {},
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "390-scroll-pad_a",
+      "formal_control": "18cd7942c839b25d5842a189d43944d7c1b11ec5330bb7094c12775f65eee00b",
+      "formal_candidate": "18cd7942c839b25d5842a189d43944d7c1b11ec5330bb7094c12775f65eee00b",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 0,
+      "grade": 0,
+      "bank": {
+        "bonus": 0.0,
+        "satisfaction": 100,
+        "snacks": 11,
+        "vigor": 100
+      },
+      "credited": {
+        "bonus": 0.0,
+        "satisfaction": 0,
+        "snacks": 0,
+        "vigor": 0
+      },
+      "input": "pad_a",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": false,
+      "limited": true,
+      "reward_display_before": "滿意度 +0",
+      "reward_display_after": "活力與滿意度已滿",
+      "prior_overrun": [],
+      "candidate_overrun": [],
+      "before_screens": {
+        "result": {}
+      },
+      "after_screens": {
+        "result": {}
+      },
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "390-scroll-space",
+      "formal_control": "327381bc8b4853df9333b1860dbcb05e086a0b31f38de9f823eefe75ce115704",
+      "formal_candidate": "327381bc8b4853df9333b1860dbcb05e086a0b31f38de9f823eefe75ce115704",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 90,
+      "grade": 1,
+      "bank": {
+        "bonus": 0.05,
+        "satisfaction": 100,
+        "snacks": 14,
+        "vigor": 100
+      },
+      "credited": {
+        "bonus": 0.05,
+        "satisfaction": 0,
+        "snacks": 3,
+        "vigor": 0
+      },
+      "input": "space",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": false,
+      "limited": true,
+      "reward_display_before": "滿意度 +0\n下一關攻擊 +5%\n零食 +3",
+      "reward_display_after": "活力與滿意度已滿\n下一關攻擊 +5%\n零食 +3",
+      "prior_overrun": [
+        {
+          "name": "@Label@47",
+          "bottom": 9.0
+        }
+      ],
+      "candidate_overrun": [],
+      "before_screens": {},
+      "after_screens": {},
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "390-scroll-touch",
+      "formal_control": "115318ede7d823cf96aab2fdbddf77d066253e0f3e695feed6ce3d6f6a43c19a",
+      "formal_candidate": "115318ede7d823cf96aab2fdbddf77d066253e0f3e695feed6ce3d6f6a43c19a",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 0,
+      "grade": 0,
+      "bank": {
+        "bonus": 0.0,
+        "satisfaction": 15,
+        "snacks": 11,
+        "vigor": 30
+      },
+      "credited": {
+        "bonus": 0.0,
+        "satisfaction": 5,
+        "snacks": 0,
+        "vigor": 25
+      },
+      "input": "touch",
+      "old_return": true,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": true,
+      "limited": false,
+      "reward_display_before": "活力 +25\n滿意度 +5",
+      "reward_display_after": "活力 +25\n滿意度 +5",
+      "prior_overrun": [],
+      "candidate_overrun": [],
+      "before_screens": {},
+      "after_screens": {},
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "390-wake-enter",
+      "formal_control": "0672f5e6144d4f9b2300d021c165b1617caa37d9ae4db14ce4bc7f125f7cd4e0",
+      "formal_candidate": "0672f5e6144d4f9b2300d021c165b1617caa37d9ae4db14ce4bc7f125f7cd4e0",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 100,
+      "grade": 3,
+      "bank": {
+        "bonus": 0.15,
+        "satisfaction": 40,
+        "snacks": 21,
+        "vigor": 100
+      },
+      "credited": {
+        "bonus": 0.15,
+        "satisfaction": 30,
+        "snacks": 10,
+        "vigor": 95
+      },
+      "input": "enter",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": true,
+      "limited": false,
+      "reward_display_before": "活力 +95\n滿意度 +30\n下一關攻擊 +15%\n零食 +10",
+      "reward_display_after": "活力 +95\n滿意度 +30\n下一關攻擊 +15%\n零食 +10",
+      "prior_overrun": [
+        {
+          "name": "@Label@111",
+          "bottom": 28.0
+        }
+      ],
+      "candidate_overrun": [],
+      "before_screens": {
+        "playing": {},
+        "result": {}
+      },
+      "after_screens": {
+        "playing": {},
+        "result": {}
+      },
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "390-wake-mouse",
+      "formal_control": "24bd6a975b811aae9f4c6330b792c2cfba10346d2c5e4e2d1dac0243a3cdbd52",
+      "formal_candidate": "24bd6a975b811aae9f4c6330b792c2cfba10346d2c5e4e2d1dac0243a3cdbd52",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 100,
+      "grade": 3,
+      "bank": {
+        "bonus": 0.15,
+        "satisfaction": 100,
+        "snacks": 21,
+        "vigor": 100
+      },
+      "credited": {
+        "bonus": 0.15,
+        "satisfaction": 3,
+        "snacks": 10,
+        "vigor": 5
+      },
+      "input": "mouse",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": false,
+      "limited": true,
+      "reward_display_before": "活力 +5\n滿意度 +3\n下一關攻擊 +15%\n零食 +10",
+      "reward_display_after": "活力 +5\n滿意度 +3\n下一關攻擊 +15%\n零食 +10",
+      "prior_overrun": [
+        {
+          "name": "@Label@173",
+          "bottom": 28.0
+        }
+      ],
+      "candidate_overrun": [],
+      "before_screens": {},
+      "after_screens": {},
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "390-wake-pad_a",
+      "formal_control": "b25317afa20e885412806972d544e70f4a5fe4121a88184d073018796f824cc1",
+      "formal_candidate": "b25317afa20e885412806972d544e70f4a5fe4121a88184d073018796f824cc1",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 0,
+      "grade": 0,
+      "bank": {
+        "bonus": 0.0,
+        "satisfaction": 100,
+        "snacks": 11,
+        "vigor": 100
+      },
+      "credited": {
+        "bonus": 0.0,
+        "satisfaction": 0,
+        "snacks": 0,
+        "vigor": 0
+      },
+      "input": "pad_a",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": false,
+      "limited": true,
+      "reward_display_before": "滿意度 +0",
+      "reward_display_after": "活力與滿意度已滿",
+      "prior_overrun": [],
+      "candidate_overrun": [],
+      "before_screens": {
+        "result": {}
+      },
+      "after_screens": {
+        "result": {}
+      },
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "390-wake-space",
+      "formal_control": "f7f86d4ad2a984edf9e76500184aa94c5244761a14ef6ae37e98e1631a166cd4",
+      "formal_candidate": "f7f86d4ad2a984edf9e76500184aa94c5244761a14ef6ae37e98e1631a166cd4",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 28,
+      "grade": 0,
+      "bank": {
+        "bonus": 0.0,
+        "satisfaction": 100,
+        "snacks": 11,
+        "vigor": 100
+      },
+      "credited": {
+        "bonus": 0.0,
+        "satisfaction": 0,
+        "snacks": 0,
+        "vigor": 0
+      },
+      "input": "space",
+      "old_return": false,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": false,
+      "limited": true,
+      "reward_display_before": "滿意度 +0",
+      "reward_display_after": "活力與滿意度已滿",
+      "prior_overrun": [],
+      "candidate_overrun": [],
+      "before_screens": {},
+      "after_screens": {},
+      "active_screen_sha_equal": null
+    },
+    {
+      "case": "390-wake-touch",
+      "formal_control": "6e1c21e8a5d99b193aa5cff69cb9dbe63887e308e8be8cbf840301da4640ff66",
+      "formal_candidate": "6e1c21e8a5d99b193aa5cff69cb9dbe63887e308e8be8cbf840301da4640ff66",
+      "changed_formal_fields": [],
+      "playing_ticks": 900,
+      "score": 0,
+      "grade": 0,
+      "bank": {
+        "bonus": 0.0,
+        "satisfaction": 15,
+        "snacks": 11,
+        "vigor": 30
+      },
+      "credited": {
+        "bonus": 0.0,
+        "satisfaction": 5,
+        "snacks": 0,
+        "vigor": 25
+      },
+      "input": "touch",
+      "old_return": true,
+      "new_return": true,
+      "ready_after_sec": 1.6667,
+      "all_early_or_held_kept_open": true,
+      "focus_before": "",
+      "focus_after": "MinigameButton",
+      "fresh_confirm_reopened": true,
+      "limited": false,
+      "reward_display_before": "活力 +25\n滿意度 +5",
+      "reward_display_after": "活力 +25\n滿意度 +5",
+      "prior_overrun": [],
+      "candidate_overrun": [],
+      "before_screens": {},
+      "after_screens": {},
+      "active_screen_sha_equal": null
+    }
+  ],
+  "failures": [
+    "360-fish-enter same-space controls Activity/Grade",
+    "360-fish-enter same-space controls Rewards/ReturnToCamp",
+    "360-fish-mouse same-space controls Activity/Grade",
+    "360-fish-mouse same-space controls Rewards/ReturnToCamp",
+    "360-fish-pad_a same-space controls Activity/Grade",
+    "360-fish-space same-space controls Activity/Grade",
+    "360-fish-touch same-space controls Activity/Grade",
+    "360-scroll-enter same-space controls Activity/Grade",
+    "360-scroll-enter same-space controls Rewards/ReturnToCamp",
+    "360-scroll-mouse same-space controls Activity/Grade",
+    "360-scroll-mouse same-space controls Rewards/ReturnToCamp",
+    "360-scroll-pad_a same-space controls Activity/Grade",
+    "360-scroll-space same-space controls Activity/Grade",
+    "360-scroll-touch same-space controls Activity/Grade",
+    "360-wake-enter same-space controls Activity/Grade",
+    "360-wake-enter same-space controls Rewards/ReturnToCamp",
+    "360-wake-mouse same-space controls Activity/Grade",
+    "360-wake-mouse same-space controls Rewards/ReturnToCamp",
+    "360-wake-pad_a same-space controls Activity/Grade",
+    "360-wake-space same-space controls Activity/Grade",
+    "360-wake-touch same-space controls Activity/Grade",
+    "390-fish-enter same-space controls Activity/Grade",
+    "390-fish-enter same-space controls Rewards/ReturnToCamp",
+    "390-fish-mouse same-space controls Activity/Grade",
+    "390-fish-mouse same-space controls Rewards/ReturnToCamp",
+    "390-fish-pad_a same-space controls Activity/Grade",
+    "390-fish-space same-space controls Activity/Grade",
+    "390-fish-touch same-space controls Activity/Grade",
+    "390-scroll-enter same-space controls Activity/Grade",
+    "390-scroll-enter same-space controls Rewards/ReturnToCamp",
+    "390-scroll-mouse same-space controls Activity/Grade",
+    "390-scroll-mouse same-space controls Rewards/ReturnToCamp",
+    "390-scroll-pad_a same-space controls Activity/Grade",
+    "390-scroll-space same-space controls Activity/Grade",
+    "390-scroll-touch same-space controls Activity/Grade",
+    "390-wake-enter same-space controls Activity/Grade",
+    "390-wake-enter same-space controls Rewards/ReturnToCamp",
+    "390-wake-mouse same-space controls Activity/Grade",
+    "390-wake-mouse same-space controls Rewards/ReturnToCamp",
+    "390-wake-pad_a same-space controls Activity/Grade",
+    "390-wake-space same-space controls Activity/Grade",
+    "390-wake-touch same-space controls Activity/Grade"
+  ]
+}

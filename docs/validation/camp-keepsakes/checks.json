@@ -1,0 +1,228 @@
+{
+  "baseline": {
+    "repository": "QuantumPrediction/DoggyKnight",
+    "pr": 46,
+    "commit": "69fba46119b2f3cbed07c9a0611af6f1957f0ded",
+    "tree": "859c3df6a66928009b2f373ab3027af9d43f7af6",
+    "site_source": "1f018dc79303d61b5884188f2acb131a7bdfb2b3"
+  },
+  "site_v21_source": "d32c299c65d9a7ce2340890e3a85b245f6fe69ce",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "engine_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "web_release": {
+    "old_pck": "c0f468121b17eba5aea9d2501277a18885a3fd396fe7ab5a3d2af5956a338c66",
+    "new_pck": "806a93fe985a4298a9a5fe0f22f24b2ea6282f22b31d0599d299809af9ecafed",
+    "new_size": 69905492,
+    "wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+    "icu": "64e407b570a21a4b740531a14cd95f0cefc46cef3d8224fd09a0dd386fb7016a",
+    "transport_and_engine_unchanged": true,
+    "unchanged_prior_files": 131,
+    "unchanged_journal_images": 69,
+    "unique_new_bytes": 66100782,
+    "new_payload_count": 12
+  },
+  "source_sha256": {
+    "game/minigames/minigame_base.gd": "d68eb079825b6e46cb95bf302248caf870cdbe11fbaf836ef0e746c8037ece30",
+    "game/minigames/minigame_grading.gd": "cb67edca646fcf6e596fd39c4b78ce1770fd80c296f3a4c454a4af67c35c7585",
+    "game/minigames/minigame_ui.gd": "9ca3f7bdabd14b0c6659913733967d0b80021a256d8721e8a9bf1db19dbc5c36",
+    "game/minigames/scroll/scroll_minigame.gd": "9f536b007f2f5cbf9b663fbce2810ca5e2b960d16cb45ca19438cfd65d157ae2",
+    "game/minigames/wake/wake_minigame.gd": "7a7ea474a5dae6880c21cd95976024eeff76023a56143e35fd9bfcd775c17e9d",
+    "game/minigames/fish/fish_minigame.gd": "ba8e9bb92ed58ebb277d8fbd8a9e6453fef38e9ea7ec2ef9a0fa2bc027edf72b",
+    "game/minigames/scroll/scroll_config.tres": "f9b20b91838ac38467928f888c5a15c70aba7370cad9e938a9249b0782e87a5b",
+    "game/minigames/scroll/scroll_grading.tres": "47e0577d4f6ca57b29478967135b748830795226ad42d1e0f7fa23526cd0ec8a",
+    "game/minigames/wake/wake_config.tres": "e2aaf31aac57d8d49a4aa0ac00b03eedd701826ba0af186b4d845d30cf13cd15",
+    "game/minigames/wake/wake_grading.tres": "b4b5315dbfd7ed7a5f0cdc5ee054b7f84b72557624f0cd20eb1f08431b250d64",
+    "game/minigames/fish/fish_config.tres": "6ff6cfbe48d183dcac9f62fcc11473ca886f1b6c58e81aa7345d9af556bc9235",
+    "game/minigames/fish/fish_grading.tres": "b4b5315dbfd7ed7a5f0cdc5ee054b7f84b72557624f0cd20eb1f08431b250d64",
+    "game/camp/camp.gd": "69e1db5efbfd6fec8b711765c1dc08a55f2f9808b6f0efea389163f0e5768b78",
+    "game/camp/camp_config.tres": "b2881c1af5e72061318f2c6111e6259ad110a26f286690c8c6200571bac02a17",
+    "i18n/strings.csv": "a217ccb44ab5d93826520d207c05bc31d3851f01a6b31830a3e7740dc13c529f",
+    "game/minigames/camp_result_card.gd": "823ad2448977cdeed9aaa8629ffb33537cca7ab7a2a186b9d531f1b91e42e0e4",
+    "assets/illustrated/camp/pastime_keepsakes.webp": "6596d83e29ce8275ac5e894c3ad2e30d177e910e3bdb9404eb86db95efe9a3e1",
+    "game/flow/flow_main.gd": "699492854d8e7b5711a8883b4aebd7f47784ca870d30e94e77e1e4c4a21a4552",
+    "game/camp/pastime_visit.gd": "fe5afc8fbc7b04ebdcc72c57d9d29250f1a0edfaddab415f7bf470d0866995bd",
+    "game/camp/pastime_visit.tscn": "731c103488d2692097197c31ef685d425bf8b994162a26bcfede04565464698c",
+    "export/web/shell.html": "48708ca3100ed66933ae893ebb44ffa23d0eb32730244b86a1771df5dec55d23",
+    "export/web/camp/index.html": "9553743fcd1db16bca33f9b35f54aed92ea9341754ec0c2bfe914e46737545f3",
+    "export/build_web.py": "0c7847a8776d0ab99ea1970315361947943e8301d923e81955f4dd0f2f5d3928",
+    "export/verify_packed_game.gd": "92c5507b9e8655c0192e418542283c91489409874a1e7444da28e96cbe8f1339"
+  },
+  "control_source_sha256": {
+    "game/minigames/minigame_base.gd": "ffea2c7bdffc9bdebf9d7f35f642aa2b4029dd5756d3bd559853fb46d8f8b1cc",
+    "game/minigames/minigame_grading.gd": "cb67edca646fcf6e596fd39c4b78ce1770fd80c296f3a4c454a4af67c35c7585",
+    "game/minigames/minigame_ui.gd": "9ca3f7bdabd14b0c6659913733967d0b80021a256d8721e8a9bf1db19dbc5c36",
+    "game/minigames/scroll/scroll_minigame.gd": "9f536b007f2f5cbf9b663fbce2810ca5e2b960d16cb45ca19438cfd65d157ae2",
+    "game/minigames/wake/wake_minigame.gd": "7a7ea474a5dae6880c21cd95976024eeff76023a56143e35fd9bfcd775c17e9d",
+    "game/minigames/fish/fish_minigame.gd": "c16915162618f557e94469fe0523faa9d943ee4099bf55e8db008528b63ca385",
+    "game/minigames/scroll/scroll_config.tres": "f9b20b91838ac38467928f888c5a15c70aba7370cad9e938a9249b0782e87a5b",
+    "game/minigames/scroll/scroll_grading.tres": "47e0577d4f6ca57b29478967135b748830795226ad42d1e0f7fa23526cd0ec8a",
+    "game/minigames/wake/wake_config.tres": "e2aaf31aac57d8d49a4aa0ac00b03eedd701826ba0af186b4d845d30cf13cd15",
+    "game/minigames/wake/wake_grading.tres": "b4b5315dbfd7ed7a5f0cdc5ee054b7f84b72557624f0cd20eb1f08431b250d64",
+    "game/minigames/fish/fish_config.tres": "6ff6cfbe48d183dcac9f62fcc11473ca886f1b6c58e81aa7345d9af556bc9235",
+    "game/minigames/fish/fish_grading.tres": "b4b5315dbfd7ed7a5f0cdc5ee054b7f84b72557624f0cd20eb1f08431b250d64",
+    "game/camp/camp.gd": "cad1ac788dab92da57667eb1ec7a0386446874d5b456a674c16915473aab596c",
+    "game/camp/camp_config.tres": "b2881c1af5e72061318f2c6111e6259ad110a26f286690c8c6200571bac02a17",
+    "i18n/strings.csv": "bc6e926786de56c9e3cff6358f62396586aa9811cbb9bea910543c23afcf0af0"
+  },
+  "candidate_history": [
+    {
+      "stage": "rejected typography overlaps",
+      "files": {
+        "game/minigames/minigame_base.gd": "c0abe221bf55189d06e0dfc9fb98b652d524e3c880f431f2d074e25a387e8a2b",
+        "game/minigames/fish/fish_minigame.gd": "c16915162618f557e94469fe0523faa9d943ee4099bf55e8db008528b63ca385"
+      }
+    },
+    {
+      "stage": "grade/star clearance iteration",
+      "files": {
+        "game/minigames/minigame_base.gd": "c0abe221bf55189d06e0dfc9fb98b652d524e3c880f431f2d074e25a387e8a2b",
+        "game/minigames/fish/fish_minigame.gd": "c16915162618f557e94469fe0523faa9d943ee4099bf55e8db008528b63ca385",
+        "game/minigames/camp_result_card.gd": "6e4991f947692628f5a64cd8f5b901f22bf07fde9a49077ec44ff70b9daaaff1"
+      }
+    },
+    {
+      "stage": "rejected centered card",
+      "files": {
+        "game/minigames/minigame_base.gd": "c0abe221bf55189d06e0dfc9fb98b652d524e3c880f431f2d074e25a387e8a2b",
+        "game/minigames/fish/fish_minigame.gd": "c16915162618f557e94469fe0523faa9d943ee4099bf55e8db008528b63ca385",
+        "game/minigames/camp_result_card.gd": "823ad2448977cdeed9aaa8629ffb33537cca7ab7a2a186b9d531f1b91e42e0e4"
+      }
+    },
+    {
+      "stage": "rejected moving target during entrance",
+      "files": {
+        "game/minigames/minigame_base.gd": "bbd2f94549a2622c0e0f76f557397d33544767c6949f2ed7f31cc5190402d08b",
+        "game/minigames/fish/fish_minigame.gd": "ba8e9bb92ed58ebb277d8fbd8a9e6453fef38e9ea7ec2ef9a0fa2bc027edf72b",
+        "game/minigames/camp_result_card.gd": "823ad2448977cdeed9aaa8629ffb33537cca7ab7a2a186b9d531f1b91e42e0e4"
+      }
+    },
+    {
+      "stage": "stationary reveal, shipping",
+      "files": {
+        "game/minigames/minigame_base.gd": "d68eb079825b6e46cb95bf302248caf870cdbe11fbaf836ef0e746c8037ece30",
+        "game/minigames/fish/fish_minigame.gd": "ba8e9bb92ed58ebb277d8fbd8a9e6453fef38e9ea7ec2ef9a0fa2bc027edf72b",
+        "game/minigames/camp_result_card.gd": "823ad2448977cdeed9aaa8629ffb33537cca7ab7a2a186b9d531f1b91e42e0e4"
+      }
+    }
+  ],
+  "frames": {
+    "scroll-before.webp": {
+      "source_png_sha256": "92180442e6a949f7ffa5bde1adcbbdcb2b9e5565e478bb95ed90764c00d3d3a5",
+      "webp_sha256": "55eab5de3249f97108e5600a641082aaddc5e9596a7c20d69126a7f7b6af4653",
+      "pixel_identical": true
+    },
+    "scroll.webp": {
+      "source_png_sha256": "4db94759fde3f1c0108cc490944e50cc87912338901688a86111323376598a8a",
+      "webp_sha256": "9056749e2378f5398dd903ae487d7e833edf8f7015305e0375bdbe89ba686133",
+      "pixel_identical": true
+    },
+    "wake-before.webp": {
+      "source_png_sha256": "c4bc6a7122cc56bd767a9dec19768cfeff005b5a4ecf235e6b3fc29adf90f3f6",
+      "webp_sha256": "4bdf0ff34cb317f367b874f51dc9f34ec4c12f96620ca07182914fe9fcd30e21",
+      "pixel_identical": true
+    },
+    "wake.webp": {
+      "source_png_sha256": "c841abf0b2c83ba22575972a6b64c6ffa543c481b3e2f95f0fe58d59b72f55ff",
+      "webp_sha256": "5a9decbf5cc1e7ed70d7cba130bae9a624f72a2137dade4bd1e2bedea994adc1",
+      "pixel_identical": true
+    },
+    "fish-before.webp": {
+      "source_png_sha256": "39e5ceca438ae0d48f0dc00b7f9200d8c82dec07dd72a5093584f4351ab3a5f2",
+      "webp_sha256": "34c8f01e907d9c46cfd5eb1ddeb756b7de6ceaa3a555bbe40567fab59c33f673",
+      "pixel_identical": true
+    },
+    "fish.webp": {
+      "source_png_sha256": "e8a9632fb61bf689bd405fcd5f7a020ff1d539b34b1200640dd403925ed18b6a",
+      "webp_sha256": "2d39d778ba013ac18c21ab543fab5dd7e29676610bda0ff808d7c73a7ef870a4",
+      "pixel_identical": true
+    }
+  },
+  "all_native_png_sha256": {
+    "v20": {
+      "360-fish-enter-playing.png": "b0ac03fd06feabd9c3125581dd4e09c56fda107a4c40a9ab2da33459467c3729",
+      "360-fish-enter-result.png": "39e5ceca438ae0d48f0dc00b7f9200d8c82dec07dd72a5093584f4351ab3a5f2",
+      "360-fish-pad_a-result.png": "ec1d41f89e617f8634f7fc16ea8afad4c4c22d5602f5f2f7409f9d165d2a42df",
+      "360-scroll-enter-playing.png": "664092fa2d6c5783d95c13f9bde4af093a17af24f79ef46b736a0c7b3ef738b2",
+      "360-scroll-enter-result.png": "92180442e6a949f7ffa5bde1adcbbdcb2b9e5565e478bb95ed90764c00d3d3a5",
+      "360-scroll-pad_a-result.png": "bc58b064388b51e59a78269617309b75aba7ba2d36a2e8df7c1d724e5bc580e1",
+      "360-wake-enter-playing.png": "0c11175674e023000e18e95b5e164a2b48a9c2ed109ec83712aa3339d3012c06",
+      "360-wake-enter-result.png": "c4bc6a7122cc56bd767a9dec19768cfeff005b5a4ecf235e6b3fc29adf90f3f6",
+      "360-wake-pad_a-result.png": "6aa5f9154e90925efbbb3db344b9289ae101721cb29467469ba255f5b4ef8a52",
+      "390-fish-enter-playing.png": "9f5018c4a134a842f8a21fcee73416b1189476ae95475c99d6e6b3b3b7396288",
+      "390-fish-enter-result.png": "b698074d4c15b3969df87a2390c6a6523566b8ba606cf2db8bf6ea385849edc8",
+      "390-fish-pad_a-result.png": "523b167079c059ce3f39e3f7c3c7ef190744c8a1a3189a42582f157e92ef91eb",
+      "390-scroll-enter-playing.png": "884ce662d3118304ce5a1307f9c89b6ed5b1b996e8d3ce63d7a832b29fc42994",
+      "390-scroll-enter-result.png": "19eabf7225c475a3784cc5c551e70d4aeedbd6f266e31ba50bb39a2872b177fe",
+      "390-scroll-pad_a-result.png": "e32a329f7c2dc65df5c12b2d7eb369b5ce92743a8ff264d8cc4656505a198c96",
+      "390-wake-enter-playing.png": "93a5b2ef93dcedb95f6fd99b12340d162f221edb003e31c61505f962d0bf206a",
+      "390-wake-enter-result.png": "de59cc02a32cf9cc42739a15e67f4379e0a3c57ca387d2a8a4dc410517fdf726",
+      "390-wake-pad_a-result.png": "6913463f11be23be8f35c34066e289a944791b6082fb84b4b3ee3d5b372a4cea"
+    },
+    "v21": {
+      "360-fish-enter-playing.png": "b0ac03fd06feabd9c3125581dd4e09c56fda107a4c40a9ab2da33459467c3729",
+      "360-fish-enter-result.png": "e8a9632fb61bf689bd405fcd5f7a020ff1d539b34b1200640dd403925ed18b6a",
+      "360-fish-pad_a-result.png": "f2039e9faee218ba0e158834ffd5c90e77614bed5b1d3999ecb86718bbd18341",
+      "360-scroll-enter-playing.png": "664092fa2d6c5783d95c13f9bde4af093a17af24f79ef46b736a0c7b3ef738b2",
+      "360-scroll-enter-result.png": "4db94759fde3f1c0108cc490944e50cc87912338901688a86111323376598a8a",
+      "360-scroll-pad_a-result.png": "736f402c58df9874e5bbbedff9b6a7cfbabdad0fee41b262b0ba6c6063c82531",
+      "360-wake-enter-playing.png": "0c11175674e023000e18e95b5e164a2b48a9c2ed109ec83712aa3339d3012c06",
+      "360-wake-enter-result.png": "c841abf0b2c83ba22575972a6b64c6ffa543c481b3e2f95f0fe58d59b72f55ff",
+      "360-wake-pad_a-result.png": "ca6d8aad7b3f53a5e5cfe682b2ab9a9fceae4909d4a6973591def1ef9ed4575d",
+      "390-fish-enter-playing.png": "9f5018c4a134a842f8a21fcee73416b1189476ae95475c99d6e6b3b3b7396288",
+      "390-fish-enter-result.png": "5c9803bdae23d064cf27c2ca07bfbd34029b564781fcbaf1d7c2f240479a4817",
+      "390-fish-pad_a-result.png": "2b1fd9aac334f7b0fc69bcdc630d51db4b420cb8c62d68859fc0043a65f7fd88",
+      "390-scroll-enter-playing.png": "884ce662d3118304ce5a1307f9c89b6ed5b1b996e8d3ce63d7a832b29fc42994",
+      "390-scroll-enter-result.png": "8b1d4077a30befa0479e99d5b8020ad7804f6da0b2c1feba7b0aa3db38c6267c",
+      "390-scroll-pad_a-result.png": "5fc38d9159b93d23e0b14876535298ca5e6f4107af91c95976a672a04af19a6c",
+      "390-wake-enter-playing.png": "93a5b2ef93dcedb95f6fd99b12340d162f221edb003e31c61505f962d0bf206a",
+      "390-wake-enter-result.png": "4def887262f00a6e68bfb3b9f2bb903408457cd0c86cf4c5d80d5024d7af4835",
+      "390-wake-pad_a-result.png": "a4c46a9943310aec300b555d350509b70f10ad39d4f7566e20b6081178b732ec"
+    }
+  },
+  "first_frame_rows_sha256": {
+    "360-wake-motion.json": "bda2f4f2f795100369a978d796276ed8ecc37da65376ca9b0ce4118fa3c9ee3d",
+    "390-fish-motion.json": "ad2fd19f818e8f85dbeb6cae28d932702ed5ada6663e8b5a9d2c602430c69592",
+    "390-wake-motion.json": "4eccb66118bda2ba89a57b42a86b8e2db4ae5397db4c4959938ba7912f6e75d8",
+    "360-fish-motion.json": "7b8a06db72ff2c65203833052bff443c3a8efb1b69fcb80cb6a01d913317703a",
+    "390-scroll-motion.json": "720f82258c3b885d0a9871d83ac73df1e4270c60a6ce252d9a8c67018e099348",
+    "360-scroll-motion.json": "98600bb723e684ab4bfc2f2c014ea6520e8278129b6cee5ce5ac3ad14542c8e1"
+  },
+  "blank_visit_created_no_adventure_save": true,
+  "existing_save_byte_identical": {
+    "save.json": "31c0b0edbcaad8ca69b775e4e97ce6687ae81c9c5b131fb2aa52b858caf0cfcd",
+    "save.json.bak": "649a17376e3d395e37b60cab86b64c23795930dbe8e843ffdc0dcacbe2f9eb38",
+    "save.json.tmp": "2863eb645f852ef60560cea0268b4f0e228d3d5f5d96d92c5ae0071397c8c28a"
+  },
+  "tests": {
+    "godot": [
+      1079,
+      1079
+    ],
+    "web": [
+      17,
+      17
+    ],
+    "prior_center_and_slide_regressions": [
+      {
+        "result": "1078/1079",
+        "failure": "test_victory_card_stays_above_the_bowl_while_goldie_jumps",
+        "log_sha256": "967d26c163f82a2b596c013e634f1d0935ace7391bd83c9f2e64c0c2ec4b6cf0"
+      },
+      {
+        "result": "1078/1079",
+        "failure": "test_victory_card_stays_above_the_bowl_while_goldie_jumps",
+        "log_sha256": "3ed37eee63b50eae4f8a7c3369f035a0117b2500ccfc90b36a641aa02b80ed6e"
+      }
+    ],
+    "final_godot_log_sha256": "8767926331d7800bbc23d5a63a5984a1f45d92a70d2293856dfeb9bd39f25a01",
+    "web_log_sha256": "7326ba2235a08f920ac57fa20fbb757d2982fea00ed2d88b4bde62c2f380675d",
+    "exit_messages": [
+      "WARNING: 3 RIDs of type \"CanvasItem\" were leaked.",
+      "WARNING: 27 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+      "ERROR: 21 resources still in use at exit (run with --verbose for details).",
+      "ERROR: 1 RID allocations of type 'P11GodotBody2D' were leaked at exit.",
+      "ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit."
+    ]
+  },
+  "target_players": 0
+}

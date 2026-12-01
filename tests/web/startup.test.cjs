@@ -89,6 +89,17 @@ test('an exit during startup cancels a scheduled reload and keeps its status', a
   assert.match(page.controls.status.textContent, /遊戲中斷/);
 });
 
+test('each camp game starts an isolated visit with a fixed activity argument', async () => {
+  for (const game of ['scroll', 'wake', 'fish', 'unknown', 'constructor']) {
+    const route = '?visit=pastime&game=' + game;
+    const chosen = ['scroll', 'wake', 'fish'].includes(game) ? game : 'scroll';
+    assert.deepEqual((await visit({ search: route })).args, ['res://game/camp/pastime_visit.tscn', '--', chosen]);
+  }
+  const unsupported = await visit({ search: '?visit=pastime&game=fish', missing: ['WebGL 2'] });
+  unsupported.controls.retry.onclick();
+  assert.equal(unsupported.destination, 'camp/#pastimes');
+});
+
 test('the fixed camp visit returns to the ordinary adventure on a clean exit', async () => {
   const camp = await visit({ search: '?visit=camp' });
   assert.deepEqual(camp.args, ['res://game/camp/fireside_visit.tscn']);
