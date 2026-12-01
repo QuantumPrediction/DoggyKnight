@@ -789,11 +789,12 @@ func _on_minigame_closed() -> void:
 	_minigame.queue_free()
 	_minigame = null
 	_set_camp_visible(true)
+	_minigame_button.grab_focus(true)
 	_refresh_stats()
 	_layout()
 	_fade_in()
 	_intro = 0.0
-	# 獎勵回到營地時才「入帳」:條慢慢長、冒閃光和數字。
+	# 獎勵已在玩法結束時入帳，此處只呈現實際變化。
 	var sparkle: PackedScene = load(SPARKLE_PATH) if ResourceLoader.exists(SPARKLE_PATH) else null
 	if int(rewards.get("vigor", 0)) > 0:
 		_bar_pulse["vigor"] = 1.0

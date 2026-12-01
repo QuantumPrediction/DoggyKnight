@@ -22,16 +22,30 @@ figcaption{color:#dbcaa5;margin-top:.35rem;font-size:.91rem}
 .more figure,details figure{max-width:18rem}details{margin-top:1rem}
 summary{color:#edcc8c;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
 a:focus-visible,summary:focus-visible{outline:3px solid #fce09a;outline-offset:3px}
+nav{display:flex;gap:1.5rem;flex-wrap:wrap}
+#pastimes{border-top:1px solid #786c50;margin:2rem 0;padding-top:1.2rem}
+#pastimes h2,#pastimes h3{font-family:"Songti TC","Noto Serif TC",serif;color:#ffdda2}
+#pastimes h2{margin:0;font-size:2rem}#pastimes h3{margin:.1rem 0;font-size:1.25rem}
+.pastimes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1.4rem}
+.pastimes figure{max-width:20rem}.pastimes p{margin:.25rem 0 .6rem}.pastimes .cta{margin-top:.3rem}
 @media(max-width:640px){article{grid-template-columns:1fr;margin-top:.4rem}article figure{width:min(100%,22rem);justify-self:center}h1{font-size:2.6rem}}
 </style>
 </head>
 <body><main>
-<nav aria-label="遊戲"><a href="../">← 黃金騎士</a></nav>
+<nav aria-label="遊戲"><a href="../">← 黃金騎士</a><a href="#pastimes">營地小遊戲</a></nav>
 <article><div><h1>營火同伴</h1>
 <p>崔斯坦抱著豎琴，貝德維爾守在火旁。到第四章的營地，挑一位同伴坐坐，聽聽他會怎樣回應。</p>
 <a class="cta" href="../?visit=camp">走到營火旁</a>
 <p><small>這趟短訪獨立於你的冒險存檔。選肖像或用方向鍵及 Enter 拜訪，按「返回」離開。</small></p></div>
 <figure><a href="company.webp"><img src="company.webp" width="360" height="640" alt="第四章營地，梅林、貝德維爾與崔斯坦的三幅可選肖像"></a><figcaption>第四章・沉沒之國</figcaption></figure></article>
+<section id="pastimes" aria-labelledby="pastime-title">
+<h2 id="pastime-title">營地小遊戲</h2>
+<p>趁營火還旺，挑一樣玩十五秒。用滑鼠或觸控操作，結算後可按「返回營地」、Enter、空白鍵或手把 A。這趟短訪使用獨立進度。</p>
+<div class="pastimes">
+<figure><a href="scroll.webp"><img loading="lazy" src="scroll.webp" width="360" height="640" alt="王室卷軸結算，紅蠟封印旁是評價與亮起的星星"></a><figcaption><h3>王室卷軸</h3><p>向下拉開卷軸，碰到墨漬就鬆手。</p><a class="cta" href="../?visit=pastime&amp;game=scroll">試拉卷軸</a></figcaption></figure>
+<figure><a href="wake.webp"><img loading="lazy" src="wake.webp" width="360" height="640" alt="叫醒騎士結算，插著藍羽的頭盔與鈴鐺"></a><figcaption><h3>叫醒騎士</h3><p>跟著節拍點按，喚醒打瞌睡的騎士。</p><a class="cta" href="../?visit=pastime&amp;game=wake">試敲節拍</a></figcaption></figure>
+<figure><a href="fish.webp"><img loading="lazy" src="fish.webp" width="360" height="640" alt="跳跳魚結算，金魚躍出青瓷碗，卡上列出獎勵"></a><figcaption><h3>跳跳魚</h3><p>左右移動，接住從水面躍起的魚。</p><a class="cta" href="../?visit=pastime&amp;game=fish">試接跳跳魚</a></figcaption></figure>
+</div></section>
 <div class="more">
 <figure><a href="tristan.webp"><img loading="lazy" src="tristan.webp" width="360" height="640" alt="崔斯坦彈起豎琴，肖像旁顯示他寫給狗狗的歌名"></a><figcaption>崔斯坦談起為今晚寫的歌。</figcaption></figure>
 <figure><a href="merlin.webp"><img loading="lazy" src="merlin.webp" width="360" height="640" alt="初次營火只有梅林，玩家可向他請教"></a><figcaption>第一章・最早陪你坐下的是梅林。</figcaption></figure>

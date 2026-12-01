@@ -158,7 +158,7 @@ chapter_story_path_format = "res://data/story/c%d_camp%d.tres"
 bulldog_from_chapter = 2
 minigame_rotation_from_chapter = 2
 minigame_rotation = Array[PackedScene]([ExtResource("2_minigame"), ExtResource("11_wake"), ExtResource("17_fish")])
-minigame_rotation_keys = PackedStringArray("UI_CAMP_MINIGAME", "UI_CAMP_MINIGAME_WAKE", "UI_CAMP_MINIGAME_FISH")
+minigame_rotation_keys = Array[StringName]([&"UI_CAMP_MINIGAME", &"UI_CAMP_MINIGAME_WAKE", &"UI_CAMP_MINIGAME_FISH"])
 minigame_rotation_counts = Dictionary[int, int]({
 2: 2,
 4: 3

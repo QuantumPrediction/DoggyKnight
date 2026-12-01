@@ -273,7 +273,8 @@ func _ready() -> void:
 		_equipment_rng.seed = rng_seed + 4
 	else:
 		_equipment_rng.randomize()
-	save_store = SaveStore.new(save_path)
+	if save_store == null:
+		save_store = SaveStore.new(save_path)
 	_load_save()
 
 	EventBus.equipment_requested.connect(_open_equipment)

@@ -7,6 +7,54 @@ func _initialize() -> void:
 	_check.call_deferred()
 
 
+func _check_pastimes() -> bool:
+	var visit := load("res://game/camp/pastime_visit.tscn") as PackedScene
+	var keepsakes := load("res://assets/illustrated/camp/pastime_keepsakes.webp") as Texture2D
+	var config: Resource = load("res://game/camp/camp_config.tres")
+	var captions := PackedStringArray(["UI_CAMP_MINIGAME", "UI_CAMP_MINIGAME_WAKE", "UI_CAMP_MINIGAME_FISH"])
+	if visit == null or keepsakes == null or keepsakes.get_size() != Vector2(768, 256) or config == null:
+		return false
+	if PackedStringArray(config.minigame_rotation_keys) != captions:
+		return false
+	var file := "user://save.json"
+	var before := FileAccess.get_sha256(file) if FileAccess.file_exists(file) else ""
+	for id: String in ["scroll", "wake", "fish"]:
+		var scene := visit.instantiate()
+		scene.set("activity", id)
+		root.add_child(scene)
+		await process_frame
+		var flow = scene.get_node("Main")
+		var camp = flow.get_camp()
+		var game = camp.get_minigame() if camp != null else null
+		if game == null or game.config.minigame_id != StringName(id):
+			scene.free()
+			return false
+		game.step(game.config.countdown_sec + 0.01)
+		game.step(game.config.duration_sec + 0.01)
+		game.step(game.config.results_delay_sec + 0.01)
+		game.step(game.config.results_min_sec + 0.01)
+		var back := game.find_child("ReturnToCamp", true, false) as Button
+		var entry := camp.find_child("MinigameButton", true, false) as Button
+		var stamp := game.find_child("Keepsake", true, false) as TextureRect
+		var title := game.find_child("Activity", true, false) as Label
+		var expected: String = {"scroll": "王室卷軸", "wake": "叫醒騎士", "fish": "跳跳魚"}[id]
+		if back == null or title == null or stamp == null or back.text != "返回營地" or back.disabled or title.text != expected or stamp.texture.atlas != keepsakes:
+			scene.free()
+			return false
+		back.pressed.emit()
+		var menu_text: String = {"scroll": "拉扯王室卷軸", "wake": "叫醒打瞌睡的騎士", "fish": "接住跳跳魚"}[id]
+		if entry == null or entry.text != menu_text or camp.get_minigame() != null or not flow.save_now() or not flow.save_store.read().camp_pending:
+			scene.free()
+			return false
+		scene.free()
+		await process_frame
+	var after := FileAccess.get_sha256(file) if FileAccess.file_exists(file) else ""
+	if before != after:
+		return false
+	print("PASTIMES_OK 3 packed activities, artwork, captions, return and isolated camp saves")
+	return true
+
+
 func _check() -> void:
 	var source := ConfigFile.new()
 	var settings_path: String = get_script().resource_path.get_base_dir().get_base_dir().path_join("project.godot")
@@ -150,6 +198,10 @@ func _check() -> void:
 		quit(1)
 		return
 	visit_scene.free()
+	if not await _check_pastimes():
+		push_error("Packed camp games, localized results or isolated save failed")
+		quit(1)
+		return
 	if not _check_journal():
 		push_error("The packed chapter journal differs from the campaign")
 		quit(1)

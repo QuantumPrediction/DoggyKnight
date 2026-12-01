@@ -108,11 +108,15 @@
         starting = false;
         return;
       }
+      const query = new URLSearchParams(location.search);
+      const game = query.get('game');
+      const pastime = ['scroll', 'wake', 'fish'].includes(game) ? game : 'scroll';
       const visits = new Map([
         ['camp', { scene: 'res://game/camp/fireside_visit.tscn', end: '營火探訪已結束。', action: '看營地實拍', gallery: 'camp/' }],
+        ['pastime', { scene: 'res://game/camp/pastime_visit.tscn', args: ['--', pastime], end: '營地小遊戲已結束。', action: '看營地遊戲實拍', gallery: 'camp/#pastimes' }],
         ['journal', { scene: 'res://ui/illustrated/chapter_journal.tscn', end: '已收起旅途圖鑑。', action: '翻閱六章圖鑑', gallery: 'chapters/' }]
       ]);
-      const visit = visits.get(new URLSearchParams(location.search).get('visit'));
+      const visit = visits.get(query.get('visit'));
       const missing = Engine.getMissingFeatures({ threads: false });
       if (missing.length) {
         starting = false;
@@ -130,7 +134,7 @@
       await engine.startGame({
         canvas,
         locale: 'zh_TW',
-        args: visit ? [visit.scene] : [],
+        args: visit ? [visit.scene, ...(visit.args || [])] : [],
         onProgress(loaded, total) {
           if (total > 0) {
             progress.value = loaded / total;

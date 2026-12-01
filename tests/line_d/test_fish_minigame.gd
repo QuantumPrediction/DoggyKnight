@@ -67,6 +67,21 @@ func _good_items() -> Array[Dictionary]:
 	return _game.items.filter(func(it: Dictionary) -> bool: return int(it["kind"]) != FishMinigame.Kind.BOOT)
 
 
+func test_victory_card_stays_above_the_bowl_while_goldie_jumps() -> void:
+	_start_playing()
+	_bot_play()
+	_game.step(_game.config.results_delay_sec + 0.01)
+	var panel := _game._results_panel_rect()
+	var card := _game.find_child("ResultsBox", true, false) as CampResultCard
+	assert_true(SafeArea.get_safe_rect().encloses(panel))
+	assert_true(_game.grade >= 2)
+	assert_eq(card.get_rect(), panel, "the real card is in place on the first result frame")
+	for i in 60:
+		_game.step(FRAME)
+		assert_eq(card.get_rect(), panel)
+		assert_true(panel.end.y < _game.bowl_center().y)
+
+
 func _rng(seed: int) -> RandomNumberGenerator:
 	var r := RandomNumberGenerator.new()
 	r.seed = seed

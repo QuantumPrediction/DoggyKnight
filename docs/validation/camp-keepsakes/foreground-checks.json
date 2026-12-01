@@ -1,0 +1,83 @@
+{
+  "checks": [
+    {
+      "gate": "six matched high-score results",
+      "observed": 6,
+      "threshold": 6,
+      "pass": true
+    },
+    {
+      "gate": "360 scroll merlin card area <= v20",
+      "observed": 0.0,
+      "threshold": 0.0,
+      "pass": true
+    },
+    {
+      "gate": "360 scroll goldie card area <= v20",
+      "observed": 0.0635,
+      "threshold": 0.0635,
+      "pass": true
+    },
+    {
+      "gate": "360 scroll speech and tail clear",
+      "observed": 59.0,
+      "threshold": "> 0 logical px",
+      "pass": true
+    },
+    {
+      "gate": "360 wake does not newly cover any knight head anchor",
+      "observed": 3,
+      "threshold": 3,
+      "pass": true
+    },
+    {
+      "gate": "360 fish dog entirely clear of the plaque",
+      "observed": 0.0,
+      "threshold": 0.0,
+      "pass": true
+    },
+    {
+      "gate": "360 fish bowl center clear of the plaque",
+      "observed": false,
+      "threshold": false,
+      "pass": true
+    },
+    {
+      "gate": "390 scroll merlin card area <= v20",
+      "observed": 0.0,
+      "threshold": 0.0,
+      "pass": true
+    },
+    {
+      "gate": "390 scroll goldie card area <= v20",
+      "observed": 0.0635,
+      "threshold": 0.0635,
+      "pass": true
+    },
+    {
+      "gate": "390 scroll speech and tail clear",
+      "observed": 59.0,
+      "threshold": "> 0 logical px",
+      "pass": true
+    },
+    {
+      "gate": "390 wake does not newly cover any knight head anchor",
+      "observed": 3,
+      "threshold": 3,
+      "pass": true
+    },
+    {
+      "gate": "390 fish dog entirely clear of the plaque",
+      "observed": 0.0,
+      "threshold": 0.0,
+      "pass": true
+    },
+    {
+      "gate": "390 fish bowl center clear of the plaque",
+      "observed": false,
+      "threshold": false,
+      "pass": true
+    }
+  ],
+  "failures": []
+}

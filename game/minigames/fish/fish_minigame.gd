@@ -304,6 +304,15 @@ func catch_y() -> float:
 	return _goldie_y + _cfg.bowl_offset.y
 
 
+func _results_panel_rect() -> Rect2:
+	var panel := super._results_panel_rect()
+	# Allow for the victory hop, the fish tails and the paper shadow. Use the
+	# resting catch height so the return button stays still while Goldie jumps.
+	panel.position.y = maxf(SafeArea.get_safe_rect().position.y + 4.0,
+			minf(panel.position.y, floorf(catch_y() - 12.0 - panel.size.y)))
+	return panel
+
+
 ## 可以拖曳的範圍。
 func touch_zone() -> Rect2:
 	return _zone
