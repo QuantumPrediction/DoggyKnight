@@ -1,0 +1,158 @@
+{
+  "commit": "d40b71cc55f90d820859328180298cbfe047c2e1",
+  "view": "Godot 4.7.2 headless, 360×640 window, logical 180×320",
+  "seed": 461,
+  "repetitions": 2,
+  "raw_sha256": "039d2830f1cb914885fb16ed95035a836084e94c2315aa651249656a39c467ba",
+  "probe_sha256": "d36072e6878553af121e5b8c8e0a1ec4904f1f4ee12a3b18d8e0bdfae06e51d7",
+  "camp_cases": [
+    {
+      "id": "scroll",
+      "capped": true,
+      "opened_by": "enter",
+      "result_buttons": 0,
+      "gate_s": 1.4,
+      "tested_s": 1.567,
+      "accepted": [
+        "touch"
+      ],
+      "ignored": [
+        "enter",
+        "space",
+        "pad_a"
+      ],
+      "focus_on_return_and_after_down_up_tab": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "paid_once_and_unchanged_at_close": true,
+      "reward_text": "滿意度 +0"
+    },
+    {
+      "id": "wake",
+      "capped": true,
+      "opened_by": "pad_a",
+      "result_buttons": 0,
+      "gate_s": 1.4,
+      "tested_s": 1.567,
+      "accepted": [
+        "touch"
+      ],
+      "ignored": [
+        "enter",
+        "space",
+        "pad_a"
+      ],
+      "focus_on_return_and_after_down_up_tab": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "paid_once_and_unchanged_at_close": true,
+      "reward_text": "滿意度 +0"
+    },
+    {
+      "id": "fish",
+      "capped": true,
+      "opened_by": "space",
+      "result_buttons": 0,
+      "gate_s": 1.4,
+      "tested_s": 1.567,
+      "accepted": [
+        "touch"
+      ],
+      "ignored": [
+        "enter",
+        "space",
+        "pad_a"
+      ],
+      "focus_on_return_and_after_down_up_tab": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "paid_once_and_unchanged_at_close": true,
+      "reward_text": "滿意度 +0"
+    },
+    {
+      "id": "scroll",
+      "capped": false,
+      "opened_by": "enter",
+      "result_buttons": 0,
+      "gate_s": 1.4,
+      "tested_s": 1.567,
+      "accepted": [
+        "touch"
+      ],
+      "ignored": [
+        "enter",
+        "space",
+        "pad_a"
+      ],
+      "focus_on_return_and_after_down_up_tab": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "paid_once_and_unchanged_at_close": true,
+      "reward_text": "活力 +25\n滿意度 +5"
+    }
+  ],
+  "pause": {
+    "haptics": {
+      "labels": [
+        "震動:開",
+        "震動:關",
+        "震動:開"
+      ],
+      "flags": [
+        true,
+        false,
+        true
+      ],
+      "unchanged_icon": true
+    },
+    "music": {
+      "labels": [
+        "音樂:開",
+        "音樂:關",
+        "音樂:開"
+      ],
+      "flags": [
+        true,
+        false,
+        true
+      ],
+      "unchanged_icon": true
+    },
+    "sound": {
+      "labels": [
+        "音效:開",
+        "音效:關",
+        "音效:開"
+      ],
+      "flags": [
+        true,
+        false,
+        true
+      ],
+      "unchanged_icon": true
+    }
+  },
+  "exit_warnings": [
+    [
+      "WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+      "ERROR: 3 resources still in use at exit (run with --verbose for details)."
+    ],
+    [
+      "WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+      "ERROR: 4 resources still in use at exit (run with --verbose for details)."
+    ]
+  ],
+  "retest": "bash run.sh ../control /absolute/new-output"
+}

@@ -1,4 +1,12 @@
-# 整合進度　六章旅途圖鑑
+# 整合進度　塔頂施法提示
+
+2026-12-01 香港。`codex/morgana-spell-signs` 接續[草稿 #45](https://github.com/QuantumPrediction/DoggyKnight/pull/45) 的 `d40b71cc55f90d820859328180298cbfe047c2e1`。正式 3-6 摩根娜的「鏡像・一擊打散」「月光・避開扇面」跟隨實際決定的下一招，圖章和文字排在頭目名稱旁。逐階情況下兩者都較招式專屬地面圖形早 72 個物理幀。黑騎士仍有自己的轉階橫幅，摩根娜入場的共用提示仍可能短暫遮住角色。[觀看兩段正式實錄](https://doggy-knight-playtest.quantumprediction.chatgpt.site/chapters/?chapter=3&room=6#spells)
+
+兩種尺寸、八組實戰配對共 2,910 幀，出貨資料的座標、招式、預警與傷害一致。保留最初中文字框超高、選牌介面誤留在戰場前的失敗樣本，已修正並重錄。全套遊戲 1,076/1,076、專項 4/4、網頁 16/16，離場資源警告仍在。下輪先改三種營地小遊戲無法用鍵盤或模擬手把離開結算，以及返回後失焦。目標玩家 0 人；實體手機、手把、Windows、聆聽、長局和市場待測，暫評 6–6.5/10。[對照、指紋及重跑方式](../validation/morgana-spells/README.md)
+
+[草稿 #46](https://github.com/QuantumPrediction/DoggyKnight/pull/46) 的實作提交為 `338b8611424e20bf7994333195962a5a5eaed0bd`，tree `b306537c01bc7ac6426cfc684037d864d38079b1`。公開試玩 v20 的網站來源為 `1f018dc79303d61b5884188f2acb131a7bdfb2b3`。兩段 360×640 實錄均在正式網站播放，引擎編譯與六章資料校驗通過。此 Chromium 缺少 WebGL 2，替代按鈕已實際開到第一關圖鑑。
+
+## 上輪　六章旅途圖鑑
 
 2026-12-01 香港。從[草稿 #44](https://github.com/QuantumPrediction/DoggyKnight/pull/44) 的 `5bfc23adcd7de1d8e23b8bd124c62e4de2eca786` 接續。六章三十六關共用正式章名、關名和一般首波名冊。六枚原創章徽、六個可點地景縮圖及整幅直向插畫已接到玩家可開啟的圖鑑。瀏覽鎖定章保留出征及存檔狀態，按系統返回會先收起圖鑑。
 

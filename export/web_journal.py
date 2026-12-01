@@ -1,5 +1,6 @@
 """Build the lightweight picture book from verified production room names and atlas regions."""
 import json
+import shutil
 from pathlib import Path
 from PIL import Image
 
@@ -51,3 +52,7 @@ def build_journal(site, index_path):
         image.close()
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     (target / "index.html").write_text(TEMPLATE.read_text().replace("__PACKED_CHAPTERS__", payload))
+    shutil.copy2(TEMPLATE.with_name("spell-replay.js"), target)
+    for spell in ("mirrors", "moon"):
+        for ext in (".mp4", ".webp"):
+            shutil.copy2(TEMPLATE.with_name(spell + ext), target)

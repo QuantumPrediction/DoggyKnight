@@ -667,18 +667,20 @@ func _on_boss_phase_changed(phase: int) -> void:
 	if not _boss_banner_shown:
 		_boss_banner_shown = true
 		queue_banner(tr("UI_BOSS"), BOSS_BANNER_HOLD, true)
-	elif phase >= 2:
+	elif phase >= 2 and boss_bar.boss_id != &"morgana":
 		var angry := tr("UI_BOSS_ANGRY") if boss_bar.boss_id == &"black_knight" \
 				else tr("UI_BOSS_ANGRY_NAMED") % boss_bar.name_label.text
 		queue_banner(angry, BOSS_BANNER_HOLD, true)
 
 
 func _on_level_completed(_level_id: StringName) -> void:
+	boss_bar.spell_sign.suspend(true)
 	boss_tactic.hide()
 	celebrate()
 
 
 func _on_level_failed(_level_id: StringName) -> void:
+	boss_bar.spell_sign.suspend(true)
 	boss_tactic.hide()
 	combo.set_count(0)
 	_banner_queue.clear()
@@ -800,6 +802,9 @@ func _refresh_resonance() -> void:
 
 
 func _on_boss_intent(enemy_id: StringName, intent: StringName, remaining: float) -> void:
+	if enemy_id == &"morgana" and boss_bar.boss_id == enemy_id:
+		boss_bar.spell_sign.set_intent(intent)
+		return
 	if enemy_id != &"scarecrow_captain":
 		return
 	boss_tactic.visible = intent != &"" and not _celebrating
@@ -813,6 +818,7 @@ func _on_boss_intent(enemy_id: StringName, intent: StringName, remaining: float)
 
 ## The paid revive keeps the current arena and HUD. A full retry creates new ones.
 func resume_after_revive() -> void:
+	boss_bar.spell_sign.suspend(false)
 	combat_readout.resume_after_revive()
 	companion_guard.resume_after_revive()
 
