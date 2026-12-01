@@ -10,7 +10,11 @@ func _initialize() -> void:
 func _check_pastimes() -> bool:
 	var visit := load("res://game/camp/pastime_visit.tscn") as PackedScene
 	var keepsakes := load("res://assets/illustrated/camp/pastime_keepsakes.webp") as Texture2D
-	if visit == null or keepsakes == null or keepsakes.get_size() != Vector2(768, 256):
+	var config: Resource = load("res://game/camp/camp_config.tres")
+	var captions := PackedStringArray(["UI_CAMP_MINIGAME", "UI_CAMP_MINIGAME_WAKE", "UI_CAMP_MINIGAME_FISH"])
+	if visit == null or keepsakes == null or keepsakes.get_size() != Vector2(768, 256) or config == null:
+		return false
+	if PackedStringArray(config.minigame_rotation_keys) != captions:
 		return false
 	var file := "user://save.json"
 	var before := FileAccess.get_sha256(file) if FileAccess.file_exists(file) else ""
@@ -30,6 +34,7 @@ func _check_pastimes() -> bool:
 		game.step(game.config.results_delay_sec + 0.01)
 		game.step(game.config.results_min_sec + 0.01)
 		var back := game.find_child("ReturnToCamp", true, false) as Button
+		var entry := camp.find_child("MinigameButton", true, false) as Button
 		var stamp := game.find_child("Keepsake", true, false) as TextureRect
 		var title := game.find_child("Activity", true, false) as Label
 		var expected: String = {"scroll": "王室卷軸", "wake": "叫醒騎士", "fish": "跳跳魚"}[id]
@@ -37,7 +42,8 @@ func _check_pastimes() -> bool:
 			scene.free()
 			return false
 		back.pressed.emit()
-		if camp.get_minigame() != null or not flow.save_now() or not flow.save_store.read().camp_pending:
+		var menu_text: String = {"scroll": "拉扯王室卷軸", "wake": "叫醒打瞌睡的騎士", "fish": "接住跳跳魚"}[id]
+		if entry == null or entry.text != menu_text or camp.get_minigame() != null or not flow.save_now() or not flow.save_store.read().camp_pending:
 			scene.free()
 			return false
 		scene.free()

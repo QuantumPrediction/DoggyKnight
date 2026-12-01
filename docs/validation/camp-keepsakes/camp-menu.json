@@ -1,0 +1,271 @@
+{
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "method": "For each chapter and each of its two camp stops, press the real camp button, finish the activity, press Return to Camp and read the focused entry again.",
+  "source_probe_sha256": "9a99b625253894c68710eb55823fe7eb67e55a544acffa78aac6669ad518f9b1",
+  "v21_pck_sha256": "806a93fe985a4298a9a5fe0f22f24b2ea6282f22b31d0599d299809af9ecafed",
+  "v22_pck_sha256": "b4aebac3839c84f52683f34304ab5abf58b922d78757e4da8c9c93586d15cb0f",
+  "packed_v21": {
+    "cases": [
+      {
+        "activity": "scroll",
+        "after": "拉扯王室卷軸",
+        "after_room": 2,
+        "before": "拉扯王室卷軸",
+        "chapter": 1,
+        "expected": "拉扯王室卷軸",
+        "focused": true,
+        "pass": true
+      },
+      {
+        "activity": "scroll",
+        "after": "拉扯王室卷軸",
+        "after_room": 4,
+        "before": "拉扯王室卷軸",
+        "chapter": 1,
+        "expected": "拉扯王室卷軸",
+        "focused": true,
+        "pass": true
+      },
+      {
+        "activity": "wake",
+        "after": "拉扯王室卷軸",
+        "after_room": 2,
+        "before": "拉扯王室卷軸",
+        "chapter": 2,
+        "expected": "叫醒打瞌睡的騎士",
+        "focused": true,
+        "pass": false
+      },
+      {
+        "activity": "scroll",
+        "after": "拉扯王室卷軸",
+        "after_room": 4,
+        "before": "拉扯王室卷軸",
+        "chapter": 2,
+        "expected": "拉扯王室卷軸",
+        "focused": true,
+        "pass": true
+      },
+      {
+        "activity": "scroll",
+        "after": "拉扯王室卷軸",
+        "after_room": 2,
+        "before": "拉扯王室卷軸",
+        "chapter": 3,
+        "expected": "拉扯王室卷軸",
+        "focused": true,
+        "pass": true
+      },
+      {
+        "activity": "wake",
+        "after": "拉扯王室卷軸",
+        "after_room": 4,
+        "before": "拉扯王室卷軸",
+        "chapter": 3,
+        "expected": "叫醒打瞌睡的騎士",
+        "focused": true,
+        "pass": false
+      },
+      {
+        "activity": "fish",
+        "after": "拉扯王室卷軸",
+        "after_room": 2,
+        "before": "拉扯王室卷軸",
+        "chapter": 4,
+        "expected": "接住跳跳魚",
+        "focused": true,
+        "pass": false
+      },
+      {
+        "activity": "scroll",
+        "after": "拉扯王室卷軸",
+        "after_room": 4,
+        "before": "拉扯王室卷軸",
+        "chapter": 4,
+        "expected": "拉扯王室卷軸",
+        "focused": true,
+        "pass": true
+      },
+      {
+        "activity": "scroll",
+        "after": "拉扯王室卷軸",
+        "after_room": 2,
+        "before": "拉扯王室卷軸",
+        "chapter": 5,
+        "expected": "拉扯王室卷軸",
+        "focused": true,
+        "pass": true
+      },
+      {
+        "activity": "wake",
+        "after": "拉扯王室卷軸",
+        "after_room": 4,
+        "before": "拉扯王室卷軸",
+        "chapter": 5,
+        "expected": "叫醒打瞌睡的騎士",
+        "focused": true,
+        "pass": false
+      },
+      {
+        "activity": "wake",
+        "after": "拉扯王室卷軸",
+        "after_room": 2,
+        "before": "拉扯王室卷軸",
+        "chapter": 6,
+        "expected": "叫醒打瞌睡的騎士",
+        "focused": true,
+        "pass": false
+      },
+      {
+        "activity": "fish",
+        "after": "拉扯王室卷軸",
+        "after_room": 4,
+        "before": "拉扯王室卷軸",
+        "chapter": 6,
+        "expected": "接住跳跳魚",
+        "focused": true,
+        "pass": false
+      }
+    ],
+    "failures": 6
+  },
+  "packed_v22": {
+    "cases": [
+      {
+        "activity": "scroll",
+        "after": "拉扯王室卷軸",
+        "after_room": 2,
+        "before": "拉扯王室卷軸",
+        "chapter": 1,
+        "expected": "拉扯王室卷軸",
+        "focused": true,
+        "pass": true
+      },
+      {
+        "activity": "scroll",
+        "after": "拉扯王室卷軸",
+        "after_room": 4,
+        "before": "拉扯王室卷軸",
+        "chapter": 1,
+        "expected": "拉扯王室卷軸",
+        "focused": true,
+        "pass": true
+      },
+      {
+        "activity": "wake",
+        "after": "叫醒打瞌睡的騎士",
+        "after_room": 2,
+        "before": "叫醒打瞌睡的騎士",
+        "chapter": 2,
+        "expected": "叫醒打瞌睡的騎士",
+        "focused": true,
+        "pass": true
+      },
+      {
+        "activity": "scroll",
+        "after": "拉扯王室卷軸",
+        "after_room": 4,
+        "before": "拉扯王室卷軸",
+        "chapter": 2,
+        "expected": "拉扯王室卷軸",
+        "focused": true,
+        "pass": true
+      },
+      {
+        "activity": "scroll",
+        "after": "拉扯王室卷軸",
+        "after_room": 2,
+        "before": "拉扯王室卷軸",
+        "chapter": 3,
+        "expected": "拉扯王室卷軸",
+        "focused": true,
+        "pass": true
+      },
+      {
+        "activity": "wake",
+        "after": "叫醒打瞌睡的騎士",
+        "after_room": 4,
+        "before": "叫醒打瞌睡的騎士",
+        "chapter": 3,
+        "expected": "叫醒打瞌睡的騎士",
+        "focused": true,
+        "pass": true
+      },
+      {
+        "activity": "fish",
+        "after": "接住跳跳魚",
+        "after_room": 2,
+        "before": "接住跳跳魚",
+        "chapter": 4,
+        "expected": "接住跳跳魚",
+        "focused": true,
+        "pass": true
+      },
+      {
+        "activity": "scroll",
+        "after": "拉扯王室卷軸",
+        "after_room": 4,
+        "before": "拉扯王室卷軸",
+        "chapter": 4,
+        "expected": "拉扯王室卷軸",
+        "focused": true,
+        "pass": true
+      },
+      {
+        "activity": "scroll",
+        "after": "拉扯王室卷軸",
+        "after_room": 2,
+        "before": "拉扯王室卷軸",
+        "chapter": 5,
+        "expected": "拉扯王室卷軸",
+        "focused": true,
+        "pass": true
+      },
+      {
+        "activity": "wake",
+        "after": "叫醒打瞌睡的騎士",
+        "after_room": 4,
+        "before": "叫醒打瞌睡的騎士",
+        "chapter": 5,
+        "expected": "叫醒打瞌睡的騎士",
+        "focused": true,
+        "pass": true
+      },
+      {
+        "activity": "wake",
+        "after": "叫醒打瞌睡的騎士",
+        "after_room": 2,
+        "before": "叫醒打瞌睡的騎士",
+        "chapter": 6,
+        "expected": "叫醒打瞌睡的騎士",
+        "focused": true,
+        "pass": true
+      },
+      {
+        "activity": "fish",
+        "after": "接住跳跳魚",
+        "after_room": 4,
+        "before": "接住跳跳魚",
+        "chapter": 6,
+        "expected": "接住跳跳魚",
+        "focused": true,
+        "pass": true
+      }
+    ],
+    "failures": 0
+  },
+  "v22_source_rows_byte_identical_to_delivered": true,
+  "normal_window": {
+    "v21": {
+      "fish_score": 15,
+      "returned_using": "Enter",
+      "observed_camp_button": "拉扯王室卷軸"
+    },
+    "v22": {
+      "fish_score": 11,
+      "returned_using": "Enter",
+      "observed_camp_button": "接住跳跳魚"
+    },
+    "different_unseeded_runs": true
+  }
+}

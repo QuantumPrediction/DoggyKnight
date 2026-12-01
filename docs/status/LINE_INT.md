@@ -1,8 +1,8 @@
 # 整合進度　營地小遊戲
 
-2026-12-01 香港。接續[草稿 #46](https://github.com/QuantumPrediction/DoggyKnight/pull/46) 的 `69fba46119b2f3cbed07c9a0611af6f1957f0ded`。王室卷軸、叫醒騎士和跳跳魚各有專屬插畫，成績卡顯示實際獎勵或滿值提示。返回鍵於卡片淡入期間固定，離開時焦點回到原營地遊戲。三個短訪入口使用正式遊戲，獨立進度留在記憶體。[三款試玩和原生實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/camp/#pastimes)
+2026-12-01 香港。[草稿 #47](https://github.com/QuantumPrediction/DoggyKnight/pull/47) 接續[草稿 #46](https://github.com/QuantumPrediction/DoggyKnight/pull/46) 的 `69fba46119b2f3cbed07c9a0611af6f1957f0ded`。王室卷軸、叫醒騎士和跳跳魚各有專屬插畫，成績卡顯示實際獎勵或滿值提示。返回鍵於卡片淡入期間固定，離開時焦點回到原營地遊戲。三個短訪入口使用正式遊戲，獨立進度留在記憶體。[三款試玩和原生實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/camp/#pastimes)
 
-Linux 原生兩種尺寸合計 30 組得分、評級與入帳全數吻合，6 張遊玩畫面逐檔一致。成功返回由 6/30 提升至 30/30，超框由 16/30 降至 0。連看 606 幀，魚局堆魚、碗與角色在兩個尺寸均清出卡片；節拍場背景三位騎士頭部位置仍被成績卡遮住。全套 1,079/1,079、網頁 17/17，退出仍有資源警告。公開 v21 的網站來源為 `d32c299c65d9a7ce2340890e3a85b245f6fe69ce`。[對照、失敗候選與指紋](../validation/camp-keepsakes/README.md)
+Linux 原生兩種尺寸合計 30 組得分、評級與入帳全數吻合，6 張遊玩畫面逐檔一致。成功返回由 6/30 提升至 30/30，超框由 16/30 降至 0。連看 606 幀，魚局堆魚、碗與角色在兩個尺寸均清出卡片；節拍場背景三位騎士頭部位置仍被成績卡遮住。全套 1,079/1,079、網頁 17/17，退出仍有資源警告。最終 v22 網站來源為 `d42cadb04fc8adf07159a12f9017b44355548798`。操作 v21 接魚時發現回營按鈕誤寫王室卷軸，修正翻譯鍵匯出後，六章十二處營地的入場及回營名稱由 6/12 提升至 12/12。公開網站完成引擎編譯和六章檔案校驗；缺少 WebGL 2 時可用備援按鈕打開三張 360×640 實拍。[對照、失敗候選與指紋](../validation/camp-keepsakes/README.md)
 
 按正式入口清點 14 個主要畫面及六章 36 關。下一輪優先永久訓練。營地可用鍵盤開窗，但五項升級和返回都不能取得焦點；從標題開訓練，按 Tab、Enter 可誤開後方的旅途圖鑑。既有價錢和加成可對帳。目標玩家 0 人；手機、手把、Windows、聆聽、長局與市場驗收待補，暫評 6–6.5/10。[跨畫面清點與四例訓練覆測](../validation/camp-keepsakes/surface-audit.md)
 
