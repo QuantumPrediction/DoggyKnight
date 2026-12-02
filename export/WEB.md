@@ -8,6 +8,10 @@
 
 營火短訪直接打開第四章第一站的正式營地。選肖像可與在場的同伴互動，從角色頁返回名冊再返回即可結束。按「開始冒險」會重新打開正式遊戲。這趟短訪不載入冒險存檔，瀏覽器缺少 WebGL 2 時可選「看營地實拍」。
 
+## 麥田試行
+
+[選職前往麥田](https://doggy-knight-playtest.quantumprediction.chatgpt.site/fieldbook/)。從第一章第二關出發，過關看本關所得，再走到第一個營地。試行重新開啟即重設，自有的主線存檔可從遊戲首頁繼續。圖頁保留相同遊戲版本的原生實拍。
+
 ## 從原專案建置
 
 使用 Godot 4.7.2 stable、相同版本的官方單執行緒 Web release 範本、Python 3、Pillow 與 fontTools、ImageMagick 7、支援 libmp3lame 的 FFmpeg，以及 Debian 的 `fonts-noto-cjk` 常規繁中黑體與宋體。環境變數 `GODOT` 可指定引擎路徑。在專案根目錄執行以下命令。

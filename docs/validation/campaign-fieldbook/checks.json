@@ -1,0 +1,122 @@
+{
+  "implementation_commit": "809540c80eda43bc0a7b8e36d57841913a71b12b",
+  "implementation_tree": "45cee6413de05293dac98f878bb3acd9f2227e3d",
+  "base": "01e4bce7909bcb1a639f472a93fd0e9a051856e8",
+  "baseline_site_version": 23,
+  "package": {
+    "pck_sha256": "805b89cf7cc4cbcff9a41866fd89a3325b963ef0f93e1ccee3be242ce2079d64",
+    "pck_bytes": 70591268,
+    "wasm_sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+    "icu_sha256": "64e407b570a21a4b740531a14cd95f0cefc46cef3d8224fd09a0dd386fb7016a",
+    "icu_entries": 1,
+    "prior_save_sha256": "b1644a9c8a716b4445dd4bf5259a26eefb530a5532772e9bd08419958f5f3b1e",
+    "prior_save_bytes": 779,
+    "verified_after": "b1644a9c8a716b4445dd4bf5259a26eefb530a5532772e9bd08419958f5f3b1e",
+    "packed_verifier": "7529d5b2084f0ae776c624f153246756082b4ac0b0b5e86e7251bbdaa1133f28",
+    "engine": "4.7.2.stable.official.ed1daf0bf"
+  },
+  "fieldbook_images": "gallery.json",
+  "fonts": {
+    "Sans": {
+      "checked_ideographs": 123,
+      "font_sha256": "46ddaff530ae44c1dd1ebdf4ca738a4f198f16db41e10fd64d651744e9838022",
+      "missing": ""
+    },
+    "Serif": {
+      "checked_ideographs": 123,
+      "font_sha256": "cae36342b5bb2b101bff3a0fa9adc16083f066c4437e258d27d8806ddd6dac4a",
+      "missing": ""
+    }
+  },
+  "tests": {
+    "fresh_web": {
+      "passed": 19,
+      "failed": 0,
+      "log_sha256": "f59118896c0a7a775547c1309425de620f51e8b77ca93d2b1825c5ba70face7b"
+    },
+    "early_suite": {
+      "collected": 1097,
+      "failed": 0,
+      "broken": 0,
+      "note": "Some new tests were still being registered when discovery ran.",
+      "log_sha256": "70d1f62841e092056b44273fee6bf041cfba7b5c216acd414e2ea62bdd8895c9"
+    },
+    "with_concurrent_renders": {
+      "collected": 1107,
+      "failed": 3,
+      "broken": 0,
+      "observed_failures": [
+        [
+          "test_results_without_v22_keys_still_work",
+          "- expected \"10\", got \"1\""
+        ],
+        [
+          "test_buttons_squash_when_pressed",
+          "- 按下時輕微收縮(scale (1.0, 1.0)): expected true"
+        ],
+        [
+          "test_player_damage_uses_one_signed_readout_on_the_vigor_bar",
+          "- expected false"
+        ]
+      ],
+      "log": "suite-with-concurrent-renders.log.gz",
+      "uncompressed_sha256": "f75e95f1c0eca3ccc9a4859dc03166fe42637c15f914f57663af5b70130b4f20"
+    },
+    "independent_screen_retry": {
+      "unconstrained": {
+        "passed": 14,
+        "failed": 0,
+        "log_sha256": "715646bf5a687ebfdb9f916bcbbaeac5f28dd79274e70e28b925e7e58e6f3455"
+      },
+      "fixed_physics_display_clock_60": {
+        "passed": 14,
+        "failed": 0,
+        "log_sha256": "715646bf5a687ebfdb9f916bcbbaeac5f28dd79274e70e28b925e7e58e6f3455"
+      }
+    },
+    "fresh_complete_suite": {
+      "collected": 1107,
+      "failed": 0,
+      "broken": 0,
+      "command": "TEST_TIMEOUT=780 bash tools/run_tests.sh",
+      "log": "suite-final.log.gz",
+      "uncompressed_sha256": "7102d5604c428be0888f84401ac955e818fd215b649f828193c973706f7bb46f"
+    }
+  },
+  "public_site_source": "24553726f18a14aa52e59dcff9eeb14eef8a549f",
+  "native_input": "Automated Linux X11 portrait inputs, not physical phones, controllers or target players.",
+  "target_players": 0,
+  "public_site_version": 24,
+  "public_browser": {
+    "site_version": 24,
+    "production_site_source": "24553726f18a14aa52e59dcff9eeb14eef8a549f",
+    "engine_and_six_chapter_hash_check": "passed",
+    "gallery": "/fieldbook/",
+    "decoded_intrinsic_dimensions": {
+      "victory": [
+        360,
+        640
+      ],
+      "trick": [
+        360,
+        640
+      ],
+      "event": [
+        360,
+        640
+      ],
+      "camp": [
+        360,
+        640
+      ],
+      "recovery": [
+        360,
+        640
+      ]
+    },
+    "class_link_tested": "/?visit=field&role=archer",
+    "WebGL2": false,
+    "observed": "Class link offered the gallery fallback; activating it returned to all five photos. Normal gameplay captured in Linux/X11 with this PCK."
+  },
+  "draft_pull_request": "https://github.com/QuantumPrediction/DoggyKnight/pull/49"
+}

@@ -1,0 +1,1049 @@
+{
+  "control_pck_sha256": "bf71e7ac18b9773aff0984b21c9d8a54714ab29cd0a5b47eef2ff7c4ecdd9150",
+  "candidate_pck_sha256": "805b89cf7cc4cbcff9a41866fd89a3325b963ef0f93e1ccee3be242ce2079d64",
+  "probe_sha256": "c383d3d72ca306f5565a0d128cb437f1dd14d4bcd17c5b913ce48d3e17c3017d",
+  "native": "Godot 4.7.2 X11/GL Compatibility llvmpipe, fixed 60fps. Physical 360x640 and 390x844 with a simulated notch.",
+  "fixture": "Entry wallet, waves, clock and kills staged. Actual player damage, pickup, write, debit, retry, revive and title. Keyboard, mouse, simulated pad and synthetic touch via Godot input.",
+  "samples_per_version": 360,
+  "stationary": {
+    "before": 0,
+    "after": 360
+  },
+  "initial_free_retry_focus": {
+    "before": 0,
+    "after": 12
+  },
+  "matched_formal_results": 12,
+  "matched_actions_and_wallets": 12,
+  "limits": "Fresh packed takes. The historical prototype staged a second story down at 2/2 waves, when the room would have ended. This fixture keeps both story downs at 1/2. Linux exit resource warnings remain. Real phone, physical controller and target-player understanding await independent testing.",
+  "screens": [
+    {
+      "device": "base360",
+      "case": "story-short",
+      "formal_result_sha256": "3bf131d08688144d1264af894cee0880cc84660c7c6ce9d82c471513f216cc86",
+      "wallet": 12,
+      "outcome": [
+        "retry",
+        7,
+        0
+      ],
+      "new_notes": {
+        "RestLocation": "1-1 石中劍之丘",
+        "ReviveHint": "要 15 份復活 · 還差 3 份",
+        "StoryWaves": "已清 1 / 2 波",
+        "Tip": "看到紅色的預警，先走開，再回來打。",
+        "WalletNow": "手上零食 12"
+      },
+      "before": {
+        "sha256": "de8783626483de467a3218348ca0502617647557fefb4c96a18bc9e29266d054",
+        "focus": "",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              53.4783020019531,
+              489.389923095703,
+              253.043395996094,
+              61.2201843261719
+            ],
+            "text": "再試一次"
+          },
+          "TitleButton": {
+            "rect": [
+              56.0,
+              558.0,
+              248.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          20.0,
+          16.0,
+          320.0,
+          608.0
+        ],
+        "steady": 0
+      },
+      "after": {
+        "sha256": "152350c59ac260e715ea1903b4e190dedc1b29b1aa44b53c77518c857325907f",
+        "focus": "RetryButton",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              36.0,
+              488.0,
+              288.0,
+              52.0
+            ],
+            "text": "重試本關 · 零食 7"
+          },
+          "TitleButton": {
+            "rect": [
+              36.0,
+              548.0,
+              288.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          20.0,
+          26.0,
+          320.0,
+          588.0
+        ],
+        "steady": 30
+      }
+    },
+    {
+      "device": "base360",
+      "case": "story-funded",
+      "formal_result_sha256": "ac2b9aea8204471a533761f45c4c97d0b628fd303d3cb703132836f11f7d2a4b",
+      "wallet": 64,
+      "outcome": [
+        "revive",
+        49,
+        1
+      ],
+      "new_notes": {
+        "RestLocation": "1-1 石中劍之丘",
+        "ReviveHint": "原地醒來 · 還剩 49 份",
+        "StoryWaves": "已清 1 / 2 波",
+        "WalletNow": "手上零食 64"
+      },
+      "before": {
+        "sha256": "edbd402813e9cb4eaf3a080e4cc19766ecccc0b774b061268d4da79c5de591df",
+        "focus": "",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              56.0,
+              466.0,
+              248.0,
+              60.0
+            ],
+            "text": "再試一次"
+          },
+          "ReviveButton": {
+            "rect": [
+              37.1529235839844,
+              355.389923095703,
+              285.694152832031,
+              61.2201843261719
+            ],
+            "text": "用 15 個零食復活"
+          },
+          "TitleButton": {
+            "rect": [
+              56.0,
+              534.0,
+              248.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          20.0,
+          38.0,
+          320.0,
+          562.0
+        ],
+        "steady": 0
+      },
+      "after": {
+        "sha256": "d1b65ef4e93af8235e0024609d4fc49f7d4a7c1d205582f7235298230e6eaa4b",
+        "focus": "RetryButton",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              36.0,
+              470.0,
+              288.0,
+              52.0
+            ],
+            "text": "重回本關起點"
+          },
+          "ReviveButton": {
+            "rect": [
+              36.0,
+              410.0,
+              288.0,
+              52.0
+            ],
+            "text": "用 15 個零食復活"
+          },
+          "TitleButton": {
+            "rect": [
+              36.0,
+              530.0,
+              288.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          20.0,
+          42.0,
+          320.0,
+          554.0
+        ],
+        "steady": 30
+      }
+    },
+    {
+      "device": "base360",
+      "case": "story-spent",
+      "formal_result_sha256": "d37081389676678751887a2cffed0527e881a855f9ea49a07643c849701b1f5e",
+      "wallet": 49,
+      "outcome": [
+        "title",
+        49,
+        5
+      ],
+      "new_notes": {
+        "RestLocation": "1-1 石中劍之丘",
+        "ReviveHint": "本關已用過復活",
+        "StoryWaves": "已清 1 / 2 波",
+        "Tip": "看到紅色的預警，先走開，再回來打。",
+        "WalletNow": "手上零食 49"
+      },
+      "before": {
+        "sha256": "9ac7c79ecb87870170c2d6d0491cfe9ffe622551a1696cd892b394454516fbf3",
+        "focus": "",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              53.4783020019531,
+              489.389923095703,
+              253.043395996094,
+              61.2201843261719
+            ],
+            "text": "再試一次"
+          },
+          "TitleButton": {
+            "rect": [
+              56.0,
+              558.0,
+              248.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          20.0,
+          16.0,
+          320.0,
+          608.0
+        ],
+        "steady": 0
+      },
+      "after": {
+        "sha256": "6f628abce1b4452328f464d8d46e3d401940a5d52a737a344134b1f5591c59fa",
+        "focus": "RetryButton",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              36.0,
+              488.0,
+              288.0,
+              52.0
+            ],
+            "text": "重回本關起點"
+          },
+          "TitleButton": {
+            "rect": [
+              36.0,
+              548.0,
+              288.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          20.0,
+          26.0,
+          320.0,
+          588.0
+        ],
+        "steady": 30
+      }
+    },
+    {
+      "device": "base360",
+      "case": "trial-short",
+      "formal_result_sha256": "4ea74320475535f7e69aa70e5eb53e995f39ac02b79bb7c5ce64d27d6086246e",
+      "wallet": 7,
+      "outcome": [
+        "retry",
+        7,
+        0
+      ],
+      "new_notes": {
+        "RecordStatus": "距最佳差 3 波",
+        "ReviveHint": "要 24 份復活 · 還差 17 份",
+        "Tip": "看到紅色的預警，先走開，再回來打。",
+        "WalletNow": "手上零食 7",
+        "WavesCleared": "清除 2 波"
+      },
+      "before": {
+        "sha256": "773ccc6b1eb88541674967c010a961cf6b7f6a9c206e6c3c7e29cad3acbb9d78",
+        "focus": "",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              53.4783020019531,
+              473.389923095703,
+              253.043395996094,
+              61.2201843261719
+            ],
+            "text": "再試一次"
+          },
+          "TitleButton": {
+            "rect": [
+              56.0,
+              542.0,
+              248.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          20.0,
+          30.0,
+          320.0,
+          578.0
+        ],
+        "steady": 0
+      },
+      "after": {
+        "sha256": "42641f2d904b6ee57374e9b8e2f7bab2f4bad5326182e469d2e0c16bdc639bff",
+        "focus": "RetryButton",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              36.0,
+              484.0,
+              288.0,
+              52.0
+            ],
+            "text": "從第一波再戰"
+          },
+          "TitleButton": {
+            "rect": [
+              36.0,
+              544.0,
+              288.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          20.0,
+          30.0,
+          320.0,
+          580.0
+        ],
+        "steady": 30
+      }
+    },
+    {
+      "device": "base360",
+      "case": "trial-funded",
+      "formal_result_sha256": "c8c3b7c79e9d45b19580d84bea006b57143fdb0e047c1d4f69fd5a0c26ce208c",
+      "wallet": 64,
+      "outcome": [
+        "revive",
+        40,
+        2
+      ],
+      "new_notes": {
+        "RecordStatus": "距最佳差 3 波",
+        "ReviveHint": "原地醒來 · 還剩 40 份",
+        "WalletNow": "手上零食 64",
+        "WavesCleared": "清除 2 波"
+      },
+      "before": {
+        "sha256": "0b25547f2ce25ae43c4b64ff3a6a35ed824ae9cc36cc3d853693a14e30d644fb",
+        "focus": "",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              56.0,
+              452.0,
+              248.0,
+              60.0
+            ],
+            "text": "再試一次"
+          },
+          "ReviveButton": {
+            "rect": [
+              37.1529235839844,
+              341.389923095703,
+              285.694152832031,
+              61.2201843261719
+            ],
+            "text": "用 24 個零食復活"
+          },
+          "TitleButton": {
+            "rect": [
+              56.0,
+              520.0,
+              248.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          20.0,
+          54.0,
+          320.0,
+          532.0
+        ],
+        "steady": 0
+      },
+      "after": {
+        "sha256": "5961ada6ce64a0e63bf0c290487a4b3e71e8c7d4c982803d5c61cc9b9314ba5e",
+        "focus": "RetryButton",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              36.0,
+              466.0,
+              288.0,
+              52.0
+            ],
+            "text": "從第一波再戰"
+          },
+          "ReviveButton": {
+            "rect": [
+              36.0,
+              406.0,
+              288.0,
+              52.0
+            ],
+            "text": "用 24 個零食復活"
+          },
+          "TitleButton": {
+            "rect": [
+              36.0,
+              526.0,
+              288.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          20.0,
+          46.0,
+          320.0,
+          546.0
+        ],
+        "steady": 30
+      }
+    },
+    {
+      "device": "base360",
+      "case": "trial-spent",
+      "formal_result_sha256": "20a74dec01103c875324724c5bea143d9e94e351117ff8119c1f54e6437505b1",
+      "wallet": 40,
+      "outcome": [
+        "title",
+        40,
+        5
+      ],
+      "new_notes": {
+        "RecordStatus": "距最佳差 2 波",
+        "ReviveHint": "本輪已用過復活",
+        "Tip": "看到紅色的預警，先走開，再回來打。",
+        "WalletNow": "手上零食 40",
+        "WavesCleared": "清除 3 波"
+      },
+      "before": {
+        "sha256": "96636da103d97b320aeefa4d0769b5e04ebb9a2c0e868318e3ebfc295a95cc9d",
+        "focus": "",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              53.4783020019531,
+              473.389923095703,
+              253.043395996094,
+              61.2201843261719
+            ],
+            "text": "再試一次"
+          },
+          "TitleButton": {
+            "rect": [
+              56.0,
+              542.0,
+              248.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          20.0,
+          30.0,
+          320.0,
+          578.0
+        ],
+        "steady": 0
+      },
+      "after": {
+        "sha256": "32bd3660189645f4b119ef83810e509063232a29004b36e4883af5e1d25e2466",
+        "focus": "RetryButton",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              36.0,
+              484.0,
+              288.0,
+              52.0
+            ],
+            "text": "從第一波再戰"
+          },
+          "TitleButton": {
+            "rect": [
+              36.0,
+              544.0,
+              288.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          20.0,
+          30.0,
+          320.0,
+          580.0
+        ],
+        "steady": 30
+      }
+    },
+    {
+      "device": "notch390",
+      "case": "story-short",
+      "formal_result_sha256": "3bf131d08688144d1264af894cee0880cc84660c7c6ce9d82c471513f216cc86",
+      "wallet": 12,
+      "outcome": [
+        "retry",
+        7,
+        0
+      ],
+      "new_notes": {
+        "RestLocation": "1-1 石中劍之丘",
+        "ReviveHint": "要 15 份復活 · 還差 3 份",
+        "StoryWaves": "已清 1 / 2 波",
+        "Tip": "看到紅色的預警，先走開，再回來打。",
+        "WalletNow": "手上零食 12"
+      },
+      "before": {
+        "sha256": "6074acd6bc12460fd7ef3e898ddba9206534d1425abec5b7b611f54a54a2e42a",
+        "focus": "",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              67.4783020019531,
+              605.389892578125,
+              253.043395996094,
+              61.2201538085938
+            ],
+            "text": "再試一次"
+          },
+          "TitleButton": {
+            "rect": [
+              70.0,
+              674.0,
+              248.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          34.0,
+          132.0,
+          320.0,
+          608.0
+        ],
+        "steady": 0
+      },
+      "after": {
+        "sha256": "c57ee6aea70c5f53be32b69d468c87644b2f92e99ad76d2e0c64bfe86fa09af0",
+        "focus": "RetryButton",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              50.0,
+              604.0,
+              288.0,
+              52.0
+            ],
+            "text": "重試本關 · 零食 7"
+          },
+          "TitleButton": {
+            "rect": [
+              50.0,
+              664.0,
+              288.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          34.0,
+          142.0,
+          320.0,
+          588.0
+        ],
+        "steady": 30
+      }
+    },
+    {
+      "device": "notch390",
+      "case": "story-funded",
+      "formal_result_sha256": "ac2b9aea8204471a533761f45c4c97d0b628fd303d3cb703132836f11f7d2a4b",
+      "wallet": 64,
+      "outcome": [
+        "revive",
+        49,
+        1
+      ],
+      "new_notes": {
+        "RestLocation": "1-1 石中劍之丘",
+        "ReviveHint": "原地醒來 · 還剩 49 份",
+        "StoryWaves": "已清 1 / 2 波",
+        "WalletNow": "手上零食 64"
+      },
+      "before": {
+        "sha256": "a46de748be59fa48f15c433e999bcca237811c279bd9f2d746695a8d4483384e",
+        "focus": "",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              70.0,
+              582.0,
+              248.0,
+              60.0
+            ],
+            "text": "再試一次"
+          },
+          "ReviveButton": {
+            "rect": [
+              51.1529235839844,
+              471.389923095703,
+              285.694152832031,
+              61.2201843261719
+            ],
+            "text": "用 15 個零食復活"
+          },
+          "TitleButton": {
+            "rect": [
+              70.0,
+              650.0,
+              248.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          34.0,
+          154.0,
+          320.0,
+          562.0
+        ],
+        "steady": 0
+      },
+      "after": {
+        "sha256": "9f223304042bb3667195f2ddac862edfaf9bb555cf233f0d40bf4e4b6708f9dd",
+        "focus": "RetryButton",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              50.0,
+              586.0,
+              288.0,
+              52.0
+            ],
+            "text": "重回本關起點"
+          },
+          "ReviveButton": {
+            "rect": [
+              50.0,
+              526.0,
+              288.0,
+              52.0
+            ],
+            "text": "用 15 個零食復活"
+          },
+          "TitleButton": {
+            "rect": [
+              50.0,
+              646.0,
+              288.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          34.0,
+          158.0,
+          320.0,
+          554.0
+        ],
+        "steady": 30
+      }
+    },
+    {
+      "device": "notch390",
+      "case": "story-spent",
+      "formal_result_sha256": "d37081389676678751887a2cffed0527e881a855f9ea49a07643c849701b1f5e",
+      "wallet": 49,
+      "outcome": [
+        "title",
+        49,
+        5
+      ],
+      "new_notes": {
+        "RestLocation": "1-1 石中劍之丘",
+        "ReviveHint": "本關已用過復活",
+        "StoryWaves": "已清 1 / 2 波",
+        "Tip": "看到紅色的預警，先走開，再回來打。",
+        "WalletNow": "手上零食 49"
+      },
+      "before": {
+        "sha256": "7defc07dce97b7bf16126f93836e786ca9c4af8e8852fd6d71d42c10ee8331ac",
+        "focus": "",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              67.4783020019531,
+              605.389892578125,
+              253.043395996094,
+              61.2201538085938
+            ],
+            "text": "再試一次"
+          },
+          "TitleButton": {
+            "rect": [
+              70.0,
+              674.0,
+              248.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          34.0,
+          132.0,
+          320.0,
+          608.0
+        ],
+        "steady": 0
+      },
+      "after": {
+        "sha256": "317866aa1d0a78c23716d8011906dfe93e9127e591057fdd6bd8f8e5aba8db5d",
+        "focus": "RetryButton",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              50.0,
+              604.0,
+              288.0,
+              52.0
+            ],
+            "text": "重回本關起點"
+          },
+          "TitleButton": {
+            "rect": [
+              50.0,
+              664.0,
+              288.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          34.0,
+          142.0,
+          320.0,
+          588.0
+        ],
+        "steady": 30
+      }
+    },
+    {
+      "device": "notch390",
+      "case": "trial-short",
+      "formal_result_sha256": "4ea74320475535f7e69aa70e5eb53e995f39ac02b79bb7c5ce64d27d6086246e",
+      "wallet": 7,
+      "outcome": [
+        "retry",
+        7,
+        0
+      ],
+      "new_notes": {
+        "RecordStatus": "距最佳差 3 波",
+        "ReviveHint": "要 24 份復活 · 還差 17 份",
+        "Tip": "看到紅色的預警，先走開，再回來打。",
+        "WalletNow": "手上零食 7",
+        "WavesCleared": "清除 2 波"
+      },
+      "before": {
+        "sha256": "ce2c9efb2c45d8d867e4612cf3f6966182fa156084f937a96813688c52c95478",
+        "focus": "",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              67.4783020019531,
+              589.389892578125,
+              253.043395996094,
+              61.2201538085938
+            ],
+            "text": "再試一次"
+          },
+          "TitleButton": {
+            "rect": [
+              70.0,
+              658.0,
+              248.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          34.0,
+          146.0,
+          320.0,
+          578.0
+        ],
+        "steady": 0
+      },
+      "after": {
+        "sha256": "f9726df43661015b686ca867d54f210e83bb98ec3da12349e2f7b34fadf83485",
+        "focus": "RetryButton",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              50.0,
+              600.0,
+              288.0,
+              52.0
+            ],
+            "text": "從第一波再戰"
+          },
+          "TitleButton": {
+            "rect": [
+              50.0,
+              660.0,
+              288.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          34.0,
+          146.0,
+          320.0,
+          580.0
+        ],
+        "steady": 30
+      }
+    },
+    {
+      "device": "notch390",
+      "case": "trial-funded",
+      "formal_result_sha256": "c8c3b7c79e9d45b19580d84bea006b57143fdb0e047c1d4f69fd5a0c26ce208c",
+      "wallet": 64,
+      "outcome": [
+        "revive",
+        40,
+        2
+      ],
+      "new_notes": {
+        "RecordStatus": "距最佳差 3 波",
+        "ReviveHint": "原地醒來 · 還剩 40 份",
+        "WalletNow": "手上零食 64",
+        "WavesCleared": "清除 2 波"
+      },
+      "before": {
+        "sha256": "7b8dcbee303aaa27862ec89e2ba9cca87679439b4d318531aab8d2297be4c7e3",
+        "focus": "",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              70.0,
+              568.0,
+              248.0,
+              60.0
+            ],
+            "text": "再試一次"
+          },
+          "ReviveButton": {
+            "rect": [
+              51.1529235839844,
+              457.389923095703,
+              285.694152832031,
+              61.2201843261719
+            ],
+            "text": "用 24 個零食復活"
+          },
+          "TitleButton": {
+            "rect": [
+              70.0,
+              636.0,
+              248.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          34.0,
+          170.0,
+          320.0,
+          532.0
+        ],
+        "steady": 0
+      },
+      "after": {
+        "sha256": "3fc06f9be7bfd470a786ca2be4107b56e92258de36d96b97208ac41a0b77f87a",
+        "focus": "RetryButton",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              50.0,
+              582.0,
+              288.0,
+              52.0
+            ],
+            "text": "從第一波再戰"
+          },
+          "ReviveButton": {
+            "rect": [
+              50.0,
+              522.0,
+              288.0,
+              52.0
+            ],
+            "text": "用 24 個零食復活"
+          },
+          "TitleButton": {
+            "rect": [
+              50.0,
+              642.0,
+              288.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          34.0,
+          162.0,
+          320.0,
+          546.0
+        ],
+        "steady": 30
+      }
+    },
+    {
+      "device": "notch390",
+      "case": "trial-spent",
+      "formal_result_sha256": "20a74dec01103c875324724c5bea143d9e94e351117ff8119c1f54e6437505b1",
+      "wallet": 40,
+      "outcome": [
+        "title",
+        40,
+        5
+      ],
+      "new_notes": {
+        "RecordStatus": "距最佳差 2 波",
+        "ReviveHint": "本輪已用過復活",
+        "Tip": "看到紅色的預警，先走開，再回來打。",
+        "WalletNow": "手上零食 40",
+        "WavesCleared": "清除 3 波"
+      },
+      "before": {
+        "sha256": "38d2325986483bfa35e33bf08712e1232705839da6fffb5295b36fe73a1ab54d",
+        "focus": "",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              67.4783020019531,
+              589.389892578125,
+              253.043395996094,
+              61.2201538085938
+            ],
+            "text": "再試一次"
+          },
+          "TitleButton": {
+            "rect": [
+              70.0,
+              658.0,
+              248.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          34.0,
+          146.0,
+          320.0,
+          578.0
+        ],
+        "steady": 0
+      },
+      "after": {
+        "sha256": "7a3cbe191fd40a4108a1b22e7e4529ea8cbd971e0049b7f4656b2ea90062873e",
+        "focus": "RetryButton",
+        "buttons": {
+          "RetryButton": {
+            "rect": [
+              50.0,
+              600.0,
+              288.0,
+              52.0
+            ],
+            "text": "從第一波再戰"
+          },
+          "TitleButton": {
+            "rect": [
+              50.0,
+              660.0,
+              288.0,
+              52.0
+            ],
+            "text": "回標題"
+          }
+        },
+        "panel": [
+          34.0,
+          146.0,
+          320.0,
+          580.0
+        ],
+        "steady": 30
+      }
+    }
+  ]
+}

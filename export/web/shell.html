@@ -39,7 +39,7 @@
         <p id="status" role="status">正在載入冒險…</p>
         <progress id="progress" max="1" aria-label="遊戲載入進度"></progress>
         <button id="retry" hidden>再開一次</button>
-        <nav class="extras" aria-label="遊戲試看與試聽"><a href="chapters/">旅途圖鑑</a><a href="camp/">營火同伴</a><a href="trials/">無盡戰績</a><a href="armory/">工坊試穿</a><a href="ultimates/">必殺技實錄</a><a id="music-link" href="music/">六章配樂與戰鬥聲音</a></nav>
+        <nav class="extras" aria-label="遊戲試看與試聽"><a href="fieldbook/">麥田試行</a><a href="chapters/">旅途圖鑑</a><a href="camp/">營火同伴</a><a href="trials/">無盡戰績</a><a href="armory/">工坊試穿</a><a href="ultimates/">必殺技實錄</a><a id="music-link" href="music/">六章配樂與戰鬥聲音</a></nav>
       </section>
     </div>
   </main>
@@ -111,7 +111,9 @@
       const query = new URLSearchParams(location.search);
       const game = query.get('game');
       const pastime = ['scroll', 'wake', 'fish'].includes(game) ? game : 'scroll';
+      const role = ['knight', 'mage', 'archer'].includes(query.get('role')) ? query.get('role') : 'knight';
       const visits = new Map([
+        ['field', { scene: 'res://game/flow/field_visit.tscn', args: ['--', role], end: '麥田試行已結束。', action: '翻閱冒險實拍', gallery: 'fieldbook/' }],
         ['camp', { scene: 'res://game/camp/fireside_visit.tscn', end: '營火探訪已結束。', action: '看營地實拍', gallery: 'camp/' }],
         ['pastime', { scene: 'res://game/camp/pastime_visit.tscn', args: ['--', pastime], end: '營地小遊戲已結束。', action: '看營地遊戲實拍', gallery: 'camp/#pastimes' }],
         ['training', { scene: 'res://game/camp/pastime_visit.tscn', args: ['--', 'training'], end: '訓練短訪已結束。', action: '看訓練手記實拍', gallery: 'camp/#training' }],

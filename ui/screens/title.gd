@@ -638,9 +638,10 @@ func _confirm_class(id: StringName, reinforced: bool = false) -> void:
 func close_class_select() -> bool:
 	if not is_instance_valid(_class_select):
 		return false
+	_class_select.hide()
 	_class_select.queue_free()
 	_class_select = null
-	new_game_button.grab_focus()
+	(endless_button if _class_endless else new_game_button).grab_focus()
 	return true
 
 

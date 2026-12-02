@@ -19,6 +19,7 @@ extends Control
 signal continue_pressed
 signal rest_pressed
 
+const FieldRewardReceipt := preload("res://ui/screens/field_reward_receipt.gd")
 const PANEL_WIDTH: float = 164.0
 const STAR_BURST: PackedScene = preload("res://assets/fx/particles/star_burst.tscn")
 const CONFETTI: PackedScene = preload("res://assets/fx/particles/confetti.tscn")
@@ -29,6 +30,7 @@ const SMALL_EMPTY: Texture2D = preload("res://assets/ui/star_small_empty.png")
 const STAR_DELAY: float = 0.35
 const COUNT_TIME: float = 0.6
 
+var reward_receipt: FieldRewardReceipt
 var continue_button: Button
 var title_label: Label
 var level_label: Label
@@ -68,6 +70,9 @@ func _ready() -> void:
 	var page := VBoxContainer.new()
 	page.add_theme_constant_override(&"separation", 2)
 	_panel.add_child(page)
+	reward_receipt = FieldRewardReceipt.new()
+	reward_receipt.name = "RewardReceipt"
+	page.add_child(reward_receipt)
 	_scroll = ScrollContainer.new()
 	_scroll.name = "ReportScroll"
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -149,10 +154,12 @@ func _ready() -> void:
 	_actions.alignment = BoxContainer.ALIGNMENT_CENTER
 	_actions.add_theme_constant_override(&"separation", 4)
 	_actions.add_child(continue_button)
+	continue_button.gui_input.connect(_read_report_key)
 	_rest_button = UiKit.button(tr("UI_CAMPAIGN_REST"), &"ButtonAlt", Vector2(46, 26))
 	_rest_button.name = "RestButton"
 	_rest_button.pressed.connect(func() -> void: rest_pressed.emit())
 	_actions.add_child(_rest_button)
+	_rest_button.gui_input.connect(_read_report_key)
 	page.add_child(_actions)
 
 	_ribbon = PanelContainer.new()
@@ -247,6 +254,8 @@ func has_stars() -> bool:
 
 func _apply() -> void:
 	var is_final: bool = _result.get("is_final", false)
+	reward_receipt.present(_result)
+	_scroll.scroll_vertical = 0
 	hard_badge.visible = StringName(str(_result.get("difficulty", "normal"))) == &"hard"
 	title_label.text = final_title(chapter_of(_result), is_game_complete(_result)) if is_final else tr("UI_LEVEL_CLEAR")
 	var level_name := String(_result.get("level_name", ""))
@@ -274,9 +283,13 @@ func _apply() -> void:
 		continue_button.text = tr("UI_CAMPAIGN_DEPART") % chapter_short(next_chapter)
 		footer_label.text = tr("CHAPTER_%d" % next_chapter)
 	elif _result.get("next_is_camp", false):
+		continue_button.text = tr("UI_LEDGER_ENTER_CAMP")
 		footer_label.text = tr("UI_NEXT_CAMP")
 	else:
 		footer_label.text = ""
+		var destination := _following_room()
+		if not destination.is_empty():
+			continue_button.text = tr("UI_LEDGER_GO_ROOM") % destination
 	var equipment_reward: Dictionary = _result.get("equipment_reward", {})
 	if not equipment_reward.is_empty():
 		footer_label.text += ("\n" if not footer_label.text.is_empty() else "") + EquipmentInventory.reward_text(equipment_reward)
@@ -289,6 +302,7 @@ func _apply() -> void:
 		star.scale = Vector2.ONE
 	_shown_stars = 0
 	for c in goals_box.get_children():
+		goals_box.remove_child(c)
 		c.queue_free()
 	var goals: Array = _result.get("star_goals", [])
 	for goal: Variant in goals:
@@ -305,8 +319,34 @@ func _apply() -> void:
 		var total := int(_result["level_count"])
 		progress.set_progress(idx, total)
 		progress_label.text = tr("UI_CHAPTER_PROGRESS_N") % [chapter_short(chapter_of(_result)), mini(idx + 1, total), total]
+	if _result.get("victory", false):
+		continue_button.grab_focus(true)
 	_layout()
 	_start_show.call_deferred()
+
+
+## Resolve the actual campaign sequence. Untagged and legacy results retain the generic action.
+func _following_room() -> String:
+	if not _result.has("level_index") or not _result.has("level_id"):
+		return ""
+	var chapter := load("res://data/levels/chapter_%d.tres" % chapter_of(_result)) as ChapterData
+	var index := int(_result.level_index)
+	var current := chapter.get_level(index)
+	var next := chapter.get_level(index + 1)
+	if current == null or current.id != StringName(str(_result.level_id)) or next == null:
+		return ""
+	return tr(next.display_name)
+
+
+func _read_report_key(event: InputEvent) -> void:
+	var direction := 0
+	if event.is_action_pressed(&"ui_page_down", true):
+		direction = 1
+	elif event.is_action_pressed(&"ui_page_up", true):
+		direction = -1
+	if direction != 0:
+		_scroll.scroll_vertical += direction * maxi(12, floori(_scroll.size.y) - 12)
+		get_viewport().set_input_as_handled()
 
 
 func _goal_row(goal: Dictionary) -> Control:
@@ -320,8 +360,30 @@ func _goal_row(goal: Dictionary) -> Control:
 	var text := String(goal.get("text", ""))
 	if text.is_empty():
 		text = tr(String(goal.get("key", "")))
+	var gap := ""
+	if not met and goal.has("value"):
+		var limit := int(goal.value)
+		match String(goal.get("key", "")):
+			StarRating.KEY_TIME:
+				var seconds := float(_result.get("time_sec", 0.0)) - limit
+				if seconds > 0.0:
+					gap = tr("UI_LEDGER_TIME_OVER") % (ceilf(snappedf(seconds * 10.0, 0.000001)) / 10.0)
+			StarRating.KEY_DAMAGE, StarRating.KEY_NO_DAMAGE:
+				if _result.has("damage_taken"):
+					var damage := int(_result.damage_taken)
+					text = tr("UI_LEDGER_DAMAGE_LIMIT") % [damage, limit]
+					if damage > limit:
+						gap = tr("UI_LEDGER_DAMAGE_OVER") % (damage - limit)
 	var l := UiKit.label(text, &"" if met else &"LabelSoft", HORIZONTAL_ALIGNMENT_LEFT)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	row.add_child(l)
+	if not gap.is_empty():
+		var note := UiKit.label(gap, &"", HORIZONTAL_ALIGNMENT_RIGHT)
+		note.name = "MissedBy"
+		note.add_theme_font_size_override(&"font_size", 8)
+		note.add_theme_color_override(&"font_color", Color("79432d"))
+		row.add_child(note)
 	return row
 
 
@@ -334,9 +396,15 @@ func _start_show() -> void:
 	if _star_tween != null and _star_tween.is_valid():
 		_star_tween.kill()
 	_panel.pivot_offset = _panel.size * 0.5
-	_panel.scale = Vector2(0.85, 0.85)
+	_panel.scale = Vector2.ONE
 	_anim_tween = create_tween()
-	_anim_tween.tween_property(_panel, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if reward_receipt.visible:
+		# The player can depart immediately. Keep hit targets fixed during the reveal.
+		reward_receipt.self_modulate = Color("d3be90")
+		_anim_tween.tween_property(reward_receipt, "self_modulate", Color.WHITE, 0.18)
+	else:
+		_panel.scale = Vector2(0.85, 0.85)
+		_anim_tween.tween_property(_panel, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	var time_sec := float(_result.get("time_sec", 0.0))
 	var kills := int(_result.get("kills", 0))
 	_anim_tween.parallel().tween_method(func(v: float) -> void: time_value.text = UiKit.format_time(v),
@@ -375,8 +443,9 @@ func _light_star(i: int) -> void:
 		sfx.call(&"play", &"star", 0.0, 1.0 + 0.12 * i)
 	Haptics.play(&"light")
 	var fx := STAR_BURST.instantiate() as Node2D
-	fx.position = star.get_global_rect().get_center() - get_global_rect().position
-	add_child(fx)
+	fx.z_index = 0
+	fx.position = star.position + star.size * 0.5
+	stars_row.add_child(fx)
 
 
 ## 目前已經亮起的星星數(測試用)。
@@ -404,7 +473,10 @@ func _final_confetti() -> void:
 		var fx := CONFETTI.instantiate() as CPUParticles2D
 		fx.position = Vector2(x, safe.position.y + safe.size.y * 0.25)
 		fx.direction = Vector2(0.5 if x < safe.get_center().x else -0.5, -1)
+		# Keep confetti off the numbers being read.
+		fx.z_index = 0
 		add_child(fx)
+		move_child(fx, _panel.get_index())
 
 
 func _show_landed_pairs(counts: Dictionary) -> void:
@@ -469,7 +541,9 @@ func _layout() -> void:
 	var border := _panel.get_theme_stylebox(&"panel").get_minimum_size().y
 	var reserved := ceilf(_ribbon.size.y * 0.5) + border + _actions.get_combined_minimum_size().y + 6.0
 	var report_height := minf(_report.get_combined_minimum_size().y, maxf(1, safe.size.y - reserved))
-	_scroll.custom_minimum_size.y = report_height
+	# Use the existing report height so the departure action stays anchored.
+	var receipt_height := reward_receipt.get_combined_minimum_size().y + 2.0 if reward_receipt.visible else 0.0
+	_scroll.custom_minimum_size.y = maxf(1.0, report_height - receipt_height)
 	_panel.size = _panel.get_combined_minimum_size()
 	var total := Vector2(_panel.size.x, _panel.size.y + _ribbon.size.y * 0.5)
 	var pos := UiKit.center_in(safe, total)
@@ -488,3 +562,4 @@ func _layout() -> void:
 		var anchor := stars_row.get_global_rect()
 		new_best_label.position = Vector2(floorf(minf(anchor.end.x - new_best_label.size.x * 0.4,
 				safe.end.x - new_best_label.size.x - 2)), floorf(anchor.position.y - new_best_label.size.y * 0.6))
+		new_best_label.modulate.a = 1.0 if _scroll.get_global_rect().encloses(new_best_label.get_global_rect()) else 0.0

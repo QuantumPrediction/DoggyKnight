@@ -86,6 +86,35 @@ func _check_training_visit() -> bool:
 	return false
 
 
+func _check_field_visits() -> bool:
+	var art = load("res://ui/illustrated/campaign_field_art.gd")
+	var cells: Array[Rect2] = []
+	for name: StringName in [&"victory", &"provisions", &"camp", &"recovery", &"tactics", &"crossroads"]:
+		var picture: AtlasTexture = art.icon(name)
+		if picture == null or picture.get_size() != Vector2(192, 192) or cells.has(picture.region):
+			return false
+		cells.append(picture.region)
+	var file := "user://save.json"
+	var before := FileAccess.get_sha256(file) if FileAccess.file_exists(file) else ""
+	for role: String in ["knight", "mage", "archer"]:
+		var visit: Node = load("res://game/flow/field_visit.tscn").instantiate()
+		visit.set("profession", role)
+		root.add_child(visit)
+		await process_frame
+		var adventure = visit.get_node("Main")
+		var started: bool = adventure.get_level_index() == 1 and str(root.get_node("GameState").get("hero_class")) == role
+		var written: bool = adventure.save_now() and adventure.save_store.read().get("hero_class") == role
+		visit.free()
+		await process_frame
+		if not started or not written:
+			return false
+	var after := FileAccess.get_sha256(file) if FileAccess.file_exists(file) else ""
+	if before != after:
+		return false
+	print("FIELD_VISITS_OK three real room 1-2 departures, six emblems and isolated saves")
+	return true
+
+
 func _check() -> void:
 	var source := ConfigFile.new()
 	var settings_path: String = get_script().resource_path.get_base_dir().get_base_dir().path_join("project.godot")
@@ -229,6 +258,10 @@ func _check() -> void:
 		quit(1)
 		return
 	visit_scene.free()
+	if not await _check_field_visits():
+		push_error("Packed field visits or emblems failed")
+		quit(1)
+		return
 	if not await _check_training_visit():
 		push_error("Packed training visit, ledger or launcher focus failed")
 		quit(1)

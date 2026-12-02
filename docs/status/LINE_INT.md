@@ -1,5 +1,14 @@
 # 整合進度　訓練手記
 
+## 本輪　從麥田清點戰利品到回營
+
+2026-12-02 香港。[草稿 #49](https://github.com/QuantumPrediction/DoggyKnight/pull/49) 的 `codex/campaign-fieldbook` 接續草稿 #48 的 `01e4bce7909bcb1a639f472a93fd0e9a051856e8`。正式程式與資源提交 `809540c80eda43bc0a7b8e36d57841913a71b12b`，網站 v24 來源 `24553726f18a14aa52e59dcff9eeb14eef8a549f`。本輪 31 項包括勝利收據和實得掉落、技能等級和進化、事件活力、營地下一站、重試零食、選職焦點及序章逐頁。新增六枚 GPT Image 插畫與三職業共用的正式麥田試行。三次短訪前後既有法師存檔 779 bytes 逐位元組相同。[31 項清單與對照](../validation/campaign-fieldbook/README.md) · [選職試玩及五張原生實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/fieldbook/)
+
+Linux/X11 360×640 及 390×844 模擬瀏海。八次實際結算與基準的完整戰報、存檔全相同；24 次入營出發及六次活動返營正確；112 個事件效果與正式套用相同。十二組倒下與重試操作保持相同結果和錢包。完整回歸 1,107/1,107、網頁 19/19，另一次並行渲染下三個計時斷言失敗。長視窗需滑動一次才可看完戰報，原生退出仍有警告。[來源與兩輪日誌](../validation/campaign-fieldbook/checks.json)
+
+下一個介面工作包是暫停選單三組開關的圖示區分；文字已有開、關，三組仍各自共用同一圖格。真人 0 位，手機、Windows、實體手把、聆聽及外部評審仍待實驗，暫評 6–6.5/10。
+
+
 2026-12-01 香港。分支 `codex/illustrated-training-manual` 疊在[草稿 #47](https://github.com/QuantumPrediction/DoggyKnight/pull/47)。標題與正式營地共用五項能力插畫、等級刻度、差額和實際花費。結帳寫入中斷時保住原有零食，重試只升一次。
 
 四個入口／尺寸組合各十份測試存檔。方向與 Tab 的 128 個觀察均能留在手記內，20 組正常交易與 v22 一致。保留首版文字重合、舊版誤開圖鑑、拒寫後帳本不同及成功提示蓋字的案例。下一輪優先首章過關卡的零食所得，八次入帳都正確但卡片沒有列出。目標玩家 0 人，實機與外部評審待補。[試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=training) · [驗證紀錄](../validation/training-manual/README.md)

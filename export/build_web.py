@@ -131,6 +131,12 @@ def package(raw, site, journal_index):
         shutil.copy2(ROOT / "docs/validation/camp-keepsakes/frames" / image, camp / image)
     for image in ("training.webp", "strength.webp"):
         shutil.copy2(ROOT / "docs/validation/training-manual/frames" / image, camp / image)
+    fieldbook = site / "fieldbook"
+    fieldbook.mkdir()
+    shutil.copy2(WEB / "fieldbook/index.html", fieldbook / "index.html")
+    for scene in ("victory", "camp", "trick", "event", "recovery"):
+        image = scene + ".webp"
+        shutil.copy2(ROOT / "docs/validation/campaign-fieldbook/frames" / image, fieldbook / image)
     return sum(p.stat().st_size for p in site.rglob("*") if p.is_file())
 
 

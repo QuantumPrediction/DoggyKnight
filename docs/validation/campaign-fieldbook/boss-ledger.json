@@ -1,0 +1,1344 @@
+{
+  "method": "Two sizes and three staged chapter 6-6 result cases each. Real result scene and background; RNG seed 49 on the real guaranteed inventory grant. These inputs do not simulate a boss fight.",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "display": "Linux X11 / GL Compatibility / Mesa llvmpipe",
+  "v23_pack_sha256": "bf71e7ac18b9773aff0984b21c9d8a54714ab29cd0a5b47eef2ff7c4ecdd9150",
+  "candidate_pack_sha256": "805b89cf7cc4cbcff9a41866fd89a3325b963ef0f93e1ccee3be242ce2079d64",
+  "probe_sha256": "abea20dd3a6b2ce4dab806c0132d482ad72b3b8f7e4226460e03abe4c3bcb163",
+  "cases": [
+    {
+      "width": 360,
+      "kind": "new",
+      "v23": {
+        "action_safe": true,
+        "actions": [
+          [
+            28.0,
+            285.0,
+            74.0,
+            26.0
+          ],
+          [
+            106.0,
+            285.0,
+            46.0,
+            26.0
+          ]
+        ],
+        "case": "new",
+        "continue_position_span_all_100": [
+          27.08,
+          273.98,
+          6.66,
+          12.79
+        ],
+        "continue_stable_while_reading": true,
+        "deltas": {
+          "coins": 160,
+          "gems": 20,
+          "shards": 2
+        },
+        "filename": "boss-new-360.png",
+        "first_four_process_positions": [
+          [
+            33.74,
+            273.98
+          ],
+          [
+            31.09,
+            279.08
+          ],
+          [
+            29.21,
+            282.68
+          ],
+          [
+            28.0,
+            285.0
+          ]
+        ],
+        "footer": "圓桌為你留了位子\n金幣 +160　星鐵 +2　寶石 +20\n月環法杖（新收藏）",
+        "footer_readable": true,
+        "labels": {},
+        "owned_after": 1,
+        "owned_before": 0,
+        "reported": {
+          "coins": 160,
+          "duplicate": false,
+          "gems": 20,
+          "item": "moonstaff",
+          "shards": 2
+        },
+        "safe": [
+          0.0,
+          0.0,
+          180.0,
+          320.0
+        ],
+        "scroll_bottom": 135,
+        "png_sha256": "2376519fbdf929cfe54680f1d0202c2b154a8f4afe58e2fcabda31be9df56233"
+      },
+      "candidate": {
+        "action_safe": true,
+        "actions": [
+          [
+            28.0,
+            285.0,
+            74.0,
+            26.0
+          ],
+          [
+            106.0,
+            285.0,
+            46.0,
+            26.0
+          ]
+        ],
+        "case": "new",
+        "continue_position_span_all_100": [
+          28.0,
+          285.0,
+          0.0,
+          0.0
+        ],
+        "continue_stable_while_reading": true,
+        "deltas": {
+          "coins": 160,
+          "gems": 20,
+          "shards": 2
+        },
+        "filename": "boss-new-360.png",
+        "first_four_process_positions": [
+          [
+            28.0,
+            285.0
+          ],
+          [
+            28.0,
+            285.0
+          ],
+          [
+            28.0,
+            285.0
+          ],
+          [
+            28.0,
+            285.0
+          ]
+        ],
+        "footer": "圓桌為你留了位子\n金幣 +160　星鐵 +2　寶石 +20\n月環法杖（新收藏）",
+        "footer_readable": true,
+        "labels": {
+          "Coins": {
+            "on_receipt": true,
+            "rect": [
+              27.0,
+              82.0,
+              41.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "金幣 +160"
+          },
+          "EarnedSnacks": {
+            "on_receipt": true,
+            "rect": [
+              39.0,
+              49.0,
+              124.0,
+              18.0
+            ],
+            "safe": true,
+            "text": "零食 +33"
+          },
+          "Gems": {
+            "on_receipt": true,
+            "rect": [
+              123.0,
+              82.0,
+              36.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "寶石 +20"
+          },
+          "RelicName": {
+            "on_receipt": true,
+            "rect": [
+              44.0,
+              98.0,
+              119.0,
+              17.0
+            ],
+            "safe": true,
+            "text": "月環法杖"
+          },
+          "RelicStatus": {
+            "on_receipt": true,
+            "rect": [
+              44.0,
+              114.0,
+              119.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "新收藏"
+          },
+          "Shards": {
+            "on_receipt": true,
+            "rect": [
+              80.0,
+              82.0,
+              31.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "星鐵 +2"
+          },
+          "SnackBalance": {
+            "on_receipt": true,
+            "rect": [
+              95.0,
+              29.0,
+              68.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "袋中零食 65"
+          },
+          "SnackBreakdown": {
+            "on_receipt": true,
+            "rect": [
+              39.0,
+              66.0,
+              124.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "途中 16 ＋ 過關 17"
+          }
+        },
+        "owned_after": 1,
+        "owned_before": 0,
+        "reported": {
+          "coins": 160,
+          "duplicate": false,
+          "gems": 20,
+          "item": "moonstaff",
+          "shards": 2
+        },
+        "safe": [
+          0.0,
+          0.0,
+          180.0,
+          320.0
+        ],
+        "scroll_bottom": 248,
+        "png_sha256": "9e39625f284434050d7f9b41725c07afdd9a84fce07e05e641be491954f4ce57"
+      }
+    },
+    {
+      "width": 360,
+      "kind": "duplicate",
+      "v23": {
+        "action_safe": true,
+        "actions": [
+          [
+            28.0,
+            285.0,
+            74.0,
+            26.0
+          ],
+          [
+            106.0,
+            285.0,
+            46.0,
+            26.0
+          ]
+        ],
+        "case": "duplicate",
+        "continue_position_span_all_100": [
+          27.08,
+          273.98,
+          6.66,
+          12.79
+        ],
+        "continue_stable_while_reading": true,
+        "deltas": {
+          "coins": 160,
+          "gems": 0,
+          "shards": 10
+        },
+        "filename": "boss-duplicate-360.png",
+        "first_four_process_positions": [
+          [
+            33.74,
+            273.98
+          ],
+          [
+            31.09,
+            279.08
+          ],
+          [
+            29.21,
+            282.68
+          ],
+          [
+            28.0,
+            285.0
+          ]
+        ],
+        "footer": "圓桌為你留了位子\n金幣 +160　星鐵 +10\n月環法杖（重複收藏 → 星鐵）",
+        "footer_readable": true,
+        "labels": {},
+        "owned_after": 1,
+        "owned_before": 1,
+        "reported": {
+          "coins": 160,
+          "duplicate": true,
+          "gems": 0,
+          "item": "moonstaff",
+          "shards": 10
+        },
+        "safe": [
+          0.0,
+          0.0,
+          180.0,
+          320.0
+        ],
+        "scroll_bottom": 135,
+        "png_sha256": "d79cd527f40cb203691eb1a34c9947fb4e7cca0326fb6579b763b6fd6eca219c"
+      },
+      "candidate": {
+        "action_safe": true,
+        "actions": [
+          [
+            28.0,
+            285.0,
+            74.0,
+            26.0
+          ],
+          [
+            106.0,
+            285.0,
+            46.0,
+            26.0
+          ]
+        ],
+        "case": "duplicate",
+        "continue_position_span_all_100": [
+          28.0,
+          285.0,
+          0.0,
+          0.0
+        ],
+        "continue_stable_while_reading": true,
+        "deltas": {
+          "coins": 160,
+          "gems": 0,
+          "shards": 10
+        },
+        "filename": "boss-duplicate-360.png",
+        "first_four_process_positions": [
+          [
+            28.0,
+            285.0
+          ],
+          [
+            28.0,
+            285.0
+          ],
+          [
+            28.0,
+            285.0
+          ],
+          [
+            28.0,
+            285.0
+          ]
+        ],
+        "footer": "圓桌為你留了位子\n金幣 +160　星鐵 +10\n月環法杖（重複收藏 → 星鐵）",
+        "footer_readable": true,
+        "labels": {
+          "Coins": {
+            "on_receipt": true,
+            "rect": [
+              27.0,
+              82.0,
+              41.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "金幣 +160"
+          },
+          "EarnedSnacks": {
+            "on_receipt": true,
+            "rect": [
+              39.0,
+              49.0,
+              124.0,
+              18.0
+            ],
+            "safe": true,
+            "text": "零食 +33"
+          },
+          "RelicName": {
+            "on_receipt": true,
+            "rect": [
+              44.0,
+              98.0,
+              119.0,
+              17.0
+            ],
+            "safe": true,
+            "text": "月環法杖"
+          },
+          "RelicStatus": {
+            "on_receipt": true,
+            "rect": [
+              44.0,
+              114.0,
+              119.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "重複收藏・已換星鐵"
+          },
+          "Shards": {
+            "on_receipt": true,
+            "rect": [
+              80.0,
+              82.0,
+              36.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "星鐵 +10"
+          },
+          "SnackBalance": {
+            "on_receipt": true,
+            "rect": [
+              95.0,
+              29.0,
+              68.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "袋中零食 65"
+          },
+          "SnackBreakdown": {
+            "on_receipt": true,
+            "rect": [
+              39.0,
+              66.0,
+              124.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "途中 16 ＋ 過關 17"
+          }
+        },
+        "owned_after": 1,
+        "owned_before": 1,
+        "reported": {
+          "coins": 160,
+          "duplicate": true,
+          "gems": 0,
+          "item": "moonstaff",
+          "shards": 10
+        },
+        "safe": [
+          0.0,
+          0.0,
+          180.0,
+          320.0
+        ],
+        "scroll_bottom": 248,
+        "png_sha256": "53f1e8ef1f2b1a446ae0dfcb0ec4d15a7a22cbf4ada29321a6c6a716ba8d5ae2"
+      }
+    },
+    {
+      "width": 360,
+      "kind": "capped",
+      "v23": {
+        "action_safe": true,
+        "actions": [
+          [
+            28.0,
+            285.0,
+            74.0,
+            26.0
+          ],
+          [
+            106.0,
+            285.0,
+            46.0,
+            26.0
+          ]
+        ],
+        "case": "capped",
+        "continue_position_span_all_100": [
+          27.08,
+          273.98,
+          6.66,
+          12.79
+        ],
+        "continue_stable_while_reading": true,
+        "deltas": {
+          "coins": 2,
+          "gems": 0,
+          "shards": 0
+        },
+        "filename": "boss-capped-360.png",
+        "first_four_process_positions": [
+          [
+            33.74,
+            273.98
+          ],
+          [
+            31.09,
+            279.08
+          ],
+          [
+            29.21,
+            282.68
+          ],
+          [
+            28.0,
+            285.0
+          ]
+        ],
+        "footer": "圓桌為你留了位子\n金幣 +160　星鐵 +10\n月環法杖（重複收藏 → 星鐵）",
+        "footer_readable": true,
+        "labels": {},
+        "owned_after": 1,
+        "owned_before": 1,
+        "reported": {
+          "coins": 160,
+          "duplicate": true,
+          "gems": 0,
+          "item": "moonstaff",
+          "shards": 10
+        },
+        "safe": [
+          0.0,
+          0.0,
+          180.0,
+          320.0
+        ],
+        "scroll_bottom": 135,
+        "png_sha256": "66390d81952f33a9d07085b1b1d4419359a75a23cb5fb3566a0dad1f1161bf8b"
+      },
+      "candidate": {
+        "action_safe": true,
+        "actions": [
+          [
+            28.0,
+            285.0,
+            74.0,
+            26.0
+          ],
+          [
+            106.0,
+            285.0,
+            46.0,
+            26.0
+          ]
+        ],
+        "case": "capped",
+        "continue_position_span_all_100": [
+          28.0,
+          285.0,
+          0.0,
+          0.0
+        ],
+        "continue_stable_while_reading": true,
+        "deltas": {
+          "coins": 2,
+          "gems": 0,
+          "shards": 0
+        },
+        "filename": "boss-capped-360.png",
+        "first_four_process_positions": [
+          [
+            28.0,
+            285.0
+          ],
+          [
+            28.0,
+            285.0
+          ],
+          [
+            28.0,
+            285.0
+          ],
+          [
+            28.0,
+            285.0
+          ]
+        ],
+        "footer": "圓桌為你留了位子\n金幣 +2\n月環法杖（重複收藏，星鐵已滿）",
+        "footer_readable": true,
+        "labels": {
+          "Coins": {
+            "on_receipt": true,
+            "rect": [
+              27.0,
+              82.0,
+              31.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "金幣 +2"
+          },
+          "EarnedSnacks": {
+            "on_receipt": true,
+            "rect": [
+              39.0,
+              49.0,
+              124.0,
+              18.0
+            ],
+            "safe": true,
+            "text": "零食 +33"
+          },
+          "RelicName": {
+            "on_receipt": true,
+            "rect": [
+              44.0,
+              98.0,
+              119.0,
+              17.0
+            ],
+            "safe": true,
+            "text": "月環法杖"
+          },
+          "RelicStatus": {
+            "on_receipt": true,
+            "rect": [
+              44.0,
+              114.0,
+              119.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "重複收藏・星鐵已滿"
+          },
+          "SnackBalance": {
+            "on_receipt": true,
+            "rect": [
+              95.0,
+              29.0,
+              68.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "袋中零食 65"
+          },
+          "SnackBreakdown": {
+            "on_receipt": true,
+            "rect": [
+              39.0,
+              66.0,
+              124.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "途中 16 ＋ 過關 17"
+          }
+        },
+        "owned_after": 1,
+        "owned_before": 1,
+        "reported": {
+          "coins": 2,
+          "duplicate": true,
+          "gems": 0,
+          "item": "moonstaff",
+          "shards": 0
+        },
+        "safe": [
+          0.0,
+          0.0,
+          180.0,
+          320.0
+        ],
+        "scroll_bottom": 248,
+        "png_sha256": "efdaf929668636d67e3b2c8e73f774efc5932844dfb2ba5ce8f8cba212f63ca7"
+      }
+    },
+    {
+      "width": 390,
+      "kind": "new",
+      "v23": {
+        "action_safe": true,
+        "actions": [
+          [
+            35.0,
+            377.0,
+            74.0,
+            26.0
+          ],
+          [
+            113.0,
+            377.0,
+            46.0,
+            26.0
+          ]
+        ],
+        "case": "new",
+        "continue_position_span_all_100": [
+          34.08,
+          362.83,
+          6.66,
+          16.44
+        ],
+        "continue_stable_while_reading": true,
+        "deltas": {
+          "coins": 160,
+          "gems": 20,
+          "shards": 2
+        },
+        "filename": "boss-new-390.png",
+        "first_four_process_positions": [
+          [
+            40.74,
+            362.83
+          ],
+          [
+            38.09,
+            369.39
+          ],
+          [
+            36.21,
+            374.01
+          ],
+          [
+            35.0,
+            377.01
+          ]
+        ],
+        "footer": "圓桌為你留了位子\n金幣 +160　星鐵 +2　寶石 +20\n月環法杖（新收藏）",
+        "footer_readable": true,
+        "labels": {},
+        "owned_after": 1,
+        "owned_before": 0,
+        "reported": {
+          "coins": 160,
+          "duplicate": false,
+          "gems": 20,
+          "item": "moonstaff",
+          "shards": 2
+        },
+        "safe": [
+          0.0,
+          24.0,
+          195.0,
+          388.0
+        ],
+        "scroll_bottom": 67,
+        "png_sha256": "48eac2a75f9e809bf52b1a5baac0e17c08f21ca47b6d3874817400075c648879"
+      },
+      "candidate": {
+        "action_safe": true,
+        "actions": [
+          [
+            35.0,
+            377.0,
+            74.0,
+            26.0
+          ],
+          [
+            113.0,
+            377.0,
+            46.0,
+            26.0
+          ]
+        ],
+        "case": "new",
+        "continue_position_span_all_100": [
+          35.0,
+          377.0,
+          0.0,
+          0.0
+        ],
+        "continue_stable_while_reading": true,
+        "deltas": {
+          "coins": 160,
+          "gems": 20,
+          "shards": 2
+        },
+        "filename": "boss-new-390.png",
+        "first_four_process_positions": [
+          [
+            35.0,
+            377.0
+          ],
+          [
+            35.0,
+            377.0
+          ],
+          [
+            35.0,
+            377.0
+          ],
+          [
+            35.0,
+            377.0
+          ]
+        ],
+        "footer": "圓桌為你留了位子\n金幣 +160　星鐵 +2　寶石 +20\n月環法杖（新收藏）",
+        "footer_readable": true,
+        "labels": {
+          "Coins": {
+            "on_receipt": true,
+            "rect": [
+              34.0,
+              106.0,
+              41.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "金幣 +160"
+          },
+          "EarnedSnacks": {
+            "on_receipt": true,
+            "rect": [
+              46.0,
+              73.0,
+              124.0,
+              18.0
+            ],
+            "safe": true,
+            "text": "零食 +33"
+          },
+          "Gems": {
+            "on_receipt": true,
+            "rect": [
+              130.0,
+              106.0,
+              36.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "寶石 +20"
+          },
+          "RelicName": {
+            "on_receipt": true,
+            "rect": [
+              51.0,
+              122.0,
+              119.0,
+              17.0
+            ],
+            "safe": true,
+            "text": "月環法杖"
+          },
+          "RelicStatus": {
+            "on_receipt": true,
+            "rect": [
+              51.0,
+              138.0,
+              119.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "新收藏"
+          },
+          "Shards": {
+            "on_receipt": true,
+            "rect": [
+              87.0,
+              106.0,
+              31.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "星鐵 +2"
+          },
+          "SnackBalance": {
+            "on_receipt": true,
+            "rect": [
+              102.0,
+              53.0,
+              68.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "袋中零食 65"
+          },
+          "SnackBreakdown": {
+            "on_receipt": true,
+            "rect": [
+              46.0,
+              90.0,
+              124.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "途中 16 ＋ 過關 17"
+          }
+        },
+        "owned_after": 1,
+        "owned_before": 0,
+        "reported": {
+          "coins": 160,
+          "duplicate": false,
+          "gems": 20,
+          "item": "moonstaff",
+          "shards": 2
+        },
+        "safe": [
+          0.0,
+          24.0,
+          195.0,
+          388.0
+        ],
+        "scroll_bottom": 180,
+        "png_sha256": "e8bb5cc0583df69d007bdb91652a19d129f37170f87423df65bde7a2cd1616da"
+      }
+    },
+    {
+      "width": 390,
+      "kind": "duplicate",
+      "v23": {
+        "action_safe": true,
+        "actions": [
+          [
+            35.0,
+            377.0,
+            74.0,
+            26.0
+          ],
+          [
+            113.0,
+            377.0,
+            46.0,
+            26.0
+          ]
+        ],
+        "case": "duplicate",
+        "continue_position_span_all_100": [
+          34.08,
+          362.83,
+          6.66,
+          16.44
+        ],
+        "continue_stable_while_reading": true,
+        "deltas": {
+          "coins": 160,
+          "gems": 0,
+          "shards": 10
+        },
+        "filename": "boss-duplicate-390.png",
+        "first_four_process_positions": [
+          [
+            40.74,
+            362.83
+          ],
+          [
+            38.09,
+            369.39
+          ],
+          [
+            36.21,
+            374.01
+          ],
+          [
+            35.0,
+            377.01
+          ]
+        ],
+        "footer": "圓桌為你留了位子\n金幣 +160　星鐵 +10\n月環法杖（重複收藏 → 星鐵）",
+        "footer_readable": true,
+        "labels": {},
+        "owned_after": 1,
+        "owned_before": 1,
+        "reported": {
+          "coins": 160,
+          "duplicate": true,
+          "gems": 0,
+          "item": "moonstaff",
+          "shards": 10
+        },
+        "safe": [
+          0.0,
+          24.0,
+          195.0,
+          388.0
+        ],
+        "scroll_bottom": 67,
+        "png_sha256": "7467b57f99e38a7c36f425542ac25f82ea6fa6bcf357f3947bcd8d53e5e771ce"
+      },
+      "candidate": {
+        "action_safe": true,
+        "actions": [
+          [
+            35.0,
+            377.0,
+            74.0,
+            26.0
+          ],
+          [
+            113.0,
+            377.0,
+            46.0,
+            26.0
+          ]
+        ],
+        "case": "duplicate",
+        "continue_position_span_all_100": [
+          35.0,
+          377.0,
+          0.0,
+          0.0
+        ],
+        "continue_stable_while_reading": true,
+        "deltas": {
+          "coins": 160,
+          "gems": 0,
+          "shards": 10
+        },
+        "filename": "boss-duplicate-390.png",
+        "first_four_process_positions": [
+          [
+            35.0,
+            377.0
+          ],
+          [
+            35.0,
+            377.0
+          ],
+          [
+            35.0,
+            377.0
+          ],
+          [
+            35.0,
+            377.0
+          ]
+        ],
+        "footer": "圓桌為你留了位子\n金幣 +160　星鐵 +10\n月環法杖（重複收藏 → 星鐵）",
+        "footer_readable": true,
+        "labels": {
+          "Coins": {
+            "on_receipt": true,
+            "rect": [
+              34.0,
+              106.0,
+              41.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "金幣 +160"
+          },
+          "EarnedSnacks": {
+            "on_receipt": true,
+            "rect": [
+              46.0,
+              73.0,
+              124.0,
+              18.0
+            ],
+            "safe": true,
+            "text": "零食 +33"
+          },
+          "RelicName": {
+            "on_receipt": true,
+            "rect": [
+              51.0,
+              122.0,
+              119.0,
+              17.0
+            ],
+            "safe": true,
+            "text": "月環法杖"
+          },
+          "RelicStatus": {
+            "on_receipt": true,
+            "rect": [
+              51.0,
+              138.0,
+              119.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "重複收藏・已換星鐵"
+          },
+          "Shards": {
+            "on_receipt": true,
+            "rect": [
+              87.0,
+              106.0,
+              36.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "星鐵 +10"
+          },
+          "SnackBalance": {
+            "on_receipt": true,
+            "rect": [
+              102.0,
+              53.0,
+              68.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "袋中零食 65"
+          },
+          "SnackBreakdown": {
+            "on_receipt": true,
+            "rect": [
+              46.0,
+              90.0,
+              124.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "途中 16 ＋ 過關 17"
+          }
+        },
+        "owned_after": 1,
+        "owned_before": 1,
+        "reported": {
+          "coins": 160,
+          "duplicate": true,
+          "gems": 0,
+          "item": "moonstaff",
+          "shards": 10
+        },
+        "safe": [
+          0.0,
+          24.0,
+          195.0,
+          388.0
+        ],
+        "scroll_bottom": 180,
+        "png_sha256": "791f2943b3ce08b5a4b3a0639719476375d138741ecc2f81c3f9a460f2df9bf3"
+      }
+    },
+    {
+      "width": 390,
+      "kind": "capped",
+      "v23": {
+        "action_safe": true,
+        "actions": [
+          [
+            35.0,
+            377.0,
+            74.0,
+            26.0
+          ],
+          [
+            113.0,
+            377.0,
+            46.0,
+            26.0
+          ]
+        ],
+        "case": "capped",
+        "continue_position_span_all_100": [
+          34.08,
+          362.83,
+          6.66,
+          16.44
+        ],
+        "continue_stable_while_reading": true,
+        "deltas": {
+          "coins": 2,
+          "gems": 0,
+          "shards": 0
+        },
+        "filename": "boss-capped-390.png",
+        "first_four_process_positions": [
+          [
+            40.74,
+            362.83
+          ],
+          [
+            38.09,
+            369.39
+          ],
+          [
+            36.21,
+            374.01
+          ],
+          [
+            35.0,
+            377.01
+          ]
+        ],
+        "footer": "圓桌為你留了位子\n金幣 +160　星鐵 +10\n月環法杖（重複收藏 → 星鐵）",
+        "footer_readable": true,
+        "labels": {},
+        "owned_after": 1,
+        "owned_before": 1,
+        "reported": {
+          "coins": 160,
+          "duplicate": true,
+          "gems": 0,
+          "item": "moonstaff",
+          "shards": 10
+        },
+        "safe": [
+          0.0,
+          24.0,
+          195.0,
+          388.0
+        ],
+        "scroll_bottom": 67,
+        "png_sha256": "e30bfade351283e47fdd0936edc540b39b2fd179b99b7fbb8d0b7fefc856c402"
+      },
+      "candidate": {
+        "action_safe": true,
+        "actions": [
+          [
+            35.0,
+            377.0,
+            74.0,
+            26.0
+          ],
+          [
+            113.0,
+            377.0,
+            46.0,
+            26.0
+          ]
+        ],
+        "case": "capped",
+        "continue_position_span_all_100": [
+          35.0,
+          377.0,
+          0.0,
+          0.0
+        ],
+        "continue_stable_while_reading": true,
+        "deltas": {
+          "coins": 2,
+          "gems": 0,
+          "shards": 0
+        },
+        "filename": "boss-capped-390.png",
+        "first_four_process_positions": [
+          [
+            35.0,
+            377.0
+          ],
+          [
+            35.0,
+            377.0
+          ],
+          [
+            35.0,
+            377.0
+          ],
+          [
+            35.0,
+            377.0
+          ]
+        ],
+        "footer": "圓桌為你留了位子\n金幣 +2\n月環法杖（重複收藏，星鐵已滿）",
+        "footer_readable": true,
+        "labels": {
+          "Coins": {
+            "on_receipt": true,
+            "rect": [
+              34.0,
+              106.0,
+              31.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "金幣 +2"
+          },
+          "EarnedSnacks": {
+            "on_receipt": true,
+            "rect": [
+              46.0,
+              73.0,
+              124.0,
+              18.0
+            ],
+            "safe": true,
+            "text": "零食 +33"
+          },
+          "RelicName": {
+            "on_receipt": true,
+            "rect": [
+              51.0,
+              122.0,
+              119.0,
+              17.0
+            ],
+            "safe": true,
+            "text": "月環法杖"
+          },
+          "RelicStatus": {
+            "on_receipt": true,
+            "rect": [
+              51.0,
+              138.0,
+              119.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "重複收藏・星鐵已滿"
+          },
+          "SnackBalance": {
+            "on_receipt": true,
+            "rect": [
+              102.0,
+              53.0,
+              68.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "袋中零食 65"
+          },
+          "SnackBreakdown": {
+            "on_receipt": true,
+            "rect": [
+              46.0,
+              90.0,
+              124.0,
+              14.0
+            ],
+            "safe": true,
+            "text": "途中 16 ＋ 過關 17"
+          }
+        },
+        "owned_after": 1,
+        "owned_before": 1,
+        "reported": {
+          "coins": 2,
+          "duplicate": true,
+          "gems": 0,
+          "item": "moonstaff",
+          "shards": 0
+        },
+        "safe": [
+          0.0,
+          24.0,
+          195.0,
+          388.0
+        ],
+        "scroll_bottom": 180,
+        "png_sha256": "85c01b76c28fb9b08d2261da87bb46f808e14cdef30eb2d4e6a82f5c704e8968"
+      }
+    }
+  ],
+  "images": [
+    {
+      "file": "boss-ledger-before.webp",
+      "sha256": "d3105b5c81723ee6bc9c8f7f7ec9bd011af585056c46e5ba65d36d788fa83779"
+    },
+    {
+      "file": "boss-ledger.webp",
+      "sha256": "1f28b18f19ecf5cf9f700fd564a44b1aadb13223477005da951cd3df187c2d2d"
+    },
+    {
+      "file": "boss-ledger-full.webp",
+      "sha256": "310047ec233a9cdae1858e187d5e25cfbbcb685ab9ef7a6139fd839e74285fc0"
+    }
+  ]
+}

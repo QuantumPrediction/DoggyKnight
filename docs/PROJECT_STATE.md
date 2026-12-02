@@ -1,6 +1,14 @@
 # The Golden Knight — current project state
 
-Updated: 2026-12-01 (Hong Kong). Version: **0.9.1 development source**.
+Updated: 2026-12-02 (Hong Kong). Version: **0.9.1 development source**.
+
+## From the wheat field to the first camp
+
+The campaign now shows the actual snacks earned on victory, what came from the field and from clearing, what remains after spending, and exactly where the next button goes. Real boss loot distinguishes new items, duplicates and capped currencies. Cards preview the player's next rank, evolution ingredients and post-choice vigor; chapter three shows the Lady of the Lake at her own encounter. All twelve camp stops identify their chapter, next destination, balances and usable activities. The recovery page tells the player what reviving or restarting will do, including a return to the checkpoint wallet. Class selection keeps focus inside the picker and the prologue accepts page-by-page keyboard input. [31 player-facing changes and paired evidence](validation/campaign-fieldbook/README.md) · [Three playable departures and five in-game views](https://doggy-knight-playtest.quantumprediction.chatgpt.site/fieldbook/)
+
+[Draft #49](https://github.com/QuantumPrediction/DoggyKnight/pull/49) on `codex/campaign-fieldbook` builds on #48 at `01e4bce7909bcb1a639f472a93fd0e9a051856e8`; the tested implementation is `809540c80eda43bc0a7b8e36d57841913a71b12b`, tree `45cee6413de05293dac98f878bb3acd9f2227e3d`. Public web v24 uses site source `24553726f18a14aa52e59dcff9eeb14eef8a549f`. On two portrait viewports, all eight matched story wins kept the old reports and banked saves, 24 camp departures led to the intended rooms and 112 event-effect projections matched actual application. Godot passed 1,107/1,107 and web 19/19. Another complete run while rendering failed three timing assertions; both logs and the known shutdown warnings are retained. The tall screen now needs a swipe to reach the detailed victory footer. [Build and tests](validation/campaign-fieldbook/checks.json) · [Cross-game audit](validation/campaign-fieldbook/surfaces.md)
+
+The next independently testable visual gap is the pause menu: sound, music and vibration change their labels while each pair still uses the same icon. Target players remain at zero. Real phones, physical controllers, Windows, listening and external quality reviews remain open. Provisional overall quality remains 6–6.5/10.
 
 ## An illustrated permanent training manual
 

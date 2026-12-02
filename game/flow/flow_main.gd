@@ -867,7 +867,14 @@ func _on_level_finished(victory: bool) -> void:
 		_music(&"play", [&"fail"])
 		_set_state(State.FAILURE)
 		_screen = _add_ui(FlowParts.FAILURE, _screen_layer)
-		FlowParts.call_if_present(_screen, &"setup", [_last_result.duplicate(true)])
+		var recovery := _last_result.duplicate(true)
+		recovery["revive_used"] = _revive_used
+		if not is_endless() and not _checkpoint.is_empty():
+			recovery["retry_snacks"] = int(_checkpoint.snacks)
+		if _session != null and _session.spawner != null and not is_endless():
+			recovery["waves_cleared"] = _session.waves_cleared
+			recovery["waves_total"] = _session.spawner.total_waves()
+		FlowParts.call_if_present(_screen, &"setup", [recovery])
 		FlowParts.connect_if_present(_screen, &"retry_pressed", _on_failure_retry)
 		FlowParts.connect_if_present(_screen, &"title_pressed", _on_failure_title)
 		if _screen != null and _screen.has_signal(&"revive_pressed"):
@@ -1003,6 +1010,8 @@ func _enter_camp() -> void:
 		_start_level(_level_index + 1)
 		return
 	_camp.name = "Camp"
+	if _camp is Camp:
+		(_camp as Camp).route_chapter = chapter
 	if _camp.has_signal(&"training_opened"):
 		_camp.connect(&"training_opened", _bind_training_purchase)
 	_camp_holder.add_child(_camp)
@@ -1377,6 +1386,8 @@ func _on_event_opened() -> void:
 			and BuildRoutes.is_route_event(level_events.get_open_id()) and _session != null and _session.can_borrow_shield()
 	if _event_ui != null and _event_ui.has_method(&"set_shield_echo_available"):
 		_event_ui.call(&"set_shield_echo_available", offer_shield)
+	if _event_ui != null and _event_ui.has_method(&"set_event_source"):
+		_event_ui.call(&"set_event_source", level_events.get_open_event(), progression.get_deck())
 	_event_open = true
 	_apply_pause()
 
