@@ -25,7 +25,7 @@ var _class_buttons: Dictionary = {}
 var _tab_buttons: Dictionary = {}
 var _preview_slot: String = "weapon"
 var _fitting_mode := "try"
-var _atlas: Texture2D = preload("res://assets/illustrated/equipment/equipment_cutout.png")
+const ITEM_ATLAS: Texture2D = preload("res://assets/illustrated/equipment/equipment_cutout.png")
 const AtelierArt := preload("res://ui/equipment/atelier_art.gd")
 const FittingFigure := preload("res://ui/illustrated/worn_gear_preview.gd")
 const BANNER: Texture2D = preload("res://assets/illustrated/equipment/armory_forge.png")
@@ -189,13 +189,13 @@ func _picture(texture: Texture2D, minimum: Vector2) -> TextureRect:
 	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return picture
 
-func icon(entry: Dictionary) -> Texture2D:
+static func icon(entry: Dictionary) -> Texture2D:
 	var painted := StoryArt.object_icon(String(entry.get("id", "")))
 	if painted != null:
 		return painted
 	var atlas := AtlasTexture.new()
-	atlas.atlas = _atlas
-	var cell := Vector2(_atlas.get_width() / 6.0, _atlas.get_height() / 3.0)
+	atlas.atlas = ITEM_ATLAS
+	var cell := Vector2(ITEM_ATLAS.get_width() / 6.0, ITEM_ATLAS.get_height() / 3.0)
 	var index := int(entry.icon)
 	atlas.region = Rect2(Vector2(index % 6, floori(index / 6.0)) * cell, cell)
 	atlas.filter_clip = true

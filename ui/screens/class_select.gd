@@ -33,6 +33,11 @@ var _ultimate: Label
 var _fact_paper := StyleBoxFlat.new()
 var _compact_paper := StyleBoxEmpty.new()
 
+const PAD_ACTIONS := {
+	JOY_BUTTON_A: &"ui_accept", JOY_BUTTON_DPAD_LEFT: &"ui_left", JOY_BUTTON_DPAD_RIGHT: &"ui_right",
+	JOY_BUTTON_DPAD_UP: &"ui_up", JOY_BUTTON_DPAD_DOWN: &"ui_down",
+}
+
 func _ready() -> void:
 	UiKit.setup_root(self)
 	set_anchors_preset(Control.PRESET_TOP_LEFT)
@@ -124,11 +129,53 @@ func _ready() -> void:
 	cancel_button = UiKit.button(tr("UI_BACK"), &"ButtonAlt", Vector2(0, 24))
 	cancel_button.pressed.connect(func() -> void: cancelled.emit())
 	page.add_child(cancel_button)
+	_bind_focus()
 	select(HeroClasses.valid_id(GameState.hero_class))
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 	_layout.call_deferred()
 	choices[HeroClasses.IDS.find(selected)].grab_focus()
+
+func _bind_focus() -> void:
+	var order: Array[Button] = choices.duplicate()
+	order.append(confirm_button)
+	if reinforced_button != null:
+		order.append(reinforced_button)
+	order.append(cancel_button)
+	for i in order.size():
+		var button := order[i]
+		button.focus_previous = button.get_path_to(order[posmod(i - 1, order.size())])
+		button.focus_next = button.get_path_to(order[(i + 1) % order.size()])
+		button.focus_neighbor_left = button.focus_previous
+		button.focus_neighbor_right = button.focus_next
+		button.focus_neighbor_top = button.focus_previous
+		button.focus_neighbor_bottom = button.focus_next
+	for tab in choices:
+		tab.focus_neighbor_top = tab.get_path_to(cancel_button)
+		tab.focus_neighbor_bottom = tab.get_path_to(confirm_button)
+	confirm_button.focus_neighbor_bottom = confirm_button.get_path_to(cancel_button)
+	if reinforced_button != null:
+		reinforced_button.focus_neighbor_bottom = reinforced_button.get_path_to(cancel_button)
+	cancel_button.focus_neighbor_top = cancel_button.get_path_to(confirm_button)
+	cancel_button.focus_neighbor_bottom = cancel_button.get_path_to(choices[0])
+
+func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree() or is_queued_for_deletion():
+		return
+	var pad := event as InputEventJoypadButton
+	if event.is_action(&"back") or event.is_action(&"ui_cancel") or (pad and pad.button_index == JOY_BUTTON_B):
+		get_viewport().set_input_as_handled()
+		if event.is_released():
+			cancelled.emit()
+		return
+	if pad:
+		var action: StringName = PAD_ACTIONS.get(pad.button_index, &"")
+		if action != &"" and not pad.is_action(action):
+			var mapped := InputEventAction.new()
+			mapped.action = action
+			mapped.pressed = pad.pressed
+			get_viewport().push_input(mapped, true)
+			get_viewport().set_input_as_handled()
 
 func _class_tab(id: StringName) -> Button:
 	var class_name_text := tr(HeroClasses.get_data(id).display_name)
@@ -181,6 +228,10 @@ func _fact_value(title: String) -> Label:
 
 func select(id: StringName) -> void:
 	selected = HeroClasses.valid_id(id)
+	var current_tab: Button = choices[HeroClasses.IDS.find(selected)]
+	confirm_button.focus_neighbor_top = confirm_button.get_path_to(current_tab)
+	if reinforced_button != null:
+		reinforced_button.focus_neighbor_top = reinforced_button.get_path_to(current_tab)
 	var data := HeroClasses.get_data(selected)
 	_portrait.texture = ACTION_ART[selected]
 	_description.text = tr(data.description)

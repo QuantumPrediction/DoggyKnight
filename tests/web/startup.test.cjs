@@ -145,3 +145,15 @@ test('the fixed journal opens read-only and offers all chapters without WebGL', 
   assert.equal((await visit({ search: '?check=1&visit=journal' })).args, undefined);
   assert.deepEqual((await visit({ search: '?visit=constructor' })).args, []);
 });
+
+test('wheat field practice opens a permitted class and the illustrated fallback', async () => {
+  for (const role of ['knight', 'mage', 'archer', 'constructor', 'res://elsewhere']) {
+    const view = await visit({ search: '?visit=field&role=' + role });
+    const expected = ['mage', 'archer'].includes(role) ? role : 'knight';
+    assert.deepEqual(view.args, ['res://game/flow/field_visit.tscn', '--', expected]);
+  }
+  const fallback = await visit({ search: '?visit=field&role=archer', missing: ['WebGL 2'] });
+  fallback.controls.retry.onclick();
+  assert.equal(fallback.destination, 'fieldbook/');
+  assert.deepEqual((await visit({ search: '?role=mage' })).args, []);
+});
