@@ -5,15 +5,7 @@ extends Node
 const ADVENTURE := preload("res://game/flow/main.tscn")
 const CHAPTER := {"scroll": 1, "wake": 2, "fish": 4, "training": 1}
 
-class VisitStore extends SaveStore:
-	var session: Dictionary
-
-	func read() -> Dictionary:
-		return session.duplicate(true)
-
-	func write_data(data: Dictionary) -> bool:
-		session = SaveStore.sanitize(data)
-		return true
+const VisitStore := preload("res://game/flow/visit_save_store.gd")
 
 var activity := "scroll"
 
