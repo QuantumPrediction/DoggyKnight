@@ -25,6 +25,14 @@ var _class_buttons: Dictionary = {}
 var _tab_buttons: Dictionary = {}
 var _preview_slot: String = "weapon"
 var _fitting_mode := "try"
+var slot_filter := "all"
+var _filters: HBoxContainer
+var _filter_buttons: Dictionary = {}
+var _return_scroll := 0
+var _return_item := ""
+var _focus_target := ""
+var _help_button: Button
+var _receipt := ""
 const ITEM_ATLAS: Texture2D = preload("res://assets/illustrated/equipment/equipment_cutout.png")
 const AtelierArt := preload("res://ui/equipment/atelier_art.gd")
 const FittingFigure := preload("res://ui/illustrated/worn_gear_preview.gd")
@@ -59,6 +67,7 @@ func _ready() -> void:
 	_root = VBoxContainer.new()
 	_root.add_theme_constant_override("separation", 4)
 	add_child(_root)
+	_root.minimum_size_changed.connect(_layout.call_deferred)
 	var banner := Control.new()
 	banner.custom_minimum_size.y = 34
 	_root.add_child(banner)
@@ -95,6 +104,14 @@ func _ready() -> void:
 		var button := _button({"owned": "配裝", "common": "普通商店", "epic": "史詩商場"}[id], func() -> void: _choose_tab(id))
 		_tab_buttons[id] = button
 		tabs.add_child(button)
+	_filters = HBoxContainer.new()
+	_filters.add_theme_constant_override("separation", 3)
+	_root.add_child(_filters)
+	for id: String in ["all", "weapon", "armor", "treasure"]:
+		var button := _button({"all": "全部", "weapon": "武器", "armor": "護甲", "treasure": "寶物"}[id], _choose_filter.bind(id))
+		button.name = "Filter_" + id
+		_filter_buttons[id] = button
+		_filters.add_child(button)
 	_body_scroll = ScrollContainer.new()
 	_body_scroll.custom_minimum_size.y = 36
 	_body_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -120,12 +137,52 @@ func _ready() -> void:
 	var footer := HBoxContainer.new()
 	footer.add_theme_constant_override("separation", 4)
 	_root.add_child(footer)
-	footer.add_child(_button("規則", _help))
+	_help_button = _button("規則", _help)
+	footer.add_child(_help_button)
 	footer.add_child(_button("返回", func() -> void:
 		if not back():
 			closed.emit()))
 	get_viewport().size_changed.connect(_layout)
 	_layout()
+	refresh()
+
+func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree():
+		return
+	var pad := event as InputEventJoypadButton
+	if event.is_pressed() and not event.is_echo() and (event.is_action_pressed("back") or (pad != null and pad.button_index == JOY_BUTTON_B)):
+		get_viewport().set_input_as_handled()
+		if not back():
+			closed.emit()
+		return
+	if pad != null:
+		UiKit.forward_menu_pad(pad, get_viewport())
+
+func _sync_navigation() -> void:
+	var buttons: Array[Button] = []
+	for node: Node in _root.find_children("*", "Button", true, false):
+		var button := node as Button
+		if button.is_visible_in_tree() and not button.disabled:
+			buttons.append(button)
+	UiKit.focus_ring(buttons)
+	var current := get_viewport().gui_get_focus_owner()
+	if not _focus_target.is_empty() or current not in buttons:
+		var preferred: Button
+		for button: Button in buttons:
+			if button.name == _focus_target:
+				preferred = button
+		if preferred == null and not buttons.is_empty():
+			preferred = buttons[0]
+		if preferred != null:
+			preferred.grab_focus()
+	_focus_target = ""
+
+func _choose_filter(id: String) -> void:
+	if id not in ["all", "weapon", "armor", "treasure"]:
+		return
+	slot_filter = id
+	_body_scroll.scroll_vertical = 0
+	_focus_target = "Filter_" + id
 	refresh()
 
 func _layout() -> void:
@@ -249,11 +306,15 @@ func refresh() -> void:
 		_skin(_class_buttons[id], id == hero)
 	for id in _tab_buttons:
 		_skin(_tab_buttons[id], id == tab)
+	for id in _filter_buttons:
+		_skin(_filter_buttons[id], id == slot_filter)
 	_clear(_list)
 	var entries: Array[Dictionary] = []
 	var featured: Dictionary = {}
 	for entry in EquipmentInventory.RULES.items:
 		if entry.hero != "all" and entry.hero != hero:
+			continue
+		if slot_filter != "all" and entry.slot != slot_filter:
 			continue
 		if tab == "owned":
 			if int(profile.owned.get(entry.id, 0)) == 0:
@@ -263,15 +324,33 @@ func refresh() -> void:
 		entries.append(entry)
 		if featured.is_empty() or selected == entry.id:
 			featured = entry
+	var count := _label("%s · %d 件%s" % [HERO_NAMES[hero], entries.size(), " · 已裝備優先" if tab == "owned" else ""], 7, MUTED)
+	count.name = "ShelfCount"
+	_list.add_child(count)
 	if tab == "owned":
-		_loadout_display(profile)
-		_loadout_strip(profile)
-		_resonance_summary(_list, profile)
-		if entries.is_empty():
-			_list.add_child(_label("行囊還是空的。普通商店有武器和護甲，史詩商場另有寶物。", 8, MUTED))
+		if slot_filter == "all":
+			_loadout_display(profile)
+			_loadout_strip(profile)
+			_resonance_summary(_list, profile)
+		entries.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+			var worn: Array = profile.loadouts.get(hero, {}).values()
+			if worn.has(a.id) != worn.has(b.id):
+				return worn.has(a.id)
+			return str(a.id) < str(b.id))
 	elif not featured.is_empty():
 		_list.add_child(_featured_item(featured, profile))
 		entries.erase(featured)
+	if featured.is_empty():
+		_list.add_child(_label("這一格尚無收藏。" if tab == "owned" else "這個貨架沒有此類裝備。", 9, MUTED))
+		var browse := _button("前往寶物貨架" if slot_filter == "treasure" else "瀏覽普通裝備" if tab == "owned" else "顯示全部", func() -> void:
+			if slot_filter == "treasure" and tab != "epic":
+				_choose_tab("epic")
+			elif tab == "owned":
+				_choose_tab("common")
+			else:
+				_choose_filter("all"))
+		browse.name = "BrowseEmptyShelf"
+		_list.add_child(browse)
 	if not entries.is_empty():
 		var grid := GridContainer.new()
 		grid.columns = 2
@@ -387,7 +466,9 @@ func _loadout_strip(profile: Dictionary) -> void:
 			if id != "":
 				show_item(id)
 			else:
+				slot_filter = "treasure" if slot.begins_with("treasure") else slot
 				_choose_tab("epic" if slot.begins_with("treasure") else "common"))
+		button.name = "Loadout_" + slot
 		button.custom_minimum_size.y = 40
 		row.add_child(button)
 		var box := VBoxContainer.new()
@@ -539,12 +620,15 @@ func _choose_fitting(mode: String) -> void:
 		stats.add_child(_label("試穿本件 · " + effect, 8, CREAM))
 
 func _details_refresh() -> void:
+	_sync_navigation.call_deferred()
 	_clear(_details)
 	_clear(_actions)
 	_set_banner()
 	_actions.visible = _showing_details
 	_classes.visible = not _showing_details
 	_tabs.visible = not _showing_details
+	_filters.visible = not _showing_details
+	_help_button.disabled = not _confirm.is_empty()
 	if not _showing_details:
 		return
 	var entry := EquipmentInventory.item(selected)
@@ -596,11 +680,7 @@ func _details_refresh() -> void:
 				_details.add_child(_label("下一級：" + EquipmentInventory.effect_text(entry, level + 1), 8, GREEN))
 	_details.add_child(_label("出發屬性含永久訓練及套裝；不含當局把戲、暴擊及觸發加成。數值沿用實際取整規則。", 7, MUTED))
 	if not _confirm.is_empty():
-		_actions.add_child(_label(str(_confirm.message), 9, GOLD))
-		var row := HBoxContainer.new()
-		_actions.add_child(row)
-		row.add_child(_button("確認", _confirm_transaction))
-		row.add_child(_button("取消", func() -> void: _confirm.clear(); _details_refresh()))
+		_confirmation_actions("確認")
 		return
 	if level == 0:
 		var unlocked := int(entry.chapter) <= mini(GameState.chapters_cleared + 1, GameState.CHAPTER_COUNT)
@@ -610,6 +690,7 @@ func _details_refresh() -> void:
 			var price := int(entry[currency])
 			var affordable := int(profile[currency]) >= price
 			var button := _button("%d %s" % [price, "金幣" if currency == "coins" else "寶石"], _ask.bind("buy", "", currency))
+			button.name = "Buy_" + currency
 			button.disabled = not unlocked or not affordable
 			buy.add_child(button)
 		var note := _purchase_note(entry, profile) if unlocked else "第 %d 章開放" % int(entry.chapter)
@@ -618,6 +699,7 @@ func _details_refresh() -> void:
 		if can_forge:
 			var cost := EquipmentInventory.upgrade_cost(entry, level)
 			var button := _button("鍛造  %d 金幣%s" % [cost.coins, " + %d 星鐵" % cost.shards if int(cost.shards) > 0 else ""], _ask.bind("upgrade", "", "coins"))
+			button.name = "ForgeItem"
 			button.disabled = int(profile.coins) < int(cost.coins) or int(profile.shards) < int(cost.shards)
 			_actions.add_child(button)
 			if button.disabled:
@@ -627,7 +709,9 @@ func _details_refresh() -> void:
 		var loadout_actions := HBoxContainer.new()
 		loadout_actions.add_theme_constant_override("separation", 3)
 		_actions.add_child(loadout_actions)
-		loadout_actions.add_child(_button(("卸下" if equipped else "裝備至") + SLOT_NAMES[_preview_slot], _execute.bind("unequip" if equipped else "equip", _preview_slot, "coins")))
+		var equip := _button(("卸下" if equipped else "裝備至") + SLOT_NAMES[_preview_slot], _execute.bind("unequip" if equipped else "equip", _preview_slot, "coins"))
+		equip.name = "EquipItem"
+		loadout_actions.add_child(equip)
 		if element != "":
 			loadout_actions.add_child(_button("元素刻印 · 免費改配", _open_elements))
 
@@ -679,6 +763,7 @@ func _choose_element(element: String) -> void:
 	if not EquipmentInventory.ELEMENTS.has(element):
 		return
 	_element_choice = element
+	_focus_target = "Element_" + element
 	_confirm.clear()
 	_details_refresh()
 
@@ -724,16 +809,31 @@ func _elements_refresh(entry: Dictionary, profile: Dictionary) -> void:
 	_comparison_rows(EquipmentPreview.compare_element(profile, hero, entry.id, _element_choice))
 	_details.add_child(_label("免費、必定成功，保留等級。當關配裝保留到過關；新刻印在下一關生效。", 7, MUTED))
 	if not _confirm.is_empty():
-		_actions.add_child(_label(str(_confirm.message), 8, GOLD))
-		var row := HBoxContainer.new()
-		_actions.add_child(row)
-		row.add_child(_button("確認刻印", _confirm_transaction))
-		row.add_child(_button("取消", func() -> void: _confirm.clear(); _details_refresh()))
+		_confirmation_actions("確認刻印")
 	else:
 		var current := EquipmentInventory.element_of(profile, selected)
 		var apply := _button("已是%s刻印" % EquipmentInventory.element_name(current) if current == _element_choice else "刻印為%s · 免費" % EquipmentInventory.element_name(_element_choice), _ask.bind("attune", _element_choice, "coins"))
 		apply.disabled = current == _element_choice
 		_actions.add_child(apply)
+
+func _confirmation_actions(caption: String) -> void:
+	_actions.add_child(_label(str(_confirm.message), 8, GOLD))
+	var row := HBoxContainer.new()
+	_actions.add_child(row)
+	var accept := _button(caption, _confirm_transaction)
+	accept.name = "ConfirmTransaction"
+	row.add_child(accept)
+	var cancel := _button("取消", _cancel_confirmation)
+	cancel.name = "CancelTransaction"
+	row.add_child(cancel)
+	for node: Node in _details.find_children("*", "Button", true, false):
+		(node as Button).disabled = true
+
+func _cancel_confirmation() -> void:
+	var action := str(_confirm.get("action", ""))
+	_focus_target = "Buy_" + str(_confirm.get("currency", "coins")) if action == "buy" else "ForgeItem" if action == "upgrade" else "Element_" + _element_choice
+	_confirm.clear()
+	_details_refresh()
 
 func _stat_text(key: String, value: float) -> String:
 	match key:
@@ -802,7 +902,14 @@ func _ask(action: String, slot: String, currency: String) -> void:
 		text = "鍛造至 Lv.%d\n支付 %d 金幣%s，必定成功。" % [level + 1, cost.coins, " + %d 星鐵" % cost.shards if int(cost.shards) > 0 else ""]
 	elif action == "attune":
 		text = "%s → %s刻印\n免費，保留等級；共用此物品的職業一起改變。" % [entry.name, EquipmentInventory.element_name(slot)]
+	if action in ["buy", "upgrade"]:
+		var balance := int(GameState.equipment[currency])
+		var price := int(entry[currency]) if action == "buy" else int(cost.coins)
+		text += "\n%s餘額 %d → %d" % ["寶石" if currency == "gems" else "金幣", balance, maxi(0, balance - price)]
+		if action == "upgrade" and int(cost.shards) > 0:
+			text += " · 星鐵 %d → %d" % [int(GameState.equipment.shards), maxi(0, int(GameState.equipment.shards) - int(cost.shards))]
 	_confirm = {"action": action, "id": selected, "hero": hero, "slot": slot, "currency": currency, "message": text}
+	_focus_target = "CancelTransaction"
 	_details_refresh()
 
 func _confirm_transaction() -> void:
@@ -816,14 +923,27 @@ func _execute(action: String, slot: String, currency: String, id: String = "", c
 	if not commit.is_valid():
 		_message.text = "無法儲存，請稍後再試。"
 		return
+	var before := GameState.equipment.duplicate(true)
 	var result: Dictionary = commit.call(action, selected if id == "" else id, hero if class_id == "" else class_id, slot, currency)
 	_message.text = str(result.message) + (" · 下一關生效" if result.ok else "")
+	_receipt = ""
+	if result.ok:
+		var parts: PackedStringArray = []
+		for key: String in ["coins", "gems", "shards"]:
+			if int(before[key]) != int(GameState.equipment[key]):
+				parts.append("%s %d → %d" % [{"coins": "金幣", "gems": "寶石", "shards": "星鐵"}[key], before[key], GameState.equipment[key]])
+		_receipt = " · ".join(parts)
+		if not _receipt.is_empty():
+			_message.text += "\n" + _receipt
 	_message.add_theme_color_override("font_color", GREEN if result.ok else RED)
 	if result.ok:
 		Sfx.play(&"level_up" if action == "upgrade" else &"pickup")
+	_focus_target = "ForgeItem" if action == "upgrade" else "Element_" + _element_choice if action == "attune" else "EquipItem"
 	refresh()
 
 func _help() -> void:
+	if not _showing_details:
+		_remember_shelf()
 	_set_banner()
 	_choosing_element = false
 	_showing_details = true
@@ -833,6 +953,7 @@ func _help() -> void:
 	_actions.hide()
 	_classes.hide()
 	_tabs.hide()
+	_filters.hide()
 	_body_scroll.scroll_vertical = 0
 	_clear(_details)
 	_details.add_child(_label("工坊手札", 14, GOLD))
@@ -842,11 +963,15 @@ func _help() -> void:
 	_details.add_child(_label("頭目每次 20% 掉史詩。連續 4 次未掉，第 5 次必得。物品從當章及較早章池等機率抽取。", 9))
 	_details.add_child(_label("每章首次擊敗頭目得 20 寶石。商場明碼選購，沒有付費抽獎。本版尚未開放真實付款。", 9))
 	_details.add_child(_label("配裝在下一關生效；續玩或重試保留當關檢查點的裝備。未過關的成長與零食會回復到檢查點。", 9))
+	_sync_navigation.call_deferred()
 
 func show_item(id: String) -> void:
 	var entry := EquipmentInventory.item(id)
 	if entry.is_empty():
 		return
+	if not _showing_details:
+		_remember_shelf()
+		_return_item = id
 	selected = id
 	_choosing_element = false
 	_fitting_mode = "try"
@@ -866,6 +991,9 @@ func show_item(id: String) -> void:
 	_layout.call_deferred()
 
 func back() -> bool:
+	if not _confirm.is_empty():
+		_cancel_confirmation()
+		return true
 	if not _showing_details:
 		return false
 	if _choosing_element:
@@ -878,4 +1006,21 @@ func back() -> bool:
 	_confirm.clear()
 	_body_scroll.scroll_vertical = 0
 	refresh()
+	_restore_shelf.call_deferred()
 	return true
+
+func _remember_shelf() -> void:
+	_return_scroll = _body_scroll.scroll_vertical
+	_return_item = selected
+
+func _restore_shelf() -> void:
+	_body_scroll.follow_focus = false
+	var card := _list.find_child("Item_" + _return_item, true, false) as Button
+	if card != null:
+		card.grab_focus()
+	_body_scroll.scroll_vertical = _return_scroll
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if is_instance_valid(_body_scroll):
+		_body_scroll.scroll_vertical = _return_scroll
+		_body_scroll.follow_focus = true

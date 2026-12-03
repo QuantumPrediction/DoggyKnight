@@ -668,3 +668,18 @@ UI_DESK_CREDIT_KEYS,翻頁鍵或手把肩鍵翻頁
 UI_TRIAL_FIRST_CLEAR,首次紀錄！清除 %d 波
 UI_JOURNAL_ARCHER_CAPTION,"稻草人
 弓兵"
+
+CAMP_PLAY_PAUSE,暫停活動
+CAMP_PLAY_RESUME,繼續活動
+CAMP_PLAY_SECONDS,%d 秒
+CAMP_PLAY_ALL_STARS,三星目標已達成
+CAMP_PLAY_NEXT_STAR,第 %d 星 · 還差 %d
+CAMP_PLAY_WAKE_KEYS,J / K / L · 對應左中右
+CAMP_PLAY_WAKE_PAD,方向鍵 左 / 下 / 右 · 敲鈴
+CAMP_PLAY_FISH_KEYS,A / D 或左右鍵 · 接魚避靴
+CAMP_PLAY_FISH_PAD,左搖桿 / 左右鍵 · 接魚避靴
+CAMP_PLAY_SCROLL_KEYS,按住空白鍵拉 · 遇墨放開
+CAMP_PLAY_SCROLL_PAD,按住 A 拉 · 遇墨放開
+CAMP_PLAY_SCROLL_TOUCH,向下拉卷軸 · 遇墨停手
+CAMP_PLAY_INK_WAIT,放開 · 等墨跡通過
+CAMP_PLAY_INK_CLEAR,墨跡通過 · 可以再拉

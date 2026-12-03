@@ -2,7 +2,15 @@
 
 Updated: 2026-12-03 (Hong Kong). Version: **0.9.1 development source**.
 
-## The knight's travel desk and the road home
+## Camp craft and workshop navigation — 27 upgrades
+
+`codex/knight-craft-pass` continues draft #50 at `b37be37cac62076b5ec634d8ab0c4e794babe0c2`. Six original painted props replace the remaining active-game blocks in three camp activities. Their shared header shows real seconds, next-star targets and pause; touch, keyboard and simulated controller paths share the existing mechanics. The workshop adds slot shelves, return position, contained focus, safe confirmation and actual wallet receipts. [27 implemented changes](validation/knight-craft-pass/README.md) · [Cross-game scope](validation/knight-craft-pass/surfaces.md)
+
+Godot **1,131/1,131**, web **20/20**. Across the v25 and candidate shipped packs, **30/30 formal camp outcomes match**, all returns work and result controls have zero measured overflow. Six real Window input cases in the delivered pack pass at 360×640 and 390×844 with a simulated notch. All 14 registered scenes and 36 rooms load. [Checks](validation/knight-craft-pass/checks.json) · [Pack fingerprints](validation/knight-craft-pass/candidate-pack.json)
+
+This session has no new rendered game frames: X11 could not create a display socket, the preview lacks WebGL 2 and subsequent CUA binding timed out. The site labels its camp screenshots as earlier-version evidence. The new art was inspected separately; in-game visual composition and physical devices still need review. Existing shutdown resource warnings remain. Next: capture these same six camp cases and test workshop focus with a real controller in a rendering-capable environment. No Windows download was produced. Public release IDs are recorded in the release receipt after publication.
+
+## Previous: the knight's travel desk and the road home
 
 [Draft #50](https://github.com/QuantumPrediction/DoggyKnight/pull/50) builds on draft #49 at `fe4fa1da1603e55fa3f637e5178fda3f21b927b1`. Implementation `463d4a40acff79d135303ce49047f06e207a24f0`, tree `643156f8101ab108e214efe7d6317e59460ef991`. Public web v25 was built from `f3e96a6c5cb034d98b6270f355bf28468f7fde6c`. The pause menu now identifies the current room and usable actions. Players can see both scarecrow attacks with the sound off, compare the real hard-mode stakes, practise endless waves with any class and pause the credits to read the licenses. Both versions of the six-chapter journal now illustrate every opening enemy. [28 player-facing changes and paired frames](validation/knight-chronicle/README.md) · [Play an endless trial](https://doggy-knight-playtest.quantumprediction.chatgpt.site/trials/)
 

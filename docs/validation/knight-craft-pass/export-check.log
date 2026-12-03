@@ -1,0 +1,7 @@
+SPELL_OK: two distinct translated cues and atlas cells, then a clean dismissal
+FIELD_VISITS_OK three real room 1-2 departures, six emblems and isolated saves
+TRAINING_OK packed five-stat manual, 25 to 15, one permanent rank, isolated visit and return
+PASTIMES_OK 3 packed activities, artwork, captions, return and isolated camp saves
+JOURNAL_OK: 36 packed chapter names, locations and first waves
+PACK_OK: 6 chapters, 36 levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, 29 illustrated textures, production UI, 24 music layers match the source audio packets; tests excluded
+Web playtest ready in /workspace/scratch/96d4a4f6ee5e/golden-site/.sites-checkout/dist (118,504,621 bytes)

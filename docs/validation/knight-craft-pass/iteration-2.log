@@ -1,0 +1,35 @@
+== 匯入資源 ==
+== 執行測試 ==
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+res://tests/equipment/test_craft_navigation.gd
+  ok      test_slot_filters_keep_class_and_ownership_constraints_without_spending
+  ok      test_empty_loadout_opens_matching_shelf_and_empty_treasure_has_a_route
+  ok      test_back_restores_shelf_scroll_and_selected_item_focus
+  ok      test_confirmation_defaults_to_cancel_and_back_only_dismisses_confirmation
+  ok      test_purchase_receipt_uses_committed_wallet_and_cannot_double_charge
+  ok      test_failed_commit_shows_error_without_a_false_receipt
+  ok      test_controller_back_and_focus_ring_stay_inside_workshop
+  FAIL    test_filter_header_and_confirmation_fit_notched_safe_area
+          - actions [P: (6.0, 492.0), S: (308.0, 69.0)] safe [P: (0.0, 24.0), S: (320.0, 286.0)]: expected true
+          - root [P: (6.0, 30.0), S: (308.0, 575.0)] safe [P: (0.0, 24.0), S: (320.0, 286.0)]: expected true
+
+res://tests/line_d/test_craft_controls.gd
+  ok      test_wake_keyboard_and_pad_judge_the_actual_chart_once_per_press
+  ok      test_fish_held_motion_stops_on_release_and_touch_reclaims_control
+  ok      test_controller_deadzone_keeps_bowl_still_then_allows_analog_motion
+  ok      test_scroll_hold_and_release_require_stopping_at_ink
+  ok      test_pause_consumes_held_controls_and_resumes_without_stale_movement
+  ok      test_back_and_start_pause_countdown_without_advancing_clock
+  ok      test_grade_ribbon_uses_real_thresholds_and_configured_warning
+  FAIL    test_result_and_pause_controls_stay_in_safe_area_with_notch
+          - scroll actor clears report: expected true
+  ok      test_original_reward_is_applied_once_after_pause_and_finish
+
+17 tests, 2 failed, 0 broken files
+WARNING: 7 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+測試失敗。

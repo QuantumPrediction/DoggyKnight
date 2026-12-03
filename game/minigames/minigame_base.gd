@@ -58,6 +58,9 @@ var _go_left: float = 0.0
 var _stars_lit: int = 0
 var _grade_sfx_done: bool = false
 var _star_pop: Array[float] = [0.0, 0.0, 0.0]
+var controls := CampPlayControls.new()
+var play_ribbon: CampPlayRibbon
+var _resume_button: Button
 
 
 func _ready() -> void:
@@ -73,6 +76,7 @@ func _ready() -> void:
 	resized.connect(_relayout)
 	EventBus.app_backgrounded.connect(_on_app_backgrounded)
 	EventBus.app_foregrounded.connect(_on_app_foregrounded)
+	EventBus.back_requested.connect(_toggle_pause)
 	_relayout()
 	if auto_start:
 		start()
@@ -84,6 +88,7 @@ func _process(delta: float) -> void:
 
 ## 開始(或重新開始)倒數。
 func start() -> void:
+	controls.clear()
 	time_left = config.duration_sec
 	countdown_left = config.countdown_sec
 	play_elapsed = 0.0
@@ -143,15 +148,28 @@ func pause_game() -> void:
 	if state != State.COUNTDOWN and state != State.PLAYING:
 		return
 	_paused_from = state
+	controls.clear()
 	_set_state(State.PAUSED)
 	_on_paused(true)
+	_resume_button.grab_focus(true)
 
 
 func resume_game() -> void:
 	if state != State.PAUSED:
 		return
+	controls.clear()
+	_resume_button.release_focus()
 	_set_state(_paused_from)
 	_on_paused(false)
+
+
+func _toggle_pause() -> void:
+	if not is_visible_in_tree():
+		return
+	if state == State.PAUSED:
+		resume_game()
+	elif state in [State.COUNTDOWN, State.PLAYING]:
+		pause_game()
 
 
 func is_paused() -> bool:
@@ -193,6 +211,25 @@ func time_ratio() -> float:
 ## Own the whole confirm gesture while the result is open. A press that began
 ## before the reading interval (or in play) cannot close on keyup or auto-repeat.
 func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree():
+		return
+	var pad_event := event as InputEventJoypadButton
+	if state in [State.COUNTDOWN, State.PLAYING, State.PAUSED]:
+		var key := event as InputEventKey
+		var pause_key := key != null and (key.physical_keycode if key.physical_keycode != 0 else key.keycode) == KEY_P
+		if event.is_pressed() and not event.is_echo() and (event.is_action(&"back") or pause_key or (pad_event != null and pad_event.button_index == JOY_BUTTON_START)):
+			_toggle_pause()
+			get_viewport().set_input_as_handled()
+			return
+		if state == State.PAUSED:
+			if event.is_pressed() and not event.is_echo() and (event.is_action(&"ui_accept") or (pad_event != null and pad_event.button_index == JOY_BUTTON_A)):
+				resume_game()
+				get_viewport().set_input_as_handled()
+			return
+		if state == State.PLAYING and controls.feed(event):
+			_on_play_input(event)
+			get_viewport().set_input_as_handled()
+			return
 	if state != State.RESULTS or not is_visible_in_tree():
 		return
 	var pad := event as InputEventJoypadButton
@@ -226,6 +263,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			close()
 			return
 	if state == State.PLAYING:
+		controls.feed(event)
 		if _on_play_input(event):
 			get_viewport().set_input_as_handled()
 
@@ -366,6 +404,7 @@ func _spawn_star_fx(at: Vector2) -> void:
 
 
 func _end_play() -> void:
+	controls.clear()
 	score = maxi(0, _compute_score())
 	grade = config.grading.grade_for(score)
 	var target: Object = reward_target if reward_target != null else get_node_or_null(^"/root/GameState")
@@ -445,6 +484,10 @@ func _build_overlay() -> void:
 	_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_overlay.draw.connect(_draw_overlay)
 	add_child(_overlay)
+	play_ribbon = CampPlayRibbon.new()
+	play_ribbon.name = "PlayRibbon"
+	_overlay.add_child(play_ribbon)
+	play_ribbon.pause_pressed.connect(pause_game)
 
 	_countdown_label = MinigameUi.make_label("", MinigameUi.FONT_XL, Color("ffe066"))
 	_countdown_label.name = "Countdown"
@@ -462,6 +505,9 @@ func _build_overlay() -> void:
 	_pause_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_pause_box.add_child(MinigameUi.make_label(tr("UI_PAUSED"), MinigameUi.FONT_L))
 	_pause_box.add_child(MinigameUi.make_label(tr("MINIGAME_TAP_TO_CONTINUE"), MinigameUi.FONT_S))
+	_resume_button = UiKit.button(tr("CAMP_PLAY_RESUME"), &"ButtonAlt", Vector2(116, 24), true)
+	_resume_button.pressed.connect(resume_game)
+	_pause_box.add_child(_resume_button)
 	_overlay.add_child(_pause_box)
 
 	_results_box = CampResultCard.new()
@@ -479,6 +525,8 @@ func _build_overlay() -> void:
 func _layout_overlay() -> void:
 	var safe := SafeArea.get_safe_rect()
 	var center := safe.get_center()
+	play_ribbon.position = safe.position + Vector2(4, 4)
+	play_ribbon.size = Vector2(safe.size.x - 8, 39)
 	_countdown_label.size = Vector2(80, 48)
 	_countdown_label.position = (_countdown_center() - _countdown_label.size * 0.5).round()
 	_countdown_label.pivot_offset = _countdown_label.size * 0.5
@@ -509,6 +557,9 @@ func _results_top_min() -> float:
 func _update_overlay() -> void:
 	if _overlay == null:
 		return
+	play_ribbon.visible = state in [State.COUNTDOWN, State.PLAYING]
+	if play_ribbon.visible:
+		play_ribbon.update_state(config.minigame_id, time_left, time_ratio(), _compute_score(), config.grading, state == State.PLAYING, config.time_warning_sec)
 	_countdown_label.visible = state == State.COUNTDOWN
 	if state == State.COUNTDOWN:
 		_countdown_label.text = str(maxi(1, ceili(countdown_left)))
@@ -545,8 +596,6 @@ func _update_overlay() -> void:
 func _draw_overlay() -> void:
 	if state == State.IDLE or state == State.CLOSED:
 		return
-	if state == State.COUNTDOWN or state == State.PLAYING or state == State.PAUSED:
-		_draw_time_bar()
 	match state:
 		State.COUNTDOWN:
 			# 倒數數字後面的圓,每秒縮小一次。
