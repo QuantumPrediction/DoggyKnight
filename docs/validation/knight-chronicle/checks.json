@@ -13,7 +13,11 @@
     "deployment_id": "appgdep_6b10ee7830108191b5a704190e5c5112",
     "public_trial": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/trials/",
     "public_views": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/fieldbook/#travel-desk",
-    "production_browser": "Public Chrome opened the three trial links page, followed the mage entry and used the WebGL 2 fallback to return. Two wave-four and four fieldbook images all decoded at 360x640. This browser lacks WebGL 2, so actual combat rendering was verified separately on the identical game pack with Linux X11."
+    "production_browser": "Public Chrome opened the three trial links page, followed the mage entry and used the WebGL 2 fallback to return. Two wave-four and four fieldbook images all decoded at 360x640. This browser lacks WebGL 2, so actual combat rendering was verified separately on the identical game pack with Linux X11.",
+    "public_integrity_check": {
+      "url": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/?check=1",
+      "observed_text": "檔案檢查通過。引擎已編譯，六章遊戲資料完整。"
+    }
   },
   "full_suite": {
     "test_count": 1114,
