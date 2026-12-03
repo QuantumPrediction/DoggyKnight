@@ -1,4 +1,20 @@
+# Integration checkpoint — mobile Phase 1
+
+[Draft #52](https://github.com/QuantumPrediction/DoggyKnight/pull/52) contains implementation `a7d203529169dfbf77f95673537c69ff45fd4d60` (tree `92ff01c656dfb55dc9817ed3dd53ce46545ab75f`). Public **v28** deployed successfully from Site source `969b1f82759879483cec4e12b61d9d19a325d6b5`. [Normal game](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [Isolated roster visit](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=roster) · [Release receipt](../validation/mobile-phase1/release.json). The final public-browser handoff could not complete because the execution/browser environment disconnected; the earlier local diagnostic is not a final public rendering check. Resume from the remote `codex/mobile-phase1` branch.
+
+2026-12-03 (Hong Kong). Branch `codex/mobile-phase1`, base plan `bd57d8fd9417e0f75ddac1a524a51551675b52e9`; stacked over #51. The owner approved implementation. [Scope, 24 upgrades, progression and outstanding gate](../validation/mobile-phase1/README.md). Final checks and release IDs are maintained in that directory. The final game implementation passes 1,160/1,160 tests, focused mobile tests 29/29 and web tests 20/20. The final PCK verifies the six-character visit and original campaign. Publication provenance is recorded in the release receipt. Preserve the WebGL 2 visual verification limitation and existing shutdown warnings.
+
+Do not advance to Phase 2, merge, activate payments or claim native/store readiness. Next: verify live rendered selector/combat, durable browser reload and actual phone controls, then obtain the Phase 1 review. Existing source/art/draft-PR publication authorization persists; do not request it again.
+
+---
+
 # 整合進度　訓練手記
+
+## 2026-12-03 · 手機商業化 Phase 1 提案，尚未實作
+
+擁有人新增六角色、選擇性廣告、IAP 及 Capacitor 四階段方向，並明確要求「先檢查並提出 Phase 1 確切改檔，再寫程式」。本輪已核對三職、六章、v11 存檔、角色／裝備耦合、續玩與平台空介面。[完整提案與 24 項待辦](../requests/20261203-INT-mobile-phase1-plan.md)。上輪 27 項不重算。
+
+計畫分支 `codex/mobile-phase1-plan` 接續已核對遠端的 #51 head `2aaf7ec00f712174d542e7f655f4b4b1358cad4e`。本輪只改提案及兩份交接文件；沒有遊戲程式、SDK、存檔格式或網站變更，也沒有新增遊戲驗證／畫面。公開版本仍是 v27。下一步請擁有人確認 Phase 1 的六角色／舊檔保留三職／每日共享一次試玩設計，之後實作並交付本階段驗證，再確認是否進 Phase 2。
 
 ## 2026-12-03 · 營地手藝與軍械工坊
 

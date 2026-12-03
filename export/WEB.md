@@ -1,3 +1,5 @@
+> 2026-12-03 Phase 1 candidate: [六角色與成長試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=roster) uses an isolated session with sample currency, Dawn Knight and labelled premium trial authorization. It does not write the normal adventure save. Normal new saves start with Golden Knight; pre-v12 players retain three heroes. [24 changes and verification limits](../docs/validation/mobile-phase1/README.md). WebGL 2 is required; current cloud-browser gameplay rendering remains unverified. The historical build counts and descriptions below refer to their earlier releases.
+
 # 黃金騎士 · The Golden Knight 網頁試玩
 
 [直接開始冒險](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [直接到第四章營火](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=camp) · [營地實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/camp/) · [三職必殺技原速實錄](https://doggy-knight-playtest.quantumprediction.chatgpt.site/ultimates/) · [六章完整配樂](https://doggy-knight-playtest.quantumprediction.chatgpt.site/music/) · [戰鬥聲音試聽](https://doggy-knight-playtest.quantumprediction.chatgpt.site/music/#combat)

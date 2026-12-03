@@ -683,3 +683,91 @@ CAMP_PLAY_SCROLL_PAD,按住 A 拉 · 遇墨放開
 CAMP_PLAY_SCROLL_TOUCH,向下拉卷軸 · 遇墨停手
 CAMP_PLAY_INK_WAIT,放開 · 等墨跡通過
 CAMP_PLAY_INK_CLEAR,墨跡通過 · 可以再拉
+UI_CHAR_GOLDEN_KNIGHT,金毛騎士
+UI_CHAR_MOON_SAGE,月光賢者
+UI_CHAR_FOREST_RANGER,森林遊俠
+UI_CHAR_SHIELD_WARDEN,聖盾守衛
+UI_CHAR_STORM_WEAVER,風暴術士
+UI_CHAR_DAWN_KNIGHT,黎明騎士
+UI_CHAR_WARDEN_DESC,停步舉盾，擋住正面的攻擊，再把握時機反擊。
+UI_CHAR_WARDEN_TACTIC,移動後停步，開啟 {guard_window} 秒正面格擋；格擋成功後下一擊變為 {counter_mult} 倍。格擋冷卻 {guard_cooldown} 秒。
+UI_CHAR_WARDEN_ULT,守誓之盾
+UI_CHAR_STORM_DESC,移動蓄積電荷；下一次命中把雷光傳向附近敵人。
+UI_CHAR_STORM_TACTIC,移動 {charge_time} 秒蓄滿雷電；下一發命中時，向附近最多 {chain_count} 名敵人連鎖放電。
+UI_CHAR_STORM_ULT,雷鳴星落
+UI_CHAR_DAWN_DESC,近戰命中積蓄晨光，必殺技讓劍刃暫時伸向遠方。
+UI_CHAR_DAWN_TACTIC,近戰命中 {charge_hits} 次充滿光能；使用必殺後，獲得 {radiance_duration} 秒遠攻光刃。
+UI_CHAR_DAWN_ULT,破曉光刃
+UI_CHAR_OWNED,已擁有
+UI_CHAR_LOCKED,待解鎖
+UI_CHAR_PERMANENT,永久角色 · 可隨時出征
+UI_CHAR_ACCESS_DENIED,請選擇已擁有的角色，或領取一局試玩。
+UI_CHAR_MASTERY,%s · 完成 %d 關
+UI_CHAR_MASTERY_NEXT,再完成 %d 關，取得下一枚熟練稱號。
+UI_CHAR_UNLOCK_COST,永久解鎖：%d 金幣 或 %d 角色碎片
+UI_CHAR_WALLET,持有：%d 金幣 · %d 角色碎片
+UI_CHAR_USE_COINS,用金幣解鎖
+UI_CHAR_USE_SHARDS,用碎片解鎖
+UI_CHAR_SHARD_GAP,還差 %d 角色碎片；通關會持續累積。
+UI_CHAR_SHARD_READY,碎片已足夠，可永久解鎖。
+UI_CHAR_TARGET,設為旅途目標
+UI_CHAR_TARGET_SET,目前旅途目標
+UI_CHAR_UNLOCK_CONFIRM,"解鎖 %s
+花費 %d %s，之後餘下 %d。"
+UI_CHAR_COINS,金幣
+UI_CHAR_SHARDS,角色碎片
+UI_CHAR_CONFIRM_UNLOCK,確認解鎖
+UI_CHAR_SAVE_FAILED,尚未儲存成功，請再試一次；解鎖不會扣款。
+UI_CHAR_ACTION_FAILED,這次未能完成；請查看餘額或試玩名額。
+UI_CHAR_RETRY_SAVE,重試儲存
+UI_CHAR_TRIAL_RESERVED,試玩已領取
+UI_CHAR_TRIAL_MOCK,領取獨立試玩
+UI_CHAR_TRIAL_FREE,免費領取一局
+UI_CHAR_TRIAL_LATER,每日廣告試玩尚未開放。
+UI_CHAR_TRIAL_RULE,兩名進階角色共用每日一次名額。故事試玩可完成整章；續玩不再扣名額。
+UI_CHAR_TRIAL_RESERVED_NOTE,一局試玩已備妥，出征才開始。
+UI_CHAR_TRIAL_ACTIVE_NOTE,試玩正在進行，請從標題繼續原局。
+UI_CHAR_TRIAL_OCCUPIED,今天的名額已留給另一名角色。
+UI_CHAR_CLOCK_CHANGED,裝置時間有變動；原有試玩仍可繼續。
+UI_CHAR_TRIAL_USED,今天已使用一局試玩。
+UI_CHAR_TRIAL_AVAILABLE,今日還有一局試玩名額。
+UI_CHAR_RESET_IN,下一次更新：%02d 小時 %02d 分鐘
+UI_CHAR_START_TRIAL,開始一局試玩
+UI_CHAR_TRIAL_COMPLETE,這一章試玩已完成。可選擇已擁有的角色繼續旅途。
+UI_CHAR_BUNDLE_ACCESS,包含於成長基金或全角色包；商店稍後開放。
+UI_CHAR_VISIT_NOTICE,六角獨立試玩 · 不影響冒險存檔
+UI_CHAR_COUNTER_READY,反擊已就緒
+UI_CHAR_GUARD_ACTIVE,正面格擋中
+UI_CHAR_GUARD_STEP,停步舉盾
+UI_CHAR_STORM_READY,連鎖雷已就緒
+UI_CHAR_STORM_CHARGE,移動蓄電
+UI_CHAR_DAWN_ACTIVE,光刃形態
+UI_CHAR_DAWN_READY,必殺可啟動光刃
+UI_CHAR_DAWN_CHARGE,近戰積蓄晨光
+UI_JOURNEY_TITLE,旅途手記
+UI_JOURNEY_FIRST_STEP,先完成 1-1：移動閃避，停步出招。
+UI_JOURNEY_TARGET,下一目標：%s，還差 %d 角色碎片。
+UI_JOURNEY_TARGET_READY,%s 的碎片已足夠，選角時可解鎖。
+UI_JOURNEY_NEXT_STYLE,下一個新玩法：%s。
+UI_JOURNEY_CHAPTER,下一目標：完成第 %d 章的頭目戰。
+UI_JOURNEY_MASTERY_GOAL,六章足跡已齊；換一名角色，試出新的搭配。
+UI_JOURNEY_TOTAL,旅途足跡 %d / %d · 角色碎片 %d
+UI_JOURNEY_REWARDS,首次完成一關：%d 碎片；再次通關：%d 碎片。
+UI_JOURNEY_NO_EXPIRY,足跡、碎片和熟練度會一直保留；按自己的步調冒險。
+UI_JOURNEY_CHAPTER_RECORD,第 %d 章 · %d / %d 關完成
+UI_JOURNEY_ROSTER,騎士足跡
+UI_JOURNEY_RESULT,"角色碎片 +%d
+%s · 熟練度累積 %d 關"
+UI_JOURNEY_RANK_UP,取得稱號：%s
+UI_JOURNEY_FAILURE,已取得的碎片與通關足跡會保留。
+UI_JOURNEY_RANK_0,初上旅途
+UI_JOURNEY_RANK_1,漸入佳境
+UI_JOURNEY_RANK_2,熟練旅者
+UI_JOURNEY_RANK_3,戰術行家
+UI_JOURNEY_RANK_4,王國名將
+UI_JOURNEY_RANK_5,阿瓦隆傳奇
+UI_JOURNEY_SAVE_PENDING,進度尚未儲存成功。請再試一次，完成後即可安心離開。
+UI_CHAR_ENDLESS_RESUME,無盡試煉已保存至第 %d 波。繼續時從下一波開始。
+UI_CHAR_TRIAL_BADGE,本局試玩
+UI_CHAR_CONTINUE_ENDLESS,繼續無盡試煉
+UI_CHAR_COIN_GAP,金幣還差 %d

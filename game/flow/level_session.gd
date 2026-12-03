@@ -63,6 +63,8 @@ var kills: int = 0
 var damage_taken: int = 0
 ## v2.4:已清空的波數。
 var waves_cleared: int = 0
+var resume_wave: int = 0
+var resume_time: float = 0.0
 ## v2.4:這一關復活過幾次。
 var revives: int = 0
 
@@ -142,17 +144,17 @@ func begin(progression: RunProgression) -> void:
 		if level.companions.has(companion_id):
 			FlowParts.call_if_present(arena, &"spawn_companion", [companion_id])
 	state = State.PLAYING
-	time_sec = 0.0
+	time_sec = resume_time
 	kills = 0
 	damage_taken = 0
-	waves_cleared = 0
+	waves_cleared = resume_wave
 	revives = 0
 	_intro_done = false
 	_event_countdown = -1.0
 	EventBus.level_started.emit(level.id)
 	if progression != null:
 		progression.begin_level()
-	spawner.start(maxf(0.0, difficulty.intro_duration) + maxf(0.0, difficulty.first_wave_delay))
+	spawner.start(maxf(0.0, difficulty.intro_duration) + maxf(0.0, difficulty.first_wave_delay), resume_wave)
 
 
 func is_built() -> bool:

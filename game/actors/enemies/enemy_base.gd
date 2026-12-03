@@ -516,7 +516,7 @@ func hit_victims_in_sector(origin: Vector2, dir: Vector2, radius: float, half_an
 	for victim in victims():
 		var r := radius_of(victim)
 		if CombatMath.in_sector(origin, dir, victim.global_position, radius + r, half_angle, r + 4.0):
-			victim.call(&"take_damage", damage)
+			CombatMath.deliver_damage(victim, damage, global_position)
 			count += 1
 	return count
 
@@ -525,7 +525,7 @@ func hit_victims_in_circle(center: Vector2, radius: float, damage: int) -> int:
 	var count := 0
 	for victim in victims():
 		if center.distance_to(victim.global_position) <= radius + radius_of(victim):
-			victim.call(&"take_damage", damage)
+			CombatMath.deliver_damage(victim, damage, global_position)
 			count += 1
 	return count
 
@@ -538,7 +538,7 @@ func hit_victims_in_marked_sector(mark: AttackTelegraph, damage: int) -> int:
 		return count
 	for victim in victims():
 		if mark.intersects_sector_body(victim.global_position, radius_of(victim)):
-			victim.call(&"take_damage", damage)
+			CombatMath.deliver_damage(victim, damage, global_position)
 			count += 1
 	return count
 

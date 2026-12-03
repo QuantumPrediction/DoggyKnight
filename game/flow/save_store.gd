@@ -39,7 +39,7 @@ extends RefCounted
 
 ## 第 9 版:武器與護甲的元素刻印。舊裝備使用目錄的固有元素，等級與收藏保留。
 ## 第 10 版:護陣實戰提示完成旗標；舊存檔預設未完成。
-const VERSION: int = 11
+const VERSION: int = 12
 ## 營地訓練等級的上限(存檔清理用;實際上限在 data/progression/meta_upgrades.tres)。
 const MAX_META_LEVEL: int = 99
 const DEFAULT_PATH: String = "user://save.json"
@@ -74,6 +74,7 @@ func _rename_file(from: String, to: String) -> Error:
 ## 所有欄位與預設值(沒有存檔、或舊版存檔缺少欄位時用這些)。
 static func defaults() -> Dictionary:
 	return {
+		"profile": ProfileState.defaults(),
 		"equipment": EquipmentInventory.defaults(),
 		"checkpoint": {},
 		"hero_class": "knight",
@@ -208,6 +209,7 @@ static func sanitize(raw: Dictionary) -> Dictionary:
 	if departure != saved_chapter or departure > cleared or level_index != 0 or not checkpoint.is_empty():
 		departure = 0
 	return {
+		"profile": ProfileMigrations.from_save(raw),
 		"equipment": EquipmentInventory.sanitize(raw.get("equipment", {})),
 		"checkpoint": checkpoint,
 		"hero_class": String(HeroClasses.valid_id(raw.get("hero_class", "knight"))),

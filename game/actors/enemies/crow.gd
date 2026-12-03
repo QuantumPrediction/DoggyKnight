@@ -181,7 +181,7 @@ func _check_dive_hits() -> void:
 			continue
 		if global_position.distance_to(victim.global_position) <= hit_radius + radius_of(victim):
 			_dive_hit.append(victim)
-			victim.call(&"take_damage", data.contact_damage)
+			CombatMath.deliver_damage(victim, data.contact_damage, global_position)
 
 
 func _land() -> void:

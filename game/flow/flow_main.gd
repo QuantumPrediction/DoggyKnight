@@ -177,6 +177,7 @@ var _run_difficulty: StringName = NORMAL
 ## v2.6:這一輪冒險的章(1 至 GameState.CHAPTER_COUNT;存檔;「繼續冒險」時寫回 GameState.chapter)。
 var _run_chapter: int = 1
 var _run_hero_class: StringName = &"knight"
+var _run_character_id: StringName = &"golden_knight"
 ## 這一關開打前要先播 story_before(新的一關、繼續冒險;重試時為 false)。
 var _story_before_pending: bool = false
 ## 轉場露出後要播的整頁故事(開場繪本、預告),與播完之後要做的事。
@@ -320,7 +321,7 @@ func _notification(what: int) -> void:
 # --- 給測試與沙盒讀取的狀態 ---
 
 func has_save() -> bool:
-	return _chapter_departure > 0 or _reached_level > 0 or not _checkpoint.is_empty()
+	return EndlessCheckpoint.resumable(GameState.profile) or _chapter_departure > 0 or _reached_level > 0 or not _checkpoint.is_empty()
 
 
 func get_reached_level() -> int:
@@ -506,7 +507,12 @@ func save_now() -> bool:
 		_capture_checkpoint()
 	elif not _has_unbanked_level() and not _checkpoint.is_empty():
 		_checkpoint["snacks"] = GameState.snacks
-	return save_store.write_data({
+	return save_store.write_data(_save_snapshot())
+
+
+func _save_snapshot() -> Dictionary:
+	return {
+		"profile": GameState.profile,
 		"equipment": GameState.equipment,
 		"checkpoint": _checkpoint,
 		"hero_class": String(_run_hero_class),
@@ -529,11 +535,64 @@ func save_now() -> bool:
 		"chapter": _chapter_departure if _chapter_departure > 0 else _run_chapter,
 		"chapter_departure": _chapter_departure,
 		"chapters_cleared": GameState.chapters_cleared,
-	})
+	}
+
+
+func _character_transaction(action: String, id: StringName, currency: String = "") -> Dictionary:
+	if state != State.TITLE or _switching:
+		return {"ok": false, "reason": "unavailable"}
+	var service := SaveService.new(save_store)
+	var result := service.commit(_save_snapshot(), func(candidate: Dictionary) -> Dictionary:
+		var profile: Dictionary = candidate.profile
+		match action:
+			"unlock":
+				return HeroUnlocks.purchase(profile, candidate.equipment, id, currency)
+			"target":
+				if Characters.get_data(id).access != &"earned":
+					return {"ok": false, "reason": "unavailable"}
+				profile.journey.target_character = String(id)
+				return {"ok": true}
+			"trial":
+				var source := "ad_free" if EntitlementResolver.resolve(profile).ad_free else "mock"
+				return DailyTrials.reserve(profile, id, int(Time.get_unix_time_from_system()), {"source": source, "rewarded": true, "request_id": "trial:" + str(Time.get_ticks_usec())}, save_store.get_script() == preload("res://game/flow/visit_save_store.gd"))
+		return {"ok": false, "reason": "invalid"})
+	if result.get("ok", false):
+		GameState.profile = result.saved.profile
+		GameState.equipment = result.saved.equipment
+		result.erase("saved")
+	return result
+
+
+func _begin_profile_run(mode: String, number: int) -> bool:
+	var id := GameState.current_character()
+	if not RunAccess.can_start(GameState.profile, id):
+		FlowParts.call_if_present(_screen, &"show_access_error", [tr("UI_CHAR_ACCESS_DENIED")])
+		return false
+	var previous := GameState.profile.duplicate(true)
+	var old_run: Dictionary = GameState.profile.active_run
+	if not old_run.is_empty() and old_run.get("trial", false) and old_run.status == "active":
+		RunAccess.finish(GameState.profile, str(old_run.id))
+	var run_id := Crypto.new().generate_random_bytes(16).hex_encode()
+	var result := RunAccess.begin(GameState.profile, id, mode, number, run_id)
+	var snapshot := _save_snapshot()
+	if mode == "story":
+		snapshot.chapter = number
+		snapshot.hero_class = String(Characters.archetype(id))
+		snapshot.checkpoint = {}
+		snapshot.level_index = 0
+		snapshot.camp_pending = false
+		snapshot.chapter_departure = 0
+	if not result.ok or not save_store.write_data(snapshot):
+		GameState.profile = previous
+		FlowParts.call_if_present(_screen, &"show_access_error", [tr("UI_CHAR_SAVE_FAILED")])
+		return false
+	return true
 
 
 func _load_save() -> void:
 	var data := save_store.read()
+	GameState.profile = ProfileState.sanitize(data.get("profile", {}))
+	GameState.select_character(GameState.profile.selected_character)
 	GameState.guard_lesson_done = bool(data.get("guard_lesson_done", false))
 	GameState.equipment = EquipmentInventory.sanitize(data.get("equipment", {}))
 	_checkpoint = AdventureCheckpoint.sanitize(data.get("checkpoint", {}))
@@ -544,7 +603,8 @@ func _load_save() -> void:
 		_use_chapter(mini(GameState.chapter, max_selectable_chapter()))
 		return
 	_run_hero_class = HeroClasses.valid_id(data["hero_class"])
-	GameState.hero_class = _run_hero_class
+	_run_character_id = Characters.valid_id(GameState.profile.story_run.get("character_id", String(_run_hero_class)))
+	GameState.select_character(_run_character_id)
 	GameState.chapters_cleared = data["chapters_cleared"]
 	_use_chapter(mini(int(data["chapter"]), max_selectable_chapter()))
 	_reached_level = clampi(data["level_index"], 0, maxi(0, chapter.level_count() - 1))
@@ -569,6 +629,16 @@ func _load_save() -> void:
 		meta[StringName(id)] = int(stored[id])
 	GameState.meta_upgrades = meta
 	GameState.endless_best = data["endless_best"]
+	# An old story save is grandfathered into one resumable run, not a fresh reward on every reload.
+	if GameState.profile.story_run.is_empty() and (_reached_level > 0 or not _checkpoint.is_empty()) and GameState.profile.active_run.is_empty():
+		RunAccess.begin(GameState.profile, _run_character_id, "story", _run_chapter, "legacy:" + Crypto.new().generate_random_bytes(12).hex_encode())
+		for i in _reached_level:
+			GameState.profile.active_run.cleared.append("%d-%d" % [_run_chapter, i + 1])
+		GameState.profile.story_run = GameState.profile.active_run.duplicate(true)
+	# Death is not an automatic free revive after relaunch. In-session revives clear this marker.
+	if GameState.profile.get("endless_checkpoint", {}).get("downed", false):
+		RunAccess.finish(GameState.profile, str(GameState.profile.active_run.get("id", "")))
+		GameState.profile.endless_checkpoint = {}
 
 
 # --- 畫面切換 ---
@@ -576,11 +646,16 @@ func _load_save() -> void:
 func show_title() -> void:
 	if _has_unbanked_level():
 		GameState.snacks = int(_checkpoint.get("snacks", GameState.snacks))
+	if is_endless() and not GameState.profile.active_run.is_empty():
+		RunAccess.finish(GameState.profile, str(GameState.profile.active_run.id))
+		GameState.profile.endless_checkpoint = {}
 	_end_endless_mode()      # 先記錄無盡試煉的波數(_leave_current 會移除關卡)
 	_leave_current()
 	_set_state(State.TITLE)
 	_screen = _add_ui(FlowParts.TITLE, _screen_layer)
 	FlowParts.call_if_present(_screen, &"setup", [has_save()])
+	FlowParts.call_if_present(_screen, &"set_character_action", [_character_transaction])
+	FlowParts.call_if_present(_screen, &"set_character_mock", [save_store.get_script() == preload("res://game/flow/visit_save_store.gd")])
 	FlowParts.connect_if_present(_screen, &"new_game_pressed", _on_title_new_game)
 	FlowParts.connect_if_present(_screen, &"continue_pressed", _on_title_continue)
 	FlowParts.connect_if_present(_screen, &"credits_pressed", _on_title_credits)
@@ -601,6 +676,9 @@ func start_new_game() -> void:
 
 
 func _start_chapter_run(number: int) -> void:
+	if not _begin_profile_run("story", mini(number, max_selectable_chapter())):
+		return
+	_run_character_id = GameState.current_character()
 	_checkpoint = {}
 	_run_hero_class = HeroClasses.valid_id(GameState.hero_class)
 	_end_endless_mode()
@@ -624,7 +702,17 @@ func _start_chapter_run(number: int) -> void:
 ## v8 繼續:還原最近的關卡檢查點；v1–v7 缺當局資料時沿用舊版相容行為。
 ## 存檔記錄了「應先進營地」(上一關過關後、進營地之前 App 被關掉)時,先回到那個營地。
 func continue_game() -> void:
-	GameState.hero_class = _run_hero_class
+	if EndlessCheckpoint.resumable(GameState.profile):
+		_resume_endless()
+		return
+	var story_run: Dictionary = GameState.profile.story_run
+	if _chapter_departure == 0 and not story_run.is_empty() and not RunAccess.can_resume(GameState.profile, story_run):
+		FlowParts.call_if_present(_screen, &"show_access_error", [tr("UI_CHAR_ACCESS_DENIED")])
+		return
+	if not story_run.is_empty():
+		GameState.profile.active_run = story_run.duplicate(true)
+		_run_character_id = Characters.valid_id(story_run.character_id)
+	GameState.select_character(_run_character_id)
 	var index := _reached_level
 	_end_endless_mode()
 	_use_chapter(_run_chapter)                  # 存檔那一輪的章(不理標題上選了哪一章)
@@ -686,7 +774,7 @@ func _start_level(index: int, with_story: bool = true) -> void:
 	_level_index = index
 	GameState.level_index = index
 	if not _restoring_checkpoint:
-		GameState.run_equipment = EquipmentInventory.loadout(GameState.equipment, String(GameState.hero_class))
+		GameState.run_equipment = EquipmentInventory.loadout(GameState.equipment, GameState.equipment_identity())
 	_restoring_checkpoint = false
 	progression.rebuild_stats()          # v2.4:營地訓練(在營地剛練的)從這一關生效
 	_snapshot = progression.take_snapshot()
@@ -804,6 +892,9 @@ func _on_level_cleared() -> void:
 	rewards.snacks_this_level += bonus
 	level_events.cancel()
 	_clear_record["equipment_reward"] = EquipmentInventory.reward_clear(GameState.equipment, _run_chapter, level.is_boss, _run_difficulty == HARD, _equipment_rng)
+	_clear_record["journey_reward"] = JourneyProgression.award_clear(GameState.profile, str(GameState.profile.active_run.get("id", "")), "%d-%d" % [_run_chapter, _level_index + 1])
+	if chapter.is_last(_level_index):
+		RunAccess.finish(GameState.profile, str(GameState.profile.active_run.get("id", "")))
 	if chapter.is_last(_level_index):
 		_chapter_departure = _run_chapter
 		_checkpoint = {}
@@ -814,7 +905,7 @@ func _on_level_cleared() -> void:
 	_free_node(_tutorial)
 	_tutorial = null
 	EventBus.snacks_changed.emit(GameState.snacks)
-	save_now()
+	_clear_record["save_pending"] = not save_now()
 	_music(&"play", [&"chapter_clear" if chapter.is_last(_level_index) else &"victory"])
 	if not level.is_boss:
 		Haptics.play(&"medium")         # 打倒頭目的震動由 A 線負責(heavy)
@@ -837,6 +928,8 @@ func _on_level_finished(victory: bool) -> void:
 	level_events.cancel()
 	_close_pause()
 	if not victory and is_endless():
+		if not GameState.profile.endless_checkpoint.is_empty():
+			GameState.profile.endless_checkpoint.downed = true
 		_record_endless()
 	# 讓場地停在對白與結算畫面之下(敵人不再移動)。
 	_freeze_world(true)
@@ -911,6 +1004,9 @@ func _build_result(victory: bool) -> Dictionary:
 		goals = StarRating.goals(level, false, time_sec, damage)
 	var result := {
 		"equipment_reward": _clear_record.get("equipment_reward", {}),
+		"journey_reward": _clear_record.get("journey_reward", {}),
+		"journey_goal": JourneyProgression.next_goal(GameState.profile),
+		"save_pending": _clear_record.get("save_pending", false),
 		"level_id": level.id,
 		"level_name": level.display_name,
 		"victory": victory,
@@ -1028,7 +1124,11 @@ func _finish_chapter(resuming: bool = false) -> void:
 
 
 func _depart_for_next_chapter() -> void:
-	GameState.hero_class = _run_hero_class
+	GameState.select_character(_run_character_id)
+	if not RunAccess.can_start(GameState.profile, _run_character_id):
+		show_title()
+		FlowParts.call_if_present(_screen, &"show_access_error", [tr("UI_CHAR_TRIAL_COMPLETE")])
+		return
 	GameState.difficulty = _run_difficulty
 	_start_chapter_run(_chapter_departure + 1)
 
@@ -1435,6 +1535,10 @@ func _on_failure_revive() -> void:
 	if not _can_revive(cost) or not rewards.spend(cost):
 		return
 	_revive_used = true
+	if is_endless() and not GameState.profile.endless_checkpoint.is_empty():
+		GameState.profile.endless_checkpoint.downed = false
+		GameState.profile.endless_checkpoint.revive_used = true
+		GameState.profile.endless_checkpoint.progress.snacks = GameState.snacks
 	_free_node(_screen)
 	_screen = null
 	_freeze_world(false)
@@ -1475,6 +1579,8 @@ func _end_endless_mode() -> void:
 
 ## 開始一輪無盡試煉(標題的 endless_pressed;失敗後「再試一次」)。故事進度不受影響。
 func start_endless() -> void:
+	if not _begin_profile_run("endless", GameState.chapter):
+		return
 	_record_endless()
 	_leave_current()
 
@@ -1493,6 +1599,61 @@ func start_endless() -> void:
 	_snapshot = {}
 	save_now()
 	_open_session(level, 0, [] as Array[StringName], true)
+	_capture_endless_checkpoint(0)
+	save_now()
+	_story_before_pending = false
+	_set_state(State.LEVEL)
+	_music(&"play", [&"field"])
+	if _switching:
+		_session_waiting = true
+	else:
+		_begin_level()
+
+
+func _capture_endless_checkpoint(completed: int) -> void:
+	if _session == null or GameState.profile.active_run.is_empty() or completed >= _session.level.waves.size():
+		return
+	var progress := progression.export_checkpoint()
+	progress.snacks = GameState.snacks
+	progress.spawn_rng = str(_spawn_rng.state)
+	progress.event_rng = str(_event_rng.state)
+	progress.equipment_rng = str(_equipment_rng.state)
+	GameState.profile.active_run.endless_wave = completed
+	GameState.profile.endless_checkpoint = {"run_id": GameState.profile.active_run.id, "progress": progress,
+		"completed": completed, "next_wave": EndlessCheckpoint.pack_wave(_session.level.waves[completed]),
+		"background": _session.level.background.resource_path if _session.level.background != null else "",
+		"elapsed": _session.time_sec, "revive_used": _revive_used, "downed": false}
+
+func _resume_endless() -> void:
+	var saved: Dictionary = GameState.profile.endless_checkpoint.duplicate(true)
+	var run: Dictionary = GameState.profile.active_run
+	_leave_current()
+	GameState.select_character(run.character_id)
+	GameState.reset_run()
+	progression.reset_run()
+	GameState.mode = ENDLESS_MODE
+	GameState.difficulty = HARD if endless_data.hard_from_wave > 0 and int(saved.completed) + 1 >= endless_data.hard_from_wave else NORMAL
+	_prepare_run()
+	progression.import_checkpoint(saved.progress)
+	GameState.snacks = int(saved.progress.snacks)
+	_endless_waves = EndlessWaves.new(endless_data, _spawn_rng, GameState.chapters_cleared)
+	var level := _endless_waves.make_level()
+	level.background = load(saved.background) as PackedScene
+	level.waves.clear()
+	for i in int(saved.completed):
+		level.waves.append(WaveData.new())
+	level.waves.append(EndlessCheckpoint.unpack_wave(saved.next_wave))
+	_spawn_rng.state = int(saved.progress.spawn_rng)
+	_event_rng.state = int(saved.progress.event_rng)
+	_equipment_rng.state = int(saved.progress.equipment_rng)
+	_endless_best_before = GameState.endless_best
+	_endless_boss_music = false
+	_clear_record = {}
+	_snapshot = {}
+	_open_session(level, 0, [] as Array[StringName], true)
+	_session.resume_wave = int(saved.completed)
+	_session.resume_time = float(saved.elapsed)
+	_revive_used = saved.revive_used
 	_story_before_pending = false
 	_set_state(State.LEVEL)
 	_music(&"play", [&"field"])
@@ -1519,6 +1680,7 @@ func _on_endless_wave_done(index: int) -> void:
 	rewards.add_snacks(amount)
 	if endless_data.hard_from_wave > 0 and index + 1 >= endless_data.hard_from_wave:
 		GameState.difficulty = HARD        # 之後出場的敵人用困難模式的倍數(A 線)
+	_capture_endless_checkpoint(index)
 	save_now()                             # 存檔記下這一輪的波數(GameState.endless_best 倒下才更新)
 
 
@@ -1619,6 +1781,8 @@ func _on_back_requested() -> void:
 				pass              # 訓練介面自己處理返回鍵(發 closed);不詢問離開
 			elif _credits != null:
 				_close_credits()
+			elif _screen != null and _screen.has_method(&"close_journey") and _screen.call(&"close_journey"):
+				pass
 			elif _screen != null and _screen.has_method(&"close_journal") and _screen.call(&"close_journal"):
 				pass
 			elif _screen != null and _screen.has_method(&"close_class_select") and _screen.call(&"close_class_select"):
@@ -1765,6 +1929,10 @@ func _on_quit_confirmed() -> void:
 func _on_results_continue() -> void:
 	if state != State.RESULTS:
 		return
+	if not save_now():
+		FlowParts.call_if_present(_screen, &"show_save_error", [])
+		return
+	_clear_record["save_pending"] = false
 	if _last_result.get("is_final", false):
 		_go(_finish_chapter)
 	elif _last_result.get("next_is_camp", false):
@@ -1775,6 +1943,9 @@ func _on_results_continue() -> void:
 
 func _on_results_rest() -> void:
 	if state == State.RESULTS and _chapter_departure > 0:
+		if not save_now():
+			FlowParts.call_if_present(_screen, &"show_save_error", [])
+			return
 		_go(show_title)
 
 

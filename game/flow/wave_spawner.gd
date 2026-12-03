@@ -82,8 +82,8 @@ func setup(level_data: LevelData, arena_node: Node, curve: DifficultyData, rando
 
 
 ## 開始第一波的倒數。initial_delay < 0 時用 difficulty.first_wave_delay(LevelSession 傳入開場秒數)。
-func start(initial_delay: float = -1.0) -> void:
-	_wave = 0
+func start(initial_delay: float = -1.0, completed: int = 0) -> void:
+	_wave = clampi(completed, 0, maxi(0, level.waves.size() - 1)) if level != null else 0
 	_clear_wave_state()
 	_not_yet_in_tree.clear()
 	if level == null or level.waves.is_empty():

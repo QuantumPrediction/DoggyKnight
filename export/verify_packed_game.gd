@@ -115,7 +115,59 @@ func _check_field_visits() -> bool:
 	return true
 
 
+func _check_mobile_roster() -> bool:
+	var characters = load("res://core/characters.gd")
+	var profiles = load("res://game/profile/profile_state.gd")
+	var access = load("res://game/profile/entitlement_resolver.gd")
+	var store_type = load("res://game/flow/save_store.gd")
+	if characters == null or profiles == null or access == null or store_type == null or store_type.VERSION != 12:
+		return false
+	var profile: Dictionary = profiles.defaults()
+	if access.resolve(profile).unlocked_characters != ["golden_knight"]:
+		return false
+	for id in characters.IDS:
+		var data = characters.get_data(id)
+		if data == null or data.id != id or tr(data.name_key) == data.name_key:
+			return false
+		if characters.IDS.find(id) >= 3:
+			for part in ["portrait", "motion", "ultimate"]:
+				if not load("res://assets/illustrated/characters/%s_%s.webp" % [id, part]) is Texture2D:
+					return false
+	var path := "user://mobile-profile-verification.json"
+	var disk = store_type.new(path)
+	profile.hero_shards = 31
+	if not disk.write_data({"profile": profile}) or disk.read().profile.hero_shards != 31:
+		return false
+	disk.delete()
+	var before := FileAccess.get_sha256("user://save.json") if FileAccess.file_exists("user://save.json") else ""
+	var visit = load("res://game/flow/roster_visit.tscn").instantiate()
+	root.add_child(visit)
+	await process_frame
+	var flow = visit.get_node("Main")
+	var title = flow.get_screen()
+	title.new_game_button.pressed.emit()
+	var picker = title.get_class_select()
+	var valid: bool = picker != null and picker.choices.size() == 6
+	if valid:
+		picker.select(&"storm_weaver")
+		valid = picker.confirm_button.disabled and picker._portrait.texture != null
+		var result: Dictionary = flow._character_transaction("unlock", &"moon_sage", "hero_shards")
+		valid = valid and result.ok and flow.save_store.read().profile.hero_shards == 60
+	visit.free()
+	await process_frame
+	var after := FileAccess.get_sha256("user://save.json") if FileAccess.file_exists("user://save.json") else ""
+	if not valid or before != after:
+		return false
+	print("MOBILE_ROSTER_OK six characters, nine artworks, v12 disk roundtrip, earned unlock and isolated preview")
+	return true
+
+
 func _check() -> void:
+	TranslationServer.set_locale("zh_TW")
+	if not await _check_mobile_roster():
+		push_error("Packed mobile roster or profile failed")
+		quit(1)
+		return
 	var source := ConfigFile.new()
 	var settings_path: String = get_script().resource_path.get_base_dir().get_base_dir().path_join("project.godot")
 	if source.load(settings_path) != OK or ProjectSettings.get_setting("application/config/version") != source.get_value("application", "config/version"):

@@ -2,6 +2,16 @@
 
 Updated: 2026-12-03 (Hong Kong). Version: **0.9.1 development source**.
 
+## Current: Phase 1 characters and permanent progression
+
+[Draft #52](https://github.com/QuantumPrediction/DoggyKnight/pull/52) contains implementation `a7d203529169dfbf77f95673537c69ff45fd4d60` (tree `92ff01c656dfb55dc9817ed3dd53ce46545ab75f`). Public **v28** deployed successfully from Site source `969b1f82759879483cec4e12b61d9d19a325d6b5`. [Normal game](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [Isolated roster visit](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=roster) · [Release receipt](validation/mobile-phase1/release.json). The final public-browser handoff could not complete because the execution/browser environment disconnected; the earlier local diagnostic is not a final public rendering check. Resume from the remote `codex/mobile-phase1` branch.
+
+The owner approved the Phase 1 proposal and requested gradual replay motivation. `codex/mobile-phase1` implements v12 save migration, six character identities, earned unlocks, bounded daily trials, three new combat mechanics, independent presets, permanent shards/mastery and a Journey page. [24 new player-facing improvements and progression rules](validation/mobile-phase1/README.md). This continues plan commit `bd57d8fd9417e0f75ddac1a524a51551675b52e9` and draft #51; the previous 27 improvements are not recounted.
+
+The final implementation passed **1,160/1,160 game tests**, **29/29 focused mobile tests** and **20/20 web tests**. The 24 selector bounds states, packed six-character/nine-artwork check, real disk roundtrip and all six chapters/36 rooms pass. Publication provenance is recorded in `validation/mobile-phase1/release.json`. Cloud browser file hashes and WebAssembly compilation passed, but gameplay cannot render because this browser lacks WebGL 2. No new rendered game frames or real mobile-device verification. Existing shutdown resource warnings remain.
+
+**Phase 2 has not started.** No SDK, payment, forced advertising, store activation or merge. Normal saves unlock only Golden Knight initially; existing players keep three classes. The isolated `?visit=roster` visit provides demonstration currency and trial authorization without changing a normal save. Continue with rendered browser/device review and actual browser reload verification, then confirm Phase 1 before the shop phase.
+
 ## Camp craft and workshop navigation — 27 upgrades
 
 [Draft #51](https://github.com/QuantumPrediction/DoggyKnight/pull/51), `codex/knight-craft-pass`, continues draft #50 at `b37be37cac62076b5ec634d8ab0c4e794babe0c2`. Six original painted props replace the remaining active-game blocks in three camp activities. Their shared header shows real seconds, next-star targets and pause; touch, keyboard and simulated controller paths share the existing mechanics. The workshop adds slot shelves, return position, contained focus, safe confirmation and actual wallet receipts. [27 implemented changes](validation/knight-craft-pass/README.md) · [Cross-game scope](validation/knight-craft-pass/surfaces.md)

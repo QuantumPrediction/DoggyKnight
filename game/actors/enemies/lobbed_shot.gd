@@ -145,7 +145,7 @@ func _land() -> void:
 			if victim.has_method(&"is_downed") and bool(victim.call(&"is_downed")):
 				continue
 			if global_position.distance_to(victim.global_position) <= radius + hit_margin:
-				victim.call(&"take_damage", damage)
+				CombatMath.deliver_damage(victim, damage, global_position)
 				hits += 1
 	match splash:
 		&"snow":

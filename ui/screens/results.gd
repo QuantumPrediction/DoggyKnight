@@ -40,6 +40,7 @@ var level_value: Label
 var tricks_row: HFlowContainer
 var pairs_box: VBoxContainer
 var footer_label: Label
+var journey_receipt: Label
 var stars_row: HBoxContainer
 var star_rects: Array[TextureRect] = []
 var goals_box: VBoxContainer
@@ -89,6 +90,10 @@ func _ready() -> void:
 
 	level_label = UiKit.label("", &"LabelSoft")
 	box.add_child(level_label)
+	journey_receipt = UiKit.wrapped_label("", 0, &"LabelSoft")
+	journey_receipt.name = "JourneyReceipt"
+	journey_receipt.add_theme_font_size_override(&"font_size", 9)
+	box.add_child(journey_receipt)
 
 	# Goldie cheering beside the three stars
 	var hero_row := HBoxContainer.new()
@@ -321,6 +326,7 @@ func _apply() -> void:
 		progress_label.text = tr("UI_CHAPTER_PROGRESS_N") % [chapter_short(chapter_of(_result)), mini(idx + 1, total), total]
 	if _result.get("victory", false):
 		continue_button.grab_focus(true)
+	_present_journey()
 	_layout()
 	_start_show.call_deferred()
 
@@ -563,3 +569,23 @@ func _layout() -> void:
 		new_best_label.position = Vector2(floorf(minf(anchor.end.x - new_best_label.size.x * 0.4,
 				safe.end.x - new_best_label.size.x - 2)), floorf(anchor.position.y - new_best_label.size.y * 0.6))
 		new_best_label.modulate.a = 1.0 if _scroll.get_global_rect().encloses(new_best_label.get_global_rect()) else 0.0
+
+
+func _present_journey() -> void:
+	var reward: Dictionary = _result.get("journey_reward", {})
+	journey_receipt.text = ""
+	if not reward.is_empty():
+		journey_receipt.text = tr("UI_JOURNEY_RESULT") % [int(reward.shards), Characters.display_name(reward.character_id), int(reward.mastery)]
+		if reward.get("rank_up", false):
+			journey_receipt.text += "\n" + tr("UI_JOURNEY_RANK_UP") % tr(JourneyProgression.RULES.mastery_keys[JourneyProgression.rank_for(int(reward.mastery))])
+	var goal := str(_result.get("journey_goal", ""))
+	if goal != "":
+		journey_receipt.text += ("\n" if journey_receipt.text != "" else "") + goal
+	if _result.get("save_pending", false):
+		show_save_error()
+	journey_receipt.visible = journey_receipt.text != ""
+
+func show_save_error() -> void:
+	journey_receipt.text = tr("UI_JOURNEY_SAVE_PENDING")
+	journey_receipt.show()
+	continue_button.text = tr("UI_CHAR_RETRY_SAVE")

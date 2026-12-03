@@ -90,6 +90,7 @@ func _physics_process(delta: float) -> void:
 					_hit(host, other, maxi(1, roundi(damage * loadout.secondary_mult)))
 		if basic_contact:
 			host.abilities.primary_impact(host, at, primary_id, direction)
+			host.character_behavior.on_contact(at, primary_id)
 		if loadout.splash_radius > 0.0 or hits >= loadout.max_hits:
 			queue_free()
 			return

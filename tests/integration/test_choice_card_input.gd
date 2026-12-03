@@ -186,7 +186,8 @@ func test_first_chapter_route_and_upgrade_resume_the_real_flow() -> void:
 	flow.chapters = [flow.chapter]
 	flow.difficulty = fast_difficulty()
 	add_child(flow)
-	GameState.hero_class = &"archer"
+	GameState.profile.ownership.legacy = ["golden_knight", "moon_sage", "forest_ranger"]
+	GameState.select_character(&"forest_ranger")
 	flow.start_new_game()
 	assert_true(await wait_until(func() -> bool: return flow.progression.accepting_exp))
 	# Stage only the opportunities. The real flow resolves data, pause, UI and rewards.

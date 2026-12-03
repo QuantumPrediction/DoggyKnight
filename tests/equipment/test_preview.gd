@@ -5,7 +5,7 @@ func before_each() -> void:
 func after_each() -> void:
 	GameState.meta_upgrades = {}
 	GameState.equipment = EquipmentInventory.defaults()
-	GameState.hero_class = &"knight"
+	GameState.select_character(&"golden_knight")
 	GameState.reset_run()
 
 func test_preview_matches_departure_for_all_classes_and_training() -> void:
@@ -19,7 +19,7 @@ func test_preview_matches_departure_for_all_classes_and_training() -> void:
 	var progression := RunProgression.new()
 	progression.setup(load("res://game/progression/difficulty.tres"), 7, MetaUpgradeTable.load_default())
 	for hero in EquipmentInventory.HEROES:
-		GameState.hero_class = StringName(hero)
+		GameState.select_character(hero)
 		GameState.equipment = p.duplicate(true)
 		GameState.reset_run()
 		progression.rebuild_stats()

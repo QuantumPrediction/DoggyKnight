@@ -60,6 +60,10 @@ func _ready() -> void:
 	_panel.add_child(_page)
 	_build_cover()
 	_build_notes()
+	var progress_note := UiKit.wrapped_label(tr("UI_JOURNEY_FAILURE") + "\n" + JourneyProgression.next_goal(GameState.profile), 0, &"LabelSoft")
+	progress_note.name = "JourneyProgressKept"
+	progress_note.add_theme_font_size_override(&"font_size", 9)
+	_notes.add_child(progress_note)
 	_build_pouch()
 	revive_button = _button("ReviveButton", &"")
 	revive_button.icon = preload("res://assets/ui/icon_snack.png")

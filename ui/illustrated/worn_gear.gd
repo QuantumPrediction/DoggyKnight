@@ -23,6 +23,7 @@ const WEAPON_SPAN := {
 }
 
 var hero: String = "knight"
+var character_id: StringName = &"golden_knight"
 var armor_row: int = -1
 var armor_grade: int = 0
 var weapon_grade: int = 0
@@ -33,15 +34,17 @@ var _blades: Texture2D
 var _insignia: Texture2D
 
 func configure(role: StringName, profile: Dictionary, hero_level: int = 1) -> void:
-	hero = String(HeroClasses.valid_id(role))
+	character_id = Characters.valid_id(role)
+	hero = String(Characters.archetype(role))
 	# Read rank paint at actor setup, so a level-up never opens an image in combat.
 	_insignia = load(RANK_PATH)
 	set_hero_level(hero_level)
 	armor_row = -1
 	armor_grade = 0
 	weapon_grade = 0
-	var worn := EquipmentInventory.loadout(profile, hero)
-	var slots: Dictionary = worn.loadouts.get(hero, {})
+	var key := Characters.equipment_key(character_id)
+	var worn := EquipmentInventory.loadout(profile, key)
+	var slots: Dictionary = worn.loadouts.get(key, {})
 	var armor: String = slots.get("armor", "")
 	var weapon: String = slots.get("weapon", "")
 	if ARMOR_ROWS.has(armor):
@@ -70,6 +73,9 @@ func set_hero_level(level: int) -> bool:
 	return true
 
 func draw_hero(canvas: CanvasItem, painting: Texture2D, bounds: Rect2) -> void:
+	if Characters.IDS.find(character_id) >= 3:
+		canvas.draw_texture_rect(painting, bounds, false)
+		return
 	if armor_grade == 0 and weapon_grade == 0 and rank == 0:
 		canvas.draw_texture_rect(painting, bounds, false)
 		return

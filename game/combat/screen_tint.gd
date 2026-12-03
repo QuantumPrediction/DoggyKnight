@@ -39,7 +39,7 @@ func _draw() -> void:
 	var at := charge_at + Vector2(side * 6, -8)
 	var dim := Vector2(24, 24)
 	var angle := 0.0
-	match charge_role:
+	match Characters.archetype(charge_role):
 		&"knight":
 			angle = (t - 1.0) * 1.2 * side
 			dim *= lerpf(0.55, 1.12, t)

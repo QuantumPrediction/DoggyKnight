@@ -21,7 +21,7 @@ func _ready() -> void:
 		StoryArt.prepare_combat_paint(role)
 		if _player != null:
 			_worn = WornGear.new()
-			_worn.configure(role, GameState.run_equipment, GameState.hero_level)
+			_worn.configure(StringName(GameState.equipment_identity()), GameState.run_equipment, GameState.hero_level)
 			if _worn.rank > 0 or _worn.armor_grade > 0 or _worn.weapon_grade > 0:
 				texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 			EventBus.leveled_up.connect(_hero_leveled_up)
@@ -59,7 +59,12 @@ func _update() -> void:
 		return
 	var flip := sprite.flip_h
 	var texture: Texture2D
-	if _player != null:
+	if _player != null and Characters.IDS.find(GameState.current_character()) >= 3:
+		var pose := StoryArt.character_motion_pose(sprite, _player.facing)
+		texture = StoryArt.character_pose(GameState.current_character(), pose)
+		flip = pose < 8 or pose == 15
+		flip = flip and _player.facing.x < 0.0
+	elif _player != null:
 		var role := HeroClasses.valid_id(GameState.hero_class)
 		if _player.stride_direction != Vector2.ZERO and sprite.animation in [&"run", &"idle"]:
 			var heading := _player.stride_direction
@@ -107,6 +112,12 @@ func _update() -> void:
 	var at := sprite.offset - (size * 0.5 if sprite.centered else Vector2.ZERO)
 	size.y -= float(sprite.sprite_frames.get_meta(&"foot_lift", 0))
 	var rect := Rect2(at, size)
+	if _player != null and Characters.IDS.find(GameState.current_character()) >= 3:
+		var pose := StoryArt.character_motion_pose(sprite, _player.facing)
+		var soles := Characters.get_data(GameState.current_character()).motion_soles
+		var baseline := soles[pose] if soles.size() == 16 else 0.88
+		var span := size.y * 1.25
+		rect = Rect2(at.x + size.x * 0.5 - span * 0.5, at.y + size.y * StoryArt.HERO_SOLE_Y / StoryArt.HERO_TILE.y - span * baseline, span, span)
 	if actor_code == "goldie" and texture != null and texture.get_size() == StoryArt.HERO_TILE:
 		var units_per_pixel := size.y / StoryArt.HERO_TILE.y
 		rect.position.x += size.x * 0.5 - StoryArt.HERO_HIP_X * units_per_pixel
@@ -147,6 +158,8 @@ func _drawing(count: int) -> Texture2D:
 			if guard_pose >= 0:
 				return StoryArt.companion_guard_pose(guard_pose)
 	if actor_code == "camp_goldie":
+		if Characters.IDS.find(GameState.current_character()) >= 3:
+			return StoryArt.character_pose(GameState.current_character(), 7 if sprite.animation == &"happy" else 11)
 		if GameState.hero_class != &"knight":
 			var anim: StringName = &"happy" if sprite.animation == &"happy" else &"rest"
 			return StoryArt.hero(GameState.hero_class, StoryArt.pose("goldie", anim, sprite.frame))

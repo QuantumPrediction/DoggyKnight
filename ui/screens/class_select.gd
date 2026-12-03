@@ -16,7 +16,12 @@ const PORTRAIT_CROPS := {
 	&"archer": Rect2(64, 0, 230, 126),
 }
 
+const SELECTION_IDS: Array[StringName] = [&"knight", &"mage", &"archer", &"shield_warden", &"storm_weaver", &"dawn_knight"]
 var selected: StringName = &"knight"
+var transact: Callable
+var mock_allowed: bool = false
+var access_panel: CharacterAccessPanel
+var _goal: Label
 var confirm_button: Button
 var cancel_button: Button
 var offer_reinforcements: bool = false
@@ -51,10 +56,12 @@ func _ready() -> void:
 	page.add_theme_constant_override(&"separation", 3)
 	_panel.add_child(page)
 	page.add_child(UiKit.label(tr("UI_CLASS_SELECT"), &"LabelHeading"))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override(&"separation", 4)
+	var row := GridContainer.new()
+	row.columns = 3
+	row.add_theme_constant_override(&"h_separation", 4)
+	row.add_theme_constant_override(&"v_separation", 3)
 	page.add_child(row)
-	for id in HeroClasses.IDS:
+	for id in SELECTION_IDS:
 		var button := _class_tab(id)
 		choices.append(button)
 		row.add_child(button)
@@ -62,7 +69,7 @@ func _ready() -> void:
 	_portrait.name = "AttackIllustration"
 	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_portrait.custom_minimum_size = Vector2(0, 52)
+	_portrait.custom_minimum_size = Vector2(0, 38)
 	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	page.add_child(_portrait)
@@ -71,6 +78,7 @@ func _ready() -> void:
 	scroll.name = "FieldNotes"
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.follow_focus = true
 	page.add_child(scroll)
 	var track := StyleBoxFlat.new()
 	track.bg_color = Color("decca3")
@@ -104,8 +112,20 @@ func _ready() -> void:
 	_vigor = _fact_value(tr("UI_CLASS_VIGOR"))
 	_range = _fact_value(tr("UI_CLASS_RANGE"))
 	_ultimate = _fact_value(tr("UI_CLASS_FINISHER"))
+	_goal = UiKit.wrapped_label("", 0, &"LabelSoft")
+	_goal.name = "JourneyGoal"
+	_goal.add_theme_font_size_override(&"font_size", 9)
+	notes.add_child(_goal)
+	access_panel = CharacterAccessPanel.new()
+	access_panel.transact = transact
+	access_panel.mock_allowed = mock_allowed
+	access_panel.changed.connect(_access_changed)
+	access_panel.focus_changed.connect(_bind_focus)
+	notes.add_child(access_panel)
 	confirm_button = UiKit.button(tr("UI_CLASS_DEPART"), &"", Vector2(0, 26))
-	confirm_button.pressed.connect(func() -> void: confirmed.emit(selected))
+	confirm_button.pressed.connect(func() -> void:
+		if RunAccess.can_start(GameState.profile, Characters.valid_id(selected)):
+			confirmed.emit(selected))
 	if offer_reinforcements:
 		var hint := UiKit.wrapped_label(tr("UI_REINFORCED_HINT"), 132, &"LabelSoft", HORIZONTAL_ALIGNMENT_CENTER)
 		hint.name = "ReinforcementRule"
@@ -122,7 +142,9 @@ func _ready() -> void:
 		reinforced_button.tooltip_text = hint.text
 		reinforced_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		reinforced_button.add_theme_font_size_override(&"font_size", 10)
-		reinforced_button.pressed.connect(func() -> void: reinforced_confirmed.emit(selected))
+		reinforced_button.pressed.connect(func() -> void:
+			if RunAccess.can_start(GameState.profile, Characters.valid_id(selected)):
+				reinforced_confirmed.emit(selected))
 		departures.add_child(reinforced_button)
 	else:
 		page.add_child(confirm_button)
@@ -130,16 +152,22 @@ func _ready() -> void:
 	cancel_button.pressed.connect(func() -> void: cancelled.emit())
 	page.add_child(cancel_button)
 	_bind_focus()
-	select(HeroClasses.valid_id(GameState.hero_class))
+	select(StringName(GameState.equipment_identity()))
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 	_layout.call_deferred()
-	choices[HeroClasses.IDS.find(selected)].grab_focus()
+	choices[SELECTION_IDS.find(selected)].grab_focus()
 
 func _bind_focus() -> void:
 	var order: Array[Button] = choices.duplicate()
-	order.append(confirm_button)
-	if reinforced_button != null:
+	if access_panel != null:
+		for node in access_panel.find_children("*", "Button", true, false):
+			var button := node as Button
+			if button.is_visible_in_tree() and not button.disabled:
+				order.append(button)
+	if not confirm_button.disabled:
+		order.append(confirm_button)
+	if reinforced_button != null and not reinforced_button.disabled:
 		order.append(reinforced_button)
 	order.append(cancel_button)
 	for i in order.size():
@@ -150,13 +178,10 @@ func _bind_focus() -> void:
 		button.focus_neighbor_right = button.focus_next
 		button.focus_neighbor_top = button.focus_previous
 		button.focus_neighbor_bottom = button.focus_next
-	for tab in choices:
-		tab.focus_neighbor_top = tab.get_path_to(cancel_button)
-		tab.focus_neighbor_bottom = tab.get_path_to(confirm_button)
-	confirm_button.focus_neighbor_bottom = confirm_button.get_path_to(cancel_button)
-	if reinforced_button != null:
-		reinforced_button.focus_neighbor_bottom = reinforced_button.get_path_to(cancel_button)
-	cancel_button.focus_neighbor_top = cancel_button.get_path_to(confirm_button)
+	for i in choices.size():
+		var tab := choices[i]
+		tab.focus_neighbor_top = tab.get_path_to(choices[i - 3] if i >= 3 else cancel_button)
+		tab.focus_neighbor_bottom = tab.get_path_to(choices[i + 3] if i < 3 else order[6])
 	cancel_button.focus_neighbor_bottom = cancel_button.get_path_to(choices[0])
 
 func _input(event: InputEvent) -> void:
@@ -166,7 +191,10 @@ func _input(event: InputEvent) -> void:
 	if event.is_action(&"back") or event.is_action(&"ui_cancel") or (pad and pad.button_index == JOY_BUTTON_B):
 		get_viewport().set_input_as_handled()
 		if event.is_released():
-			cancelled.emit()
+			if access_panel.cancel_confirmation():
+				choices[SELECTION_IDS.find(selected)].grab_focus()
+			else:
+				cancelled.emit()
 		return
 	if pad:
 		var action: StringName = PAD_ACTIONS.get(pad.button_index, &"")
@@ -178,38 +206,27 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 
 func _class_tab(id: StringName) -> Button:
-	var class_name_text := tr(HeroClasses.get_data(id).display_name)
-	var button := UiKit.button("", &"ButtonAlt", Vector2(40, 42))
-	button.name = String(id).capitalize()
-	button.accessibility_name = class_name_text
-	button.toggle_mode = true
-	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var crop := AtlasTexture.new()
-	crop.atlas = ACTION_ART[id]
-	crop.region = PORTRAIT_CROPS[id]
-	crop.filter_clip = true
-	var portrait := TextureRect.new()
-	portrait.name = "Portrait"
-	portrait.texture = crop
-	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	button.add_child(portrait)
-	portrait.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	portrait.offset_left = 2
-	portrait.offset_top = 2
-	portrait.offset_right = -2
-	portrait.offset_bottom = 24
-	var caption := UiKit.label(class_name_text)
-	caption.name = "Caption"
-	caption.add_theme_font_size_override(&"font_size", 10)
-	button.add_child(caption)
-	caption.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	caption.offset_top = -17
-	caption.offset_bottom = -1
+	var painting: Texture2D
+	if ACTION_ART.has(id):
+		var crop := AtlasTexture.new()
+		crop.atlas = ACTION_ART[id]
+		crop.region = PORTRAIT_CROPS[id]
+		crop.filter_clip = true
+		painting = crop
+	else:
+		painting = StoryArt.texture("characters/%s_portrait" % id)
+	var button := CharacterCard.new()
+	button.configure(id, painting)
 	button.pressed.connect(select.bind(id))
 	return button
+
+func _access_changed() -> void:
+	select(selected)
+	if not confirm_button.disabled:
+		confirm_button.grab_focus()
+	else:
+		choices[SELECTION_IDS.find(selected)].grab_focus()
+
 
 func _fact_value(title: String) -> Label:
 	var cell := PanelContainer.new()
@@ -227,23 +244,30 @@ func _fact_value(title: String) -> Label:
 	return value
 
 func select(id: StringName) -> void:
-	selected = HeroClasses.valid_id(id)
-	var current_tab: Button = choices[HeroClasses.IDS.find(selected)]
+	selected = StringName(Characters.equipment_key(id))
+	var current_tab: Button = choices[SELECTION_IDS.find(selected)]
 	confirm_button.focus_neighbor_top = confirm_button.get_path_to(current_tab)
 	if reinforced_button != null:
 		reinforced_button.focus_neighbor_top = reinforced_button.get_path_to(current_tab)
-	var data := HeroClasses.get_data(selected)
-	_portrait.texture = ACTION_ART[selected]
-	_description.text = tr(data.description)
-	_tactic.text = tr(data.tactic)
+	var character := Characters.get_data(selected)
+	var data := HeroClasses.get_data(character.archetype)
+	_portrait.texture = ACTION_ART[selected] if ACTION_ART.has(selected) else StoryArt.texture("characters/%s_portrait" % selected)
+	_description.text = tr(character.description_key if character.description_key != "" else data.description)
+	_tactic.text = Characters.tactic(selected) if character.tactic_key != "" else tr(data.tactic)
 	_vigor.text = str(data.stats.max_vigor)
 	_range.text = str(int(data.stats.attack_range))
-	_ultimate.text = tr(data.ultimate_name)
+	_ultimate.text = tr(character.ultimate_key if character.ultimate_key != "" else data.ultimate_name)
+	_goal.text = JourneyProgression.next_goal(GameState.profile)
+	access_panel.present(character.id)
+	var owned := EntitlementResolver.owns(GameState.profile, character.id)
+	confirm_button.disabled = not RunAccess.can_start(GameState.profile, character.id)
+	confirm_button.text = tr("UI_CLASS_DEPART") if owned else tr("UI_CHAR_START_TRIAL")
+	if reinforced_button != null:
+		reinforced_button.disabled = confirm_button.disabled
 	for i in choices.size():
-		choices[i].set_pressed_no_signal(HeroClasses.IDS[i] == selected)
-		choices[i].theme_type_variation = &"" if HeroClasses.IDS[i] == selected else &"ButtonAlt"
-		var caption := choices[i].get_node("Caption") as Label
-		caption.add_theme_color_override(&"font_color", choices[i].get_theme_color(&"font_color"))
+		(choices[i] as CharacterCard).refresh(SELECTION_IDS[i] == selected)
+	_bind_focus()
+
 
 func _layout() -> void:
 	size = SafeArea.get_screen_size()

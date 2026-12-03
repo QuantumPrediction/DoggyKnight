@@ -209,7 +209,7 @@ func _check_hits(a: Vector2, b: Vector2) -> bool:
 		if segment_distance(a, b, victim.global_position) <= data.hit_radius + EnemyBase.radius_of(victim):
 			_hit_ids.append(id)
 			hits += 1
-			victim.call(&"take_damage", damage)
+			CombatMath.deliver_damage(victim, damage, global_position)
 			CombatFx.spawn(self, &"hit_spark", victim.global_position.lerp(global_position, 0.5), randf() * TAU,
 					Vector2.ONE * 0.8, Color(1.0, 0.95, 0.6))
 			if not data.pierce:

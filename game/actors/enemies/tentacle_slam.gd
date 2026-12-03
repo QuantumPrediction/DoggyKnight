@@ -137,7 +137,7 @@ func _slap() -> void:
 			if victim.has_method(&"is_downed") and bool(victim.call(&"is_downed")):
 				continue
 			if EnemyProjectile.segment_distance(a, b, victim.global_position) <= width * 0.5 + EnemyBase.radius_of(victim):
-				victim.call(&"take_damage", damage)
+				CombatMath.deliver_damage(victim, damage, global_position)
 				hits += 1
 	CombatFx.trauma(self, 0.3)
 	CombatFx.haptic(CombatFx.feel().haptic_boss_slam)

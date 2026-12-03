@@ -61,6 +61,11 @@ const CHAPTER_LOOKS: Dictionary = {
 var _class_select: HeroClassSelect
 var _class_endless: bool = false
 var _departing_class: StringName = &""
+var _departing_character: StringName = &""
+var character_action: Callable
+var character_mock_allowed: bool = false
+var _journey: JourneyPanel
+var _journey_button: Button
 
 var continue_button: Button
 var new_game_button: Button
@@ -199,6 +204,11 @@ func _ready() -> void:
 	training_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	training_button.pressed.connect(func() -> void: training_pressed.emit())
 	row.add_child(training_button)
+	_journey_button = UiKit.button(tr("UI_JOURNEY_TITLE"), &"ButtonAlt", SMALL_BUTTON)
+	_journey_button.name = "JourneyButton"
+	_journey_button.add_theme_font_size_override(&"font_size", 10)
+	_journey_button.pressed.connect(_open_journey)
+	row.add_child(_journey_button)
 
 	_version = UiKit.label(tr("UI_VERSION") % ProjectSettings.get_setting("application/config/version", "0.1.0"),
 			&"LabelLight", HORIZONTAL_ALIGNMENT_RIGHT)
@@ -476,6 +486,7 @@ func close_difficulty() -> bool:
 	if not difficulty_panel.visible:
 		return false
 	_departing_class = &""
+	_departing_character = &""
 	show_difficulty(false)
 	return true
 
@@ -505,8 +516,9 @@ func _on_endless() -> void:
 
 func _start(difficulty: StringName) -> void:
 	if _departing_class != &"":
-		GameState.hero_class = _departing_class
+		GameState.select_character(_departing_character if _departing_character != &"" else _departing_class)
 	_departing_class = &""
+	_departing_character = &""
 	GameState.difficulty = difficulty
 	GameState.mode = &"story"
 	GameState.chapter = chosen_chapter()
@@ -527,6 +539,7 @@ func setup(has_save: bool) -> void:
 
 func _apply_save_state() -> void:
 	continue_button.visible = _has_save
+	continue_button.text = tr("UI_CHAR_CONTINUE_ENDLESS") if EndlessCheckpoint.resumable(GameState.profile) else tr("UI_CONTINUE")
 	endless_button.visible = GameState.chapter_cleared
 	_cleared_label.visible = effective_cleared() >= 1
 	_cleared_label.text = _cleared_text()
@@ -684,6 +697,8 @@ func _open_class_select(endless: bool) -> void:
 	_class_endless = endless
 	_class_select = HeroClassSelect.new()
 	_class_select.name = "ClassSelect"
+	_class_select.transact = character_action
+	_class_select.mock_allowed = character_mock_allowed
 	_class_select.offer_reinforcements = not endless and chosen_chapter() == 1
 	_class_select.reinforced_confirmed.connect(_confirm_class.bind(true))
 	_class_select.confirmed.connect(_confirm_class)
@@ -694,10 +709,11 @@ func _open_class_select(endless: bool) -> void:
 func _confirm_class(id: StringName, reinforced: bool = false) -> void:
 	if not is_instance_valid(_class_select):
 		return
-	_departing_class = HeroClasses.valid_id(id)
+	_departing_character = Characters.valid_id(id)
+	_departing_class = Characters.archetype(id)
 	close_class_select()
 	if _class_endless:
-		GameState.hero_class = _departing_class
+		GameState.select_character(_departing_character if _departing_character != &"" else _departing_class)
 		_departing_class = &""
 		GameState.mode = &"endless"
 		endless_pressed.emit()
@@ -719,3 +735,33 @@ func close_class_select() -> bool:
 
 func get_class_select() -> HeroClassSelect:
 	return _class_select
+
+
+func set_character_action(action: Callable) -> void:
+	character_action = action
+
+func set_character_mock(allowed: bool) -> void:
+	character_mock_allowed = allowed
+
+func show_access_error(message: String) -> void:
+	_cleared_label.text = message
+	_cleared_label.show()
+	_layout.call_deferred()
+
+
+func _open_journey() -> void:
+	if is_instance_valid(_journey):
+		return
+	_journey = JourneyPanel.new()
+	_journey.closed.connect(func() -> void: _journey = null; _journey_button.grab_focus())
+	_journey.character_requested.connect(func(id: StringName) -> void:
+		_journey.close()
+		_open_class_select(false)
+		_class_select.select(id))
+	add_child(_journey)
+
+func close_journey() -> bool:
+	if not is_instance_valid(_journey):
+		return false
+	_journey.close()
+	return true

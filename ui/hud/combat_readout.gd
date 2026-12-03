@@ -73,6 +73,10 @@ func _on_status(value: Dictionary) -> void:
 	else:
 		meter = 1.0 - clampf(float(status.attack_left) / float(status.attack_total), 0.0, 1.0)
 		detail.text = tr("UI_TACTIC_ATTACK_WAIT") % (ceilf(float(status.attack_left) * 10.0) / 10.0) if status.phase == &"recovering" else tr("UI_TACTIC_STOP_" + hero.to_upper())
+	var character: Dictionary = status.get("character", {})
+	if not character.is_empty():
+		detail.text = tr(character.key)
+		meter = clampf(float(character.fraction), 0.0, 1.0)
 	match status.roll:
 		&"absent": dodge.text = tr("UI_TACTIC_DODGE")
 		&"rolling": dodge.text = tr("UI_TACTIC_ROLL_ACTIVE") % (ceilf(float(status.roll_active_left) * 10.0) / 10.0)
