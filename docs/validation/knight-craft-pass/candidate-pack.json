@@ -1,7 +1,7 @@
 {
   "size": 72732912,
-  "sha256": "280715690ab88064f038d2161cf053643793f5cf66b8f02bcca09f3876f7dfec",
+  "sha256": "78306c737803a784c60d82bb36227a6362bdc20e1a537c864dee171a0d8d6bc8",
   "files": 163,
-  "static_bytes": 118504621,
+  "static_bytes": 118504596,
   "wasm_sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
 }

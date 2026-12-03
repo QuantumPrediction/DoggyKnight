@@ -22,12 +22,14 @@
     "game/minigames/camp_prop_art.gd": "39fb8948d51a43a58cda703d77ea4c93a69d1b248a66c8296b6abb6de80b9e54",
     "game/minigames/wake/wake_minigame.gd": "5a0b1c2a305935caf5a0b39048081bd36388a253b72874526e65d45d6b6d7755",
     "game/minigames/fish/fish_minigame.gd": "c21e33c11ca8e7e13299838a8d8fe30d13952a3bc4873b6b095d7c4b27d2093e",
-    "game/minigames/scroll/scroll_minigame.gd": "f670f1d59f508713016f41fd144feae58145408e4aa49b93df0b04ae5e050cea",
+    "game/minigames/scroll/scroll_minigame.gd": "9a4ee3c39fbffe62cae3538cbd95aa7afc85fa58ab25f5b457582f2f2d1c4a9c",
     "ui/equipment/equipment_screen.gd": "cd8b348aae6bd41474919dfaa70ddb0e38d86e3dbca3ab8562dd3ac3ace373f3",
     "i18n/strings.csv": "435abf6e256f4e6576c6bf93d62f3600a5de6abdded8b30e38fb653effe1fc34",
     "assets/fonts/StorySans.otf": "d238fe70f1cbcf4491cd7233cadfceba313b9caed9fa5ea29a79621a1a4a30d1",
     "assets/fonts/StorySerif.otf": "011aa38fd550fa21515da6eabb5ffc71ce2f5030f8eb238779fdd165a35ce9ec",
     "assets/illustrated/camp/pastime_props.png": "83524004bba2b97c50c0c6305e1110a59907be7cf40ef9cd019761674308faf5",
     "export/web/camp/index.html": "bc7b202d30af237df042b1bbed23df49145a3281ef5192c74c0db7f89305be3a"
-  }
+  },
+  "full_suite_source_tree": "59be7780d141346be52e49b3d0a94ac0417fc655",
+  "final_spacing_verification": "After the full suite, the scroll score moved left to clear the new roll: 17 focused tests, 6 packed input/layout cases and 30 formal parity cases rerun and passed."
 }

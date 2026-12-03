@@ -67,6 +67,8 @@ func run() -> void:
 			var ribbon = game.play_ribbon
 			var safe: Rect2 = SAFE.get_safe_rect()
 			check(safe.encloses(ribbon.get_global_rect()), kind + " header safe " + str(width))
+			if kind == "scroll":
+				check(game._score_label.get_global_rect().end.x <= game._paper_rect.position.x - 6, "scroll score clears painted roll " + str(width))
 			for label: Label in [ribbon.title, ribbon.clock_label, ribbon.goal_label]:
 				var length := label.get_theme_font("font").get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x
 				check(length <= label.size.x + 0.1, kind + " text fits " + label.text)

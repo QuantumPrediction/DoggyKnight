@@ -143,8 +143,8 @@ func _on_layout() -> void:
 	_swipe_zone = Rect2(safe.position.x + 4.0, zone_top, safe.size.x - 8.0, maxf(40.0, zone_bottom - zone_top))
 	_goldie_pos = Vector2(paper_x - 12.0 * _cfg.goldie_scale * 0.5 - 4.0, _bite_y + 2.0)
 	_goldie.position = _goldie_pos
-	_score_label.size = Vector2(70, 12)
-	_score_label.position = Vector2(safe.end.x - 74.0, safe.position.y + 46.0)
+	_score_label.size = Vector2(64, 12)
+	_score_label.position = Vector2(safe.position.x + 4.0, safe.position.y + 46.0)
 	if _control_hint == null:
 		_control_hint = MinigameUi.make_label("", 9)
 		_control_hint.name = "PullInstruction"
