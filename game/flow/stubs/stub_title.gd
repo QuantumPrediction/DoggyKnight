@@ -93,3 +93,13 @@ func _new_game(mode: StringName) -> void:
 func _endless() -> void:
 	GameState.mode = &"endless"
 	endless_pressed.emit()
+
+
+func set_character_action(_action: Callable) -> void:
+	pass
+
+func set_character_mock(_allowed: bool) -> void:
+	pass
+
+func show_access_error(_copy: String) -> void:
+	pass

@@ -43,6 +43,7 @@ const ULT_Z := 9                          ## 必殺技時金毛升到暗幕(8)�
 @export var ability_tuning: AbilityTuning = DEFAULT_ABILITY_TUNING
 
 var loadout: HeroClassData
+var character_behavior: CharacterBehavior
 var _focus_elapsed: float = 0.0
 
 var equipment_combat := EquipmentCombat.new()
@@ -113,6 +114,7 @@ var revive_count: int = 0
 
 func _ready() -> void:
 	loadout = HeroClasses.get_data(GameState.hero_class)
+	character_behavior = CharacterBehavior.create(self, GameState.current_character())
 	sprite = $Sprite as AnimatedSprite2D
 	var frames := sprite.sprite_frames
 	_stride_length = loadout.stats.move_speed * frames.get_frame_count(&"run") / frames.get_animation_speed(&"run")
@@ -129,7 +131,7 @@ func _ready() -> void:
 		joystick.configure(tuning)
 	abilities = AbilitySet.new(self, ability_tuning)
 	abilities.rebuild(GameState.active_tricks)
-	equipment_combat.setup(GameState.run_equipment, String(GameState.hero_class))
+	equipment_combat.setup(GameState.run_equipment, GameState.equipment_identity())
 	EventBus.companion_blocked.connect(_on_equipment_block)
 	EventBus.companion_counter_granted.connect(_on_companion_counter)
 	EventBus.player_combat_status_requested.connect(_refresh_combat_readiness)
@@ -204,6 +206,7 @@ func _physics_process(delta: float) -> void:
 	global_position = CombatMath.clamp_to_bounds(global_position, _arena_margin)
 	if moving:
 		facing = direction
+	character_behavior.tick(delta, moving and global_position.distance_to(step_start) > 0.001)
 	_update_attack(delta, moving)
 	abilities.update(delta)
 	_update_visuals(delta, global_position - step_start)
@@ -214,7 +217,7 @@ func _physics_process(delta: float) -> void:
 
 # --- 合約方法 ------------------------------------------------------------------
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: int, origin: Vector2 = Vector2.INF) -> void:
 	if _downed or amount <= 0 or invuln_left > 0.0 or abilities.is_invulnerable():
 		return
 	var final := CombatMath.damage_taken(amount, GameState.player_stats)
@@ -222,6 +225,7 @@ func take_damage(amount: int) -> void:
 	if guard != 1.0:
 		final = maxi(1, roundi(float(final) * guard))
 	final = equipment_combat.incoming(final)
+	final = character_behavior.incoming(final, origin)
 	for companion in get_tree().get_nodes_in_group(&"companion"):
 		if companion is BulldogCompanion and companion.is_protecting(global_position):
 			final = companion.protect_player(global_position, final)
@@ -369,7 +373,7 @@ func _start_windup() -> void:
 	var stats := GameState.player_stats
 	# Commit only when a target is actually within reach (including its body radius).
 	# Searching farther made melee spend cooldown on empty space before enemies arrived.
-	_attack_target = _nearest_enemy(stats.attack_range)
+	_attack_target = _nearest_enemy(character_behavior.reach(stats.attack_range))
 	if _attack_target == null:
 		return
 	if _attack_target != null:
@@ -393,6 +397,8 @@ func _cancel_windup() -> void:
 
 
 func _swing() -> void:
+	if character_behavior.try_attack():
+		return
 	if loadout.id != &"knight":
 		_fire_projectile()
 		return
@@ -409,6 +415,8 @@ func _swing() -> void:
 		crit_count += 1
 	if not hits.is_empty():
 		mult *= _consume_attack_charge()
+	if not hits.is_empty():
+		mult *= character_behavior.attack_multiplier()
 	var damage := CombatMath.player_damage(stats, GameState.next_level_bonus, mult)
 	swing_count += 1
 	last_swing_hits = hits.size()
@@ -454,6 +462,7 @@ func _swing() -> void:
 		if enemy.has_method(&"apply_hitstop"):
 			enemy.call(&"apply_hitstop", stop)
 	abilities.primary_impact(self, contact, primary_id, facing)
+	character_behavior.on_contact(contact, primary_id)
 	add_loyalty(tuning.loyalty_per_hit * hits.size())
 	_hitstop_left = stop
 	sprite.speed_scale = 0.0
@@ -537,7 +546,7 @@ func use_ultimate() -> bool:
 	_ult_overlay = CombatFx.tint(self, Color(0.03, 0.0, 0.1, feel.ultimate_dark_alpha),
 			maxf(feel.ultimate_dark_time, windup + 0.2), 0.08, 0.35, -12)
 	if _ult_overlay != null:
-		_ult_overlay.charge_role = loadout.id
+		_ult_overlay.charge_role = GameState.current_character() if Characters.IDS.find(GameState.current_character()) >= 3 else loadout.id
 		_ult_overlay.charge_at = global_position
 		_ult_overlay.charge_facing = facing
 		_ult_overlay.charge_seconds = windup
@@ -575,6 +584,7 @@ func _tick_ultimate(delta: float) -> void:
 
 func _ultimate_strike() -> void:
 	_ult_left = -1.0
+	character_behavior.on_ultimate()
 	var damage := CombatMath.player_damage(GameState.player_stats, GameState.next_level_bonus,
 			tuning.ultimate_damage_mult)
 	var targets := _enemies_in_radius(tuning.ultimate_radius)
@@ -586,7 +596,7 @@ func _ultimate_strike() -> void:
 	CombatFx.haptic(feel.haptic_ultimate)
 	CombatFx.trauma(self, feel.trauma_ultimate)
 	if loadout.id == &"knight":
-		UltimateImprint.place(self, loadout.id, global_position, tuning.ultimate_radius, facing)
+		UltimateImprint.place(self, GameState.current_character() if Characters.IDS.find(GameState.current_character()) >= 3 else loadout.id, global_position, tuning.ultimate_radius, facing)
 		CombatFx.ring(self, global_position, 8.0, tuning.ultimate_radius, 0.4, Color("efc46ab0"), 1.5, true)
 	# Keep the burst at the original point in the event sequence. Particle creation
 	# shares engine randomness with pickup scatter. Only the painting and anchor vary.
@@ -1273,7 +1283,7 @@ func _class_ultimate() -> Vector2:
 	var center := target.global_position if target != null else global_position
 	var damage := projectile_impact_damage(loadout.ultimate_mult, true)
 	CombatFx.ring(self, center, 6.0, loadout.ultimate_radius, 0.5, loadout.accent, 1.5, true)
-	UltimateImprint.place(self, loadout.id, center, loadout.ultimate_radius, facing)
+	UltimateImprint.place(self, GameState.current_character() if Characters.IDS.find(GameState.current_character()) >= 3 else loadout.id, center, loadout.ultimate_radius, facing)
 	for enemy in get_tree().get_nodes_in_group(ENEMY_GROUP):
 		if _is_valid_target(enemy) and center.distance_to(enemy.global_position) - _radius_of(enemy) <= loadout.ultimate_radius:
 			_strike(enemy, damage, tuning.ultimate_knockback_speed * 0.5, DamageNumber.Style.ULTIMATE)
@@ -1384,6 +1394,7 @@ func tactics_status() -> Dictionary:
 	if phase != &"unavailable" and is_inside_tree() and not is_queued_for_deletion():
 		warnings = AttackTelegraph.warning_counts(get_tree(), global_position, tuning.body_radius)
 	return {"hero": loadout.id, "phase": phase, "focus": fraction,
+		"character": character_behavior.status() if character_behavior != null else {},
 		"warning_count": warnings.x, "locked_warning_count": warnings.y,
 		"focus_bonus": loadout.focus_mult, "focus_seconds": loadout.focus_time,
 		"roll": roll_state, "roll_left": roll.cooldown_left, "roll_total": roll.cooldown(),
@@ -1408,6 +1419,9 @@ func _publish_tactics() -> void:
 	var key := "%s:%s:%d:%s:%d:%d:%d:%s:%d:%d" % [status.hero, status.phase, roundi(float(status.focus) * 20.0),
 		status.roll, ceili(float(status.roll_left) * 10.0), ceili(float(status.roll_active_left) * 10.0), ceili(float(status.attack_left) * 10.0), float(status.focus) >= 1.0,
 		status.warning_count, status.locked_warning_count]
+	var character: Dictionary = status.get("character", {})
+	if not character.is_empty():
+		key += ":%s:%d" % [character.key, roundi(float(character.fraction) * 20.0)]
 	if key != _tactics_key:
 		_tactics_key = key
 		EventBus.player_tactics_changed.emit(status)

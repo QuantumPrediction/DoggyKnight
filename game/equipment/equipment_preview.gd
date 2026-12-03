@@ -6,7 +6,7 @@ const STAT_KEYS: Array[String] = ["attack_damage", "attack_interval", "attack_ra
 const CURVE: DifficultyData = preload("res://game/progression/difficulty.tres")
 
 static func stats(profile: Dictionary, hero: String) -> StatBlock:
-	var base := HeroClasses.get_data(StringName(hero)).stats
+	var base := HeroClasses.get_data(Characters.archetype(hero)).stats
 	var result := base.duplicate() as StatBlock
 	var training := MetaUpgradeTable.load_default()
 	if training != null:

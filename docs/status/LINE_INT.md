@@ -1,3 +1,11 @@
+# Integration checkpoint — mobile Phase 1
+
+2026-12-03 (Hong Kong). Branch `codex/mobile-phase1`, base plan `bd57d8fd9417e0f75ddac1a524a51551675b52e9`; stacked over #51. The owner approved implementation. [Scope, 24 upgrades, progression and outstanding gate](../validation/mobile-phase1/README.md). Final checks and release IDs are maintained in that directory. The final game implementation passes 1,160/1,160 tests, focused mobile tests 29/29 and web tests 20/20. The final PCK verifies the six-character visit and original campaign. Publication provenance is recorded in the release receipt. Preserve the WebGL 2 visual verification limitation and existing shutdown warnings.
+
+Do not advance to Phase 2, merge, activate payments or claim native/store readiness. Next: verify live rendered selector/combat, durable browser reload and actual phone controls, then obtain the Phase 1 review. Existing source/art/draft-PR publication authorization persists; do not request it again.
+
+---
+
 # 整合進度　訓練手記
 
 ## 2026-12-03 · 手機商業化 Phase 1 提案，尚未實作

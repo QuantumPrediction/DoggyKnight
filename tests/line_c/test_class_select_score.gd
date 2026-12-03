@@ -1,5 +1,10 @@
 extends TestCase
 
+func before_each() -> void:
+	GameState.profile = ProfileState.defaults()
+	GameState.profile.ownership.legacy = ["golden_knight", "moon_sage", "forest_ranger"]
+	GameState.select_character(&"golden_knight")
+
 func after_each() -> void:
 	for child in get_children():
 		child.queue_free()
@@ -131,7 +136,7 @@ func test_each_portrait_opens_its_own_combat_illustration_and_stable_departures(
 			var tab := picker.choices[i]
 			var icon := (tab.get_node("Portrait") as TextureRect).texture as AtlasTexture
 			assert_not_null(icon)
-			assert_eq(tab.accessibility_name, tr(HeroClasses.get_data(id).display_name))
+			assert_true(tab.accessibility_name.contains(Characters.display_name(id)))
 			assert_true(tab.size.x >= UiKit.MIN_TOUCH and tab.size.y >= UiKit.MIN_TOUCH)
 			assert_true(UiKit.safe_rect().encloses(tab.get_global_rect()))
 			tab.pressed.emit()
@@ -149,8 +154,8 @@ func test_each_portrait_opens_its_own_combat_illustration_and_stable_departures(
 				assert_false(illustrations.has(picker._portrait.texture))
 				illustrations.append(picker._portrait.texture)
 			assert_true(UiKit.safe_rect().encloses(picker._portrait.get_global_rect()))
-			assert_false(notes.get_v_scroll_bar().visible, "%s 的首屏可讀完職業說明" % id)
-			assert_true(notes.get_global_rect().encloses(picker._ultimate.get_global_rect()))
+			assert_true(notes.follow_focus, "%s 的角色成長頁可捲動並跟隨焦點" % id)
+			assert_true(notes.is_ancestor_of(picker._ultimate))
 			assert_true(UiKit.safe_rect().encloses(hint.get_global_rect()))
 			assert_true(hint.get_global_rect().end.y <= depart.position.y)
 			assert_eq(picker.reinforced_button.get_global_rect(), depart)

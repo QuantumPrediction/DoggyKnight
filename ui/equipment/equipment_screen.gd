@@ -7,7 +7,7 @@ var hero: String = "knight"
 var tab: String = "owned"
 var selected: String = "training_sword"
 var _root: VBoxContainer
-var _classes: HBoxContainer
+var _classes: GridContainer
 var _tabs: HBoxContainer
 var _banner_title: Label
 var _banner_meta: Label
@@ -56,9 +56,9 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_TOP_LEFT)
 	theme = theme.duplicate()
 	theme.default_font = BODY_FONT
-	hero = String(GameState.hero_class)
+	hero = GameState.equipment_identity()
 	if not GameState.equipment.owned.keys().any(func(id: String) -> bool:
-		return EquipmentInventory.item(id).get("hero", "") in [hero, "all"] and int(GameState.equipment.owned[id]) > 0):
+		return EquipmentInventory.item(id).get("hero", "") in [String(Characters.archetype(hero)), "all"] and int(GameState.equipment.owned[id]) > 0):
 		tab = "common"
 	var bg := ColorRect.new()
 	bg.color = INK
@@ -88,12 +88,13 @@ func _ready() -> void:
 	_wallet = HBoxContainer.new()
 	_wallet.add_theme_constant_override("separation", 4)
 	_root.add_child(_wallet)
-	var classes := HBoxContainer.new()
+	var classes := GridContainer.new()
+	classes.columns = 3
 	_classes = classes
 	classes.add_theme_constant_override("separation", 4)
 	_root.add_child(classes)
 	for id in EquipmentInventory.HEROES:
-		var button := _button(HERO_NAMES[id], func() -> void: _choose_hero(id))
+		var button := _button(Characters.display_name(id), func() -> void: _choose_hero(id))
 		_class_buttons[id] = button
 		classes.add_child(button)
 	var tabs := HBoxContainer.new()
@@ -266,7 +267,7 @@ func _clear(container: Node) -> void:
 func _choose_hero(id: String) -> void:
 	_choosing_element = false
 	hero = id
-	selected = {"knight": "training_sword", "mage": "apprentice_staff", "archer": "ash_bow"}[id]
+	selected = {"knight": "training_sword", "mage": "apprentice_staff", "archer": "ash_bow"}[String(Characters.archetype(id))]
 	_confirm.clear()
 	_showing_details = false
 	_body_scroll.scroll_vertical = 0
@@ -312,7 +313,7 @@ func refresh() -> void:
 	var entries: Array[Dictionary] = []
 	var featured: Dictionary = {}
 	for entry in EquipmentInventory.RULES.items:
-		if entry.hero != "all" and entry.hero != hero:
+		if entry.hero != "all" and entry.hero != String(Characters.archetype(hero)):
 			continue
 		if slot_filter != "all" and entry.slot != slot_filter:
 			continue
@@ -324,7 +325,7 @@ func refresh() -> void:
 		entries.append(entry)
 		if featured.is_empty() or selected == entry.id:
 			featured = entry
-	var count := _label("%s · %d 件%s" % [HERO_NAMES[hero], entries.size(), " · 已裝備優先" if tab == "owned" else ""], 7, MUTED)
+	var count := _label("%s · %d 件%s" % [Characters.display_name(hero), entries.size(), " · 已裝備優先" if tab == "owned" else ""], 7, MUTED)
 	count.name = "ShelfCount"
 	_list.add_child(count)
 	if tab == "owned":
@@ -442,7 +443,7 @@ func _loadout_display(profile: Dictionary) -> void:
 	(display.get_node("Hero") as WornGearPreview).set_appearance(StringName(hero), profile)
 	var copy := AtelierArt.caption(display)
 	var stats := EquipmentPreview.stats(profile, hero)
-	_case_text(copy, HERO_NAMES[hero] + " · 目前配裝", 10, CREAM, true)
+	_case_text(copy, Characters.display_name(hero) + " · 目前配裝", 10, CREAM, true)
 	_case_text(copy, "攻擊 %d  ·  活力 %d" % [stats.attack_damage, stats.max_vigor], 8, GOLD)
 	_case_text(copy, "攻擊間隔 %.3f 秒" % stats.attack_interval, 7, MUTED)
 
@@ -771,7 +772,7 @@ func _shared_element_notice(id: String) -> String:
 	var users: Array[String] = []
 	for class_id in EquipmentInventory.HEROES:
 		if GameState.equipment.loadouts.get(class_id, {}).values().has(id):
-			users.append(HERO_NAMES[class_id])
+			users.append(Characters.display_name(class_id))
 	return "刻印跟隨物品；目前使用：%s。" % "、".join(users) if not users.is_empty() else "刻印跟隨物品；共用此物品的職業會一起改變。"
 
 func _elements_refresh(entry: Dictionary, profile: Dictionary) -> void:

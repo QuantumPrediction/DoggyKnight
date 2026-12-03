@@ -31,7 +31,7 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var t := clampf(age / LIFETIME, 0.0, 1.0)
 	var fade := 1.0 - smoothstep(0.28, 1.0, t)
-	if role == &"knight":
+	if Characters.archetype(role) == &"knight":
 		var extent := radius * lerpf(0.78, 1.84, ease(t, 0.35))
 		draw_set_transform(Vector2.ZERO, side * lerpf(-0.60, 1.0, t), Vector2(side, 1))
 		draw_texture_rect(_ink, Rect2(-Vector2.ONE * extent * 0.5, Vector2.ONE * extent), false, Color(Color.WHITE, fade))

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=2 format=3]
+[ext_resource type="Script" path="res://core/data/character_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"golden_knight"
+archetype = &"knight"
+name_key = "UI_CHAR_GOLDEN_KNIGHT"
+description_key = "UI_CLASS_KNIGHT_DESC"
+tactic_key = "UI_CLASS_KNIGHT_TACTIC"
+ultimate_key = "UI_CLASS_KNIGHT_ULT"
+access = &"starter"

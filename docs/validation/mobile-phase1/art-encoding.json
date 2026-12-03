@@ -1,0 +1,65 @@
+[
+  {
+    "path": "assets/illustrated/characters/dawn_knight_portrait.webp",
+    "bytes": 367470,
+    "source_png_sha256": "eb2a40fc6af2a83581f634f9c603e7793f36076df907d741852985bfa81f0fc1",
+    "webp_sha256": "c9905517d6157210396afdc2f7e00d12e37c4a5ae658626800313dab67a63b2c",
+    "encoding": "WebP quality 95; same dimensions; alpha retained"
+  },
+  {
+    "path": "assets/illustrated/characters/storm_weaver_portrait.webp",
+    "bytes": 485384,
+    "source_png_sha256": "8396f73a7a4cf3e2c2d1ae6e9f7e4df890da83c1c00b3f13c625dcf55803a7f7",
+    "webp_sha256": "b29322d1a7478257027b9b7dd0d3c76a9e0774d829ff72b6c1caad1cb6314ba9",
+    "encoding": "WebP quality 95; same dimensions; alpha retained"
+  },
+  {
+    "path": "assets/illustrated/characters/dawn_knight_ultimate.webp",
+    "bytes": 176748,
+    "source_png_sha256": "bac2f74dea4797623c572d4bb9111a1bd36de17d868202c5b757323e37b07bf0",
+    "webp_sha256": "ec1ce9af0f5d7c1bfd2c6526061df442f0f6c3e0ec669741b01420b59642ab67",
+    "encoding": "WebP quality 95; same dimensions; alpha retained"
+  },
+  {
+    "path": "assets/illustrated/characters/shield_warden_motion.webp",
+    "bytes": 382142,
+    "source_png_sha256": "4093bda649825f857d5920dd75784347362296cfb12bc80ea1f15e46c9dbcbda",
+    "webp_sha256": "5c87fc1e402615d94893b0168036b4cfc2de6921433ea97be733228cc6aea4a6",
+    "encoding": "WebP quality 95; same dimensions; alpha retained"
+  },
+  {
+    "path": "assets/illustrated/characters/dawn_knight_motion.webp",
+    "bytes": 472808,
+    "source_png_sha256": "8d20038263508cac84f55dc1ad0ecdd81e2bf583233501dad3083924c49634ca",
+    "webp_sha256": "3e6901714a021e80cdb1d0bf19954fcc8f805b681c8980e263440f5992d65679",
+    "encoding": "WebP quality 95; same dimensions; alpha retained"
+  },
+  {
+    "path": "assets/illustrated/characters/shield_warden_ultimate.webp",
+    "bytes": 278308,
+    "source_png_sha256": "fc49f87a509c6e610b75379a947fddf1f65afa0aab535ba8553765bb6cb23ead",
+    "webp_sha256": "58bf59e7cade6eb7e84c43c0db815801f0974f11551bada3f3397b16e52bbf32",
+    "encoding": "WebP quality 95; same dimensions; alpha retained"
+  },
+  {
+    "path": "assets/illustrated/characters/storm_weaver_ultimate.webp",
+    "bytes": 238356,
+    "source_png_sha256": "480fd3830e0b3bbe72c3b1cd9c6ed5afe6168643b57850a2398b61dad475461a",
+    "webp_sha256": "10a0c317ba321226e7e77070d72fedd79940677dc38de5aa38c510740ecd562f",
+    "encoding": "WebP quality 95; same dimensions; alpha retained"
+  },
+  {
+    "path": "assets/illustrated/characters/storm_weaver_motion.webp",
+    "bytes": 453678,
+    "source_png_sha256": "f2288a094cfa0e0d201ee316c01e31778d3c45e0eb68db869a81e42e953d592f",
+    "webp_sha256": "e2ce01eaf2a07521686edc6c3eda9bdbda625cc57f81cbf07e2d135344968ac3",
+    "encoding": "WebP quality 95; same dimensions; alpha retained"
+  },
+  {
+    "path": "assets/illustrated/characters/shield_warden_portrait.webp",
+    "bytes": 471108,
+    "source_png_sha256": "f9c2c85c054612264c457cdd18e3b29e27cfdce7023efef915c830eb8d30e9db",
+    "webp_sha256": "cf113d3eb7cce75fcfedae50995341b428a1dbc10b71cd1e8c9f74e7c503e9b8",
+    "encoding": "WebP quality 95; same dimensions; alpha retained"
+  }
+]

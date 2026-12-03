@@ -76,3 +76,10 @@ static func clamp_to_bounds(pos: Vector2, half_extents: Vector2) -> Vector2:
 ## 由角色圖大小與身體半徑算出 half_extents(圖邊可以稍微超出 2 像素)。
 static func sprite_margin(frame_size: Vector2, radius: float) -> Vector2:
 	return Vector2(maxf(radius, frame_size.x * 0.5 - 2.0), maxf(radius, frame_size.y * 0.5 - 2.0))
+
+
+static func deliver_damage(target: Node, amount: int, origin: Vector2) -> void:
+	if target is GoldiePlayer:
+		(target as GoldiePlayer).take_damage(amount, origin)
+	else:
+		target.call(&"take_damage", amount)

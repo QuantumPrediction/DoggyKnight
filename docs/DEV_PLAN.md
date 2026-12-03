@@ -1,3 +1,5 @@
+> 2026-12-03 owner-approved scope update: Phase 1 of the [mobile architecture](requests/20261203-INT-mobile-phase1-plan.md) is implemented for review. [Actual 24 upgrades and progression](validation/mobile-phase1/README.md). Six character identities now coexist with the original three combat archetypes. Save schema is v12. Prior prototype restrictions on roster count are superseded for this approved scope. Native SDKs, shop, advertising and full localization remain behind the subsequent phase gates; the historical plan below does not authorize their activation.
+
 # 《金毛騎士》原型開發計劃(給 Claude Code)
 
 > 2026-11-20 品質計畫補充：以已合併 0.9.1 為起點，後續品質優先序與驗收見 [QUALITY_9_ROADMAP_ZH.md](QUALITY_9_ROADMAP_ZH.md)，實際來源／完成進度見 [PROJECT_STATE.md](PROJECT_STATE.md)。本文件保留原架構與歷史合約；新計畫不表示未來功能已完成，也不自動變更訊號、存檔或發布授權。

@@ -52,7 +52,7 @@ static var _cells: Dictionary = {}
 
 static func texture(id: String) -> Texture2D:
 	if not _textures.has(id):
-		var path := ROOT + id + ".png"
+		var path := ROOT + id + (".webp" if id.begins_with("characters/") else ".png")
 		_textures[id] = load(path) if ResourceLoader.exists(path) else null
 	return _textures[id] as Texture2D
 
@@ -245,3 +245,22 @@ static func object_icon(id: String) -> Texture2D:
 		return null
 	var index: int = MOTION_OBJECTS[id]
 	return cell("motion/objects", index % 3, index / 3, 3, 3)
+
+
+static func character_pose(id: StringName, pose_index: int) -> Texture2D:
+	return cell("characters/%s_motion" % id, pose_index % 4, pose_index / 4, 4, 4)
+
+static func character_motion_pose(sprite: AnimatedSprite2D, facing: Vector2) -> int:
+	var anim := sprite.animation
+	if anim in [&"sleep", &"down", &"rest", &"blink"]:
+		return 11
+	if anim in [&"victory", &"happy", &"celebrate"]:
+		return 7
+	if anim == &"ultimate":
+		return 6
+	if anim == &"attack":
+		return 3 + mini(2, sprite.frame)
+	if absf(facing.y) > absf(facing.x) * 1.4:
+		var row := 8 if facing.y > 0.0 else 12
+		return row + (1 + sprite.frame % 2 if anim == &"run" else 0)
+	return 1 + sprite.frame % 2 if anim == &"run" else 0

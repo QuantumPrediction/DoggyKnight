@@ -341,7 +341,7 @@ func _arrive() -> void:
 	for victim in victims():
 		var offset := victim.global_position - global_position
 		if offset.length() <= teleport_radius + 2.0:
-			victim.call(&"take_damage", damage)
+			CombatMath.deliver_damage(victim, damage, global_position)
 	CombatFx.ring(self, from, 4.0, 22.0, 0.3, Color(VIOLET, 0.7), 1.0)
 	CombatFx.ring(self, global_position, 4.0, teleport_radius + 8.0, 0.35, Color(MOONLIGHT, 0.95), 2.0, true)
 	CombatFx.particles(self, &"sparkle", global_position + _sprite_base_offset, false)
@@ -520,7 +520,7 @@ func _tick_beam(delta: float) -> void:
 			continue
 		if EnemyProjectile.segment_distance(global_position, end, victim.global_position) <= beam_width * 0.5 + radius_of(victim):
 			_beam_hit.append(victim)
-			victim.call(&"take_damage", damage)
+			CombatMath.deliver_damage(victim, damage, global_position)
 	if _beam_turned >= deg_to_rad(beam_sweep_deg):
 		_end_beam()
 		_start_recover(beam_recover)

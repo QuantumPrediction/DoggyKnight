@@ -45,5 +45,6 @@ func after_each() -> void:
 	for child in get_children():
 		remove_child(child)
 		child.queue_free()
+	GameState.select_character(&"golden_knight")
 	GameState.reset_run()
 	await get_tree().process_frame

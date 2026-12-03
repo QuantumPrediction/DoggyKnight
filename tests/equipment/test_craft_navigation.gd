@@ -18,7 +18,7 @@ func test_slot_filters_keep_class_and_ownership_constraints_without_spending() -
 				screen._choose_filter(slot)
 				var expected := 0
 				for item: Dictionary in EquipmentInventory.RULES.items:
-					if item.hero not in [hero, "all"] or (slot != "all" and item.slot != slot):
+					if item.hero not in [String(Characters.archetype(hero)), "all"] or (slot != "all" and item.slot != slot):
 						continue
 					if (category == "owned" and int(before.owned.get(item.id, 0)) > 0) or item.quality == category:
 						expected += 1

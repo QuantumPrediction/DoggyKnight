@@ -2,11 +2,13 @@
 
 Updated: 2026-12-03 (Hong Kong). Version: **0.9.1 development source**.
 
-## Proposed next: mobile commercialization, Phase 1 review
+## Current: Phase 1 characters and permanent progression
 
-The owner requested at least 20 further upgrades and a four-phase mobile commercialization architecture, explicitly asking for the exact Phase 1 file proposal **before writing code**. Inspection is complete; [the Phase 1 plan](requests/20261203-INT-mobile-phase1-plan.md) records 24 proposed player-facing improvements across the four phases, a six-character model, v12 migration, distinct earned/store/trial rights, and exact files. **None of those new improvements is implemented yet.**
+The owner approved the Phase 1 proposal and requested gradual replay motivation. `codex/mobile-phase1` implements v12 save migration, six character identities, earned unlocks, bounded daily trials, three new combat mechanics, independent presets, permanent shards/mastery and a Journey page. [24 new player-facing improvements and progression rules](validation/mobile-phase1/README.md). This continues plan commit `bd57d8fd9417e0f75ddac1a524a51551675b52e9` and draft #51; the previous 27 improvements are not recounted.
 
-Planning branch `codex/mobile-phase1-plan` starts at draft #51 head `2aaf7ec00f712174d542e7f655f4b4b1358cad4e` (remote checked). This session changes only this handoff, LINE_INT and the proposal. The game remains at public v27; no new game tests, rendered frames, SDKs, payment activation or deployment occurred. Existing three classes, six chapters, v11 saves and disabled platform stubs were inspected. The next action is owner review of Phase 1, then implementation and validation of that phase before proceeding to Phase 2. The old prototype restrictions on monetization/plugins are superseded in scope by the new owner direction, with implementation still subject to the requested phase gate.
+The final implementation passed **1,160/1,160 game tests**, **29/29 focused mobile tests** and **20/20 web tests**. The 24 selector bounds states, packed six-character/nine-artwork check, real disk roundtrip and all six chapters/36 rooms pass. Publication provenance is recorded in `validation/mobile-phase1/release.json`. Cloud browser file hashes and WebAssembly compilation passed, but gameplay cannot render because this browser lacks WebGL 2. No new rendered game frames or real mobile-device verification. Existing shutdown resource warnings remain.
+
+**Phase 2 has not started.** No SDK, payment, forced advertising, store activation or merge. Normal saves unlock only Golden Knight initially; existing players keep three classes. The isolated `?visit=roster` visit provides demonstration currency and trial authorization without changing a normal save. Continue with rendered browser/device review and actual browser reload verification, then confirm Phase 1 before the shop phase.
 
 ## Camp craft and workshop navigation — 27 upgrades
 

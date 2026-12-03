@@ -105,7 +105,7 @@ func _land() -> void:
 			if victim.has_method(&"is_downed") and bool(victim.call(&"is_downed")):
 				continue
 			if global_position.distance_to(victim.global_position) <= radius + hit_margin:
-				victim.call(&"take_damage", damage)
+				CombatMath.deliver_damage(victim, damage, global_position)
 				hits += 1
 	CombatFx.ring(self, global_position, 2.0, radius + 3.0, 0.25, Color(FLAME, 0.9), 2.0)
 	CombatFx.spawn(self, &"dust", global_position, 0.0, Vector2.ONE * 0.9, Color(0.8, 0.9, 1.0), true)

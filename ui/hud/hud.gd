@@ -62,6 +62,7 @@ var guard_coach: GuardCoach
 var companion_guard: CompanionGuardControl
 var boss_tactic: Label
 var combat_readout: CombatReadout
+var character_label: Label
 
 var _plate: NinePatchRect
 var _bar_icons: Array[TextureRect] = []
@@ -221,6 +222,16 @@ func _build() -> void:
 	companion_guard = CompanionGuardControl.new()
 	companion_guard.name = "CompanionGuard"
 	add_child(companion_guard)
+	character_label = UiKit.label(Characters.display_name(GameState.current_character()), &"LabelLight")
+	character_label.name = "CharacterIdentity"
+	var run: Dictionary = GameState.profile.active_run
+	if not run.is_empty() and run.get("trial", false) and run.get("character_id") == String(GameState.current_character()):
+		character_label.text += " · " + tr("UI_CHAR_TRIAL_BADGE")
+	character_label.add_theme_font_size_override("font_size", 7)
+	character_label.add_theme_color_override("font_outline_color", Color("102923"))
+	character_label.add_theme_constant_override("outline_size", 2)
+	character_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(character_label)
 	combat_readout = CombatReadout.new()
 	combat_readout.name = "CombatReadout"
 	add_child(combat_readout)
@@ -385,6 +396,7 @@ func apply_layout(safe: Rect2, game: Rect2) -> void:
 	ultimate_button.position = pos.floor()
 	companion_guard.position = Vector2(maxf(safe.position.x + MARGIN + 8.0, pos.x - 47.0), minf(pos.y, safe.end.y - 49.0)).floor()
 	combat_readout.position = Vector2(safe.position.x + MARGIN, minf(pos.y, safe.end.y - CombatReadout.HEIGHT - MARGIN)).floor()
+	character_label.position = combat_readout.position - Vector2(0, 11)
 	ultimate_label.size = ultimate_label.get_minimum_size()
 	ultimate_label.position = Vector2(
 		floorf(minf(ultimate_button.position.x + 16.0 - ultimate_label.size.x * 0.5, safe.end.x - MARGIN - ultimate_label.size.x)),

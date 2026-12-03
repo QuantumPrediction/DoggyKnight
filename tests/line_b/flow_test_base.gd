@@ -29,6 +29,8 @@ func after_each() -> void:
 
 ## 存檔與設定欄位回到預設值(reset_run 不會重設它們)。
 static func reset_settings() -> void:
+	GameState.profile = ProfileState.defaults()
+	GameState.character_id = &"golden_knight"
 	GameState.equipment = EquipmentInventory.defaults()
 	GameState.run_equipment = {}
 	GameState.snacks = 0
@@ -135,6 +137,8 @@ func make_flow(keep_save: bool = false, rng_seed: int = 1234, with_story: bool =
 	f.music = music_log
 	add_child(f)
 	flow = f
+	if not keep_save:
+		GameState.profile.ownership.legacy = ["golden_knight", "moon_sage", "forest_ranger"]
 	return f
 
 

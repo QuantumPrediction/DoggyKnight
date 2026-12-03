@@ -158,7 +158,7 @@ func rebuild_stats() -> void:
 	var stats := base.duplicate() as StatBlock
 	if meta != null:
 		meta.apply_to(stats, base)
-	TrickDeck.apply_modifiers(stats, base, EquipmentInventory.bonuses(GameState.run_equipment, String(GameState.hero_class)).mods, difficulty.min_damage_taken_mult)
+	TrickDeck.apply_modifiers(stats, base, EquipmentInventory.bonuses(GameState.run_equipment, GameState.equipment_identity()).mods, difficulty.min_damage_taken_mult)
 	var route := BuildRoutes.get_route(GameState.run_route)
 	if route != null and route.hero == GameState.hero_class:
 		TrickDeck.apply_modifiers(stats, base, route.modifiers, difficulty.min_damage_taken_mult)

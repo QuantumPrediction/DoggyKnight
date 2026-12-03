@@ -3,7 +3,7 @@ extends RefCounted
 ## Offline prototype economy. Currency grants from real payments are deliberately absent.
 const RULES: EquipmentRules = preload("res://data/equipment/catalog.tres")
 const SLOTS: Array[String] = ["weapon", "armor", "treasure_a", "treasure_b"]
-const HEROES: Array[String] = ["knight", "mage", "archer"]
+const HEROES: Array[String] = ["knight", "mage", "archer", "shield_warden", "storm_weaver", "dawn_knight"]
 const ELEMENTS: Array[String] = ["earth", "water", "fire", "wind"]
 const LIMIT: int = 9999999
 
@@ -71,7 +71,7 @@ static func sanitize(raw: Variant) -> Dictionary:
 static func fits(entry: Dictionary, hero: String, slot: String) -> bool:
 	if entry.is_empty() or not HEROES.has(hero) or not SLOTS.has(slot):
 		return false
-	return (entry.hero == "all" or entry.hero == hero) and (entry.slot == slot or (entry.slot == "treasure" and slot.begins_with("treasure_")))
+	return (entry.hero == "all" or entry.hero == String(Characters.archetype(hero))) and (entry.slot == slot or (entry.slot == "treasure" and slot.begins_with("treasure_")))
 
 static func element_of(profile: Dictionary, id: String) -> String:
 	var entry := item(id)

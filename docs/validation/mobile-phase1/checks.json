@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-03",
+  "branch": "codex/mobile-phase1",
+  "base_commit": "bd57d8fd9417e0f75ddac1a524a51551675b52e9",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "phase": 1,
+  "phase_gate": "owner review and rendered/device verification pending",
+  "new_player_facing_changes": 24,
+  "game_tests": 1160,
+  "failed": 0,
+  "broken_files": 0,
+  "focused_mobile_tests": 29,
+  "layout_states": 24,
+  "layout_sizes": [
+    [
+      360,
+      640
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "notch_simulated": true,
+  "web_tests": 20,
+  "web_failures": 0,
+  "pack_mobile_verifier_passed": true,
+  "pack_campaign_verifier_passed": true,
+  "web_asset_bytes": 126617677,
+  "rendered_game_frames": 0,
+  "browser_gameplay": {
+    "verified": false,
+    "reason": "Cloud browser reports missing WebGL 2"
+  },
+  "browser_file_hashes_and_wasm_compile": {
+    "passed": true,
+    "scope": "candidate build at local preview; final public diagnostic to be recorded separately"
+  },
+  "physical_device_tested": false,
+  "real_browser_save_reload_tested": false,
+  "shutdown_resource_warnings_remain": true,
+  "sdk_installed": false,
+  "real_payments_activated": false,
+  "phase_2_started": false,
+  "source_sha256": {
+    "core/game_state.gd": "73b28d9226ad718dceb1b414c6b54d33307f7bdf55c57e74fff4c5a683b64d90",
+    "data/progression/journey.tres": "79383c1a0fbb9992622b4ecfef32a137caeecad8134c40898c2cb4220f01d5dc",
+    "data/player/characters/storm_weaver.tres": "b0a06fb2ddd22246a28f2b277533f3fe51bd242602e33277b330787391657df9",
+    "data/player/characters/moon_sage.tres": "e6c6cab527e5dc7f0bb253edd0e25390563da1e494c3d3211bf1a3e1b56021b2",
+    "data/player/characters/forest_ranger.tres": "0757252474070bac1362ba608d40f6e01d2dc1be8962934071f47bf7e5f2e6fd",
+    "data/player/characters/golden_knight.tres": "4b366880062667c4ecac2170db1ec657e05984d37e9aca4df67779399610824d",
+    "data/player/characters/shield_warden.tres": "8fa3a263e29d556bb5b9fa1f47dbadd0c899319453e08a71deabc7fd7994f19c",
+    "data/player/characters/dawn_knight.tres": "afb68c54fb72d51e7d7c0727d5858d9285c0373b8cd9fb0b65c1bbadc2b90852",
+    "game/progression/journey_progression.gd": "8c554402585db953a627e6c7646749df53069479a2d349139064d0fe52fffa99",
+    "game/flow/flow_main.gd": "49933a9cc389d927af6dc74e6559b00c126e4c784f396dd4469c3cdd3d1be9d4",
+    "game/flow/save_store.gd": "f946c3adbfc84efcc46b8977c7273a191eb4631d5b3ddf1801fb37dce10bb17c",
+    "game/flow/endless_checkpoint.gd": "b70765b276738da3ce3d86f4126ebc7c3e3f3c540cb5fd04faf68df1fa51b858",
+    "game/profile/hero_unlocks.gd": "a008d2711b36ca0f87b1d1b06e2a145b3bc312666d4bea5f80b5695f8b779738",
+    "game/profile/daily_trials.gd": "8363ff295f8778f8a9f9c19b7784a6fb59425b9aadf863e9b9baee985ea1a488",
+    "game/profile/grant_ledger.gd": "ad676c36438cc6338a7be9d7c42896b5d53978a3330da92cdf13bb12fcbf6365",
+    "game/profile/entitlement_resolver.gd": "36d36a9b286980e8d2a24563ee77ffad05671f5cb86d8933677d43c8c3aaf457",
+    "game/profile/profile_state.gd": "0645407124709be21487ed58943d862189e6af525ebab3159e2053d0c69302a2",
+    "game/profile/run_access.gd": "e1e6e43f361a5840596e9de076b6a63e9d6673991262e86c3a58681be73d1832",
+    "game/profile/profile_migrations.gd": "2d45ad14e8022ad7be75d3335faa4e9c194a65f1ea066a01260d0af31dd28cf3",
+    "game/characters/character_flash.gd": "5f11ee64fa6f9e08c9394932875d464b4b3f322b7085eb8e922888f2fa4a3588",
+    "game/characters/shield_warden.gd": "302b7fb819073592e9f7f7c6737348c314ceddf0a9cfab262f2e17b7b4db5d56",
+    "game/characters/storm_weaver.gd": "fa705c805450b6dafd80b9cc377b5ff8dbd257ecabac7f44f0831e939c2edca7",
+    "game/characters/dawn_knight.gd": "c2b47286421fdb53b07c8a6925f2d78bcce2a78330e14509be863dc6a00e0b33",
+    "game/characters/character_behavior.gd": "f892d716fe5493c53e070acc660d1c290ac5b8c481e26429fe79e0aa52695f1e",
+    "game/actors/player/player.gd": "0331d62c8fdad53072953d1163531070f7485975cab2232d9eafb50d4417e667",
+    "platform/save_service.gd": "3326ade5e3020c00cb610e1cb2337b343326d2c0636c913bcdcae4081e71abd1",
+    "ui/screens/class_select.gd": "8f92f1d92ffeca9b2c0d36b8ae5ab6230391352d01d0a0fc141afca85971248a",
+    "ui/characters/character_card.gd": "15503e5894aecfd69cb12b924e475f4d711212457cdb9545f654faa5f9f23fc2",
+    "ui/characters/journey_panel.gd": "70acf6367fb2fd9f2c066eb8e92faedf5874c309c23770e65db60ff3add74ce0",
+    "ui/characters/character_access_panel.gd": "3ae89b6fcb8e941852c5ec7176b73e70f5359da7374e05f34014ca932c75a63b",
+    "i18n/strings.csv": "38a635778cee0c4e4b52e0c521120bde7627a6814f11c83b88738b8fc37dd14b"
+  }
+}
