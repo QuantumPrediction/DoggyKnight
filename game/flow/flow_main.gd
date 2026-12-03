@@ -1623,6 +1623,8 @@ func _on_back_requested() -> void:
 				pass
 			elif _screen != null and _screen.has_method(&"close_class_select") and _screen.call(&"close_class_select"):
 				pass
+			elif _screen != null and _screen.has_method(&"close_difficulty") and _screen.call(&"close_difficulty"):
+				pass
 			elif platform_name == "Android":
 				_open_quit_dialog()
 			# iOS 與桌面:沒有「離開」這回事,略過。
@@ -1630,6 +1632,8 @@ func _on_back_requested() -> void:
 			if _choice_open or _event_open:
 				return            # 正在選把戲或抉擇事件:返回鍵無效
 			if _pause_open:
+				if _pause != null and _pause.has_method(&"back_from_guide") and _pause.call(&"back_from_guide"):
+					return
 				_close_pause()
 			else:
 				_open_pause()

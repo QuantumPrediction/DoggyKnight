@@ -1,10 +1,9 @@
 extends Control
-## 暫停選單(C10,DEV_PLAN 4.4、4.9)。B 線把它放在第 20 層 CanvasLayer。
-##
-## 聽 EventBus.game_paused(paused) 決定顯示或隱藏。
-## 按鈕:繼續 → EventBus.resume_requested;回標題 → EventBus.quit_to_title_requested;
-## 音效開關 → 直接切換 GameState.sound_on;音樂開關 → GameState.music_on 並呼叫 Music.refresh();
-## 震動開關 → GameState.haptics_on(B 線存檔時一併保存)。每個按鈕都有按鍵音與輕震。
+## Battle notebook. The pause menu owns presentation, FlowMain owns pause and saves.
+
+const AttackSoundGuide := preload("res://ui/pause/attack_sound_guide.gd")
+const TravelHeading := preload("res://ui/illustrated/travel_heading.gd")
+const SIGNS: Texture2D = preload("res://assets/art/comfort/settings_signs.webp")
 
 var resume_button: Button
 var sound_button: Button
@@ -15,143 +14,197 @@ var lesson_button: Button
 var _panel: PanelContainer
 var _menu: VBoxContainer
 var _guide_button: Button
-const AttackSoundGuide := preload("res://ui/pause/attack_sound_guide.gd")
 var _guide: AttackSoundGuide
+var _heading: TravelHeading
+var _controls: Label
+var _guard_help: Label
+var _last_input: StringName
+var _ink: Tween
+var _signs: Array[AtlasTexture] = []
 
 
 func _ready() -> void:
 	UiKit.setup_root(self)
-	# 根節點不攔觸控;打開時由半透明底色(dim)擋住後面的點擊,隱藏時完全不影響 A 線的搖桿。
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(UiKit.dim())
 	_panel = PanelContainer.new()
 	_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(_panel)
-	var box := VBoxContainer.new()
-	_menu = box
-	box.add_theme_constant_override(&"separation", 4)
-	_panel.add_child(box)
-	var title := UiKit.label(tr("UI_PAUSED"), &"LabelTitle")
-	title.add_theme_color_override(&"font_color", Color("302b24"))
-	title.add_theme_font_size_override("font_size", 20)
-	title.custom_minimum_size = Vector2(0, 28)
-	box.add_child(title)
-	if UiKit.uses_keyboard_hints():
-		var controls := UiKit.label(tr("UI_DESKTOP_CONTROLS"), &"LabelSoft")
-		controls.add_theme_font_size_override("font_size", 10)
-		box.add_child(controls)
-	var guard_help := UiKit.label(tr("UI_GUARD_PAUSE_HELP"), &"LabelSoft")
-	guard_help.add_theme_font_size_override("font_size", 7)
-	box.add_child(guard_help)
-	lesson_button = UiKit.button(tr("UI_GUARD_LESSON_REPLAY"), &"ButtonAlt", Vector2(130, 20))
-	lesson_button.name = "GuardLessonButton"
-	lesson_button.visible = false
+	_menu = VBoxContainer.new()
+	_menu.add_theme_constant_override(&"separation", 4)
+	_panel.add_child(_menu)
+	_heading = TravelHeading.new(tr("UI_PAUSED"), "PauseLocation")
+	_menu.add_child(_heading)
+	_controls = UiKit.label("", &"LabelSoft")
+	_controls.name = "ControlHint"
+	_controls.add_theme_font_size_override(&"font_size", 9)
+	_menu.add_child(_controls)
+	_guard_help = UiKit.label("", &"LabelSoft")
+	_guard_help.add_theme_font_size_override(&"font_size", 9)
+	_menu.add_child(_guard_help)
+	lesson_button = _button("GuardLessonButton", tr("UI_GUARD_LESSON_REPLAY"), _menu)
 	lesson_button.pressed.connect(_replay_lesson)
-	box.add_child(lesson_button)
+	lesson_button.hide()
+	_guard_help.hide()
 	EventBus.companion_guard_state.connect(_on_guard_state)
 	EventBus.companion_guard_status_requested.emit()
-	resume_button = UiKit.button(tr("UI_RESUME"))
-	resume_button.name = "ResumeButton"
+	resume_button = _button("ResumeButton", tr("UI_RESUME"), _menu)
+	resume_button.theme_type_variation = &""
 	resume_button.pressed.connect(func() -> void: EventBus.resume_requested.emit())
-	box.add_child(resume_button)
+
 	var audio_switches := HBoxContainer.new()
 	audio_switches.add_theme_constant_override(&"separation", 4)
-	box.add_child(audio_switches)
-	sound_button = UiKit.button("", &"ButtonAlt", Vector2(60, 26))
-	sound_button.name = "SoundButton"
-	sound_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_menu.add_child(audio_switches)
+	sound_button = _button("SoundButton", "", audio_switches)
+	sound_button.pressed.disconnect(UiKit.tap_feedback)
 	sound_button.pressed.connect(toggle_sound)
-	audio_switches.add_child(sound_button)
-	music_button = UiKit.button("", &"ButtonAlt", Vector2(60, 26))
-	music_button.name = "MusicButton"
-	music_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	music_button = _button("MusicButton", "", audio_switches)
 	music_button.pressed.connect(toggle_music)
-	audio_switches.add_child(music_button)
-	_guide_button = UiKit.button(tr("UI_THREAT_GUIDE"), &"ButtonAlt")
+	_guide_button = _button("GuideButton", tr("UI_THREAT_GUIDE"), _menu)
 	_guide_button.pressed.connect(func() -> void:
 		_menu.hide()
-		_guide.open())
-	box.add_child(_guide_button)
-	haptics_button = UiKit.button("", &"ButtonAlt")
-	haptics_button.name = "HapticsButton"
+		_guide.open()
+		_settle_layout())
+	haptics_button = _button("HapticsButton", "", _menu)
+	haptics_button.pressed.disconnect(UiKit.tap_feedback)
 	haptics_button.pressed.connect(toggle_haptics)
-	box.add_child(haptics_button)
-	title_button = UiKit.button(tr("UI_BACK_TO_TITLE"), &"ButtonAlt")
-	title_button.name = "TitleButton"
+	title_button = _button("TitleButton", tr("UI_BACK_TO_TITLE"), _menu)
 	title_button.pressed.connect(func() -> void: EventBus.quit_to_title_requested.emit())
-	box.add_child(title_button)
 	_guide = AttackSoundGuide.new()
 	_guide.hide()
 	_panel.add_child(_guide)
-	_guide.closed.connect(func() -> void:
-		_guide.hide()
-		_menu.show()
-		if UiKit.uses_keyboard_hints():
-			_guide_button.grab_focus())
+	_guide.closed.connect(back_from_guide)
+	for y in 2:
+		for x in 3:
+			var sign_art := AtlasTexture.new()
+			sign_art.atlas = SIGNS
+			sign_art.region = Rect2(x * 96, y * 96, 96, 96)
+			sign_art.filter_clip = true
+			_signs.append(sign_art)
+	for button: Button in [sound_button, music_button, haptics_button]:
+		button.toggle_mode = true
+		button.expand_icon = true
+		button.add_theme_constant_override(&"icon_max_width", 14)
+		button.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_refresh_sound()
-	visible = false
+	_last_input = &"keys" if UiKit.uses_keyboard_hints() else &"touch"
+	hide()
 	EventBus.game_paused.connect(_on_game_paused)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
+
+
+func _button(id: String, caption: String, parent: Container) -> Button:
+	var button := UiKit.button(caption, &"ButtonAlt", Vector2(0, 24), true)
+	button.name = id
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	parent.add_child(button)
+	return button
+
+
+func _input(event: InputEvent) -> void:
+	var device := _last_input
+	if event is InputEventJoypadButton:
+		device = &"pad"
+	elif event is InputEventKey:
+		device = &"keys"
+	elif event is InputEventScreenTouch and event.device != InputEvent.DEVICE_ID_EMULATION:
+		device = &"touch"
+	if device != _last_input:
+		_last_input = device
+		if visible:
+			_refresh_controls()
+	if visible and event is InputEventJoypadButton and event.button_index == JOY_BUTTON_B:
+		get_viewport().set_input_as_handled()
+		if event.is_released():
+			EventBus.back_requested.emit()
+	elif visible and event is InputEventJoypadButton:
+		UiKit.forward_menu_pad(event, get_viewport())
 
 
 func _on_game_paused(paused: bool) -> void:
 	_guide.hide()
 	_menu.show()
 	visible = paused
-	if paused:
-		_refresh_sound()
-		_layout()
-		# Desktop accept should resume, including after back-to-title was focused.
-		if UiKit.uses_keyboard_hints():
-			resume_button.grab_focus()
-		_panel.scale = Vector2(0.85, 0.85)
-		_panel.pivot_offset = _panel.size * 0.5
-		var t := create_tween()
-		t.tween_property(_panel, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if not paused:
+		return
+	_refresh_sound()
+	_refresh_controls()
+	var role := tr(HeroClasses.get_data(GameState.hero_class).display_name)
+	if GameState.mode == &"endless":
+		_heading.present("%s · %s" % [tr("UI_ENDLESS"), role], 1, 0, true)
+	else:
+		var room_key := "LEVEL_%d_%d" % [GameState.chapter, GameState.level_index + 1]
+		_heading.present("%s · %s" % [tr(room_key), role], GameState.chapter, GameState.level_index)
+	_focus_menu()
+	_settle_layout()
+	if UiKit.uses_keyboard_hints():
+		resume_button.grab_focus()
+	if _ink:
+		_ink.kill()
+	_panel.modulate.a = 0.82
+	_ink = create_tween()
+	_ink.tween_property(_panel, "modulate:a", 1.0, 0.12)
 
 
-## 音效開關:切換 GameState.sound_on 並更新按鈕文字。
+func _refresh_controls() -> void:
+	var key := "UI_DESK_CONTROL_" + String(_last_input).to_upper()
+	_controls.text = tr(key)
+	_guard_help.text = tr("UI_DESK_GUARD_" + String(_last_input).to_upper())
+
+
+func back_from_guide() -> bool:
+	if not is_visible_in_tree() or not _guide.visible:
+		return false
+	_guide.hide()
+	_menu.show()
+	_focus_menu()
+	if UiKit.uses_keyboard_hints():
+		_guide_button.grab_focus()
+	_settle_layout()
+	return true
+
+
+func _focus_menu() -> void:
+	var order: Array[Button] = [resume_button, sound_button, music_button, _guide_button, haptics_button, title_button]
+	if lesson_button.visible:
+		order.append(lesson_button)
+	UiKit.focus_ring(order)
+
+
 func toggle_sound() -> void:
 	GameState.sound_on = not GameState.sound_on
-	if not GameState.sound_on:
+	if GameState.sound_on:
+		UiKit.tap_sound()
+	else:
 		Sfx.stop_all()
+	Haptics.play(&"light")
 	_refresh_sound()
 
 
-## 音樂開關:切換 GameState.music_on,並請 Music 立刻跟著停止或重新播放。
 func toggle_music() -> void:
 	GameState.music_on = not GameState.music_on
-	var music := get_node_or_null("/root/Music")
-	if music != null:
-		music.call(&"refresh")
+	Music.refresh()
 	_refresh_sound()
 
 
-## 震動開關:切換 GameState.haptics_on(打開時輕震一下,讓玩家知道有效)。
 func toggle_haptics() -> void:
 	GameState.haptics_on = not GameState.haptics_on
-	if GameState.haptics_on:
-		Haptics.play(&"light")
+	UiKit.tap_feedback()
 	_refresh_sound()
 
 
 func _refresh_sound() -> void:
-	sound_button.text = tr("UI_SOUND_ON") if GameState.sound_on else tr("UI_SOUND_OFF")
-	sound_button.icon = StoryArt.ui_icon("icon_sound_on")
-	sound_button.expand_icon = true
-	sound_button.add_theme_constant_override(&"icon_max_width", 10)
-	sound_button.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	music_button.text = tr("UI_MUSIC_ON") if GameState.music_on else tr("UI_MUSIC_OFF")
-	music_button.icon = StoryArt.ui_icon("icon_music_on")
-	music_button.expand_icon = true
-	music_button.add_theme_constant_override(&"icon_max_width", 10)
-	music_button.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	haptics_button.text = tr("UI_HAPTICS_ON") if GameState.haptics_on else tr("UI_HAPTICS_OFF")
-	haptics_button.icon = StoryArt.ui_icon("icon_vibrate_on")
-	haptics_button.expand_icon = true
-	haptics_button.add_theme_constant_override(&"icon_max_width", 10)
-	haptics_button.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_set_switch(sound_button, 0, GameState.sound_on, "UI_SOUND")
+	_set_switch(music_button, 1, GameState.music_on, "UI_MUSIC")
+	_set_switch(haptics_button, 2, GameState.haptics_on, "UI_HAPTICS")
+
+
+func _set_switch(button: Button, column: int, on: bool, key: String) -> void:
+	button.text = tr(key + ("_ON" if on else "_OFF"))
+	button.icon = _signs[column if on else column + 3]
+	button.set_pressed_no_signal(on)
+	button.accessibility_name = button.text
 
 
 func _process(_delta: float) -> void:
@@ -163,12 +216,28 @@ func _layout() -> void:
 	if not is_inside_tree():
 		return
 	var safe := SafeArea.get_safe_rect()
-	_panel.size = _panel.get_minimum_size()
+	var width := minf(166.0, safe.size.x - 6.0)
+	_panel.custom_minimum_size.x = width
+	_panel.size = Vector2(width, _panel.get_combined_minimum_size().y)
 	_panel.position = UiKit.center_in(safe, _panel.size)
 
 
+func _settle_layout() -> void:
+	# Hidden Godot containers normally sort next frame. First input already uses these rects.
+	_layout()
+	_panel.notification(Container.NOTIFICATION_SORT_CHILDREN)
+	var page: Container = _guide if _guide.visible else _menu
+	page.notification(Container.NOTIFICATION_SORT_CHILDREN)
+	for child in page.get_children():
+		if child is Container and child.visible:
+			child.notification(Container.NOTIFICATION_SORT_CHILDREN)
+
+
 func _on_guard_state(value: StringName, _cooldown: float, _duration: float) -> void:
-	lesson_button.visible = value != &"unavailable" and GameState.mode != &"endless"
+	_guard_help.visible = value != &"unavailable"
+	lesson_button.visible = _guard_help.visible and GameState.mode != &"endless"
+	if visible and title_button != null and _menu.visible:
+		_focus_menu()
 
 
 func _replay_lesson() -> void:

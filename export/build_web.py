@@ -121,6 +121,8 @@ def package(raw, site, journal_index):
     for case in ("record", "below", "tie", "first", "before-record"):
         image = case + ".webp"
         shutil.copy2(ROOT / "docs/validation/endless-record/frames" / image, trials / image)
+    for image in ("after-entry.webp", "after-clear.webp"):
+        shutil.copy2(ROOT / "docs/validation/knight-chronicle/trials" / image, trials / image)
     camp = site / "camp"
     camp.mkdir()
     shutil.copy2(WEB / "camp/index.html", camp / "index.html")
@@ -137,6 +139,9 @@ def package(raw, site, journal_index):
     for scene in ("victory", "camp", "trick", "event", "recovery"):
         image = scene + ".webp"
         shutil.copy2(ROOT / "docs/validation/campaign-fieldbook/frames" / image, fieldbook / image)
+    for name in ("pause", "guide", "difficulty", "credits"):
+        image = name + ".webp"
+        shutil.copy2(ROOT / "docs/validation/knight-chronicle/views" / image, fieldbook / image)
     return sum(p.stat().st_size for p in site.rglob("*") if p.is_file())
 
 

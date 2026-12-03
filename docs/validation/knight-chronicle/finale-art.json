@@ -1,0 +1,26 @@
+{
+  "title": "The return to Avalon / 阿瓦隆歸途",
+  "screen": "Final campaign credits, after the sixth chapter",
+  "origin": "Original illustration created for The Golden Knight using OpenAI GPT Image, 2026-12-03 (Hong Kong). No external artwork was supplied to the generator.",
+  "brief": "The golden retriever knight in worn gold plate and a blue cape, accompanied by his bulldog friend with a round shield, faces a three-towered island keep across a lake at sunrise. Edge-to-edge, wordless panoramic ink and gouache.",
+  "source": {
+    "media_type": "image/png",
+    "width": 2172,
+    "height": 724,
+    "bytes": 3636592,
+    "sha256": "9e3707647ddbf96103b1a76c9a93f880374b7e9890e07076d44a0f6e0dfa3460"
+  },
+  "game_texture": {
+    "path": "assets/art/comfort/avalon_homecoming.webp",
+    "width": 768,
+    "height": 256,
+    "bytes": 77640,
+    "sha256": "134ca01ae1d4d945aecef1e6b79a1b94ac82338062b23c6033e9f06cb71ff462"
+  },
+  "conversion": {
+    "crop": "none; the generated canvas already had the target 3:1 aspect ratio",
+    "resampling": "RGB, Lanczos",
+    "encoder": "Pillow 13.0.0, libwebp 1.6.0, quality 88, method 6"
+  },
+  "inspection": "Authoring check of full image and a 315 × 105 pixel resampling; usability on a physical phone and target-player reception have not been tested."
+}

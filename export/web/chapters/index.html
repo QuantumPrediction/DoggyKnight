@@ -20,7 +20,7 @@ article{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);bord
 #seal{border-radius:50%;width:clamp(4.1rem,10vw,7.5rem);height:auto}#chapter{color:#f2ce8d;margin:1rem 0 .3rem;font:600 1rem "Noto Serif TC","Songti TC",serif}
 h2{font-size:clamp(1.5rem,3.6vw,2.8rem);line-height:1.3;font-weight:600;margin:0 0 1.3rem;text-wrap:balance}
 .meet{border-top:1px solid #84754e;width:100%;padding-top:1rem}h3{font-size:1rem;color:#efcf8d;margin:0 0 .3rem}
-#foes{display:flex;flex-wrap:wrap;gap:.4rem;min-height:3.8rem;align-items:center}#foes img{height:4.2rem;width:4.2rem;object-fit:contain}
+#foes{display:flex;flex-wrap:wrap;gap:.4rem;min-height:3.8rem;align-items:center}#foes figure{margin:0;text-align:center}#foes figcaption{font-size:.875rem}#foes img{height:4.2rem;width:4.2rem;object-fit:contain}
 #names{margin:.2rem 0 0}.rooms{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.45rem;margin-top:1rem}
 .rooms button{color:#eee4c8;background:#1d3635;border:1px solid #897c59;padding:.28rem;cursor:pointer;text-align:left;font:inherit;border-radius:.15rem;min-height:44px}
 .rooms button[aria-current="page"]{border:2px solid #f5cb7e;background:#d5b47b;color:#261e13;padding:calc(.28rem - 1px)}
@@ -44,7 +44,7 @@ h2{font-size:clamp(1.5rem,3.6vw,2.8rem);line-height:1.3;font-weight:600;margin:0
 <div class="toolbar"><h1>旅途圖鑑</h1><select id="chapters" aria-label="選擇章節"></select></div>
 <article aria-labelledby="room"><figure class="picture"><img id="land" width="310" height="785" alt=""></figure>
 <div class="facing"><img id="seal" width="192" height="192" alt=""><p id="chapter"></p><h2 id="room" aria-live="polite"></h2>
-<div class="meet"><h3>一般首波</h3><div id="foes" aria-hidden="true"></div><p id="names"></p></div><a id="spell-link" class="replay-link" href="#spells" hidden>觀看頭目施法實錄</a></div></article>
+<div class="meet"><h3>一般首波</h3><div id="foes"></div><p id="names" hidden></p></div><a id="spell-link" class="replay-link" href="#spells" hidden>觀看頭目施法實錄</a></div></article>
 <nav class="rooms" id="rooms" aria-label="本章六個地點"></nav>
 <section id="spells" hidden aria-labelledby="spells-title">
 <video id="spell-video" controls playsinline muted preload="none" width="360" height="640" aria-labelledby="spells-title" aria-describedby="spell-caption"></video>
@@ -89,8 +89,11 @@ function show(c, r) {
   byId('land').src = landscape(c, r);
   byId('land').alt = room.title + '的全幅地景';
   byId('names').textContent = room.enemies.join('、');
-  byId('foes').replaceChildren(...room.figures.map(src => {
-    const image = document.createElement('img'); image.alt = ''; image.src = src; return image;
+  byId('foes').replaceChildren(...room.figures.map((src, i) => {
+    const figure = document.createElement('figure');
+    const image = document.createElement('img'); image.alt = ''; image.src = src;
+    const caption = document.createElement('figcaption'); caption.textContent = room.enemies[i];
+    figure.append(image, caption); return figure;
   }));
   tabs.forEach(({tab, art, label}, i) => {
     art.src = landscape(c, i);

@@ -79,6 +79,8 @@ var _snacks: int = -1
 var _snack_tween: Tween
 var _vigor_loss_tween: Tween
 var _endless_record_shown: bool = false
+var _trial_previous_best: int = 0
+var _trial_cleared: int = 0
 
 
 func _ready() -> void:
@@ -91,6 +93,7 @@ func _ready() -> void:
 	EventBus.loyalty_changed.connect(_on_loyalty_changed)
 	EventBus.ultimate_used.connect(_on_ultimate_used)
 	EventBus.wave_started.connect(_on_wave_started)
+	EventBus.wave_cleared.connect(_on_trial_clear)
 	EventBus.level_started.connect(_on_level_started)
 	EventBus.level_completed.connect(_on_level_completed)
 	EventBus.level_failed.connect(_on_level_failed)
@@ -110,6 +113,8 @@ func _ready() -> void:
 	loyalty_bar.set_values(0, 1)
 	loyalty_bar.snap_to_value()
 	set_snacks(GameState.snacks, false)
+	_trial_previous_best = GameState.endless_best
+	_trial_cleared = 0
 	_refresh_endless(0)
 	_refresh_resonance()
 	relayout()
@@ -575,6 +580,8 @@ func _on_level_started(level_id: StringName) -> void:
 	combo.set_count(0)
 	_boss_level = is_boss_level(level_id) and not is_endless()
 	_endless_record_shown = false
+	_trial_previous_best = GameState.endless_best
+	_trial_cleared = 0
 	_refresh_endless(0)
 	var id := String(level_id)
 	var key := "LEVEL_" + id.replace("-", "_").to_upper()
@@ -646,20 +653,34 @@ func _refresh_endless(wave: int) -> void:
 	if not on:
 		return
 	wave_label.text = str(wave)
-	var record := wave > GameState.endless_best and GameState.endless_best > 0
-	best_label.text = str(maxi(GameState.endless_best, wave))
-	best_label.modulate = Color(PaletteColors.YELLOW) if record else Color.WHITE
+	wave_label.accessibility_name = tr("UI_ENDLESS_WAVE") % wave
+	_show_trial_best()
 	relayout()
+
+
+func _show_trial_best() -> void:
+	var best := maxi(_trial_previous_best, _trial_cleared)
+	best_label.text = str(best)
+	best_label.accessibility_name = tr("UI_TRIAL_PERSONAL_BEST") % best
+	best_label.modulate = Color(PaletteColors.YELLOW) if _trial_cleared > _trial_previous_best else Color.WHITE
 
 
 func _on_endless_wave(index: int) -> void:
 	_refresh_endless(index)
 	var delay := 0.3 if title_card.is_playing() else 0.0
-	if index > GameState.endless_best and GameState.endless_best > 0 and not _endless_record_shown:
+	queue_banner(tr("UI_ENDLESS_WAVE") % index, BANNER_HOLD, false, delay)
+
+
+func _on_trial_clear(index: int) -> void:
+	if not is_endless() or index <= _trial_cleared:
+		return
+	_trial_cleared = index
+	_show_trial_best()
+	relayout()
+	if index > _trial_previous_best and not _endless_record_shown:
 		_endless_record_shown = true
-		queue_banner(tr("UI_ENDLESS_NEW_BEST") % index, BANNER_HOLD, false, delay)
-	else:
-		queue_banner(tr("UI_ENDLESS_WAVE") % index, BANNER_HOLD, false, delay)
+		var key := "UI_TRIAL_FIRST_CLEAR" if _trial_previous_best == 0 else "UI_ENDLESS_NEW_BEST"
+		queue_banner(tr(key) % index, BANNER_HOLD, false, 0.0)
 
 
 func _on_boss_phase_changed(phase: int) -> void:

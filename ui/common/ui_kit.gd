@@ -17,7 +17,7 @@ static func uses_keyboard_hints() -> bool:
 
 
 ## 一般按鈕。variation:&"" 金色主要按鈕、&"ButtonAlt" 藍色次要按鈕。
-static func button(text: String, variation: StringName = &"", min_size: Vector2 = BUTTON_SIZE) -> Button:
+static func button(text: String, variation: StringName = &"", min_size: Vector2 = BUTTON_SIZE, fixed_target: bool = false) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.theme_type_variation = variation
@@ -26,8 +26,35 @@ static func button(text: String, variation: StringName = &"", min_size: Vector2 
 	b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	b.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
 	b.pressed.connect(tap_feedback)
-	add_squash(b)
+	if not fixed_target:
+		add_squash(b)
 	return b
+
+
+## Keep tab, d-pad and reverse navigation inside the visible sheet.
+static func focus_ring(buttons: Array[Button]) -> void:
+	for i in buttons.size():
+		var button := buttons[i]
+		var previous := button.get_path_to(buttons[posmod(i - 1, buttons.size())])
+		var following := button.get_path_to(buttons[(i + 1) % buttons.size()])
+		button.focus_previous = previous
+		button.focus_next = following
+		button.focus_neighbor_top = previous
+		button.focus_neighbor_bottom = following
+		button.focus_neighbor_left = previous
+		button.focus_neighbor_right = following
+
+
+static func forward_menu_pad(pad: InputEventJoypadButton, viewport: Viewport) -> void:
+	var actions := {JOY_BUTTON_A: &"ui_accept", JOY_BUTTON_DPAD_UP: &"ui_up",
+			JOY_BUTTON_DPAD_DOWN: &"ui_down", JOY_BUTTON_DPAD_LEFT: &"ui_left", JOY_BUTTON_DPAD_RIGHT: &"ui_right"}
+	var action: StringName = actions.get(pad.button_index, &"")
+	if action != &"" and not pad.is_action(action):
+		var mapped := InputEventAction.new()
+		mapped.action = action
+		mapped.pressed = pad.pressed
+		viewport.push_input(mapped, true)
+		viewport.set_input_as_handled()
 
 
 ## 按下時擠扁、放開時彈回(CP5)。任何 Control 按鈕都可以用。

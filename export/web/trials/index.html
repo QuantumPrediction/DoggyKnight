@@ -17,7 +17,7 @@ a{color:#f6cf87;text-underline-offset:.25em}nav a{display:inline-flex;align-item
 section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(1.5rem,5vw,5rem);align-items:center;padding-top:1.7rem}
 h1{font-size:clamp(2.3rem,5vw,3.7rem);font-weight:600;margin:0 0 1rem;line-height:1.15}
 p,summary,figcaption{font:1rem/1.65 system-ui,sans-serif}p{color:#d7dddf}
-fieldset{border:0;border-top:1px solid #746749;padding:1rem 0 0;margin:1.5rem 0 0}
+.trial-start{margin:1rem 0}.trial-start a{display:inline-flex;min-height:44px;align-items:center;margin:0 .5rem .4rem 0;padding:.2rem .65rem;border:1px solid #a58b59;border-radius:3px;text-decoration:none}.trial-start a:hover{background:#eed29a;color:#203027}fieldset{border:0;border-top:1px solid #746749;padding:1rem 0 0;margin:1.5rem 0 0}
 legend{font-size:1rem;color:#e4d4ae;padding-right:.5rem}form{margin:0}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
 label{position:relative;display:block}
@@ -26,19 +26,24 @@ label span{display:flex;align-items:center;justify-content:center;border:1px sol
 input:checked+span{color:#1c2730;background:#eed29a;border-color:#f5ddae}input:focus-visible+span,a:focus-visible{outline:3px solid #fbdf9a;outline-offset:3px}
 figure{margin:0;max-width:360px;width:100%;justify-self:center}
 img{display:block;width:100%;height:auto}figcaption{color:#dbc9a1;margin-top:.5rem;text-align:center}
-details{margin-top:1.5rem}summary{cursor:pointer;color:#d9c9a4;padding:.5rem 0}details img{max-width:260px;margin:.6rem 0}
+.trial-frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.trial-frames img{width:100%}details{margin-top:1.5rem}summary{cursor:pointer;color:#d9c9a4;padding:.5rem 0}details img{max-width:260px;margin:.6rem 0}
 @media(max-width:680px){section{grid-template-columns:1fr;padding-top:1.2rem;gap:1rem}fieldset{margin-top:.8rem}h1{margin-bottom:.4rem}p{margin:.4rem 0}}
 </style></head>
 <body><main>
 <nav aria-label="遊戲"><a href="../">回到遊戲</a><span lang="en">The Golden Knight</span></nav>
 <section><div><h1>無盡試煉戰績</h1>
 <p>這一局走了多遠？用四個固定戰況切換遊戲實拍，看看戰績頁如何記下第一次清除一波、追平和突破。</p>
+<div class="trial-start"><p>獨立試場從第 1 波開始。清完整波才會留下紀錄。返回標題即結束短訪，主線進度另存。</p>
+<a href="../?visit=trial&amp;role=knight">騎士入場</a><a href="../?visit=trial&amp;role=mage">法師入場</a><a href="../?visit=trial&amp;role=archer">弓手入場</a></div>
 <form hidden id="picker"><fieldset><legend>選擇戰況</legend><div class="choices">
 <label><input type="radio" name="state" value="record" checked><span>突破紀錄</span></label>
 <label><input type="radio" name="state" value="below"><span>距離最佳</span></label>
 <label><input type="radio" name="state" value="tie"><span>追平紀錄</span></label>
 <label><input type="radio" name="state" value="first"><span>首次紀錄</span></label>
 </div></fieldset></form>
+<details><summary>第四波怎樣算破紀錄？</summary><p>兩張實拍來自同一個騎士試場。踏入第四波時，獎盃仍記 3。清完這波，畫面才宣布突破。</p><div class="trial-frames">
+<figure><a href="after-entry.webp"><img loading="lazy" src="after-entry.webp" width="360" height="640" alt="騎士進入第四波，獎盃顯示三波"></a><figcaption>進入第四波</figcaption></figure>
+<figure><a href="after-clear.webp"><img loading="lazy" src="after-clear.webp" width="360" height="640" alt="騎士清完第四波後，戰場上才出現新紀錄"></a><figcaption>清除第四波</figcaption></figure></div></details>
 <details><summary>查看同一場 43 波的舊版畫面</summary><a href="before-record.webp"><img loading="lazy" src="before-record.webp" width="360" height="640" alt="舊版倒下頁只列用時與擊倒數"></a></details></div>
 <figure><a id="full" href="record.webp"><img id="frame" width="360" height="640" src="record.webp" alt="清除 43 波，比入場紀錄多 2 波"></a><figcaption id="caption" aria-live="polite">清除 43 波，比入場紀錄多 2 波。</figcaption></figure></section></main>
 <script>

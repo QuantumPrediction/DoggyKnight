@@ -367,6 +367,8 @@ func _check_journal() -> bool:
 			if place != tr(room.display_name) or place == room.display_name or enemies.is_empty() or book._enemy_names.text != "\n".join(enemies):
 				return false
 			var images := []
+			if book._figures.get_child_count() != enemies.size():
+				return false
 			for figure in book._figures.get_children():
 				images.append(_journal_region(figure.texture))
 			record.rooms.append({"title": place, "enemies": enemies, "figures": images, "world": _journal_region(book._locations.texture)})

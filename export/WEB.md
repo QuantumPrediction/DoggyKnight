@@ -8,6 +8,10 @@
 
 營火短訪直接打開第四章第一站的正式營地。選肖像可與在場的同伴互動，從角色頁返回名冊再返回即可結束。按「開始冒險」會重新打開正式遊戲。這趟短訪不載入冒險存檔，瀏覽器缺少 WebGL 2 時可選「看營地實拍」。
 
+## 無盡試場與敵招圖解
+
+[三職業獨立無盡試場](https://doggy-knight-playtest.quantumprediction.chatgpt.site/trials/)從第 1 波開始，清除整波才刷新獎盃；角色、獎勵及解鎖只屬這次短訪。回標題即可離場。網站也有進入及清除第四波的配對實拍。一般冒險的暫停選單可逐招看、聽敵人揮棒和拉弓，返回後仍在原地暫停。[四張遊戲實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/fieldbook/#travel-desk)
+
 ## 麥田試行
 
 [選職前往麥田](https://doggy-knight-playtest.quantumprediction.chatgpt.site/fieldbook/)。從第一章第二關出發，過關看本關所得，再走到第一個營地。試行重新開啟即重設，自有的主線存檔可從遊戲首頁繼續。圖頁保留相同遊戲版本的原生實拍。

@@ -26,7 +26,8 @@ var _place: Label
 var _locations: TextureRect
 var _seal: TextureRect
 var _enemy_names: Label
-var _figures: HBoxContainer
+var _encounter: Label
+var _figures: GridContainer
 var _level_buttons: Array[Button] = []
 var _previous: Button
 var _next: Button
@@ -65,12 +66,13 @@ func _ready() -> void:
 	_place = _label(Rect2(101, 101, 71, 36), 11, PAPER, true)
 	_place.name = "LocationName"
 	_place.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var encounter := _label(Rect2(100, 141, 72, 17), 9, GOLD)
-	encounter.text = tr("UI_JOURNAL_FIRST_WAVE")
-	_figures = HBoxContainer.new()
+	_encounter = _label(Rect2(100, 141, 72, 17), 9, GOLD)
+	_encounter.text = tr("UI_JOURNAL_FIRST_WAVE")
+	_figures = GridContainer.new()
 	_figures.name = "FirstWavePortraits"
-	_figures.alignment = BoxContainer.ALIGNMENT_CENTER
-	_figures.add_theme_constant_override(&"separation", 2)
+	_figures.columns = 2
+	_figures.add_theme_constant_override(&"h_separation", 2)
+	_figures.add_theme_constant_override(&"v_separation", 1)
 	_figures.position = Vector2(101, 163)
 	_figures.size = Vector2(70, 31)
 	_figures.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -218,16 +220,61 @@ func _show_wave(room: LevelData) -> void:
 				ids.append(group.enemy_id)
 				names.append(tr("ENEMY_" + String(group.enemy_id).to_upper()))
 	_enemy_names.text = "\n".join(names)
-	for id in ids.slice(0, 2):
-		var texture := StoryArt.actor(String(id).trim_suffix("_elite"))
+	var crowded := ids.size() > 2
+	_seal.position = Vector2(116, 44) if crowded else Vector2(112, 47)
+	_seal.size = Vector2(40, 40) if crowded else Vector2(48, 48)
+	_place.position.y = 84 if crowded else 101
+	_encounter.position.y = 121 if crowded else 141
+	_figures.position = Vector2(120 if ids.size() == 1 else 103, 140 if crowded else 163)
+	_figures.size = Vector2.ZERO
+	_figures.add_theme_constant_override(&"v_separation", 27 if crowded else 1)
+	_enemy_names.visible = not crowded
+	for id in ids:
+		var texture := portrait_for(id)
 		if texture != null:
 			var figure := TextureRect.new()
 			figure.texture = texture
-			figure.custom_minimum_size = Vector2(32, 31)
+			figure.name = String(id)
+			figure.accessibility_name = tr("ENEMY_" + String(id).to_upper())
+			figure.custom_minimum_size = Vector2(32, 26 if crowded else 31)
 			figure.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			figure.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			figure.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			_figures.add_child(figure)
+			if crowded:
+				var label := UiKit.label(figure.accessibility_name)
+				label.name = "PortraitCaption"
+				if id == &"scarecrow_archer":
+					label.text = tr("UI_JOURNAL_ARCHER_CAPTION")
+				label.accessibility_name = figure.accessibility_name
+				label.position = Vector2(0, 27)
+				label.custom_minimum_size = Vector2(32, 14)
+				label.add_theme_font_size_override(&"font_size", 8)
+				label.add_theme_color_override(&"font_color", PAPER)
+				if label.get_theme_font(&"font").get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x > 32:
+					label.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+					label.add_theme_font_size_override(&"font_size", 7)
+					label.add_theme_constant_override(&"line_spacing", 0)
+				figure.add_child(label)
+
+
+static func portrait_for(id: StringName) -> AtlasTexture:
+	var cell := StoryArt.actor(String(id).trim_suffix("_elite")) as AtlasTexture
+	if cell == null or id not in [&"shadow_wolf", &"foxfire"]:
+		return cell
+	# These two first-column portraits pick up the next painting at the sheet edge.
+	# Preserve their original footprint in the game and never mutate the combat atlas.
+	var crop := cell.duplicate() as AtlasTexture
+	var source := crop.region
+	var kept := source.size
+	if id == &"shadow_wolf":
+		kept.x = minf(kept.x, 284.0)
+	else:
+		kept.y = minf(kept.y, 276.0)
+	crop.region = Rect2(source.position, kept)
+	crop.margin = Rect2(Vector2.ZERO, source.size - kept)
+	return crop
+
 
 func _bind_focus() -> void:
 	var order: Array[Button] = [_previous, _next]
