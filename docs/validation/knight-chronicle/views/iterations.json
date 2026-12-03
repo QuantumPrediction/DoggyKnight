@@ -1,0 +1,76 @@
+{
+  "control_fixture_correction": {
+    "first_probe_errors": [
+      "Continue into 1-2, actual state 7",
+      "Continue into 1-2, actual state 7"
+    ],
+    "evidence_sha256": "e5da39a9f0782310633fc78c506b86c4329183045378b690b84f900a28227230",
+    "correction": "The controller had reached the ordinary, skippable 1-2 dialogue. Both final packs receive the same real pointer click on Skip before the session becomes PLAYING. These first two missed pause cases were excluded from comparisons."
+  },
+  "rejected_candidate_pack_sha256": "e598092a5e9cd521c4a5a2a1318df3a956fa4e28865ee4656939ca0bddb73323",
+  "first_candidate_raw_evidence_sha256": "c21fe583b4403b73796b087c5f601ee77496d73a1401b54600828c7fb6d8eb27",
+  "issues": [
+    {
+      "window": [
+        360,
+        640
+      ],
+      "visible_location_text": "1-2 1-2 麥田小徑 · 弓箭手",
+      "resume_rect_sync_open": [
+        7.0,
+        50.0,
+        34.0,
+        25.0
+      ],
+      "resume_rect_first_frame": [
+        15.0,
+        121.0,
+        150.0,
+        25.0
+      ],
+      "resume_rect_last_frame": [
+        15.0,
+        121.0,
+        150.0,
+        25.0
+      ],
+      "max_abs_button_rect_component_change_since_open": 187.0
+    },
+    {
+      "window": [
+        390,
+        844
+      ],
+      "visible_location_text": "1-2 1-2 麥田小徑 · 弓箭手",
+      "resume_rect_sync_open": [
+        14.0,
+        108.0,
+        34.0,
+        25.0
+      ],
+      "resume_rect_first_frame": [
+        22.0,
+        179.0,
+        150.0,
+        25.0
+      ],
+      "resume_rect_last_frame": [
+        22.0,
+        179.0,
+        150.0,
+        25.0
+      ],
+      "max_abs_button_rect_component_change_since_open": 187.0
+    }
+  ],
+  "frame": {
+    "file": "rejected-pause.webp",
+    "source_png_sha256": "7eb87b906c4ae60aa6028e3fd2bafd7536a4e1899708f8624666856417bbf0d1",
+    "lossless_webp_sha256": "8464066a05e2043d1d8005bed1dcc9b6b310ded1d55a1e40d358fc6517aa95ea"
+  },
+  "intermediate_verified_cut": {
+    "pack": "f7f1b8a6ffde45f93f8f2e35d4f476ee0ff5490007b84037193dc1148edfc1d2",
+    "probe": "004739c4182eb03ffa6d96ec59828dd28453a85b87179bd6c1e5d1e951f22a48",
+    "note": "The geometry and navigation checks passed on this intermediate package. Final evidence and gallery are rerun against the deployed package as identified in checks.json."
+  }
+}

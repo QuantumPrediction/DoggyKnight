@@ -1,0 +1,125 @@
+{
+  "reason": "At clear +24 physics ticks, forced 9999 damage readouts remain in the capture. Game logic and record checks passed. Retain the first comparison fingerprints and use clear +66 for actual public frames.",
+  "clock": "same seed, both builds, same control and candidate as identified below",
+  "control": {
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "pck": "805b89cf7cc4cbcff9a41866fd89a3325b963ef0f93e1ccee3be242ce2079d64",
+    "probe": "28f7bc66aad7f83c55eba1fa537fbc7668cd38aac09119833640991bc7f26245"
+  },
+  "candidate": {
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "pck": "e598092a5e9cd521c4a5a2a1318df3a956fa4e28865ee4656939ca0bddb73323",
+    "probe": "28f7bc66aad7f83c55eba1fa537fbc7668cd38aac09119833640991bc7f26245"
+  },
+  "tallies": {
+    "edges": 58,
+    "hud_observations": 58,
+    "old_best_mismatches": 20,
+    "new_best_mismatches": 0,
+    "old_wrong_record_edges": 10,
+    "new_wrong_record_edges": 0,
+    "settlements": 12,
+    "real_button_revives": 6,
+    "real_button_retries": 6
+  },
+  "early_frames": {
+    "360-cleared-four": {
+      "before": {
+        "png": "5e31ff6a0cef38d07d154e8fc335b9c4f5b222eb52402f5f939f5862043f5777",
+        "pixels": "d737a693f1cb9e90056b3c69e2f9fc0dd42cc773c0d5496cd8d257f04134eebb",
+        "banner_opacity": 0.0,
+        "banner_text": "新紀錄！第 4 波",
+        "banner_visible": false,
+        "best": "4",
+        "best_rect_px": [
+          256.0,
+          56.0,
+          14.0,
+          34.0
+        ],
+        "choice": false,
+        "cleared": 4,
+        "current": 4,
+        "id": "cleared-four",
+        "pause": false,
+        "file": "before-clear.webp",
+        "webp": "9261683c0a15354552ff1272e2903f9e3ada29adf485ccb630a9ad68ea373e3c"
+      },
+      "after": {
+        "png": "7bc8dca5433e362669f364939f689052cdeae0e8d238fff369a583761467037b",
+        "pixels": "4607527c5ef1b84517c2979f5b3b6307405619ecaa406091a950011d99b6685b",
+        "banner_opacity": 1.0,
+        "banner_text": "新紀錄！第 4 波",
+        "banner_visible": true,
+        "best": "4",
+        "best_rect_px": [
+          256.0,
+          56.0,
+          14.0,
+          34.0
+        ],
+        "choice": false,
+        "cleared": 4,
+        "current": 4,
+        "id": "cleared-four",
+        "pause": false,
+        "file": "after-clear.webp",
+        "webp": "554a2729580bb1c4fa9f8adfc2320b15190c4f8d43c9740eaa790e3014055c67"
+      },
+      "different_rgb_box": [
+        80,
+        104,
+        280,
+        156
+      ],
+      "different_pixels": 10368
+    },
+    "390-cleared-four": {
+      "before": {
+        "png": "08dece59a50bab333a373d1d36b425d1271b4fb7214808971db698045d79c821",
+        "pixels": "dd59ec3f68a612a73815bc65b7c64f59e0407ad563596d12e9a76081967bb954",
+        "banner_opacity": 0.0,
+        "banner_text": "新紀錄！第 4 波",
+        "banner_visible": false,
+        "best": "4",
+        "best_rect_px": [
+          256.0,
+          104.0,
+          14.0,
+          34.0
+        ],
+        "choice": false,
+        "cleared": 4,
+        "current": 4,
+        "id": "cleared-four",
+        "pause": false
+      },
+      "after": {
+        "png": "3639cefb24b1e425457d11ff05b3f2ebf5c1b90961468bbcc11e27bb61f6ef9b",
+        "pixels": "da16f9b0bd5d802cf6c95a79631441b26f20d2e3477d4c196214b064d249e72a",
+        "banner_opacity": 1.0,
+        "banner_text": "新紀錄！第 4 波",
+        "banner_visible": true,
+        "best": "4",
+        "best_rect_px": [
+          256.0,
+          104.0,
+          14.0,
+          34.0
+        ],
+        "choice": false,
+        "cleared": 4,
+        "current": 4,
+        "id": "cleared-four",
+        "pause": false
+      },
+      "different_rgb_box": [
+        94,
+        152,
+        294,
+        204
+      ],
+      "different_pixels": 10368
+    }
+  }
+}
