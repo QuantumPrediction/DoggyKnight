@@ -34,7 +34,7 @@
   },
   "browser_file_hashes_and_wasm_compile": {
     "passed": true,
-    "scope": "candidate build at local preview; final public diagnostic to be recorded separately"
+    "scope": "candidate build at local preview only"
   },
   "physical_device_tested": false,
   "real_browser_save_reload_tested": false,
@@ -74,5 +74,14 @@
     "ui/characters/journey_panel.gd": "70acf6367fb2fd9f2c066eb8e92faedf5874c309c23770e65db60ff3add74ce0",
     "ui/characters/character_access_panel.gd": "3ae89b6fcb8e941852c5ec7176b73e70f5359da7374e05f34014ca932c75a63b",
     "i18n/strings.csv": "38a635778cee0c4e4b52e0c521120bde7627a6814f11c83b88738b8fc37dd14b"
+  },
+  "final_public_browser_diagnostic": {
+    "verified": false,
+    "reason": "Execution/browser environment became unavailable during final handoff"
+  },
+  "publication": {
+    "version": 28,
+    "status": "succeeded",
+    "implementation_commit": "a7d203529169dfbf77f95673537c69ff45fd4d60"
   }
 }
