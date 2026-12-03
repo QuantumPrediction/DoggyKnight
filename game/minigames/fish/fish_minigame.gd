@@ -117,6 +117,7 @@ func _on_build() -> void:
 	add_child(_combo_label)
 	_hint_label = MinigameUi.make_label(tr("MINIGAME_FISH_HINT"), MinigameUi.FONT_S)
 	_hint_label.name = "Hint"
+	CampPlayRibbon.style_hint(_hint_label)
 	add_child(_hint_label)
 
 
@@ -133,9 +134,9 @@ func _on_layout() -> void:
 	goldie_x = clampf(goldie_x, _x_min, _x_max)
 	target_x = clampf(target_x, _x_min, _x_max)
 	_score_label.size = Vector2(70, 12)
-	_score_label.position = Vector2(safe.end.x - 74.0, safe.position.y + 14.0)
+	_score_label.position = Vector2(safe.end.x - 74.0, safe.position.y + 46.0)
 	_combo_label.size = Vector2(80, 12)
-	_combo_label.position = Vector2(safe.position.x + 4.0, safe.position.y + 14.0)
+	_combo_label.position = Vector2(safe.position.x + 4.0, safe.position.y + 46.0)
 	_hint_label.size = Vector2(safe.size.x - 8.0, 14.0)
 	_hint_label.position = Vector2(safe.position.x + 4.0, _shore_y + 10.0)
 	_place_goldie()
@@ -368,6 +369,8 @@ func _on_countdown_process(delta: float) -> void:
 
 
 func _on_play_process(delta: float) -> void:
+	if controls.mode != "touch" and (not controls.keys.is_empty() or not controls.pad_buttons.is_empty() or controls.axis != 0.0):
+		move_to(goldie_x + controls.horizontal() * _cfg.goldie_speed * delta)
 	# 金毛跑向手指的位置
 	var before := goldie_x
 	goldie_x = move_toward(goldie_x, target_x, _cfg.goldie_speed * delta)
@@ -499,6 +502,7 @@ func _tick(delta: float) -> void:
 		s["age"] = float(s["age"]) + delta
 	_splashes = _splashes.filter(func(s: Dictionary) -> bool: return float(s["age"]) < 0.5)
 	_hint_label.visible = state == State.COUNTDOWN or (state == State.PLAYING and play_elapsed < _cfg.hint_play_sec)
+	_hint_label.text = tr("CAMP_PLAY_FISH_KEYS" if controls.mode == "keyboard" else "CAMP_PLAY_FISH_PAD" if controls.mode == "pad" else "MINIGAME_FISH_HINT")
 	_place_goldie()
 	_update_labels()
 	_front.queue_redraw()
@@ -687,26 +691,17 @@ func _draw_splashes() -> void:
 ## 黃金狗碗(頂在金毛頭上)與碗裡越堆越高的魚。
 func _draw_bowl() -> void:
 	var c := bowl_center()
-	var pile := mini(_pile, _cfg.bowl_pile_max)
-	# 碗裡的魚尾巴(交錯堆疊)
-	for i in pile:
-		var x := c.x - 6.0 + float((i * 5) % 12)
-		var y := c.y - 3.0 - floorf(i / 3.0) * 2.0
-		var col := Color("8ab8e0") if i % 4 != 3 else Color("ffd34d")
-		_front.draw_rect(Rect2(Vector2(x, y), Vector2(4, 3)), MinigameUi.INK)
-		_front.draw_rect(Rect2(Vector2(x + 1, y), Vector2(2, 2)), col)
-		_front.draw_rect(Rect2(Vector2(x, y - 2), Vector2(1, 2)), col.darkened(0.2))
-		_front.draw_rect(Rect2(Vector2(x + 3, y - 2), Vector2(1, 2)), col.darkened(0.2))
-	# 碗:上寬下窄的金色碗,碗口一圈亮邊
-	var ink := MinigameUi.INK
-	var gold := Color("f0b830")
-	_front.draw_colored_polygon(PackedVector2Array([c + Vector2(-12, -2), c + Vector2(12, -2), c + Vector2(8, 5), c + Vector2(-8, 5)]), ink)
-	_front.draw_colored_polygon(PackedVector2Array([c + Vector2(-11, -1), c + Vector2(11, -1), c + Vector2(7, 4), c + Vector2(-7, 4)]), gold)
-	_front.draw_rect(Rect2(c + Vector2(-11, -2), Vector2(22, 1)), Color("ffe680"))
-	_front.draw_rect(Rect2(c + Vector2(-7, 2), Vector2(14, 1)), Color("c88a20"))
-	_front.draw_rect(Rect2(c + Vector2(-5, 0), Vector2(2, 1)), Color(1, 1, 1, 0.8))
-	# 狗掌印(碗上的花紋)
-	_front.draw_rect(Rect2(c + Vector2(2, 1), Vector2(2, 2)), Color("c88a20"))
+	_front.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	for i in mini(_pile, _cfg.bowl_pile_max):
+		var at := c + Vector2(-7 + (i * 5) % 14, -4 - floorf(i / 3.0) * 3)
+		_front.draw_texture_rect(CampPropArt.prop(1 if i % 4 == 3 else 0), Rect2(at - Vector2(5, 5), Vector2(10, 10)), false)
+	_front.draw_texture_rect(CampPropArt.prop(3), Rect2(c - Vector2(18, 10), Vector2(36, 20)), false)
+	if state == State.PLAYING:
+		var width := _cfg.catch_half_width
+		var y := catch_y()
+		_front.draw_line(Vector2(goldie_x - width, y), Vector2(goldie_x + width, y), Color("eee0b8cc"), 0.7, true)
+		for side in [-1, 1]:
+			_front.draw_line(Vector2(goldie_x + width * side, y - 2), Vector2(goldie_x + width * side, y + 2), Color("eee0b8cc"), 0.7, true)
 
 
 func _draw_items() -> void:
@@ -756,44 +751,12 @@ func _draw_items() -> void:
 
 ## 畫一條魚、一條金魚或一隻舊靴子(中心在 at,轉 angle;dir = -1 時左右翻過來,魚頭朝左)。
 func _draw_item(kind: int, at: Vector2, angle: float, alpha: float, dir: float = 1.0) -> void:
-	var ink := Color(MinigameUi.INK, alpha)
-	# 圖是 1 倍的像素座標,畫成 ITEM_SCALE 倍大(和金毛一樣是 2 倍)
-	_front.draw_set_transform(at.round(), angle, Vector2(ITEM_SCALE * dir, ITEM_SCALE))
-	match kind:
-		Kind.BOOT:
-			var leather := Color(Color("7a5236"), alpha)
-			_front.draw_rect(Rect2(-4, -6, 6, 9), ink)
-			_front.draw_rect(Rect2(-4, 1, 10, 4), ink)
-			_front.draw_rect(Rect2(-3, -5, 4, 8), leather)
-			_front.draw_rect(Rect2(-3, 2, 8, 2), leather)
-			_front.draw_rect(Rect2(-3, 4, 9, 1), Color(Color("3a2a20"), alpha))
-			_front.draw_rect(Rect2(-2, -4, 2, 1), Color(Color("d8c8a0"), alpha))
-			# 掛著的海草
-			_front.draw_rect(Rect2(1, -7, 1, 4), Color(Color("3a9a4a"), alpha))
-			_front.draw_rect(Rect2(2, -8, 1, 2), Color(Color("3a9a4a"), alpha))
-		_:
-			var golden := kind == Kind.GOLDEN
-			var body := Color(Color("ffd34d") if golden else Color("7ab8e8"), alpha)
-			var belly := Color(Color("fff2b0") if golden else Color("d8eef8"), alpha)
-			var fin := body.darkened(0.2)
-			# 圓圓的身體朝右(+x)、分叉的尾巴在左:先畫墨色的外框,再畫身體
-			for r: Rect2 in [Rect2(-3, -4, 7, 8), Rect2(-5, -3, 11, 6), Rect2(-6, -2, 13, 4), Rect2(-1, -5, 3, 1),
-					Rect2(-10, -4, 3, 3), Rect2(-10, 1, 3, 3), Rect2(-8, -2, 3, 4)]:
-				_front.draw_rect(r, ink)
-			for r: Rect2 in [Rect2(-2, -3, 5, 6), Rect2(-4, -2, 9, 4), Rect2(-5, -1, 11, 2)]:
-				_front.draw_rect(r, body)
-			for r: Rect2 in [Rect2(-9, -3, 2, 2), Rect2(-9, 1, 2, 2), Rect2(-7, -1, 2, 2), Rect2(0, -4, 2, 1)]:
-				_front.draw_rect(r, fin)
-			_front.draw_rect(Rect2(-3, 1, 7, 1), belly)
-			_front.draw_rect(Rect2(-2, 2, 5, 1), belly)
-			_front.draw_rect(Rect2(1, -1, 1, 2), fin)
-			_front.draw_rect(Rect2(3, -2, 2, 2), ink)
-			_front.draw_rect(Rect2(3, -2, 1, 1), Color(1, 1, 1, alpha))
+	_front.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_front.draw_set_transform(at, angle, Vector2(dir, 1))
+	var prop := CampPropArt.prop(kind)
+	var extent := prop.get_size() * (28.0 / maxf(prop.get_width(), prop.get_height()))
+	_front.draw_texture_rect(prop, Rect2(-extent * 0.5, extent), false, Color(1, 1, 1, alpha))
 	_front.draw_set_transform_matrix(Transform2D.IDENTITY)
-	if kind == Kind.GOLDEN and alpha > 0.5:
-		var tw := 0.5 + 0.5 * sin(_anim_time * 12.0 + at.x)
-		_front.draw_rect(Rect2(at.round() + Vector2(8, -11), Vector2(2, 2)), Color(1, 1, 1, tw))
-		_front.draw_rect(Rect2(at.round() + Vector2(-12, 7), Vector2(2, 2)), Color(1, 1, 1, 1.0 - tw))
 
 
 func _draw_popups() -> void:

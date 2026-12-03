@@ -1,0 +1,36 @@
+{
+  "date_hong_kong": "2026-12-03",
+  "pull_request": "https://github.com/QuantumPrediction/DoggyKnight/pull/51",
+  "branch": "codex/knight-craft-pass",
+  "base_commit": "b37be37cac62076b5ec634d8ab0c4e794babe0c2",
+  "implementation_commit": "b39f9a95fdffacd41b6612998e2386231c30ef1a",
+  "implementation_tree": "21d66e9c0b2681c67302e281a6529b81bf683e2e",
+  "full_suite_source_tree": "59be7780d141346be52e49b3d0a94ac0417fc655",
+  "site": {
+    "version": 27,
+    "version_id": "appgprj_6b03ee7aea748191a780539f1025d835~appgver_b95e8f3d9040819192551659ccd5f042",
+    "source_commit": "bced546be7b78c28fdfdb4ead5cf98af365bb4b7",
+    "deployment_id": "appgdep_6b11243b9fc88191b2f10f0f7e72da78",
+    "status": "succeeded",
+    "url": "https://doggy-knight-playtest.quantumprediction.chatgpt.site"
+  },
+  "saved_but_not_published_version": 26,
+  "game_pack_sha256": "78306c737803a784c60d82bb36227a6362bdc20e1a537c864dee171a0d8d6bc8",
+  "validation": {
+    "full_suite": 1131,
+    "web_suite": 20,
+    "final_spacing_focused_tests": 17,
+    "packed_input_layout_cases": 6,
+    "unchanged_formal_camp_outcomes": 30,
+    "rendered_new_game_frames": 0
+  },
+  "known_limits": [
+    "X11 display unavailable; preview WebGL 2 unavailable and later CUA timeout",
+    "No physical-controller, phone, Windows or listening validation in this session",
+    "Existing shutdown resource warnings remain"
+  ],
+  "publication_notes": [
+    "GitHub CLI lacked credentials; identical Git blob and tree hashes verified through the connected GitHub API",
+    "Site source exceeded the 64 MiB per-push limit; staged uploads produced the exact tested source tree before publication"
+  ]
+}

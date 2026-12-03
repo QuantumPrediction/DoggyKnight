@@ -171,3 +171,7 @@ GPT Image 參照本作三套角色原畫，為各職業繪製正面與背面落�
 六章的新樂譜與編曲為《黃金騎士》原創。編曲使用 Versilian Studios Chamber Orchestra 2 Community Edition 的單音演奏錄音，由 Sam Gossner 與 Simon Dalzell 錄製，Elan Hickler／Soundemote 剪輯。原始 WAV 的授權為 CC0 1.0 Universal。[錄音庫官方說明](https://versilian-studios.com/vsco-community/) · [固定版本的授權原文](https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE)
 
 開發時可在專案根目錄執行 `python3 tools/audio/fetch_performance_samples.py ../score-samples`，重建 16 種音色共 73 個 WAV 的工作檔。清單包含原始檔路徑、SFZ 音高對照、位元組數與逐檔 SHA-256。玩家聽到的混音已隨遊戲提供。[取樣清單](../tools/audio/performance_samples.json) · [原始音高對照](https://github.com/sgossner/VSCO-2-CE/tree/6dd651d55dde97fd4028699be9d4481f26917891)
+
+## 營地活動道具（2026-12-03）
+
+六件營地道具為本作以 GPT Image 製作的原創插畫：銀魚、金魚、舊靴、銅碗、喚醒鈴與蠟封卷軸。保留未修改的透明原稿，於 Godot 內按圖集區域顯示。[原稿指紋與生成說明](../assets/illustrated/camp/pastime_props_art.json)。
