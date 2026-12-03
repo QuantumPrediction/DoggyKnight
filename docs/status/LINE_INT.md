@@ -2,11 +2,11 @@
 
 ## 2026-12-03 · 營地手藝與軍械工坊
 
-`codex/knight-craft-pass` 接續 #50 的 `b37be37cac62076b5ec634d8ab0c4e794babe0c2`。完成 27 項正式改動：三款活動道具、數字計時／星級目標／暫停、鍵盤與模擬手把操作、結算人物排位，以及工坊貨架、焦點、確認與扣款收據。[逐項清單](../validation/knight-craft-pass/README.md)
+[草稿 #51](https://github.com/QuantumPrediction/DoggyKnight/pull/51) 的 `codex/knight-craft-pass` 接續 #50 的 `b37be37cac62076b5ec634d8ab0c4e794babe0c2`。完成 27 項正式改動：三款活動道具、數字計時／星級目標／暫停、鍵盤與模擬手把操作、結算人物排位，以及工坊貨架、焦點、確認與扣款收據。[逐項清單](../validation/knight-craft-pass/README.md)
 
 完整回歸 **1,131/1,131**；網頁 **20/20**。新舊出貨檔 **30/30** 正式營地結果相同，另 **6/6** 出貨檔視窗輸入／安全區檢查。14 場景、六章 36 關重新載入。[證據](../validation/knight-craft-pass/checks.json)
 
-沒有新版原生截圖：X11 顯示 socket 建立失敗；瀏覽器缺 WebGL 2，稍後連線逾時。已檢視新原稿，遊戲合成畫面仍待實機；網頁明示原有截圖屬前版。退出資源警告保留。下一步在可渲染環境重播六組活動，補拍畫面並試用實體手把的工坊流程。Windows 包未更新，部署及 PR 記錄寫入本輪 release.json。
+沒有新版原生截圖：X11 顯示 socket 建立失敗；瀏覽器缺 WebGL 2，稍後連線逾時。已檢視新原稿，遊戲合成畫面仍待實機；網頁明示原有截圖屬前版。退出資源警告保留。下一步在可渲染環境重播六組活動，補拍畫面並試用實體手把的工坊流程。Windows 包未更新。公開網站 v27 已部署，出貨來源 `bced546be7b78c28fdfdb4ead5cf98af365bb4b7`，已驗證程式提交 `b39f9a95fdffacd41b6612998e2386231c30ef1a`。[發佈紀錄](../validation/knight-craft-pass/release.json)。
 
 ## Previous checkpoint
 

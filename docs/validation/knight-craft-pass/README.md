@@ -1,6 +1,6 @@
 # 營地手藝與軍械工坊 · 27 項升級
 
-2026-12-03（香港）。接續使用者滿意的草稿 #50，基準 `b37be37cac62076b5ec634d8ab0c4e794babe0c2`、公開試玩 v25。分支 `codex/knight-craft-pass`。六章、戰鬥平衡、價目、評級門檻及存檔格式均沿用基準。
+2026-12-03（香港）。接續使用者滿意的草稿 #50，基準 `b37be37cac62076b5ec634d8ab0c4e794babe0c2`、公開試玩 v25。[草稿 #51](https://github.com/QuantumPrediction/DoggyKnight/pull/51)，分支 `codex/knight-craft-pass`。公開網頁 v27 已部署：[開始試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/)。六章、戰鬥平衡、價目、評級門檻及存檔格式均沿用基準。
 
 這輪針對已確認的落差：繪本場景混用方塊道具、活動主要依賴觸控、計時缺乏數字與星級目標、結算人物受遮擋、工坊翻頁與交易後丟失位置。表內每一項均已落在正式遊戲，沒有把測試、文件、部署或提案計作升級。
 
