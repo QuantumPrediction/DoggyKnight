@@ -1,5 +1,11 @@
 # 整合進度　訓練手記
 
+## 2026-12-03 · 手機商業化 Phase 1 提案，尚未實作
+
+擁有人新增六角色、選擇性廣告、IAP 及 Capacitor 四階段方向，並明確要求「先檢查並提出 Phase 1 確切改檔，再寫程式」。本輪已核對三職、六章、v11 存檔、角色／裝備耦合、續玩與平台空介面。[完整提案與 24 項待辦](../requests/20261203-INT-mobile-phase1-plan.md)。上輪 27 項不重算。
+
+計畫分支 `codex/mobile-phase1-plan` 接續已核對遠端的 #51 head `2aaf7ec00f712174d542e7f655f4b4b1358cad4e`。本輪只改提案及兩份交接文件；沒有遊戲程式、SDK、存檔格式或網站變更，也沒有新增遊戲驗證／畫面。公開版本仍是 v27。下一步請擁有人確認 Phase 1 的六角色／舊檔保留三職／每日共享一次試玩設計，之後實作並交付本階段驗證，再確認是否進 Phase 2。
+
 ## 2026-12-03 · 營地手藝與軍械工坊
 
 [草稿 #51](https://github.com/QuantumPrediction/DoggyKnight/pull/51) 的 `codex/knight-craft-pass` 接續 #50 的 `b37be37cac62076b5ec634d8ab0c4e794babe0c2`。完成 27 項正式改動：三款活動道具、數字計時／星級目標／暫停、鍵盤與模擬手把操作、結算人物排位，以及工坊貨架、焦點、確認與扣款收據。[逐項清單](../validation/knight-craft-pass/README.md)

@@ -2,6 +2,12 @@
 
 Updated: 2026-12-03 (Hong Kong). Version: **0.9.1 development source**.
 
+## Proposed next: mobile commercialization, Phase 1 review
+
+The owner requested at least 20 further upgrades and a four-phase mobile commercialization architecture, explicitly asking for the exact Phase 1 file proposal **before writing code**. Inspection is complete; [the Phase 1 plan](requests/20261203-INT-mobile-phase1-plan.md) records 24 proposed player-facing improvements across the four phases, a six-character model, v12 migration, distinct earned/store/trial rights, and exact files. **None of those new improvements is implemented yet.**
+
+Planning branch `codex/mobile-phase1-plan` starts at draft #51 head `2aaf7ec00f712174d542e7f655f4b4b1358cad4e` (remote checked). This session changes only this handoff, LINE_INT and the proposal. The game remains at public v27; no new game tests, rendered frames, SDKs, payment activation or deployment occurred. Existing three classes, six chapters, v11 saves and disabled platform stubs were inspected. The next action is owner review of Phase 1, then implementation and validation of that phase before proceeding to Phase 2. The old prototype restrictions on monetization/plugins are superseded in scope by the new owner direction, with implementation still subject to the requested phase gate.
+
 ## Camp craft and workshop navigation — 27 upgrades
 
 [Draft #51](https://github.com/QuantumPrediction/DoggyKnight/pull/51), `codex/knight-craft-pass`, continues draft #50 at `b37be37cac62076b5ec634d8ab0c4e794babe0c2`. Six original painted props replace the remaining active-game blocks in three camp activities. Their shared header shows real seconds, next-star targets and pause; touch, keyboard and simulated controller paths share the existing mechanics. The workshop adds slot shelves, return position, contained focus, safe confirmation and actual wallet receipts. [27 implemented changes](validation/knight-craft-pass/README.md) · [Cross-game scope](validation/knight-craft-pass/surfaces.md)
