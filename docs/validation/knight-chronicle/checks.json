@@ -1,0 +1,50 @@
+{
+  "source": {
+    "base_pr": 49,
+    "base_commit": "fe4fa1da1603e55fa3f637e5178fda3f21b927b1",
+    "draft_pr": "https://github.com/QuantumPrediction/DoggyKnight/pull/50",
+    "implementation_commit": "463d4a40acff79d135303ce49047f06e207a24f0",
+    "implementation_tree": "643156f8101ab108e214efe7d6317e59460ef991",
+    "package_sha256": "c9dd3312ff2084ef7f58c8def5f12c943594f0628ae97a2c69941c7abb1d8142"
+  },
+  "site": {
+    "version": 25,
+    "source_commit": "f3e96a6c5cb034d98b6270f355bf28468f7fde6c",
+    "deployment_id": "appgdep_6b10ee7830108191b5a704190e5c5112",
+    "public_trial": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/trials/",
+    "public_views": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/fieldbook/#travel-desk",
+    "production_browser": "Public Chrome opened the three trial links page, followed the mage entry and used the WebGL 2 fallback to return. Two wave-four and four fieldbook images all decoded at 360x640. This browser lacks WebGL 2, so actual combat rendering was verified separately on the identical game pack with Linux X11.",
+    "public_integrity_check": {
+      "url": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/?check=1",
+      "observed_text": "檔案檢查通過。引擎已編譯，六章遊戲資料完整。"
+    }
+  },
+  "full_suite": {
+    "test_count": 1114,
+    "failed": 0,
+    "broken_test_files": 0,
+    "raw_log": "full-suite.log.gz",
+    "sha256_uncompressed": "9dd8757fac6d01628ed9366a6fd3d24e5731f2f98df25aaefe13039c10462a0a",
+    "retained_exit_messages": [
+      "WARNING: 3 RIDs of type \"CanvasItem\" were leaked.",
+      "WARNING: 39 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+      "ERROR: 27 resources still in use at exit (run with --verbose for details).",
+      "ERROR: 1 RID allocations of type 'P11GodotBody2D' were leaked at exit.",
+      "ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit."
+    ]
+  },
+  "gameplay_comparisons": {
+    "settings_guide_difficulty_credits": "views/checks.json",
+    "six_chapter_journal": "journal/comparison.json",
+    "endless_trials": "trials/checks.json",
+    "release_and_web": "release.json"
+  },
+  "isolated_suites": {
+    "travel_desk": 7,
+    "pause": 9,
+    "journal": 2
+  },
+  "target_players": 0,
+  "independent_rating": null,
+  "working_rating": "6–6.5/10"
+}

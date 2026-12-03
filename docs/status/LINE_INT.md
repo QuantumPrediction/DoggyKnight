@@ -1,6 +1,14 @@
 # 整合進度　訓練手記
 
-## 本輪　從麥田清點戰利品到回營
+## 本輪　戰鬥暫停、圖鑑、試煉與歸途
+
+2026-12-03 香港。[草稿 #50](https://github.com/QuantumPrediction/DoggyKnight/pull/50) 疊在 #49 的 `fe4fa1da1603e55fa3f637e5178fda3f21b927b1`。實作 `463d4a40acff79d135303ce49047f06e207a24f0`，tree `643156f8101ab108e214efe7d6317e59460ef991`。公開試玩 v25 來源 `f3e96a6c5cb034d98b6270f355bf28468f7fde6c`。28 項改動分布在暫停、敵招、出征、無盡、六章圖鑑和片尾。三項設定有六種手繪開關；可靜音學兩種敵招，按返回會回到暫停；難度列出本章星數、敵人和通關回報，取消選職後工坊保留原職業；結尾加入阿瓦隆歸途及可停讀的完整授權。[試玩三職無盡](https://doggy-knight-playtest.quantumprediction.chatgpt.site/trials/) · [28 項及對照實拍](../validation/knight-chronicle/README.md)
+
+兩個原生直向尺寸實測。無盡戰場最佳紀錄與磁碟相符由 38/58 升至 58/58，58 個波次的物理幀、12 份倒下戰報及 12 份存檔指紋與 v24 相同。72 頁圖鑑的首波肖像由 110/132 補齊至 132/132。六個暫停按鈕在每個尺寸各 24 個時點保持原位。三職短訪均保留既有第六章法師存檔。完整回歸 1,114/1,114，網頁 20/20，出貨網頁導覽 10/10；退出資源警告保留。[完整日誌與版本](../validation/knight-chronicle/checks.json)
+
+下一個獨立可量度的畫面是「叫醒騎士」三個背景頭像與結算分數卡。目標玩家 0 人，真機、實體手把、聆聽和獨立品質評核仍待驗。暫評 6–6.5/10。
+
+## 上輪　從麥田清點戰利品到回營
 
 2026-12-02 香港。[草稿 #49](https://github.com/QuantumPrediction/DoggyKnight/pull/49) 的 `codex/campaign-fieldbook` 接續草稿 #48 的 `01e4bce7909bcb1a639f472a93fd0e9a051856e8`。正式程式與資源提交 `809540c80eda43bc0a7b8e36d57841913a71b12b`，網站 v24 來源 `24553726f18a14aa52e59dcff9eeb14eef8a549f`。本輪 31 項包括勝利收據和實得掉落、技能等級和進化、事件活力、營地下一站、重試零食、選職焦點及序章逐頁。新增六枚 GPT Image 插畫與三職業共用的正式麥田試行。三次短訪前後既有法師存檔 779 bytes 逐位元組相同。[31 項清單與對照](../validation/campaign-fieldbook/README.md) · [選職試玩及五張原生實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/fieldbook/)
 

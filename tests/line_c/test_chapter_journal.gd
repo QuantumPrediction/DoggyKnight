@@ -28,14 +28,19 @@ func test_all_thirty_six_pages_match_their_actual_foes_and_landscapes() -> void:
 				ids.append(spawn.enemy_id)
 				var actor := load("res://data/enemies/%s.tres" % spawn.enemy_id) as EnemyData
 				expected.append(tr(actor.display_name))
-				if ids.size() <= 2:
-					var figure := StoryArt.actor(String(spawn.enemy_id).trim_suffix("_elite"))
-					assert_not_null(figure, String(spawn.enemy_id))
-					expected_art.append(figure)
+				var figure := StoryArt.actor(String(spawn.enemy_id).trim_suffix("_elite"))
+				assert_not_null(figure, String(spawn.enemy_id))
+				expected_art.append(figure)
 			assert_eq(journal._enemy_names.text, "\n".join(expected), String(room.display_name))
 			assert_eq(journal._figures.get_child_count(), expected_art.size())
 			for i in expected_art.size():
-				assert_eq(journal._figures.get_child(i).texture, expected_art[i])
+				var texture: AtlasTexture = journal._figures.get_child(i).texture
+				assert_eq(texture.atlas, (expected_art[i] as AtlasTexture).atlas)
+				assert_true((expected_art[i] as AtlasTexture).region.encloses(texture.region))
+				# Trimming a neighbouring sprite must preserve the original actor footprint.
+				assert_eq(texture.get_size(), expected_art[i].get_size())
+				if ids.size() > 2:
+					assert_eq(journal._figures.get_child(i).get_node("PortraitCaption").text.replace("\n", ""), expected[i])
 			var world := StoryArt.world(chapter, index) as AtlasTexture
 			assert_eq(journal._place.text, tr(room.display_name))
 			assert_eq(journal._locations.texture, world)

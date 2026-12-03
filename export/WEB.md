@@ -8,6 +8,10 @@
 
 營火短訪直接打開第四章第一站的正式營地。選肖像可與在場的同伴互動，從角色頁返回名冊再返回即可結束。按「開始冒險」會重新打開正式遊戲。這趟短訪不載入冒險存檔，瀏覽器缺少 WebGL 2 時可選「看營地實拍」。
 
+## 無盡試場與敵招圖解
+
+[三職業獨立無盡試場](https://doggy-knight-playtest.quantumprediction.chatgpt.site/trials/)從第 1 波開始，清除整波才刷新獎盃；角色、獎勵及解鎖只屬這次短訪。回標題即可離場。網站也有進入及清除第四波的配對實拍。一般冒險的暫停選單可逐招看、聽敵人揮棒和拉弓，返回後仍在原地暫停。[四張遊戲實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/fieldbook/#travel-desk)
+
 ## 麥田試行
 
 [選職前往麥田](https://doggy-knight-playtest.quantumprediction.chatgpt.site/fieldbook/)。從第一章第二關出發，過關看本關所得，再走到第一個營地。試行重新開啟即重設，自有的主線存檔可從遊戲首頁繼續。圖頁保留相同遊戲版本的原生實拍。
@@ -23,7 +27,7 @@ node --test tests/web/*.test.cjs
 
 把 `export/build/web/` 完整放到靜態 HTTPS 網站，入口為 `index.html`。此建置在暫存目錄重匯入美術和字體，使用遊戲原有的場景、AI、六章資料和存檔流程。大型繪本圖與庫存圖集使用 0.84 品質，近期動作圖、攻擊提示、特效及介面圖示保留無損。遊戲內使用六章原始雙聲部 Ogg，靜態試聽頁則以 192 kb/s 立體聲 MP3 播放完整樂曲。頭目試聽包含最高戰況伴奏。玩家開啟試聽頁並按下播放時才載入曲目。
 
-引擎與遊戲資料拆成 19 個 gzip 檔，以內容指紋作檔名。在本版，全部靜態檔案合計 109,143,814 bytes，當中引擎壓縮後 10,115,449 bytes、遊戲資料 65,061,819 bytes。三職影片、必殺定格、工坊試穿、無盡試煉戰績及營地同伴畫面由各示範頁按需載入。[查看四種戰績與同場舊版](https://doggy-knight-playtest.quantumprediction.chatgpt.site/trials/) · [切換工坊新舊實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/armory/)
+引擎與遊戲資料拆成 19 個 gzip 檔，以內容指紋作檔名。公開 v25 的 163 個靜態檔案合計 116,761,680 bytes。分段下載的引擎為 10,115,449 bytes，遊戲資料為 66,793,501 bytes。三職影片、必殺定格、工坊試穿、無盡試煉戰績及營地同伴畫面由各示範頁按需載入。[查看四種戰績與同場舊版](https://doggy-knight-playtest.quantumprediction.chatgpt.site/trials/) · [切換工坊新舊實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/armory/)
 
 一般開局會直接載入標題。若要診斷公開站，可另外執行[檔案檢查](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?check=1)，它會讀回全套資料、比對 SHA-256 並在該瀏覽器編譯引擎。需要支援 WebGL 2 的瀏覽器才可遊玩。
 

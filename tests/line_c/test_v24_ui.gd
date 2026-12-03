@@ -266,7 +266,10 @@ func test_hud_endless_wave_and_best() -> void:
 	assert_eq((hud.get("best_label") as Label).text, "7")
 	assert_true(Array(hud.call("banner_texts")).has(tr("UI_ENDLESS_WAVE") % 5), "無盡試煉的橫幅是「第 N 波」")
 	EventBus.wave_started.emit(8, 0)
-	assert_eq((hud.get("best_label") as Label).text, "8", "超過最佳紀錄時跟著跑")
+	assert_eq((hud.get("best_label") as Label).text, "7", "進入新一波仍未贏得紀錄")
+	assert_false(Array(hud.call("banner_texts")).has(tr("UI_ENDLESS_NEW_BEST") % 8))
+	EventBus.wave_cleared.emit(8)
+	assert_eq((hud.get("best_label") as Label).text, "8", "完成一波才取得紀錄")
 	assert_true(Array(hud.call("banner_texts")).has(tr("UI_ENDLESS_NEW_BEST") % 8))
 
 

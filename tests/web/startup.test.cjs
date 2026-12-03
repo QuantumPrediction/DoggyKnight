@@ -157,3 +157,13 @@ test('wheat field practice opens a permitted class and the illustrated fallback'
   assert.equal(fallback.destination, 'fieldbook/');
   assert.deepEqual((await visit({ search: '?role=mage' })).args, []);
 });
+
+test('trial uses the isolated game scene and sends unsupported devices back to the trial gallery', async () => {
+  for (const role of ['knight', 'mage', 'archer']) {
+    const run = await visit({ search: '?visit=trial&role=' + role });
+    assert.deepEqual(run.args, ['res://game/flow/field_visit.tscn', '--', role, 'trial']);
+  }
+  const failed = await visit({ search: '?visit=trial', missing: ['WebGL 2'] });
+  failed.controls.retry.onclick();
+  assert.equal(failed.destination, 'trials/');
+});

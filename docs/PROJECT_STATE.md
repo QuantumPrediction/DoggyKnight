@@ -1,6 +1,14 @@
 # The Golden Knight — current project state
 
-Updated: 2026-12-02 (Hong Kong). Version: **0.9.1 development source**.
+Updated: 2026-12-03 (Hong Kong). Version: **0.9.1 development source**.
+
+## The knight's travel desk and the road home
+
+[Draft #50](https://github.com/QuantumPrediction/DoggyKnight/pull/50) builds on draft #49 at `fe4fa1da1603e55fa3f637e5178fda3f21b927b1`. Implementation `463d4a40acff79d135303ce49047f06e207a24f0`, tree `643156f8101ab108e214efe7d6317e59460ef991`. Public web v25 was built from `f3e96a6c5cb034d98b6270f355bf28468f7fde6c`. The pause menu now identifies the current room and usable actions. Players can see both scarecrow attacks with the sound off, compare the real hard-mode stakes, practise endless waves with any class and pause the credits to read the licenses. Both versions of the six-chapter journal now illustrate every opening enemy. [28 player-facing changes and paired frames](validation/knight-chronicle/README.md) · [Play an endless trial](https://doggy-knight-playtest.quantumprediction.chatgpt.site/trials/)
+
+On Linux at 360×640 and 390×844, opening wave four with three waves cleared retains the trophy at three. Agreement with the saved record went from 38/58 to 58/58. All 58 wave events, twelve defeat reports and twelve save fingerprints matched v24. Across 72 journal pages, correct portraits went from 110/132 to 132/132. Returning from the attack guide holds the battle clock at 1.750 seconds. Cancelling an archer departure now returns the workshop and saved mage to the same class. Three practice visits preserve a real 4,233-byte chapter-six save. Godot 1,114/1,114, web 20/20, and 10/10 navigation checks on the packaged HTML. Shutdown resource warnings persist. [Build and tests](validation/knight-chronicle/checks.json) · [Four native views](https://doggy-knight-playtest.quantumprediction.chatgpt.site/fieldbook/#travel-desk)
+
+The next independent visual comparison is the three background portraits behind the wake-the-knights results card. Observe how much they compete with the score as the result appears. Physical phone readability, controller and haptic use, listening, Windows, long runs, retention and independent quality review remain open. Target players in the recorded trial remain at zero. The working assessment remains 6–6.5/10.
 
 ## From the wheat field to the first camp
 

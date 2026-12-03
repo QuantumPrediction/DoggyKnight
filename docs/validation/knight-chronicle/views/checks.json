@@ -1,0 +1,492 @@
+{
+  "control_source": "fe4fa1da1603e55fa3f637e5178fda3f21b927b1",
+  "control_pack_sha256": "805b89cf7cc4cbcff9a41866fd89a3325b963ef0f93e1ccee3be242ce2079d64",
+  "candidate_pack_sha256": "c9dd3312ff2084ef7f58c8def5f12c943594f0628ae97a2c69941c7abb1d8142",
+  "engine": "4.7.2-stable (official)",
+  "display": "X11",
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "probe_sha256": "004739c4182eb03ffa6d96ec59828dd28453a85b87179bd6c1e5d1e951f22a48",
+  "comparator_sha256": "e5a5ca0f6b50db99a0366e279db403ac4f27b61a2358d8636ea7e14d5e8eef1f",
+  "method": "The same exported-game probe opens three real saved adventures per viewport via title buttons: a returning archer at 1-2, an unlocked difficulty choice and the sixth chapter homecoming. The two releases share all inputs and fixture values. Pointer, keyboard and virtual pad actions are dispatched to the viewport. Held mouse at scroll body for 242 fixed 60 Hz updates. Both original warning WAVs tracked with Dummy audio output.",
+  "control": [
+    {
+      "window": [
+        360,
+        640
+      ],
+      "safe": [
+        0.0,
+        0.0,
+        180.0,
+        320.0
+      ],
+      "resume_first_and_settled": [
+        [
+          30.5,
+          48.575,
+          98.6,
+          22.1
+        ],
+        [
+          28.0,
+          137.0,
+          124.0,
+          26.0
+        ]
+      ],
+      "menu_changed_samples_and_max_delta_logical": [
+        9,
+        208.425
+      ],
+      "difficulty_changed_samples_and_max_delta_logical": [
+        8,
+        3.3970000000000056
+      ],
+      "settings_distinct_icon_pairs": 0,
+      "settings_disk_after_saving": [
+        false,
+        false,
+        false
+      ],
+      "level_chapter_profession": [
+        1,
+        1,
+        "archer"
+      ],
+      "guide_available_muted": [
+        false,
+        false
+      ],
+      "keyboard_guide_back": {
+        "ducked": false,
+        "focus": "",
+        "guide_audio_playing": false,
+        "guide_visible": false,
+        "pause_visible": false
+      },
+      "controller_guide_back": {
+        "focus": "straw_windup",
+        "guide": true,
+        "pause": true
+      },
+      "battle_time_before_after_guide_back": [
+        1.75,
+        1.983333
+      ],
+      "input_hints": {
+        "keyboard": "",
+        "keyboard_again": "",
+        "pad": "",
+        "touch": ""
+      },
+      "difficulty_initial_focus": "",
+      "difficulty_tabs_outside_of_9": 9,
+      "difficulty_escape_closes": false,
+      "credits_initial_focus": "",
+      "credits_page_down": [
+        0,
+        0
+      ],
+      "credits_shoulder_reading": [
+        0,
+        0,
+        0
+      ],
+      "credits_held_at_frame_0_180_241": [
+        0,
+        0,
+        13
+      ],
+      "credits_after_release": 14,
+      "credits_returned_to_title": true,
+      "credits_roll": [
+        null,
+        null
+      ],
+      "credits_index_licenses_team": [
+        null,
+        null
+      ]
+    },
+    {
+      "window": [
+        390,
+        844
+      ],
+      "safe": [
+        0.0,
+        24.0,
+        195.0,
+        388.0
+      ],
+      "resume_first_and_settled": [
+        [
+          37.5,
+          106.575,
+          98.6,
+          22.1
+        ],
+        [
+          35.0,
+          195.0,
+          124.0,
+          26.0
+        ]
+      ],
+      "menu_changed_samples_and_max_delta_logical": [
+        9,
+        208.425
+      ],
+      "difficulty_changed_samples_and_max_delta_logical": [
+        8,
+        3.3970000000000056
+      ],
+      "settings_distinct_icon_pairs": 0,
+      "settings_disk_after_saving": [
+        false,
+        false,
+        false
+      ],
+      "level_chapter_profession": [
+        1,
+        1,
+        "archer"
+      ],
+      "guide_available_muted": [
+        false,
+        false
+      ],
+      "keyboard_guide_back": {
+        "ducked": false,
+        "focus": "",
+        "guide_audio_playing": false,
+        "guide_visible": false,
+        "pause_visible": false
+      },
+      "controller_guide_back": {
+        "focus": "straw_windup",
+        "guide": true,
+        "pause": true
+      },
+      "battle_time_before_after_guide_back": [
+        1.75,
+        1.983333
+      ],
+      "input_hints": {
+        "keyboard": "",
+        "keyboard_again": "",
+        "pad": "",
+        "touch": ""
+      },
+      "difficulty_initial_focus": "",
+      "difficulty_tabs_outside_of_9": 9,
+      "difficulty_escape_closes": false,
+      "credits_initial_focus": "",
+      "credits_page_down": [
+        0,
+        0
+      ],
+      "credits_shoulder_reading": [
+        0,
+        0,
+        0
+      ],
+      "credits_held_at_frame_0_180_241": [
+        0,
+        0,
+        13
+      ],
+      "credits_after_release": 14,
+      "credits_returned_to_title": true,
+      "credits_roll": [
+        null,
+        null
+      ],
+      "credits_index_licenses_team": [
+        null,
+        null
+      ]
+    }
+  ],
+  "candidate": [
+    {
+      "window": [
+        360,
+        640
+      ],
+      "safe": [
+        0.0,
+        0.0,
+        180.0,
+        320.0
+      ],
+      "resume_first_and_settled": [
+        [
+          15.0,
+          126.0,
+          150.0,
+          25.0
+        ],
+        [
+          15.0,
+          126.0,
+          150.0,
+          25.0
+        ]
+      ],
+      "menu_changed_samples_and_max_delta_logical": [
+        0,
+        0.0
+      ],
+      "difficulty_changed_samples_and_max_delta_logical": [
+        0,
+        0.0
+      ],
+      "settings_distinct_icon_pairs": 3,
+      "settings_disk_after_saving": [
+        false,
+        false,
+        false
+      ],
+      "level_chapter_profession": [
+        1,
+        1,
+        "archer"
+      ],
+      "guide_available_muted": [
+        true,
+        true
+      ],
+      "keyboard_guide_back": {
+        "ducked": true,
+        "focus": "GuideButton",
+        "guide_audio_playing": false,
+        "guide_visible": false,
+        "pause_visible": true
+      },
+      "controller_guide_back": {
+        "focus": "GuideButton",
+        "guide": false,
+        "pause": true
+      },
+      "battle_time_before_after_guide_back": [
+        1.75,
+        1.75
+      ],
+      "input_hints": {
+        "keyboard": "WASD 或方向鍵移動 · 停步出招\n空白鍵必殺 · Esc 返回",
+        "keyboard_again": "WASD 或方向鍵移動 · 停步出招\n空白鍵必殺 · Esc 返回",
+        "pad": "方向鍵選項 · A 確認 · B 返回",
+        "touch": "拖曳移動 · 放手出招"
+      },
+      "difficulty_initial_focus": "NormalButton",
+      "difficulty_tabs_outside_of_9": 0,
+      "difficulty_escape_closes": true,
+      "credits_initial_focus": "CloseButton",
+      "credits_page_down": [
+        0,
+        204
+      ],
+      "credits_shoulder_reading": [
+        0,
+        204,
+        0
+      ],
+      "credits_held_at_frame_0_180_241": [
+        0,
+        0,
+        0
+      ],
+      "credits_after_release": 0,
+      "credits_returned_to_title": true,
+      "credits_roll": [
+        [
+          "自動捲動",
+          0
+        ],
+        [
+          "自動捲動",
+          0
+        ]
+      ],
+      "credits_index_licenses_team": [
+        [
+          "回到製作團隊",
+          284
+        ],
+        [
+          "跳至授權",
+          0
+        ]
+      ]
+    },
+    {
+      "window": [
+        390,
+        844
+      ],
+      "safe": [
+        0.0,
+        24.0,
+        195.0,
+        388.0
+      ],
+      "resume_first_and_settled": [
+        [
+          22.0,
+          184.0,
+          150.0,
+          25.0
+        ],
+        [
+          22.0,
+          184.0,
+          150.0,
+          25.0
+        ]
+      ],
+      "menu_changed_samples_and_max_delta_logical": [
+        0,
+        0.0
+      ],
+      "difficulty_changed_samples_and_max_delta_logical": [
+        0,
+        0.0
+      ],
+      "settings_distinct_icon_pairs": 3,
+      "settings_disk_after_saving": [
+        false,
+        false,
+        false
+      ],
+      "level_chapter_profession": [
+        1,
+        1,
+        "archer"
+      ],
+      "guide_available_muted": [
+        true,
+        true
+      ],
+      "keyboard_guide_back": {
+        "ducked": true,
+        "focus": "GuideButton",
+        "guide_audio_playing": false,
+        "guide_visible": false,
+        "pause_visible": true
+      },
+      "controller_guide_back": {
+        "focus": "GuideButton",
+        "guide": false,
+        "pause": true
+      },
+      "battle_time_before_after_guide_back": [
+        1.75,
+        1.75
+      ],
+      "input_hints": {
+        "keyboard": "WASD 或方向鍵移動 · 停步出招\n空白鍵必殺 · Esc 返回",
+        "keyboard_again": "WASD 或方向鍵移動 · 停步出招\n空白鍵必殺 · Esc 返回",
+        "pad": "方向鍵選項 · A 確認 · B 返回",
+        "touch": "拖曳移動 · 放手出招"
+      },
+      "difficulty_initial_focus": "NormalButton",
+      "difficulty_tabs_outside_of_9": 0,
+      "difficulty_escape_closes": true,
+      "credits_initial_focus": "CloseButton",
+      "credits_page_down": [
+        0,
+        262
+      ],
+      "credits_shoulder_reading": [
+        0,
+        262,
+        0
+      ],
+      "credits_held_at_frame_0_180_241": [
+        0,
+        0,
+        0
+      ],
+      "credits_after_release": 0,
+      "credits_returned_to_title": true,
+      "credits_roll": [
+        [
+          "自動捲動",
+          0
+        ],
+        [
+          "自動捲動",
+          0
+        ]
+      ],
+      "credits_index_licenses_team": [
+        [
+          "回到製作團隊",
+          289
+        ],
+        [
+          "跳至授權",
+          0
+        ]
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "file": "before-pause.webp",
+      "sha256": "a1f68b885d546e5c0dcd488302d64d46a3f65d461291283267e57b3a47e32a4e",
+      "capture_png_sha256": "d4f3ad87c51afb1db0f0a8a41f0a00449eaeaaacc8dbad109bd9ef185147997e"
+    },
+    {
+      "file": "before-switches-off.webp",
+      "sha256": "7b3adde9e075c2a965da00113651e513cbb6018fe47c5734adae5a557008fed3",
+      "capture_png_sha256": "f959e4bf7d2581ee1f9fd4b79797c3d2b1650e81f58ad6f0e4f5c43020224e4f"
+    },
+    {
+      "file": "before-guide.webp",
+      "sha256": "ae00db9406afdc00abf7776726243b5bf15b21e138938dbfc73efb758e587ef9",
+      "capture_png_sha256": "04db4c4219a42f995eaaaba96c4aee7b7a131cd767e7abef7f10b53ee602d094"
+    },
+    {
+      "file": "before-difficulty.webp",
+      "sha256": "64506a119feb55e567f694525c6ebc9be392c7ae42afb3a1f388a3dfaefaad60",
+      "capture_png_sha256": "4e818d62d2bfe9fef6397c1d39dd7a627abf57961b540e7a2701fadf46fd9b97"
+    },
+    {
+      "file": "before-credits.webp",
+      "sha256": "2c2ede908e8da1d6bea90457e358194b531b80a7ec2e3a0b313f5de58d7dfa4e",
+      "capture_png_sha256": "2b1e35a3f30ce1d28288da9937362ecddcb8857a9c358ed8d1e4034e2acc1869"
+    },
+    {
+      "file": "pause.webp",
+      "sha256": "f0b4e403ff22eedda9105ffa11531b760943e97348c5d0f01d7881cc97705566",
+      "capture_png_sha256": "62dfefae22bcccc2e9c13bffe74c62173b5e1678695f4b647b9e26ceced975a0"
+    },
+    {
+      "file": "switches-off.webp",
+      "sha256": "2066db5e78df78d4807e839c685989ffb426c7e204eb9e63eb88edb9dea11f4c",
+      "capture_png_sha256": "bd068ed07279d77465ea59b38479ec98e3a17102628660a450e5c94dc2eec753"
+    },
+    {
+      "file": "guide.webp",
+      "sha256": "865fb6f54a90bc35b00d4e8f090efc737885cc905f6b622a364903fd3734f17e",
+      "capture_png_sha256": "cd7338f726508b45b124793cf98ac218675ea66e3165473e7368ee52b5c0e9af"
+    },
+    {
+      "file": "difficulty.webp",
+      "sha256": "f6784e2e15dd4d0988ccde74d06cb7c4cc34aade3602fb4e282da14306f54b16",
+      "capture_png_sha256": "bf970290da5c9ff42ad0184c16a8cf1ee64ab14a33e380aaecd6a87f498e76e9"
+    },
+    {
+      "file": "credits.webp",
+      "sha256": "70eb4bffd20a38fccef475b9f201e7c7d9ec34e5c5dc6e65852e00de79810fce",
+      "capture_png_sha256": "f11f036d45b555a193a8abbae20126340ef202613d6362c1af08ed8f9186b735"
+    }
+  ],
+  "limits": [
+    "390x844 uses simulated notch in Linux, no physical phone or controller.",
+    "Original audio streams, gain and playing state were recorded. No listening panel or performance rating.",
+    "End-screen path resumes a real completed chapter six checkpoint. This probe did not play through all six chapters."
+  ]
+}

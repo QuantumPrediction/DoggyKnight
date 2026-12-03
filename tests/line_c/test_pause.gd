@@ -133,8 +133,9 @@ func test_muted_guide_keeps_instructions_visible_and_examples_silent() -> void:
 	ui._guide_button.pressed.emit()
 	assert_true(ui._guide._muted.is_visible_in_tree())
 	for button: Button in ui._guide._buttons:
-		assert_true(button.disabled)
+		assert_false(button.disabled, "靜音時仍可翻閱敵方姿勢")
 		button.pressed.emit()
+		assert_eq(ui._guide._selected, StringName(button.name))
 	assert_false(ui._guide._preview.playing)
 
 
