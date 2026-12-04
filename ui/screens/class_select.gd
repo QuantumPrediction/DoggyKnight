@@ -212,13 +212,35 @@ static func _codex_banner(id: StringName) -> Texture2D:
 	return load(path) as Texture2D if ResourceLoader.exists(path) else null
 
 
+static var _phase1_crops_loaded: bool = false
+static var _phase1_crops: Dictionary = {}
+
+
+static func _portrait_crop(id: StringName) -> Rect2:
+	if PORTRAIT_CROPS.has(id):
+		return PORTRAIT_CROPS[id]
+	if not _phase1_crops_loaded:
+		_phase1_crops_loaded = true
+		var meta_path := "res://assets/illustrated/class_codex/art_phase1_heroes.json"
+		if FileAccess.file_exists(meta_path):
+			var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(meta_path))
+			if parsed is Dictionary:
+				for entry in parsed.get("assets", []):
+					if entry is Dictionary and entry.has("file") and entry.has("portrait_xywh_in_asset"):
+						var arr: Array = entry.portrait_xywh_in_asset
+						if arr.size() == 4:
+							var key := StringName(str(entry.file).get_basename())
+							_phase1_crops[key] = Rect2(float(arr[0]), float(arr[1]), float(arr[2]), float(arr[3]))
+	return _phase1_crops.get(id, Rect2(80, 4, 240, 132))
+
+
 func _class_tab(id: StringName) -> Button:
 	var painting: Texture2D
 	var banner := _codex_banner(id)
 	if banner != null:
 		var crop := AtlasTexture.new()
 		crop.atlas = banner
-		crop.region = PORTRAIT_CROPS.get(id, Rect2(80, 4, 240, 132))
+		crop.region = _portrait_crop(id)
 		crop.filter_clip = true
 		painting = crop
 	else:

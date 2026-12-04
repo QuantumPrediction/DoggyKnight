@@ -65,33 +65,34 @@ func _ready() -> void:
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	_root = VBoxContainer.new()
-	_root.add_theme_constant_override("separation", 4)
+	_root.add_theme_constant_override("separation", 2)
 	add_child(_root)
 	_root.minimum_size_changed.connect(_layout.call_deferred)
 	var banner := Control.new()
-	banner.custom_minimum_size.y = 34
+	banner.custom_minimum_size.y = 26
 	_root.add_child(banner)
 	var painting := _picture(BANNER, Vector2.ZERO)
 	painting.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	painting.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	banner.add_child(painting)
-	_banner_title = _label("軍械工坊", 17, GOLD)
+	_banner_title = _label("軍械工坊", 14, GOLD)
 	_banner_title.add_theme_font_override("font", TITLE_FONT)
-	_banner_title.position = Vector2(5, 5)
-	_banner_title.size = Vector2(98, 24)
+	_banner_title.position = Vector2(5, 2)
+	_banner_title.size = Vector2(98, 18)
 	banner.add_child(_banner_title)
-	_banner_meta = _label("", 7, CREAM)
-	_banner_meta.position = Vector2(5, 21)
-	_banner_meta.size = Vector2(94, 12)
+	_banner_meta = _label("", 6, CREAM)
+	_banner_meta.position = Vector2(5, 16)
+	_banner_meta.size = Vector2(110, 10)
 	_banner_meta.add_theme_constant_override("outline_size", 2)
 	banner.add_child(_banner_meta)
 	_wallet = HBoxContainer.new()
-	_wallet.add_theme_constant_override("separation", 4)
+	_wallet.add_theme_constant_override("separation", 3)
 	_root.add_child(_wallet)
 	var classes := GridContainer.new()
 	classes.columns = 3
 	_classes = classes
-	classes.add_theme_constant_override("separation", 4)
+	classes.add_theme_constant_override("h_separation", 2)
+	classes.add_theme_constant_override("v_separation", 2)
 	_root.add_child(classes)
 	for id in EquipmentInventory.HEROES:
 		var button := _button(Characters.display_name(id), func() -> void: _choose_hero(id))
@@ -99,14 +100,14 @@ func _ready() -> void:
 		classes.add_child(button)
 	var tabs := HBoxContainer.new()
 	_tabs = tabs
-	tabs.add_theme_constant_override("separation", 4)
+	tabs.add_theme_constant_override("separation", 2)
 	_root.add_child(tabs)
 	for id in ["owned", "common", "epic"]:
 		var button := _button({"owned": "配裝", "common": "普通商店", "epic": "史詩商場"}[id], func() -> void: _choose_tab(id))
 		_tab_buttons[id] = button
 		tabs.add_child(button)
 	_filters = HBoxContainer.new()
-	_filters.add_theme_constant_override("separation", 3)
+	_filters.add_theme_constant_override("separation", 2)
 	_root.add_child(_filters)
 	for id: String in ["all", "weapon", "armor", "treasure"]:
 		var button := _button({"all": "全部", "weapon": "武器", "armor": "護甲", "treasure": "寶物"}[id], _choose_filter.bind(id))
@@ -114,7 +115,7 @@ func _ready() -> void:
 		_filter_buttons[id] = button
 		_filters.add_child(button)
 	_body_scroll = ScrollContainer.new()
-	_body_scroll.custom_minimum_size.y = 36
+	_body_scroll.custom_minimum_size.y = 48
 	_body_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_body_scroll.follow_focus = true

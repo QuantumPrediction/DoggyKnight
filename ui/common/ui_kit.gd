@@ -209,8 +209,17 @@ static func place_backdrop(t: TextureRect) -> void:
 	var screen := SafeArea.get_screen_size()
 	var path := t.texture.resource_path
 	if path.begins_with("res://assets/illustrated/"):
-		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		t.custom_minimum_size = Vector2.ZERO
+		var dim := t.texture.get_size()
+		if dim.x > 0.0 and dim.y > 0.0 and path.contains("/shop/"):
+			var scale_factor := maxf(screen.x / dim.x, screen.y / dim.y)
+			var fitted := dim * scale_factor
+			t.stretch_mode = TextureRect.STRETCH_SCALE
+			t.size = fitted.ceil()
+			t.position = Vector2(floorf((screen.x - fitted.x) * 0.68), 0.0)
+			return
+		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		t.size = screen
 		t.position = Vector2.ZERO
 		return

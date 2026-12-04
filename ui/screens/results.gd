@@ -382,11 +382,13 @@ func _goal_row(goal: Dictionary) -> Control:
 						gap = tr("UI_LEDGER_DAMAGE_OVER") % (damage - limit)
 	var l := UiKit.label(text, &"" if met else &"LabelSoft", HORIZONTAL_ALIGNMENT_LEFT)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override(&"font_size", 9)
+	l.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	row.add_child(l)
 	if not gap.is_empty():
 		var note := UiKit.label(gap, &"", HORIZONTAL_ALIGNMENT_RIGHT)
 		note.name = "MissedBy"
+		note.size_flags_horizontal = Control.SIZE_SHRINK_END
 		note.add_theme_font_size_override(&"font_size", 8)
 		note.add_theme_color_override(&"font_color", Color("79432d"))
 		row.add_child(note)

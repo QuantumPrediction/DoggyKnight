@@ -10,6 +10,7 @@ var selected_id := ""
 var confirming := false
 var _busy := false
 var _panel: VBoxContainer
+var _heading: Control
 var _body: VBoxContainer
 var _scroll: ScrollContainer
 var _feedback: Label
@@ -20,12 +21,14 @@ var back_button: Button
 
 const ART: Texture2D = preload("res://assets/illustrated/shop/royal_outfitter.webp")
 const TITLE_FONT: Font = preload("res://assets/fonts/StorySerif.otf")
-const SHOP_BANNER_PATH := "res://assets/illustrated/shop/shop_banner.webp"
-const SHOP_ATLAS_PATH := "res://assets/illustrated/shop/shop_items_atlas.webp"
-const SHOP_ATLAS_SLOTS := {
-	"starter_pack": 0, "remove_ads": 1, "growth_fund": 2, "all_heroes": 3,
-	"gems_120": 4, "gems_360": 5, "gems_800": 6, "gems_1800": 6,
-	"forge_chest_1": 7, "forge_chest_10": 7,
+const STARTER_BANNER_PATH := "res://assets/illustrated/shop/pack_starter_bundle.webp"
+const GROWTH_BANNER_PATH := "res://assets/illustrated/shop/growth_fund_banner.webp"
+const GEMS_SHEET_PATH := "res://assets/illustrated/shop/gems_tiers_sheet.webp"
+const BADGES_SHEET_PATH := "res://assets/illustrated/shop/commerce_badges_sheet.webp"
+const GEMS_SHEET_SLOTS := {"gems_120": 0, "gems_360": 1, "gems_800": 2, "gems_1800": 3}
+const BADGES_SHEET_SLOTS := {
+	"remove_ads": 0, "all_heroes": 1, "monthly_pass": 2,
+	"forge_chest_1": 3, "forge_chest_10": 3,
 }
 const VALUE_TAGS := {
 	"starter_pack": "UI_SHOP_TAG_STARTER",
@@ -42,24 +45,19 @@ func _ready() -> void:
 	var art := UiKit.backdrop(ART)
 	add_child(art)
 	UiKit.place_backdrop(art)
-	var scrim := ColorRect.new()
-	scrim.color = Color("0c2022cc")
-	scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	scrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(scrim)
 
 	_panel = VBoxContainer.new()
 	_panel.add_theme_constant_override(&"separation", 3)
 	add_child(_panel)
 	_panel.minimum_size_changed.connect(func() -> void: _layout.call_deferred())
 
-	_build_banner()
+	_build_merchant_window()
 
 	var paper := PanelContainer.new()
 	paper.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("10292bf2")
-	style.border_color = Color("b2905b")
+	style.bg_color = Color("0f282ae3")
+	style.border_color = Color("cfa664")
 	style.set_border_width_all(1)
 	style.set_content_margin_all(4)
 	style.set_corner_radius_all(5)
@@ -75,8 +73,8 @@ func _ready() -> void:
 
 	var wallet_bar := PanelContainer.new()
 	var w_style := StyleBoxFlat.new()
-	w_style.bg_color = Color("183839")
-	w_style.border_color = Color("7b6b4d")
+	w_style.bg_color = Color("163638eb")
+	w_style.border_color = Color("997f53")
 	w_style.set_border_width_all(1)
 	w_style.set_corner_radius_all(3)
 	w_style.set_content_margin_all(3)
@@ -123,48 +121,36 @@ func _ready() -> void:
 	back_button.grab_focus()
 
 
-func _build_banner() -> void:
-	var frame := PanelContainer.new()
-	frame.custom_minimum_size.y = 42
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("163234")
-	style.border_color = Color("cfa664")
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(5)
-	style.set_content_margin_all(0)
-	frame.add_theme_stylebox_override(&"panel", style)
-	_panel.add_child(frame)
+## Transparent top showcase framing the painted Golden Retriever merchant above the oak counter.
+func _build_merchant_window() -> void:
+	_heading = Control.new()
+	_heading.name = "MerchantWindow"
+	_heading.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_heading.custom_minimum_size.y = 88
+	_panel.add_child(_heading)
 
-	var holder := Control.new()
-	holder.clip_contents = true
-	holder.custom_minimum_size.y = 40
-	frame.add_child(holder)
-
-	var banner_tex: Texture2D = load(SHOP_BANNER_PATH) as Texture2D if ResourceLoader.exists(SHOP_BANNER_PATH) else ART
-	var pic := TextureRect.new()
-	pic.texture = banner_tex
-	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	pic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pic.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	holder.add_child(pic)
-
-	var shade := ColorRect.new()
-	shade.color = Color("0d22249c")
-	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	holder.add_child(shade)
+	var plaque := PanelContainer.new()
+	plaque.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var p_style := StyleBoxFlat.new()
+	p_style.bg_color = Color("0d2224c8")
+	p_style.border_color = Color("d4aa64")
+	p_style.set_border_width_all(1)
+	p_style.set_corner_radius_all(4)
+	p_style.content_margin_left = 5
+	p_style.content_margin_right = 6
+	p_style.content_margin_top = 1
+	p_style.content_margin_bottom = 2
+	plaque.add_theme_stylebox_override(&"panel", p_style)
+	plaque.position = Vector2(2, 2)
+	_heading.add_child(plaque)
 
 	var title := UiKit.label(tr("UI_SHOP_TITLE"), &"LabelLight", HORIZONTAL_ALIGNMENT_LEFT)
 	title.add_theme_font_override(&"font", TITLE_FONT)
-	title.add_theme_font_size_override(&"font_size", 16)
-	title.add_theme_color_override(&"font_color", Color("ffe4a8"))
+	title.add_theme_font_size_override(&"font_size", 14)
+	title.add_theme_color_override(&"font_color", Color("ffe6ad"))
 	title.add_theme_color_override(&"font_outline_color", Color("102323"))
 	title.add_theme_constant_override(&"outline_size", 3)
-	title.position = Vector2(7, 8)
-	title.size = Vector2(120, 24)
-	holder.add_child(title)
+	plaque.add_child(title)
 
 
 func _note(parent: Node, copy: String, font: int = 9) -> Label:
@@ -183,25 +169,41 @@ func _button(parent: Node, copy: String, action: Callable) -> Button:
 	return button
 
 
+static func _sheet_cell(path: String, index: int, cols: int = 2, rows: int = 2) -> Texture2D:
+	if not ResourceLoader.exists(path):
+		return null
+	var sheet := load(path) as Texture2D
+	if sheet == null:
+		return null
+	var dim := sheet.get_size() / Vector2(float(cols), float(rows))
+	var atlas := AtlasTexture.new()
+	atlas.atlas = sheet
+	atlas.region = Rect2(Vector2(index % cols, index / cols) * dim + Vector2(2, 2), dim - Vector2(4, 4))
+	atlas.filter_clip = true
+	return atlas
+
+
 func _product_icon(entry: Dictionary) -> Texture2D:
 	var id := str(entry.get("id", ""))
-	if SHOP_ATLAS_SLOTS.has(id) and ResourceLoader.exists(SHOP_ATLAS_PATH):
-		var sheet := load(SHOP_ATLAS_PATH) as Texture2D
-		if sheet != null:
-			var idx: int = SHOP_ATLAS_SLOTS[id]
-			var dim := sheet.get_size() / Vector2(4.0, 2.0)
-			var atlas := AtlasTexture.new()
-			atlas.atlas = sheet
-			atlas.region = Rect2(Vector2(idx % 4, idx / 4) * dim + Vector2.ONE, dim - Vector2(2, 2))
-			atlas.filter_clip = true
-			return atlas
+	if GEMS_SHEET_SLOTS.has(id):
+		var gem_tex := _sheet_cell(GEMS_SHEET_PATH, int(GEMS_SHEET_SLOTS[id]), 2, 2)
+		if gem_tex != null:
+			return gem_tex
+	if BADGES_SHEET_SLOTS.has(id):
+		var badge_tex := _sheet_cell(BADGES_SHEET_PATH, int(BADGES_SHEET_SLOTS[id]), 2, 2)
+		if badge_tex != null:
+			return badge_tex
+	if id == "starter_pack" and ResourceLoader.exists(STARTER_BANNER_PATH):
+		return load(STARTER_BANNER_PATH) as Texture2D
+	if id == "growth_fund" and ResourceLoader.exists(GROWTH_BANNER_PATH):
+		return load(GROWTH_BANNER_PATH) as Texture2D
 	if entry.get("kind") == "hero":
 		var ch := StringName(entry.character)
 		var banner := HeroClassSelect._codex_banner(ch)
 		if banner != null:
 			var crop := AtlasTexture.new()
 			crop.atlas = banner
-			crop.region = HeroClassSelect.PORTRAIT_CROPS.get(ch, Rect2(80, 4, 240, 132))
+			crop.region = HeroClassSelect._portrait_crop(ch)
 			crop.filter_clip = true
 			return crop
 		return StoryArt.texture("characters/%s_portrait" % entry.character)
@@ -375,6 +377,15 @@ func render() -> void:
 	if selected_id != "":
 		_details(CommerceCatalog.product(selected_id))
 	else:
+		if group == "growth" and ResourceLoader.exists(GROWTH_BANNER_PATH):
+			var banner := TextureRect.new()
+			banner.texture = load(GROWTH_BANNER_PATH) as Texture2D
+			banner.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			banner.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			banner.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+			banner.custom_minimum_size = Vector2(0, 44)
+			banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_body.add_child(banner)
 		for entry in CommerceCatalog.RULES.products:
 			if entry.group != group:
 				continue
@@ -461,7 +472,14 @@ func show_product(id: String) -> void:
 
 func _details(entry: Dictionary) -> void:
 	_note(_body, CommerceCatalog.title(entry), 12)
-	if entry.kind == "hero":
+	if entry.kind == "starter" and ResourceLoader.exists(STARTER_BANNER_PATH):
+		var art := UiKit.texture_rect(load(STARTER_BANNER_PATH) as Texture2D)
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		art.custom_minimum_size = Vector2(0, 56)
+		_body.add_child(art)
+	elif entry.kind == "hero":
 		var ch := StringName(entry.character)
 		var banner := HeroClassSelect._codex_banner(ch)
 		var portrait := UiKit.texture_rect(banner if banner != null else StoryArt.texture("characters/%s_portrait" % entry.character))
@@ -507,12 +525,37 @@ func _details(entry: Dictionary) -> void:
 
 
 func _milestones() -> void:
-	_note(_body, tr("UI_SHOP_MILESTONES"), 10)
+	var heading := _note(_body, tr("UI_SHOP_MILESTONES"), 9)
+	heading.add_theme_color_override(&"font_color", Color("ffe09e"))
 	for milestone in CommerceCatalog.RULES.milestones:
 		var claimed: bool = GameState.profile.reward_grants.has("growth:" + milestone.stage)
 		var reached: bool = GameState.profile.journey.seen_stages.has(milestone.stage)
 		var status := "UI_SHOP_COLLECTED" if claimed else ("UI_SHOP_REACHED" if reached else "UI_SHOP_NOT_REACHED")
-		_note(_body, "%s · %s\n%s" % [tr("LEVEL_" + str(milestone.stage).replace("-", "_")), tr(status), CommerceCatalog.reward_copy(milestone)])
+		var card := PanelContainer.new()
+		var c_style := StyleBoxFlat.new()
+		c_style.bg_color = Color("173a34") if claimed else (Color("2c3727") if reached else Color("132a2c"))
+		c_style.border_color = Color("62b68b") if claimed else (Color("e0b564") if reached else Color("4a615d"))
+		c_style.set_border_width_all(1)
+		c_style.set_corner_radius_all(3)
+		c_style.set_content_margin_all(3)
+		card.add_theme_stylebox_override(&"panel", c_style)
+		_body.add_child(card)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 4)
+		card.add_child(row)
+		var left := VBoxContainer.new()
+		left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		left.add_theme_constant_override(&"separation", 0)
+		row.add_child(left)
+		var stage_lbl := _note(left, tr("LEVEL_" + str(milestone.stage).replace("-", "_")), 8)
+		stage_lbl.add_theme_color_override(&"font_color", Color("fff0cf"))
+		var rew_lbl := _note(left, CommerceCatalog.reward_copy(milestone), 7)
+		rew_lbl.add_theme_color_override(&"font_color", Color("b9d8c9"))
+		var status_lbl := UiKit.label(tr(status), &"LabelLight", HORIZONTAL_ALIGNMENT_RIGHT)
+		status_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		status_lbl.add_theme_font_size_override(&"font_size", 7)
+		status_lbl.add_theme_color_override(&"font_color", Color("9be4b7") if claimed else (Color("ffd884") if reached else Color("8aa19b")))
+		row.add_child(status_lbl)
 	if service.is_mock():
 		_button(_body, tr("UI_SHOP_MOCK_CLEAR"), func() -> void: milestone_requested.emit(); render())
 
@@ -617,6 +660,8 @@ func _layout() -> void:
 	if backdrop != null:
 		UiKit.place_backdrop(backdrop)
 	var safe := UiKit.safe_rect().grow(-5)
+	if _heading != null:
+		_heading.custom_minimum_size.y = clampf(floorf(safe.size.y * 0.27), 70.0, 102.0)
 	_panel.position = safe.position
 	_panel.size = safe.size
 

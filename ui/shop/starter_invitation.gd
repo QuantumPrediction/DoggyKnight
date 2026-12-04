@@ -12,21 +12,32 @@ func _ready() -> void:
 	add_child(_panel)
 	_panel.minimum_size_changed.connect(func() -> void: _layout.call_deferred())
 	var page := VBoxContainer.new()
-	page.add_theme_constant_override(&"separation", 5)
+	page.add_theme_constant_override(&"separation", 4)
 	_panel.add_child(page)
 	page.add_child(UiKit.label(tr("UI_SHOP_STARTER_INVITE"), &"LabelHeading"))
+	var pack_path := "res://assets/illustrated/shop/pack_starter_bundle.webp"
+	if ResourceLoader.exists(pack_path):
+		var art := TextureRect.new()
+		art.texture = load(pack_path) as Texture2D
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		art.custom_minimum_size = Vector2(0, 56)
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		page.add_child(art)
 	var content := UiKit.wrapped_label(tr("UI_SHOP_STARTER_INVITE_DETAIL"), 145, &"LabelSoft")
-	content.add_theme_font_size_override(&"font_size", 10)
+	content.add_theme_font_size_override(&"font_size", 9)
 	page.add_child(content)
-	var skip := UiKit.button(tr("UI_SHOP_SKIP"), &"ButtonAlt", Vector2(0, 26))
+	var open := UiKit.button(tr("UI_SHOP_VIEW_STARTER"), &"", Vector2(0, 26))
+	open.name = "ViewStarter"
+	open.pressed.connect(func() -> void: shop_requested.emit())
+	page.add_child(open)
+	var skip := UiKit.button(tr("UI_SHOP_SKIP"), &"ButtonAlt", Vector2(0, 24))
 	skip.name = "SkipStarter"
 	skip.pressed.connect(func() -> void: dismissed.emit())
 	page.add_child(skip)
-	var open := UiKit.button(tr("UI_SHOP_VIEW_STARTER"), &"ButtonAlt", Vector2(0, 26))
-	open.pressed.connect(func() -> void: shop_requested.emit())
-	page.add_child(open)
-	UiKit.focus_ring([skip, open])
-	skip.grab_focus()
+	UiKit.focus_ring([open, skip])
+	open.grab_focus()
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 

@@ -70,6 +70,10 @@ static func cell(id: String, column: int, row: int, columns: int = 4, rows: int 
 		# Fractional grid dimensions are intentional: generated PNG sizes need not divide evenly.
 		var inset := Vector2.ZERO if id.begins_with("motion/") else Vector2.ONE
 		tex.region = Rect2(Vector2(column, row) * dim + inset, dim - inset * 2)
+		if id == "ui_icons" and column == 2 and row == 1:
+			# Row 0 Col 2 (exp crystal) tip extends 22px past the 25% grid line into star_empty.
+			tex.region.position.y += 24.0
+			tex.region.size.y -= 24.0
 		if id == "bosses_avalon":
 			# This atlas has uneven authored row gutters. Exclude the next character's plume.
 			var cuts: Array[float] = [0.0, 0.235, 0.47, 0.715, 1.0]

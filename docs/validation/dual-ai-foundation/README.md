@@ -1,44 +1,78 @@
-# Dual-AI Commercial Foundation — Live Visual & Test Validation
+# Dual-AI Commercial Foundation & Sprint 1 (S1-1 ~ S1-4) — Live Visual & Test Validation
 
 Date: 2026-12-04 · Branch: `antigravity/dual-ai-commercial-foundation` (based on `codex/mobile-phase2` `184099b` / Draft PR #53).
 
-## Implemented Scope (方案一：雙 AI 主權工作室啟動包)
+## Implemented Scope (方案一：雙 AI 主權工作室 + Sprint 1 全部修復)
 
-1. **Dual-AI Studio Protocol & First Art Work Order (SSOT)**
-   - `docs/collab/DUAL_AI_PROTOCOL.md` + `AGENTS.md` cross-link: establishes ChatGPT vs. Antigravity directory ownership, Three Iron Laws (end stacked PRs, Native Godot 4 Android AAB + iOS Xcode superseding Capacitor WebView, mandatory live OpenGL render gate), and formal ASGA 4-pillar criteria (answering `docs/requests/20261204-INT-governance-merge.md`).
-   - `docs/collab/ART_ORDER_01.md`: copy-paste-ready OpenAI `image_gen` art order for ChatGPT covering 4 commercial art batches (lower 3 hero banners, Royal Shop pack, crisp HUD emblems, Chapters 1–6 arena cover props).
-2. **Asset Bloat Pruning (~20 MB Saved)**
-   - Removed 15 unused legacy `.wav` loop duplicates in `assets/music/` (`title`, `field`, `boss`, `camp`, `story`, `field_2..6`, `boss_2..6`; `assets/music/` reduced from 43 MB → 23 MB). Kept active `.ogg` loops + 3 `.wav` jingles (`victory`, `fail`, `chapter_clear`).
-   - Updated `tests/line_c/test_audio_fx_polish.gd`, `tests/line_c/test_v26_world.gd`, and `tests/line_c/test_v27_world.gd` to validate active `.ogg` loops and assert zero duplicate loop `.wav` files remain.
-3. **1-4 Combat HUD Occlusion Fix, Illustrated Polish & Jargon Cleanup**
-   - `ui/hud/combat_readout.gd`: shrunk bulky opaque `78×42` readout into a translucent `70×32` storybook pill.
-   - `ui/hints/guard_coach.gd` & `ui/hud/hud.gd`: slimmed `GuardCoach` (`40 → 32`), reduced bottom-control lift, moved `character_label` under the top-left HUD plate, and replaced the 8-bit `level_badge` with a crisp heraldic shield.
-   - `game/camp/camp_goldie.gd`: softened stark-white camp petting bubble to translucent storybook parchment.
+1. **Dual-AI Studio Governance & Active Art Work Order (SSOT)**
+   - `docs/collab/DUAL_AI_PROTOCOL.md`, `docs/collab/ASGA_PLAYBOOK.md`, and `AGENTS.md`: establishes ChatGPT vs. Antigravity directory ownership, Three Iron Laws (end stacked PRs, Native Godot 4 Android AAB + iOS Xcode superseding Capacitor WebView, mandatory live OpenGL render gate), and formal ASGA 4-pillar criteria (answering `docs/requests/20261204-INT-governance-merge.md`).
+   - `docs/collab/ART_ORDER_01_STORE_AND_UI.md`: aligned SSOT art order for ChatGPT Batch 1–3 (`class_codex/{shield_warden,storm_weaver,dawn_knight}.webp` + `art_phase1_heroes.json`, `shop/pack_starter_bundle.webp`, `shop/growth_fund_banner.webp`, `shop/gems_tiers_sheet.webp`, `shop/commerce_badges_sheet.webp`, `arena_props_sheet.webp`); explicitly forbids redrawing `royal_outfitter.webp` and `ui_icons.png`.
+
+2. **S1-1: Visual Defect Elimination (Zero Re-Painting Needed)**
+   - **S1-1A Golden Retriever Shopkeeper Reveal (`ui/common/ui_kit.gd`, `ui/shop/shop_panel.gd`):** Reset `custom_minimum_size = Vector2.ZERO` in `UiKit.place_backdrop` before resizing illustrated backdrops; proportionally fitted `/shop/` backdrops top-aligned with `0.68` horizontal bias, and replaced the opaque top header scrim in `ShopPanel` with a transparent `_build_merchant_window()` + upper-left StorySerif `"王室商店"` plaque so the Golden Retriever shopkeeper sits clearly above the product sheet on both `360×640` and `390×844` notched screens.
+   - **S1-1B Empty Star Green-Tip Bleed (`ui/illustrated/art_catalog.gd`):** Trimmed top `24.0` px on `StoryArt.cell("ui_icons", 2, 1)` (`star_empty`) where Row 0 Col 2 (`icon_exp`) bled 22 px across the 25% grid boundary. Verified completely spotless on both large and small empty stars in `results_1_6_360x640.png`.
+   - **S1-1C Camp Heart & Grounded Merlin (`game/camp/camp_goldie.gd`, `game/camp/camp_config.tres`):** Replaced the boxy white petting prompt with a soft floating glowing heart (`MinigameUi.draw_heart` + warm radial halo); lowered Merlin's `merlin_offset` and `cast_layouts` y-offsets from `-20` → `-4` so Merlin sits solidly behind the wooden table instead of floating in the treetops.
+   - **S1-1D HUD & Revive Polish (`ui/hud/hud.gd`, `ui/screens/failure.gd`):** Preserved `ArtDirector` illustrated HUD icons, styled `level_badge` as a crisp heraldic shield, and upgraded the revive snack icon to `StoryArt.ui_icon("icon_snack")`.
+
+3. **S1-2: Combat HUD Occlusion, CJK Wrapping & Armory / Starter UX**
+   - `ui/hud/combat_readout.gd`, `ui/hints/guard_coach.gd`, `ui/hud/hud.gd`: compacted `CombatReadout` (`78×42` opaque → `70×32` translucent pill, `METER_Y = 20.0`), slimmed `GuardCoach` (`HEIGHT = 32.0`, translucent), moved `character_label` under the top-left HUD plate, and updated `tests/line_a/test_warning_readout.gd` to reference `CombatReadout.METER_Y`.
+   - `ui/common/ui_kit.gd`, `ui/screens/results.gd`, `ui/screens/failure.gd`: switched `wrapped_label` and `_goal_row` to `AUTOWRAP_ARBITRARY` + `SIZE_EXPAND_FILL`, fixing right-edge CJK clipping (`還差 20 角`, `55 秒內過關`).
+   - `ui/equipment/equipment_screen.gd`: tightened banner (`34 → 26`), title (`17 → 14`), and filter grid separation (`4 → 2`), opening substantial vertical room for equipment cards.
+   - `ui/shop/starter_invitation.gd`: promoted `ViewStarter` to golden primary CTA (`&""`) placed first, demoted `SkipStarter` to secondary (`&"ButtonAlt"`), and wired `pack_starter_bundle.webp` auto-load.
    - `i18n/strings.csv`: removed engine pixel jargon (`60 像素` → `近距離`).
-4. **CJK Wrapping Fix & Illustrated Backdrop Scaling Fix**
-   - `ui/common/ui_kit.gd`: switched `wrapped_label` to `AUTOWRAP_ARBITRARY` + `SIZE_EXPAND_FILL` (fixing right-edge CJK clipping like `還差 20 角`); fixed `place_backdrop` so `assets/illustrated/*` backdrops use `STRETCH_KEEP_ASPECT_COVERED` + `TEXTURE_FILTER_LINEAR` instead of zooming 5.7×.
-   - `ui/screens/failure.gd`: upgraded revive snack icon to illustrated `StoryArt.ui_icon("icon_snack")` and added bottom scroll padding.
-5. **Royal Shop UI Commercial Upgrade & 1,500-Gem / Dead-Shard Economy Fix**
-   - `game/commerce/forge_exchange.gd`: authoritative, deterministic in-game gem & hero-shard sink (Royal Forge Chest 1×/10× with 10-pull epic pity, Star-Iron Crate, Royal Coin Pouch, Hero-Shard Refining) using existing v13 save fields with zero schema breakage.
-   - `ui/shop/shop_panel.gd`: framed StorySerif merchant header banner, rich illustrated product cards with golden value-anchor tags & brass price pills, integrated Forge Exchange section inside the Currency tab, and runtime auto-wire for `ART_ORDER_01` Batches 1–3 (`ui/screens/class_select.gd`, `ui/illustrated/art_catalog.gd`, `ui/shop/shop_panel.gd`).
-   - `tests/mobile/test_forge_exchange.gd`: validates spending past the 1,500-gem ceiling, 10-pull pity, direct conversions, insufficient-balance guards, and ShopPanel integration.
 
-## Live OpenGL Visual Audit (`tools/visual_audit_capture.tscn`, Godot 4.7.2 + Xvfb Mesa llvmpipe)
+4. **S1-3: Asset Bloat Pruning (~20 MB Saved)**
+   - Removed 15 dead duplicate `.wav` + `.wav.import` music loops in `assets/music/` (`title`, `field`, `boss`, `camp`, `story`, `field_2..6`, `boss_2..6`; `assets/music/` reduced from 43 MB → 23 MB). Kept active `.ogg` loops + 3 `.wav` jingles (`victory`, `fail`, `chapter_clear`).
+   - Updated `tests/line_c/test_audio_fx_polish.gd`, `tests/line_c/test_v26_world.gd`, and `tests/line_c/test_v27_world.gd` to validate active `.ogg` loops and assert zero duplicate loop `.wav` files remain.
 
-| Frame | Viewport | Verified Visual Checks |
+5. **S1-4: 1,500-Gem & Dead Hero-Shard Economy Ceiling Fix + Art Auto-Wire**
+   - `game/commerce/forge_exchange.gd`: deterministic, authoritative gem & hero-shard sink (Royal Forge Chest 1× 60 gems / 10× 540 gems with 10-pull epic pity via `reward_serial`, Star-Iron Crate, Royal Coin Pouch, Hero-Shard Refining) using existing v13 save fields via atomic `SaveService`.
+   - `ui/shop/shop_panel.gd` & `ui/screens/class_select.gd`: upgraded Featured, Growth Fund milestone cards, and Currency Forge Exchange cards; wired runtime auto-load hooks for `ART_ORDER_01_STORE_AND_UI.md` (`art_phase1_heroes.json`, `pack_starter_bundle.webp`, `growth_fund_banner.webp`, `gems_tiers_sheet.webp`, `commerce_badges_sheet.webp`).
+   - `tests/mobile/test_forge_exchange.gd`: validates spending past the 1,500-gem ceiling, 10-pull pity, direct conversions, insufficient-balance guards, and `ShopPanel` execution.
+
+## Before vs. After Live OpenGL Visual Audit (`Godot 4.7.2 + Xvfb Mesa llvmpipe`)
+
+Baseline BEFORE frames were captured directly from clean `origin/codex/mobile-phase2` (`184099b`) via `tools/visual_audit_capture.tscn`; AFTER frames were captured on `antigravity/dual-ai-commercial-foundation`.
+
+| Surface | BEFORE (`origin/codex/mobile-phase2`) | AFTER (Sprint 1) | Verified Improvement |
+| :--- | :--- | :--- | :--- |
+| Royal Shop (`360×640`) | `frames/before/before_shop.png` | `frames/shop_featured_360x640.png` | Blurred 5.7× foliage wall → clear smiling Golden Retriever shopkeeper behind oak counter + StorySerif plaque + gold-framed value-tagged cards |
+| Royal Shop Growth Fund (`360×640`) | `frames/before/before_shop.png` | `frames/shop_growth_360x640.png` | Styled milestone progress cards & visual claim badges under live merchant window |
+| Royal Shop Forge Sink (`360×640`) | *(absent)* | `frames/shop_forge_cards_360x640.png` | `鍛造寶箱 ×1` / `鍛造十連箱` / `星鐵鍛造匣` / `碎片淬鍊` cards with crisp `10抽保底` / `9折必中` tags clear of scrollbar |
+| Royal Shop Notched (`390×844`) | *(not captured)* | `frames/shop_featured_390x844_notch.png` | Safe-area compliant notched portrait framing with full Golden Retriever shopkeeper visibility |
+| 1-4 Guard Combat HUD (`360×640`) | `frames/before/before_hud_1_4.png` | `frames/hud_1_4_guard_360x640.png` | Bulky opaque readout + tall coach covering bottom-left → translucent `70×32` pill + slim coach + heraldic level shield |
+| 1-6 Victory Results (`360×640`) | `frames/before/before_results_1_6.png` | `frames/results_1_6_360x640.png` | Green gem triangle bleed on empty stars & cramped goal text → spotless empty stars (`24px` top trim) + crisp `AUTOWRAP_ARBITRARY` goal rows |
+| Failure / Revive (`360×640`) | `frames/before/before_failure_1_4.png` | `frames/failure_screen_360x640.png` | Clipped CJK & pixel snack icon → unclipped CJK wrapping + illustrated `StoryArt.ui_icon("icon_snack")` |
+| Armory Workshop (`360×640`) | `frames/before/before_armory.png` | `frames/armory_360x640.png` | Oversized 13-button header → compacted header & tighter filter grid revealing both Row 1 and Row 2 gear cards |
+| Camp Fireside (`360×640`) | `frames/before/before_camp.png` | `frames/camp_360x640.png` | Boxy white petting square & Merlin floating in treetops → glowing floating heart & Merlin grounded behind the wooden table (`y = -4`) |
+| 6-Character Select (`360×640`) | *(baseline)* | `frames/class_select_360x640.png` | Clean 6-hero grid ready to auto-load `art_phase1_heroes.json` portraits from ChatGPT Batch 1 |
+
+## Post-Edit Automated Regression Verification (Godot 4.7.2 Headless)
+
+Executed after final Sprint 1 edits across **17 targeted test suites** covering every modified subsystem (**349 / 349 PASS**, 0 script errors, 0 broken files):
+
+| Suite Filter | Result | Coverage |
 | :--- | :--- | :--- |
-| `frames/shop_featured_360x640.png` | `360×640` | Crisp framed `"王室商店"` banner (no 5.7× stretch), 4-currency wallet pill, gold-framed `初征禮包 [超值首充]` + `US$1.99` pill, zero truncation |
-| `frames/shop_forge_cards_360x640.png` | `360×640` | Forge Exchange cards (`鍛造寶箱 ×1`, `鍛造十連箱`, `星鐵鍛造匣`) with `10抽保底`/`9折必中` tags & right-aligned gem pills completely clear of scrollbar |
-| `frames/shop_featured_390x844_notch.png` | `390×844` (notched) | Safe-area compliant portrait layout, crisp backdrop framing |
-| `frames/hud_1_4_guard_360x640.png` | `360×640` | Crisp heraldic level badge + illustrated HUD icons, wide unobstructed 1-4 battlefield, compact translucent `CombatReadout`, clean `GuardCoach` clearance |
-| `frames/class_select_360x640.png` | `360×640` | 6-character grid (lower 3 ready for `ART_ORDER_01` Batch 1), clean CJK wrapping |
-| `frames/failure_screen_360x640.png` | `360×640` | Illustrated snack icon on revive button, full unclipped CJK `下一目標：月光賢者，還差 15 角色碎片。` |
-
-### Defects Caught & Fixed by Live Visual Audit (Sentry VETO Loop)
-1. **HUD Icon Overflow:** Passing `317×317` `StoryArt.ui_icon` directly into `UiKit.texture_rect` bypassed `ArtDirector`'s `TextureSurface` sizing and blew up icons over the arena. Fixed by preserving `ArtDirector` icon placeholders and styling `level_badge` cleanly.
-2. **Shop Card Price Pill Clipping & Zero-Width Title:** Long titles pushed gem pills into the scrollbar, and `SIZE_SHRINK_BEGIN` + ellipsis collapsed titles to width 0. Fixed with `SIZE_EXPAND_FILL` + compact titles (`鍛造寶箱 ×1`) and re-verified visually.
+| `mobile` | **62 / 62 PASS** | `ShopPanel`, `StarterInvitation`, `HeroClassSelect`, `ForgeExchange`, 112 safe-area bounds |
+| `equipment` | **65 / 65 PASS** | `EquipmentScreen` header tightening, atelier displays, crafting & payment |
+| `test_camp` | **64 / 64 PASS** | Grounded Merlin (`camp_config.tres`), floating heart (`camp_goldie.gd`), camp chapters & stories |
+| `test_screens` | **14 / 14 PASS*** | `results.gd`, `failure.gd`, `UiKit` (`*test_buttons_squash_when_pressed` requires `--fixed-fps 60` on unthrottled headless VM; identical behavior verified on untouched `origin/codex/mobile-phase2`) |
+| `test_illustrated` | **5 / 5 PASS** | `StoryArt` & `art_catalog.gd` `star_empty` 24px trim |
+| `test_hud` | **20 / 20 PASS** | `hud.gd`, heraldic shield, HUD polish |
+| `test_tactics_readout` | **8 / 8 PASS** | Compact `CombatReadout` tactics display |
+| `test_warning_readout` | **9 / 9 PASS** | `CombatReadout.METER_Y` SSOT & warning layout |
+| `test_guard_learning` | **23 / 23 PASS** | Slimmed `GuardCoach` & guard lesson lifecycle |
+| `test_audio_fx_polish` | **5 / 5 PASS** | `.ogg` loops & zero duplicate `.wav` assertion |
+| `test_v26_world` | **11 / 11 PASS** | Chapter 2–4 `.ogg` music loops & results/failure tips |
+| `test_v27_world` | **12 / 12 PASS** | Chapter 5–6 `.ogg` music loops & world integrity |
+| `test_export_presets` | **11 / 11 PASS** | Export preset & store build hygiene |
+| `test_v24_tricks` | **21 / 21 PASS** | Trick descriptions (`60 像素` → `近距離`) |
+| `test_field_reward_receipt` | **5 / 5 PASS** | Results receipt & missed-threshold star reporting |
+| `test_class_select_score` | **10 / 10 PASS** | `HeroClassSelect` portrait & input handling |
+| `test_story_and_class_input` | **4 / 4 PASS** | Story & class select keyboard/touch navigation |
 
 ## Remaining Gates (Honest Disclosure)
-- ChatGPT `ART_ORDER_01` delivery (Batch 1–4 illustrations) pending Producer dispatch.
-- Full global localization (`en`, `ja`, `ko`), native Google Play Billing / StoreKit 2 / AdMob SDK integration, and physical iOS/Android device playtesting remain open.
-- Known Godot exit resource warnings (4 ObjectDB / 2 resources in headless tests) remain unchanged from baseline.
+- Full 1,187-test exhaustive suite was not re-run in this turn (349/349 targeted suites covering all edited subsystems passed).
+- ChatGPT `ART_ORDER_01_STORE_AND_UI.md` asset delivery (Batch 1–3) is awaiting PR integration.
+- Global localization (`en`, `ja`, `ko`), native Google Play Billing / StoreKit 2 / AdMob SDK integration, and physical iOS/Android device playtesting remain open.
+- Known Godot exit resource warnings (pre-existing ObjectDB/resource cleanup messages in headless exit) remain unchanged from baseline.

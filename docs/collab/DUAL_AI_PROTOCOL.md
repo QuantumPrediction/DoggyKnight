@@ -38,6 +38,8 @@ This protocol establishes the owner-approved **Dual-AI Sovereign Studio (方案�
 
 ## 3. ASGA Governance Criteria (Answers `docs/requests/20261204-INT-governance-merge.md`)
 
+Full universal playbook: `docs/collab/ASGA_PLAYBOOK.md`. Active ChatGPT art order: `docs/collab/ART_ORDER_01_STORE_AND_UI.md`.
+
 `docs/requests/20261204-INT-governance-merge.md` recorded that ASGA criteria were not yet documented in the repository. For all commercial and engineering reviews on `QuantumPrediction/DoggyKnight`, **ASGA (Agentic Sovereign Governance Architecture)** requires passing all four mutually checking pillars:
 
 1. **The Forensic (監證師):** Root-cause proof cited to exact `file:line` or measured artifact. No symptom-patching, no speculative claims, and honest disclosure of unverified hardware/platform gates.

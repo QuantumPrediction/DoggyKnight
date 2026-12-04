@@ -180,19 +180,13 @@ func _draw_overlay() -> void:
 		var note := head + Vector2(-6.0 * (1.0 if config.goldie_flip else -1.0) * (1.0 + note_t), -8.0 - note_t * 8.0)
 		_draw_note(note, 1.0 - note_t)
 	elif show_hint:
-		# 「想被摸」:頭上的繪本羊皮紙氣泡,裡面一顆會跳的愛心
-		var bob := roundf(sin(_time * 4.0) * 1.0)
-		var bubble := head + Vector2(0, -11.0 + bob)
-		var box := Rect2(bubble - Vector2(6, 5), Vector2(13, 10))
-		var rim := Color("5a402bc8")
-		var paper := Color("f8edd0e8")
-		_overlay.draw_rect(Rect2(box.position + Vector2(1, -1), Vector2(box.size.x - 2, box.size.y + 2)), rim)
-		_overlay.draw_rect(Rect2(box.position + Vector2(-1, 1), Vector2(box.size.x + 2, box.size.y - 2)), rim)
-		_overlay.draw_rect(box, paper)
-		_overlay.draw_rect(Rect2(bubble + Vector2(-1, 5), Vector2(3, 2)), rim)
-		_overlay.draw_rect(Rect2(bubble + Vector2(0, 5), Vector2(1, 1)), paper)
-		var beat := 1.0 if fmod(_time, 0.8) < 0.15 else 0.0
-		MinigameUi.draw_heart(_overlay, bubble + Vector2(0.5, -0.5 - beat * 0.5), 1.0)
+		# 「想被摸」:頭上溫柔飄浮的發光手繪愛心(無突兀白框)
+		var bob := sin(_time * 3.8) * 1.4
+		var center := head + Vector2(0, -10.0 + bob)
+		var pulse := 0.88 + 0.14 * sin(_time * 6.0)
+		_overlay.draw_circle(center, 5.2 * pulse, Color("ffe7a838"))
+		_overlay.draw_circle(center, 3.6 * pulse, Color("fff3d458"))
+		MinigameUi.draw_heart(_overlay, center + Vector2(0.5, -0.5), pulse)
 
 
 ## 張開的手掌(從上面看),9×7 格。

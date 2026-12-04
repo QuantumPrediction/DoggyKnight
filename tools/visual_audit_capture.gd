@@ -1,6 +1,7 @@
 extends Node
 ## Live OpenGL visual audit capture (Dual-AI Protocol Iron Law #3).
-## Usage: xvfb-run -a godot --path . --rendering-driver opengl3 res://tools/visual_audit_capture.tscn
+## Captures AFTER frames matching BEFORE baseline for side-by-side comparison.
+## Usage: xvfb-run -a godot --path . --rendering-driver opengl3 --audio-driver Dummy res://tools/visual_audit_capture.tscn
 
 const OUT_DIR := "res://docs/validation/dual-ai-foundation/frames"
 
@@ -31,7 +32,7 @@ func _run() -> void:
 	GameState.profile = ProfileState.defaults()
 	GameState.profile.journey.seen_stages = ["1-1", "1-2", "1-3"]
 	GameState.profile.journey.target_character = "moon_sage"
-	GameState.profile.hero_shards = 15
+	GameState.profile.hero_shards = 10
 	GameState.equipment = EquipmentInventory.defaults()
 	GameState.equipment.coins = 480
 	GameState.equipment.gems = 620
@@ -49,27 +50,24 @@ func _run() -> void:
 			GameState.equipment = data.equipment
 	)
 
-	# 1. Royal Shop — Featured tab (360x640)
+	# 1. Royal Shop — Featured (Golden Retriever merchant revealed!)
 	await _set_window(Vector2i(360, 640), false)
 	var shop := ShopPanel.new()
 	shop.service = service
 	add_child(shop)
-	await get_tree().process_frame
-	await get_tree().process_frame
 	await _snap("shop_featured_360x640.png")
 
-	# 2. Royal Shop — Currency & Forge Exchange tab (360x640)
-	shop.select_group("currency")
-	await get_tree().process_frame
-	await get_tree().process_frame
-	await _snap("shop_currency_forge_360x640.png")
+	# 2. Royal Shop — Growth Fund visual track
+	shop.select_group("growth")
+	await _snap("shop_growth_360x640.png")
 
+	# 3. Royal Shop — Currency & Forge Exchange
+	shop.select_group("currency")
+	await _snap("shop_currency_forge_360x640.png")
 	shop._scroll.scroll_vertical = 175
-	await get_tree().process_frame
-	await get_tree().process_frame
 	await _snap("shop_forge_cards_360x640.png")
 
-	# 3. Royal Shop — Notched iPhone 15 (390x844)
+	# 4. Royal Shop — Notched iPhone 15 (390x844)
 	shop.select_group("featured")
 	await _set_window(Vector2i(390, 844), true)
 	shop._layout()
@@ -77,19 +75,44 @@ func _run() -> void:
 	shop.queue_free()
 	await get_tree().process_frame
 
-	# 4. 6-Character Select (360x640)
+	# 5. 6-Character Select (360x640)
 	await _set_window(Vector2i(360, 640), false)
 	var picker := HeroClassSelect.new()
 	picker.mock_allowed = true
 	add_child(picker)
 	picker.select(&"moon_sage")
-	await get_tree().process_frame
-	await get_tree().process_frame
 	await _snap("class_select_360x640.png")
 	picker.queue_free()
 	await get_tree().process_frame
 
-	# 5. Failure / Rest screen (360x640)
+	# 6. Results 1-6 (verify zero green star bleed & unclipped 55s goal)
+	var res := preload("res://ui/screens/results.tscn").instantiate() as Control
+	add_child(res)
+	res.call("setup", {
+		"level_id": &"1-6",
+		"level_name": "LEVEL_1_6",
+		"chapter": 1,
+		"victory": true,
+		"time_sec": 62.4,
+		"kills": 18,
+		"hero_level": 5,
+		"tricks": [],
+		"stars": 2,
+		"star_goals": [
+			{"key": "UI_STAR_CLEAR", "met": true},
+			{"key": "UI_STAR_TIME", "met": false, "value": 55, "text": "55 秒內過關"},
+			{"key": "UI_STAR_DAMAGE", "met": true, "value": 30, "text": "受傷不超過 30"},
+		],
+		"level_index": 5,
+		"level_count": 6,
+		"is_final": true,
+	})
+	await get_tree().create_timer(0.1).timeout
+	await _snap("results_1_6_360x640.png")
+	res.queue_free()
+	await get_tree().process_frame
+
+	# 7. Failure 1-4
 	var failure := preload("res://ui/screens/failure.tscn").instantiate() as Control
 	add_child(failure)
 	failure.call("setup", {
@@ -103,13 +126,26 @@ func _run() -> void:
 		"can_revive": true,
 		"revive_cost": 35,
 	})
-	await get_tree().process_frame
-	await get_tree().process_frame
 	await _snap("failure_screen_360x640.png")
 	failure.queue_free()
 	await get_tree().process_frame
 
-	# 6. Live 1-4 Battle Arena + HUD + GuardCoach + CombatReadout (360x640)
+	# 8. Armory (compact filter header)
+	var armory := EquipmentScreen.new()
+	add_child(armory)
+	await _snap("armory_360x640.png")
+	armory.queue_free()
+	await get_tree().process_frame
+
+	# 9. Camp (grounded Merlin + glowing heart, no white box)
+	var camp := preload("res://game/camp/camp.tscn").instantiate()
+	add_child(camp)
+	await get_tree().process_frame
+	await _snap("camp_360x640.png")
+	camp.queue_free()
+	await get_tree().process_frame
+
+	# 10. Live 1-4 Battle HUD
 	GameState.hero_class = &"knight"
 	GameState.reset_run()
 	var bg := TextureRect.new()
@@ -127,20 +163,10 @@ func _run() -> void:
 	EventBus.snacks_changed.emit(42)
 	EventBus.companion_guard_state.emit(&"ready", 0.0, 0.0)
 	EventBus.player_tactics_changed.emit({
-		"hero": &"knight",
-		"phase": &"ready",
-		"attack_left": 0.0,
-		"attack_total": 0.5,
-		"roll": &"ready",
-		"roll_left": 0.0,
-		"roll_active_left": 0.0,
-		"focus": 0.0,
-		"focus_bonus": 1.0,
-		"warning_count": 1,
-		"locked_warning_count": 1,
+		"hero": &"knight", "phase": &"ready", "attack_left": 0.0, "attack_total": 0.5,
+		"roll": &"ready", "roll_left": 0.0, "roll_active_left": 0.0,
+		"focus": 0.0, "focus_bonus": 1.0, "warning_count": 1, "locked_warning_count": 1,
 	})
-	await get_tree().process_frame
-	await get_tree().process_frame
 	await _snap("hud_1_4_guard_360x640.png")
 	hud.queue_free()
 	bg.queue_free()

@@ -166,25 +166,25 @@ minigame_rotation_counts = Dictionary[int, int]({
 cast_layouts = Dictionary[String, Dictionary]({
 "4": {
 "bulldog": Vector2(-58, 40),
-"merlin": Vector2(-22, -20),
+"merlin": Vector2(-22, -4),
 "tristan": Vector2(32, -20)
 },
 "5-1": {
 "gawain": Vector2(-58, 38),
 "lancelot": Vector2(32, -20),
-"merlin": Vector2(-22, -20)
+"merlin": Vector2(-22, -4)
 },
 "5-2": {
 "crystal_ball": Vector2(2, -9),
 "gawain": Vector2(-58, 38),
 "lancelot": Vector2(32, -20),
-"merlin": Vector2(-22, -20)
+"merlin": Vector2(-22, -4)
 },
 "6-1": {
 "bulldog": Vector2(-60, 40),
 "gawain": Vector2(66, 26),
 "lancelot": Vector2(38, -20),
-"merlin": Vector2(-30, -20),
+"merlin": Vector2(-30, -4),
 "tristan": Vector2(4, -20)
 },
 "6-2": {
@@ -192,7 +192,7 @@ cast_layouts = Dictionary[String, Dictionary]({
 "gawain": Vector2(66, 26),
 "lady_lake": Vector2(-58, -16),
 "lancelot": Vector2(58, -20),
-"merlin": Vector2(-32, -20),
+"merlin": Vector2(-32, -4),
 "morgana": Vector2(-2, -20),
 "tristan": Vector2(28, -18)
 }
@@ -219,7 +219,7 @@ merlin_idle_animation = &"idle"
 merlin_cast_animation = &"cast"
 merlin_scale = 2.0
 merlin_flip = false
-merlin_offset = Vector2(-22, -20)
+merlin_offset = Vector2(-22, -4)
 merlin_staff_tip = Vector2(9, -7)
 merlin_cast_every_min = 6.0
 merlin_cast_every_max = 11.0
