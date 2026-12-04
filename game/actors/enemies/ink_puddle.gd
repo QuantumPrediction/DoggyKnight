@@ -1,17 +1,15 @@
 class_name InkPuddle
 extends Node2D
-## v2.7 章魚王的墨汁落地後留下的一小片暗區(程式畫的):淡入、停留 lifetime 秒、淡出後自己刪除。
+## v2.7 章魚王的墨汁落地後留下的一小片暗區:淡入、停留 lifetime 秒、淡出後自己刪除。
 ## 只是畫面(不傷人、不擋路),放在地面層(在預警圈與角色之下,不會蓋住危險訊號)。在群組 combat_fx。
 
-const INK := Color(0.12, 0.08, 0.2)
-const SHINE := Color(0.45, 0.4, 0.7)
+var _ink := BestiaryArt.subject("relics", &"ink")
 
 var radius: float = 14.0
 var lifetime: float = 4.0
 var fade_time: float = 0.5
 
 var _age: float = 0.0
-var _blobs: Array[Vector3] = []          ## x、y = 偏移;z = 半徑
 
 
 static func spill(host: Node, at: Vector2, p_radius: float, p_lifetime: float) -> InkPuddle:
@@ -26,14 +24,9 @@ static func spill(host: Node, at: Vector2, p_radius: float, p_lifetime: float) -
 
 
 func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	add_to_group(&"combat_fx")
 	z_index = -2
-	_blobs.append(Vector3(0, 0, radius * 0.75))
-	for i in 5:
-		var dir := Vector2.from_angle(TAU * float(i) / 5.0 + randf_range(-0.3, 0.3))
-		var r := radius * randf_range(0.3, 0.45)
-		var at := dir * (radius - r) * randf_range(0.7, 1.0)
-		_blobs.append(Vector3(at.x, at.y, r))
 
 
 func _process(delta: float) -> void:
@@ -49,9 +42,8 @@ func is_fading() -> bool:
 
 
 func _draw() -> void:
-	var a := minf(clampf(_age / 0.15, 0.0, 1.0), clampf((lifetime - _age) / maxf(fade_time, 0.001), 0.0, 1.0))
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.6))
-	for b in _blobs:
-		draw_circle(Vector2(b.x, b.y), b.z, Color(INK, 0.72 * a))
-	draw_circle(Vector2(-radius * 0.3, -radius * 0.25), radius * 0.16, Color(SHINE, 0.5 * a))
-	draw_set_transform(Vector2.ZERO)
+	var arrive := clampf(_age / 0.18, 0.0, 1.0)
+	var fade := clampf((lifetime - _age) / maxf(fade_time, 0.001), 0.0, 1.0)
+	var spread := lerpf(0.58, 1.0, ease(arrive, 0.48))
+	var span := Vector2(radius*2.0, radius*1.28) * spread
+	draw_texture_rect(_ink, Rect2(-span*0.5, span), false, Color(1, 1, 1, 0.78 * fade * arrive))

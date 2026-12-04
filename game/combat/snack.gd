@@ -15,6 +15,7 @@ func _ready() -> void:
 	add_to_group(SNACK_GROUP)
 	trail_color = SNACK_TRAIL
 	pop_height = 8.0
+	_prepare_pickup(true)
 
 
 func collect() -> void:
@@ -24,7 +25,7 @@ func collect() -> void:
 	remove_from_group(SNACK_GROUP)
 	EventBus.snack_collected.emit(value)
 	CombatFx.sfx(&"snack", &"pickup")
-	CombatFx.spawn(self, &"hit_spark", global_position, 0.0, Vector2.ONE * 0.6, Color(1.0, 0.9, 0.6))
+	PickupImpression.leave(self, true)
 	var dig := Loot.dig_stacks()
 	if dig > 0:
 		var player := get_tree().get_first_node_in_group(PLAYER_GROUP) as Node2D

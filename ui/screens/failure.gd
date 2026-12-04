@@ -33,6 +33,9 @@ var _result: Dictionary = {}
 var _panel: PanelContainer
 var _page: VBoxContainer
 var _cover: PanelContainer
+var _cover_art: TextureRect
+var _wallet_icon: TextureRect
+var _wallet_meter: ProgressBar
 var _location: Label
 var _scroll: ScrollContainer
 var _notes: VBoxContainer
@@ -69,8 +72,7 @@ func _ready() -> void:
 	_notes.add_child(bottom_pad)
 	_build_pouch()
 	revive_button = _button("ReviveButton", &"")
-	var snack_art := StoryArt.ui_icon("icon_snack")
-	revive_button.icon = snack_art if snack_art != null else preload("res://assets/ui/icon_snack.png")
+	revive_button.icon = BestiaryArt.provision(true,1)
 	revive_button.expand_icon = true
 	revive_button.add_theme_constant_override(&"icon_max_width", 12)
 	revive_button.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
@@ -130,17 +132,40 @@ func _build_cover() -> void:
 	leather.set_content_margin_all(3)
 	_cover.add_theme_stylebox_override(&"panel", leather)
 	_page.add_child(_cover)
-	var mast := HBoxContainer.new()
-	mast.add_theme_constant_override(&"separation", 3)
-	_cover.add_child(mast)
-	mast.add_child(_emblem(&"recovery", 35))
+	var face := Control.new()
+	face.custom_minimum_size = Vector2(0, 40)
+	face.clip_contents = true
+	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cover.add_child(face)
+	_cover_art = TextureRect.new()
+	_cover_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_cover_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_cover_art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_cover_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	face.add_child(_cover_art)
+	_cover_art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var shade := Gradient.new()
+	shade.offsets = PackedFloat32Array([0.0,0.40,0.68,1.0])
+	shade.colors = PackedColorArray([Color("132228ef"),Color("132228df"),Color("13222825"),Color("13222800")])
+	var wash := GradientTexture2D.new()
+	wash.gradient = shade
+	wash.fill_from = Vector2(0,0.5)
+	wash.fill_to = Vector2(1,0.5)
+	var veil := TextureRect.new()
+	veil.texture = wash
+	veil.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	face.add_child(veil)
+	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var lines := VBoxContainer.new()
 	lines.alignment = BoxContainer.ALIGNMENT_CENTER
-	lines.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lines.add_theme_constant_override(&"separation", -1)
-	mast.add_child(lines)
-	_location = _text(lines, "RestLocation", "", 9, Color("e1b770"), true)
-	title_label = _text(lines, "RestingTitle", tr("UI_LEVEL_FAILED"), 14, Color("fff0cc"))
+	face.add_child(lines)
+	lines.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	lines.offset_left = 4
+	lines.anchor_right = 0.73
+	_location = _text(lines, "RestLocation", "", 8, Color("f5d195"), true)
+	title_label = _text(lines, "RestingTitle", tr("UI_LEVEL_FAILED"), 12, Color("fff0cc"), true)
 	title_label.add_theme_font_override(&"font", DISPLAY_FACE)
 
 
@@ -231,13 +256,28 @@ func _build_pouch() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 3)
 	_budget.add_child(row)
-	row.add_child(_emblem(&"provisions", 20))
+	_wallet_icon = _emblem(&"provisions", 20)
+	row.add_child(_wallet_icon)
 	var values := VBoxContainer.new()
 	values.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	values.add_theme_constant_override(&"separation", -1)
 	row.add_child(values)
 	_pouch = _text(values, "WalletNow", "", 10, Color("302b24"), true)
 	revive_hint = _text(values, "ReviveHint", "", 9, Color("655d50"), true)
+	_wallet_meter = ProgressBar.new()
+	_wallet_meter.name = "ReviveReserve"
+	_wallet_meter.show_percentage = false
+	_wallet_meter.custom_minimum_size.y = 3
+	_wallet_meter.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var track := StyleBoxFlat.new()
+	track.bg_color = Color("807259")
+	track.set_corner_radius_all(1)
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = Color("547a60")
+	fill.set_corner_radius_all(1)
+	_wallet_meter.add_theme_stylebox_override(&"background", track)
+	_wallet_meter.add_theme_stylebox_override(&"fill", fill)
+	values.add_child(_wallet_meter)
 
 
 func _button(id: String, style: StringName) -> Button:
@@ -279,6 +319,14 @@ func _apply() -> void:
 	var can_revive := bool(_result.get("can_revive", false))
 	var cost := int(_result.get("revive_cost", 0))
 	var wallet := int(_result.get("snacks", 0))
+	var spent := bool(_result.get("revive_used", false))
+	var scene := &"revive_spent" if spent else (&"revive_available" if can_revive else &"resting")
+	_cover_art.texture = BestiaryArt.subject("recovery", scene)
+	_wallet_icon.texture = BestiaryArt.subject("relics", &"treat_pouch" if can_revive or (wallet >= cost and cost > 0) else (&"biscuit_pair" if wallet > 1 else &"biscuit"))
+	_wallet_icon.modulate = Color("918977") if wallet == 0 else Color.WHITE
+	_wallet_meter.visible = _result.has("snacks") and cost > 0 and not spent and _result.has("revive_used")
+	_wallet_meter.max_value = maxi(1,cost)
+	_wallet_meter.value = clampi(wallet,0,maxi(0,cost))
 	_budget.visible = _result.has("snacks") or can_revive
 	_pouch.visible = _result.has("snacks")
 	_pouch.text = tr("UI_RECOVERY_POUCH") % wallet

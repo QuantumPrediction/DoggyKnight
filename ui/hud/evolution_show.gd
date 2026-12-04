@@ -66,6 +66,8 @@ func _ready() -> void:
 func _icon(node_name: String) -> TextureRect:
 	var t := UiKit.texture_rect(null)
 	t.name = node_name
+	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	t.size = Vector2(16, 16) * ICON_SCALE
 	add_child(t)
 	return t
