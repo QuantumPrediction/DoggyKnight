@@ -86,4 +86,4 @@ godot --headless --path . --fixed-fps 60 --max-fps 0 --disable-render-loop \
 | 代碼詩人 | **PASS**。兩個直向尺寸分別檢查長招名、材料格、淺色地形的敵彈輪廓和三種休息狀態。藤鞭在石地上的第一版剪影經對照後已重畫。 |
 | 審計師 | **工程及公開試玩 PASS**。兩套 Godot 回歸、21 項 Web 測試及 200 張實際渲染有獨立紀錄。公開診斷與本機 OpenGL 分別驗證下載和畫面。實體 iPhone／Android 的觸控、幀時間、發熱與最終整合仍待 Antigravity 驗收。 |
 
-完整測試退出時，Godot 仍報告少量 CanvasItem、物理與紋理 RID，以及尚未釋放的 ObjectDB／資源。原生線為 39 個 ObjectDB、27 個資源，與 #57 的全套日誌一致。公開試玩來源組合為 27 個 ObjectDB、21 個資源。雲端瀏覽器可完成公開檔案檢查，畫面取自 Godot 4.7.2 OpenGL。真實付款和廣告 SDK 維持待接入狀態。
+完整測試退出時，Godot 仍報告少量 CanvasItem、物理與紋理 RID，以及尚未釋放的 ObjectDB／資源。原生線前一趟完整回歸留下 39 個 ObjectDB、27 個資源，與 #57 相同。最終重跑原生線及公開試玩來源時，兩者各留下 27 個 ObjectDB、21 個資源。雲端瀏覽器可完成公開檔案檢查，畫面取自 Godot 4.7.2 OpenGL。真實付款和廣告 SDK 維持待接入狀態。
