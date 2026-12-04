@@ -105,7 +105,9 @@ static func element_name(element: String) -> String:
 		var translated := String(TranslationServer.translate(key))
 		if translated != key and not translated.is_empty():
 			return translated
-	return str(RULES.elements.get(element, {}).get("name", "無"))
+	var none_tr := String(TranslationServer.translate("EQUIP_ELEM_NONE"))
+	var fallback := none_tr if none_tr != "EQUIP_ELEM_NONE" and not none_tr.is_empty() else "無"
+	return str(RULES.elements.get(element, {}).get("name", fallback))
 
 static func transact(profile: Dictionary, action: String, id: String, hero: String, slot: String = "", currency: String = "coins", unlocked: int = 1) -> Dictionary:
 	var entry := item(id)
@@ -269,18 +271,24 @@ static func reward_clear(profile: Dictionary, chapter: int, boss: bool, hard: bo
 	profile.last_reward = reward.duplicate(true)
 	return reward
 
+static func _tr_or(key: String, fallback: String) -> String:
+	var translated := String(TranslationServer.translate(key))
+	return translated if translated != key and not translated.is_empty() else fallback
+
 static func reward_text(reward: Dictionary) -> String:
-	var message := "金幣 +%d" % int(reward.get("coins", 0))
+	var sep := "　" if TranslationServer.get_locale().begins_with("zh") else " · "
+	var message := _tr_or("EQUIP_REWARD_COINS", "金幣 +%d") % int(reward.get("coins", 0))
 	if int(reward.get("shards", 0)) > 0:
-		message += "　星鐵 +%d" % int(reward.shards)
+		message += sep + (_tr_or("EQUIP_REWARD_SHARDS", "星鐵 +%d") % int(reward.shards))
 	if int(reward.get("gems", 0)) > 0:
-		message += "　寶石 +%d" % int(reward.gems)
+		message += sep + (_tr_or("EQUIP_REWARD_GEMS", "寶石 +%d") % int(reward.gems))
 	var entry := item(str(reward.get("item", "")))
 	if not entry.is_empty():
-		var caption := "（新收藏）"
+		var caption := _tr_or("EQUIP_REWARD_NEW", "（新收藏）")
 		if reward.get("duplicate", false):
-			caption = "（重複收藏 → 星鐵）" if int(reward.get("shards", 0)) > 0 else "（重複收藏，星鐵已滿）"
-		message += "\n%s%s" % [entry.name, caption]
+			caption = _tr_or("EQUIP_REWARD_DUP_SHARDS", "（重複收藏 → 星鐵）") if int(reward.get("shards", 0)) > 0 else _tr_or("EQUIP_REWARD_DUP_FULL", "（重複收藏，星鐵已滿）")
+		var gap := "" if TranslationServer.get_locale().begins_with("zh") else " "
+		message += "\n%s%s%s" % [display_name(str(entry.id)), gap, caption]
 	return message
 
 
@@ -289,14 +297,15 @@ static func effect_text(entry: Dictionary, level: int) -> String:
 	for key: String in entry.effects:
 		var value := float(entry.effects[key]) * effect_multiplier(level)
 		match key:
-			"counter": parts.append("反擊 +%.1f%%" % (value * 100))
-			"splash": parts.append("爆炸半徑 +%.1f" % value)
-			"pierce": parts.append("貫穿 +%d" % roundi(value))
-			"guard": parts.append("護盾減傷 %.1f%%" % (minf(.6, value) * 100))
-			"ambush": parts.append("蓄勢 +%.1f%%" % (value * 100))
-			"loyalty": parts.append("忠誠 +%.1f%%" % (value * 100))
-			"pack": parts.append("連攜 +%.1f%%" % (value * 100))
-			"wave_heal": parts.append("清波治療 %.1f%%" % (minf(.08, value) * 100))
-			"control": parts.append("震懾 %.2f 秒" % (RULES.control_time * value))
-			"ult_heal": parts.append("必殺治療 %.1f%%" % (minf(.15, value) * 100))
-	return "／".join(parts)
+			"counter": parts.append(_tr_or("EQUIP_FX_COUNTER", "反擊 +%.1f%%") % (value * 100))
+			"splash": parts.append(_tr_or("EQUIP_FX_SPLASH", "爆炸半徑 +%.1f") % value)
+			"pierce": parts.append(_tr_or("EQUIP_FX_PIERCE", "貫穿 +%d") % roundi(value))
+			"guard": parts.append(_tr_or("EQUIP_FX_GUARD", "護盾減傷 %.1f%%") % (minf(.6, value) * 100))
+			"ambush": parts.append(_tr_or("EQUIP_FX_AMBUSH", "蓄勢 +%.1f%%") % (value * 100))
+			"loyalty": parts.append(_tr_or("EQUIP_FX_LOYALTY", "忠誠 +%.1f%%") % (value * 100))
+			"pack": parts.append(_tr_or("EQUIP_FX_PACK", "連攜 +%.1f%%") % (value * 100))
+			"wave_heal": parts.append(_tr_or("EQUIP_FX_WAVE_HEAL", "清波治療 %.1f%%") % (minf(.08, value) * 100))
+			"control": parts.append(_tr_or("EQUIP_FX_CONTROL", "震懾 %.2f 秒") % (RULES.control_time * value))
+			"ult_heal": parts.append(_tr_or("EQUIP_FX_ULT_HEAL", "必殺治療 %.1f%%") % (minf(.15, value) * 100))
+	var joiner := "／" if TranslationServer.get_locale().begins_with("zh") else " / "
+	return joiner.join(parts)

@@ -75,14 +75,14 @@ func _ready() -> void:
 	painting.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	painting.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	banner.add_child(painting)
-	_banner_title = _label("軍械工坊", 14, GOLD)
+	_banner_title = _label(tr("UI_SHOP_ARMORY"), 14, GOLD)
 	_banner_title.add_theme_font_override("font", TITLE_FONT)
 	_banner_title.position = Vector2(5, 2)
-	_banner_title.size = Vector2(98, 18)
+	_banner_title.size = Vector2(130, 18)
 	banner.add_child(_banner_title)
 	_banner_meta = _label("", 6, CREAM)
 	_banner_meta.position = Vector2(5, 16)
-	_banner_meta.size = Vector2(110, 10)
+	_banner_meta.size = Vector2(140, 10)
 	_banner_meta.add_theme_constant_override("outline_size", 2)
 	banner.add_child(_banner_meta)
 	_wallet = HBoxContainer.new()
@@ -106,15 +106,21 @@ func _ready() -> void:
 	tabs.add_theme_constant_override("separation", 2)
 	_root.add_child(tabs)
 	for id in ["owned", "common", "epic"]:
-		var button := _button({"owned": "配裝", "common": "普通商店", "epic": "史詩商場"}[id], func() -> void: _choose_tab(id))
+		var tab_key: String = {"owned": "UI_ARMORY_TAB_OWNED", "common": "UI_ARMORY_TAB_COMMON", "epic": "UI_ARMORY_TAB_EPIC"}[id]
+		var button := _button(tr(tab_key), func() -> void: _choose_tab(id))
+		button.clip_text = true
+		button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		_tab_buttons[id] = button
 		tabs.add_child(button)
 	_filters = HBoxContainer.new()
 	_filters.add_theme_constant_override("separation", 2)
 	_root.add_child(_filters)
 	for id: String in ["all", "weapon", "armor", "treasure"]:
-		var button := _button({"all": "全部", "weapon": "武器", "armor": "護甲", "treasure": "寶物"}[id], _choose_filter.bind(id))
+		var filter_key: String = {"all": "UI_ARMORY_FILTER_ALL", "weapon": "UI_ARMORY_FILTER_WEAPON", "armor": "UI_ARMORY_FILTER_ARMOR", "treasure": "UI_ARMORY_FILTER_TREASURE"}[id]
+		var button := _button(tr(filter_key), _choose_filter.bind(id))
 		button.name = "Filter_" + id
+		button.clip_text = true
+		button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		_filter_buttons[id] = button
 		_filters.add_child(button)
 	_body_scroll = ScrollContainer.new()
@@ -137,17 +143,25 @@ func _ready() -> void:
 	_actions = VBoxContainer.new()
 	_actions.add_theme_constant_override("separation", 4)
 	_root.add_child(_actions)
-	_message = _label("裝備與鍛造會在下一關生效。", 7, MUTED)
+	_message = _label(tr("UI_ARMORY_FOOTER_NOTE"), 7, MUTED)
 	_root.add_child(_message)
 	var footer := HBoxContainer.new()
 	footer.add_theme_constant_override("separation", 4)
 	_root.add_child(footer)
-	_help_button = _button("規則", _help)
+	_help_button = _button(tr("UI_ARMORY_RULES"), _help)
+	_help_button.clip_text = true
+	_help_button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	footer.add_child(_help_button)
-	footer.add_child(_button(tr("UI_SHOP_TITLE"), func() -> void: EventBus.shop_requested.emit()))
-	footer.add_child(_button("返回", func() -> void:
+	var shop_btn := _button(tr("UI_SHOP_TITLE"), func() -> void: EventBus.shop_requested.emit())
+	shop_btn.clip_text = true
+	shop_btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	footer.add_child(shop_btn)
+	var back_btn := _button(tr("UI_ARMORY_BACK"), func() -> void:
 		if not back():
-			closed.emit()))
+			closed.emit())
+	back_btn.clip_text = true
+	back_btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	footer.add_child(back_btn)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 	refresh()
@@ -286,6 +300,43 @@ func _choose_tab(id: String) -> void:
 	_body_scroll.scroll_vertical = 0
 	refresh()
 
+func _currency_name(key: String) -> String:
+	match key:
+		"coins": return tr("UI_ARMORY_COINS")
+		"gems": return tr("UI_ARMORY_GEMS")
+		"shards": return tr("UI_ARMORY_SHARDS")
+		_: return key
+
+func _slot_name(slot: String) -> String:
+	match slot:
+		"weapon": return tr("UI_ARMORY_SLOT_WEAPON")
+		"armor": return tr("UI_ARMORY_SLOT_ARMOR")
+		"treasure_a": return tr("UI_ARMORY_SLOT_TREASURE_A")
+		"treasure_b": return tr("UI_ARMORY_SLOT_TREASURE_B")
+		_: return SLOT_NAMES.get(slot, slot)
+
+func _set_name(group: String) -> String:
+	match group:
+		"guardian": return tr("UI_ARMORY_SET_GUARDIAN")
+		"ranger": return tr("UI_ARMORY_SET_RANGER")
+		"scholar": return tr("UI_ARMORY_SET_SCHOLAR")
+		_: return SET_NAMES.get(group, group)
+
+func _set_effect(group: String) -> String:
+	match group:
+		"guardian": return tr("UI_ARMORY_SET_FX_GUARDIAN")
+		"ranger": return tr("UI_ARMORY_SET_FX_RANGER")
+		"scholar": return tr("UI_ARMORY_SET_FX_SCHOLAR")
+		_: return SET_EFFECTS.get(group, group)
+
+func _stat_name(key: String) -> String:
+	var tr_key := "UI_ARMORY_STAT_" + key.to_upper()
+	var val := tr(tr_key)
+	return val if val != tr_key else STAT_NAMES.get(key, key)
+
+func _quality_name(quality: String) -> String:
+	return tr("UI_ARMORY_QUALITY_COMMON") if quality == "common" else tr("UI_ARMORY_QUALITY_EPIC")
+
 func refresh() -> void:
 	var profile := GameState.equipment
 	_clear(_wallet)
@@ -301,7 +352,7 @@ func refresh() -> void:
 		row.add_theme_constant_override("separation", 2)
 		box.add_child(row)
 		row.add_child(_picture(AtelierArt.emblem(key), Vector2(11, 11)))
-		var currency: String = {"coins": "金幣", "gems": "寶石", "shards": "星鐵"}[key]
+		var currency: String = _currency_name(key)
 		var text := "%s\n%d" if wide_balance else "%s %d"
 		var label := _label(text % [currency, profile[key]], 7, GOLD if key == "coins" else CREAM)
 		label.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -330,7 +381,7 @@ func refresh() -> void:
 		entries.append(entry)
 		if featured.is_empty() or selected == entry.id:
 			featured = entry
-	var count := _label("%s · %d 件%s" % [Characters.display_name(hero), entries.size(), " · 已裝備優先" if tab == "owned" else ""], 7, MUTED)
+	var count := _label(tr("UI_ARMORY_SHELF_COUNT") % [Characters.display_name(hero), entries.size(), tr("UI_ARMORY_EQUIPPED_FIRST") if tab == "owned" else ""], 7, MUTED)
 	count.name = "ShelfCount"
 	_list.add_child(count)
 	if tab == "owned":
@@ -347,8 +398,8 @@ func refresh() -> void:
 		_list.add_child(_featured_item(featured, profile))
 		entries.erase(featured)
 	if featured.is_empty():
-		_list.add_child(_label("這一格尚無收藏。" if tab == "owned" else "這個貨架沒有此類裝備。", 9, MUTED))
-		var browse := _button("前往寶物貨架" if slot_filter == "treasure" else "瀏覽普通裝備" if tab == "owned" else "顯示全部", func() -> void:
+		_list.add_child(_label(tr("UI_ARMORY_EMPTY_OWNED") if tab == "owned" else tr("UI_ARMORY_EMPTY_SHELF"), 9, MUTED))
+		var browse := _button(tr("UI_ARMORY_GO_TREASURE") if slot_filter == "treasure" else tr("UI_ARMORY_BROWSE_COMMON") if tab == "owned" else tr("UI_ARMORY_SHOW_ALL"), func() -> void:
 			if slot_filter == "treasure" and tab != "epic":
 				_choose_tab("epic")
 			elif tab == "owned":
@@ -372,33 +423,37 @@ func refresh() -> void:
 	_layout.call_deferred()
 
 func _piece_type(entry: Dictionary) -> String:
-	return {"weapon": "武器", "armor": "護甲", "treasure": "寶物"}[entry.slot]
+	match str(entry.slot):
+		"weapon": return tr("UI_ARMORY_FILTER_WEAPON")
+		"armor": return tr("UI_ARMORY_FILTER_ARMOR")
+		"treasure": return tr("UI_ARMORY_FILTER_TREASURE")
+		_: return str(entry.slot)
 
 func _price(entry: Dictionary) -> String:
 	if entry.quality == "epic":
-		return "%d 金幣 或 %d 寶石" % [int(entry.coins), int(entry.gems)]
-	return "%d 金幣" % int(entry.coins)
+		return tr("UI_ARMORY_PRICE_EPIC") % [int(entry.coins), int(entry.gems)]
+	return tr("UI_ARMORY_PRICE_COINS") % int(entry.coins)
 
 func _availability(entry: Dictionary, profile: Dictionary) -> String:
 	var level := int(profile.owned.get(entry.id, 0))
 	if level == 0:
 		if int(entry.chapter) > mini(GameState.chapters_cleared + 1, GameState.CHAPTER_COUNT):
-			return "第 %d 章開放" % int(entry.chapter)
-		return "尚未收藏"
+			return tr("UI_ARMORY_CHAPTER_OPEN") % int(entry.chapter)
+		return tr("UI_ARMORY_UNOWNED")
 	if level >= EquipmentInventory.cap(entry):
-		return "鍛造已達上限"
+		return tr("UI_ARMORY_MAXED")
 	var cost := EquipmentInventory.upgrade_cost(entry, level)
 	var needs_coins := int(profile.coins) < int(cost.coins)
 	var needs_shards := int(profile.shards) < int(cost.shards)
 	if needs_coins and needs_shards:
-		return "缺金幣及星鐵"
+		return tr("UI_ARMORY_NEED_BOTH")
 	if needs_coins or needs_shards:
-		return "鍛造缺金幣" if needs_coins else "鍛造缺星鐵"
-	return "可鍛造"
+		return tr("UI_ARMORY_NEED_COINS") if needs_coins else tr("UI_ARMORY_NEED_SHARDS")
+	return tr("UI_ARMORY_CAN_FORGE")
 
 func _owned_rank(entry: Dictionary, profile: Dictionary) -> String:
 	var equipped: bool = profile.loadouts.get(hero, {}).values().has(entry.id)
-	return "%s Lv.%d/%d" % ["已裝備" if equipped else "已收藏", int(profile.owned[entry.id]), EquipmentInventory.cap(entry)]
+	return "%s Lv.%d/%d" % [tr("UI_ARMORY_EQUIPPED") if equipped else tr("UI_ARMORY_OWNED"), int(profile.owned[entry.id]), EquipmentInventory.cap(entry)]
 
 func _case_text(copy: VBoxContainer, text: String, size_px: int, color: Color, title: bool = false) -> Label:
 	var label := _label(text, size_px, color)
@@ -413,9 +468,9 @@ func _case_text(copy: VBoxContainer, text: String, size_px: int, color: Color, t
 func _featured_item(entry: Dictionary, profile: Dictionary) -> Button:
 	var button := _button("", func() -> void: show_item(entry.id))
 	button.name = "Item_" + entry.id
-	button.tooltip_text = EquipmentInventory.display_name(entry.id) + " · 查看裝備"
+	button.tooltip_text = tr("UI_ARMORY_VIEW_ITEM") % EquipmentInventory.display_name(entry.id)
 	button.accessibility_name = _accessible_item_name(entry, profile)
-	button.custom_minimum_size.y = 65
+	button.custom_minimum_size.y = 68
 	_skin(button, true)
 	var display := AtelierArt.case_art(entry.quality)
 	button.add_child(display)
@@ -435,8 +490,14 @@ func _display_item(display: TextureRect, entry: Dictionary, profile: Dictionary)
 	specimen.name = "Specimen"
 	AtelierArt.place_exhibit(display, specimen)
 	var copy := AtelierArt.caption(display)
-	_case_text(copy, "%s%s · 最高 Lv.%d" % ["普通" if entry.quality == "common" else "史詩", _piece_type(entry), EquipmentInventory.cap(entry)], 7, GOLD)
-	_case_text(copy, EquipmentInventory.display_name(entry.id), 9, CREAM, true)
+	var meta := _case_text(copy, tr("UI_ARMORY_MAX_LV") % [_quality_name(entry.quality), _piece_type(entry), EquipmentInventory.cap(entry)], 7, GOLD)
+	meta.autowrap_mode = TextServer.AUTOWRAP_OFF
+	meta.clip_text = true
+	meta.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var title := _case_text(copy, EquipmentInventory.display_name(entry.id), 9, CREAM, true)
+	title.autowrap_mode = TextServer.AUTOWRAP_OFF
+	title.clip_text = true
+	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	if int(profile.owned.get(entry.id, 0)) > 0:
 		_case_text(copy, _owned_rank(entry, profile), 7, GREEN)
 	else:
@@ -448,9 +509,9 @@ func _loadout_display(profile: Dictionary) -> void:
 	(display.get_node("Hero") as WornGearPreview).set_appearance(StringName(hero), profile)
 	var copy := AtelierArt.caption(display)
 	var stats := EquipmentPreview.stats(profile, hero)
-	_case_text(copy, Characters.display_name(hero) + " · 目前配裝", 10, CREAM, true)
-	_case_text(copy, "攻擊 %d  ·  活力 %d" % [stats.attack_damage, stats.max_vigor], 8, GOLD)
-	_case_text(copy, "攻擊間隔 %.3f 秒" % stats.attack_interval, 7, MUTED)
+	_case_text(copy, tr("UI_ARMORY_CURRENT_LOADOUT") % Characters.display_name(hero), 10, CREAM, true)
+	_case_text(copy, tr("UI_ARMORY_ATK_VIGOR") % [stats.attack_damage, stats.max_vigor], 8, GOLD)
+	_case_text(copy, tr("UI_ARMORY_ATK_INTERVAL") % stats.attack_interval, 7, MUTED)
 
 func _dressing_case(parent: VBoxContainer) -> TextureRect:
 	var display := AtelierArt.case_art("owned")
@@ -487,13 +548,13 @@ func _loadout_strip(profile: Dictionary) -> void:
 		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		button.add_child(box)
 		if id != "":
-			button.accessibility_name = SLOT_NAMES[slot] + " · " + EquipmentInventory.display_name(id)
+			button.accessibility_name = _slot_name(slot) + " · " + EquipmentInventory.display_name(id)
 			box.add_child(_picture(icon(EquipmentInventory.item(id)), Vector2(24, 24)))
 		else:
-			button.tooltip_text = SLOT_NAMES[slot] + " · 尚未裝備"
+			button.tooltip_text = tr("UI_ARMORY_SLOT_EMPTY") % _slot_name(slot)
 			button.accessibility_name = button.tooltip_text
 			box.add_child(_picture(AtelierArt.emblem(slot), Vector2(24, 24)))
-		var label := _label(SLOT_NAMES[slot], 7, MUTED if id == "" else GOLD)
+		var label := _label(_slot_name(slot), 7, MUTED if id == "" else GOLD)
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		box.add_child(label)
 
@@ -543,7 +604,7 @@ func _item_card(entry: Dictionary, profile: Dictionary) -> Button:
 	var info := _piece_type(entry)
 	if element != "":
 		info += " · " + EquipmentInventory.element_name(element)
-	if availability != "尚未收藏":
+	if availability != tr("UI_ARMORY_UNOWNED"):
 		info = availability
 	var type_label := _label(info, 7, MUTED)
 	type_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -560,7 +621,7 @@ func _set_banner(entry: Dictionary = {}) -> void:
 		_banner_title.text = EquipmentInventory.display_name(entry.id)
 		_banner_title.add_theme_font_size_override("font_size", 12)
 		_banner_title.position.y = 1
-		_banner_meta.text = ("普通" if entry.quality == "common" else "史詩") + _piece_type(entry) + " · " + SET_NAMES[entry.group]
+		_banner_meta.text = _quality_name(entry.quality) + _piece_type(entry) + " · " + _set_name(entry.group)
 
 func _fitting_room(entry: Dictionary, profile: Dictionary) -> void:
 	var owned := int(profile.owned.get(entry.id, 0))
@@ -580,24 +641,24 @@ func _fitting_room(entry: Dictionary, profile: Dictionary) -> void:
 		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		captions.add_child(caption)
 		if side == "Equipped":
-			caption.text = "身上 · Lv.%d" % int(profile.owned[equipped]) if equipped != "" else "身上 · 初始配裝"
+			caption.text = tr("UI_ARMORY_WORN_LV") % int(profile.owned[equipped]) if equipped != "" else tr("UI_ARMORY_WORN_BASE")
 			caption.accessibility_name = caption.text + " " + (EquipmentInventory.display_name(equipped) if equipped != "" else "")
 	var row := HBoxContainer.new()
 	row.name = "FittingOptions"
 	row.add_theme_constant_override("separation", 2)
 	_details.add_child(row)
-	var modes := {"try": ("持有 Lv.%d" % owned if owned > 0 else "買入 Lv.1")}
+	var modes := {"try": (tr("UI_ARMORY_TRY_OWNED") % owned if owned > 0 else tr("UI_ARMORY_TRY_BUY"))}
 	if owned > 0 and owned + 1 < maximum:
-		modes["next"] = "下一鍛 Lv.%d" % (owned + 1)
+		modes["next"] = tr("UI_ARMORY_TRY_NEXT") % (owned + 1)
 	if owned < maximum:
-		modes["max"] = "滿鍛 Lv.%d" % maximum
+		modes["max"] = tr("UI_ARMORY_TRY_MAX") % maximum
 	if not modes.has(_fitting_mode):
 		_fitting_mode = "try"
 	for mode: String in modes:
 		var button := _button(modes[mode], _choose_fitting.bind(mode))
 		button.name = StringName(mode)
 		button.toggle_mode = true
-		button.accessibility_name = "試穿" + modes[mode]
+		button.accessibility_name = tr("UI_ARMORY_TRY_PREFIX") + modes[mode]
 		row.add_child(button)
 	var stats := VBoxContainer.new()
 	stats.name = "FittingStats"
@@ -615,7 +676,7 @@ func _choose_fitting(mode: String) -> void:
 		level += 1
 	var projected := EquipmentPreview.candidate(profile, hero, selected, _preview_slot, level)
 	(_details.get_node("FittingRoom/Hero") as WornGearPreview).set_appearance(StringName(hero), projected)
-	(_details.get_node("FittingCaptions/Preview") as Label).text = "試穿 · Lv.%d" % level
+	(_details.get_node("FittingCaptions/Preview") as Label).text = tr("UI_ARMORY_PREVIEW_LV") % level
 	for button: Button in _details.get_node("FittingOptions").get_children():
 		button.set_pressed_no_signal(button.name == mode)
 		_skin(button, button.name == mode)
@@ -624,7 +685,7 @@ func _choose_fitting(mode: String) -> void:
 	_comparison_rows(EquipmentPreview.compare_loadouts(profile, projected, hero), stats)
 	var effect := EquipmentInventory.effect_text(EquipmentInventory.item(selected), level)
 	if not effect.is_empty():
-		stats.add_child(_label("試穿本件 · " + effect, 8, CREAM))
+		stats.add_child(_label(tr("UI_ARMORY_PREVIEW_EFFECT") % effect, 8, CREAM))
 
 func _details_refresh() -> void:
 	_sync_navigation.call_deferred()
@@ -662,7 +723,7 @@ func _details_refresh() -> void:
 		var slots := HBoxContainer.new()
 		_details.add_child(slots)
 		for slot: String in ["treasure_a", "treasure_b"]:
-			var choose := _button("比較" + SLOT_NAMES[slot], func() -> void:
+			var choose := _button(tr("UI_ARMORY_COMPARE_SLOT") % _slot_name(slot), func() -> void:
 				_preview_slot = slot
 				_confirm.clear()
 				_details_refresh())
@@ -672,11 +733,11 @@ func _details_refresh() -> void:
 	var equipped: bool = profile.loadouts.get(hero, {}).get(_preview_slot, "") == selected
 	if entry.slot == "treasure":
 		var upgrading := can_forge and equipped
-		_details.add_child(_label("鍛造 Lv.%d → %d" % [level, level + 1] if upgrading else "換入%s · 與目前配裝比較" % SLOT_NAMES[_preview_slot], 9, GOLD))
+		_details.add_child(_label(tr("UI_ARMORY_FORGE_STEP") % [level, level + 1] if upgrading else tr("UI_ARMORY_SWAP_COMPARE") % _slot_name(_preview_slot), 9, GOLD))
 		var comparison := EquipmentPreview.compare(profile, hero, selected, _preview_slot, upgrading)
 		_comparison_rows(comparison)
 		if can_forge and not equipped:
-			_details.add_child(_label("鍛造後（假設裝在此欄）", 9, GOLD))
+			_details.add_child(_label(tr("UI_ARMORY_AFTER_FORGE_SLOT"), 9, GOLD))
 			_comparison_rows(EquipmentPreview.compare(profile, hero, selected, _preview_slot, true))
 	_details.add_child(_label(entry.desc, 8))
 	if entry.slot == "treasure":
@@ -684,10 +745,10 @@ func _details_refresh() -> void:
 		if not effects.is_empty():
 			_details.add_child(_label(effects, 8, CREAM))
 			if can_forge:
-				_details.add_child(_label("下一級：" + EquipmentInventory.effect_text(entry, level + 1), 8, GREEN))
-	_details.add_child(_label("出發屬性含永久訓練及套裝；不含當局把戲、暴擊及觸發加成。數值沿用實際取整規則。", 7, MUTED))
+				_details.add_child(_label(tr("UI_ARMORY_NEXT_LV") % EquipmentInventory.effect_text(entry, level + 1), 8, GREEN))
+	_details.add_child(_label(tr("UI_ARMORY_PREVIEW_DISCLAIMER"), 7, MUTED))
 	if not _confirm.is_empty():
-		_confirmation_actions("確認")
+		_confirmation_actions(tr("UI_ARMORY_CONFIRM"))
 		return
 	if level == 0:
 		var unlocked := int(entry.chapter) <= mini(GameState.chapters_cleared + 1, GameState.CHAPTER_COUNT)
@@ -696,48 +757,49 @@ func _details_refresh() -> void:
 		for currency: String in (["coins", "gems"] if entry.quality == "epic" else ["coins"]):
 			var price := int(entry[currency])
 			var affordable := int(profile[currency]) >= price
-			var button := _button("%d %s" % [price, "金幣" if currency == "coins" else "寶石"], _ask.bind("buy", "", currency))
+			var button := _button("%d %s" % [price, _currency_name(currency)], _ask.bind("buy", "", currency))
 			button.name = "Buy_" + currency
 			button.disabled = not unlocked or not affordable
 			buy.add_child(button)
-		var note := _purchase_note(entry, profile) if unlocked else "第 %d 章開放" % int(entry.chapter)
-		_actions.add_child(_label(note + (" · 取得 Lv.1" if unlocked else ""), 7, MUTED))
+		var note := _purchase_note(entry, profile) if unlocked else tr("UI_ARMORY_CHAPTER_OPEN") % int(entry.chapter)
+		_actions.add_child(_label(note + (tr("UI_ARMORY_GET_LV1") if unlocked else ""), 7, MUTED))
 	else:
 		if can_forge:
 			var cost := EquipmentInventory.upgrade_cost(entry, level)
-			var button := _button("鍛造  %d 金幣%s" % [cost.coins, " + %d 星鐵" % cost.shards if int(cost.shards) > 0 else ""], _ask.bind("upgrade", "", "coins"))
+			var shard_part := tr("UI_ARMORY_FORGE_SHARD_ADD") % cost.shards if int(cost.shards) > 0 else ""
+			var button := _button(tr("UI_ARMORY_FORGE_BTN") % [cost.coins, shard_part], _ask.bind("upgrade", "", "coins"))
 			button.name = "ForgeItem"
 			button.disabled = int(profile.coins) < int(cost.coins) or int(profile.shards) < int(cost.shards)
 			_actions.add_child(button)
 			if button.disabled:
-				_actions.add_child(_label("還差 %d 金幣 / %d 星鐵" % [maxi(0, int(cost.coins) - int(profile.coins)), maxi(0, int(cost.shards) - int(profile.shards))], 7, MUTED))
+				_actions.add_child(_label(tr("UI_ARMORY_FORGE_SHORT") % [maxi(0, int(cost.coins) - int(profile.coins)), maxi(0, int(cost.shards) - int(profile.shards))], 7, MUTED))
 		else:
-			_actions.add_child(_label("鍛造已完成 · 最高 Lv.%d" % EquipmentInventory.cap(entry), 8, GOLD))
+			_actions.add_child(_label(tr("UI_ARMORY_FORGE_DONE") % EquipmentInventory.cap(entry), 8, GOLD))
 		var loadout_actions := HBoxContainer.new()
 		loadout_actions.add_theme_constant_override("separation", 3)
 		_actions.add_child(loadout_actions)
-		var equip := _button(("卸下" if equipped else "裝備至") + SLOT_NAMES[_preview_slot], _execute.bind("unequip" if equipped else "equip", _preview_slot, "coins"))
+		var equip := _button((tr("UI_ARMORY_UNEQUIP_SLOT") if equipped else tr("UI_ARMORY_EQUIP_SLOT")) % _slot_name(_preview_slot), _execute.bind("unequip" if equipped else "equip", _preview_slot, "coins"))
 		equip.name = "EquipItem"
 		loadout_actions.add_child(equip)
 		if element != "":
-			loadout_actions.add_child(_button("元素刻印 · 免費改配", _open_elements))
+			loadout_actions.add_child(_button(tr("UI_ARMORY_ELEMENT_FREE"), _open_elements))
 
 func _purchase_note(entry: Dictionary, profile: Dictionary) -> String:
 	var coins := maxi(0, int(entry.coins) - int(profile.coins))
 	if entry.quality == "common":
-		return "金幣還差 %d" % coins if coins > 0 else "使用金幣購買"
+		return tr("UI_ARMORY_NOTE_COINS_SHORT") % coins if coins > 0 else tr("UI_ARMORY_NOTE_BUY_COINS")
 	var gems := maxi(0, int(entry.gems) - int(profile.gems))
 	if coins > 0 and gems > 0:
-		return "還差 %d 金幣或 %d 寶石" % [coins, gems]
+		return tr("UI_ARMORY_NOTE_BOTH_SHORT") % [coins, gems]
 	if coins == 0 and gems == 0:
-		return "可選金幣或寶石購買"
-	return "可用金幣購買" if coins == 0 else "可用寶石購買"
+		return tr("UI_ARMORY_NOTE_BUY_EITHER")
+	return tr("UI_ARMORY_NOTE_CAN_COINS") if coins == 0 else tr("UI_ARMORY_NOTE_BUY_GEMS")
 
 func _element_badge(element: String) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(_picture(ElementArt.icon(element), Vector2(14, 14)))
-	row.add_child(_label(EquipmentInventory.element_name(element) + "刻印", 8, ElementArt.color(element)))
+	row.add_child(_label(tr("UI_ARMORY_RUNE_LABEL") % EquipmentInventory.element_name(element), 8, ElementArt.color(element)))
 	return row
 
 func _resonance_summary(parent: VBoxContainer, profile: Dictionary) -> void:
@@ -745,13 +807,13 @@ func _resonance_summary(parent: VBoxContainer, profile: Dictionary) -> void:
 	var slots: Dictionary = profile.loadouts.get(hero, {})
 	var weapon := EquipmentInventory.element_name(EquipmentInventory.element_of(profile, str(slots.get("weapon", ""))))
 	var armor := EquipmentInventory.element_name(EquipmentInventory.element_of(profile, str(slots.get("armor", ""))))
-	parent.add_child(_label("武器：%s  ＋  護甲：%s" % [weapon, armor], 8, MUTED))
+	parent.add_child(_label(tr("UI_ARMORY_WEAPON_ARMOR_RUNE") % [weapon, armor], 8, MUTED))
 	if active == "":
-		parent.add_child(_label("共鳴未啟動 · 兩件同屬性即可啟動", 8, MUTED))
+		parent.add_child(_label(tr("UI_ARMORY_RESONANCE_NONE"), 8, MUTED))
 	else:
 		var data: Dictionary = EquipmentInventory.RULES.elements[active]
 		var row := _element_badge(active)
-		(row.get_child(1) as Label).text = str(data.title) + " · 共鳴 2/2"
+		(row.get_child(1) as Label).text = tr("UI_ARMORY_RESONANCE_ACTIVE") % str(data.title)
 		parent.add_child(row)
 		parent.add_child(_label(str(data.resonance_text), 7, ElementArt.color(active)))
 
@@ -779,11 +841,12 @@ func _shared_element_notice(id: String) -> String:
 	for class_id in EquipmentInventory.HEROES:
 		if GameState.equipment.loadouts.get(class_id, {}).values().has(id):
 			users.append(Characters.display_name(class_id))
-	return "刻印跟隨物品；目前使用：%s。" % "、".join(users) if not users.is_empty() else "刻印跟隨物品；共用此物品的職業會一起改變。"
+	var joiner := "、" if TranslationServer.get_locale().begins_with("zh") else ", "
+	return tr("UI_ARMORY_SHARED_USERS") % joiner.join(users) if not users.is_empty() else tr("UI_ARMORY_SHARED_ALL")
 
 func _elements_refresh(entry: Dictionary, profile: Dictionary) -> void:
-	_details.add_child(_label(entry.name + " · 元素刻印", 12, GOLD))
-	_details.add_child(_label("武器＋護甲同屬性，啟動一種共鳴。寶物不計入這兩件。", 8))
+	_details.add_child(_label(tr("UI_ARMORY_ELEM_TITLE") % EquipmentInventory.display_name(entry.id), 12, GOLD))
+	_details.add_child(_label(tr("UI_ARMORY_ELEM_DESC"), 8))
 	_details.add_child(_label(_shared_element_notice(entry.id), 7, MUTED))
 	var grid := GridContainer.new()
 	grid.columns = 2
@@ -809,17 +872,17 @@ func _elements_refresh(entry: Dictionary, profile: Dictionary) -> void:
 		box.add_child(badge)
 		box.add_child(_label(str(data[entry.slot + "_text"]), 7, ElementArt.color(id)))
 	var data: Dictionary = EquipmentInventory.RULES.elements[_element_choice]
-	_details.add_child(_label(str(data.title) + " · 兩件共鳴", 10, ElementArt.color(_element_choice)))
+	_details.add_child(_label(tr("UI_ARMORY_TWO_PIECE_RES") % str(data.title), 10, ElementArt.color(_element_choice)))
 	_details.add_child(_label(str(data.resonance_text), 8))
 	var equipped: bool = profile.loadouts.get(hero, {}).get(entry.slot, "") == entry.id
-	_details.add_child(_label("刻印後與目前比較" if equipped else "假設裝備此物品後，改刻印的差異", 9, GOLD))
+	_details.add_child(_label(tr("UI_ARMORY_ELEM_COMPARE_EQ") if equipped else tr("UI_ARMORY_ELEM_COMPARE_HYP"), 9, GOLD))
 	_comparison_rows(EquipmentPreview.compare_element(profile, hero, entry.id, _element_choice))
-	_details.add_child(_label("免費、必定成功，保留等級。當關配裝保留到過關；新刻印在下一關生效。", 7, MUTED))
+	_details.add_child(_label(tr("UI_ARMORY_ELEM_RULES"), 7, MUTED))
 	if not _confirm.is_empty():
-		_confirmation_actions("確認刻印")
+		_confirmation_actions(tr("UI_ARMORY_CONFIRM_ATTUNE"))
 	else:
 		var current := EquipmentInventory.element_of(profile, selected)
-		var apply := _button("已是%s刻印" % EquipmentInventory.element_name(current) if current == _element_choice else "刻印為%s · 免費" % EquipmentInventory.element_name(_element_choice), _ask.bind("attune", _element_choice, "coins"))
+		var apply := _button(tr("UI_ARMORY_ALREADY_ATTUNED") % EquipmentInventory.element_name(current) if current == _element_choice else tr("UI_ARMORY_ATTUNE_FREE") % EquipmentInventory.element_name(_element_choice), _ask.bind("attune", _element_choice, "coins"))
 		apply.disabled = current == _element_choice
 		_actions.add_child(apply)
 
@@ -830,7 +893,7 @@ func _confirmation_actions(caption: String) -> void:
 	var accept := _button(caption, _confirm_transaction)
 	accept.name = "ConfirmTransaction"
 	row.add_child(accept)
-	var cancel := _button("取消", _cancel_confirmation)
+	var cancel := _button(tr("UI_ARMORY_CANCEL"), _cancel_confirmation)
 	cancel.name = "CancelTransaction"
 	row.add_child(cancel)
 	for node: Node in _details.find_children("*", "Button", true, false):
@@ -845,7 +908,7 @@ func _cancel_confirmation() -> void:
 func _stat_text(key: String, value: float) -> String:
 	match key:
 		"attack_damage", "max_vigor": return "%d" % roundi(value)
-		"attack_interval": return "%.3f 秒" % value
+		"attack_interval": return tr("UI_ARMORY_SECONDS_FMT") % value
 		"damage_taken_mult", "exp_mult": return "%.1f%%" % (value * 100)
 		_: return "%.1f" % value
 
@@ -864,9 +927,9 @@ func _comparison_rows(comparison: Dictionary, parent: VBoxContainer = null) -> v
 			continue
 		changed += 1
 		var better := value < old if key in ["attack_interval", "damage_taken_mult"] else value > old
-		parent.add_child(_label("%s  %s → %s" % [STAT_NAMES[key], _stat_text(key, old), _stat_text(key, value)], 8, GREEN if better else RED))
+		parent.add_child(_label("%s  %s → %s" % [_stat_name(key), _stat_text(key, old), _stat_text(key, value)], 8, GREEN if better else RED))
 	if changed == 0:
-		parent.add_child(_label("基礎屬性相同", 8, MUTED))
+		parent.add_child(_label(tr("UI_ARMORY_SAME_STATS"), 8, MUTED))
 	var old_effects: Dictionary = comparison.before_bonuses.effects
 	var new_effects: Dictionary = comparison.after_bonuses.effects
 	var effect_keys: Array = old_effects.keys()
@@ -887,34 +950,35 @@ func _comparison_rows(comparison: Dictionary, parent: VBoxContainer = null) -> v
 	var next_element: String = comparison.after_bonuses.resonance
 	if old_element != next_element:
 		if old_element != "":
-			parent.add_child(_label("失去 " + str(EquipmentInventory.RULES.elements[old_element].title) + " 共鳴", 8, RED))
+			parent.add_child(_label(tr("UI_ARMORY_RES_LOST") % str(EquipmentInventory.RULES.elements[old_element].title), 8, RED))
 		if next_element != "":
-			parent.add_child(_label("啟動 " + str(EquipmentInventory.RULES.elements[next_element].title) + " 共鳴", 8, GREEN))
+			parent.add_child(_label(tr("UI_ARMORY_RES_GAIN") % str(EquipmentInventory.RULES.elements[next_element].title), 8, GREEN))
 	elif next_element != "":
-		parent.add_child(_label(str(EquipmentInventory.RULES.elements[next_element].title) + " · 共鳴維持", 7, ElementArt.color(next_element)))
+		parent.add_child(_label(tr("UI_ARMORY_RES_KEEP") % str(EquipmentInventory.RULES.elements[next_element].title), 7, ElementArt.color(next_element)))
 	for group: String in SET_NAMES:
 		var old_active := int(previous.get(group, 0)) >= 2
 		var active := int(next.get(group, 0)) >= 2
 		if old_active != active:
-			parent.add_child(_label("%s%s：%s" % ["啟動 " if active else "失去 ", SET_NAMES[group], SET_EFFECTS[group]], 8, GREEN if active else RED))
+			parent.add_child(_label(tr("UI_ARMORY_SET_CHANGE") % [tr("UI_ARMORY_ACTIVATE_PREFIX") if active else tr("UI_ARMORY_LOSE_PREFIX"), _set_name(group), _set_effect(group)], 8, GREEN if active else RED))
 		elif int(next.get(group, 0)) > 0:
-			parent.add_child(_label("%s %d/2 · %s" % [SET_NAMES[group], mini(2, int(next[group])), SET_EFFECTS[group] if active else "再一件啟動"], 7, GOLD if active else MUTED))
+			parent.add_child(_label(tr("UI_ARMORY_SET_PROGRESS") % [_set_name(group), mini(2, int(next[group])), _set_effect(group) if active else tr("UI_ARMORY_SET_NEED_ONE")], 7, GOLD if active else MUTED))
 
 func _ask(action: String, slot: String, currency: String) -> void:
 	var entry := EquipmentInventory.item(selected)
 	var level := int(GameState.equipment.owned.get(selected, 0))
 	var cost := EquipmentInventory.upgrade_cost(entry, level)
-	var text := "%s\n支付 %d %s，取得 Lv.1。" % [entry.name, int(entry.get(currency, 0)), "寶石" if currency == "gems" else "金幣"]
+	var text := tr("UI_ARMORY_ASK_BUY") % [EquipmentInventory.display_name(entry.id), int(entry.get(currency, 0)), _currency_name(currency)]
 	if action == "upgrade":
-		text = "鍛造至 Lv.%d\n支付 %d 金幣%s，必定成功。" % [level + 1, cost.coins, " + %d 星鐵" % cost.shards if int(cost.shards) > 0 else ""]
+		var shard_part := tr("UI_ARMORY_FORGE_SHARD_ADD") % cost.shards if int(cost.shards) > 0 else ""
+		text = tr("UI_ARMORY_ASK_FORGE") % [level + 1, cost.coins, shard_part]
 	elif action == "attune":
-		text = "%s → %s刻印\n免費，保留等級；共用此物品的職業一起改變。" % [entry.name, EquipmentInventory.element_name(slot)]
+		text = tr("UI_ARMORY_ASK_ATTUNE") % [EquipmentInventory.display_name(entry.id), EquipmentInventory.element_name(slot)]
 	if action in ["buy", "upgrade"]:
 		var balance := int(GameState.equipment[currency])
 		var price := int(entry[currency]) if action == "buy" else int(cost.coins)
-		text += "\n%s餘額 %d → %d" % ["寶石" if currency == "gems" else "金幣", balance, maxi(0, balance - price)]
+		text += tr("UI_ARMORY_ASK_BALANCE") % [_currency_name(currency), balance, maxi(0, balance - price)]
 		if action == "upgrade" and int(cost.shards) > 0:
-			text += " · 星鐵 %d → %d" % [int(GameState.equipment.shards), maxi(0, int(GameState.equipment.shards) - int(cost.shards))]
+			text += tr("UI_ARMORY_ASK_SHARD_BAL") % [int(GameState.equipment.shards), maxi(0, int(GameState.equipment.shards) - int(cost.shards))]
 	_confirm = {"action": action, "id": selected, "hero": hero, "slot": slot, "currency": currency, "message": text}
 	_focus_target = "CancelTransaction"
 	_details_refresh()
@@ -928,17 +992,17 @@ func _confirm_transaction() -> void:
 
 func _execute(action: String, slot: String, currency: String, id: String = "", class_id: String = "") -> void:
 	if not commit.is_valid():
-		_message.text = "無法儲存，請稍後再試。"
+		_message.text = tr("UI_ARMORY_SAVE_FAIL")
 		return
 	var before := GameState.equipment.duplicate(true)
 	var result: Dictionary = commit.call(action, selected if id == "" else id, hero if class_id == "" else class_id, slot, currency)
-	_message.text = str(result.message) + (" · 下一關生效" if result.ok else "")
+	_message.text = str(result.message) + (tr("UI_ARMORY_NEXT_STAGE_TAG") if result.ok else "")
 	_receipt = ""
 	if result.ok:
 		var parts: PackedStringArray = []
 		for key: String in ["coins", "gems", "shards"]:
 			if int(before[key]) != int(GameState.equipment[key]):
-				parts.append("%s %d → %d" % [{"coins": "金幣", "gems": "寶石", "shards": "星鐵"}[key], before[key], GameState.equipment[key]])
+				parts.append("%s %d → %d" % [_currency_name(key), before[key], GameState.equipment[key]])
 		_receipt = " · ".join(parts)
 		if not _receipt.is_empty():
 			_message.text += "\n" + _receipt
@@ -963,13 +1027,13 @@ func _help() -> void:
 	_filters.hide()
 	_body_scroll.scroll_vertical = 0
 	_clear(_details)
-	_details.add_child(_label("工坊手札", 14, GOLD))
-	_details.add_child(_label("地・水・火・風\n武器與護甲各有刻印；兩件同屬性啟動共鳴，混搭保留單件效果。寶物維持原本套裝。刻印免費，所有職業共用同一物品的刻印；普通與史詩都能選四種元素。", 9))
-	_details.add_child(_label("元素效果不隨鍛造等級倍增；與原有套裝相加。護盾減傷最多 60%、清波治療最多 8%、必殺治療最多 15%。反擊與蓄勢取當次最強加成，不連乘。", 8))
-	_details.add_child(_label("普通上限 Lv.5 · 史詩上限 Lv.9\n鍛造必定成功。星鐵來自頭目；重複史詩換 8 星鐵。", 9))
-	_details.add_child(_label("頭目每次 20% 掉史詩。連續 4 次未掉，第 5 次必得。物品從當章及較早章池等機率抽取。", 9))
-	_details.add_child(_label("每章首次擊敗頭目得 20 寶石。商場明碼選購，沒有付費抽獎。本版尚未開放真實付款。", 9))
-	_details.add_child(_label("配裝在下一關生效；續玩或重試保留當關檢查點的裝備。未過關的成長與零食會回復到檢查點。", 9))
+	_details.add_child(_label(tr("UI_ARMORY_HELP_TITLE"), 14, GOLD))
+	_details.add_child(_label(tr("UI_ARMORY_HELP_1"), 9))
+	_details.add_child(_label(tr("UI_ARMORY_HELP_2"), 8))
+	_details.add_child(_label(tr("UI_ARMORY_HELP_3"), 9))
+	_details.add_child(_label(tr("UI_ARMORY_HELP_4"), 9))
+	_details.add_child(_label(tr("UI_ARMORY_HELP_5"), 9))
+	_details.add_child(_label(tr("UI_ARMORY_HELP_6"), 9))
 	_sync_navigation.call_deferred()
 
 func show_item(id: String) -> void:

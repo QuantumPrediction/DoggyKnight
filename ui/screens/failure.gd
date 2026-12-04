@@ -4,6 +4,7 @@ extends Control
 signal retry_pressed
 signal title_pressed
 signal revive_pressed
+signal free_revive_pressed
 
 const EndlessRecordFolio := preload("res://ui/screens/endless_record.gd")
 const FieldArt := preload("res://ui/illustrated/campaign_field_art.gd")
@@ -20,6 +21,7 @@ const TIPS_BY_CHAPTER: Dictionary = {
 }
 static var _last_tip := 0
 
+var free_revive_button: Button
 var revive_button: Button
 var revive_hint: Label
 var retry_button: Button
@@ -71,6 +73,10 @@ func _ready() -> void:
 	bottom_pad.custom_minimum_size = Vector2(0, 4)
 	_notes.add_child(bottom_pad)
 	_build_pouch()
+	free_revive_button = _button("FreeReviveButton", &"")
+	free_revive_button.add_theme_font_size_override(&"font_size", 9)
+	free_revive_button.visible = false
+	free_revive_button.pressed.connect(_on_free_revive)
 	revive_button = _button("ReviveButton", &"")
 	revive_button.icon = BestiaryArt.provision(true,1)
 	revive_button.expand_icon = true
@@ -320,29 +326,38 @@ func _apply() -> void:
 	var cost := int(_result.get("revive_cost", 0))
 	var wallet := int(_result.get("snacks", 0))
 	var spent := bool(_result.get("revive_used", false))
-	var scene := &"revive_spent" if spent else (&"revive_available" if can_revive else &"resting")
+	var can_free := bool(_result.get("can_free_revive", false)) and not spent
+	var is_vip := RewardedAdService.is_ad_free(GameState.profile)
+	var show_paid_revive := can_revive and not (can_free and is_vip)
+	var any_revive := can_free or show_paid_revive
+	var scene := &"revive_spent" if spent else (&"revive_available" if any_revive else &"resting")
 	_cover_art.texture = BestiaryArt.subject("recovery", scene)
-	_wallet_icon.texture = BestiaryArt.subject("relics", &"treat_pouch" if can_revive or (wallet >= cost and cost > 0) else (&"biscuit_pair" if wallet > 1 else &"biscuit"))
+	_wallet_icon.texture = BestiaryArt.subject("relics", &"treat_pouch" if any_revive or (wallet >= cost and cost > 0) else (&"biscuit_pair" if wallet > 1 else &"biscuit"))
 	_wallet_icon.modulate = Color("918977") if wallet == 0 else Color.WHITE
-	_wallet_meter.visible = _result.has("snacks") and cost > 0 and not spent and _result.has("revive_used")
+	_wallet_meter.visible = _result.has("snacks") and cost > 0 and not spent and _result.has("revive_used") and not (can_free and is_vip)
 	_wallet_meter.max_value = maxi(1,cost)
 	_wallet_meter.value = clampi(wallet,0,maxi(0,cost))
-	_budget.visible = _result.has("snacks") or can_revive
+	_budget.visible = _result.has("snacks") or any_revive
 	_pouch.visible = _result.has("snacks")
 	_pouch.text = tr("UI_RECOVERY_POUCH") % wallet
 	revive_hint.text = ""
-	if can_revive:
+	if can_free and is_vip:
+		revive_hint.text = tr("UI_REVIVE_FREE_HINT")
+	elif show_paid_revive:
 		revive_hint.text = tr("UI_RECOVERY_AFTER") % (wallet - cost) if _pouch.visible else tr("UI_REVIVE_HINT")
 	elif bool(_result.get("revive_used", false)):
 		revive_hint.text = tr("UI_RECOVERY_USED_ENDLESS" if endless else "UI_RECOVERY_USED_STORY")
 	elif _result.has("revive_used") and _pouch.visible and wallet < cost:
 		revive_hint.text = tr("UI_RECOVERY_SHORT") % [cost, cost - wallet]
 	revive_hint.visible = not revive_hint.text.is_empty()
-	revive_button.visible = can_revive
+	free_revive_button.visible = can_free
+	free_revive_button.disabled = false
+	free_revive_button.text = tr("UI_REVIVE_FREE_VIP") if is_vip else tr("UI_REVIVE_AD")
+	revive_button.visible = show_paid_revive
 	revive_button.disabled = false
 	revive_button.text = tr("UI_REVIVE") % cost
 	revive_button.accessibility_description = "%s %s" % [_pouch.text, revive_hint.text] if _pouch.visible else revive_hint.text
-	retry_button.theme_type_variation = &"ButtonAlt" if can_revive else &""
+	retry_button.theme_type_variation = &"ButtonAlt" if any_revive else &""
 	retry_button.remove_theme_font_size_override(&"font_size")
 	retry_button.text = tr("UI_RECOVERY_RETRY_TRIAL" if endless else "UI_RECOVERY_RETRY_ROOM")
 	if not endless and _pouch.visible and _result.has("retry_snacks") and int(_result.retry_snacks) != wallet:
@@ -353,17 +368,27 @@ func _apply() -> void:
 		while points > 7 and font.get_string_size(retry_button.text, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x > available:
 			points -= 1
 		retry_button.add_theme_font_size_override(&"font_size", points)
-	_tip.visible = not can_revive
+	_tip.visible = not any_revive
 	_confirm = null
 	_scroll.scroll_vertical = 0
 	_layout()
 	_layout.call_deferred()
 
 
+func _on_free_revive() -> void:
+	if not free_revive_button.visible or free_revive_button.disabled:
+		return
+	free_revive_button.disabled = true
+	revive_button.disabled = true
+	UiKit.play_sfx(&"revive")
+	free_revive_pressed.emit()
+
+
 func _on_revive() -> void:
 	if not revive_button.visible or revive_button.disabled:
 		return
 	revive_button.disabled = true
+	free_revive_button.disabled = true
 	UiKit.play_sfx(&"revive")
 	revive_pressed.emit()
 
@@ -387,6 +412,8 @@ func _input(event: InputEvent) -> void:
 			var order: Array[Button] = [retry_button, title_button]
 			if revive_button.visible and not revive_button.disabled:
 				order.push_front(revive_button)
+			if free_revive_button.visible and not free_revive_button.disabled:
+				order.push_front(free_revive_button)
 			var index := order.find(view.gui_get_focus_owner())
 			order[posmod(index + (1 if down else -1), order.size())].grab_focus(true)
 			_confirm = null

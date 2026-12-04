@@ -112,7 +112,7 @@ func _run() -> void:
 		"tricks": [],
 		"stars": 2,
 		"star_goals": [
-			{"key": "UI_STAR_CLEAR", "met": true},
+			{"key": "STAR_CLEAR", "met": true},
 			{"key": "UI_STAR_TIME", "met": false, "value": 55, "text": "55 秒內過關"},
 			{"key": "UI_STAR_DAMAGE", "met": true, "value": 30, "text": "受傷不超過 30"},
 		],
@@ -267,6 +267,75 @@ func _run() -> void:
 	await get_tree().process_frame
 	if FileAccess.file_exists(abs_ret):
 		DirAccess.remove_absolute(abs_ret)
+
+	# 16. Sprint 5 + PR #58: Illuminated Trick Choice (painted trick cards & evolution icons)
+	var trick_menu := preload("res://ui/trick_choice/trick_choice.tscn").instantiate() as TrickChoiceMenu
+	add_child(trick_menu)
+	trick_menu.show_options([
+		TrickDeck.load_trick(&"meteor_pounce"),
+		TrickDeck.load_trick(&"tornado_tail"),
+		TrickDeck.load_trick(&"heavy_bark"),
+	])
+	await get_tree().create_timer(0.1).timeout
+	await _snap("trick_choice_bestiary_360x640.png")
+	trick_menu.queue_free()
+	await get_tree().process_frame
+
+	# 17. Sprint 5 + PR #57/#58: Ad-Free VIP Free Revive (Failure) & 2x Victory Coins (Results)
+	var vip_profile := GameState.profile.duplicate(true)
+	vip_profile.store.ad_free = true
+	vip_profile.store.verified = true
+	GameState.profile = vip_profile
+
+	var fail_vip := preload("res://ui/screens/failure.tscn").instantiate() as Control
+	add_child(fail_vip)
+	fail_vip.call("setup", {
+		"level_id": &"1-4",
+		"level_name": "LEVEL_1_4",
+		"chapter": 1,
+		"time_sec": 48.0,
+		"kills": 12,
+		"waves_cleared": 2,
+		"waves_total": 3,
+		"snacks": 0,
+		"revive_cost": 15,
+		"revive_used": false,
+		"can_revive": false,
+		"can_free_revive": true,
+	})
+	await _snap("failure_vip_revive_360x640.png")
+	fail_vip.queue_free()
+	await get_tree().process_frame
+
+	var res_vip := preload("res://ui/screens/results.tscn").instantiate() as Control
+	add_child(res_vip)
+	res_vip.call("setup", {
+		"level_id": &"1-5",
+		"level_name": "LEVEL_1_5",
+		"chapter": 1,
+		"victory": true,
+		"time_sec": 44.2,
+		"kills": 24,
+		"hero_level": 4,
+		"snacks": 68,
+		"snacks_earned": 22,
+		"snack_bonus": 10,
+		"equipment_reward": {"coins": 80, "shards": 2, "gems": 0},
+		"tricks": [&"heavy_bark", &"dash_cd"],
+		"stars": 3,
+		"star_goals": [
+			{"key": "STAR_CLEAR", "met": true},
+			{"key": "UI_STAR_TIME", "met": true, "value": 60, "text": "60 秒內過關"},
+			{"key": "UI_STAR_DAMAGE", "met": true, "value": 25, "text": "受傷不超過 25"},
+		],
+		"level_index": 4,
+		"level_count": 6,
+		"is_final": false,
+	})
+	await get_tree().create_timer(0.1).timeout
+	await _snap("results_vip_double_360x640.png")
+	res_vip.queue_free()
+	await get_tree().process_frame
 
 	store.delete()
 	SaveStore.new(CommerceMockSaveStore.ACCOUNT_PATH).delete()

@@ -31,6 +31,8 @@ const STAR_DELAY: float = 0.35
 const COUNT_TIME: float = 0.6
 
 var reward_receipt: FieldRewardReceipt
+var double_victory_action: Callable
+var double_coins_button: Button
 var continue_button: Button
 var title_label: Label
 var level_label: Label
@@ -61,6 +63,7 @@ var _goldie: Control
 var _anim_tween: Tween
 var _star_tween: Tween
 var _shown_stars: int = 0
+var _double_claimed: bool = false
 
 
 func _ready() -> void:
@@ -158,6 +161,15 @@ func _ready() -> void:
 
 	footer_label = UiKit.wrapped_label("", 0, &"", HORIZONTAL_ALIGNMENT_CENTER)
 	box.add_child(footer_label)
+
+	double_coins_button = UiKit.button("", &"ButtonAlt", Vector2(0, 22))
+	double_coins_button.name = "DoubleCoinsButton"
+	double_coins_button.add_theme_font_size_override(&"font_size", 8)
+	double_coins_button.clip_text = true
+	double_coins_button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	double_coins_button.visible = false
+	double_coins_button.pressed.connect(_on_double_coins_pressed)
+	page.add_child(double_coins_button)
 
 	continue_button = UiKit.button(tr("UI_NEXT"))
 	continue_button.name = "ContinueButton"
@@ -334,9 +346,58 @@ func _apply() -> void:
 		progress_label.text = tr("UI_CHAPTER_PROGRESS_N") % [chapter_short(chapter_of(_result)), mini(idx + 1, total), total]
 	if _result.get("victory", false):
 		continue_button.grab_focus(true)
+	_double_claimed = false
+	_refresh_double_coins()
 	_present_journey()
 	_layout()
 	_start_show.call_deferred()
+
+
+func _victory_coins() -> int:
+	var eq: Dictionary = _result.get("equipment_reward", {})
+	return maxi(0, int(eq.get("coins", 0)))
+
+
+func _refresh_double_coins() -> void:
+	if double_coins_button == null:
+		return
+	var base_coins := _victory_coins()
+	var eligible: bool = bool(_result.get("victory", false)) and base_coins > 0 and not bool(_result.get("save_pending", false))
+	if _double_claimed:
+		double_coins_button.visible = true
+		double_coins_button.disabled = true
+		return
+	var offered: bool = eligible and RewardedAdService.can_offer(GameState.profile, RewardedAdService.PLACEMENT_DOUBLE_VICTORY)
+	double_coins_button.visible = offered
+	double_coins_button.disabled = not offered
+	if offered:
+		var rem := RewardedAdService.remaining_today(RewardedAdService.PLACEMENT_DOUBLE_VICTORY)
+		var key := "UI_RESULTS_DOUBLE_COINS_VIP" if RewardedAdService.is_ad_free(GameState.profile) else "UI_RESULTS_DOUBLE_COINS_AD"
+		double_coins_button.text = tr(key) % [base_coins, rem]
+
+
+func _on_double_coins_pressed() -> void:
+	if _double_claimed or not double_coins_button.visible or double_coins_button.disabled:
+		return
+	var base_coins := _victory_coins()
+	if base_coins <= 0:
+		return
+	double_coins_button.disabled = true
+	var res: Dictionary
+	if double_victory_action.is_valid():
+		res = double_victory_action.call(base_coins)
+	else:
+		var snap := {"profile": GameState.profile, "equipment": GameState.equipment}
+		res = RewardedAdService.claim_double_victory(snap, base_coins, PlatformAds.ENABLED, false)
+	if bool(res.get("ok", false)):
+		_double_claimed = true
+		UiKit.play_sfx(&"pickup")
+		double_coins_button.text = tr("UI_RESULTS_DOUBLE_COINS_CLAIMED") % int(res.get("coins", base_coins))
+	elif str(res.get("reason", "")) == "wallet_full":
+		double_coins_button.text = tr("UI_RESULTS_DOUBLE_COINS_FULL")
+	else:
+		double_coins_button.disabled = false
+	_layout()
 
 
 ## Resolve the actual campaign sequence. Untagged and legacy results retain the generic action.
@@ -555,6 +616,8 @@ func _layout() -> void:
 	# Keep both actions on screen, even when long trick lists and equipment drops need scrolling.
 	var border := _panel.get_theme_stylebox(&"panel").get_minimum_size().y
 	var reserved := ceilf(_ribbon.size.y * 0.5) + border + _actions.get_combined_minimum_size().y + 6.0
+	if double_coins_button != null and double_coins_button.visible:
+		reserved += double_coins_button.get_combined_minimum_size().y + 2.0
 	if _itinerary.visible:
 		reserved += _itinerary.get_combined_minimum_size().y + 2.0
 	var report_height := minf(_report.get_combined_minimum_size().y, maxf(1, safe.size.y - reserved))

@@ -993,6 +993,8 @@ func _on_level_finished(victory: bool) -> void:
 				return
 		_set_state(State.RESULTS)
 		_screen = _add_ui(FlowParts.RESULTS, _screen_layer)
+		if _screen != null and "double_victory_action" in _screen:
+			_screen.set(&"double_victory_action", _claim_double_victory)
 		FlowParts.call_if_present(_screen, &"setup", [_last_result.duplicate(true)])
 		FlowParts.connect_if_present(_screen, &"continue_pressed", _on_results_continue)
 		FlowParts.connect_if_present(_screen, &"rest_pressed", _on_results_rest)
@@ -1003,6 +1005,7 @@ func _on_level_finished(victory: bool) -> void:
 		_screen = _add_ui(FlowParts.FAILURE, _screen_layer)
 		var recovery := _last_result.duplicate(true)
 		recovery["revive_used"] = _revive_used
+		recovery["can_free_revive"] = _can_free_revive()
 		if not is_endless() and not _checkpoint.is_empty():
 			recovery["retry_snacks"] = int(_checkpoint.snacks)
 		if _session != null and _session.spawner != null and not is_endless():
@@ -1013,6 +1016,8 @@ func _on_level_finished(victory: bool) -> void:
 		FlowParts.connect_if_present(_screen, &"title_pressed", _on_failure_title)
 		if _screen != null and _screen.has_signal(&"revive_pressed"):
 			_screen.connect(&"revive_pressed", _on_failure_revive)
+		if _screen != null and _screen.has_signal(&"free_revive_pressed"):
+			_screen.connect(&"free_revive_pressed", _on_failure_free_revive)
 
 
 
@@ -1128,12 +1133,20 @@ func _build_endless_result() -> Dictionary:
 	}
 
 
-## 能不能復活:這一關還沒復活過、金毛正睡著、零食夠、主角有 revive()。
-func _can_revive(cost: int) -> bool:
-	if _revive_used or _session == null or not _session.is_downed() or GameState.snacks < cost:
+func _can_revive_session() -> bool:
+	if _revive_used or _session == null or not _session.is_downed():
 		return false
 	var player := _session.get_player()
 	return player != null and player.has_method(&"revive")
+
+
+## 能不能復活:這一關還沒復活過、金毛正睡著、零食夠、主角有 revive()。
+func _can_revive(cost: int) -> bool:
+	return _can_revive_session() and GameState.snacks >= cost
+
+
+func _can_free_revive() -> bool:
+	return _can_revive_session() and RewardedAdService.can_offer_revive(GameState.profile, _revive_used)
 
 
 ## 營地(D 線合約):營地顯示期間 GameState.level_index = 剛打完那一關的索引(1-2 之後 = 1)。
@@ -1577,6 +1590,17 @@ func _on_failure_revive() -> void:
 	var cost := int(_last_result.get("revive_cost", 0))
 	if not _can_revive(cost) or not rewards.spend(cost):
 		return
+	_perform_revive()
+
+
+## 失敗畫面的 free_revive_pressed:免廣告特權／激勵免費復活，不扣零食。
+func _on_failure_free_revive() -> void:
+	if state != State.FAILURE or _session == null or not _can_free_revive():
+		return
+	_perform_revive()
+
+
+func _perform_revive() -> void:
 	_revive_used = true
 	if is_endless() and not GameState.profile.endless_checkpoint.is_empty():
 		GameState.profile.endless_checkpoint.downed = false
@@ -1593,6 +1617,17 @@ func _on_failure_revive() -> void:
 	FlowParts.call_if_present(_hud, &"resume_after_revive")
 	_music(&"play", [BOSS_MUSIC if _endless_boss_music else _level_track(_current_level())])
 	save_now()
+
+
+## 結算畫面的 2× 勝利金幣（免廣告特權直領／激勵廣告，每日上限 3 次，原子存檔）。
+func _claim_double_victory(base_coins: int) -> Dictionary:
+	if state != State.RESULTS or base_coins <= 0:
+		return {"ok": false, "reason": "invalid_state"}
+	var result := SaveService.new(save_store).commit(_save_snapshot(), func(candidate: Dictionary) -> Dictionary:
+		return RewardedAdService.claim_double_victory(candidate, base_coins, PlatformAds.ENABLED, false))
+	if result.get("ok", false):
+		_adopt_purchase_save(result.saved)
+	return result
 
 
 ## 目前這一關的資料(無盡試煉是產生出來的那一關)。

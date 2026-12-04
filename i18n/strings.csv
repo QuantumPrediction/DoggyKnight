@@ -127,10 +127,10 @@ UI_TUTORIAL_ATTACK,放手!金毛會自動揮劍,
 UI_TUTORIAL_DONE,做得好!,
 UI_SLEEPING,呼嚕…呼嚕…,
 UI_TAP_ANYWHERE,點一下繼續,
-STAR_CLEAR,過關,
-STAR_TIME,%d 秒內過關,
-STAR_DAMAGE,失去的活力不超過 %d,
-STAR_NO_DAMAGE,完全沒被打中,
+STAR_CLEAR,過關,Stage Clear
+STAR_TIME,%d 秒內過關,Clear within %ds
+STAR_DAMAGE,失去的活力不超過 %d,Take <= %d damage
+STAR_NO_DAMAGE,完全沒被打中,No damage taken
 COMPANION_BULLDOG_WOOF,汪!,
 UI_SKIP,略過,
 UI_DIFFICULTY,選擇難度,
@@ -530,10 +530,10 @@ UI_SHIELD_ECHO_OFF,"借盾試箭（可選）
 UI_SHIELD_ECHO_ON,"已借盾影　選路線出發
 面向弓手，見箭線就按護陣",
 UI_SHIELD_ECHO_COUNTER_HINT,擋下後靠近敵人，再停步反擊,
-UI_CAMPAIGN_DEPART,前往%s,
-UI_CAMPAIGN_EPILOGUE,翻開終幕,
-UI_CAMPAIGN_HOMECOMING,圓桌為你留了位子,
-UI_CAMPAIGN_REST,回標題,
+UI_CAMPAIGN_DEPART,前往%s,To %s
+UI_CAMPAIGN_EPILOGUE,翻開終幕,Open Epilogue
+UI_CAMPAIGN_HOMECOMING,圓桌為你留了位子,A seat awaits at the Round Table
+UI_CAMPAIGN_REST,回標題,Title
 TRICK_ARC_RUNE_NAME,連雷符,
 TRICK_ARC_RUNE_DESC,每三擊向近敵跳雷,
 TRICK_STARFALL_NAME,彗星印,
@@ -610,32 +610,32 @@ UI_FIELD_RANK,等級 %d → %d / %d,
 UI_FIELD_VIGOR_AFTER,選後活力 %d/%d,
 UI_FIELD_VIGOR_FULL,活力已滿 %d/%d,
 UI_FIELD_EVENT_WALLET,目前活力 %d/%d　零食 %d,
-UI_LEDGER_REWARDS,過關所得,
-UI_LEDGER_SNACKS,零食 +%d,
-UI_LEDGER_BALANCE,袋中零食 %d,
-UI_LEDGER_BREAKDOWN,途中 %d ＋ 過關 %d,
-UI_LEDGER_COINS,金幣,
-UI_LEDGER_GEMS,寶石,
-UI_LEDGER_SHARDS,星鐵,
-UI_LEDGER_NEW_RELIC,新收藏,
-UI_LEDGER_DUPLICATE,重複收藏・已換星鐵,
-UI_LEDGER_DUPLICATE_FULL,重複收藏・星鐵已滿,
-UI_LEDGER_FULL,金幣已滿,
-UI_LEDGER_ENTER_CAMP,進入營地,
-UI_LEDGER_GO_ROOM,前往 %s,
-UI_LEDGER_TIME_OVER,慢 %.1f 秒,
-UI_LEDGER_DAMAGE_OVER,超出 %d 點,
-UI_LEDGER_DAMAGE_LIMIT,失去活力 %d / %d,
-UI_RECOVERY_WAVES,已清 %d / %d 波,
-UI_RECOVERY_POUCH,手上零食 %d,
-UI_RECOVERY_AFTER,原地醒來 · 還剩 %d 份,
-UI_RECOVERY_SHORT,要 %d 份復活 · 還差 %d 份,
-UI_RECOVERY_USED_STORY,本關已用過復活,
-UI_RECOVERY_USED_ENDLESS,本輪已用過復活,
-UI_RECOVERY_RETRY_ROOM,重回本關起點,
-UI_RECOVERY_RETRY_TRIAL,從第一波再戰,
-UI_RECOVERY_ULT_TIP,連擊能更快集滿忠誠，使出%s。,
-UI_RECOVERY_RETRY_WALLET,重試本關 · 零食 %d,
+UI_LEDGER_REWARDS,過關所得,Stage Rewards
+UI_LEDGER_SNACKS,零食 +%d,Snacks +%d
+UI_LEDGER_BALANCE,袋中零食 %d,Pouch %d
+UI_LEDGER_BREAKDOWN,途中 %d ＋ 過關 %d,Loot %d + Clear %d
+UI_LEDGER_COINS,金幣,Coins
+UI_LEDGER_GEMS,寶石,Gems
+UI_LEDGER_SHARDS,星鐵,Star Iron
+UI_LEDGER_NEW_RELIC,新收藏,New Relic
+UI_LEDGER_DUPLICATE,重複收藏・已換星鐵,Duplicate · Converted to Star Iron
+UI_LEDGER_DUPLICATE_FULL,重複收藏・星鐵已滿,Duplicate · Star Iron Full
+UI_LEDGER_FULL,金幣已滿,Coins Full
+UI_LEDGER_ENTER_CAMP,進入營地,Enter Camp
+UI_LEDGER_GO_ROOM,前往 %s,To %s
+UI_LEDGER_TIME_OVER,慢 %.1f 秒,+%.1fs over
+UI_LEDGER_DAMAGE_OVER,超出 %d 點,+%d over
+UI_LEDGER_DAMAGE_LIMIT,失去活力 %d / %d,Vigor Lost %d / %d
+UI_RECOVERY_WAVES,已清 %d / %d 波,Cleared %d / %d Waves
+UI_RECOVERY_POUCH,手上零食 %d,Snacks in Pouch: %d
+UI_RECOVERY_AFTER,原地醒來 · 還剩 %d 份,Wake right here · %d left
+UI_RECOVERY_SHORT,要 %d 份復活 · 還差 %d 份,Needs %d to revive · %d short
+UI_RECOVERY_USED_STORY,本關已用過復活,Revive already used this stage
+UI_RECOVERY_USED_ENDLESS,本輪已用過復活,Revive already used this run
+UI_RECOVERY_RETRY_ROOM,重回本關起點,Retry Stage
+UI_RECOVERY_RETRY_TRIAL,從第一波再戰,Restart from Wave 1
+UI_RECOVERY_ULT_TIP,連擊能更快集滿忠誠，使出%s。,Combos fill Loyalty faster to unleash %s.
+UI_RECOVERY_RETRY_WALLET,重試本關 · 零食 %d,Retry Stage · %d Snacks
 UI_DESK_CONTROL_KEYS,"WASD 或方向鍵移動 · 停步出招
 空白鍵必殺 · Esc 返回",
 UI_DESK_CONTROL_TOUCH,拖曳移動 · 放手出招,
@@ -916,3 +916,166 @@ UI_RETENTION_ALL_DONE,七日見面禮已全數領完！,All 7 Welcome Gifts clai
 UI_RETENTION_CARNIVAL_CLAIMED,第 %d 天簽到完成：%s,Day %d claimed: %s
 UI_RETENTION_REWARD_HERO_SHARDS,%d 角色碎片,%d Hero Shards
 UI_RETENTION_READY_BADGE,有禮可領,Gift Ready
+UI_REVIVE_FREE_VIP,免廣告免費復活,Free Revive (Ad-Free)
+UI_REVIVE_AD,看廣告免費復活,Watch Ad to Revive
+UI_REVIVE_FREE_HINT,免廣告特權 · 原地免費醒來（不扣零食）,Ad-Free Perk · Instant revive (0 snacks)
+UI_RESULTS_DOUBLE_COINS_VIP,免廣告雙倍 +%d 金幣（剩 %d 次）,Ad-Free 2x +%d Coins (%d left)
+UI_RESULTS_DOUBLE_COINS_AD,看廣告雙倍 +%d 金幣（剩 %d 次）,Watch Ad 2x +%d Coins (%d left)
+UI_RESULTS_DOUBLE_COINS_CLAIMED,已領取雙倍獎勵：金幣 +%d,2x Bonus Claimed: +%d Coins
+UI_RESULTS_DOUBLE_COINS_FULL,金幣已達上限,Coins Wallet Full
+UI_ARMORY_COINS,金幣,Coins
+UI_ARMORY_GEMS,寶石,Gems
+UI_ARMORY_SHARDS,星鐵,Iron
+UI_ARMORY_TAB_OWNED,配裝,Loadout
+UI_ARMORY_TAB_COMMON,普通商店,Common
+UI_ARMORY_TAB_EPIC,史詩商場,Epic
+UI_ARMORY_FILTER_ALL,全部,All
+UI_ARMORY_FILTER_WEAPON,武器,Weapon
+UI_ARMORY_FILTER_ARMOR,護甲,Armor
+UI_ARMORY_FILTER_TREASURE,寶物,Relic
+UI_ARMORY_SLOT_WEAPON,武器,Weapon
+UI_ARMORY_SLOT_ARMOR,護甲,Armor
+UI_ARMORY_SLOT_TREASURE_A,寶物一,Relic I
+UI_ARMORY_SLOT_TREASURE_B,寶物二,Relic II
+UI_ARMORY_SET_GUARDIAN,守誓,Oathguard
+UI_ARMORY_SET_RANGER,林行,Woodstrider
+UI_ARMORY_SET_SCHOLAR,星學,Stargazer
+UI_ARMORY_SET_FX_GUARDIAN,活力 +8%,Vigor +8%
+UI_ARMORY_SET_FX_RANGER,移速 +6%,Speed +6%
+UI_ARMORY_SET_FX_SCHOLAR,經驗 +8%,EXP +8%
+UI_ARMORY_STAT_ATTACK_DAMAGE,攻擊,ATK
+UI_ARMORY_STAT_ATTACK_RANGE,攻擊範圍,Range
+UI_ARMORY_STAT_ATTACK_INTERVAL,攻擊間隔,Interval
+UI_ARMORY_STAT_MAX_VIGOR,活力,Vigor
+UI_ARMORY_STAT_MOVE_SPEED,移速,Speed
+UI_ARMORY_STAT_DAMAGE_TAKEN_MULT,承傷倍率,Dmg Taken
+UI_ARMORY_STAT_PICKUP_RADIUS,拾取,Pickup
+UI_ARMORY_STAT_EXP_MULT,經驗倍率,EXP Rate
+UI_ARMORY_QUALITY_COMMON,普通,Common 
+UI_ARMORY_QUALITY_EPIC,史詩,Epic 
+UI_ARMORY_FOOTER_NOTE,裝備與鍛造會在下一關生效。,Loadouts & upgrades apply next stage.
+UI_ARMORY_RULES,規則,Rules
+UI_ARMORY_BACK,返回,Back
+UI_ARMORY_SHELF_COUNT,%s · %d 件%s,%s · %d Items%s
+UI_ARMORY_EQUIPPED_FIRST, · 已裝備優先, · Equipped First
+UI_ARMORY_EMPTY_OWNED,這一格尚無收藏。,No gear owned in this slot yet.
+UI_ARMORY_EMPTY_SHELF,這個貨架沒有此類裝備。,No items on this shelf.
+UI_ARMORY_GO_TREASURE,前往寶物貨架,Browse Relics
+UI_ARMORY_BROWSE_COMMON,瀏覽普通裝備,Browse Common
+UI_ARMORY_SHOW_ALL,顯示全部,Show All
+UI_ARMORY_PRICE_EPIC,%d 金幣 或 %d 寶石,%d Coins or %d Gems
+UI_ARMORY_PRICE_COINS,%d 金幣,%d Coins
+UI_ARMORY_CHAPTER_OPEN,第 %d 章開放,Opens Ch. %d
+UI_ARMORY_UNOWNED,尚未收藏,Not Owned
+UI_ARMORY_MAXED,鍛造已達上限,Max Forged
+UI_ARMORY_NEED_BOTH,缺金幣及星鐵,Need Coins & Iron
+UI_ARMORY_NEED_COINS,鍛造缺金幣,Need Coins
+UI_ARMORY_NEED_SHARDS,鍛造缺星鐵,Need Star Iron
+UI_ARMORY_CAN_FORGE,可鍛造,Can Forge
+UI_ARMORY_EQUIPPED,已裝備,Equipped
+UI_ARMORY_OWNED,已收藏,Owned
+UI_ARMORY_VIEW_ITEM,%s · 查看裝備,%s · Inspect Gear
+UI_ARMORY_MAX_LV,%s%s · 最高 Lv.%d,%s%s · Lv.%d
+UI_ARMORY_CURRENT_LOADOUT,%s · 目前配裝,%s · Current Loadout
+UI_ARMORY_ATK_VIGOR,攻擊 %d  ·  活力 %d,ATK %d · Vigor %d
+UI_ARMORY_ATK_INTERVAL,攻擊間隔 %.3f 秒,Interval %.3fs
+UI_ARMORY_SLOT_EMPTY,%s · 尚未裝備,%s · Empty
+UI_ARMORY_WORN_LV,身上 · Lv.%d,Worn · Lv.%d
+UI_ARMORY_WORN_BASE,身上 · 初始配裝,Worn · Starter
+UI_ARMORY_TRY_OWNED,持有 Lv.%d,Owned Lv.%d
+UI_ARMORY_TRY_BUY,買入 Lv.1,Buy Lv.1
+UI_ARMORY_TRY_NEXT,下一鍛 Lv.%d,Next Lv.%d
+UI_ARMORY_TRY_MAX,滿鍛 Lv.%d,Max Lv.%d
+UI_ARMORY_TRY_PREFIX,試穿,Try 
+UI_ARMORY_PREVIEW_LV,試穿 · Lv.%d,Preview · Lv.%d
+UI_ARMORY_PREVIEW_EFFECT,試穿本件 · %s,Preview · %s
+UI_ARMORY_COMPARE_SLOT,比較%s,Compare %s
+UI_ARMORY_FORGE_STEP,鍛造 Lv.%d → %d,Forge Lv.%d → %d
+UI_ARMORY_SWAP_COMPARE,換入%s · 與目前配裝比較,Equip in %s · Compare Loadout
+UI_ARMORY_AFTER_FORGE_SLOT,鍛造後（假設裝在此欄）,After Forge (if equipped here)
+UI_ARMORY_NEXT_LV,下一級：%s,Next Lv: %s
+UI_ARMORY_PREVIEW_DISCLAIMER,出發屬性含永久訓練及套裝；不含當局把戲、暴擊及觸發加成。數值沿用實際取整規則。,"Base stats include training & sets; excludes in-run tricks, crits & procs."
+UI_ARMORY_CONFIRM,確認,Confirm
+UI_ARMORY_CANCEL,取消,Cancel
+UI_ARMORY_GET_LV1, · 取得 Lv.1, · Get Lv.1
+UI_ARMORY_FORGE_BTN,鍛造  %d 金幣%s,Forge %d Coins%s
+UI_ARMORY_FORGE_SHARD_ADD, + %d 星鐵, + %d Iron
+UI_ARMORY_FORGE_SHORT,還差 %d 金幣 / %d 星鐵,Need %d Coins / %d Iron
+UI_ARMORY_FORGE_DONE,鍛造已完成 · 最高 Lv.%d,Fully Forged · Max Lv.%d
+UI_ARMORY_UNEQUIP_SLOT,卸下%s,Unequip %s
+UI_ARMORY_EQUIP_SLOT,裝備至%s,Equip %s
+UI_ARMORY_ELEMENT_FREE,元素刻印 · 免費改配,Element Rune · Free
+UI_ARMORY_NOTE_COINS_SHORT,金幣還差 %d,Need %d more Coins
+UI_ARMORY_NOTE_BUY_COINS,使用金幣購買,Buy with Coins
+UI_ARMORY_NOTE_BOTH_SHORT,還差 %d 金幣或 %d 寶石,Need %d Coins or %d Gems
+UI_ARMORY_NOTE_BUY_EITHER,可選金幣或寶石購買,Buy with Coins or Gems
+UI_ARMORY_NOTE_BUY_GEMS,可用寶石購買,Buy with Gems
+UI_ARMORY_NOTE_CAN_COINS,可用金幣購買,Available for Coins
+UI_ARMORY_RUNE_LABEL,%s刻印,%s Rune
+UI_ARMORY_WEAPON_ARMOR_RUNE,武器：%s  ＋  護甲：%s,Weapon: %s + Armor: %s
+UI_ARMORY_RESONANCE_NONE,共鳴未啟動 · 兩件同屬性即可啟動,Resonance inactive · Match 2 elements
+UI_ARMORY_RESONANCE_ACTIVE,%s · 共鳴 2/2,%s · Resonance 2/2
+UI_ARMORY_SHARED_USERS,刻印跟隨物品；目前使用：%s。,Rune follows item; equipped by: %s.
+UI_ARMORY_SHARED_ALL,刻印跟隨物品；共用此物品的職業會一起改變。,Rune follows item across shared classes.
+UI_ARMORY_ELEM_TITLE,%s · 元素刻印,%s · Element Rune
+UI_ARMORY_ELEM_DESC,武器＋護甲同屬性，啟動一種共鳴。寶物不計入這兩件。,Match Weapon + Armor element for Resonance. Relics excluded.
+UI_ARMORY_TWO_PIECE_RES,%s · 兩件共鳴,%s · 2-Piece Resonance
+UI_ARMORY_ELEM_COMPARE_EQ,刻印後與目前比較,Compare after attuning
+UI_ARMORY_ELEM_COMPARE_HYP,假設裝備此物品後，改刻印的差異,Projected change if equipped
+UI_ARMORY_ELEM_RULES,免費、必定成功，保留等級。當關配裝保留到過關；新刻印在下一關生效。,"Free, 100% success, keeps level. Takes effect next stage."
+UI_ARMORY_CONFIRM_ATTUNE,確認刻印,Confirm Rune
+UI_ARMORY_ALREADY_ATTUNED,已是%s刻印,Already %s
+UI_ARMORY_ATTUNE_FREE,刻印為%s · 免費,Attune %s · Free
+UI_ARMORY_SECONDS_FMT,%.3f 秒,%.3fs
+UI_ARMORY_SAME_STATS,基礎屬性相同,Base stats unchanged
+UI_ARMORY_RES_LOST,失去 %s 共鳴,Lose %s Resonance
+UI_ARMORY_RES_GAIN,啟動 %s 共鳴,Activate %s Resonance
+UI_ARMORY_RES_KEEP,%s · 共鳴維持,%s · Resonance Kept
+UI_ARMORY_SET_CHANGE,%s%s：%s,%s%s: %s
+UI_ARMORY_ACTIVATE_PREFIX,啟動 ,Activate 
+UI_ARMORY_LOSE_PREFIX,失去 ,Lose 
+UI_ARMORY_SET_PROGRESS,%s %d/2 · %s,%s %d/2 · %s
+UI_ARMORY_SET_NEED_ONE,再一件啟動,1 more to activate
+UI_ARMORY_ASK_BUY,"%s
+支付 %d %s，取得 Lv.1。","%s
+Pay %d %s for Lv.1."
+UI_ARMORY_ASK_FORGE,"鍛造至 Lv.%d
+支付 %d 金幣%s，必定成功。","Forge to Lv.%d
+Pay %d Coins%s (100%% success)."
+UI_ARMORY_ASK_ATTUNE,"%s → %s刻印
+免費，保留等級；共用此物品的職業一起改變。","%s → %s Rune
+Free, keeps level; updates shared classes."
+UI_ARMORY_ASK_BALANCE,"
+%s餘額 %d → %d","
+%s Balance %d → %d"
+UI_ARMORY_ASK_SHARD_BAL, · 星鐵 %d → %d, · Iron %d → %d
+UI_ARMORY_SAVE_FAIL,無法儲存，請稍後再試。,Save failed. Please try again.
+UI_ARMORY_NEXT_STAGE_TAG, · 下一關生效, · Applies next stage
+UI_ARMORY_HELP_TITLE,工坊手札,Armory Guide
+UI_ARMORY_HELP_1,"地・水・火・風
+武器與護甲各有刻印；兩件同屬性啟動共鳴，混搭保留單件效果。寶物維持原本套裝。刻印免費，所有職業共用同一物品的刻印；普通與史詩都能選四種元素。","Earth · Water · Fire · Wind
+Weapons & Armor hold element runes; matching both activates Resonance. Relics keep set bonuses. Runes are free and shared across classes."
+UI_ARMORY_HELP_2,元素效果不隨鍛造等級倍增；與原有套裝相加。護盾減傷最多 60%、清波治療最多 8%、必殺治療最多 15%。反擊與蓄勢取當次最強加成，不連乘。,"Element effects stack additively with sets. Caps: Shield DR 60%, Wave Heal 8%, Ultimate Heal 15%."
+UI_ARMORY_HELP_3,"普通上限 Lv.5 · 史詩上限 Lv.9
+鍛造必定成功。星鐵來自頭目；重複史詩換 8 星鐵。","Common max Lv.5 · Epic max Lv.9
+Forging never fails. Earn Star Iron from bosses; duplicate Epics convert to 8 Star Iron."
+UI_ARMORY_HELP_4,頭目每次 20% 掉史詩。連續 4 次未掉，第 5 次必得。物品從當章及較早章池等機率抽取。,Bosses have a 20% Epic drop chance with a 5-kill pity guarantee from unlocked chapter pools.
+UI_ARMORY_HELP_5,每章首次擊敗頭目得 20 寶石。商場明碼選購，沒有付費抽獎。本版尚未開放真實付款。,First boss clear per chapter grants 20 Gems. Direct-price armory with no paid gacha. Real payments are disabled in this build.
+UI_ARMORY_HELP_6,配裝在下一關生效；續玩或重試保留當關檢查點的裝備。未過關的成長與零食會回復到檢查點。,Loadout changes apply next stage; retries keep stage checkpoint gear and restore unspent snacks.
+EQUIP_REWARD_COINS,金幣 +%d,Coins +%d
+EQUIP_REWARD_SHARDS,星鐵 +%d,Star Iron +%d
+EQUIP_REWARD_GEMS,寶石 +%d,Gems +%d
+EQUIP_REWARD_NEW,（新收藏）,(New)
+EQUIP_REWARD_DUP_SHARDS,（重複收藏 → 星鐵）,(Duplicate → Star Iron)
+EQUIP_REWARD_DUP_FULL,（重複收藏，星鐵已滿）,"(Duplicate, Star Iron Full)"
+EQUIP_ELEM_NONE,無,None
+EQUIP_FX_COUNTER,反擊 +%.1f%%,Counter +%.1f%%
+EQUIP_FX_SPLASH,爆炸半徑 +%.1f,Blast Radius +%.1f
+EQUIP_FX_PIERCE,貫穿 +%d,Pierce +%d
+EQUIP_FX_GUARD,護盾減傷 %.1f%%,Guard DR %.1f%%
+EQUIP_FX_AMBUSH,蓄勢 +%.1f%%,Ambush +%.1f%%
+EQUIP_FX_LOYALTY,忠誠 +%.1f%%,Loyalty +%.1f%%
+EQUIP_FX_PACK,連攜 +%.1f%%,Pack +%.1f%%
+EQUIP_FX_WAVE_HEAL,清波治療 %.1f%%,Wave Heal %.1f%%
+EQUIP_FX_CONTROL,震懾 %.2f 秒,Stun %.2fs
+EQUIP_FX_ULT_HEAL,必殺治療 %.1f%%,Ult Heal %.1f%%

@@ -100,7 +100,7 @@ func _add_relic(reward: Dictionary) -> void:
 	detail.add_theme_constant_override(&"separation", -1)
 	detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(detail)
-	detail.add_child(_text(str(entry.name), "RelicName", 11, FOIL))
+	detail.add_child(_text(EquipmentInventory.display_name(str(entry.id)), "RelicName", 11, FOIL))
 	var status := tr("UI_LEDGER_NEW_RELIC")
 	if reward.get("duplicate", false):
 		status = tr("UI_LEDGER_DUPLICATE") if int(reward.get("shards", 0)) > 0 else tr("UI_LEDGER_DUPLICATE_FULL")

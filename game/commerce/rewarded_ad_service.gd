@@ -91,3 +91,40 @@ static func claim_daily_supply(snapshot: Dictionary, ads_available: bool = Platf
 		"ad_free_skip": vip,
 		"remaining": remaining_today(PLACEMENT_DAILY_SUPPLY, path, day_override),
 	}
+
+
+static func can_offer_revive(profile: Dictionary, revive_used: bool,
+		ads_available: bool = PlatformAds.ENABLED) -> bool:
+	if revive_used:
+		return false
+	return is_ad_free(profile) or ads_available
+
+
+static func claim_double_victory(snapshot: Dictionary, base_coins: int,
+		ads_available: bool = PlatformAds.ENABLED, ad_completed: bool = false,
+		path: String = STATE_PATH, day_override: String = "") -> Dictionary:
+	if base_coins <= 0:
+		return {"ok": false, "reason": "no_reward"}
+	var profile: Dictionary = snapshot.get("profile", {})
+	var equipment: Dictionary = snapshot.get("equipment", {})
+	if remaining_today(PLACEMENT_DOUBLE_VICTORY, path, day_override) <= 0:
+		return {"ok": false, "reason": "daily_cap_reached"}
+	var vip := is_ad_free(profile)
+	if not vip:
+		if not ads_available:
+			return {"ok": false, "reason": "unavailable"}
+		if not ad_completed:
+			return {"ok": false, "reason": "ad_not_completed"}
+	var current := int(equipment.get("coins", 0))
+	var bonus := mini(base_coins, maxi(0, EquipmentInventory.LIMIT - current))
+	if bonus <= 0:
+		return {"ok": false, "reason": "wallet_full"}
+	equipment["coins"] = current + bonus
+	_record_use(PLACEMENT_DOUBLE_VICTORY, path, day_override)
+	return {
+		"ok": true,
+		"coins": bonus,
+		"ad_free_skip": vip,
+		"remaining": remaining_today(PLACEMENT_DOUBLE_VICTORY, path, day_override),
+	}
+

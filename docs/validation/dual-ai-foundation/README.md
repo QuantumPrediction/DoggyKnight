@@ -126,6 +126,22 @@ Integrated all 8 WebP + 4 JSON files delivered by ChatGPT under `ART_ORDER_01_ST
 4. **S4-4 Exhaustive Regression Verification:**
    - **Official `TEST_TIMEOUT=900 bash tools/run_tests.sh`: 1,206 / 1,206 PASS** (`0 failed, 0 broken files`, exit code `0`, 0 script errors).
 
+## Sprint 5 Complete (`S5-1` ~ `S5-3`) — Unified PR #56/#57/#58 Integration, `67.95 MB` PCK, 100% EN Armory, VIP Perks & `1,228 / 1,228 PASS`
+
+1. **S5-1 Unified Dual-AI Integration & Mobile Payload Headroom (`67.95 MB < 80 MB`):**
+   - Cleanly merged ChatGPT PR #56 (`codex/portrait-playfeel`, v30, `8af62cf`) and PR #57/#58 (`codex/storybook-fieldcraft` + `codex/illuminated-bestiary`, v31/v32, `8e26209`) with **zero code or asset conflicts**.
+   - Switched 29 large lossless `.webp.import` textures (`>= 250 KB` `.ctex`) to Lossy WebP (`compress/mode=1, quality=0.90`) with zero source file or JSON SHA-256 mutation: `.godot/imported/*.ctex` shrunk **`48.72 MB → 37.43 MB`** (`-11.29 MB`), bringing unified mobile PCK down to **`67.95 MB`** (`12.05 MB` headroom below the 80 MB ceiling; `python3 export/release_audit.py` **AUDIT PASS**). Re-audited `shop_featured_540x960.png` & `class_select_shield_warden_540x960.png` with zero visible loss.
+2. **S5-2A 100% Pure English Armory & PR #57/#58 EN Strings (`ui/equipment/equipment_screen.gd`, `game/equipment/equipment_inventory.gd`, `ui/screens/field_reward_receipt.gd`, `i18n/strings.csv`):**
+   - Localized every Armory UI label (banner, wallet, tabs, filters, cards, fitting room, details, element runes, confirmations, help notebook) and inventory reward/effect helper via `UI_ARMORY_*` / `EQUIP_*` keys preserving exact `zh_TW` copy; also translated PR #57/#58 `UI_CAMPAIGN_*`, `UI_LEDGER_*`, `UI_RECOVERY_*`, and `STAR_*` keys (**1,056 total keys / 478 EN**, 100% placeholder parity).
+   - Caught and fixed English featured exhibit caption line-wrap clipping `Not Owned` during live OpenGL inspection (`frames/armory_en_360x640.png`: single-line meta + `68px` case height, zero CJK bleed verified both visually and by `test_english_armory_has_zero_cjk_bleed`).
+3. **S5-2B RewardedAdService Perks in Failure & Results (`game/commerce/rewarded_ad_service.gd`, `ui/screens/failure.gd`, `ui/screens/results.gd`, `game/flow/flow_main.gd`):**
+   - Added fail-closed `can_offer_revive` (once per stage) and `claim_double_victory` (3/day UTC cap + wallet cap + anti-tamper guard).
+   - Verified Permanent Ad-Free VIPs receive instant zero-snack Free Revive on Failure (`recovery["can_free_revive"]`, keeping `_build_result` contract keys 100% intact) and instant atomic 2× Victory Coins on Results via `SaveService`; non-VIPs stay strictly fail-closed hidden while `PlatformAds.ENABLED == false`.
+   - Live OpenGL frames audited: `frames/trick_choice_bestiary_360x640.png` (PR #58 painted trick cards + evolution icons), `frames/failure_vip_revive_360x640.png` (PR #58 campfire RestCover + VIP Free Revive), `frames/results_vip_double_360x640.png` (PR #57 illuminated receipt + itinerary + VIP 2× Coins).
+   - Covered by `tests/mobile/test_sprint5_monetization.gd` (5/5 PASS).
+4. **S5-3 Exhaustive Regression Verification:**
+   - **Official `TEST_TIMEOUT=900 bash tools/run_tests.sh`: 1,228 / 1,228 PASS** (`0 failed, 0 broken files`, exit code `0`, 0 script errors).
+
 ## Remaining Gates (Honest Disclosure)
 - Remaining `en` camp/story rows + full `ja` copywriting (`docs/collab/I18N_ORDER_01_EN_JA.md`), Korean Hangul font subset rebuild (`fontTools`) + `ko` strings, real Google Play Billing / StoreKit 2 / AdMob live key activation & server receipt verification, and physical iOS/Android device playtesting remain open until store launch sign-off.
 - Known Godot exit resource warnings (pre-existing ObjectDB/RID/resource cleanup messages in headless exit) remain unchanged from baseline.
