@@ -52,7 +52,9 @@ static var _cells: Dictionary = {}
 
 static func texture(id: String) -> Texture2D:
 	if not _textures.has(id):
-		var path := ROOT + id + (".webp" if id.begins_with("characters/") else ".png")
+		var webp := ROOT + id + ".webp"
+		var png := ROOT + id + ".png"
+		var path := webp if (id.begins_with("characters/") or ResourceLoader.exists(webp)) else png
 		_textures[id] = load(path) if ResourceLoader.exists(path) else null
 	return _textures[id] as Texture2D
 
@@ -95,8 +97,16 @@ static func actor(code: String, pose: int = 0) -> Texture2D:
 static func world(chapter: int, level: int) -> Texture2D:
 	return cell("chapter_%d" % clampi(chapter, 1, 6), level % 3, level / 3, 3, 2)
 
+const HUD_EMBLEMS: Dictionary = {
+	"icon_heart": 0, "level_shield": 1, "icon_exp": 2, "icon_paw": 3,
+	"icon_snack": 4, "icon_wave": 5, "icon_trophy": 6, "camp_heart_bubble": 7,
+}
+
 static func ui_icon(id: String) -> Texture2D:
 	var normalized := id.replace("star_big_", "star_").replace("star_small_", "star_")
+	if HUD_EMBLEMS.has(normalized) and ResourceLoader.exists(ROOT + "ui/hud_emblems.webp"):
+		var idx: int = HUD_EMBLEMS[normalized]
+		return cell("ui/hud_emblems", idx % 4, idx / 4, 4, 2)
 	if not UI.has(normalized):
 		return null
 	var i: int = UI[normalized]

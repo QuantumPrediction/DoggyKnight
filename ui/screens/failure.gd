@@ -64,9 +64,16 @@ func _ready() -> void:
 	progress_note.name = "JourneyProgressKept"
 	progress_note.add_theme_font_size_override(&"font_size", 9)
 	_notes.add_child(progress_note)
+	var bottom_pad := Control.new()
+	bottom_pad.custom_minimum_size = Vector2(0, 4)
+	_notes.add_child(bottom_pad)
 	_build_pouch()
 	revive_button = _button("ReviveButton", &"")
-	revive_button.icon = preload("res://assets/ui/icon_snack.png")
+	var snack_art := StoryArt.ui_icon("icon_snack")
+	revive_button.icon = snack_art if snack_art != null else preload("res://assets/ui/icon_snack.png")
+	revive_button.expand_icon = true
+	revive_button.add_theme_constant_override(&"icon_max_width", 12)
+	revive_button.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	revive_button.pressed.connect(_on_revive)
 	retry_button = _button("RetryButton", &"")
 	retry_button.pressed.connect(func() -> void: retry_pressed.emit())

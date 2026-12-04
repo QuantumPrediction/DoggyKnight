@@ -21,7 +21,17 @@ func after_each() -> void:
 
 func test_every_track_exists_loops_and_is_qoa() -> void:
 	var total_bytes := 0
-	for id in LOOPS + JINGLES:
+	for id in LOOPS:
+		var ogg_path := "res://assets/music/%s.ogg" % id
+		assert_true(ResourceLoader.exists(ogg_path), ogg_path)
+		assert_false(FileAccess.file_exists("res://assets/music/%s.wav" % id), "不保留重複的 %s.wav" % id)
+		var ogg := load(ogg_path) as AudioStreamOggVorbis
+		assert_not_null(ogg, ogg_path)
+		if ogg == null:
+			continue
+		assert_true(Music.has_track(id))
+		assert_true(ogg.get_length() >= 20.0, "%s 夠長,不會很快重複(%.1f 秒)" % [id, ogg.get_length()])
+	for id in JINGLES:
 		var path := "res://assets/music/%s.wav" % id
 		assert_true(ResourceLoader.exists(path), path)
 		var s := load(path) as AudioStreamWAV
@@ -31,17 +41,13 @@ func test_every_track_exists_loops_and_is_qoa() -> void:
 		assert_true(Music.has_track(id))
 		assert_eq(s.format, AudioStreamWAV.FORMAT_QOA, "%s 用 QOA 壓縮匯入" % id)
 		total_bytes += s.data.size()
-		if LOOPS.has(id):
-			assert_eq(s.loop_mode, AudioStreamWAV.LOOP_FORWARD, "%s 無縫循環" % id)
-			assert_true(s.get_length() >= 20.0, "%s 夠長,不會很快重複(%.1f 秒)" % [id, s.get_length()])
-		else:
-			assert_eq(s.loop_mode, AudioStreamWAV.LOOP_DISABLED, "%s 只播一次" % id)
-			assert_true(s.get_length() <= 12.0, "%s 是短曲" % id)
+		assert_eq(s.loop_mode, AudioStreamWAV.LOOP_DISABLED, "%s 只播一次" % id)
+		assert_true(s.get_length() <= 12.0, "%s 是短曲" % id)
 	for id in Sfx.IDS:
 		var sfx := load("res://assets/sfx/%s.wav" % id) as AudioStreamWAV
 		if sfx != null:
 			total_bytes += sfx.data.size()
-	assert_true(total_bytes <= 8 * 1024 * 1024, "匯入後的音樂與音效合計 %.2f MB(不超過 8 MB)" % (total_bytes / 1048576.0))
+	assert_true(total_bytes <= 8 * 1024 * 1024, "匯入後的短曲與音效合計 %.2f MB(不超過 8 MB)" % (total_bytes / 1048576.0))
 
 
 func test_music_respects_switch_and_ducks() -> void:

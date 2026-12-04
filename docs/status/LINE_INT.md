@@ -1,3 +1,13 @@
+# Integration checkpoint — Dual-AI Commercial Foundation (方案一)
+
+2026-12-04 (Hong Kong). Branch `antigravity/dual-ai-commercial-foundation` continues `codex/mobile-phase2` (`184099b` / draft #53) under the owner's explicit **方案一（雙 AI 主權工作室）** decision. [Protocol](../collab/DUAL_AI_PROTOCOL.md) · [ART_ORDER_01](../collab/ART_ORDER_01.md) · [Visual Audit](../validation/dual-ai-foundation/README.md).
+
+- Completed: Dual-AI studio protocol & ASGA 4-pillar criteria; `ART_ORDER_01` ready for ChatGPT/Codex; pruned 15 duplicate `.wav` loop files (~20 MB saved); fixed 5.7× stretched shop backdrop & CJK text clipping (`UiKit`); redesigned Royal Shop UI with illustrated value-tagged cards & auto-wire hooks; added `ForgeExchange` gem & hero-shard sink (breaking 1,500-gem ceiling); fixed 1-4 HUD battlefield occlusion (`CombatReadout`, `GuardCoach`, `hud.gd`, heraldic level shield, parchment camp bubble, removed `60 像素` jargon).
+- Verification: Targeted Godot 4.7.2 suites passed (`mobile` 62/62, `test_hud` 20/20, `test_tactics_readout` 8/8, `test_warning_readout` 9/9, `test_guard_learning` 23/23, `test_audio_fx_polish` 5/5, `test_v26_world` 11/11, `test_v27_world` 12/12, `test_export_presets` 11/11, `test_v24_tricks` 21/21) plus 7 live OpenGL Xvfb rendered screenshots at `360×640` and `390×844` (notched) visually verified. Known Godot exit warnings remain unchanged.
+- Remaining / Next: Dispatch `docs/collab/ART_ORDER_01.md` to ChatGPT/Codex; integrate delivered art & run visual audit; expand EN/JA/KO i18n and native Android AAB / iOS Xcode billing & rewarded ads. No merge or real payment/ad activation performed.
+
+---
+
 # Integration checkpoint — mobile Phase 2
 
 2026-12-04 (Hong Kong). `codex/mobile-phase2` continues Phase 1 `29abb217f0f80c9613ee17276719a7e2b7e0bb4d` / draft #52 under the owner's continuation instruction. [Contract](../requests/20261204-INT-mobile-phase2.md) · [24 implemented changes and review gates](../validation/mobile-phase2/README.md).

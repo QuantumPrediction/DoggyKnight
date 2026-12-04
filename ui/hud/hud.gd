@@ -148,9 +148,25 @@ func _build() -> void:
 
 	level_badge = UiKit.texture_rect(preload("res://assets/ui/level_badge.png"))
 	level_badge.name = "LevelBadge"
+	level_badge.self_modulate.a = 0.0
 	add_child(level_badge)
-	level_label = UiKit.label("1")
+	var badge_plate := Panel.new()
+	badge_plate.name = "ShieldPlate"
+	badge_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var badge_style := StyleBoxFlat.new()
+	badge_style.bg_color = Color("1b3d42")
+	badge_style.border_color = Color("e0b666")
+	badge_style.set_border_width_all(1)
+	badge_style.corner_radius_top_left = 4
+	badge_style.corner_radius_top_right = 4
+	badge_style.corner_radius_bottom_left = 8
+	badge_style.corner_radius_bottom_right = 8
+	badge_plate.add_theme_stylebox_override(&"panel", badge_style)
+	badge_plate.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	level_badge.add_child(badge_plate)
+	level_label = UiKit.label("1", &"LabelLight")
 	level_label.name = "LevelLabel"
+	level_label.add_theme_color_override(&"font_color", Color("ffe7b0"))
 	level_label.size = level_badge.size
 	level_badge.add_child(level_label)
 	level_label.position = Vector2(0, 0)
@@ -227,7 +243,8 @@ func _build() -> void:
 	var run: Dictionary = GameState.profile.active_run
 	if not run.is_empty() and run.get("trial", false) and run.get("character_id") == String(GameState.current_character()):
 		character_label.text += " · " + tr("UI_CHAR_TRIAL_BADGE")
-	character_label.add_theme_font_size_override("font_size", 7)
+	character_label.add_theme_font_size_override("font_size", 6)
+	character_label.add_theme_color_override("font_color", Color("f4e6c4d9"))
 	character_label.add_theme_color_override("font_outline_color", Color("102923"))
 	character_label.add_theme_constant_override("outline_size", 2)
 	character_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -374,6 +391,8 @@ func apply_layout(safe: Rect2, game: Rect2) -> void:
 	_plate.position = Vector2(bar_x - 3, top_left.y - 2)
 	_plate.size = Vector2(bar_w + icon_w + 6, 28 + INFO_ROW_H)
 	_layout_info_row(bar_x, y, _plate.position.x + _plate.size.x - 3.0)
+	character_label.size = character_label.get_minimum_size()
+	character_label.position = Vector2(top_left.x, _plate.position.y + _plate.size.y + 1.0).floor()
 
 	var boss_w := floorf(minf(160.0, safe.size.x - MARGIN * 2 - 8))
 	boss_bar.layout(boss_w)
@@ -391,12 +410,12 @@ func apply_layout(safe: Rect2, game: Rect2) -> void:
 	pos.x = minf(pos.x, safe.end.x - ultimate_button.size.x - MARGIN)
 	pos.y = minf(pos.y, safe.end.y - ultimate_button.size.y - ULTIMATE_BOTTOM_CLEARANCE)
 	if guard_coach.visible:
-		pos.y = minf(pos.y, safe.end.y - GuardCoach.HEIGHT - 54.0)
+		pos.y = minf(pos.y, safe.end.y - GuardCoach.HEIGHT - 51.0)
 	guard_coach.layout(safe)
 	ultimate_button.position = pos.floor()
-	companion_guard.position = Vector2(maxf(safe.position.x + MARGIN + 8.0, pos.x - 47.0), minf(pos.y, safe.end.y - 49.0)).floor()
-	combat_readout.position = Vector2(safe.position.x + MARGIN, minf(pos.y, safe.end.y - CombatReadout.HEIGHT - MARGIN)).floor()
-	character_label.position = combat_readout.position - Vector2(0, 11)
+	companion_guard.position = Vector2(maxf(safe.position.x + MARGIN + CombatReadout.WIDTH + 4.0, pos.x - 45.0), minf(pos.y, safe.end.y - 49.0)).floor()
+	var readout_y := safe.end.y - GuardCoach.HEIGHT - CombatReadout.HEIGHT - 7.0 if guard_coach.visible else safe.end.y - CombatReadout.HEIGHT - MARGIN
+	combat_readout.position = Vector2(safe.position.x + MARGIN, minf(pos.y + 4.0, readout_y)).floor()
 	ultimate_label.size = ultimate_label.get_minimum_size()
 	ultimate_label.position = Vector2(
 		floorf(minf(ultimate_button.position.x + 16.0 - ultimate_label.size.x * 0.5, safe.end.x - MARGIN - ultimate_label.size.x)),

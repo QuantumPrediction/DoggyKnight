@@ -205,12 +205,20 @@ func _input(event: InputEvent) -> void:
 			get_viewport().push_input(mapped, true)
 			get_viewport().set_input_as_handled()
 
+static func _codex_banner(id: StringName) -> Texture2D:
+	if ACTION_ART.has(id):
+		return ACTION_ART[id]
+	var path := "res://assets/illustrated/class_codex/%s.webp" % id
+	return load(path) as Texture2D if ResourceLoader.exists(path) else null
+
+
 func _class_tab(id: StringName) -> Button:
 	var painting: Texture2D
-	if ACTION_ART.has(id):
+	var banner := _codex_banner(id)
+	if banner != null:
 		var crop := AtlasTexture.new()
-		crop.atlas = ACTION_ART[id]
-		crop.region = PORTRAIT_CROPS[id]
+		crop.atlas = banner
+		crop.region = PORTRAIT_CROPS.get(id, Rect2(80, 4, 240, 132))
 		crop.filter_clip = true
 		painting = crop
 	else:
@@ -251,7 +259,8 @@ func select(id: StringName) -> void:
 		reinforced_button.focus_neighbor_top = reinforced_button.get_path_to(current_tab)
 	var character := Characters.get_data(selected)
 	var data := HeroClasses.get_data(character.archetype)
-	_portrait.texture = ACTION_ART[selected] if ACTION_ART.has(selected) else StoryArt.texture("characters/%s_portrait" % selected)
+	var banner := _codex_banner(selected)
+	_portrait.texture = banner if banner != null else StoryArt.texture("characters/%s_portrait" % selected)
 	_description.text = tr(character.description_key if character.description_key != "" else data.description)
 	_tactic.text = Characters.tactic(selected) if character.tactic_key != "" else tr(data.tactic)
 	_vigor.text = str(data.stats.max_vigor)

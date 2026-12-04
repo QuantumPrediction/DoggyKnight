@@ -92,8 +92,10 @@ static func label(text: String, variation: StringName = &"", align: HorizontalAl
 static func wrapped_label(text: String, width: float, variation: StringName = &"",
 		align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	var l := label(text, variation, align)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	l.custom_minimum_size = Vector2(width, 0)
+	if width <= 0.0:
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	return l
 
@@ -205,7 +207,14 @@ static func place_backdrop(t: TextureRect) -> void:
 	if t.texture == null:
 		return
 	var screen := SafeArea.get_screen_size()
-	t.size = screen if t.texture.resource_path.begins_with("res://assets/ui/title_bg") else t.texture.get_size()
+	var path := t.texture.resource_path
+	if path.begins_with("res://assets/illustrated/"):
+		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		t.size = screen
+		t.position = Vector2.ZERO
+		return
+	t.size = screen if path.begins_with("res://assets/ui/title_bg") else t.texture.get_size()
 	t.position = ((screen - t.size) * 0.5).floor()
 
 

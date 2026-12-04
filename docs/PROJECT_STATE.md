@@ -1,8 +1,23 @@
 # The Golden Knight — current project state
 
-Updated: 2026-12-04 (Hong Kong). Version: **0.9.1 development source**.
+Updated: 2026-12-04 (Hong Kong). Version: **0.9.2 Dual-AI Commercial Foundation**.
 
-## Current: Phase 2 shop candidate
+## Current: Dual-AI Studio (方案一) & Commercial Foundation
+
+On `antigravity/dual-ai-commercial-foundation`, based on `codex/mobile-phase2` (`184099b`, draft #53). Owner approved **方案一（雙 AI 主權工作室）** on 2026-12-04. [Dual-AI Protocol](collab/DUAL_AI_PROTOCOL.md) · [Active ChatGPT Art Order 01](collab/ART_ORDER_01.md) · [Live OpenGL Visual Audit & Evidence](validation/dual-ai-foundation/README.md).
+
+Implemented:
+- **Dual-AI Studio SSOT & ASGA Criteria:** `docs/collab/DUAL_AI_PROTOCOL.md`, `docs/collab/ART_ORDER_01.md`, and `AGENTS.md` cross-link; formally supersedes Capacitor WebView with Godot 4.7.2 native Android AAB + iOS Xcode, defines directory split, and answers the ASGA review criteria requested in `docs/requests/20261204-INT-governance-merge.md`.
+- **Asset Bloat Pruning (~20 MB saved):** Deleted 15 dead duplicate `.wav` music loops in `assets/music/` (43 MB → 23 MB); kept active `.ogg` loops + 3 `.wav` jingles; updated legacy audio tests to validate `.ogg` loops and reject duplicate `.wav` files.
+- **Live-Rendered Commercial UI & HUD Fixes:** Fixed 5.7× stretched illustrated backdrops (`UiKit.place_backdrop`), fixed CJK right-edge truncation (`UiKit.wrapped_label`), upgraded `ShopPanel` to a framed StorySerif banner + illustrated value-tagged product cards + auto-wire hooks for `ART_ORDER_01`, compacted `CombatReadout` (`70×32` translucent pill) and `GuardCoach` (`HEIGHT=32`) to eliminate 1-4 battlefield occlusion, replaced 8-bit `level_badge` & revive snack icon with crisp illustrated styling, softened camp petting bubble, and removed `60 像素` engine jargon.
+- **Economy Deadlock Fix (1,500-Gem & Dead-Shard Sinks):** Added `game/commerce/forge_exchange.gd` (Royal Forge Chest 1×/10× with 10-pull epic pity, Star-Iron Crate, Royal Coin Pouch, Hero-Shard Refining) integrated in the Royal Shop Currency tab using existing v13 save fields, covered by `tests/mobile/test_forge_exchange.gd`.
+
+Next concrete steps:
+1. Producer dispatches `docs/collab/ART_ORDER_01.md` to ChatGPT/Codex to generate the 4 commercial art batches (lower 3 hero banners, Royal Shop pack, HUD emblems, Chapters 1–6 arena props).
+2. Antigravity integrates ChatGPT's art PR and runs `tools/visual_audit_capture.tscn` for live OpenGL visual sign-off, then proceeds to EN/JA/KO i18n + native Billing/AdMob SDK integration.
+3. No PR merged and no real payment/ad SDK activated in this commit.
+
+## Previous: Phase 2 shop candidate
 
 On `codex/mobile-phase2`, based on Phase 1 head `29abb217f0f80c9613ee17276719a7e2b7e0bb4d` (draft #52). The owner explicitly asked to continue on 2026-12-04. The public v28 file diagnostic now passes; WebGL 2 rendering and physical-device checks remain open. [Continuation contract](requests/20261204-INT-mobile-phase2.md).
 
