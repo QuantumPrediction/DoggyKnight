@@ -71,8 +71,15 @@ Executed after final Sprint 1 edits across **17 targeted test suites** covering 
 | `test_class_select_score` | **10 / 10 PASS** | `HeroClassSelect` portrait & input handling |
 | `test_story_and_class_input` | **4 / 4 PASS** | Story & class select keyboard/touch navigation |
 
+## PR #55 (`art/order-01-store-ui`, `d5a526b`) Live OpenGL Acceptance — **PASS**
+
+Integrated all 8 WebP + 4 JSON files delivered by ChatGPT under `ART_ORDER_01_STORE_AND_UI.md` and audited every asset live in Godot 4.7.2 OpenGL at `360×640` and `540×960`:
+- **Batch 1 Hero Banners (`shield_warden.webp`, `storm_weaver.webp`, `dawn_knight.webp` + `art_phase1_heroes.json`):** Verified in `frames/class_select_shield_warden_540x960.png`, `frames/class_select_storm_weaver_360x640.png`, and `frames/class_select_360x640.png`. All 6 hero cards share uniform horizontal action framing, exact `portrait_xywh_in_asset` head alignment, and consistent storybook brushwork.
+- **Batch 2 Shop Art (`pack_starter_bundle.webp`, `growth_fund_banner.webp`, `gems_tiers_sheet.webp`, `commerce_badges_sheet.webp` + `catalog_art.json`):** Verified in `frames/shop_featured_540x960.png`, `frames/shop_starter_detail_360x640.png`, `frames/shop_growth_360x640.png`, `frames/shop_currency_forge_360x640.png`, and `frames/shop_forge_cards_360x640.png`. Aligned `BADGES_SHEET_SLOTS` reading order (`0=monthly_pass`, `1=all_heroes`, `2=remove_ads`, `3=forge_chest`) and added square focal icon crops for `starter_pack` (compass) and `growth_fund` (Dawn Knight) in `ui/shop/shop_panel.gd`.
+- **Batch 3 Arena Props (`arena_props_sheet.webp` + `arena_props_art.json`):** Verified clean 4×2 RGBA sprite sheet (`1024×512`), zero bleed, ready for Sprint 2 arena prop placement.
+- **Post-Integration Regression:** `mobile` **62/62**, `test_class_select_score` **10/10**, `test_story_and_class_input` **4/4**, `test_illustrated` **5/5** (**81/81 PASS**, 0 script errors).
+
 ## Remaining Gates (Honest Disclosure)
-- Full 1,187-test exhaustive suite was not re-run in this turn (349/349 targeted suites covering all edited subsystems passed).
-- ChatGPT `ART_ORDER_01_STORE_AND_UI.md` asset delivery (Batch 1–3) is awaiting PR integration.
-- Global localization (`en`, `ja`, `ko`), native Google Play Billing / StoreKit 2 / AdMob SDK integration, and physical iOS/Android device playtesting remain open.
+- Full 1,187-test exhaustive suite was not re-run in this turn (349/349 Sprint 1 targeted suites + 81/81 post-art-integration suites passed).
+- `arena_props_sheet.webp` in-arena obstacle placement, global localization (`en`, `ja`, `ko`), native Google Play Billing / StoreKit 2 / AdMob SDK integration, and physical iOS/Android device playtesting remain open for Sprint 2.
 - Known Godot exit resource warnings (pre-existing ObjectDB/resource cleanup messages in headless exit) remain unchanged from baseline.

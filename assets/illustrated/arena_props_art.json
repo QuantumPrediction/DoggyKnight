@@ -1,0 +1,643 @@
+{
+  "schema_version": 1,
+  "art_order": "ART_ORDER_01",
+  "batch": 3,
+  "date": "2026-12-04",
+  "generator": "OpenAI image_gen",
+  "encoder": {
+    "pillow": "13.0.0",
+    "libwebp": "1.6.0"
+  },
+  "generation": {
+    "id": "arena_props",
+    "generator": "OpenAI image_gen",
+    "date": "2026-12-04",
+    "source_file": "exec-56d6d49f-3ead-4921-8151-ac8efea826b3.png",
+    "source_size_px": [
+      1774,
+      887
+    ],
+    "source_mode": "RGBA",
+    "source_sha256": "91568ea0fcc0f88bca0b67c5f70a33834787b98425965bd8b87d46a4df24fddf",
+    "source_byte_size": 1672563,
+    "transparent_background_requested": true,
+    "generation_prompt": "Original Golden Knight / DoggyKnight game art. Premium hand-painted storybook fantasy, charming anthropomorphic dogs and Arthurian medieval craft. Finely drawn dark umber contours, gouache brush textures, warm honey gold, muted sage, midnight teal, aged brass and cream. Expressive readable silhouettes, sophisticated illustrated indie game, not pixel art, not 3D, no glossy plastic, no baked-in text, no typography, no UI buttons, no watermark.\nProduction battlefield prop sprite atlas, EXACTLY 4 columns by 2 rows, eight equal square cells, requested canvas 1024x512 landscape RGBA. All props isolated on GENUINELY TRANSPARENT alpha background, including gaps around handles and flames. Absolutely no painted floor, background, checkerboard, opaque white, contact-shadow oval, ground shadow, panel frames, text, letters, labels or numbers. Do not create a scenic composition: eight independent sprites on empty transparency.\n\nCamera is CRITICAL: a shared high three-quarter OVERHEAD view, looking DOWN at the props at approximately 55-60 degrees above the ground. Strong visibility of crate TOP, barrel TOP, fountain's elliptical water surface and brazier's interior. This is for placing onto top-down painted battlefield terrain, NOT a front-elevation shop icon sheet. Consistent orthographic scale and perspective across all eight, top-left warm light, rich hand-painted gouache and umber drawn edges, quiet tactile stone/wood/metal, readable silhouette. No photorealism, 3D model render, pixel art or plastic.\n\nGrid rules: each complete prop, including glow, ropes, moss and flame tips, stays within central 74 percent of its 256x256 cell; at least 13 percent TRANSPARENT padding on every side. Props centered horizontally and their lowest actual ground-contact point aligned at 86 percent of each cell height. No sprawling ground or large shadow. Flames and magic glows are tight to their object and do not touch cell boundaries. Similar maximum bounding dimension for all objects; tall pillars narrower than hay bale, never stretch forms.\n\nTOP ROW, LEFT TO RIGHT:\n1. A compact tied golden hay bale, rectangular bundle with two brown rope bands, a few contained straw ends; clear golden TOP and darker front/side faces viewed from above. Warm golden farm cover.\n2. A stout ancient grey stone pillar, its flat chipped TOP clearly visible, moss carpeting top edges and cracks, subtle cyan abstract magical carved motifs on front. Marks are geometric decorative glyphs with NO readable alphabet, no digits. Stone pillar is wider and squat enough to read from overhead, small solid base.\n3. An iron-bound wooden supply crate, cube with broad visible wooden TOP and cross-braced side, dark forged iron corner bands, subtle small painted paw emblem without letters. No open contents, entirely intact breakable supply container.\n4. A low round healing stone fountain basin, viewed strongly from ABOVE to show a broad ellipse of warm teal luminous water inside the circular rim, carved cream-grey stone blocks, quiet brass details and a restrained central healing shimmer. Water completely inside basin, small tiered stone foot, no giant spray or ground ring.\n\nBOTTOM ROW, LEFT TO RIGHT:\n5. A royal wrought-iron brazier, round open bowl on three sturdy short feet, aged brass/paw decorative details, warm orange and honey-gold flames above charcoal; visible inner bowl from above. Entire flame tips inside padding, no smoke cloud, no floor lighting.\n6. A tight luminous ice-blue crystal cluster, several varied-height facets growing from one small blue-grey rocky base, overhead view shows faceted tops and bases. Restrained contained cyan glow, no floating shards or floor pool.\n7. A pirate oak wooden barrel with dark iron hoops, its circular wooden TOP clearly visible as an ellipse, a thick coiled hemp rope hugging lower side, a short tied rope loop, no skull and no text. Compact silhouette, no extra floor.\n8. A cracked charcoal shadow obelisk with truncated pyramidal tip, seen from high above with the top planes visible, subtle deep-violet magical glow along cracks and two thin wisps curling close around the stone. Restrained purple light, small square stepped foot, no large ground sigil or shadow.\n\nMaintain EXACT order, eight cells only, no duplicate props, no extra objects in gutters. Real transparent pixels outside each separate sprite, no letters or typography. This must match a premium painted storybook medieval battlefield with sage grass, cobblestones, autumn forests and icy ruins.",
+    "referenced_image_paths": [],
+    "raw_png_policy": "原始生成 PNG 保留於工作區，不放入遊戲匯出目錄；以來源 SHA-256 記錄。"
+  },
+  "project_references": [
+    {
+      "file": "assets/illustrated/chapter_1.png",
+      "sha256": "60274af31dad017cee7d1078e15ad13d0972aa6d8e095327498ff98a68bc876a"
+    },
+    {
+      "file": "docs/ART_PROMPTS.json",
+      "sha256": "1229843ce99b467dba3bfa8730c2c36ec2fe29fcaf22d43c41b44e642428bb16"
+    }
+  ],
+  "reference_use_note": "chapter_1 原圖已目視核對俯視方向與畫風，未作生成器輸入。",
+  "view": "統一高角度俯視 3/4；木箱頂面、泉盆水面、火盆內部與木桶頂面可見。",
+  "process": {
+    "source_grid_rounding": "每格以 round(index * source_dimension / grid_count) 取得半開區間；相鄰格無重疊。",
+    "content_frame": "以來源 alpha >= 2 的外框加 1 來源像素裁取；alpha=1 的離散背景雜點可落在裁框外。裁框內不改任何 Alpha 值、不去背重畫。",
+    "resample": "Lanczos 等比縮放；RGBA 重採樣採預乘 Alpha，貼回新透明圖集時不重複套遮罩。",
+    "alpha_preservation": "PNG 原生 Alpha 經縮放後，以 WebP alpha_quality=100 編碼；已逐像素比對編碼前後 Alpha 完全一致。",
+    "bounds_convention": "xywh 像素座標；範圍左上含、右下不含；row/column/index 皆由 0 起，閱讀順序。",
+    "safe_margin_measurement": "最終 WebP 解碼後，以任何 alpha > 0 的像素外框量測四邊留白；每邊 >= ceil(cell_size * 0.12)。",
+    "occupancy_measurement": "物件佔格百分比為 alpha >= 2 可見外框的最長邊 / cell_size，並非填色面積比。"
+  },
+  "contact_line_definition": "各格 alpha >= 128 的實體外框底緣皆為 y=220（半開區間）；魔法半透明光暈可延伸到 y=225，仍保留至少31px透明邊距。",
+  "asset": {
+    "file": "arena_props_sheet.webp",
+    "size_px": [
+      1024,
+      512
+    ],
+    "mode": "RGBA",
+    "webp_quality": 90,
+    "webp_method": 6,
+    "alpha_quality": 100,
+    "byte_size": 131996,
+    "sha256": "46782ace929cb8269f10b7de1c85ff409445dd1353384e4dc11cdb9345612efb",
+    "source_id": "arena_props",
+    "grid": [
+      4,
+      2
+    ],
+    "cell_size_px": [
+      256,
+      256
+    ],
+    "cells": [
+      {
+        "index": 0,
+        "column": 0,
+        "row": 0,
+        "atlas_xywh": [
+          0,
+          0,
+          256,
+          256
+        ],
+        "source_grid_xywh": [
+          0,
+          0,
+          444,
+          444
+        ],
+        "source_content_frame_xywh": [
+          38,
+          51,
+          375,
+          352
+        ],
+        "resized_size_px": [
+          190,
+          178
+        ],
+        "paste_xy_in_cell": [
+          33,
+          44
+        ],
+        "contact_line_y_in_cell": 220,
+        "alpha_bbox_xywh_in_cell": [
+          33,
+          44,
+          190,
+          178
+        ],
+        "visible_alpha2_bbox_xywh_in_cell": [
+          33,
+          44,
+          190,
+          178
+        ],
+        "solid_alpha128_bbox_xywh_in_cell": [
+          36,
+          47,
+          185,
+          173
+        ],
+        "transparent_margins_ltrb_px": [
+          33,
+          44,
+          33,
+          34
+        ],
+        "transparent_fraction": 0.649963,
+        "decoded_rgba_sha256": "58b92f684bf030bc3b32cb9cb81271198bd31c496e45bb3717a0ee586e34a2bb",
+        "visible_max_extent_fraction": 0.742188,
+        "id": "hay_bale",
+        "name_zh_hant": "綑紮金色稻草垛",
+        "suggested_chapters": [
+          1
+        ],
+        "intended_use": "掩體",
+        "ground_contact_xy_in_cell": [
+          128,
+          220
+        ]
+      },
+      {
+        "index": 1,
+        "column": 1,
+        "row": 0,
+        "atlas_xywh": [
+          256,
+          0,
+          256,
+          256
+        ],
+        "source_grid_xywh": [
+          444,
+          0,
+          443,
+          444
+        ],
+        "source_content_frame_xywh": [
+          530,
+          16,
+          269,
+          390
+        ],
+        "resized_size_px": [
+          131,
+          190
+        ],
+        "paste_xy_in_cell": [
+          62,
+          31
+        ],
+        "contact_line_y_in_cell": 220,
+        "alpha_bbox_xywh_in_cell": [
+          62,
+          31,
+          131,
+          190
+        ],
+        "visible_alpha2_bbox_xywh_in_cell": [
+          62,
+          31,
+          131,
+          190
+        ],
+        "solid_alpha128_bbox_xywh_in_cell": [
+          64,
+          35,
+          127,
+          185
+        ],
+        "transparent_margins_ltrb_px": [
+          62,
+          31,
+          63,
+          35
+        ],
+        "transparent_fraction": 0.687119,
+        "decoded_rgba_sha256": "2ff6ecd09b64cea8457702a9b10e749ad089cb06c8f6953938beafe0a017b9b6",
+        "visible_max_extent_fraction": 0.742188,
+        "id": "moss_rune_pillar",
+        "name_zh_hant": "青苔符文石柱",
+        "suggested_chapters": [
+          1,
+          2
+        ],
+        "intended_use": "掩體",
+        "ground_contact_xy_in_cell": [
+          128,
+          220
+        ]
+      },
+      {
+        "index": 2,
+        "column": 2,
+        "row": 0,
+        "atlas_xywh": [
+          512,
+          0,
+          256,
+          256
+        ],
+        "source_grid_xywh": [
+          887,
+          0,
+          443,
+          444
+        ],
+        "source_content_frame_xywh": [
+          942,
+          23,
+          345,
+          391
+        ],
+        "resized_size_px": [
+          168,
+          190
+        ],
+        "paste_xy_in_cell": [
+          44,
+          32
+        ],
+        "contact_line_y_in_cell": 220,
+        "alpha_bbox_xywh_in_cell": [
+          44,
+          32,
+          168,
+          190
+        ],
+        "visible_alpha2_bbox_xywh_in_cell": [
+          44,
+          32,
+          167,
+          190
+        ],
+        "solid_alpha128_bbox_xywh_in_cell": [
+          46,
+          34,
+          163,
+          186
+        ],
+        "transparent_margins_ltrb_px": [
+          44,
+          32,
+          44,
+          34
+        ],
+        "transparent_fraction": 0.663422,
+        "decoded_rgba_sha256": "1a4c5db09016a2342ce209b2cfe16e6ae538bb445160f96c38b6d5609140b3af",
+        "visible_max_extent_fraction": 0.742188,
+        "id": "supply_crate",
+        "name_zh_hant": "鐵條木補給箱",
+        "suggested_chapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "intended_use": "可破壞補給；掉落由程式決定",
+        "ground_contact_xy_in_cell": [
+          128,
+          220
+        ]
+      },
+      {
+        "index": 3,
+        "column": 3,
+        "row": 0,
+        "atlas_xywh": [
+          768,
+          0,
+          256,
+          256
+        ],
+        "source_grid_xywh": [
+          1330,
+          0,
+          444,
+          444
+        ],
+        "source_content_frame_xywh": [
+          1374,
+          61,
+          358,
+          342
+        ],
+        "resized_size_px": [
+          190,
+          182
+        ],
+        "paste_xy_in_cell": [
+          33,
+          41
+        ],
+        "contact_line_y_in_cell": 220,
+        "alpha_bbox_xywh_in_cell": [
+          33,
+          41,
+          190,
+          182
+        ],
+        "visible_alpha2_bbox_xywh_in_cell": [
+          33,
+          41,
+          190,
+          182
+        ],
+        "solid_alpha128_bbox_xywh_in_cell": [
+          36,
+          43,
+          184,
+          177
+        ],
+        "transparent_margins_ltrb_px": [
+          33,
+          41,
+          33,
+          33
+        ],
+        "transparent_fraction": 0.579849,
+        "decoded_rgba_sha256": "c01c8052828434fba67c6b819219b4762c545459bbd3bc1cfb474766cf723316",
+        "visible_max_extent_fraction": 0.742188,
+        "id": "healing_fountain",
+        "name_zh_hant": "青光治癒石泉盆",
+        "suggested_chapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "intended_use": "站立回血點；療效與碰撞由程式決定",
+        "ground_contact_xy_in_cell": [
+          128,
+          220
+        ]
+      },
+      {
+        "index": 4,
+        "column": 0,
+        "row": 1,
+        "atlas_xywh": [
+          0,
+          256,
+          256,
+          256
+        ],
+        "source_grid_xywh": [
+          0,
+          444,
+          444,
+          443
+        ],
+        "source_content_frame_xywh": [
+          81,
+          482,
+          289,
+          354
+        ],
+        "resized_size_px": [
+          155,
+          190
+        ],
+        "paste_xy_in_cell": [
+          50,
+          32
+        ],
+        "contact_line_y_in_cell": 220,
+        "alpha_bbox_xywh_in_cell": [
+          50,
+          32,
+          155,
+          190
+        ],
+        "visible_alpha2_bbox_xywh_in_cell": [
+          50,
+          32,
+          154,
+          190
+        ],
+        "solid_alpha128_bbox_xywh_in_cell": [
+          52,
+          35,
+          150,
+          185
+        ],
+        "transparent_margins_ltrb_px": [
+          50,
+          32,
+          51,
+          34
+        ],
+        "transparent_fraction": 0.678177,
+        "decoded_rgba_sha256": "fae1c133648756ae5a1c97269458139c2607a400e2b87b0b3744c0263bdf65ce",
+        "visible_max_extent_fraction": 0.742188,
+        "id": "royal_brazier",
+        "name_zh_hant": "暖橘皇家鐵火盆",
+        "suggested_chapters": [
+          2,
+          6
+        ],
+        "intended_use": "障礙",
+        "ground_contact_xy_in_cell": [
+          128,
+          220
+        ]
+      },
+      {
+        "index": 5,
+        "column": 1,
+        "row": 1,
+        "atlas_xywh": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "source_grid_xywh": [
+          444,
+          444,
+          443,
+          443
+        ],
+        "source_content_frame_xywh": [
+          518,
+          483,
+          285,
+          357
+        ],
+        "resized_size_px": [
+          152,
+          190
+        ],
+        "paste_xy_in_cell": [
+          52,
+          35
+        ],
+        "contact_line_y_in_cell": 220,
+        "alpha_bbox_xywh_in_cell": [
+          52,
+          35,
+          152,
+          190
+        ],
+        "visible_alpha2_bbox_xywh_in_cell": [
+          52,
+          36,
+          151,
+          189
+        ],
+        "solid_alpha128_bbox_xywh_in_cell": [
+          55,
+          38,
+          145,
+          182
+        ],
+        "transparent_margins_ltrb_px": [
+          52,
+          35,
+          52,
+          31
+        ],
+        "transparent_fraction": 0.696808,
+        "decoded_rgba_sha256": "1d0375f3508cf883e3b0f314fda9e105e88c203201086ed7661ac871e6e1da96",
+        "visible_max_extent_fraction": 0.738281,
+        "id": "ice_crystal_cluster",
+        "name_zh_hant": "冰藍水晶簇",
+        "suggested_chapters": [
+          3,
+          5
+        ],
+        "intended_use": "障礙",
+        "ground_contact_xy_in_cell": [
+          128,
+          220
+        ]
+      },
+      {
+        "index": 6,
+        "column": 2,
+        "row": 1,
+        "atlas_xywh": [
+          512,
+          256,
+          256,
+          256
+        ],
+        "source_grid_xywh": [
+          887,
+          444,
+          443,
+          443
+        ],
+        "source_content_frame_xywh": [
+          950,
+          486,
+          307,
+          354
+        ],
+        "resized_size_px": [
+          165,
+          190
+        ],
+        "paste_xy_in_cell": [
+          45,
+          32
+        ],
+        "contact_line_y_in_cell": 220,
+        "alpha_bbox_xywh_in_cell": [
+          45,
+          32,
+          165,
+          190
+        ],
+        "visible_alpha2_bbox_xywh_in_cell": [
+          45,
+          32,
+          165,
+          190
+        ],
+        "solid_alpha128_bbox_xywh_in_cell": [
+          47,
+          35,
+          160,
+          185
+        ],
+        "transparent_margins_ltrb_px": [
+          45,
+          32,
+          46,
+          34
+        ],
+        "transparent_fraction": 0.616898,
+        "decoded_rgba_sha256": "62d60e888a91e30e9f546013f5c796bc01e19c69e8206f7fa856c0ba8ee7cde1",
+        "visible_max_extent_fraction": 0.742188,
+        "id": "pirate_barrel",
+        "name_zh_hant": "海盜木桶與繩索",
+        "suggested_chapters": [
+          4
+        ],
+        "intended_use": "掩體",
+        "ground_contact_xy_in_cell": [
+          128,
+          220
+        ]
+      },
+      {
+        "index": 7,
+        "column": 3,
+        "row": 1,
+        "atlas_xywh": [
+          768,
+          256,
+          256,
+          256
+        ],
+        "source_grid_xywh": [
+          1330,
+          444,
+          444,
+          443
+        ],
+        "source_content_frame_xywh": [
+          1415,
+          477,
+          273,
+          367
+        ],
+        "resized_size_px": [
+          141,
+          190
+        ],
+        "paste_xy_in_cell": [
+          57,
+          32
+        ],
+        "contact_line_y_in_cell": 220,
+        "alpha_bbox_xywh_in_cell": [
+          57,
+          32,
+          141,
+          190
+        ],
+        "visible_alpha2_bbox_xywh_in_cell": [
+          57,
+          32,
+          141,
+          190
+        ],
+        "solid_alpha128_bbox_xywh_in_cell": [
+          64,
+          34,
+          127,
+          186
+        ],
+        "transparent_margins_ltrb_px": [
+          57,
+          32,
+          58,
+          34
+        ],
+        "transparent_fraction": 0.700211,
+        "decoded_rgba_sha256": "a0fd027705b634cc075ef49a376fe64521b6c18b747a208e3b164d1e12799cad",
+        "visible_max_extent_fraction": 0.742188,
+        "id": "shadow_obelisk",
+        "name_zh_hant": "紫光裂紋暗影方尖碑",
+        "suggested_chapters": [
+          3,
+          6
+        ],
+        "intended_use": "環境機關；觸發效果由程式決定",
+        "ground_contact_xy_in_cell": [
+          128,
+          220
+        ]
+      }
+    ],
+    "repository_path": "assets/illustrated/arena_props_sheet.webp"
+  },
+  "cell_digest_definition": "每格 decoded_rgba_sha256 為最終 WebP 解碼後，256×256 RGBA 像素依列序原始位元組的 SHA-256；不是另一張檔案。",
+  "integration_status": "只含素材與取格座標；碰撞、遮擋、深度排序、引擎陰影及互動全部交 Antigravity 整合。"
+}

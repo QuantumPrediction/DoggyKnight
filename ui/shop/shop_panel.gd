@@ -27,7 +27,7 @@ const GEMS_SHEET_PATH := "res://assets/illustrated/shop/gems_tiers_sheet.webp"
 const BADGES_SHEET_PATH := "res://assets/illustrated/shop/commerce_badges_sheet.webp"
 const GEMS_SHEET_SLOTS := {"gems_120": 0, "gems_360": 1, "gems_800": 2, "gems_1800": 3}
 const BADGES_SHEET_SLOTS := {
-	"remove_ads": 0, "all_heroes": 1, "monthly_pass": 2,
+	"monthly_pass": 0, "all_heroes": 1, "remove_ads": 2,
 	"forge_chest_1": 3, "forge_chest_10": 3,
 }
 const VALUE_TAGS := {
@@ -183,6 +183,19 @@ static func _sheet_cell(path: String, index: int, cols: int = 2, rows: int = 2) 
 	return atlas
 
 
+static func _crop_tex(path: String, region: Rect2) -> Texture2D:
+	if not ResourceLoader.exists(path):
+		return null
+	var tex := load(path) as Texture2D
+	if tex == null:
+		return null
+	var atlas := AtlasTexture.new()
+	atlas.atlas = tex
+	atlas.region = region
+	atlas.filter_clip = true
+	return atlas
+
+
 func _product_icon(entry: Dictionary) -> Texture2D:
 	var id := str(entry.get("id", ""))
 	if GEMS_SHEET_SLOTS.has(id):
@@ -193,10 +206,14 @@ func _product_icon(entry: Dictionary) -> Texture2D:
 		var badge_tex := _sheet_cell(BADGES_SHEET_PATH, int(BADGES_SHEET_SLOTS[id]), 2, 2)
 		if badge_tex != null:
 			return badge_tex
-	if id == "starter_pack" and ResourceLoader.exists(STARTER_BANNER_PATH):
-		return load(STARTER_BANNER_PATH) as Texture2D
-	if id == "growth_fund" and ResourceLoader.exists(GROWTH_BANNER_PATH):
-		return load(GROWTH_BANNER_PATH) as Texture2D
+	if id == "starter_pack":
+		var starter_tex := _crop_tex(STARTER_BANNER_PATH, Rect2(130, 12, 260, 260))
+		if starter_tex != null:
+			return starter_tex
+	if id == "growth_fund":
+		var growth_tex := _crop_tex(GROWTH_BANNER_PATH, Rect2(305, 8, 224, 224))
+		if growth_tex != null:
+			return growth_tex
 	if entry.get("kind") == "hero":
 		var ch := StringName(entry.character)
 		var banner := HeroClassSelect._codex_banner(ch)

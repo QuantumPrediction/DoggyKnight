@@ -50,37 +50,50 @@ func _run() -> void:
 			GameState.equipment = data.equipment
 	)
 
-	# 1. Royal Shop — Featured (Golden Retriever merchant revealed!)
+	# 1. Royal Shop — Featured (Golden Retriever merchant + commerce badges!)
 	await _set_window(Vector2i(360, 640), false)
 	var shop := ShopPanel.new()
 	shop.service = service
 	add_child(shop)
 	await _snap("shop_featured_360x640.png")
 
-	# 2. Royal Shop — Growth Fund visual track
+	# 1b. Royal Shop — Starter Bundle detail (pack_starter_bundle.webp)
+	shop.show_product("starter_pack")
+	await _snap("shop_starter_detail_360x640.png")
+
+	# 2. Royal Shop — Growth Fund visual track (growth_fund_banner.webp)
 	shop.select_group("growth")
 	await _snap("shop_growth_360x640.png")
 
-	# 3. Royal Shop — Currency & Forge Exchange
+	# 3. Royal Shop — Currency & Forge Exchange (gems_tiers_sheet + forge badge)
 	shop.select_group("currency")
 	await _snap("shop_currency_forge_360x640.png")
 	shop._scroll.scroll_vertical = 175
 	await _snap("shop_forge_cards_360x640.png")
 
-	# 4. Royal Shop — Notched iPhone 15 (390x844)
+	# 4. Royal Shop — 540x960 & Notched iPhone 15 (390x844)
 	shop.select_group("featured")
+	await _set_window(Vector2i(540, 960), false)
+	shop._layout()
+	await _snap("shop_featured_540x960.png")
 	await _set_window(Vector2i(390, 844), true)
 	shop._layout()
 	await _snap("shop_featured_390x844_notch.png")
 	shop.queue_free()
 	await get_tree().process_frame
 
-	# 5. 6-Character Select (360x640)
-	await _set_window(Vector2i(360, 640), false)
+	# 5. 6-Character Select — verify all 3 Art Order 01 hero banners at 360x640 & 540x960
+	await _set_window(Vector2i(540, 960), false)
 	var picker := HeroClassSelect.new()
 	picker.mock_allowed = true
 	add_child(picker)
-	picker.select(&"moon_sage")
+	picker.select(&"shield_warden")
+	await _snap("class_select_shield_warden_540x960.png")
+	await _set_window(Vector2i(360, 640), false)
+	picker._layout()
+	picker.select(&"storm_weaver")
+	await _snap("class_select_storm_weaver_360x640.png")
+	picker.select(&"dawn_knight")
 	await _snap("class_select_360x640.png")
 	picker.queue_free()
 	await get_tree().process_frame

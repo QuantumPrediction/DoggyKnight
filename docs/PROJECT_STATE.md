@@ -14,10 +14,11 @@ Implemented:
 - **S1-4 Economy Ceiling Fix & Art Auto-Wire:** Added `game/commerce/forge_exchange.gd` (Royal Forge Chest 1×/10× with 10-pull epic pity, Star-Iron Crate, Royal Coin Pouch, Hero-Shard Refining) on existing v13 save fields (`tests/mobile/test_forge_exchange.gd`); upgraded Shop Featured / Growth Fund milestone / Forge cards and auto-wired ChatGPT's exact `ART_ORDER_01_STORE_AND_UI.md` paths (`art_phase1_heroes.json`, `shop/pack_starter_bundle.webp`, `shop/growth_fund_banner.webp`, `shop/gems_tiers_sheet.webp`, `shop/commerce_badges_sheet.webp`).
 - **Verification:** **349/349 PASS** across 17 targeted Godot 4.7.2 regression suites covering all modified subsystems (`mobile` 62/62, `equipment` 65/65, `test_camp` 64/64, `test_screens` 14/14 with `--fixed-fps 60` on baseline headless tween test, `test_illustrated` 5/5, `test_hud` 20/20, `test_tactics_readout` 8/8, `test_warning_readout` 9/9, `test_guard_learning` 23/23, `test_audio_fx_polish` 5/5, `test_v26_world` 11/11, `test_v27_world` 12/12, `test_export_presets` 11/11, `test_v24_tricks` 21/21, `test_field_reward_receipt` 5/5, `test_class_select_score` 10/10, `test_story_and_class_input` 4/4) plus 6 BEFORE (`origin/codex/mobile-phase2`) vs. 11 AFTER live OpenGL Xvfb frames visually audited. Known Godot exit resource warnings remain unchanged; full 1,187 suite, real billing/ad SDKs, and physical-device playtest remain open.
 
+- **PR #55 (`art/order-01-store-ui`, `d5a526b`) OpenGL Visual Acceptance — PASS:** Integrated ChatGPT's 8 WebP + 4 JSON deliverables (`shield_warden/storm_weaver/dawn_knight.webp` + `art_phase1_heroes.json`, `pack_starter_bundle.webp`, `growth_fund_banner.webp`, `gems_tiers_sheet.webp`, `commerce_badges_sheet.webp` + `catalog_art.json`, `arena_props_sheet.webp` + `arena_props_art.json`), aligned `BADGES_SHEET_SLOTS` reading order and square focal card icons in `ui/shop/shop_panel.gd`, verified live in Godot 4.7.2 OpenGL at `360×640` & `540×960`, and passed post-integration tests (`mobile` 62/62, `test_class_select_score` 10/10, `test_story_and_class_input` 4/4, `test_illustrated` 5/5 = **81/81 PASS**).
+
 Next concrete steps:
-1. Receive ChatGPT/Codex art PR fulfilling `docs/collab/ART_ORDER_01_STORE_AND_UI.md` (Batch 1–3) and verify auto-wired assets via `tools/visual_audit_capture.tscn`.
-2. Proceed to Sprint 2: EN/JA/KO i18n foundation + native Godot 4 Android AAB / iOS Xcode billing & rewarded-ad adapter wiring.
-3. No PR merged and no real payment/ad SDK activated in this commit.
+1. Proceed to Sprint 2: EN/JA/KO i18n foundation, `arena_props_sheet.webp` battlefield cover placement, and native Godot 4 Android AAB / iOS Xcode billing & rewarded-ad adapter wiring.
+2. No PR merged and no real payment/ad SDK activated in this commit.
 
 ## Previous: Phase 2 shop candidate
 
