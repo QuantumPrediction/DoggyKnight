@@ -1,0 +1,219 @@
+[
+  {
+    "number": 23,
+    "base": "claude/sleepy-hawking-8cvkvl",
+    "base_sha": "d9188279e0b4720dd35b7b7532f42a9dbb6f4b8e",
+    "head": "codex/guard-hud-contour",
+    "head_sha": "a6595b21a970c1f7b7586cb7d8e7e461863b7959"
+  },
+  {
+    "number": 24,
+    "base": "codex/guard-hud-contour",
+    "base_sha": "a6595b21a970c1f7b7586cb7d8e7e461863b7959",
+    "head": "codex/archer-guard-trial-pair",
+    "head_sha": "8859306a2c29769b02c36101d2b6104f4e91358c"
+  },
+  {
+    "number": 25,
+    "base": "codex/archer-guard-trial-pair",
+    "base_sha": "8859306a2c29769b02c36101d2b6104f4e91358c",
+    "head": "codex/keyboard-choice-cards",
+    "head_sha": "6254f092a6c18931cb884c5f6d16d0aed713d262"
+  },
+  {
+    "number": 26,
+    "base": "codex/keyboard-choice-cards",
+    "base_sha": "6254f092a6c18931cb884c5f6d16d0aed713d262",
+    "head": "codex/storybook-combat-motion",
+    "head_sha": "b413b36bd47e8cb614210d3d714ee5154be0d5bf"
+  },
+  {
+    "number": 27,
+    "base": "codex/storybook-combat-motion",
+    "base_sha": "b413b36bd47e8cb614210d3d714ee5154be0d5bf",
+    "head": "codex/field-chest-art",
+    "head_sha": "334fd00d8cfcfa4c68ff04d2bcac4f2899216511"
+  },
+  {
+    "number": 28,
+    "base": "codex/field-chest-art",
+    "base_sha": "334fd00d8cfcfa4c68ff04d2bcac4f2899216511",
+    "head": "codex/scarecrow-swing-art",
+    "head_sha": "f082bb3de6c919dd5ce2f894f7350d7d2bc7b791"
+  },
+  {
+    "number": 29,
+    "base": "codex/scarecrow-swing-art",
+    "base_sha": "f082bb3de6c919dd5ce2f894f7350d7d2bc7b791",
+    "head": "codex/archer-draw-motion",
+    "head_sha": "5255b03d3fde6cad3aa5aa535141e47fd53099ef"
+  },
+  {
+    "number": 30,
+    "base": "codex/archer-draw-motion",
+    "base_sha": "5255b03d3fde6cad3aa5aa535141e47fd53099ef",
+    "head": "codex/browser-playtest",
+    "head_sha": "d2e9b2b3443cbe1ff1ca3d45f597fe3cdcd5ff98"
+  },
+  {
+    "number": 31,
+    "base": "codex/browser-playtest",
+    "base_sha": "d2e9b2b3443cbe1ff1ca3d45f597fe3cdcd5ff98",
+    "head": "codex/first-chapter-playfeel",
+    "head_sha": "9b7ed6c449087ae8a89daea997fcecde707b085e"
+  },
+  {
+    "number": 32,
+    "base": "codex/first-chapter-playfeel",
+    "base_sha": "9b7ed6c449087ae8a89daea997fcecde707b085e",
+    "head": "codex/golden-knight-movement",
+    "head_sha": "5ac568a2f118deb07730f50fd68a0c2fd7a1f3a9"
+  },
+  {
+    "number": 33,
+    "base": "codex/golden-knight-movement",
+    "base_sha": "5ac568a2f118deb07730f50fd68a0c2fd7a1f3a9",
+    "head": "codex/first-fight-precision",
+    "head_sha": "53b07837d21c4cd7f0178992f73779092e49389c"
+  },
+  {
+    "number": 34,
+    "base": "codex/first-fight-precision",
+    "base_sha": "53b07837d21c4cd7f0178992f73779092e49389c",
+    "head": "codex/first-shield-encounter",
+    "head_sha": "de04fd387e36f946f28f0f1f6bc6bc6e60710564"
+  },
+  {
+    "number": 35,
+    "base": "codex/first-shield-encounter",
+    "base_sha": "de04fd387e36f946f28f0f1f6bc6bc6e60710564",
+    "head": "codex/six-episode-campaign",
+    "head_sha": "b5887097e9e193e8198a814d739ff5a3a8fc2b68"
+  },
+  {
+    "number": 36,
+    "base": "codex/six-episode-campaign",
+    "base_sha": "b5887097e9e193e8198a814d739ff5a3a8fc2b68",
+    "head": "codex/illustrated-armory-combinations",
+    "head_sha": "bc73d06d965cadd49f552ec6f53c50cc1a271629"
+  },
+  {
+    "number": 37,
+    "base": "codex/illustrated-armory-combinations",
+    "base_sha": "bc73d06d965cadd49f552ec6f53c50cc1a271629",
+    "head": "codex/technique-field-guide",
+    "head_sha": "1b00f40f88bfe50b9eba548f03b9a885cf467563"
+  },
+  {
+    "number": 38,
+    "base": "codex/technique-field-guide",
+    "base_sha": "1b00f40f88bfe50b9eba548f03b9a885cf467563",
+    "head": "codex/revive-combat-controls",
+    "head_sha": "04da56b0eed2b94a520d2576162c96c0aa25af85"
+  },
+  {
+    "number": 39,
+    "base": "codex/revive-combat-controls",
+    "base_sha": "04da56b0eed2b94a520d2576162c96c0aa25af85",
+    "head": "codex/chapter-scores-and-upgrade-cards",
+    "head_sha": "efc3d34896c022e86fe027367204874c75aa269e"
+  },
+  {
+    "number": 40,
+    "base": "codex/chapter-scores-and-upgrade-cards",
+    "base_sha": "efc3d34896c022e86fe027367204874c75aa269e",
+    "head": "codex/committed-attack-audio",
+    "head_sha": "085e6ba4cce580be125ef2688136fce91559d957"
+  },
+  {
+    "number": 41,
+    "base": "codex/committed-attack-audio",
+    "base_sha": "085e6ba4cce580be125ef2688136fce91559d957",
+    "head": "codex/illuminated-ultimates",
+    "head_sha": "91095ce46c1471708d05c50d061ae2bf71da1765"
+  },
+  {
+    "number": 42,
+    "base": "codex/illuminated-ultimates",
+    "base_sha": "91095ce46c1471708d05c50d061ae2bf71da1765",
+    "head": "codex/fitting-room-comparison",
+    "head_sha": "507518dbe882a26c7ca6af5123e5b2d363226c81"
+  },
+  {
+    "number": 43,
+    "base": "codex/fitting-room-comparison",
+    "base_sha": "507518dbe882a26c7ca6af5123e5b2d363226c81",
+    "head": "codex/endless-trial-record",
+    "head_sha": "88bc2b8a75dc13d3be4d4138b2be17917cf31a62"
+  },
+  {
+    "number": 44,
+    "base": "codex/endless-trial-record",
+    "base_sha": "88bc2b8a75dc13d3be4d4138b2be17917cf31a62",
+    "head": "codex/camp-fireside-company",
+    "head_sha": "5bfc23adcd7de1d8e23b8bd124c62e4de2eca786"
+  },
+  {
+    "number": 45,
+    "base": "codex/camp-fireside-company",
+    "base_sha": "5bfc23adcd7de1d8e23b8bd124c62e4de2eca786",
+    "head": "codex/illustrated-chapter-journal",
+    "head_sha": "d40b71cc55f90d820859328180298cbfe047c2e1"
+  },
+  {
+    "number": 46,
+    "base": "codex/illustrated-chapter-journal",
+    "base_sha": "d40b71cc55f90d820859328180298cbfe047c2e1",
+    "head": "codex/morgana-spell-signs",
+    "head_sha": "69fba46119b2f3cbed07c9a0611af6f1957f0ded"
+  },
+  {
+    "number": 47,
+    "base": "codex/morgana-spell-signs",
+    "base_sha": "69fba46119b2f3cbed07c9a0611af6f1957f0ded",
+    "head": "codex/fireside-keepsakes",
+    "head_sha": "78473a0a6e070f646844751a0c88f97db5858710"
+  },
+  {
+    "number": 48,
+    "base": "codex/fireside-keepsakes",
+    "base_sha": "78473a0a6e070f646844751a0c88f97db5858710",
+    "head": "codex/illustrated-training-manual",
+    "head_sha": "01e4bce7909bcb1a639f472a93fd0e9a051856e8"
+  },
+  {
+    "number": 49,
+    "base": "codex/illustrated-training-manual",
+    "base_sha": "01e4bce7909bcb1a639f472a93fd0e9a051856e8",
+    "head": "codex/campaign-fieldbook",
+    "head_sha": "fe4fa1da1603e55fa3f637e5178fda3f21b927b1"
+  },
+  {
+    "number": 50,
+    "base": "codex/campaign-fieldbook",
+    "base_sha": "fe4fa1da1603e55fa3f637e5178fda3f21b927b1",
+    "head": "codex/knights-travel-desk",
+    "head_sha": "b37be37cac62076b5ec634d8ab0c4e794babe0c2"
+  },
+  {
+    "number": 51,
+    "base": "codex/knights-travel-desk",
+    "base_sha": "b37be37cac62076b5ec634d8ab0c4e794babe0c2",
+    "head": "codex/knight-craft-pass",
+    "head_sha": "2aaf7ec00f712174d542e7f655f4b4b1358cad4e"
+  },
+  {
+    "number": 52,
+    "base": "codex/knight-craft-pass",
+    "base_sha": "2aaf7ec00f712174d542e7f655f4b4b1358cad4e",
+    "head": "codex/mobile-phase1",
+    "head_sha": "29abb217f0f80c9613ee17276719a7e2b7e0bb4d"
+  },
+  {
+    "number": 53,
+    "base": "codex/mobile-phase1",
+    "base_sha": "29abb217f0f80c9613ee17276719a7e2b7e0bb4d",
+    "head": "codex/mobile-phase2",
+    "head_sha": "919bc772e6724d3f262b86ed5e718a143f9be0b5"
+  }
+]

@@ -1,3 +1,28 @@
+# Integration checkpoint — governance review and merge preparation
+
+2026-12-04 (Hong Kong). The owner requested ASGA Governance Verdict review and
+repository integration. Merge authorization is explicit; the earlier draft-only
+restriction is superseded. The definition of ASGA is still awaiting clarification,
+so no ASGA pass or completed merge is claimed.
+
+PR #53 now targets `claude/sleepy-hawking-8cvkvl` at `d9188279e0b4720dd35b7b7532f42a9dbb6f4b8e`.
+All 31 original PR heads form one ancestor chain; the 78-commit baseline merges
+to the exact candidate tree. Source fix `184099bc54c6da8693c9b0e3769cea3d261dc34c`
+preserves ownership and receipt evidence when provider input is malformed.
+Two red regressions were reproduced, and the focused suite now passes 59/59;
+web tests pass 21/21. The complete game suite passes **1,190/1,190**, and the
+release PCK verifies roster, commerce and all six chapters/36 rooms. The cold
+import recovered on its second pass; release/packed checks were clean. Existing
+shutdown resource warnings remain. [Review and evidence](../validation/governance-merge/README.md).
+
+[Scope](../requests/20261204-INT-governance-merge.md). Next: apply the owner's ASGA
+rules to the concrete review evidence, then use a head-SHA-guarded merge if they
+pass. Native rendering, actual devices, real payments and Phase 3 remain open.
+Public v29 was not redeployed. Historical checkpoints below retain their original
+session limits and do not cancel the latest merge authorization.
+
+---
+
 # Integration checkpoint — mobile Phase 2
 
 2026-12-04 (Hong Kong). `codex/mobile-phase2` continues Phase 1 `29abb217f0f80c9613ee17276719a7e2b7e0bb4d` / draft #52 under the owner's continuation instruction. [Contract](../requests/20261204-INT-mobile-phase2.md) · [24 implemented changes and review gates](../validation/mobile-phase2/README.md).

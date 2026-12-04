@@ -1,5 +1,7 @@
 # CLAUDE.md —《金毛騎士》原型
 
+2026-12-04 最新接續：擁有人要求 ASGA 治理裁決及合併。PR #53 已改為直接指向實際預設分支，整合 #23–52 的相依歷史；購買資料損壞的兩項修正見 `184099b`。ASGA 條文仍待釐清，尚未合併。請先讀 `docs/PROJECT_STATE.md` 及 `docs/requests/20261204-INT-governance-merge.md`；以下各輪內容保留為歷史，不能取代最新合併授權或用作上架認證。
+
 本輪以合併 [PR #22](https://github.com/QuantumPrediction/DoggyKnight/pull/22) 的 `d918827` 為基準，在[草稿 PR #23](https://github.com/QuantumPrediction/DoggyKnight/pull/23) 建立固定 HUD 底板下預警外框的四路配對量測門檻；正式 HUD、戰鬥、存檔與數值沒有改動。接續前先核對實際預設分支及進行中的 PR；見 [整合狀態](docs/PROJECT_STATE.md) 與 [本輪證據](docs/validation/hud-contour/README.md)。
 
 目前接續入口為 `docs/PROJECT_STATE.md`。0.9.1 在已合併的 0.9.0 上處理戰鬥提示、弓兵預警一致性與測試生命週期；跨線整合合約為 `docs/requests/20261120-INT-combat-readability.md`。不新增下載包、不改存檔／平衡數值；原生崩潰與真人品質驗證仍是待辦。

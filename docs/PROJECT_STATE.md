@@ -2,7 +2,39 @@
 
 Updated: 2026-12-04 (Hong Kong). Version: **0.9.1 development source**.
 
-## Current: Phase 2 shop candidate
+## Current: Governance review and integration preparation
+
+The owner explicitly requested an **ASGA Governance Verdict review and merge** on
+2026-12-04. This supersedes the earlier draft-only merge limit. PR #53 now targets
+the actual default branch, `claude/sleepy-hawking-8cvkvl`, at
+`d9188279e0b4720dd35b7b7532f42a9dbb6f4b8e`. The original 31 PRs (#23–53) are one
+dependent stack containing 78 commits; ancestry and the unchanged baseline merge
+tree were verified. No PR has been merged in this review.
+
+Source fix `184099bc54c6da8693c9b0e3769cea3d261dc34c` (tree
+`2980fca9ace59928b79034d9edbef429f9a3f3d7`) rejects malformed provider entitlement
+values and parseable but structurally corrupt mock receipt journals. Existing
+ownership and receipt evidence are preserved; valid backup recovery and explicit
+verified-empty revocation remain supported. The two defects were reproduced
+before the fix. [Review contract](requests/20261204-INT-governance-merge.md).
+
+The requested ASGA definition was not found in the repository, available rules or
+retrieved project context. The owner has been asked for the intended criteria.
+Do not label the ordinary engineering review as an ASGA pass or merge before that
+requested review is resolved. This is a missing review specification, not a
+request to repeat merge authorization. [Governance review and findings](validation/governance-merge/README.md)
+and [checks](validation/governance-merge/checks.json) record **1,190/1,190 game
+tests**, including **59/59 mobile**, **21/21 web**, and successful release-mode
+PCK verification of roster, shop purchase/restore/reload/isolation and six
+chapters. The cold import recovered on its second pass; release/export checks
+were clean. Existing shutdown resource warnings remain. These checks cover
+source fix `184099b`; the later checkpoint changes only documentation/evidence.
+
+Public v29 is unchanged and does not include this review's data-validation fix.
+Rendering, browser persistence, physical devices and production purchase/consent
+integration remain separate release gates. Phase 3 has not started.
+
+## Previous: Phase 2 shop candidate
 
 On `codex/mobile-phase2`, based on Phase 1 head `29abb217f0f80c9613ee17276719a7e2b7e0bb4d` (draft #52). The owner explicitly asked to continue on 2026-12-04. The public v28 file diagnostic now passes; WebGL 2 rendering and physical-device checks remain open. [Continuation contract](requests/20261204-INT-mobile-phase2.md).
 

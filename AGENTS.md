@@ -24,3 +24,9 @@ Read `CLAUDE.md` and the relevant development contract before implementation.
   documents, tests and screenshots to QuantumPrediction/DoggyKnight and a draft PR,
   and asked to continue development toward the quality goal. Do not ask again for
   that approved scope. This does not authorize merging or store/payment activation.
+- On 2026-12-04 the owner explicitly requested an ASGA Governance Verdict review
+  and repository PR merge. This later instruction authorizes the merge after the
+  requested review and supersedes the earlier draft-only merge limit. The ASGA
+  criteria are currently awaiting owner clarification; do not invent a standard
+  or claim certification. See `docs/requests/20261204-INT-governance-merge.md` and
+  the current handoff. Real payments, Phase 3 and store activation remain gated.

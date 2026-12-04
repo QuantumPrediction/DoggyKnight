@@ -1,0 +1,174 @@
+== 匯入資源 ==
+== 執行測試 ==
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+res://tests/mobile/test_character_behaviors.gd
+  ok      test_warden_front_guard_rejects_rear_and_unknown_origin_and_counters_once
+  ok      test_storm_charges_only_on_movement_and_chains_unique_nearby_targets
+  ok      test_dawn_needs_six_hits_and_ultimate_before_ranged_window
+  ok      test_character_meter_updates_without_hiding_threat_priority
+  ok      test_each_new_character_has_complete_art_and_data_driven_tactic
+
+res://tests/mobile/test_character_select.gd
+  ok      test_six_cards_and_locked_preview_cannot_emit_departure
+  ok      test_unlock_confirmation_requires_second_action_and_stays_in_safe_area
+  ok      test_all_character_actions_fit_two_phone_sizes_and_notches
+
+res://tests/mobile/test_daily_trials.gd
+  ok      test_preview_and_cancel_do_not_consume_and_reserved_survives_midnight
+  ok      test_reward_sources_fail_closed_and_adfree_still_has_shared_quota
+  ok      test_daily_reset_rollback_and_callback_replay
+
+res://tests/mobile/test_entitlements.gd
+  ok      test_verified_store_union_and_explicit_refund_preserve_earned_rights
+  ok      test_fund_unlocks_only_anchor_and_bundle_all_six
+  ok      test_consumable_grant_ledger_rejects_replay_after_restore
+  ok      test_malformed_verified_values_preserve_all_cached_and_earned_rights
+
+res://tests/mobile/test_hero_unlocks.gd
+  ok      test_coin_transaction_commits_once_and_roundtrips
+  ok      test_failed_write_retains_wallet_and_no_unlock
+  ok      test_insufficient_wrong_currency_and_premium_do_not_spend
+  ok      test_six_loadouts_share_collection_but_not_selected_weapon
+
+res://tests/mobile/test_mobile_flow.gd
+  ok      test_fresh_game_rejects_locked_direct_start_and_preserves_free_play
+  ok      test_story_trial_checkpoint_resume_keeps_run_and_character
+  ok      test_endless_resume_retains_wave_trial_and_revive_quota
+  ok      test_failed_unlock_and_failed_departure_do_not_consume_trial_or_currency
+
+res://tests/mobile/test_profile_migration.gd
+  ok      test_fresh_profile_only_has_starter_and_four_derived_flags
+  ok      test_all_legacy_versions_preserve_classes_currency_and_equipment
+  ok      test_malformed_profile_does_not_grant_authority_or_nonfinite_currency
+  ok      test_v12_migration_preserves_earned_roster_without_adding_legacy_or_commerce
+  ok      test_stage_ids_are_canonical_and_mastery_survives_roundtrip
+
+res://tests/mobile/test_purchase_service.gd
+  ok      test_catalog_value_ladder_and_ten_real_room_milestones
+  ok      test_normal_save_cannot_accept_a_mock_provider
+  ok      test_cancel_failed_and_pending_do_not_grant_or_create_receipts
+  ok      test_currency_purchase_reload_duplicate_receipt_and_restore
+  ok      test_wallet_write_failure_keeps_receipt_pending_until_recovery
+  ok      test_acknowledgement_failure_replays_the_same_receipt_without_double_credit
+WARNING: SaveStore: 存檔內容無效,當作沒有存檔
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] read (res://game/flow/save_store.gd:166)
+         [1] _account (res://platform/mock_purchase_backend.gd:93)
+         [2] pending_receipts (res://platform/mock_purchase_backend.gd:37)
+         [3] init (res://platform/purchase_service.gd:44)
+         [4] test_corrupt_provider_journal_neither_revokes_rights_nor_overwrites_evidence (res://tests/mobile/test_purchase_service.gd:108)
+         [5] _run (res://tests/framework/test_runner.gd:48)
+WARNING: SaveStore: 存檔內容無效,當作沒有存檔
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] read (res://game/flow/save_store.gd:166)
+         [1] _account (res://platform/mock_purchase_backend.gd:93)
+         [2] customer_info (res://platform/mock_purchase_backend.gd:18)
+         [3] init (res://platform/purchase_service.gd:50)
+         [4] test_corrupt_provider_journal_neither_revokes_rights_nor_overwrites_evidence (res://tests/mobile/test_purchase_service.gd:108)
+         [5] _run (res://tests/framework/test_runner.gd:48)
+WARNING: SaveStore: 存檔內容無效,當作沒有存檔
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] read (res://game/flow/save_store.gd:166)
+         [1] _account (res://platform/mock_purchase_backend.gd:93)
+         [2] customer_info (res://platform/mock_purchase_backend.gd:18)
+         [3] restorePurchases (res://platform/mock_purchase_backend.gd:80)
+         [4] restorePurchases (res://platform/purchase_service.gd:86)
+         [5] test_corrupt_provider_journal_neither_revokes_rights_nor_overwrites_evidence (res://tests/mobile/test_purchase_service.gd:109)
+         [6] _run (res://tests/framework/test_runner.gd:48)
+WARNING: SaveStore: 存檔內容無效,當作沒有存檔
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] read (res://game/flow/save_store.gd:166)
+         [1] _account (res://platform/mock_purchase_backend.gd:93)
+         [2] pending_receipts (res://platform/mock_purchase_backend.gd:37)
+         [3] purchaseProduct (res://platform/purchase_service.gd:68)
+         [4] test_corrupt_provider_journal_neither_revokes_rights_nor_overwrites_evidence (res://tests/mobile/test_purchase_service.gd:111)
+         [5] _run (res://tests/framework/test_runner.gd:48)
+WARNING: SaveStore: 存檔內容無效,當作沒有存檔
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] read (res://game/flow/save_store.gd:166)
+         [1] _account (res://platform/mock_purchase_backend.gd:93)
+         [2] purchaseProduct (res://platform/mock_purchase_backend.gd:59)
+         [3] purchaseProduct (res://platform/purchase_service.gd:71)
+         [4] test_corrupt_provider_journal_neither_revokes_rights_nor_overwrites_evidence (res://tests/mobile/test_purchase_service.gd:111)
+         [5] _run (res://tests/framework/test_runner.gd:48)
+  ok      test_corrupt_provider_journal_neither_revokes_rights_nor_overwrites_evidence
+  ok      test_parseable_corrupt_provider_journal_preserves_rights_and_receipt_evidence
+  ok      test_provider_write_failure_and_full_wallet_do_not_lose_awards
+WARNING: SaveStore: 使用上次完整存檔的備份恢復進度
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] read (res://game/flow/save_store.gd:163)
+         [1] _account (res://platform/mock_purchase_backend.gd:93)
+         [2] pending_receipts (res://platform/mock_purchase_backend.gd:37)
+         [3] init (res://platform/purchase_service.gd:44)
+         [4] test_provider_valid_backup_recovers_without_replaying_currency (res://tests/mobile/test_purchase_service.gd:158)
+         [5] _run (res://tests/framework/test_runner.gd:48)
+WARNING: SaveStore: 使用上次完整存檔的備份恢復進度
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] read (res://game/flow/save_store.gd:163)
+         [1] _account (res://platform/mock_purchase_backend.gd:93)
+         [2] customer_info (res://platform/mock_purchase_backend.gd:18)
+         [3] init (res://platform/purchase_service.gd:50)
+         [4] test_provider_valid_backup_recovers_without_replaying_currency (res://tests/mobile/test_purchase_service.gd:158)
+         [5] _run (res://tests/framework/test_runner.gd:48)
+WARNING: SaveStore: 使用上次完整存檔的備份恢復進度
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] read (res://game/flow/save_store.gd:163)
+         [1] _account (res://platform/mock_purchase_backend.gd:93)
+         [2] pending_receipts (res://platform/mock_purchase_backend.gd:37)
+         [3] purchaseProduct (res://platform/purchase_service.gd:68)
+         [4] test_provider_valid_backup_recovers_without_replaying_currency (res://tests/mobile/test_purchase_service.gd:161)
+         [5] _run (res://tests/framework/test_runner.gd:48)
+WARNING: SaveStore: 使用上次完整存檔的備份恢復進度
+     at: push_warning (core/variant/variant_utility.cpp:1033)
+     GDScript backtrace (most recent call first):
+         [0] read (res://game/flow/save_store.gd:163)
+         [1] _account (res://platform/mock_purchase_backend.gd:93)
+         [2] purchaseProduct (res://platform/mock_purchase_backend.gd:59)
+         [3] purchaseProduct (res://platform/purchase_service.gd:71)
+         [4] test_provider_valid_backup_recovers_without_replaying_currency (res://tests/mobile/test_purchase_service.gd:161)
+         [5] _run (res://tests/framework/test_runner.gd:48)
+  ok      test_provider_valid_backup_recovers_without_replaying_currency
+  ok      test_starter_requires_victory_and_never_regrants_after_restore
+  ok      test_late_fund_purchase_and_future_clear_grant_each_milestone_once
+  ok      test_restore_error_retains_rights_and_verified_empty_revokes_only_store
+  ok      test_owned_heroes_are_not_sold_twice_and_bundle_is_complete
+  ok      test_receipt_missing_matching_entitlement_or_conflicting_id_is_rejected
+  ok      test_purchase_events_distinguish_mock_and_emit_success_only_after_first_commit
+  ok      test_overlapping_calls_are_rejected_until_purchase_finishes
+
+res://tests/mobile/test_run_access.gd
+  ok      test_only_same_active_trial_can_resume_after_midnight_and_roundtrip
+  ok      test_owned_and_trial_permissions_are_distinct_in_both_modes
+  ok      test_first_clear_repeat_and_mastery_rewards_are_idempotent
+
+res://tests/mobile/test_shop_flow.gd
+  ok      test_starter_never_appears_before_victory_and_only_once_after_save
+  ok      test_failed_invitation_save_does_not_mark_offer_seen
+  ok      test_owned_fund_rewards_actual_clear_and_never_duplicate_callback
+  ok      test_shop_settings_and_armory_share_modal_ownership_and_return_focus
+  ok      test_mock_visit_survives_reload_without_changing_normal_save
+
+res://tests/mobile/test_shop_ui.gd
+  ok      test_confirmation_cancel_first_then_success_refreshes_wallet_and_ownership
+  ok      test_restore_buttons_exist_in_shop_and_settings_and_explain_empty_restore
+  ok      test_all_groups_and_product_details_fit_phone_safe_areas
+  ok      test_normal_shop_has_no_fake_price_or_working_purchase_button
+  ok      test_title_and_armory_entry_actions_are_distinct_and_fit_safe_areas
+  ok      test_settings_and_invitation_fit_safe_area_and_back_dismisses
+
+59 tests, 0 failed, 0 broken files
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+全部測試通過。
