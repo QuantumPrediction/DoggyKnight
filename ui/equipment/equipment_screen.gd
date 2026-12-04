@@ -140,6 +140,7 @@ func _ready() -> void:
 	_root.add_child(footer)
 	_help_button = _button("規則", _help)
 	footer.add_child(_help_button)
+	footer.add_child(_button(tr("UI_SHOP_TITLE"), func() -> void: EventBus.shop_requested.emit()))
 	footer.add_child(_button("返回", func() -> void:
 		if not back():
 			closed.emit()))

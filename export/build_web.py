@@ -21,7 +21,15 @@ ROOT_DIRS = ("assets", "core", "data", "game", "i18n", "platform", "ui")
 
 
 def godot(*args, env=None):
-    subprocess.run([ENGINE, "--headless", *map(str, args)], check=True, env=env)
+    result = subprocess.run([ENGINE, "--headless", *map(str, args)], env=env,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    print(result.stdout, end="", flush=True)
+    result.check_returncode()
+    # Godot can return zero after a release-script compilation error. Such a pack
+    # must never replace the prior working build, even if unrelated checks pass.
+    if "--import" not in args and any(message in result.stdout for message in
+            ("SCRIPT ERROR", "Parse Error", "Failed to load script")):
+        raise RuntimeError("Godot reported a script error; the prior output is preserved")
 
 
 def stage_sources(project):

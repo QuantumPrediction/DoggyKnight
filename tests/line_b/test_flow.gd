@@ -14,7 +14,7 @@ const RESULT_KEYS: Array[String] = [
 	# DEV_PLAN 4.13(v2.6)
 	"chapter", "chapter_name", "chapters_cleared", "chapter_count", "next_chapter_unlocked",
 	# DEV_PLAN 4.14(v2.7):打完最後一章(第六章)= 全劇終
-	"game_complete", "equipment_reward", "journey_goal", "journey_reward", "save_pending",
+	"game_complete", "equipment_reward", "journey_goal", "journey_reward", "growth_rewards", "save_pending",
 ]
 
 

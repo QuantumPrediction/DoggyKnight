@@ -771,3 +771,79 @@ UI_CHAR_ENDLESS_RESUME,無盡試煉已保存至第 %d 波。繼續時從下一�
 UI_CHAR_TRIAL_BADGE,本局試玩
 UI_CHAR_CONTINUE_ENDLESS,繼續無盡試煉
 UI_CHAR_COIN_GAP,金幣還差 %d
+UI_SHOP_TITLE,王室商店
+UI_SHOP_SETTINGS,設定
+UI_SHOP_ARMORY,軍械工坊
+UI_SHOP_MOCK_NOTICE,獨立模擬存檔 · 所有購買均不收費
+UI_SHOP_PREVIEW_NOTICE,商店預覽 · 真實付款尚未開放
+UI_SHOP_STARTER,初征禮包
+UI_SHOP_STARTER_DETAIL,一次性禮包：尋路葉盤 Lv.1、金幣與寶石。裝備也可在冒險中取得；沒有期限。
+UI_SHOP_AD_FREE,永久免廣告
+UI_SHOP_AD_FREE_DETAIL,永久權益。每日角色試玩可直接領取，次數不變。獎勵復活、雙倍金幣與重抽入口尚待開放。
+UI_SHOP_HERO_EARNED,永久解鎖這名角色。也可用遊戲內金幣或角色碎片免費解鎖。
+UI_SHOP_HERO_PREMIUM,永久解鎖這種玩法。也可在選角頁查看每日一局試玩資格。
+UI_SHOP_ALL_HEROES,全角色組合
+UI_SHOP_ALL_HEROES_DETAIL,永久解鎖目前六名角色，包括黎明騎士。不包含免廣告或成長基金獎勵。
+UI_SHOP_NEW_HEROES,本次新增：%s
+UI_SHOP_BUNDLE_NO_PRORATE,組合價格固定，已擁有角色不會再次發放，也不折抵價格。
+UI_SHOP_FUND,旅程成長基金
+UI_SHOP_FUND_DETAIL,"立即解鎖黎明騎士；六章內十個指定關卡，共 1,000 寶石與三件裝備。已通關部分立即補領，之後通關自動發獎。"
+UI_SHOP_GEMS,%d 寶石
+UI_SHOP_CURRENCY_DETAIL,可重複購買的消耗品。寶石不會過期；恢復購買不會重新發放已領取的寶石。
+UI_SHOP_REWARD_COINS,%d 金幣
+UI_SHOP_REWARD_GEMS,%d 寶石
+UI_SHOP_REWARD_SHARDS,%d 星鐵
+UI_SHOP_DUPLICATE_GEAR,若已收藏相同裝備，改領 %d 星鐵；不覆蓋原有等級。
+UI_SHOP_TAB_FEATURED,精選
+UI_SHOP_TAB_HEROES,角色
+UI_SHOP_TAB_GROWTH,旅程
+UI_SHOP_TAB_CURRENCY,寶石
+UI_SHOP_RESTORE,恢復購買
+UI_SHOP_WALLET,金幣 %d · 寶石 %d
+UI_SHOP_OWNED,已擁有
+UI_SHOP_UNAVAILABLE,尚未開放購買
+UI_SHOP_TRY_MOCK,開啟獨立購買測試
+UI_SHOP_RETURN_NORMAL,回到普通存檔
+UI_SHOP_STARTER_LOCKED,首次通過 1-1 後開放。
+UI_SHOP_CONFIRM,模擬購買「%s」；參考價格 %s，不會收費。
+UI_SHOP_CANCEL,取消
+UI_SHOP_CONFIRM_MOCK,確認模擬購買
+UI_SHOP_BUY_MOCK,檢視模擬購買 · %s
+UI_SHOP_MILESTONES,六章旅程 · 十個里程碑
+UI_SHOP_COLLECTED,已領取
+UI_SHOP_REACHED,已通關，待領取
+UI_SHOP_NOT_REACHED,尚未通關
+UI_SHOP_MOCK_CLEAR,測試：完成下一個里程碑
+UI_SHOP_WORKING,正在處理，請稍候…
+UI_SHOP_PENDING_DELIVERY,有已確認但尚待完成的模擬交易。先補領，毋須再次購買。
+UI_SHOP_RETRY_DELIVERY,補領已確認獎勵
+UI_SHOP_SUCCESS,已保存購買內容。
+UI_SHOP_RESTORED,已恢復永久權益；消耗品不會重發。
+UI_SHOP_NOTHING_RESTORE,查詢完成，沒有可恢復的永久購買。
+UI_SHOP_FUND_GRANTED,已自動領取 %d 個基金里程碑。
+UI_SHOP_RESULT_FUND,基金 %s：%s
+UI_SHOP_RESULT_CANCELLED,已取消，沒有發放獎勵。
+UI_SHOP_RESULT_FAILED,查詢失敗，現有權益與餘額維持不變。
+UI_SHOP_RESULT_UNAVAILABLE,付款服務尚未接通。可開啟獨立測試存檔體驗模擬購買。
+UI_SHOP_RESULT_PENDING,尚待核准，未發放獎勵。
+UI_SHOP_RESULT_SAVE_FAILED,未能保存，獎勵尚未領取。請補領已確認獎勵，勿重複購買。
+UI_SHOP_RESULT_PROVIDER_SAVE_FAILED,模擬收據未能保存，沒有完成購買。
+UI_SHOP_RESULT_ALREADY_OWNED,已擁有此內容，毋須重複購買。
+UI_SHOP_RESULT_NOT_ELIGIBLE,首次通過 1-1 後才會開放。
+UI_SHOP_RESULT_BUSY,上一項操作仍在處理。
+UI_SHOP_RESULT_PENDING_DELIVERY,先補領已確認獎勵，毋須再次購買。
+UI_SHOP_RESULT_WALLET_FULL,餘額已達上限；獎勵仍待領取，請先騰出空間。
+UI_SHOP_RESULT_INVALID_RECEIPT,收據未通過核對，沒有更改餘額。
+UI_SHOP_RESULT_INVALID_PRODUCT,無法取得此商品。
+UI_SHOP_RESULT_ALL_MILESTONES,十個示範里程碑均已完成。
+UI_SHOP_SETTING_SOUND_ON,音效
+UI_SHOP_SETTING_MUSIC_ON,音樂
+UI_SHOP_SETTING_HAPTICS_ON,震動
+UI_SHOP_MOCK_VERIFIED,下次模擬：成功
+UI_SHOP_MOCK_CANCELLED,下次模擬：取消
+UI_SHOP_MOCK_FAILED,下次模擬：失敗
+UI_SHOP_MOCK_PENDING,下次模擬：待核准
+UI_SHOP_STARTER_INVITE,初征完成
+UI_SHOP_STARTER_INVITE_DETAIL,初征禮包已開放。可在商店查看，也可直接繼續冒險；稍後仍能購買。
+UI_SHOP_SKIP,稍後再看
+UI_SHOP_VIEW_STARTER,查看禮包

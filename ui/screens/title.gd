@@ -34,6 +34,8 @@ signal continue_pressed
 signal credits_pressed
 signal endless_pressed
 signal training_pressed
+signal shop_pressed
+signal settings_pressed
 
 const SMALL_BUTTON: Vector2 = Vector2(62, 26)
 
@@ -209,6 +211,20 @@ func _ready() -> void:
 	_journey_button.add_theme_font_size_override(&"font_size", 10)
 	_journey_button.pressed.connect(_open_journey)
 	row.add_child(_journey_button)
+	var commerce_row := HBoxContainer.new()
+	commerce_row.add_theme_constant_override(&"separation", int(UiKit.GAP))
+	_buttons.add_child(commerce_row)
+	for id in ["SHOP", "SETTINGS"]:
+		var button := UiKit.button(tr("UI_SHOP_TITLE" if id == "SHOP" else "UI_SHOP_SETTINGS"), &"ButtonAlt", SMALL_BUTTON)
+		button.name = "ShopButton" if id == "SHOP" else "SettingsButton"
+		button.add_theme_font_size_override(&"font_size", 10)
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.pressed.connect(func() -> void:
+			if id == "SHOP":
+				shop_pressed.emit()
+			else:
+				settings_pressed.emit())
+		commerce_row.add_child(button)
 
 	_version = UiKit.label(tr("UI_VERSION") % ProjectSettings.get_setting("application/config/version", "0.1.0"),
 			&"LabelLight", HORIZONTAL_ALIGNMENT_RIGHT)
@@ -220,7 +236,7 @@ func _ready() -> void:
 	_gallery_button.add_theme_font_size_override(&"font_size", 9)
 	_gallery_button.pressed.connect(_open_journal)
 	add_child(_gallery_button)
-	_equipment_button = UiKit.button("裝備與商店", &"ButtonAlt", Vector2(70, 24))
+	_equipment_button = UiKit.button(tr("UI_SHOP_ARMORY"), &"ButtonAlt", Vector2(70, 24))
 	_equipment_button.add_theme_font_size_override("font_size", 9)
 	_equipment_button.pressed.connect(func() -> void: EventBus.equipment_requested.emit())
 	add_child(_equipment_button)

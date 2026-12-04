@@ -113,6 +113,7 @@
       const pastime = ['scroll', 'wake', 'fish'].includes(game) ? game : 'scroll';
       const role = ['knight', 'mage', 'archer'].includes(query.get('role')) ? query.get('role') : 'knight';
       const visits = new Map([
+        ['shop', { scene: 'res://game/flow/shop_visit.tscn', end: '獨立商店測試已結束。', action: '回到冒險', gallery: './' }],
         ['roster', { scene: 'res://game/flow/roster_visit.tscn', end: '六角色獨立試玩已結束。', action: '回到冒險', gallery: './' }],
         ['trial', { scene: 'res://game/flow/field_visit.tscn', args: ['--', role, 'trial'], end: '無盡短訪已結束。', action: '回到無盡試煉', gallery: 'trials/' }],
         ['field', { scene: 'res://game/flow/field_visit.tscn', args: ['--', role], end: '麥田試行已結束。', action: '翻閱冒險實拍', gallery: 'fieldbook/' }],

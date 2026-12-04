@@ -4,7 +4,8 @@ extends RefCounted
 static func defaults() -> Dictionary:
 	return {"selected_character": "golden_knight", "hero_shards": 0,
 		"ownership": {"earned": [], "legacy": []},
-		"store": {"verified": false, "ad_free": false, "growth_fund_owned": false, "all_heroes": false, "characters": [], "verified_at": 0},
+		"store": {"verified": false, "ad_free": false, "growth_fund_owned": false, "all_heroes": false, "starter_pack_owned": false, "characters": [], "verified_at": 0},
+		"commerce": CommerceState.defaults(),
 		"reward_grants": {}, "daily_trial": {"day": -1, "highest_day": -1, "character_id": "", "state": "", "request_id": "", "run_id": ""},
 		"active_run": {}, "story_run": {}, "endless_checkpoint": {}, "growth_fund_milestones": [],
 		"journey": {"seen_stages": [], "mastery": {"golden_knight": 0, "moon_sage": 0, "forest_ranger": 0, "shield_warden": 0, "storm_weaver": 0, "dawn_knight": 0}, "target_character": "moon_sage", "runs_started": 0, "last_reward": {}}}
@@ -48,10 +49,11 @@ static func sanitize(raw: Variant) -> Dictionary:
 	var cached: Variant = raw.get("store", {})
 	if cached is Dictionary and flag(cached.get("verified", false)):
 		out.store.verified = true
-		for key in ["ad_free", "growth_fund_owned", "all_heroes"]:
+		for key in ["ad_free", "growth_fund_owned", "all_heroes", "starter_pack_owned"]:
 			out.store[key] = flag(cached.get(key, false))
 		out.store.characters = ids(cached.get("characters", []))
 		out.store.verified_at = number(cached.get("verified_at", 0), 4102444800)
+	out.commerce = CommerceState.sanitize(raw.get("commerce", {}))
 	var grants: Variant = raw.get("reward_grants", {})
 	if grants is Dictionary:
 		for key in grants:

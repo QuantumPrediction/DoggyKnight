@@ -578,6 +578,9 @@ func _present_journey() -> void:
 		journey_receipt.text = tr("UI_JOURNEY_RESULT") % [int(reward.shards), Characters.display_name(reward.character_id), int(reward.mastery)]
 		if reward.get("rank_up", false):
 			journey_receipt.text += "\n" + tr("UI_JOURNEY_RANK_UP") % tr(JourneyProgression.RULES.mastery_keys[JourneyProgression.rank_for(int(reward.mastery))])
+	var growth: Array = _result.get("growth_rewards", [])
+	for milestone_reward: Dictionary in growth:
+		journey_receipt.text += "\n" + tr("UI_SHOP_RESULT_FUND") % [milestone_reward.stage, CommerceCatalog.reward_copy(milestone_reward.reward)]
 	var goal := str(_result.get("journey_goal", ""))
 	if goal != "":
 		journey_receipt.text += ("\n" if journey_receipt.text != "" else "") + goal

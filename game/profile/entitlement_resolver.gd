@@ -12,7 +12,7 @@ static func resolve(profile: Dictionary) -> Dictionary:
 	elif p.store.growth_fund_owned and not unlocked.has("dawn_knight"):
 		unlocked.append("dawn_knight")
 	return {"ad_free": p.store.ad_free, "unlocked_characters": unlocked,
-		"growth_fund_owned": p.store.growth_fund_owned, "starter_pack_claimed": p.reward_grants.has("starter_pack")}
+		"growth_fund_owned": p.store.growth_fund_owned, "starter_pack_claimed": p.reward_grants.has("starter_pack") or p.store.starter_pack_owned}
 
 static func owns(profile: Dictionary, id: Variant) -> bool:
 	return Characters.known(id) and resolve(profile).unlocked_characters.has(str(id))

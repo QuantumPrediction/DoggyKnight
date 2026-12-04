@@ -120,7 +120,7 @@ func _check_mobile_roster() -> bool:
 	var profiles = load("res://game/profile/profile_state.gd")
 	var access = load("res://game/profile/entitlement_resolver.gd")
 	var store_type = load("res://game/flow/save_store.gd")
-	if characters == null or profiles == null or access == null or store_type == null or store_type.VERSION != 12:
+	if characters == null or profiles == null or access == null or store_type == null or store_type.VERSION != 13:
 		return false
 	var profile: Dictionary = profiles.defaults()
 	if access.resolve(profile).unlocked_characters != ["golden_knight"]:
@@ -158,7 +158,7 @@ func _check_mobile_roster() -> bool:
 	var after := FileAccess.get_sha256("user://save.json") if FileAccess.file_exists("user://save.json") else ""
 	if not valid or before != after:
 		return false
-	print("MOBILE_ROSTER_OK six characters, nine artworks, v12 disk roundtrip, earned unlock and isolated preview")
+	print("MOBILE_ROSTER_OK six characters, nine artworks, v13 disk roundtrip, earned unlock and isolated preview")
 	return true
 
 
@@ -166,6 +166,10 @@ func _check() -> void:
 	TranslationServer.set_locale("zh_TW")
 	if not await _check_mobile_roster():
 		push_error("Packed mobile roster or profile failed")
+		quit(1)
+		return
+	if not await _check_mobile_shop():
+		push_error("Packed mobile commerce failed")
 		quit(1)
 		return
 	var source := ConfigFile.new()
@@ -382,6 +386,59 @@ func _check() -> void:
 	pause.queue_free()
 	await process_frame
 	quit(0)
+
+func _check_mobile_shop() -> bool:
+	var catalog = load("res://game/commerce/commerce_catalog.gd")
+	var mock_store = load("res://game/flow/commerce_mock_save_store.gd")
+	var store_type = load("res://game/flow/save_store.gd")
+	var scene := load("res://game/flow/shop_visit.tscn") as PackedScene
+	var art := load("res://assets/illustrated/shop/royal_outfitter.webp") as Texture2D
+	if scene == null or art == null or art.get_size() != Vector2(1024, 1536) or catalog.RULES.products.size() != 12 or catalog.RULES.milestones.size() != 10:
+		return false
+	for entry in catalog.RULES.products:
+		if tr(entry.description) == entry.description:
+			return false
+	mock_store.new().delete()
+	store_type.new(mock_store.ACCOUNT_PATH).delete()
+	var before := FileAccess.get_sha256("user://save.json") if FileAccess.file_exists("user://save.json") else ""
+	var visit := scene.instantiate()
+	root.add_child(visit)
+	await process_frame
+	var flow = visit.get_node("Main")
+	var valid: bool = flow.purchases.is_mock() and flow._commerce_panel.restore_button.visible
+	flow._close_commerce()
+	await process_frame
+	flow.get_screen().find_child("SettingsButton", true, false).pressed.emit()
+	valid = valid and flow._commerce_panel != null and flow._commerce_panel.restore_button.visible
+	flow._close_commerce()
+	await process_frame
+	flow.get_screen().find_child("ShopButton", true, false).pressed.emit()
+	valid = valid and flow._commerce_panel != null and flow._commerce_panel.restore_button.visible
+	flow.purchases.backend.next_outcome = "cancelled"
+	var cancelled: Dictionary = await flow.purchases.purchaseProduct("gems_360")
+	valid = valid and not cancelled.ok and root.get_node("GameState").equipment.gems == 0
+	var bought: Dictionary = await flow.purchases.purchaseProduct("gems_120")
+	var fund: Dictionary = await flow.purchases.purchaseProduct("growth_fund")
+	valid = valid and bought.ok and fund.ok and root.get_node("GameState").equipment.gems == 160
+	flow._mock_next_milestone()
+	valid = valid and root.get_node("GameState").equipment.gems == 220
+	var restored: Dictionary = await flow.purchases.restorePurchases()
+	valid = valid and restored.ok and flow.purchases.getEntitlements().unlocked_characters.has("dawn_knight")
+	visit.free()
+	await process_frame
+	visit = scene.instantiate()
+	root.add_child(visit)
+	await process_frame
+	valid = valid and root.get_node("GameState").equipment.gems == 220
+	visit.free()
+	await process_frame
+	var after := FileAccess.get_sha256("user://save.json") if FileAccess.file_exists("user://save.json") else ""
+	mock_store.new().delete()
+	store_type.new(mock_store.ACCOUNT_PATH).delete()
+	if not valid or before != after:
+		return false
+	print("MOBILE_SHOP_OK 12 products, 10 milestones, original art, cancel/buy/restore/reload, protected normal save")
+	return true
 
 func _same_audio(packed: AudioStreamOggVorbis, source: AudioStreamOggVorbis) -> bool:
 	var a := packed.packet_sequence

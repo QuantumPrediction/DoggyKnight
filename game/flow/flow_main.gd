@@ -162,6 +162,10 @@ var _chapter_departure: int = 0
 var _campaign_credits: bool = false
 var _equipment_rng := RandomNumberGenerator.new()
 var _equipment_screen: Control
+var purchases: PurchaseService
+var _commerce_panel: Control
+var _commerce_focus: WeakRef
+var _commerce_screen_mode: int = Node.PROCESS_MODE_INHERIT
 var _restoring_checkpoint: bool = false
 var _last_snack_balance: int = 0
 var _last_result: Dictionary = {}
@@ -279,8 +283,13 @@ func _ready() -> void:
 	if save_store == null:
 		save_store = SaveStore.new(save_path)
 	_load_save()
+	purchases = PurchaseService.new(save_store, _save_snapshot, _adopt_purchase_save)
+	var purchase_boot := purchases.init()
+	if not purchase_boot.get("ok", false) and purchase_boot.get("reason") != "unavailable":
+		PlatformLog.note("purchase", "Pending mock delivery: " + str(purchase_boot.get("reason", "failed")))
 
 	EventBus.equipment_requested.connect(_open_equipment)
+	EventBus.shop_requested.connect(_open_shop)
 	EventBus.guard_lesson_requested.connect(_replay_guard_lesson)
 	EventBus.guard_lesson_completed.connect(_on_guard_lesson_completed)
 	EventBus.guard_lesson_dismissed.connect(_on_guard_lesson_dismissed)
@@ -297,6 +306,7 @@ func _exit_tree() -> void:
 	_switch_serial += 1          # 讓還在等轉場的步驟不再繼續
 	for pair: Array in [
 		[EventBus.equipment_requested, _open_equipment],
+		[EventBus.shop_requested, _open_shop],
 		[EventBus.guard_lesson_requested, _replay_guard_lesson],
 		[EventBus.guard_lesson_completed, _on_guard_lesson_completed],
 		[EventBus.guard_lesson_dismissed, _on_guard_lesson_dismissed],
@@ -659,6 +669,10 @@ func show_title() -> void:
 	FlowParts.connect_if_present(_screen, &"new_game_pressed", _on_title_new_game)
 	FlowParts.connect_if_present(_screen, &"continue_pressed", _on_title_continue)
 	FlowParts.connect_if_present(_screen, &"credits_pressed", _on_title_credits)
+	FlowParts.connect_if_present(_screen, &"shop_pressed", _open_shop)
+	FlowParts.connect_if_present(_screen, &"settings_pressed", _open_purchase_settings)
+	if purchases != null and purchases.is_mock():
+		FlowParts.call_if_present(_screen, &"show_access_error", [tr("UI_SHOP_MOCK_NOTICE")])
 	if _screen != null and _screen.has_signal(&"endless_pressed"):
 		_screen.connect(&"endless_pressed", _on_title_endless)
 	if _screen != null and _screen.has_signal(&"training_pressed"):
@@ -886,6 +900,7 @@ func _on_level_cleared() -> void:
 		GameState.chapter_cleared = true    # 打完一章(第一章:解鎖困難模式與無盡試煉;立即存檔)
 		GameState.chapters_cleared = maxi(GameState.chapters_cleared, _run_chapter)   # 解鎖下一章
 	_clear_record = _record_stars(level)
+	GameState.profile.commerce.completed_play_seconds = mini(CommerceCatalog.RULES.starter_offer_min_seconds, GameState.profile.commerce.completed_play_seconds + int(_session.time_sec if _session != null else 0))
 	var bonus := economy.clear_reward(_clear_record["stars"], _run_difficulty == HARD)
 	_clear_record["snack_bonus"] = bonus
 	GameState.snacks += bonus
@@ -905,6 +920,7 @@ func _on_level_cleared() -> void:
 	_free_node(_tutorial)
 	_tutorial = null
 	EventBus.snacks_changed.emit(GameState.snacks)
+	_clear_record["growth_rewards"] = _grant_growth_rewards()
 	_clear_record["save_pending"] = not save_now()
 	_music(&"play", [&"chapter_clear" if chapter.is_last(_level_index) else &"victory"])
 	if not level.is_boss:
@@ -956,6 +972,7 @@ func _on_level_finished(victory: bool) -> void:
 		FlowParts.call_if_present(_screen, &"setup", [_last_result.duplicate(true)])
 		FlowParts.connect_if_present(_screen, &"continue_pressed", _on_results_continue)
 		FlowParts.connect_if_present(_screen, &"rest_pressed", _on_results_rest)
+		_queue_starter_invitation()
 	else:
 		_music(&"play", [&"fail"])
 		_set_state(State.FAILURE)
@@ -1005,6 +1022,7 @@ func _build_result(victory: bool) -> Dictionary:
 	var result := {
 		"equipment_reward": _clear_record.get("equipment_reward", {}),
 		"journey_reward": _clear_record.get("journey_reward", {}),
+		"growth_rewards": _clear_record.get("growth_rewards", []),
 		"journey_goal": JourneyProgression.next_goal(GameState.profile),
 		"save_pending": _clear_record.get("save_pending", false),
 		"level_id": level.id,
@@ -1186,9 +1204,10 @@ func _leave_current() -> void:
 		_session.teardown()
 		_free_node(_session)
 		_session = null
-	for node in [_equipment_screen, _hud, _trick_choice, _pause, _tutorial, _screen, _credits, _quit_dialog, _camp, _event_ui, _training]:
+	for node in [_commerce_panel, _equipment_screen, _hud, _trick_choice, _pause, _tutorial, _screen, _credits, _quit_dialog, _camp, _event_ui, _training]:
 		_free_node(node)
 	_equipment_screen = null
+	_commerce_panel = null
 	_event_ui = null
 	_training = null
 	_hud = null
@@ -1769,6 +1788,9 @@ func _on_training_gone(node: Node) -> void:
 # --- EventBus ---
 
 func _on_back_requested() -> void:
+	if is_instance_valid(_commerce_panel):
+		_commerce_panel.call("back")
+		return
 	if _equipment_screen != null:
 		if not _equipment_screen.back():
 			_close_equipment()
@@ -1847,7 +1869,7 @@ func _on_camp_left() -> void:
 # --- 介面訊號 ---
 
 func _title_is_idle() -> bool:
-	return state == State.TITLE and _credits == null and _quit_dialog == null and _training == null and _equipment_screen == null
+	return state == State.TITLE and _credits == null and _quit_dialog == null and _training == null and _equipment_screen == null and _commerce_panel == null
 
 
 ## v2.4:標題的「無盡試煉」(打完第一章才有;C 線的標題已先設定 GameState.mode)。
@@ -1927,6 +1949,9 @@ func _on_quit_confirmed() -> void:
 
 
 func _on_results_continue() -> void:
+	if purchases != null and purchases.is_busy():
+		return
+	_close_commerce()
 	if state != State.RESULTS:
 		return
 	if not save_now():
@@ -1942,6 +1967,9 @@ func _on_results_continue() -> void:
 
 
 func _on_results_rest() -> void:
+	if purchases != null and purchases.is_busy():
+		return
+	_close_commerce()
 	if state == State.RESULTS and _chapter_departure > 0:
 		if not save_now():
 			FlowParts.call_if_present(_screen, &"show_save_error", [])
@@ -1972,7 +2000,7 @@ func _has_unbanked_level() -> bool:
 	return _session != null and not is_endless() and _clear_record.is_empty() and not _checkpoint.is_empty()
 
 func _open_equipment() -> void:
-	if state not in [State.TITLE, State.CAMP] or _equipment_screen != null or _switching or _story_playing:
+	if state not in [State.TITLE, State.CAMP] or _equipment_screen != null or _commerce_panel != null or _switching or _story_playing:
 		return
 	if _camp is Camp:
 		if not _camp.is_menu_visible():
@@ -2031,3 +2059,121 @@ func _on_guard_lesson_completed() -> void:
 
 func _on_guard_lesson_dismissed() -> void:
 	GameState.guard_lesson_skipped = true
+
+# --- Phase 2: passive shop, isolated mock purchases and automatic fund rewards ---
+func _adopt_purchase_save(saved: Dictionary) -> void:
+	GameState.profile = saved.profile
+	GameState.equipment = saved.equipment
+
+func _grant_growth_rewards() -> Array:
+	var candidate := {"profile": GameState.profile.duplicate(true), "equipment": GameState.equipment.duplicate(true)}
+	var result := PurchaseGrants.grant_growth(candidate)
+	if result.ok:
+		_adopt_purchase_save(candidate)
+		return result.rewards
+	return []
+
+func _show_commerce(panel: Control) -> void:
+	var focus := get_viewport().gui_get_focus_owner()
+	_commerce_focus = weakref(focus) if focus != null else null
+	if is_instance_valid(_screen):
+		_commerce_screen_mode = _screen.process_mode
+		_screen.process_mode = Node.PROCESS_MODE_DISABLED
+	_commerce_panel = panel
+	var layer := CanvasLayer.new()
+	layer.layer = 56
+	add_child(layer)
+	layer.add_child(panel)
+	panel.tree_exited.connect(layer.queue_free)
+	if _camp is Camp:
+		_camp.set_armory_open(true)
+
+func _open_shop() -> void:
+	if state not in [State.TITLE, State.RESULTS, State.CAMP] or _switching or _story_playing or _commerce_panel != null:
+		return
+	if _credits != null or _quit_dialog != null or _training != null:
+		return
+	if _camp is Camp and _equipment_screen == null and not _camp.is_menu_visible():
+		return
+	_close_equipment()
+	var panel := ShopPanel.new()
+	panel.service = purchases
+	panel.closed.connect(_close_commerce)
+	panel.switch_save_requested.connect(_switch_commerce_save)
+	panel.milestone_requested.connect(_mock_next_milestone)
+	_show_commerce(panel)
+
+func _open_purchase_settings() -> void:
+	if not _title_is_idle() or _switching:
+		return
+	var panel := PurchaseSettings.new()
+	panel.service = purchases
+	panel.closed.connect(func() -> void:
+		if save_now():
+			_close_commerce()
+		else:
+			panel._feedback.text = tr("UI_SHOP_RESULT_SAVE_FAILED"))
+	_show_commerce(panel)
+
+func _close_commerce() -> void:
+	if _commerce_panel == null or (purchases != null and purchases.is_busy()):
+		return
+	_commerce_panel.queue_free()
+	_commerce_panel = null
+	if is_instance_valid(_screen):
+		_screen.process_mode = _commerce_screen_mode
+	if _camp is Camp:
+		_camp.set_armory_open(false)
+	if _commerce_focus != null:
+		var focus: Variant = _commerce_focus.get_ref()
+		if is_instance_valid(focus) and focus.is_visible_in_tree():
+			focus.grab_focus()
+
+func _switch_commerce_save() -> void:
+	if purchases.is_busy():
+		return
+	if not save_now():
+		if _commerce_panel is ShopPanel:
+			_commerce_panel.show_result({"ok": false, "reason": "save_failed"})
+		return
+	var scene := "res://game/flow/main.tscn" if purchases.is_mock() else "res://game/flow/shop_visit.tscn"
+	get_tree().change_scene_to_file.call_deferred(scene)
+
+func _mock_next_milestone() -> void:
+	if not purchases.is_mock() or purchases.is_busy() or not _commerce_panel is ShopPanel:
+		return
+	var result := SaveService.new(save_store).commit(_save_snapshot(), func(candidate: Dictionary) -> Dictionary:
+		for milestone in CommerceCatalog.RULES.milestones:
+			if not candidate.profile.journey.seen_stages.has(milestone.stage):
+				candidate.profile.journey.seen_stages.append(milestone.stage)
+				return PurchaseGrants.grant_growth(candidate)
+		return {"ok": false, "reason": "all_milestones"})
+	if result.get("ok", false):
+		_adopt_purchase_save(result.saved)
+	_commerce_panel.show_result(result)
+
+func _queue_starter_invitation() -> void:
+	var result_screen := _screen
+	await get_tree().create_timer(CommerceCatalog.RULES.starter_offer_delay_seconds).timeout
+	if is_inside_tree() and is_instance_valid(result_screen) and result_screen == _screen:
+		_maybe_starter_invitation()
+
+func _maybe_starter_invitation() -> void:
+	if GameState.profile.commerce.completed_play_seconds < CommerceCatalog.RULES.starter_offer_min_seconds:
+		return
+	if state != State.RESULTS or _commerce_panel != null or _clear_record.get("save_pending", false) or not CommerceCatalog.starter_eligible(GameState.profile) or GameState.profile.commerce.starter_offer_seen or CommerceCatalog.owned(GameState.profile, CommerceCatalog.product("starter_pack")):
+		return
+	var result := SaveService.new(save_store).commit(_save_snapshot(), func(candidate: Dictionary) -> Dictionary:
+		candidate.profile.commerce.starter_offer_seen = true
+		return {"ok": true})
+	if not result.get("ok", false):
+		return
+	_adopt_purchase_save(result.saved)
+	var invitation := StarterInvitation.new()
+	invitation.dismissed.connect(_close_commerce)
+	invitation.shop_requested.connect(func() -> void:
+		_close_commerce()
+		_open_shop()
+		if _commerce_panel is ShopPanel:
+			_commerce_panel.show_product("starter_pack"))
+	_show_commerce(invitation)

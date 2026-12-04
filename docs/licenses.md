@@ -175,3 +175,7 @@ GPT Image 參照本作三套角色原畫，為各職業繪製正面與背面落�
 ## 營地活動道具（2026-12-03）
 
 六件營地道具為本作以 GPT Image 製作的原創插畫：銀魚、金魚、舊靴、銅碗、喚醒鈴與蠟封卷軸。保留未修改的透明原稿，於 Godot 內按圖集區域顯示。[原稿指紋與生成說明](../assets/illustrated/camp/pastime_props_art.json)。
+
+## 王室補給商店（2026-12-04）
+
+`assets/illustrated/shop/royal_outfitter.webp` 是本作以 GPT Image 製作的原創森林商店背景。交付版僅轉為 WebP，不裁切、不調色、不加入文字。[提示詞、原稿與交付圖指紋](validation/mobile-phase2/art.md)。

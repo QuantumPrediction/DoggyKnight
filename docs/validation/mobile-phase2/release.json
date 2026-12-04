@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-04",
+  "github": {
+    "branch": "codex/mobile-phase2",
+    "base_commit": "29abb217f0f80c9613ee17276719a7e2b7e0bb4d",
+    "status": "source publication in progress"
+  },
+  "site": {
+    "project_id": "appgprj_6b03ee7aea748191a780539f1025d835",
+    "version_number": 29,
+    "version_id": "appgprj_6b03ee7aea748191a780539f1025d835~appgver_e33333187d6481918df11ce2fec66387",
+    "deployment_id": "appgdep_6b1222b47fd481919d688300e7fb9ca8",
+    "status": "succeeded",
+    "source_commit": "c2e0765b857c1519d40fb860b5fa87872050b7c3",
+    "asset_staging_commit": "ee0c1816e75386875bc8f6d6d51ff2dd1aad40f7",
+    "archive_sha256": "c3e2916a0a820514be7c3b48476f4f23cfb9b633ce49192e6dc91251e257bb1c",
+    "archive_bytes": 128614400,
+    "audience": "public",
+    "url": "https://doggy-knight-playtest.quantumprediction.chatgpt.site",
+    "shop_url": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=shop",
+    "browser_file_check_passed": true,
+    "browser_gameplay_verified": false
+  }
+}

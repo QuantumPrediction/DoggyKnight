@@ -1,8 +1,16 @@
 # The Golden Knight — current project state
 
-Updated: 2026-12-03 (Hong Kong). Version: **0.9.1 development source**.
+Updated: 2026-12-04 (Hong Kong). Version: **0.9.1 development source**.
 
-## Current: Phase 1 characters and permanent progression
+## Current: Phase 2 shop candidate
+
+On `codex/mobile-phase2`, based on Phase 1 head `29abb217f0f80c9613ee17276719a7e2b7e0bb4d` (draft #52). The owner explicitly asked to continue on 2026-12-04. The public v28 file diagnostic now passes; WebGL 2 rendering and physical-device checks remain open. [Continuation contract](requests/20261204-INT-mobile-phase2.md).
+
+Implemented: schema v13, 12 products, guarded persistent mock purchases, visible Shop/Settings restore, post-victory starter invitation with a 60-second gameplay floor, ten actual-room fund milestones, late-claim recovery, cancellation/failure handling and original outfitter art. [24 improvements and evidence](validation/mobile-phase2/README.md). Source, test and publication receipts are being finalized in that directory.
+
+End at a Phase 2 review candidate. Do not proceed to Phase 3, merge, activate real purchases or claim native/store readiness. Next gate: rendered shop/selector/combat, durable browser reload and physical phone controls, then Phase 2 review. Existing source/art/draft-PR publication authorization persists.
+
+## Previous: Phase 1 characters and permanent progression
 
 [Draft #52](https://github.com/QuantumPrediction/DoggyKnight/pull/52) contains implementation `a7d203529169dfbf77f95673537c69ff45fd4d60` (tree `92ff01c656dfb55dc9817ed3dd53ce46545ab75f`). Public **v28** deployed successfully from Site source `969b1f82759879483cec4e12b61d9d19a325d6b5`. [Normal game](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [Isolated roster visit](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=roster) · [Release receipt](validation/mobile-phase1/release.json). The final public-browser handoff could not complete because the execution/browser environment disconnected; the earlier local diagnostic is not a final public rendering check. Resume from the remote `codex/mobile-phase1` branch.
 

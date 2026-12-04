@@ -7,7 +7,7 @@ func test_fresh_profile_only_has_starter_and_four_derived_flags() -> void:
 	assert_false(ent.ad_free)
 	assert_false(ent.growth_fund_owned)
 	assert_false(ent.starter_pack_claimed)
-	assert_eq(SaveStore.VERSION, 12)
+	assert_eq(SaveStore.VERSION, 13)
 
 func test_all_legacy_versions_preserve_classes_currency_and_equipment() -> void:
 	for version in range(1, 12):
@@ -35,6 +35,23 @@ func test_malformed_profile_does_not_grant_authority_or_nonfinite_currency() -> 
 	assert_false(EntitlementResolver.resolve(p).ad_free)
 	assert_false(EntitlementResolver.owns(p, &"dawn_knight"))
 	assert_eq(p.daily_trial.day, -1)
+
+func test_v12_migration_preserves_earned_roster_without_adding_legacy_or_commerce() -> void:
+	var old := SaveStore.defaults()
+	old.version = 12
+	old.profile.erase("commerce")
+	old.profile.store.erase("starter_pack_owned")
+	old.profile.ownership.earned = ["forest_ranger"]
+	old.profile.selected_character = "forest_ranger"
+	old.profile.hero_shards = 17
+	var migrated := SaveStore.sanitize(old)
+	assert_eq(migrated.profile.ownership.earned, ["forest_ranger"])
+	assert_eq(migrated.profile.ownership.legacy, [])
+	assert_eq(migrated.profile.selected_character, "forest_ranger")
+	assert_eq(migrated.profile.hero_shards, 17)
+	assert_eq(migrated.profile.commerce, CommerceState.defaults())
+	assert_false(migrated.profile.store.starter_pack_owned)
+	assert_eq(SaveStore.sanitize(migrated), migrated)
 
 func test_stage_ids_are_canonical_and_mastery_survives_roundtrip() -> void:
 	var p := ProfileState.sanitize({"journey": {"seen_stages": ["1-1", "1-1", "01-1", "7-1", "6-6"], "mastery": {"shield_warden": 14, "bad": 999}}})

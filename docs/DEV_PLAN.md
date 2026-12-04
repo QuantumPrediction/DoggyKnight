@@ -1,3 +1,5 @@
+> 2026-12-04 owner-authorized continuation: [Phase 2](requests/20261204-INT-mobile-phase2.md) adds a passive shop, isolated persistent PurchaseService mock, first-clear invitation, ten actual-room fund milestones and restore controls. Save schema is v13. [Implemented scope and review limits](validation/mobile-phase2/README.md). Native billing, rewarded advertisements and full localization remain gated; this does not authorize activation or merge.
+
 > 2026-12-03 owner-approved scope update: Phase 1 of the [mobile architecture](requests/20261203-INT-mobile-phase1-plan.md) is implemented for review. [Actual 24 upgrades and progression](validation/mobile-phase1/README.md). Six character identities now coexist with the original three combat archetypes. Save schema is v12. Prior prototype restrictions on roster count are superseded for this approved scope. Native SDKs, shop, advertising and full localization remain behind the subsequent phase gates; the historical plan below does not authorize their activation.
 
 # 《金毛騎士》原型開發計劃(給 Claude Code)

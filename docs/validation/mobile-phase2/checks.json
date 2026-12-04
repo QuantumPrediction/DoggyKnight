@@ -1,0 +1,194 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Hong_Kong",
+  "phase": 2,
+  "branch": "codex/mobile-phase2",
+  "base_commit": "29abb217f0f80c9613ee17276719a7e2b7e0bb4d",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "implemented_improvements": 24,
+  "save_schema": 13,
+  "products": 12,
+  "fund_milestones": 10,
+  "fund_gems": 1000,
+  "game_tests": {
+    "command": "TEST_TIMEOUT=900 tools/run_tests.sh",
+    "passed": 1187,
+    "failed": 0,
+    "broken_files": 0
+  },
+  "mobile_tests": {
+    "passed": 56,
+    "failed": 0
+  },
+  "web_tests": {
+    "passed": 21,
+    "failed": 0
+  },
+  "shop_layout_states": 112,
+  "phone_sizes": [
+    [
+      360,
+      640
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "simulated_notches": true,
+  "packed_roster_and_shop_and_campaign_verified": true,
+  "web_asset_bytes": 128482853,
+  "web_artifacts": {
+    "index.wasm": {
+      "size": 39514754,
+      "type": "application/wasm",
+      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+      "parts": [
+        "payload/2098992a9f7264506a44890b8f046764043688e4969aacee8734a49b50167e76.bin",
+        "payload/18531f90c356ff48da2cc561683dd5f5878e2a28dd148ea01bbc3e50a6b6b554.bin",
+        "payload/b47a1b73a36d0753ba5898ae711c84342c319215197125f43018fb26d662ffed.bin",
+        "payload/e9cee5913e41d659c5fc0d40dfcd972ac958a84792c334e2d35c9e9baa4e93cc.bin",
+        "payload/6bda27ab837a6c39f2ce1f3bf6dc82df11f4210d93422cc34310748849d2d611.bin",
+        "payload/8ea7ec6cfc99c789e52565048422c91b9613ccdc3a45911fb59cef3e05458c1d.bin",
+        "payload/9022a4cf1c867184f14cbb01c07fe7e92ed0ebb629a5c87d6907f4d7e70c388f.bin"
+      ]
+    },
+    "index.pck": {
+      "size": 82745908,
+      "type": "application/octet-stream",
+      "sha256": "0b63b0228c9bd86839bf499c646a6ecbc62d5d5c1ccce607db2e4330572aef86",
+      "parts": [
+        "payload/1055e84975f64af6f3df5c260d4aa45cc1c964ded421ea1f43b115175fb2a08f.bin",
+        "payload/4f7db87b85797e12e24e32dcc0a4a03ca687bdeeea57321d034b159ff0ea8747.bin",
+        "payload/9bfffd764e1c7dec99f97c4b77f38ddf6ccba089bd312fe0f06bd88d3feae5ce.bin",
+        "payload/822d81c63f32be3620bd5209f2ea64febe3348749bb2f26f68d22985776d1dd7.bin",
+        "payload/070cac5c155fedd8e6e62e4ec25c0f932325f6502d7278edd02f47b146fe92bb.bin",
+        "payload/a9e4c0686ca88100b550d8c351021d19be156fddc0cfa5a875c39ead63375418.bin",
+        "payload/8853c48ec5cf60d03a2c2248d95d062cd0027dc9889e1e10937f7ce961783b33.bin",
+        "payload/fd92c3c430c6f430ce8b42d089fcca62941074a7ef6c4f6457706ee11bb29d31.bin",
+        "payload/3fcbf0afbd2372165f34c715b9f1e764b4b95e290660297b014e38a1852c8eac.bin",
+        "payload/b2e3f1501a9d7034438c392df9524a6e2a9316503d81a306202cbdaf07371869.bin",
+        "payload/89ff9dc168b5279d5eb33fa0b3908c3379621582f1a3b24265219405495a055c.bin",
+        "payload/2e7a37d63d5afd27a94fb144615bcd657ca8ee40693b8ab1acf6f930a80bd521.bin",
+        "payload/2b3fb48525fca400dff3e56ad0bd3207ae7711ebe4e913576305497bcac6d40d.bin",
+        "payload/5df3cbd5e7e0467370842e12f69f9a606188019376939da8a91dc3288f63c230.bin"
+      ]
+    }
+  },
+  "web_tree_sha256": "53666d8c8b4caedd24cd2a0d704649c9165c882541e6b40d64bbe61678dce863",
+  "public_version": 29,
+  "public_file_hashes_and_wasm_compile": {
+    "passed": true,
+    "url": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/?check=1",
+    "visible_text": "檔案檢查通過。引擎已編譯，六章遊戲資料完整。"
+  },
+  "browser_gameplay": {
+    "verified": false,
+    "reason": "Missing WebGL 2",
+    "issue_id": "1f686e3c-5052-4235-ab93-5a76c2f742ff"
+  },
+  "native_rendering": {
+    "verified": false,
+    "reason": "Xorg could not establish display sockets"
+  },
+  "physical_devices_tested": false,
+  "durable_browser_save_reload_tested": false,
+  "real_payments_enabled": false,
+  "ad_playback_implemented": false,
+  "shutdown_resource_warnings_remain": true,
+  "sources_sha256": {
+    "assets/illustrated/shop/royal_outfitter.webp": "0b440197de4d858292adb7d1c2a9980d052157768a09258d945a6c4a84831bae",
+    "core/data/commerce_rules.gd": "38263929e2053e3f898d76d33556b494137625289969d3a2b9a58a833b012193",
+    "core/event_bus.gd": "b4577338580c8f3a2383b70b6ff0c5595f2ef14f41061dff95f0a5fd0ff81c80",
+    "data/commerce/catalog.tres": "61eb3fc49837ef668261043e26750f2226eb9a40bfef13abd7938fc1b62bce7e",
+    "export/build_web.py": "bd4e1ceec28e04652feedd5cf586451cdb4e7f7e31a1786584b69ce01deeed0f",
+    "export/verify_packed_game.gd": "7e9d062e610bf651dfe47ff8930ad491cb100f3ab556d60107d758974c6232e1",
+    "export/web/shell.html": "de951799e441a41f5a84d58f6b6c9c247825eb591e0c8b2463dda45b4cb47b70",
+    "game/commerce/commerce_catalog.gd": "19217ba6901b1b5b0cfa8546359201aeca5306522014a19c2ac185fd3eb0e361",
+    "game/commerce/commerce_state.gd": "48857fe5c913ec60738f9017ee419238f907bad6be0f8e8b9db8ec8082e73843",
+    "game/commerce/purchase_grants.gd": "a330668dd286c4a3cdd069cc09e58f2765f82ba3d61131146d87a72e22a04f26",
+    "game/flow/commerce_mock_save_store.gd": "27f79e563479a1eacdaacb0c243da7e80aca0b62be4b9e008a7ba0460ca0bc9b",
+    "game/flow/flow_main.gd": "705daa682b5d2c0c03d573b2d564bff1338e2d1627012f5cd5af11fc463d2de8",
+    "game/flow/save_store.gd": "fe0f09df84b81da364ce55785e21e4df803f3a7ce64441442d48334dd2ca50cd",
+    "game/flow/shop_visit.gd": "afdb65432d4cc727bfa8c71265d008b80c5b760a2a834c59aac31d94b589f302",
+    "game/flow/shop_visit.tscn": "1c5ed2723b93404f12cce147e73ebe5604291e93a097cdab9f9c2e5ad2ce514a",
+    "game/flow/stubs/stub_title.gd": "508b7b5515c514f075a31510d2162e8e3da8b42a6dc3cf1cf19b5ade0918aef1",
+    "game/profile/entitlement_resolver.gd": "e7e78e6458e1b319c8008597343c6ca1ef4249ba4b7f2c823200154ffd81d33b",
+    "game/profile/profile_state.gd": "80022516ce17a32a77097eba5545436f0156ce208d4ed42710c844f3fd280f28",
+    "i18n/strings.csv": "b0c16be1261c4f45ef0a36c3217295e4a0e206cccc2cb993371c925398a5e0d9",
+    "platform/mock_purchase_backend.gd": "7e7bba3fa64755ad09c56d0ca810b540742150ef2e5bd1206ed73a9c43439976",
+    "platform/purchase_service.gd": "fe1f4e25c193e4b689b891b7c37730d588f4d27717b6def612153dadc23bfdc5",
+    "tests/core/test_event_bus.gd": "0b0d39d6c0e02926e7be53329313c0d88ca6042866a0e0c7c968e18b405b3280",
+    "tests/equipment/test_checkpoint.gd": "1f39055f7732bf1dd62a1c44791da77bcf60e7a923e7401da3b2228e7c08337f",
+    "tests/line_b/test_chapters.gd": "a27acb4f83b2e761797d875970bcc0bc3d6a93fbd598fe7b443958ae2c94a124",
+    "tests/line_b/test_flow.gd": "65f5e65d51f3b1bd47e979f0e8234cc5ff981c5afd02945d12352514979761c4",
+    "tests/line_b/test_save.gd": "d3ea9a4a642033953d759deb9d6733028a327d1c052e67a910e716616ba74536",
+    "tests/mobile/test_profile_migration.gd": "86498dd5f30654550d68b763ad6d61a7816b45851b693b06e42ba72881f79887",
+    "tests/mobile/test_purchase_service.gd": "f3286725739b19deb9f037a25d7d5e7f7c16953a94788231e5a6c7922d7eb3e4",
+    "tests/mobile/test_shop_flow.gd": "b9e2b6c5678d978153d8f0ff6b22e3ffc48bc92f6dc18953795f1b308813964b",
+    "tests/mobile/test_shop_ui.gd": "ed9f59473085535a3bb5267b012427bc99772feae0e9f3f721f87da322c62d9d",
+    "tests/routes/test_route_flow.gd": "d7fed516db60ef98fd966c33739d7c60ce8991a25c1bb84cd0f127a445278503",
+    "ui/equipment/equipment_screen.gd": "9239baa8c65e847883f0d11d143595ff96081c0c8e03b152f285832403a0e37f",
+    "ui/screens/results.gd": "4184369bbc163f14cde85aa6f14c25404631c5ad3dbdc94c9aa5dc4135affd16",
+    "ui/screens/title.gd": "22ca6bcbb76c286c8450c24611117f5ef2bc70ec261688b482fe0fba74254789",
+    "ui/shop/purchase_settings.gd": "726ec48877f42b92ca817bce0499e9255cecbf2943289a86eb54fe575ab46c32",
+    "ui/shop/shop_panel.gd": "9e33d4b2dd230553a4389a21b5e74b67e972f5bbdc358f70f43e6b94f7158a22",
+    "ui/shop/starter_invitation.gd": "c11c39113b7c2dcba76da79ec533c1272fb94fa19f2d96e821b7691552491fb9"
+  },
+  "logs": {
+    "game-tests.log": {
+      "sha256": "331d3bfaf415f9277e18995273beedc63370bcc3359f095883c6cfb0c811e769",
+      "bytes": 95224
+    },
+    "mobile-tests.log": {
+      "sha256": "fda081cb29cd1ffee3287d1c5dc39b54d960065d685a8beaddb29d841811ee18",
+      "bytes": 8205
+    },
+    "web-tests.log": {
+      "sha256": "6e3c9ddab177c2756e27f70cc90a4f9aa07281745bd9aa0683ae89359208647a",
+      "bytes": 2087
+    },
+    "build-verification.log": {
+      "sha256": "80a4443251b2b6aaef19827e198029d84d9175573a8def0e18968184d6d8c44a",
+      "raw_build_log_sha256": "43f086dc0eb9fd912afdf1182652d5ff0ae68981f354bae886f0ca2cf72a7aa0"
+    }
+  },
+  "failed_candidates": [
+    {
+      "log": "phase2-mobile1.log",
+      "reason": "Initial type inference error",
+      "sha256": "00a70a1eaa4dc955b8d6e584f5e5507a47c1c0ad50683e482f59eea1232b057e"
+    },
+    {
+      "log": "phase2-mobile2.log",
+      "reason": "Test parse error and shop safe-area overflow",
+      "sha256": "ef4ea9e560646a81ddea85ded9322707c4175f65a0846bc79cb4a218e57a35e2"
+    },
+    {
+      "log": "phase2-mobile3.log",
+      "reason": "Initial minimum-size growth to 591 logical pixels",
+      "sha256": "9900e94165a78158a69e63a7139607c2e80b0f95d5b2d35274b1ca6f29552b9c"
+    },
+    {
+      "log": "phase2-full1.log",
+      "reason": "EventBus contract, release shadowed variable and 300-second timeout",
+      "sha256": "f2d614bfbecab8b6162315fa7f416b4b6f221f33e74d57ed186b3b32182632a6"
+    },
+    {
+      "log": "phase2-full-final.log",
+      "reason": "Results contract update and 300-second timeout",
+      "sha256": "b1d65b67a7df7c914fae3bac9b3cf1601085095605796d069da9806372fd8497"
+    },
+    {
+      "log": "phase2-entry-final.log",
+      "reason": "Title signal conditional tried to read void return",
+      "sha256": "3ec8187c3fdd1d9ceb185bf3d02316d5b82658eb440c25e3984ca1fad39314c5"
+    },
+    {
+      "log": "phase2-build-final.log",
+      "reason": "Refused to replace output contaminated by editor import sidecars",
+      "sha256": "a172f49b86584953371989122e90d933c8496e6c7b2f310be4a1b2e384f0ca1e"
+    }
+  ],
+  "phase_gate": "Phase 2 review; rendered/device checks remain open; no Phase 3 implementation"
+}

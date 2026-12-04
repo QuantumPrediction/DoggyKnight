@@ -14,6 +14,8 @@ signal continue_pressed()
 signal credits_pressed()
 signal endless_pressed()
 signal training_pressed()
+signal shop_pressed()
+signal settings_pressed()
 
 const StubUI := preload("res://game/flow/stubs/stub_ui.gd")
 

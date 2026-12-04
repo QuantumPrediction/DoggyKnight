@@ -167,3 +167,13 @@ test('trial uses the isolated game scene and sends unsupported devices back to t
   failed.controls.retry.onclick();
   assert.equal(failed.destination, 'trials/');
 });
+
+test('shop is a fixed isolated mock visit and cannot inject an arbitrary scene', async () => {
+  const shop = await visit({ search: '?visit=shop' });
+  assert.deepEqual(shop.args, ['res://game/flow/shop_visit.tscn']);
+  assert.equal((await visit({ search: '?check=1&visit=shop' })).args, undefined);
+  assert.deepEqual((await visit({ search: '?visit=shop/../../tests/test_runner.tscn' })).args, []);
+  const unsupported = await visit({ search: '?visit=shop', missing: ['WebGL 2'] });
+  assert.match(unsupported.controls.status.textContent, /WebGL 2/);
+  assert.equal(unsupported.args, undefined);
+});

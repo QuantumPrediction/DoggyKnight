@@ -1,3 +1,15 @@
+# Integration checkpoint — mobile Phase 2
+
+2026-12-04 (Hong Kong). `codex/mobile-phase2` continues Phase 1 `29abb217f0f80c9613ee17276719a7e2b7e0bb4d` / draft #52 under the owner's continuation instruction. [Contract](../requests/20261204-INT-mobile-phase2.md) · [24 implemented changes and review gates](../validation/mobile-phase2/README.md).
+
+PurchaseService and the passive shop now use a persistent isolated mock, saved receipts and idempotent deliveries. Normal saves cannot accept mock purchases. Restore exists in Settings and Shop. The starter invitation needs first-clear eligibility and 60 completed gameplay seconds; fund awards use ten real rooms and survive repeated restore/relaunch. Schema is v13. No real payment or ad playback is active.
+
+The exact final checks and publication receipts are maintained in `docs/validation/mobile-phase2`. The public v28 asset check was recovered and passed. Headless UI checks do not replace rendering: this browser lacks WebGL 2 and local Xorg could not open display sockets. Original art was inspected; composed UI, actual phones, browser reload persistence and real billing remain open.
+
+Stop before Phase 3, merge or native/store activation. Finish the Phase 2 review candidate, then obtain the phase review with those limits disclosed. Historical instructions below refer to their dated session and do not cancel this later continuation authorization.
+
+---
+
 # Integration checkpoint — mobile Phase 1
 
 [Draft #52](https://github.com/QuantumPrediction/DoggyKnight/pull/52) contains implementation `a7d203529169dfbf77f95673537c69ff45fd4d60` (tree `92ff01c656dfb55dc9817ed3dd53ce46545ab75f`). Public **v28** deployed successfully from Site source `969b1f82759879483cec4e12b61d9d19a325d6b5`. [Normal game](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [Isolated roster visit](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=roster) · [Release receipt](../validation/mobile-phase1/release.json). The final public-browser handoff could not complete because the execution/browser environment disconnected; the earlier local diagnostic is not a final public rendering check. Resume from the remote `codex/mobile-phase1` branch.
