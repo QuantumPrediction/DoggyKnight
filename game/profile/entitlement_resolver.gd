@@ -22,6 +22,24 @@ static func reconcile(profile: Dictionary, result: Dictionary) -> bool:
 	if result.get("status", "") != "verified" or not result.get("entitlements") is Dictionary:
 		return false
 	var snapshot: Dictionary = result.entitlements.duplicate(true)
+	# Provider input is not a damaged local save. Never turn malformed values into
+	# false/empty ownership through the save sanitizer. An explicit {} remains valid.
+	for key in snapshot:
+		if key not in ["ad_free", "growth_fund_owned", "all_heroes", "starter_pack_owned", "characters", "verified_at"]:
+			return false
+	for key in ["ad_free", "growth_fund_owned", "all_heroes", "starter_pack_owned"]:
+		if snapshot.has(key) and not snapshot[key] is bool:
+			return false
+	if snapshot.has("characters"):
+		if not snapshot.characters is Array:
+			return false
+		for id: Variant in snapshot.characters:
+			if not id is String or not Characters.known(id):
+				return false
+	if snapshot.has("verified_at"):
+		var at: Variant = snapshot.verified_at
+		if not (at is int or at is float) or not is_finite(float(at)) or float(at) < 0.0 or float(at) > 4102444800.0 or floor(float(at)) != float(at):
+			return false
 	snapshot["verified"] = true
 	profile.store = ProfileState.sanitize({"store": snapshot}).store
 	return true

@@ -93,4 +93,26 @@ func _account() -> Dictionary:
 	var read := account_store.read()
 	if read.is_empty() and (FileAccess.file_exists(account_store.path) or FileAccess.file_exists(account_store.backup_path())):
 		return {"ok": false}
+	if not read.is_empty():
+		# read() sanitizes ordinary progress. Validate the provider's raw receipt
+		# journal first so parseable damage cannot masquerade as an empty account.
+		var raw: Variant = SaveStore._read_raw(account_store.path)
+		if not raw is Dictionary:
+			raw = SaveStore._read_raw(account_store.backup_path())
+		if not _valid_journal(raw):
+			return {"ok": false}
 	return {"ok": true, "saved": SaveStore.sanitize(read)}
+
+static func _valid_journal(raw: Variant) -> bool:
+	if not raw is Dictionary or not raw.get("profile") is Dictionary:
+		return false
+	var commerce: Variant = raw.profile.get("commerce")
+	if not commerce is Dictionary or not commerce.get("mock_receipts") is Dictionary:
+		return false
+	for id: Variant in commerce.mock_receipts:
+		var receipt: Variant = commerce.mock_receipts[id]
+		if not CommerceState.valid_transaction_id(id) or not receipt is Dictionary:
+			return false
+		if not receipt.get("product_id") is String or CommerceCatalog.product(receipt.product_id).is_empty() or not receipt.get("acknowledged") is bool:
+			return false
+	return true

@@ -112,6 +112,30 @@ func test_corrupt_provider_journal_neither_revokes_rights_nor_overwrites_evidenc
 	assert_eq(saved.equipment.gems, 0)
 	assert_eq(FileAccess.get_sha256(provider.account_store.path), fingerprint)
 
+func test_parseable_corrupt_provider_journal_preserves_rights_and_receipt_evidence() -> void:
+	assert_true((await service.purchaseProduct("remove_ads")).ok)
+	var original := FileAccess.get_file_as_string(provider.account_store.path)
+	var malformed: Array = [{}, {"profile": []}, {"profile": {"commerce": {}}}, {"profile": {"commerce": {"mock_receipts": []}}}]
+	for invalid_receipt in [{"product_id": "unknown", "acknowledged": true}, {"product_id": "remove_ads", "acknowledged": "yes"}, {"product_id": "remove_ads"}, 123]:
+		malformed.append({"profile": {"commerce": {"mock_receipts": {"mock:broken": invalid_receipt}}}})
+	for raw in malformed:
+		var file := FileAccess.open(provider.account_store.path, FileAccess.WRITE)
+		file.store_string(JSON.stringify(raw))
+		file.close()
+		var fingerprint := FileAccess.get_sha256(provider.account_store.path)
+		assert_false(service.init().ok)
+		assert_false((await service.restorePurchases()).ok)
+		assert_true(service.getEntitlements().ad_free)
+		assert_false((await service.purchaseProduct("gems_120")).ok)
+		assert_eq(saved.equipment.gems, 0)
+		assert_eq(FileAccess.get_sha256(provider.account_store.path), fingerprint)
+		# Recover the exact provider account; no duplicate currency or ownership grant.
+		file = FileAccess.open(provider.account_store.path, FileAccess.WRITE)
+		file.store_string(original)
+		file.close()
+		assert_true(service.init().ok)
+		assert_true(service.getEntitlements().ad_free)
+
 func test_provider_write_failure_and_full_wallet_do_not_lose_awards() -> void:
 	provider.account_store.simulate_crash_during_write = true
 	assert_eq((await service.purchaseProduct("gems_120")).reason, "provider_save_failed")
@@ -123,6 +147,20 @@ func test_provider_write_failure_and_full_wallet_do_not_lose_awards() -> void:
 	saved.equipment.gems -= 100
 	assert_true(service.init().ok)
 	assert_eq(saved.equipment.gems, EquipmentInventory.LIMIT - 30)
+
+func test_provider_valid_backup_recovers_without_replaying_currency() -> void:
+	assert_true((await service.purchaseProduct("gems_120")).ok)
+	assert_true((await service.purchaseProduct("remove_ads")).ok)
+	assert_eq(DirAccess.copy_absolute(provider.account_store.path, provider.account_store.backup_path()), OK)
+	var file := FileAccess.open(provider.account_store.path, FileAccess.WRITE)
+	file.store_string("{ interrupted")
+	file.close()
+	assert_true(service.init().ok)
+	assert_true(service.getEntitlements().ad_free)
+	assert_eq(saved.equipment.gems, 120)
+	assert_true((await service.purchaseProduct("gems_120")).ok)
+	assert_eq(saved.equipment.gems, 240)
+	assert_eq(saved.profile.commerce.transactions.size(), 3)
 
 func test_starter_requires_victory_and_never_regrants_after_restore() -> void:
 	assert_eq((await service.purchaseProduct("starter_pack")).reason, "not_eligible")
