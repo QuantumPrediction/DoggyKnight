@@ -21,8 +21,13 @@ Implemented:
   - **S2-3 Native Store & Opt-In Rewarded Ad Bridges (`platform/native_store_bridge.gd`, `game/commerce/rewarded_ad_service.gd`, `ui/shop/shop_panel.gd`):** Canonical 12/12 `SKU_MAP` + Android/iOS singleton detection (strictly fail-closed `LIVE_BILLING_ENABLED = false`), opt-in rewarded placements with verified Ad-Free VIP instant-claim daily +15 gem supply (`test_sprint2_commercial.gd`).
   - **Sprint 2 Verification:** **147/147 PASS** across 10 suites (`mobile` 65/65, `test_arena_props` 3/3, `test_arena` 12/12, `test_enemies` 14/14, `test_flow` 18/18, `test_export_presets` 11/11, `test_platform` 4/4, `test_strings_and_sfx` 5/5, `test_class_select_score` 10/10, `test_illustrated` 5/5).
 
+- **Sprint 3 Complete (`S3-1` ~ `S3-3`) & Official Full Regression PASS:**
+  - **S3-1 Equipment & Element Localization (`equipment_inventory.gd`, `commerce_catalog.gd`, `equipment_screen.gd`, `shop_panel.gd`, `i18n/strings.csv`):** Added `EquipmentInventory.display_name()` & localized `element_name()` for all 18 gear items and 4 elements (293 total EN keys); fixed English Armory 3-column hero filter overflow (`armory_en_360x640.png`) and verified `Leaf Compass` in `shop_en_540x960.png`.
+  - **S3-2 7-Day Knight's Welcome Carnival & Offline Royal Patrol (`game/progression/retention_rewards.gd`, `ui/characters/journey_panel.gd`, `title.gd`, `flow_main.gd`):** Cumulative 7-day check-in (Day 7: 60 Gems + 10 Hero Shards) and 12h-capped offline patrol rewards scaled by `chapters_cleared`, stored in `user://retention.cfg` (zero v13 schema mutation) with atomic `SaveService` commits (`FlowMain._retention_transaction`) and golden Title `JourneyButton` highlight. Visually verified in `journey_rewards_zh_360x640.png` & `journey_rewards_en_540x960.png`; covered by `tests/mobile/test_retention_rewards.gd` and multi-language CSV test `tests/core/test_project_settings.gd`.
+  - **S3-3 Exhaustive Verification:** Official `TEST_TIMEOUT=900 bash tools/run_tests.sh` passed **1,203 / 1,203** (`0 failed, 0 broken files`, exit code `0`, 0 script errors) + 23 live OpenGL Xvfb frames (`360×640`, `540×960`, `390×844` notched) visually audited. Known Godot exit resource warnings remain unchanged.
+
 Next concrete steps:
-1. Dispatch `docs/collab/I18N_ORDER_01_EN_JA.md` to ChatGPT when ready to complete remaining `en` + full `ja` copywriting; localize `EquipmentInventory` item names in Sprint 3 alongside 7-day login/patrol retention loop and full-suite regression.
+1. Dispatch `docs/collab/I18N_ORDER_01_EN_JA.md` to ChatGPT when ready to complete remaining `en` + full `ja` copywriting; bundle `NotoSansKR` for `ko` in Sprint 4 alongside native Android AAB / iOS Xcode build & store console setup.
 2. No PR merged and no real payment/ad SDK activated in this commit.
 
 ## Previous: Phase 2 shop candidate

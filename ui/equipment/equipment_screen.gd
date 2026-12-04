@@ -96,6 +96,9 @@ func _ready() -> void:
 	_root.add_child(classes)
 	for id in EquipmentInventory.HEROES:
 		var button := _button(Characters.display_name(id), func() -> void: _choose_hero(id))
+		button.clip_text = true
+		button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		button.add_theme_font_size_override("font_size", 7)
 		_class_buttons[id] = button
 		classes.add_child(button)
 	var tabs := HBoxContainer.new()
@@ -410,7 +413,7 @@ func _case_text(copy: VBoxContainer, text: String, size_px: int, color: Color, t
 func _featured_item(entry: Dictionary, profile: Dictionary) -> Button:
 	var button := _button("", func() -> void: show_item(entry.id))
 	button.name = "Item_" + entry.id
-	button.tooltip_text = entry.name + " · 查看裝備"
+	button.tooltip_text = EquipmentInventory.display_name(entry.id) + " · 查看裝備"
 	button.accessibility_name = _accessible_item_name(entry, profile)
 	button.custom_minimum_size.y = 65
 	_skin(button, true)
@@ -425,7 +428,7 @@ func _featured_item(entry: Dictionary, profile: Dictionary) -> Button:
 
 func _accessible_item_name(entry: Dictionary, profile: Dictionary) -> String:
 	var status := _owned_rank(entry, profile) if int(profile.owned.get(entry.id, 0)) > 0 else _price(entry)
-	return "%s · %s · %s · %s" % [entry.name, _piece_type(entry), status, _availability(entry, profile)]
+	return "%s · %s · %s · %s" % [EquipmentInventory.display_name(entry.id), _piece_type(entry), status, _availability(entry, profile)]
 
 func _display_item(display: TextureRect, entry: Dictionary, profile: Dictionary) -> void:
 	var specimen := _picture(icon(entry), Vector2.ZERO)
@@ -433,7 +436,7 @@ func _display_item(display: TextureRect, entry: Dictionary, profile: Dictionary)
 	AtelierArt.place_exhibit(display, specimen)
 	var copy := AtelierArt.caption(display)
 	_case_text(copy, "%s%s · 最高 Lv.%d" % ["普通" if entry.quality == "common" else "史詩", _piece_type(entry), EquipmentInventory.cap(entry)], 7, GOLD)
-	_case_text(copy, entry.name, 11, CREAM, true)
+	_case_text(copy, EquipmentInventory.display_name(entry.id), 9, CREAM, true)
 	if int(profile.owned.get(entry.id, 0)) > 0:
 		_case_text(copy, _owned_rank(entry, profile), 7, GREEN)
 	else:
@@ -484,7 +487,7 @@ func _loadout_strip(profile: Dictionary) -> void:
 		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		button.add_child(box)
 		if id != "":
-			button.accessibility_name = SLOT_NAMES[slot] + " · " + str(EquipmentInventory.item(id).name)
+			button.accessibility_name = SLOT_NAMES[slot] + " · " + EquipmentInventory.display_name(id)
 			box.add_child(_picture(icon(EquipmentInventory.item(id)), Vector2(24, 24)))
 		else:
 			button.tooltip_text = SLOT_NAMES[slot] + " · 尚未裝備"
@@ -500,7 +503,7 @@ func _item_card(entry: Dictionary, profile: Dictionary) -> Button:
 	var button := _button("", func() -> void: show_item(entry.id))
 	button.name = "Item_" + entry.id
 	button.custom_minimum_size = Vector2(65, 71)
-	button.tooltip_text = entry.name + " · " + _availability(entry, profile)
+	button.tooltip_text = EquipmentInventory.display_name(entry.id) + " · " + _availability(entry, profile)
 	button.accessibility_name = _accessible_item_name(entry, profile)
 	_skin(button, equipped)
 	var box := VBoxContainer.new()
@@ -529,8 +532,9 @@ func _item_card(entry: Dictionary, profile: Dictionary) -> Button:
 		rune.offset_right = -3
 		rune.offset_top = 3
 		rune.offset_bottom = 15
-	var name_label := _label(entry.name, 9)
+	var name_label := _label(EquipmentInventory.display_name(entry.id), 8)
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	box.add_child(name_label)
 	var status := _label(_owned_rank(entry, profile) if level > 0 else _price(entry), 7, GREEN if level > 0 else GOLD)
 	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -549,12 +553,12 @@ func _item_card(entry: Dictionary, profile: Dictionary) -> Button:
 func _set_banner(entry: Dictionary = {}) -> void:
 	_banner_meta.visible = not entry.is_empty()
 	if entry.is_empty():
-		_banner_title.text = "軍械工坊"
-		_banner_title.add_theme_font_size_override("font_size", 17)
-		_banner_title.position.y = 5
+		_banner_title.text = tr("UI_SHOP_ARMORY")
+		_banner_title.add_theme_font_size_override("font_size", 14)
+		_banner_title.position.y = 3
 	else:
-		_banner_title.text = entry.name
-		_banner_title.add_theme_font_size_override("font_size", 13)
+		_banner_title.text = EquipmentInventory.display_name(entry.id)
+		_banner_title.add_theme_font_size_override("font_size", 12)
 		_banner_title.position.y = 1
 		_banner_meta.text = ("普通" if entry.quality == "common" else "史詩") + _piece_type(entry) + " · " + SET_NAMES[entry.group]
 
@@ -577,7 +581,7 @@ func _fitting_room(entry: Dictionary, profile: Dictionary) -> void:
 		captions.add_child(caption)
 		if side == "Equipped":
 			caption.text = "身上 · Lv.%d" % int(profile.owned[equipped]) if equipped != "" else "身上 · 初始配裝"
-			caption.accessibility_name = caption.text + " " + str(EquipmentInventory.item(equipped).get("name", ""))
+			caption.accessibility_name = caption.text + " " + (EquipmentInventory.display_name(equipped) if equipped != "" else "")
 	var row := HBoxContainer.new()
 	row.name = "FittingOptions"
 	row.add_theme_constant_override("separation", 2)

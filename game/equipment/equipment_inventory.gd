@@ -13,6 +13,13 @@ static func item(id: String) -> Dictionary:
 			return entry
 	return {}
 
+static func display_name(id: String) -> String:
+	var key := "EQUIP_" + id.to_upper()
+	var translated := String(TranslationServer.translate(key))
+	if translated != key and not translated.is_empty():
+		return translated
+	return str(item(id).get("name", id))
+
 static func cap(entry: Dictionary) -> int:
 	return 5 if entry.get("quality", "common") == "common" else 9
 
@@ -93,6 +100,11 @@ static func resonance(profile: Dictionary, hero: String) -> String:
 	return weapon if weapon != "" and weapon == armor else ""
 
 static func element_name(element: String) -> String:
+	if not element.is_empty():
+		var key := "EQUIP_ELEM_" + element.to_upper()
+		var translated := String(TranslationServer.translate(key))
+		if translated != key and not translated.is_empty():
+			return translated
 	return str(RULES.elements.get(element, {}).get("name", "無"))
 
 static func transact(profile: Dictionary, action: String, id: String, hero: String, slot: String = "", currency: String = "coins", unlocked: int = 1) -> Dictionary:

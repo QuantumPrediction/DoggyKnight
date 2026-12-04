@@ -83,13 +83,18 @@ func test_boot_main_scene_splash_and_theme() -> void:
 	assert_true(ResourceLoader.exists("res://ui/theme/main_theme.tres"))
 
 
-func test_strings_csv_rows_have_exactly_two_columns() -> void:
+func test_strings_csv_rows_match_header_columns() -> void:
 	var file := FileAccess.open("res://i18n/strings.csv", FileAccess.READ)
 	assert_not_null(file)
-	var line_no := 0
+	var header := file.get_csv_line()
+	assert_true(header.size() >= 2, "strings.csv 標題至少包含 keys 與 zh_TW")
+	assert_eq(header[0], "keys")
+	assert_eq(header[1], "zh_TW")
+	var expected_cols := header.size()
+	var line_no := 1
 	while file != null and not file.eof_reached():
 		var row := file.get_csv_line()
 		line_no += 1
 		if row.size() == 1 and row[0].is_empty():
 			continue
-		assert_eq(row.size(), 2, "strings.csv 第 %d 行應該只有兩欄(文字裡的逗號要用全形「,」):%s" % [line_no, ",".join(row)])
+		assert_eq(row.size(), expected_cols, "strings.csv 第 %d 行欄數應與標題(%d)一致:%s" % [line_no, expected_cols, ",".join(row)])

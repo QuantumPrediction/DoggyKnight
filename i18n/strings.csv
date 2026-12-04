@@ -881,3 +881,38 @@ UI_AD_CLAIM_FREE,免費直領,Claim Free
 UI_AD_WATCH,觀看領取,Watch Ad
 UI_AD_CLAIMED_TODAY,今日已領完,Done Today
 UI_AD_SUPPLY_SUCCESS,已領取王室補給：+%d 寶石！,Royal Supply claimed: +%d Gems!
+EQUIP_TRAINING_SWORD,衛兵長劍,Guard Longsword
+EQUIP_APPRENTICE_STAFF,橡木法杖,Oak Staff
+EQUIP_ASH_BOW,白蠟木弓,Ashwood Bow
+EQUIP_QUILTED_VEST,衛兵棉甲,Quilted Tunic
+EQUIP_RANGER_JACKET,林地皮甲,Woodland Jerkin
+EQUIP_APPRENTICE_ROBE,見習長袍,Novice Robe
+EQUIP_SUNBLADE,日誓之刃,Sunvow Blade
+EQUIP_MOONSTAFF,月環法杖,Moonring Staff
+EQUIP_STORMBOW,翠雷長弓,Verdant Stormbow
+EQUIP_OATHPLATE,守誓鎧甲,Oathkeeper Plate
+EQUIP_MISTCLOAK,霧行披風,Mistwalker Cloak
+EQUIP_STARROBE,星圖法衣,Starweave Vestment
+EQUIP_PACK_BELL,圓桌召集鈴,Roundtable Bell
+EQUIP_HEARTH_HEART,爐火之心,Hearthstone Heart
+EQUIP_LEAF_COMPASS,尋路葉盤,Leaf Compass
+EQUIP_STAR_HOURGLASS,星砂時計,Stardust Hourglass
+EQUIP_THORN_BADGE,荊棘守護章,Thornward Crest
+EQUIP_AVALON_GRAIL,阿瓦隆聖杯,Grail of Avalon
+EQUIP_ELEM_EARTH,大地,Earth
+EQUIP_ELEM_WATER,流水,Water
+EQUIP_ELEM_FIRE,烈焰,Fire
+EQUIP_ELEM_WIND,疾風,Wind
+UI_RETENTION_PATROL_TITLE,騎士團離線巡邏,Royal Offline Patrol
+UI_RETENTION_PATROL_TIME,已巡邏 %02d:%02d（上限 12 小時）,Patrolled %02dh %02dm (12h max)
+UI_RETENTION_PATROL_WAIT,巡邏中（滿 10 分鐘可領取）,Patrolling (claim at 10m)
+UI_RETENTION_PATROL_CLAIM,領取巡邏補給,Claim Patrol
+UI_RETENTION_PATROL_CLAIMED,已收下巡邏補給：%s,Patrol claimed: %s
+UI_RETENTION_CARNIVAL_TITLE,七日騎士見面禮,7-Day Knight's Welcome
+UI_RETENTION_DAY_LABEL,第%d天,Day %d
+UI_RETENTION_CLAIM_DAY,領取第 %d 天見面禮,Claim Day %d Gift
+UI_RETENTION_CLAIMED_TODAY,今日已簽到 · 明天繼續領取,Checked in · Return tomorrow
+UI_RETENTION_ALL_DONE,七日見面禮已全數領完！,All 7 Welcome Gifts claimed!
+UI_RETENTION_CARNIVAL_CLAIMED,第 %d 天簽到完成：%s,Day %d claimed: %s
+UI_RETENTION_REWARD_HERO_SHARDS,%d 角色碎片,%d Hero Shards
+UI_RETENTION_READY_BADGE,有禮可領,Gift Ready

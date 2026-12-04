@@ -65,6 +65,7 @@ var _class_endless: bool = false
 var _departing_class: StringName = &""
 var _departing_character: StringName = &""
 var character_action: Callable
+var retention_action: Callable
 var character_mock_allowed: bool = false
 var _journey: JourneyPanel
 var _journey_button: Button
@@ -243,6 +244,7 @@ func _ready() -> void:
 	_build_chapter_select()
 	_build_difficulty_panel()
 	_apply_save_state()
+	_refresh_journey_badge()
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 	_play_intro()
@@ -756,6 +758,9 @@ func get_class_select() -> HeroClassSelect:
 func set_character_action(action: Callable) -> void:
 	character_action = action
 
+func set_retention_action(action: Callable) -> void:
+	retention_action = action
+
 func set_character_mock(allowed: bool) -> void:
 	character_mock_allowed = allowed
 
@@ -765,11 +770,22 @@ func show_access_error(message: String) -> void:
 	_layout.call_deferred()
 
 
+func _refresh_journey_badge() -> void:
+	if _journey_button == null:
+		return
+	var ready := RetentionRewards.has_any_claimable(GameState.chapters_cleared)
+	_journey_button.theme_type_variation = &"" if ready else &"ButtonAlt"
+
+
 func _open_journey() -> void:
 	if is_instance_valid(_journey):
 		return
 	_journey = JourneyPanel.new()
-	_journey.closed.connect(func() -> void: _journey = null; _journey_button.grab_focus())
+	_journey.retention_action = retention_action
+	_journey.closed.connect(func() -> void:
+		_journey = null
+		_refresh_journey_badge()
+		_journey_button.grab_focus())
 	_journey.character_requested.connect(func(id: StringName) -> void:
 		_journey.close()
 		_open_class_select(false)

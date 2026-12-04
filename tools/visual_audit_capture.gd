@@ -228,7 +228,45 @@ func _run() -> void:
 	await _snap("class_select_en_360x640.png")
 	picker_en.queue_free()
 	await get_tree().process_frame
+
+	# 14. Sprint 3: Armory in English (localized equipment names)
+	var armory_en := EquipmentScreen.new()
+	add_child(armory_en)
+	await _snap("armory_en_360x640.png")
+	armory_en.queue_free()
+	await get_tree().process_frame
+
+	# 15. Sprint 3: Royal Journey & Rewards Hub (Patrol + 7-Day Carnival) in EN 540x960 and zh_TW 360x640
+	var audit_ret := "user://audit_retention_preview.cfg"
+	var abs_ret := ProjectSettings.globalize_path(audit_ret)
+	if FileAccess.file_exists(abs_ret):
+		DirAccess.remove_absolute(abs_ret)
+	var base_unix := 1796400000
+	RetentionRewards.ensure_patrol_started(audit_ret, base_unix)
+	RetentionRewards.commit_checkin(2, "2026-12-03", audit_ret)
+
+	await _set_window(Vector2i(540, 960), false)
+	var journey_en := JourneyPanel.new()
+	journey_en.state_path = audit_ret
+	journey_en.day_override = "2026-12-04"
+	journey_en.now_unix_override = base_unix + 19800 # 5h 30m patrolled
+	add_child(journey_en)
+	await _snap("journey_rewards_en_540x960.png")
+	journey_en.queue_free()
+	await get_tree().process_frame
+
 	LocaleService.apply_locale("zh_TW", false)
+	await _set_window(Vector2i(360, 640), false)
+	var journey_zh := JourneyPanel.new()
+	journey_zh.state_path = audit_ret
+	journey_zh.day_override = "2026-12-04"
+	journey_zh.now_unix_override = base_unix + 19800
+	add_child(journey_zh)
+	await _snap("journey_rewards_zh_360x640.png")
+	journey_zh.queue_free()
+	await get_tree().process_frame
+	if FileAccess.file_exists(abs_ret):
+		DirAccess.remove_absolute(abs_ret)
 
 	store.delete()
 	SaveStore.new(CommerceMockSaveStore.ACCOUNT_PATH).delete()

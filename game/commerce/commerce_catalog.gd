@@ -35,5 +35,5 @@ static func reward_copy(reward: Dictionary) -> String:
 			pieces.append(String(TranslationServer.translate("UI_SHOP_REWARD_" + key.to_upper())) % int(reward[key]))
 	var item_id := str(reward.get("item", ""))
 	if not item_id.is_empty():
-		pieces.append(str(EquipmentInventory.item(item_id).get("name", item_id)))
+		pieces.append(EquipmentInventory.display_name(item_id))
 	return " · ".join(pieces)

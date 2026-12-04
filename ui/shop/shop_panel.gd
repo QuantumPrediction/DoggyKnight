@@ -500,7 +500,7 @@ func _redeem_forge(offer_id: String) -> void:
 		if not items.is_empty():
 			var names: Array[String] = []
 			for item_id in items:
-				names.append(str(EquipmentInventory.item(str(item_id)).get("name", item_id)))
+				names.append(EquipmentInventory.display_name(str(item_id)))
 			_feedback.text += "\n" + tr("UI_FORGE_NEW_GEAR") % "、".join(names)
 		render()
 	else:

@@ -573,6 +573,29 @@ func _character_transaction(action: String, id: StringName, currency: String = "
 	return result
 
 
+func _retention_transaction(action: String, state_path: String = RetentionRewards.STATE_PATH,
+		day_override: String = "", now_unix: int = 0) -> Dictionary:
+	if state != State.TITLE or _switching:
+		return {"ok": false, "reason": "unavailable"}
+	var service := SaveService.new(save_store)
+	var result := service.commit(_save_snapshot(), func(candidate: Dictionary) -> Dictionary:
+		match action:
+			"checkin":
+				return RetentionRewards.prepare_checkin(candidate, state_path, day_override)
+			"patrol":
+				return RetentionRewards.prepare_patrol(candidate, GameState.chapters_cleared, state_path, now_unix)
+		return {"ok": false, "reason": "invalid"})
+	if result.get("ok", false):
+		GameState.profile = result.saved.profile
+		GameState.equipment = result.saved.equipment
+		result.erase("saved")
+		if action == "checkin":
+			RetentionRewards.commit_checkin(int(result.day), str(result.today), state_path)
+		elif action == "patrol":
+			RetentionRewards.commit_patrol(int(result.claimed_unix), state_path)
+	return result
+
+
 func _begin_profile_run(mode: String, number: int) -> bool:
 	var id := GameState.current_character()
 	if not RunAccess.can_start(GameState.profile, id):
@@ -665,6 +688,7 @@ func show_title() -> void:
 	_screen = _add_ui(FlowParts.TITLE, _screen_layer)
 	FlowParts.call_if_present(_screen, &"setup", [has_save()])
 	FlowParts.call_if_present(_screen, &"set_character_action", [_character_transaction])
+	FlowParts.call_if_present(_screen, &"set_retention_action", [_retention_transaction])
 	FlowParts.call_if_present(_screen, &"set_character_mock", [save_store.get_script() == preload("res://game/flow/visit_save_store.gd")])
 	FlowParts.connect_if_present(_screen, &"new_game_pressed", _on_title_new_game)
 	FlowParts.connect_if_present(_screen, &"continue_pressed", _on_title_continue)

@@ -96,7 +96,20 @@ Integrated all 8 WebP + 4 JSON files delivered by ChatGPT under `ART_ORDER_01_ST
 4. **Sprint 2 Post-Edit Regression (10 Suites — 147 / 147 PASS, 0 Script Errors):**
    - `mobile` **65/65** (incl. `test_sprint2_commercial.gd`) · `test_arena_props` **3/3** · `test_arena` **12/12** · `test_enemies` **14/14** · `test_flow` **18/18** · `test_export_presets` **11/11** · `test_platform` **4/4** · `test_strings_and_sfx` **5/5** · `test_class_select_score` **10/10** · `test_illustrated` **5/5**.
 
+## Sprint 3 Complete (`S3-1` ~ `S3-3`) — Retention Loop, Equipment Localization & Full 1,203-Test Regression
+
+1. **S3-1 Complete Equipment & Element Localization (`game/equipment/equipment_inventory.gd`, `game/commerce/commerce_catalog.gd`, `ui/equipment/equipment_screen.gd`, `ui/shop/shop_panel.gd`, `i18n/strings.csv`):**
+   - Added SSOT `EquipmentInventory.display_name(id)` and localized `element_name(element)` covering all 18 equipment items (`EQUIP_*`) and 4 elements (`EQUIP_ELEM_*`) in `zh_TW` and `en` (293 total EN strings in `strings.csv`, 100% placeholder parity).
+   - Fixed English Armory 3-column hero filter overflow (`clip_text = true`, `OVERRUN_TRIM_ELLIPSIS`, `7pt` font) caught during live OpenGL inspection (`frames/armory_en_360x640.png`) and verified `Leaf Compass` in `frames/shop_en_540x960.png`.
+2. **S3-2 Commercial Retention Loop — 7-Day Welcome Carnival & Offline Royal Patrol (`game/progression/retention_rewards.gd`, `ui/characters/journey_panel.gd`, `ui/screens/title.gd`, `game/flow/flow_main.gd`):**
+   - Built `RetentionRewards` persisting in `user://retention.cfg` (zero v13 save schema mutation) with atomic `prepare_*`/`commit_*` wired to `FlowMain._retention_transaction` via `SaveService`.
+   - **7-Day Knight's Welcome Carnival:** Cumulative non-punishing daily check-in (`Day 1: 150 Coins`, `Day 2: 20 Gems`, `Day 3: 10 Star-Iron`, `Day 4: 5 Hero Shards`, `Day 5: 30 Gems`, `Day 6: 250 Coins + 15 Star-Iron`, `Day 7 Grand Prize: 60 Gems + 10 Hero Shards`), 1 claim per UTC day.
+   - **Offline Royal Patrol Rewards:** Scales with `chapters_cleared + 1`, 10m minimum claim threshold, 12h cap (`43,200s`), backward clock-jump safe.
+   - Upgraded `JourneyPanel` into the Royal Journey & Rewards Hub and added golden highlight indicator on Title `JourneyButton` when any gift is claimable; visually verified at `360×640` (`zh_TW`) and `540×960` (`en`): `frames/journey_rewards_zh_360x640.png`, `frames/journey_rewards_en_540x960.png`.
+   - Covered by `tests/mobile/test_retention_rewards.gd` (4/4 PASS) and updated `tests/core/test_project_settings.gd::test_strings_csv_rows_match_header_columns` for multi-language CSV validation.
+3. **S3-3 Full Codebase Exhaustive Regression (`tools/run_tests.sh`):**
+   - **Official `TEST_TIMEOUT=900 bash tools/run_tests.sh`: 1,203 / 1,203 PASS** (`0 failed, 0 broken files`, exit code `0`, 0 script errors).
+
 ## Remaining Gates (Honest Disclosure)
-- Full 1,187-test exhaustive suite was not re-run in this turn (349/349 Sprint 1 + 147/147 Sprint 2 targeted suites passed).
-- Remaining `en` camp/story rows + full `ja` translation (`docs/collab/I18N_ORDER_01_EN_JA.md`), equipment catalog `name` localization (e.g. `尋路葉盤` in English subtitle), Korean font bundling (`NotoSansKR`) + `ko` strings, real Google Play Billing / StoreKit 2 / AdMob live key activation, and physical iOS/Android device playtesting remain open.
-- Known Godot exit resource warnings (pre-existing ObjectDB/resource cleanup messages in headless exit) remain unchanged from baseline.
+- Remaining `en` camp/story rows + full `ja` copywriting (`docs/collab/I18N_ORDER_01_EN_JA.md`), Korean Hangul font bundling (`NotoSansKR`) + `ko` strings, real Google Play Billing / StoreKit 2 / AdMob live key activation, and physical iOS/Android device playtesting remain open.
+- Known Godot exit resource warnings (pre-existing ObjectDB/RID/resource cleanup messages in headless exit) remain unchanged from baseline.
