@@ -19,7 +19,7 @@
 
 ## 同場前後對照
 
-每張比較圖的上排是 v30，下排是 v31。每個尺寸各有 36 個狀態。兩包分別用同一份重播程式、相同事件、固定 60 個邏輯更新及 Godot 4.7.2 OpenGL Compatibility 渲染。右欄的 390×844 另開模擬瀏海。固定更新步數用於對照動作，與裝置幀率量測是兩件事。
+每張比較圖的上排是 v30，下排是 v31。每個尺寸各有 36 個狀態。兩包分別用同一份重播程式、相同事件、每秒 60 個固定邏輯更新及 Godot 4.7.2 OpenGL Compatibility 渲染。右欄的 390×844 另開模擬瀏海。固定更新步數用於對照動作，與裝置幀率量測是兩件事。
 
 | 畫面 | 360×640 | 390×844 |
 | --- | --- | --- |
@@ -30,7 +30,7 @@
 | 進化、結算與捲頁 | [讓開頭目提示、固定路線](360x640-receipt.webp) | [讓開頭目提示、固定路線](390x844-receipt.webp) |
 | 插畫與轉場 | [連續翻頁、三段封面](360x640-book.webp) | [連續翻頁、三段封面](390x844-book.webp) |
 
-[原生像素局部對照](close-up-360x640.webp) · [素材、原始生成指示及三張圖集雜湊](../../../assets/illustrated/fieldcraft/art.json) · [重播程式](../../../tools/capture_fieldcraft.gd)
+[Sprint 3 與 PR 版原生實拍](pr-native.webp) · [原生像素局部對照](close-up-360x640.webp) · [素材、原始生成指示及三張圖集雜湊](../../../assets/illustrated/fieldcraft/art.json) · [重播程式](../../../tools/capture_fieldcraft.gd)
 
 ## 重播及適用版本
 
@@ -42,12 +42,12 @@
 
 | 治理角色 | 裁決 | 核對依據 |
 | --- | --- | --- |
-| 監證師 | 通過 | 公開版更新前後各 72 幀，逐一比對兩種直向尺寸。另從 PR 基底加本輪實作重播相同 72 幀。 |
+| 監證師 | 通過 | 公開版更新前後各 72 幀，逐一比對兩種直向尺寸。另在乾淨的 Sprint 3 與 PR 版各重播同樣的 72 幀。 |
 | 架構師 | 通過 | 衝鋒和掃擊仍使用既有預警尺寸及方向，素材沿用 StoryArt 快取與原寶箱動畫格線。既有重複領取、一次獎勵、舊存檔和觸控測試全過。 |
 | 代碼詩人 | 通過 | 檢視 112 連擊、頭目與進化同時出現、快速翻頁、結算捲動和最窄畫幅。路線、按鈕與招式名稱各有固定位置。 |
 | 審計師 | 通過本輪試玩交付 | Godot 完整回歸 1,209/1,209、Web 21/21、六個專項回歸全部通過。Godot 完整套件結束時仍報資源回收訊息，見下段。實體手機、真機效能、商店發行交由 Antigravity 驗收。 |
 
-完整回歸輸出為 `1209 tests, 0 failed, 0 broken files`，程序正常結束，無腳本錯誤。引擎結束時列出 3 個 CanvasItem RID、39 個 ObjectDB 實例、27 個仍被引用的資源，以及各 1 個物理與虛擬材質 RID。單跑本輪六個專項測試時正常結束，沒有資源殘留訊息。OpenGL 使用 Linux / Mesa llvmpipe，視窗顯示無法切換垂直同步。實體 iOS、Android 的觸感、耗電和幀時間尚待量測。
+完整回歸輸出為 `1209 tests, 0 failed, 0 broken files`，程序正常結束，無腳本錯誤。引擎結束時列出 3 個 CanvasItem RID、39 個 ObjectDB 實例、27 個仍被引用的資源，以及各 1 個物理與虛擬材質 RID。乾淨的 Sprint 3 基底另跑了 1,203 項並全數通過，結束時的殘留物件種類和數量逐項相同。單跑本輪六個專項測試時正常結束，沒有資源殘留訊息。OpenGL 使用 Linux / Mesa llvmpipe，視窗顯示無法切換垂直同步。實體 iOS、Android 的觸感、耗電和幀時間尚待量測。
 
 可在獨立測試存檔環境重播並執行檢核：
 
@@ -56,3 +56,8 @@ XDG_DATA_HOME="$(mktemp -d)" FIELDCRAFT_FRAMES="$(mktemp -d)" godot --rendering-
 TEST_TIMEOUT=900 bash tools/run_tests.sh
 node --test tests/web/*.test.cjs
 ```
+
+
+## 公開試玩交付
+
+v31 已成功發佈，來源 `8e587deb91d23921e53abb5f12e9d37bca985538`。公開瀏覽器重新載入後顯示「檔案檢查通過。引擎已編譯，六章遊戲資料完整。」畫面核對使用原生 Godot OpenGL。 [試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [公開檔案檢查](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?check=1) · [獨立 PR #57](https://github.com/QuantumPrediction/DoggyKnight/pull/57)
