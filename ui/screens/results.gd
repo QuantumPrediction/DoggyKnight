@@ -47,6 +47,7 @@ var goals_box: VBoxContainer
 var new_best_label: Label
 var progress: ChapterStrip
 var progress_label: Label
+var _itinerary: HBoxContainer
 var hard_badge: NinePatchRect
 
 var _result: Dictionary = {}
@@ -143,11 +144,17 @@ func _ready() -> void:
 	tricks_row.custom_minimum_size = Vector2(0, 16)
 	box.add_child(tricks_row)
 
+	_itinerary = HBoxContainer.new()
+	_itinerary.name = "Itinerary"
+	_itinerary.add_theme_constant_override(&"separation", 3)
+	page.add_child(_itinerary)
 	progress_label = UiKit.label("", &"LabelSoft")
-	box.add_child(progress_label)
+	progress_label.add_theme_font_size_override(&"font_size", 9)
+	_itinerary.add_child(progress_label)
 	progress = ChapterStrip.new()
 	progress.name = "Progress"
-	box.add_child(progress)
+	progress.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_itinerary.add_child(progress)
 
 	footer_label = UiKit.wrapped_label("", 0, &"", HORIZONTAL_ALIGNMENT_CENTER)
 	box.add_child(footer_label)
@@ -317,6 +324,7 @@ func _apply() -> void:
 	new_best_label.visible = false
 	# chapter progress (v2.2)
 	var has_progress := _result.has("level_index") and _result.has("level_count") and int(_result["level_count"]) > 0
+	_itinerary.visible = has_progress
 	progress.visible = has_progress
 	progress_label.visible = has_progress
 	if has_progress:
@@ -441,10 +449,9 @@ func _light_star(i: int) -> void:
 	var star := star_rects[i]
 	star.texture = STAR_FULL
 	star.pivot_offset = star.size * 0.5
-	star.scale = Vector2(0.2, 0.2)
+	star.scale = Vector2(0.82, 0.82)
 	var t := create_tween()
-	t.tween_property(star, "scale", Vector2(1.4, 1.4), 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	t.tween_property(star, "scale", Vector2.ONE, 0.12)
+	t.tween_property(star, "scale", Vector2.ONE, 0.20).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_shown_stars = i + 1
 	var sfx := get_node_or_null("/root/Sfx")
 	if sfx != null:
@@ -548,6 +555,8 @@ func _layout() -> void:
 	# Keep both actions on screen, even when long trick lists and equipment drops need scrolling.
 	var border := _panel.get_theme_stylebox(&"panel").get_minimum_size().y
 	var reserved := ceilf(_ribbon.size.y * 0.5) + border + _actions.get_combined_minimum_size().y + 6.0
+	if _itinerary.visible:
+		reserved += _itinerary.get_combined_minimum_size().y + 2.0
 	var report_height := minf(_report.get_combined_minimum_size().y, maxf(1, safe.size.y - reserved))
 	# Use the existing report height so the departure action stays anchored.
 	var receipt_height := reward_receipt.get_combined_minimum_size().y + 2.0 if reward_receipt.visible else 0.0
