@@ -4,7 +4,9 @@
 
 PurchaseService and the passive shop now use a persistent isolated mock, saved receipts and idempotent deliveries. Normal saves cannot accept mock purchases. Restore exists in Settings and Shop. The starter invitation needs first-clear eligibility and 60 completed gameplay seconds; fund awards use ten real rooms and survive repeated restore/relaunch. Schema is v13. No real payment or ad playback is active.
 
-The exact final checks and publication receipts are maintained in `docs/validation/mobile-phase2`. The public v28 asset check was recovered and passed. Headless UI checks do not replace rendering: this browser lacks WebGL 2 and local Xorg could not open display sockets. Original art was inspected; composed UI, actual phones, browser reload persistence and real billing remain open.
+[Draft #53](https://github.com/QuantumPrediction/DoggyKnight/pull/53) contains implementation `b65c957c7fb64d63ddcaf1eee08c00eb50b70d55` (tree `fe47465c76beb4109036f8762a4993925bf427cb`). Public **v29** deployed from Site source `c2e0765b857c1519d40fb860b5fa87872050b7c3`. [Independent shop test](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=shop).
+
+Final full regression **1,187/1,187** (900-second allowance), focused mobile **56/56**, web **21/21**, 112 shop layout states and packed commerce/campaign checks passed. Exact checks and publication receipts are maintained in `docs/validation/mobile-phase2`. The final public v29 file/hash and Wasm compilation check passed. Known shutdown resource warnings remain. The public v28 asset check was recovered and passed. Headless UI checks do not replace rendering: this browser lacks WebGL 2 and local Xorg could not open display sockets. Original art was inspected; composed UI, actual phones, browser reload persistence and real billing remain open.
 
 Stop before Phase 3, merge or native/store activation. Finish the Phase 2 review candidate, then obtain the phase review with those limits disclosed. Historical instructions below refer to their dated session and do not cancel this later continuation authorization.
 

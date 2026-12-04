@@ -2,6 +2,8 @@
 
 2026-12-04, Hong Kong. Branch `codex/mobile-phase2`, based on Phase 1 `29abb217f0f80c9613ee17276719a7e2b7e0bb4d` / draft #52. The owner requested continuation. This is a Phase 2 development candidate; Phase 1 rendering/device gates carry forward. Phase 3 advertisements and Phase 4 native purchases remain unimplemented.
 
+[Draft #53](https://github.com/QuantumPrediction/DoggyKnight/pull/53) contains implementation `b65c957c7fb64d63ddcaf1eee08c00eb50b70d55` (tree `fe47465c76beb4109036f8762a4993925bf427cb`). Public **v29** deployed from Site source `c2e0765b857c1519d40fb860b5fa87872050b7c3`. [Independent shop test](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=shop). [Release receipt](release.json).
+
 ## What players can now try
 
 The title and armory open the Royal Outfitter. Normal progress sees a catalogue preview with purchasing unavailable. **Open independent purchase test** switches to a persistent, separately labelled mock save; `?visit=shop` opens it directly. No money is charged and it does not credit the normal save. Back to normal returns to the original adventure. Mock purchases remain across game relaunches on the tested local filesystem; durable browser IndexedDB reload is still unverified.
@@ -87,6 +89,6 @@ python export/build_web.py export/build/mobile-phase2
 
 The shop has 112 combinations of section/product/confirmation across 360×640 and 390×844, with and without simulated notches. These are headless layout checks, not screenshots or physical touch checks. The exported PCK independently exercises cancel, purchase, late fund delivery, restore, relaunch and normal-save isolation alongside the prior campaign verifiers.
 
-Failed candidates are retained in the check index: a type inference error, an undeclared test variable, an initial container that grew to 591 logical pixels, a missing EventBus contract entry, and a release compilation variable-shadowing error. The build now rejects script errors even when Godot returns exit code zero. Known Godot shutdown resource warnings remain.
+Failed candidates are retained in the check index: a type inference error, an undeclared test variable, an initial container that grew to 591 logical pixels, missing EventBus/results contract entries, a release compilation variable-shadowing error, a title signal callback reading a void return and an output directory contaminated by editor import sidecars. Two early full runs reached the default 300-second limit; the unchanged final suite passed with a 900-second allowance. The build now rejects script errors even when Godot returns exit code zero. Known Godot shutdown resource warnings remain.
 
 The public v28 browser file diagnostic was recovered this turn and passed engine compilation and all game hashes. The browser still lacks WebGL 2; local Xorg could not create its display sockets. No new gameplay screenshots, actual composed-shop rendering, durable browser storage reload, listening, physical controllers or iOS/Android playtests are claimed. Existing gallery images belong to earlier versions. Stop at Phase 2 review before Phase 3; do not merge, activate real purchases or claim store readiness.

@@ -6,7 +6,9 @@ Updated: 2026-12-04 (Hong Kong). Version: **0.9.1 development source**.
 
 On `codex/mobile-phase2`, based on Phase 1 head `29abb217f0f80c9613ee17276719a7e2b7e0bb4d` (draft #52). The owner explicitly asked to continue on 2026-12-04. The public v28 file diagnostic now passes; WebGL 2 rendering and physical-device checks remain open. [Continuation contract](requests/20261204-INT-mobile-phase2.md).
 
-Implemented: schema v13, 12 products, guarded persistent mock purchases, visible Shop/Settings restore, post-victory starter invitation with a 60-second gameplay floor, ten actual-room fund milestones, late-claim recovery, cancellation/failure handling and original outfitter art. [24 improvements and evidence](validation/mobile-phase2/README.md). Source, test and publication receipts are being finalized in that directory.
+Implemented: schema v13, 12 products, guarded persistent mock purchases, visible Shop/Settings restore, post-victory starter invitation with a 60-second gameplay floor, ten actual-room fund milestones, late-claim recovery, cancellation/failure handling and original outfitter art. [24 improvements and evidence](validation/mobile-phase2/README.md). Full game **1,187/1,187**, mobile **56/56**, web **21/21**, 112 shop layout states and packed commerce/campaign checks passed. The public v29 hash/Wasm check passed; shutdown resource warnings remain. [Checks](validation/mobile-phase2/checks.json) · [Release](validation/mobile-phase2/release.json).
+
+[Draft #53](https://github.com/QuantumPrediction/DoggyKnight/pull/53) contains implementation `b65c957c7fb64d63ddcaf1eee08c00eb50b70d55` (tree `fe47465c76beb4109036f8762a4993925bf427cb`). Public **v29** deployed from Site source `c2e0765b857c1519d40fb860b5fa87872050b7c3`. [Independent shop test](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=shop).
 
 End at a Phase 2 review candidate. Do not proceed to Phase 3, merge, activate real purchases or claim native/store readiness. Next gate: rendered shop/selector/combat, durable browser reload and physical phone controls, then Phase 2 review. Existing source/art/draft-PR publication authorization persists.
 
