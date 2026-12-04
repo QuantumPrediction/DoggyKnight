@@ -2,7 +2,7 @@
 
 ## 2026-12-04 · 手機五項回報
 
-[PR #56](https://github.com/QuantumPrediction/DoggyKnight/pull/56) 在 `codex/portrait-playfeel` 修正落星與遠程命中、過關授旗、六人營地起身、斜向動作及骨頭計數。兩種直向尺寸各完成修改前後渲染，「112」在拾取高峰的下框餘量從 −5.48 提升至 +4.00 個遊戲邏輯像素。Godot 1,197／1,197，Web 21／21。Antigravity 下一步驗收實體裝置觸控與動作。公開試玩站沿用先前版本。[短片與治理裁決](../validation/portrait-playfeel/README.md)
+[PR #56](https://github.com/QuantumPrediction/DoggyKnight/pull/56) 在 `codex/portrait-playfeel` 修正落星與遠程命中、過關授旗、六人營地起身、斜向動作及骨頭計數。兩種直向尺寸各完成修改前後渲染，「112」在拾取高峰的下框餘量從 −5.48 提升至 +4.00 個遊戲邏輯像素。Godot 1,197／1,197，Web 21／21。公開試玩站已升至 v30。已從匯出資料包重播 113 張畫面，兩種尺寸皆能用模擬觸控返回營地、摸頭及回睡。公開檔案檢查通過。Antigravity 接手實體 iPhone 和 Android 的觸控、瀏海及幀率驗收。[短片與治理裁決](../validation/portrait-playfeel/README.md) · [v30 發布紀錄](../validation/portrait-playfeel/release.json)
 
 2026-12-04 (Hong Kong). Branch `antigravity/dual-ai-commercial-foundation` ([Draft #54](https://github.com/QuantumPrediction/DoggyKnight/pull/54)) continues `codex/mobile-phase2` (`184099b` / draft #53) under the owner's explicit **方案一（雙 AI 主權工作室）** decision. [Protocol](../collab/DUAL_AI_PROTOCOL.md) · [ASGA Playbook](../collab/ASGA_PLAYBOOK.md) · [ART_ORDER_01_STORE_AND_UI](../collab/ART_ORDER_01_STORE_AND_UI.md) · [Before/After OpenGL Audit](../validation/dual-ai-foundation/README.md).
 

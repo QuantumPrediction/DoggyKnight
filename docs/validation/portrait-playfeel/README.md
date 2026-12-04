@@ -25,16 +25,39 @@
 | 代碼詩人 | 逐格比對落星到接觸的走向、弓手的腳底和披風，以及祝賀文字和金色繡邊的距離。檢查過程中改掉了營地遮臉的白色手掌，並補畫在亮色麥田仍能辨認的彗尾。 |
 | 審計師 | 本輪程式及桌面 OpenGL 直向圖像驗證 **PASS**。Godot **1,197／1,197**，Web **21／21**，Web 預設資料包的六章、36 關、營地、角色和商店讀取通過。兩種尺寸下，拾取高峰的數字均位於底框內 4 個邏輯像素，測試覆蓋 1、99、112、9,999 和 1,234,567。 |
 
-原生渲染在 Linux 使用 Godot 4.7.2、Mesa llvmpipe 及桌面 OpenGL。模擬瀏海上、下方分別扣除 24 和 10 個遊戲邏輯像素。營地捕捉結束時，兩版的詳細日誌都列出 `camp.ogg` 及其 Ogg 封包序列。完整遊戲測試退出時另有資源釋放警告。實體 iPhone、Android 觸控與裝置幀率留給 Antigravity 驗收。公開試玩站沿用先前版本。
+原生渲染在 Linux 使用 Godot 4.7.2、Mesa llvmpipe 及桌面 OpenGL。模擬瀏海上、下方分別扣除 24 和 10 個遊戲邏輯像素。營地捕捉結束時，兩版的詳細日誌都列出 `camp.ogg` 及其 Ogg 封包序列。完整遊戲測試退出時另有資源釋放警告。
+
+## 手機公開試玩 v30
+
+原試玩網址已更新至 PR #56。可以直接進入麥田或營地，兩個短訪各自使用獨立進度。[弓手進入麥田](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=field&role=archer) · [營地訓練場](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=training)
+
+從 v30 匯出的遊戲資料包重新渲染了 113 張畫面，並核對包內 17 張新插畫的尺寸及匯入檔雜湊。公開網址的檔案檢查已成功編譯引擎，校驗六章資料。雲端瀏覽器缺少 WebGL 2，戰鬥與營地的畫面證據來自同一資料包的桌面 OpenGL 渲染。[公開檔案檢查](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?check=1) · [版本與驗證紀錄](release.json)
+
+| 手機驗收項目 | 操作 | 通過條件 |
+| --- | --- | --- |
+| 弓手命中與落星 | 在麥田停步射擊，取得「彗星印」後觀察第三次攻擊 | 火花貼住敵人，金色星尖沿彗尾抵達同一落點，命中後自然消散 |
+| 過關授旗 | 清完一關，從最後一擊看到結算 | 金毛紋章旗展開時標題可讀，旗幟淡出後能繼續 |
+| 營地起身 | 打開營地訓練場，按「返回」，點一下火旁的狗狗 | 狗狗貼地抬頭、以前腳撐起、坐定再躺回，前腳位置連貫 |
+| 斜向移動 | 弓手斜向上跑，再斜向下跑，慢慢放開搖桿 | 能分辨背側與正側步姿，停步時腳掌落地，披風與弓跟隨身體 |
+| 骨頭計數 | 在直向手機拾取骨頭，留意兩位數與三位數時的閃光 | 數字及圖示在框內，拾取時下緣仍有留白 |
+
+在 360×640 與 390×844 兩種視窗，向「返回」及狗狗的實際觸控位置送出按下與放開事件，兩次短訪都只觸發一次撫摸。起身進度依序量到 0.382、1.0、0，回睡後腳底回到原位。實體 iPhone、Android 的手指操作、瀏海遮擋及持續戰鬥幀率由 Antigravity 驗收，請在 PR #56 記錄機型、系統版本及重現畫面。
 
 ## 重現
 
 比較用場景為 `tools/capture_portrait_feedback.tscn`。請以各自的測試資料目錄執行遊戲，避免將試玩進度寫入玩家檔案。在有 OpenGL 顯示的環境執行以下指令。
 
 ```bash
-tools/run_tests.sh
+TEST_TIMEOUT=900 tools/run_tests.sh
 node --test tests/web/*.test.cjs
 PORTRAIT_FILM=1 PORTRAIT_FRAMES=/tmp/golden-knight-portrait godot --path . --rendering-driver opengl3 --audio-driver Dummy --fixed-fps 60 res://tools/capture_portrait_feedback.tscn
 ```
 
 將同一個擷取場景及腳本帶到 `d8bf270` 即可重錄對照組。裁決範圍、程式入口與工作授權見[本輪工單](../../requests/20261204-INT-portrait-playfeel.md)。
+
+要在匯出包重播營地觸控，將 `GAME_PACK` 指向 Web 匯出器產生的原始 `index.pck`，在有 OpenGL 顯示的環境從專案根目錄執行。通過時每個尺寸各會輸出一條 `CAMP_ROUTE_TOUCH_OK`。
+
+```bash
+check_dir=$(mktemp -d)
+XDG_DATA_HOME="$check_dir/user" godot --path "$check_dir" --main-pack "$GAME_PACK" --rendering-driver opengl3 --audio-driver Dummy --fixed-fps 60 --script "$PWD/docs/validation/portrait-playfeel/verify_camp_touch.gd"
+```

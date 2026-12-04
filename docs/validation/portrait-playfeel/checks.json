@@ -175,7 +175,9 @@
     ]
   },
   "physical_devices_tested": 0,
-  "public_site_deployed": false,
+  "public_site_deployed": true,
+  "public_site_version": 30,
+  "web_release_receipt": "release.json",
   "media_sha256": {
     "five-reports.webp": "2cd510139c9735ada1ea10cecd4a73553ef24f67c6e0e83c3386bb848839121c",
     "playtest.mp4": "0bc7de6abbe4be45c21f9011603d72252bb4555ec8b5819dd9890620f093cfc7",
