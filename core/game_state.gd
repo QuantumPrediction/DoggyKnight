@@ -9,6 +9,8 @@ const CHAPTER_COUNT: int = 6
 
 var equipment: Dictionary = EquipmentInventory.defaults()
 var run_equipment: Dictionary = {}
+var profile: Dictionary = ProfileState.defaults()
+var character_id: StringName = &"golden_knight"
 
 var hero_class: StringName = &"knight"
 var run_route: StringName = &"" # This adventure only; restored through its checkpoint.
@@ -51,7 +53,7 @@ func reset_run() -> void:
 	run_route = &""
 	guard_lesson_skipped = false
 	hero_class = HeroClasses.valid_id(hero_class)
-	run_equipment = EquipmentInventory.loadout(equipment, String(hero_class))
+	run_equipment = EquipmentInventory.loadout(equipment, equipment_identity())
 	player_stats = base_stats().duplicate() as StatBlock
 	vigor = player_stats.max_vigor
 	satisfaction = 0
@@ -63,3 +65,21 @@ func reset_run() -> void:
 
 func base_stats() -> StatBlock:
 	return HeroClasses.get_data(hero_class).stats
+
+
+func current_character() -> StringName:
+	# Legacy callers may still set hero_class directly (older saves and fixtures).
+	return character_id if Characters.archetype(character_id) == hero_class else Characters.valid_id(hero_class)
+
+
+func select_character(id: Variant) -> void:
+	character_id = Characters.valid_id(id)
+	hero_class = Characters.archetype(character_id)
+
+
+func equipment_identity() -> String:
+	return Characters.equipment_key(current_character())
+
+
+func get_entitlements() -> Dictionary:
+	return EntitlementResolver.resolve(profile)

@@ -1,0 +1,102 @@
+{
+  "pck_sha256": "e598092a5e9cd521c4a5a2a1318df3a956fa4e28865ee4656939ca0bddb73323",
+  "candidate": {
+    "expected_portraits": 132,
+    "shown_portraits": 132,
+    "all_images": 72,
+    "all_text": 72,
+    "labels_and_images_clear": 72,
+    "one_name_per_image": 34,
+    "all_portraits_named_for_accessibility": 72,
+    "room_navigation": 72,
+    "multi_enemy_pages": 20,
+    "multi_enemy_pages_with_individual_captions": 0,
+    "saves_identical": 2,
+    "back_focused_and_lock_intact": 2
+  },
+  "renders": [
+    {
+      "frame": "360-1-5.png",
+      "size": [
+        360,
+        640
+      ],
+      "changed": 18718,
+      "outside_roster": 13354,
+      "roster_rect": [
+        198,
+        280,
+        352,
+        504
+      ],
+      "control_png": "a862918d93332bd8bbac4e5b7b725b3983878dc484217dc43c615a0d8b1192a6",
+      "candidate_png": "60f98036488d764374149ef3aff8e7a411605ad99b3598fe12444081d118b7b9"
+    },
+    {
+      "frame": "360-5-6.png",
+      "changed": 0,
+      "outside_roster": 0,
+      "control_png": "22597c5da881c303c0fe97270c82241dd0c5e67fb09a860019ea21183d885179",
+      "candidate_png": "22597c5da881c303c0fe97270c82241dd0c5e67fb09a860019ea21183d885179"
+    },
+    {
+      "frame": "360-6-5.png",
+      "size": [
+        360,
+        640
+      ],
+      "changed": 19063,
+      "outside_roster": 12858,
+      "roster_rect": [
+        198,
+        280,
+        352,
+        504
+      ],
+      "control_png": "5865fb5842ac940b145119c2a60ef713d38d06999baa0adc342c12614bed91ec",
+      "candidate_png": "05136a3bf496c77847b46ab065020dc0601352648bb897b1414b33ad99509ae2"
+    },
+    {
+      "frame": "390-1-5.png",
+      "size": [
+        390,
+        844
+      ],
+      "changed": 22779,
+      "outside_roster": 16329,
+      "roster_rect": [
+        214,
+        392,
+        382,
+        636
+      ],
+      "control_png": "2612378bcc66f1165e1fce91a41f3e1486ea93f5498e95139e0507dfd147dee1",
+      "candidate_png": "816c7d19b61366f1289acaefbd031b4d81f7ac9c9551b40f4c48868afc758160"
+    },
+    {
+      "frame": "390-5-6.png",
+      "changed": 0,
+      "outside_roster": 0,
+      "control_png": "9ad5fb37c7cc5202c030f2a316b871f9e6556d523d88414456c995e0c7bed8b1",
+      "candidate_png": "9ad5fb37c7cc5202c030f2a316b871f9e6556d523d88414456c995e0c7bed8b1"
+    },
+    {
+      "frame": "390-6-5.png",
+      "size": [
+        390,
+        844
+      ],
+      "changed": 23123,
+      "outside_roster": 15713,
+      "roster_rect": [
+        214,
+        392,
+        382,
+        636
+      ],
+      "control_png": "ae6fbc624fd96c8d5a8b8a3c63d216d0b7b7e7021b7e26b3b200ec4fa94c22a5",
+      "candidate_png": "d6d967d467c208f883aa1fb86b4aabe5bd05c1431a50552b8d517a0119b5ad2d"
+    }
+  ],
+  "note": "首稿補齊所有肖像。三至四敵的 20 頁仍依序列出名字，四敵頁狐火下緣與影狼右側另有鄰格像素。"
+}

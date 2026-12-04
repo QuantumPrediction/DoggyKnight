@@ -1,0 +1,17 @@
+{
+  "early_diagnostic": {
+    "source": "head-cand-1",
+    "reported_failures": 24,
+    "reason": "GDScript Array element types differed for identical IDs. Compare the ordered PackedStringArray on both sides."
+  },
+  "candidate_X11_greeting": {
+    "file": "rejected/tristan-with-stale-bark.webp",
+    "pixels": [
+      360,
+      640
+    ],
+    "png_sha256": "5d43dcead1873f85a0ed5e78d35ebc4ed7fe213838afcf6e33e2bb5db17c2a1b",
+    "webp_sha256": "47f987753d668a7d4e55f887a409a9bfd0a8fdd810880a9e430dac4483d42261"
+  },
+  "reason": "The previous bulldog bark was still drawn over the scene while Tristan spoke. Keep the actor bark timer and suppress its duplicate text while the book is visible."
+}

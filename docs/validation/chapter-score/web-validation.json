@@ -1,0 +1,147 @@
+{
+  "site_version": 13,
+  "public_url": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/music/",
+  "site_source": "b481dfba644359e1112c7e02706373463c0f7863",
+  "game_commit": "c0b118b50b2b1522f4a091f250f43e38fe8a4613",
+  "game_tree": "9ab1e89db779d624656201c76d6045011a080011",
+  "browser": "Cloud desktop Chromium, ordinary user-gesture track selection. Each track loaded and its media clock advanced. No physical listening assessment.",
+  "browser_game_check": "Published ?check=1 verified both files and compiled the WASM engine.",
+  "wasm_sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+  "pck_sha256": "5a5dadb6d9fd6a6edeae8cfb39525473d433c6ae1b981157a25a722c68c4785e",
+  "packed_source_ogg_layers_matched": 24,
+  "static_files_bytes": 95271437,
+  "full_godot_regression": {
+    "passed": 1048,
+    "failed": 0,
+    "broken": 0,
+    "earlier_runs": [
+      "default 300-second timeout",
+      "1047 pass, 1 UI-key prefix failure; three keys renamed"
+    ]
+  },
+  "web_tests_passed": 9,
+  "upgrade_card_tests_passed": 8,
+  "mage_staged_png_sha256": "6e3ff30cb9eb5e81edceff1728424b3a69da4c7305f38fa5da8610e2cca61622",
+  "tracks": [
+    {
+      "cue": "field",
+      "title": "小徑上的金色腳印",
+      "mp3_seconds": 64.026122,
+      "sha256": "24a4955918a8211fe7bddbd815f6fc18964f34fef763717bce6c86728f1f976b",
+      "browser_seconds_at_observation": 8.866783,
+      "browser_duration_seconds": 64.0,
+      "playing": true,
+      "media_error_code": 0
+    },
+    {
+      "cue": "boss",
+      "title": "空盔甲的三聲叩問",
+      "mp3_seconds": 67.996735,
+      "sha256": "c1e639988f0f736274d9711958067a49ca75c71d724ec3daabe54dbbc186b364",
+      "browser_seconds_at_observation": 8.746811,
+      "browser_duration_seconds": 67.964603,
+      "playing": true,
+      "media_error_code": 0
+    },
+    {
+      "cue": "field_2",
+      "title": "橡木廳的行列",
+      "mp3_seconds": 72.489796,
+      "sha256": "89bec0ae4698240e250c4885fdbe1ff35f72d962ef696d97670ff691a403723c",
+      "browser_seconds_at_observation": 8.939799,
+      "browser_duration_seconds": 72.452834,
+      "playing": true,
+      "media_error_code": 0
+    },
+    {
+      "cue": "boss_2",
+      "title": "荊棘決鬥的迴旋",
+      "mp3_seconds": 61.309388,
+      "sha256": "9cc21bdb4eee616c52eb64c33f39b7e544e4f3389d9ece8530682d402a847918",
+      "browser_seconds_at_observation": 8.928167,
+      "browser_duration_seconds": 61.276599,
+      "playing": true,
+      "media_error_code": 0
+    },
+    {
+      "cue": "field_3",
+      "title": "霧面上的倒影",
+      "mp3_seconds": 94.145306,
+      "sha256": "052dca97d10fa6200c0ce30f16faa08e269b6ca0b9faecde62756149da8eed49",
+      "browser_seconds_at_observation": 9.10273,
+      "browser_duration_seconds": 94.117642,
+      "playing": true,
+      "media_error_code": 0
+    },
+    {
+      "cue": "boss_3",
+      "title": "鏡塔裡的兩個名字",
+      "mp3_seconds": 65.28,
+      "sha256": "fe35833f4f973870559455caf4eb27615635342d62bd13376e3214040a703b14",
+      "browser_seconds_at_observation": 8.535841,
+      "browser_duration_seconds": 65.242721,
+      "playing": true,
+      "media_error_code": 0
+    },
+    {
+      "cue": "field_4",
+      "title": "里昂尼斯的潮鐘",
+      "mp3_seconds": 63.346939,
+      "sha256": "d6351fffd1f6675b28b318bd1105ce77d83577d4f04c1be04f313a33a4da480b",
+      "browser_seconds_at_observation": 8.594759,
+      "browser_duration_seconds": 63.296712,
+      "playing": true,
+      "media_error_code": 0
+    },
+    {
+      "cue": "boss_4",
+      "title": "八臂宮廷舞",
+      "mp3_seconds": 69.22449,
+      "sha256": "0b3c095c6b5378e078fbeb7086d5c9e4217acb003a7297bce445f01f58590c54",
+      "browser_seconds_at_observation": 8.354075,
+      "browser_duration_seconds": 69.189184,
+      "playing": true,
+      "media_error_code": 0
+    },
+    {
+      "cue": "field_5",
+      "title": "雪線上的兩道煙",
+      "mp3_seconds": 67.004082,
+      "sha256": "51a59acfd9472500029b0af381a85503649a984c7e9b217319923479f35fe806",
+      "browser_seconds_at_observation": 8.693391,
+      "browser_duration_seconds": 66.976735,
+      "playing": true,
+      "media_error_code": 0
+    },
+    {
+      "cue": "boss_5",
+      "title": "雙翼對歌",
+      "mp3_seconds": 60.029388,
+      "sha256": "a5a03af706d0536bc6d239e140c6612ca3ab64f3d6a9f1194011e778e1e15e66",
+      "browser_seconds_at_observation": 8.782054,
+      "browser_duration_seconds": 60.0,
+      "playing": true,
+      "media_error_code": 0
+    },
+    {
+      "cue": "field_6",
+      "title": "旗影下的歸途",
+      "mp3_seconds": 85.368163,
+      "sha256": "79775a577e1bb08c905432b7712762a91041b8f08da9c3430c99723d33857e91",
+      "browser_seconds_at_observation": 8.729196,
+      "browser_duration_seconds": 85.333333,
+      "playing": true,
+      "media_error_code": 0
+    },
+    {
+      "cue": "boss_6",
+      "title": "阿瓦隆的誓約",
+      "mp3_seconds": 65.123265,
+      "sha256": "752aadc458fec90eae88e6d22f6bb5dd46cfead7cf58c262aade3085d25a2759",
+      "browser_seconds_at_observation": 8.515437,
+      "browser_duration_seconds": 65.084739,
+      "playing": true,
+      "media_error_code": 0
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=2 format=3]
+[ext_resource type="Script" path="res://core/data/character_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"storm_weaver"
+archetype = &"mage"
+name_key = "UI_CHAR_STORM_WEAVER"
+description_key = "UI_CHAR_STORM_DESC"
+tactic_key = "UI_CHAR_STORM_TACTIC"
+ultimate_key = "UI_CHAR_STORM_ULT"
+access = &"premium"
+behavior = &"storm_weaver"
+tuning = {"charge_time": 2.0, "chain_count": 3, "chain_radius": 42.0, "chain_multiplier": 0.48}
+accent = Color(0.46, 0.83, 0.98, 1)
+motion_soles = Array[float]([0.9059, 0.88676, 0.89314, 0.9059, 0.85805, 0.85805, 0.85805, 0.86124, 0.77512, 0.77831, 0.77193, 0.72089, 0.74641, 0.74322, 0.74641, 0.74641])

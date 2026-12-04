@@ -1,0 +1,144 @@
+{
+  "origin": "Original transparent six-object sprite sheet generated with GPT Image for The Golden Knight.",
+  "source_filename": "exec-427ee307-12aa-402e-a60b-7cac04c3dc95.png",
+  "source_pixels": [
+    1536,
+    1024
+  ],
+  "source_sha256": "8bbb5a4361fd65e8626464089a54cb80735e00fa6f0367da9027340a6c3882bf",
+  "runtime_path": "assets/art/comfort/settings_signs.webp",
+  "runtime_pixels": [
+    288,
+    192
+  ],
+  "runtime_sha256": "e9cc449a92f9a1fe693cf84785200123372f562336cb72b02ee2a757a343f891",
+  "processing": "Crop offsets include 3 source pixels around each cell’s alpha ≥ 8 extent. Fit to 90 by 90 with Lanczos, center within a 96-pixel square, and store as lossless RGBA WebP.",
+  "cells": [
+    {
+      "id": "sound_on",
+      "source_crop_xywh": [
+        21,
+        29,
+        462,
+        438
+      ],
+      "region_xywh": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "visible_xyxy_at_alpha_128": [
+        4,
+        6,
+        92,
+        89
+      ]
+    },
+    {
+      "id": "music_on",
+      "source_crop_xywh": [
+        594,
+        36,
+        368,
+        444
+      ],
+      "region_xywh": [
+        96,
+        0,
+        96,
+        96
+      ],
+      "visible_xyxy_at_alpha_128": [
+        11,
+        4,
+        84,
+        92
+      ]
+    },
+    {
+      "id": "haptics_on",
+      "source_crop_xywh": [
+        1048,
+        45,
+        455,
+        423
+      ],
+      "region_xywh": [
+        192,
+        0,
+        96,
+        96
+      ],
+      "visible_xyxy_at_alpha_128": [
+        4,
+        7,
+        92,
+        89
+      ]
+    },
+    {
+      "id": "sound_off",
+      "source_crop_xywh": [
+        88,
+        535,
+        329,
+        475
+      ],
+      "region_xywh": [
+        0,
+        96,
+        96,
+        96
+      ],
+      "visible_xyxy_at_alpha_128": [
+        18,
+        4,
+        78,
+        92
+      ]
+    },
+    {
+      "id": "music_off",
+      "source_crop_xywh": [
+        593,
+        540,
+        369,
+        452
+      ],
+      "region_xywh": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "visible_xyxy_at_alpha_128": [
+        12,
+        4,
+        83,
+        92
+      ]
+    },
+    {
+      "id": "haptics_off",
+      "source_crop_xywh": [
+        1054,
+        563,
+        437,
+        419
+      ],
+      "region_xywh": [
+        192,
+        96,
+        96,
+        96
+      ],
+      "visible_xyxy_at_alpha_128": [
+        4,
+        6,
+        92,
+        90
+      ]
+    }
+  ]
+}

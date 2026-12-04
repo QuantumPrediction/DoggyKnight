@@ -1,0 +1,488 @@
+{
+  "source": {
+    "pr": "https://github.com/QuantumPrediction/DoggyKnight/pull/47",
+    "commit": "78473a0a6e070f646844751a0c88f97db5858710",
+    "tree": "b3352ff6ef89eb88e53736fa51d473ecaa1f3e6b",
+    "product": "Web v22 PCK, loaded by fixed 60-fps native headless runtime",
+    "pck_sha256": "b4aebac3839c84f52683f34304ab5abf58b922d78757e4da8c9c93586d15cb0f",
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "locale": "zh_TW",
+    "files_sha256": {
+      "project.godot": "4b5bf4338cc68dc3a094398e3ee156392bec7a4a59652261d5957a95cd2489b5",
+      "game/flow/flow_parts.gd": "3b50c7cd80ecea9a6e0fbbf11f6b076408494e95f1692170db71f0c07b7a037f",
+      "game/flow/flow_main.gd": "699492854d8e7b5711a8883b4aebd7f47784ca870d30e94e77e1e4c4a21a4552",
+      "game/progression/run_rewards.gd": "376a9379c3c5e3b47601ea78e3b9e7b6aa20659cecd97e93816bce7b8a264781",
+      "game/equipment/equipment_inventory.gd": "483041ea87636d691c47e52787db46ff711a4ef35c9c49b46f5edeb41101be22",
+      "ui/screens/results.gd": "fd18b8ec672a4a5c7c74f9cbdfd73e5a93a69da2a20f14df7f853027520d7069",
+      "ui/hud/hud.gd": "d99e128cd85ce598de372186b75e0a68827a5097adcc947835c72e11f7f4c956",
+      "data/progression/economy.tres": "a8d41f2fafb20ae6a876bd9499b751977e231516c2f2a5d6af7e7a65d6898b42",
+      "tests/integration/test_real_flow.gd": "f7a831650af91b64bd14820977f5f8bab209caf20211669692a4e7229075f880"
+    },
+    "harness_sha256": {
+      "opening-rewards.gd": "473fee53403cf34a24c4968a4d20a75c5c87d20e5b759888311f2ba72a5d0a68",
+      "registered.gd": "67841ffdad9a7889ab2f5de40f4bdac36c7a15d44242f2024a9c14be6bbcf49b"
+    }
+  },
+  "method": {
+    "registered": "Resolve formal paths from exported FlowParts, open all chapter resources and three camp game resources. Presence only.",
+    "persistence": "Each session uses an independent empty XDG_DATA_HOME and a separate user:// save; no account or real test participant",
+    "input": "Mouse press and release on real title New Game, knight departure and both result Continue buttons. Skip dialogue, take first offer, hit each spawned targetable enemy for 9999, matching tests/integration/test_real_flow.gd. No currency injection. Five mouse wheel events at report center after reading the initial controls.",
+    "seed": 47,
+    "variability": "Reported snack earnings vary at the same flow seed. All four repeated sessions retained; compare their own observed bank and save, not loot between sessions. Two earlier successful pilot sessions without wheel are recorded separately."
+  },
+  "packed_scene_register": {
+    "main": "res://game/flow/main.tscn",
+    "resolved": [
+      "res://game/camp/camp.tscn",
+      "res://game/camp/training.tscn",
+      "res://game/combat/arena.tscn",
+      "res://ui/dialogue/dialogue_box.tscn",
+      "res://ui/event_choice/event_choice.tscn",
+      "res://ui/hints/tutorial.tscn",
+      "res://ui/hud/hud.tscn",
+      "res://ui/pause/pause.tscn",
+      "res://ui/screens/credits.tscn",
+      "res://ui/screens/failure.tscn",
+      "res://ui/screens/results.tscn",
+      "res://ui/screens/title.tscn",
+      "res://ui/transition/transition.tscn",
+      "res://ui/trick_choice/trick_choice.tscn"
+    ],
+    "chapter_level_ids": {
+      "1": [
+        "1-1",
+        "1-2",
+        "1-3",
+        "1-4",
+        "1-5",
+        "1-6"
+      ],
+      "2": [
+        "2-1",
+        "2-2",
+        "2-3",
+        "2-4",
+        "2-5",
+        "2-6"
+      ],
+      "3": [
+        "3-1",
+        "3-2",
+        "3-3",
+        "3-4",
+        "3-5",
+        "3-6"
+      ],
+      "4": [
+        "4-1",
+        "4-2",
+        "4-3",
+        "4-4",
+        "4-5",
+        "4-6"
+      ],
+      "5": [
+        "5-1",
+        "5-2",
+        "5-3",
+        "5-4",
+        "5-5",
+        "5-6"
+      ],
+      "6": [
+        "6-1",
+        "6-2",
+        "6-3",
+        "6-4",
+        "6-5",
+        "6-6"
+      ]
+    },
+    "camp_game_scenes": [
+      "res://game/minigames/fish/fish_minigame.tscn",
+      "res://game/minigames/scroll/scroll_minigame.tscn",
+      "res://game/minigames/wake/wake_minigame.tscn"
+    ]
+  },
+  "case_columns": [
+    "repeat",
+    "screen",
+    "level",
+    "entry_snacks",
+    "gross_earned",
+    "clear_bonus_in_gross",
+    "balance_at_result",
+    "bank_reloaded_from_save",
+    "combat_HUD_balance",
+    "gold_award",
+    "stars",
+    "kills",
+    "snack_text_or_icon_count",
+    "footer_on_first_view",
+    "wheel_final_scroll_offset",
+    "footer_visible_after_wheel",
+    "same_continue_button_rect"
+  ],
+  "observations": [
+    [
+      "a",
+      360,
+      "1-1",
+      0,
+      22,
+      17,
+      22,
+      22,
+      22,
+      40,
+      3,
+      16,
+      0,
+      false,
+      16,
+      true,
+      true
+    ],
+    [
+      "a",
+      360,
+      "1-2",
+      22,
+      35,
+      17,
+      57,
+      57,
+      57,
+      40,
+      3,
+      24,
+      0,
+      false,
+      30,
+      true,
+      true
+    ],
+    [
+      "a",
+      390,
+      "1-1",
+      0,
+      28,
+      17,
+      28,
+      28,
+      28,
+      40,
+      3,
+      16,
+      0,
+      true,
+      0,
+      true,
+      true
+    ],
+    [
+      "a",
+      390,
+      "1-2",
+      28,
+      27,
+      17,
+      55,
+      55,
+      55,
+      40,
+      3,
+      24,
+      0,
+      true,
+      0,
+      true,
+      true
+    ],
+    [
+      "b",
+      360,
+      "1-1",
+      0,
+      21,
+      17,
+      21,
+      21,
+      21,
+      40,
+      3,
+      16,
+      0,
+      false,
+      16,
+      true,
+      true
+    ],
+    [
+      "b",
+      360,
+      "1-2",
+      21,
+      32,
+      17,
+      53,
+      53,
+      53,
+      40,
+      3,
+      24,
+      0,
+      false,
+      30,
+      true,
+      true
+    ],
+    [
+      "b",
+      390,
+      "1-1",
+      0,
+      26,
+      17,
+      26,
+      26,
+      26,
+      40,
+      3,
+      16,
+      0,
+      true,
+      0,
+      true,
+      true
+    ],
+    [
+      "b",
+      390,
+      "1-2",
+      26,
+      38,
+      17,
+      64,
+      64,
+      64,
+      40,
+      3,
+      24,
+      0,
+      true,
+      0,
+      true,
+      true
+    ]
+  ],
+  "screen_geometry": {
+    "360": {
+      "1-1": {
+        "viewport": [
+          13.0,
+          21.0,
+          154.0,
+          262.0
+        ],
+        "initial_footer": [
+          13.0,
+          286.0,
+          150.0,
+          13.0
+        ],
+        "fixed_continue": [
+          32.0,
+          285.0,
+          116.0,
+          26.0
+        ],
+        "behind_report_HUD_balance": [
+          40.0,
+          28.0,
+          13.0,
+          17.0
+        ]
+      },
+      "1-2": {
+        "viewport": [
+          13.0,
+          21.0,
+          154.0,
+          262.0
+        ],
+        "initial_footer": [
+          13.0,
+          286.0,
+          150.0,
+          27.0
+        ],
+        "fixed_continue": [
+          32.0,
+          285.0,
+          116.0,
+          26.0
+        ],
+        "behind_report_HUD_balance": [
+          40.0,
+          28.0,
+          13.0,
+          17.0
+        ]
+      }
+    },
+    "390": {
+      "1-1": {
+        "viewport": [
+          22.0,
+          71.0,
+          150.0,
+          278.0
+        ],
+        "initial_footer": [
+          22.0,
+          336.0,
+          150.0,
+          13.0
+        ],
+        "fixed_continue": [
+          39.0,
+          351.0,
+          116.0,
+          26.0
+        ],
+        "behind_report_HUD_balance": [
+          40.0,
+          52.0,
+          13.0,
+          17.0
+        ]
+      },
+      "1-2": {
+        "viewport": [
+          22.0,
+          64.0,
+          150.0,
+          292.0
+        ],
+        "initial_footer": [
+          22.0,
+          329.0,
+          150.0,
+          27.0
+        ],
+        "fixed_continue": [
+          39.0,
+          358.0,
+          116.0,
+          26.0
+        ],
+        "behind_report_HUD_balance": [
+          40.0,
+          52.0,
+          13.0,
+          17.0
+        ]
+      }
+    }
+  },
+  "results_control_text_by_room": {
+    "1-1": [
+      "1-1 石中劍之丘",
+      "過關",
+      "70 秒內過關",
+      "失去的活力不超過 16",
+      "用時",
+      "0:35",
+      "擊倒",
+      "16",
+      "等級",
+      "Lv 3",
+      "學會的把戲",
+      "吠叫",
+      "轉圈",
+      "挖寶",
+      "第一章 1/6",
+      "金幣 +40",
+      "繼續",
+      "過關!"
+    ],
+    "1-2": [
+      "1-2 麥田小徑",
+      "過關",
+      "75 秒內過關",
+      "失去的活力不超過 24",
+      "用時",
+      "0:39",
+      "擊倒",
+      "24",
+      "等級",
+      "Lv 4",
+      "學會的把戲",
+      "挖寶",
+      "第一章 2/6",
+      "下一站:營地\n金幣 +40",
+      "繼續",
+      "過關!"
+    ]
+  },
+  "traces": {
+    "a-360": {
+      "observations_sha256": "f43fbd0bc1fa5d3edb760203c13637afc3bc161ea57c8c963f8d0a8a4f72caca",
+      "unfiltered_engine_log_sha256": "113412c1f51a1ae09e0d74b7fd0601cc0ee0ae7347e31a4d4a4e6b27f043089f",
+      "notes": [],
+      "camp_reached": true,
+      "forced_hits": 40
+    },
+    "a-390": {
+      "observations_sha256": "e301099a124c024f3173116b4fede212998301e89bcd541d8ef74afbdfbbe141",
+      "unfiltered_engine_log_sha256": "4e12bb491b1d7431b0f4b0cf653d47008c6a9876c5addf4a6db3a2dcd8411f10",
+      "notes": [],
+      "camp_reached": true,
+      "forced_hits": 40
+    },
+    "b-360": {
+      "observations_sha256": "7453498911b899e3b0b7cfc30a49d167938ef2328ce4d8f4186af1f6fce2bcff",
+      "unfiltered_engine_log_sha256": "113412c1f51a1ae09e0d74b7fd0601cc0ee0ae7347e31a4d4a4e6b27f043089f",
+      "notes": [],
+      "camp_reached": true,
+      "forced_hits": 40
+    },
+    "b-390": {
+      "observations_sha256": "790683a833ecfd21d88f04c28a91763d6fd3eec41ad2bc3f21b09cd67967c32b",
+      "unfiltered_engine_log_sha256": "4e12bb491b1d7431b0f4b0cf653d47008c6a9876c5addf4a6db3a2dcd8411f10",
+      "notes": [],
+      "camp_reached": true,
+      "forced_hits": 40
+    }
+  },
+  "pilots_without_wheel": [
+    {
+      "screen": 360,
+      "gross_per_room": [
+        22,
+        28
+      ],
+      "balance_per_room": [
+        22,
+        50
+      ],
+      "camp_reached": true,
+      "notes": []
+    },
+    {
+      "screen": 390,
+      "gross_per_room": [
+        23,
+        29
+      ],
+      "balance_per_room": [
+        23,
+        52
+      ],
+      "camp_reached": true,
+      "notes": []
+    }
+  ]
+}

@@ -6,7 +6,7 @@ func before_each() -> void:
 
 func after_each() -> void:
 	GameState.equipment = EquipmentInventory.defaults()
-	GameState.hero_class = &"knight"
+	GameState.select_character(&"golden_knight")
 	await super.after_each()
 
 func test_equipped_staff_modifies_real_projectiles() -> void:
@@ -32,7 +32,7 @@ func test_equipped_bow_adds_two_targets_at_level_nine() -> void:
 	arrow.queue_free()
 
 func test_companion_signal_charges_real_player_next_hit_only() -> void:
-	GameState.hero_class = &"knight"
+	GameState.select_character(&"golden_knight")
 	GameState.equipment.owned = {"pack_bell": 1}
 	GameState.equipment.loadouts = {"knight": {"treasure_a": "pack_bell"}}
 	GameState.reset_run()
@@ -46,7 +46,7 @@ func test_companion_signal_charges_real_player_next_hit_only() -> void:
 func test_wave_heal_and_armor_reduction_reach_real_player() -> void:
 	GameState.equipment.owned = {"hearth_heart": 1, "oathplate": 1}
 	GameState.equipment.loadouts = {"knight": {"armor": "oathplate", "treasure_a": "hearth_heart"}}
-	GameState.hero_class = &"knight"
+	GameState.select_character(&"golden_knight")
 	GameState.reset_run()
 	make_arena()
 	GameState.vigor = 50
@@ -58,8 +58,8 @@ func test_wave_heal_and_armor_reduction_reach_real_player() -> void:
 
 func test_forged_cadence_reaches_melee_and_projectile_cooldown() -> void:
 	for hero in ["knight", "archer"]:
-		var id := "training_sword" if hero == "knight" else "stormbow"
-		GameState.hero_class = StringName(hero)
+		var id := "training_sword" if Characters.archetype(hero) == &"knight" else "stormbow"
+		GameState.select_character(hero)
 		GameState.equipment = EquipmentInventory.defaults()
 		GameState.equipment.owned[id] = 2
 		GameState.equipment.loadouts[hero] = {"weapon": id}
@@ -70,16 +70,16 @@ func test_forged_cadence_reaches_melee_and_projectile_cooldown() -> void:
 		make_arena()
 		spawn(&"scarecrow", player.global_position + Vector2(35, 0))
 		player._swing()
-		var windup: float = player.tuning.attack_windup if hero == "knight" else player.loadout.windup
-		var base_interval := HeroClasses.get_data(StringName(hero)).stats.attack_interval
-		assert_almost_eq(player.get("_attack_cooldown"), base_interval * (0.99 if hero == "knight" else 0.95) - windup)
+		var windup: float = player.tuning.attack_windup if Characters.archetype(hero) == &"knight" else player.loadout.windup
+		var base_interval := HeroClasses.get_data(Characters.archetype(hero)).stats.attack_interval
+		assert_almost_eq(player.get("_attack_cooldown"), base_interval * (0.99 if Characters.archetype(hero) == &"knight" else 0.95) - windup)
 		progression.free()
 		await super.after_each()
 
 func _element_arena(hero: String, element: String) -> void:
-	GameState.hero_class = StringName(hero)
+	GameState.select_character(hero)
 	GameState.equipment = EquipmentInventory.defaults()
-	var weapon: String = {"knight": "training_sword", "mage": "apprentice_staff", "archer": "ash_bow"}[hero]
+	var weapon: String = {"knight": "training_sword", "mage": "apprentice_staff", "archer": "ash_bow"}[String(Characters.archetype(hero))]
 	GameState.equipment.owned = {weapon: 1, "quilted_vest": 1}
 	GameState.equipment.loadouts = {hero: {"weapon": weapon, "armor": "quilted_vest"}}
 	GameState.equipment.elements = {weapon: element, "quilted_vest": element}
@@ -134,12 +134,12 @@ func test_fire_damage_and_counter_are_consumed_by_actual_player_hit_path() -> vo
 func test_wind_changes_real_cooldown_and_move_stop_charge_for_all_classes() -> void:
 	for hero in EquipmentInventory.HEROES:
 		_element_arena(hero, "wind")
-		var base := HeroClasses.get_data(StringName(hero)).stats
+		var base := HeroClasses.get_data(Characters.archetype(hero)).stats
 		assert_almost_eq(GameState.player_stats.attack_interval, base.attack_interval * .94)
 		assert_almost_eq(GameState.player_stats.move_speed, base.move_speed * 1.06)
 		spawn(&"scarecrow", player.global_position + Vector2(27, 0))
 		player._swing()
-		var windup: float = player.tuning.attack_windup if hero == "knight" else player.loadout.windup
+		var windup: float = player.tuning.attack_windup if Characters.archetype(hero) == &"knight" else player.loadout.windup
 		assert_almost_eq(player.get("_attack_cooldown"), base.attack_interval * .94 - windup)
 		player.equipment_combat.tick(1.5, true)
 		player.equipment_combat.tick(.01, false)

@@ -1,0 +1,499 @@
+{
+  "control": {
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "pck": "805b89cf7cc4cbcff9a41866fd89a3325b963ef0f93e1ccee3be242ce2079d64",
+    "probe": "a5a8752cd71d61529afec0af4437780cff1cafaa361ad4c6d911cb47d6e00127"
+  },
+  "candidate": {
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "pck": "c9dd3312ff2084ef7f58c8def5f12c943594f0628ae97a2c69941c7abb1d8142",
+    "probe": "a5a8752cd71d61529afec0af4437780cff1cafaa361ad4c6d911cb47d6e00127"
+  },
+  "tallies": {
+    "edges": 58,
+    "hud_observations": 58,
+    "old_best_mismatches": 20,
+    "new_best_mismatches": 0,
+    "old_wrong_record_edges": 10,
+    "new_wrong_record_edges": 0,
+    "settlements": 12,
+    "real_button_revives": 6,
+    "real_button_retries": 6
+  },
+  "cases": {
+    "first-360": {
+      "edges": 4,
+      "hud_observations": 5,
+      "old_best_mismatches": 3,
+      "new_best_mismatches": 0,
+      "old_wrong_record_edges": 1,
+      "new_wrong_record_edges": 0,
+      "settlements": 2,
+      "real_button_revives": 1,
+      "real_button_retries": 1,
+      "old_record_banner_edges": [],
+      "new_record_banner_edges": [
+        [
+          0,
+          "clear",
+          1
+        ]
+      ],
+      "expected_record_banner_edges": [
+        [
+          0,
+          "clear",
+          1
+        ]
+      ],
+      "matched_full_result_payloads": [
+        "1a2810e6f7215a4907afa9e10ac1c27b1b9c2528e51d415eb94d0af71d840bfe",
+        "2b1001700a02a891efc6aac4061f7acad521fa1fedbdc3284979779941834891"
+      ],
+      "matched_disk_saves": [
+        "7033ca67ef6ae433265d435bef6c318a7591af3cff2160eb64fa3b525f821911",
+        "d4350b48ec376033b57a52f74221696ced77a6b39bfc031b3c486692589c918b"
+      ],
+      "matched_tick_series": "1f585a457d6242627f9d197babd7b8f433a02692bd21d8038f1422fd928e4ce3"
+    },
+    "first-390": {
+      "edges": 4,
+      "hud_observations": 5,
+      "old_best_mismatches": 3,
+      "new_best_mismatches": 0,
+      "old_wrong_record_edges": 1,
+      "new_wrong_record_edges": 0,
+      "settlements": 2,
+      "real_button_revives": 1,
+      "real_button_retries": 1,
+      "old_record_banner_edges": [],
+      "new_record_banner_edges": [
+        [
+          0,
+          "clear",
+          1
+        ]
+      ],
+      "expected_record_banner_edges": [
+        [
+          0,
+          "clear",
+          1
+        ]
+      ],
+      "matched_full_result_payloads": [
+        "1a2810e6f7215a4907afa9e10ac1c27b1b9c2528e51d415eb94d0af71d840bfe",
+        "2b1001700a02a891efc6aac4061f7acad521fa1fedbdc3284979779941834891"
+      ],
+      "matched_disk_saves": [
+        "7033ca67ef6ae433265d435bef6c318a7591af3cff2160eb64fa3b525f821911",
+        "d4350b48ec376033b57a52f74221696ced77a6b39bfc031b3c486692589c918b"
+      ],
+      "matched_tick_series": "1f585a457d6242627f9d197babd7b8f433a02692bd21d8038f1422fd928e4ce3"
+    },
+    "tie-360": {
+      "edges": 10,
+      "hud_observations": 11,
+      "old_best_mismatches": 3,
+      "new_best_mismatches": 0,
+      "old_wrong_record_edges": 2,
+      "new_wrong_record_edges": 0,
+      "settlements": 2,
+      "real_button_revives": 1,
+      "real_button_retries": 1,
+      "old_record_banner_edges": [
+        [
+          0,
+          "start",
+          4
+        ]
+      ],
+      "new_record_banner_edges": [
+        [
+          0,
+          "clear",
+          4
+        ]
+      ],
+      "expected_record_banner_edges": [
+        [
+          0,
+          "clear",
+          4
+        ]
+      ],
+      "matched_full_result_payloads": [
+        "f735f3bfea7e6013f9dc446f4220f612d07e32335c75fa67a1d947e5a6fba540",
+        "d879cf94b9b48e7f00377a668a385e465f75f1d9e8440c3e1ff71032aed40ff5"
+      ],
+      "matched_disk_saves": [
+        "49a2574751400d99b8a574b61a213e2e394e0e58d752ceb848983f9103c41731",
+        "2292f82e98f2379c8e0ebdb493e37db137fb05838897b5a454b48a0f2933b176"
+      ],
+      "matched_tick_series": "86fff956f291f9ca41ca4b820ccc5e84e2260f4d23854b07b910115bb21cb929"
+    },
+    "tie-390": {
+      "edges": 10,
+      "hud_observations": 11,
+      "old_best_mismatches": 3,
+      "new_best_mismatches": 0,
+      "old_wrong_record_edges": 2,
+      "new_wrong_record_edges": 0,
+      "settlements": 2,
+      "real_button_revives": 1,
+      "real_button_retries": 1,
+      "old_record_banner_edges": [
+        [
+          0,
+          "start",
+          4
+        ]
+      ],
+      "new_record_banner_edges": [
+        [
+          0,
+          "clear",
+          4
+        ]
+      ],
+      "expected_record_banner_edges": [
+        [
+          0,
+          "clear",
+          4
+        ]
+      ],
+      "matched_full_result_payloads": [
+        "f735f3bfea7e6013f9dc446f4220f612d07e32335c75fa67a1d947e5a6fba540",
+        "d879cf94b9b48e7f00377a668a385e465f75f1d9e8440c3e1ff71032aed40ff5"
+      ],
+      "matched_disk_saves": [
+        "49a2574751400d99b8a574b61a213e2e394e0e58d752ceb848983f9103c41731",
+        "2292f82e98f2379c8e0ebdb493e37db137fb05838897b5a454b48a0f2933b176"
+      ],
+      "matched_tick_series": "86fff956f291f9ca41ca4b820ccc5e84e2260f4d23854b07b910115bb21cb929"
+    },
+    "record-360": {
+      "edges": 12,
+      "hud_observations": 13,
+      "old_best_mismatches": 4,
+      "new_best_mismatches": 0,
+      "old_wrong_record_edges": 2,
+      "new_wrong_record_edges": 0,
+      "settlements": 2,
+      "real_button_revives": 1,
+      "real_button_retries": 1,
+      "old_record_banner_edges": [
+        [
+          0,
+          "start",
+          4
+        ]
+      ],
+      "new_record_banner_edges": [
+        [
+          0,
+          "clear",
+          4
+        ]
+      ],
+      "expected_record_banner_edges": [
+        [
+          0,
+          "clear",
+          4
+        ]
+      ],
+      "matched_full_result_payloads": [
+        "50cfd6e78d035c8dc17671e22e2c80c7255f6cc6d9818c19b3fa050143eb0237",
+        "0c65cb8bc409199c8c727aa60c3055c0eab0493c587f6dbe2cdfdb28b7f158bb"
+      ],
+      "matched_disk_saves": [
+        "1b7d0e5504a5730a7e4fdc2e6e94fe349d3f2c92f7b8d1057ec1b25fc4c5da18",
+        "6ac738c05bb7c397e073a8a4c2e31914c6c3a8963fc1c169c80d4d959c445422"
+      ],
+      "matched_tick_series": "375a2c8b049b6f79f46cfcb2ef4d835adb8cae630e3eafb262839e6901a4ceba"
+    },
+    "record-390": {
+      "edges": 12,
+      "hud_observations": 13,
+      "old_best_mismatches": 4,
+      "new_best_mismatches": 0,
+      "old_wrong_record_edges": 2,
+      "new_wrong_record_edges": 0,
+      "settlements": 2,
+      "real_button_revives": 1,
+      "real_button_retries": 1,
+      "old_record_banner_edges": [
+        [
+          0,
+          "start",
+          4
+        ]
+      ],
+      "new_record_banner_edges": [
+        [
+          0,
+          "clear",
+          4
+        ]
+      ],
+      "expected_record_banner_edges": [
+        [
+          0,
+          "clear",
+          4
+        ]
+      ],
+      "matched_full_result_payloads": [
+        "50cfd6e78d035c8dc17671e22e2c80c7255f6cc6d9818c19b3fa050143eb0237",
+        "0c65cb8bc409199c8c727aa60c3055c0eab0493c587f6dbe2cdfdb28b7f158bb"
+      ],
+      "matched_disk_saves": [
+        "1b7d0e5504a5730a7e4fdc2e6e94fe349d3f2c92f7b8d1057ec1b25fc4c5da18",
+        "6ac738c05bb7c397e073a8a4c2e31914c6c3a8963fc1c169c80d4d959c445422"
+      ],
+      "matched_tick_series": "375a2c8b049b6f79f46cfcb2ef4d835adb8cae630e3eafb262839e6901a4ceba"
+    },
+    "story-360": {
+      "edges": 3,
+      "hud_observations": 0,
+      "old_best_mismatches": 0,
+      "new_best_mismatches": 0,
+      "old_wrong_record_edges": 0,
+      "new_wrong_record_edges": 0,
+      "settlements": 0,
+      "real_button_revives": 0,
+      "real_button_retries": 0,
+      "old_record_banner_edges": [],
+      "new_record_banner_edges": [],
+      "expected_record_banner_edges": [],
+      "matched_full_result_payloads": [],
+      "matched_disk_saves": [],
+      "matched_tick_series": "2d44ae09520f5fe3f9ec1403d9a19a471d4f10dcb78746cda4f0abb59122f79e"
+    },
+    "story-390": {
+      "edges": 3,
+      "hud_observations": 0,
+      "old_best_mismatches": 0,
+      "new_best_mismatches": 0,
+      "old_wrong_record_edges": 0,
+      "new_wrong_record_edges": 0,
+      "settlements": 0,
+      "real_button_revives": 0,
+      "real_button_retries": 0,
+      "old_record_banner_edges": [],
+      "new_record_banner_edges": [],
+      "expected_record_banner_edges": [],
+      "matched_full_result_payloads": [],
+      "matched_disk_saves": [],
+      "matched_tick_series": "2d44ae09520f5fe3f9ec1403d9a19a471d4f10dcb78746cda4f0abb59122f79e"
+    }
+  },
+  "frames": {
+    "360-entered-four": {
+      "before": {
+        "png": "66440f14dc250296af214fb091f83af78998fff34187bb30d8939c5c0bbebe07",
+        "pixels": "a00d50c5ef82fa6154b26b42c8e68799b12d3e88d58b928674666dd3a3e85499",
+        "banner_opacity": 1.0,
+        "banner_text": "新紀錄！第 4 波",
+        "banner_visible": true,
+        "best": "4",
+        "best_rect_px": [
+          256.0,
+          56.0,
+          14.0,
+          34.0
+        ],
+        "choice": false,
+        "cleared": 3,
+        "current": 4,
+        "damage_values": [],
+        "id": "entered-four",
+        "pause": false,
+        "file": "before-entry.webp",
+        "webp": "fa19eb38e5b1b444f6e8295fb54d13b82832b51e60a453038d11093ef8ab389e"
+      },
+      "after": {
+        "png": "9de6cdf3adf615382b256ab7e905d1187a88d5a33d04b1f9ac633ba3c5efdd2b",
+        "pixels": "1ac4fd16fa62c243d999d39adc996d187163adbe42b970c0f2d819ea6006cbae",
+        "banner_opacity": 1.0,
+        "banner_text": "第 4 波",
+        "banner_visible": true,
+        "best": "3",
+        "best_rect_px": [
+          256.0,
+          56.0,
+          14.0,
+          34.0
+        ],
+        "choice": false,
+        "cleared": 3,
+        "current": 4,
+        "damage_values": [],
+        "id": "entered-four",
+        "pause": false,
+        "file": "after-entry.webp",
+        "webp": "c440005027c7f5c1d45bc26ad4cda2895cbc23c32f40c67fb9fc8f803f7ee8a5"
+      },
+      "different_rgb_box": [
+        80,
+        66,
+        280,
+        156
+      ],
+      "different_pixels": 6244
+    },
+    "360-cleared-four": {
+      "before": {
+        "png": "72dc2d0bc3e0b778d427bfff91eac88cd88dacfc19cd3f60e7a4a27e91448b63",
+        "pixels": "8e6f2b1de3b73ac672beae26601c2df18c73fc0adb3026ba22ee99150a5119df",
+        "banner_opacity": 0.0,
+        "banner_text": "新紀錄！第 4 波",
+        "banner_visible": false,
+        "best": "4",
+        "best_rect_px": [
+          256.0,
+          56.0,
+          14.0,
+          34.0
+        ],
+        "choice": false,
+        "cleared": 4,
+        "current": 4,
+        "damage_values": [],
+        "id": "cleared-four",
+        "pause": false,
+        "file": "before-clear.webp",
+        "webp": "10e02eb6aff226e59fc9247abcccab8555a3700fc4d4ca5e9b08cb9bde98b5ff"
+      },
+      "after": {
+        "png": "d6aa44dcaf3cf38e949e5433e2a822182e7d62d12e7a05c0507f5f5c19223ac3",
+        "pixels": "5f15f6e5494234ded004bb68d17615e8005007774c7a82dba5a20fd634a75beb",
+        "banner_opacity": 1.0,
+        "banner_text": "新紀錄！第 4 波",
+        "banner_visible": true,
+        "best": "4",
+        "best_rect_px": [
+          256.0,
+          56.0,
+          14.0,
+          34.0
+        ],
+        "choice": false,
+        "cleared": 4,
+        "current": 4,
+        "damage_values": [],
+        "id": "cleared-four",
+        "pause": false,
+        "file": "after-clear.webp",
+        "webp": "ccd00a6ffc78d1886d58f4c845e44adb471c402205d09b85501d81df2a11c762"
+      },
+      "different_rgb_box": [
+        80,
+        104,
+        280,
+        156
+      ],
+      "different_pixels": 10368
+    },
+    "390-entered-four": {
+      "before": {
+        "png": "36c6b2f8b9b3b633a9ce8702eb180f1362d45aee8dbb2ed17bd893b1d1421bbd",
+        "pixels": "8872c741b07f9e2d048f1b7fc0b90b23738c532c27fc55d8e59a63b308a5217a",
+        "banner_opacity": 1.0,
+        "banner_text": "新紀錄！第 4 波",
+        "banner_visible": true,
+        "best": "4",
+        "best_rect_px": [
+          256.0,
+          104.0,
+          14.0,
+          34.0
+        ],
+        "choice": false,
+        "cleared": 3,
+        "current": 4,
+        "damage_values": [],
+        "id": "entered-four",
+        "pause": false
+      },
+      "after": {
+        "png": "324ed3b6b19985f5e7990187d8751c5ed17c09f2360de5dd30ee87f3626b5d2c",
+        "pixels": "f0323e7bea91a99f19cb2d70ace7c90d4d913cdb0adc343ca1e6f13dbba71f19",
+        "banner_opacity": 1.0,
+        "banner_text": "第 4 波",
+        "banner_visible": true,
+        "best": "3",
+        "best_rect_px": [
+          256.0,
+          104.0,
+          14.0,
+          34.0
+        ],
+        "choice": false,
+        "cleared": 3,
+        "current": 4,
+        "damage_values": [],
+        "id": "entered-four",
+        "pause": false
+      },
+      "different_rgb_box": [
+        94,
+        114,
+        294,
+        204
+      ],
+      "different_pixels": 6244
+    },
+    "390-cleared-four": {
+      "before": {
+        "png": "1b3a56737cb99a1c47485a5817242e017dfda9ee57d454a27f25c926abbe5a4c",
+        "pixels": "84146758c39db55a1c62bf9ed2c1e149d7840dd58b58dc082807464e869923fd",
+        "banner_opacity": 0.0,
+        "banner_text": "新紀錄！第 4 波",
+        "banner_visible": false,
+        "best": "4",
+        "best_rect_px": [
+          256.0,
+          104.0,
+          14.0,
+          34.0
+        ],
+        "choice": false,
+        "cleared": 4,
+        "current": 4,
+        "damage_values": [],
+        "id": "cleared-four",
+        "pause": false
+      },
+      "after": {
+        "png": "4fa69620081a4e542f0e457a92c9fd587ec0892938bd9d8eb666307b7b567e23",
+        "pixels": "8be8ba4d3f5320380b0438dec35e258fb1dbc8eee4cce22942e5ec1dda509095",
+        "banner_opacity": 1.0,
+        "banner_text": "新紀錄！第 4 波",
+        "banner_visible": true,
+        "best": "4",
+        "best_rect_px": [
+          256.0,
+          104.0,
+          14.0,
+          34.0
+        ],
+        "choice": false,
+        "cleared": 4,
+        "current": 4,
+        "damage_values": [],
+        "id": "cleared-four",
+        "pause": false
+      },
+      "different_rgb_box": [
+        94,
+        152,
+        294,
+        204
+      ],
+      "different_pixels": 10368
+    }
+  }
+}

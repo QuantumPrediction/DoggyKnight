@@ -14,6 +14,8 @@ signal continue_pressed()
 signal credits_pressed()
 signal endless_pressed()
 signal training_pressed()
+signal shop_pressed()
+signal settings_pressed()
 
 const StubUI := preload("res://game/flow/stubs/stub_ui.gd")
 
@@ -31,7 +33,7 @@ func _ready() -> void:
 	StubUI.prepare_root(self)
 	StubUI.add_background(self)
 	var column := StubUI.add_column(self)
-	StubUI.add_label(column, "GOLDEN KNIGHT", StubUI.ACCENT, 16)
+	StubUI.add_label(column, tr("UI_GAME_TITLE_EN"), StubUI.ACCENT, 16)
 	StubUI.add_label(column, "(stand-in title)", Color(1, 1, 1, 0.6))
 	_chapter_row = HBoxContainer.new()
 	_chapter_row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -93,3 +95,13 @@ func _new_game(mode: StringName) -> void:
 func _endless() -> void:
 	GameState.mode = &"endless"
 	endless_pressed.emit()
+
+
+func set_character_action(_action: Callable) -> void:
+	pass
+
+func set_character_mock(_allowed: bool) -> void:
+	pass
+
+func show_access_error(_copy: String) -> void:
+	pass

@@ -24,13 +24,11 @@ func swings_until_trigger() -> int:
 
 
 func interval() -> int:
-	return maxi(tuning.shake_every_min, tuning.shake_every - (stacks - 1))
+	return tuning.shake_interval(stacks)
 
 
 func multiplier() -> float:
-	var reductions_used := tuning.shake_every - tuning.shake_every_min
-	var extra := maxi(0, stacks - 1 - reductions_used)
-	return tuning.shake_multiplier + tuning.shake_multiplier_per_extra_stack * float(extra)
+	return tuning.shake_damage(stacks)
 
 
 func on_swing_landed() -> float:

@@ -1,0 +1,12 @@
+{
+  "source": "Original GPT Image artwork generated for The Golden Knight on 2026-12-03.",
+  "file": "pastime_props.png",
+  "source_size_px": [
+    1536,
+    1024
+  ],
+  "transparent_background": true,
+  "process": "Unmodified generated source. Six padded alpha bounds are cropped using AtlasTexture regions in game/minigames/camp_prop_art.gd; no image processing.",
+  "prompt": "Use case: illustration-story. Asset type: production game sprite atlas, one 1536 by 1024 sheet, transparent background. For The Golden Knight, a warm hand-painted storybook RPG about friendly canine knights in Arthurian castles. Create SIX separated objects arranged on a precise 3 columns x 2 rows grid of equal 512x512 cells. Each object wholly inside its own cell with generous transparent margins. Top row left: a silver-blue trout facing right, curled lively silhouette, fine painted scales, no water. Top row middle: a golden orange prize fish facing right with elegant flowing fins, no glow. Top row right: one worn brown leather boot with a little green seaweed, friendly readable silhouette. Bottom row left: a shallow antique brass dog bowl viewed slightly from above, horizontal ellipse with embossed paw crest, empty interior. Bottom row middle: a small round brass handbell with wood handle on a burgundy heraldic shield-shaped leather backing, viewed front on, used as the tappable wake-up signal. Bottom row right: a rolled cream parchment seal with burgundy wax and tiny brass nib, compact horizontal ornament. Style rich gouache watercolor, visible fine brush detail, clean cutout silhouettes, muted antique gold, warm paper, deep ink outlines; original game artwork, no copied franchise. No letters, labels, numbers, UI, frame grid, drop shadows, gradients, photographic texture or background. Actual alpha transparency. All six objects distinct, no overlap.",
+  "sha256": "83524004bba2b97c50c0c6305e1110a59907be7cf40ef9cd019761674308faf5"
+}

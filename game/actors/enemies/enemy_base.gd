@@ -516,7 +516,7 @@ func hit_victims_in_sector(origin: Vector2, dir: Vector2, radius: float, half_an
 	for victim in victims():
 		var r := radius_of(victim)
 		if CombatMath.in_sector(origin, dir, victim.global_position, radius + r, half_angle, r + 4.0):
-			victim.call(&"take_damage", damage)
+			CombatMath.deliver_damage(victim, damage, global_position)
 			count += 1
 	return count
 
@@ -525,7 +525,7 @@ func hit_victims_in_circle(center: Vector2, radius: float, damage: int) -> int:
 	var count := 0
 	for victim in victims():
 		if center.distance_to(victim.global_position) <= radius + radius_of(victim):
-			victim.call(&"take_damage", damage)
+			CombatMath.deliver_damage(victim, damage, global_position)
 			count += 1
 	return count
 
@@ -538,7 +538,7 @@ func hit_victims_in_marked_sector(mark: AttackTelegraph, damage: int) -> int:
 		return count
 	for victim in victims():
 		if mark.intersects_sector_body(victim.global_position, radius_of(victim)):
-			victim.call(&"take_damage", damage)
+			CombatMath.deliver_damage(victim, damage, global_position)
 			count += 1
 	return count
 
@@ -610,6 +610,18 @@ func _show_telegraph(telegraph: AttackTelegraph) -> void:
 	_clear_telegraph()
 	_telegraph = telegraph
 	add_child(_telegraph)
+
+
+## Sound follows the committed mark, including a sweep aimed at a companion that
+## also reaches Goldie. Count one extra body radius for a near miss at the edge.
+func _play_committed_cue(id: StringName) -> void:
+	if not is_instance_valid(_telegraph) or not _telegraph.is_visible_damage_warning():
+		return
+	var hero := get_tree().get_first_node_in_group(PLAYER_GROUP) as GoldiePlayer
+	if not is_instance_valid(hero) or hero.is_queued_for_deletion() or hero.is_downed() or hero.celebrating:
+		return
+	if _telegraph.overlaps_body(hero.global_position, 2.0 * hero.tuning.body_radius):
+		Sfx.play_attack_cue(id, self)
 
 
 func _clear_telegraph() -> void:

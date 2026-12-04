@@ -1,0 +1,137 @@
+{
+  "parent": "efc3d34896c022e86fe027367204874c75aa269e",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "full_first": {
+    "log_sha256": "55b484f8c826e26877e4a3c2b423773d60f76fabc91a0bc83853316687809305",
+    "results": [
+      "[long run] 180 s game in 18.7 s real, waves 26, kills 191, exp 211, max alive 28, worst cluster 3, oldest enemy 33.5 s, max fx 91, lingering fx 6, spin 25, bark 19, shake 25, ult 11, dog dazed 18",
+      "FAIL    test_three_minute_run_stays_stable",
+      "- 敵人沒有疊成一點(最多 3 隻擠在 3 像素內): expected 0, got 1",
+      "SCRIPT ERROR: Trying to assign value of type 'AudioStreamPlayer' to a variable of type 'Control'.",
+      "FAIL    test_pause_and_guide_fit_with_guard_review_available",
+      "- expected true",
+      "1059 tests, 2 failed, 0 broken files",
+      "WARNING: 3 RIDs of type \"CanvasItem\" were leaked.",
+      "WARNING: 27 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+      "ERROR: 21 resources still in use at exit (run with --verbose for details).",
+      "ERROR: 1 RID allocations of type 'P11GodotBody2D' were leaked at exit.",
+      "ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit."
+    ]
+  },
+  "full_final": {
+    "log_sha256": "3f019d6f86fc48398e28043db9ee579f5e094f0faf46b9141b9e7c43d77d043f",
+    "results": [
+      "[long run] 180 s game in 18.6 s real, waves 26, kills 191, exp 211, max alive 27, worst cluster 2, oldest enemy 30.5 s, max fx 116, lingering fx 5, spin 27, bark 21, shake 25, ult 11, dog dazed 16",
+      "1059 tests, 0 failed, 0 broken files",
+      "WARNING: 3 RIDs of type \"CanvasItem\" were leaked.",
+      "WARNING: 27 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+      "ERROR: 21 resources still in use at exit (run with --verbose for details).",
+      "ERROR: 1 RID allocations of type 'P11GodotBody2D' were leaked at exit.",
+      "ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit."
+    ]
+  },
+  "unmodified_long_run_isolated": {
+    "control": {
+      "log_sha256": "7b71fcb006772b7a639c6fa44cf5dfd218aefff4010c64d3f894796a61d12030",
+      "results": [
+        "[long run] 180 s game in 18.7 s real, waves 26, kills 193, exp 213, max alive 23, worst cluster 2, oldest enemy 25.0 s, max fx 106, lingering fx 4, spin 27, bark 20, shake 27, ult 12, dog dazed 18",
+        "1 tests, 0 failed, 0 broken files",
+        "WARNING: 16 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+        "ERROR: 7 resources still in use at exit (run with --verbose for details)."
+      ]
+    },
+    "candidate": {
+      "log_sha256": "c8d8c99a378c60993c20a49cb3fd18612a098b29246c078a6b82f54c3c1a1f53",
+      "results": [
+        "[long run] 180 s game in 18.3 s real, waves 26, kills 193, exp 215, max alive 23, worst cluster 2, oldest enemy 35.5 s, max fx 119, lingering fx 6, spin 25, bark 20, shake 28, ult 12, dog dazed 19",
+        "1 tests, 0 failed, 0 broken files",
+        "WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+        "ERROR: 5 resources still in use at exit (run with --verbose for details)."
+      ]
+    },
+    "note": "Wave/input RNG is fixed; enemy default RNG uses instance IDs. The first full run had one sampled collapse. Preserve it; this change does not resolve it."
+  },
+  "web_tests": [
+    "ℹ tests 10",
+    "ℹ pass 10",
+    "ℹ fail 0"
+  ],
+  "web_export": {
+    "bytes": 95391343,
+    "assets": {
+      "index.wasm": {
+        "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+        "raw_bytes": 39514754,
+        "parts": 7,
+        "gzip_bytes": 10115449
+      },
+      "index.pck": {
+        "sha256": "5424a768970890d06ce304fc0e7cc8cafa6e31555baf67f97f74f0e1c4708aee",
+        "raw_bytes": 67866932,
+        "parts": 11,
+        "gzip_bytes": 63694719
+      }
+    },
+    "source_WAVs_match_public_samples": true,
+    "pack_verifier": "Matched both packed QOA data arrays, mix rates, channels and loop flags to imports of original WAVs; checked 24 chapter layers and 36 rooms."
+  },
+  "native_ui": {
+    "viewport": [
+      360,
+      640
+    ],
+    "renderer": "Godot X11 / GL Compatibility; llvmpipe",
+    "audio_driver": "Dummy (no physical speaker available)",
+    "opened_with": "Viewport mouse press and release at the centre of the visible pause button; review enabled and keyboard hints present.",
+    "png_sha256": {
+      "pause.png": "2229c28d3c74fa0e35cf909467755d0a6604964b2c0ac6f759f26b71121b716c",
+      "guide.png": "53ba05aa99bfc00f55a120a88c739141f3236d91f36844cebd93293d2311b861"
+    },
+    "title_flat_pixel_colors_srgb": [
+      [
+        48,
+        43,
+        36
+      ],
+      [
+        233,
+        215,
+        176
+      ]
+    ],
+    "title_contrast_ratio": 9.9
+  },
+  "physical_listeners": 0,
+  "publication": {
+    "draft_pr": 40,
+    "tested_commit": "01bcce97ede95810df82a5e746a6cfb0686d2b9c",
+    "tested_tree": "bc8dc736c6ddb3283c7630cb650fec586050e335",
+    "web_version": 14,
+    "site_source": "616ee9fdba9ab34b7cfc2676695dd6d1dfff677a",
+    "deployment": "succeeded",
+    "browser": "Chromium",
+    "listening_room": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/music/#combat",
+    "selected_via": "normal button clicks",
+    "samples": [
+      {
+        "id": "straw_windup",
+        "duration_s": 0.212993,
+        "current_time_s": 0.212993,
+        "ended": true,
+        "audio_error": null,
+        "painted_pose_width": 192
+      },
+      {
+        "id": "bow_lock",
+        "duration_s": 0.230998,
+        "current_time_s": 0.230998,
+        "ended": true,
+        "audio_error": null,
+        "painted_pose_width": 192
+      }
+    ],
+    "public_file_check": "檔案檢查通過。引擎已編譯，六章遊戲資料完整。",
+    "normal_entry_in_this_cloud_browser": "這個瀏覽器缺少 WebGL2。請用支援 WebGL 2 的新版瀏覽器開啟連結。",
+    "physical_listening": false
+  }
+}

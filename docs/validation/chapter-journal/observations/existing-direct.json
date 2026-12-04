@@ -1,0 +1,14 @@
+{
+  "after": {
+    "save.json": "fb3adb0b6dbbd6f7d021a439af62172bd67fc319d78252c73e46a59f7607578b",
+    "save.json.bak": "03795441a19dbf7e8cfe70542e0c0740709c5afd85f7eb569a8e6e1f5ce5f092",
+    "save.json.tmp": ""
+  },
+  "before": {
+    "save.json": "fb3adb0b6dbbd6f7d021a439af62172bd67fc319d78252c73e46a59f7607578b",
+    "save.json.bak": "03795441a19dbf7e8cfe70542e0c0740709c5afd85f7eb569a8e6e1f5ce5f092",
+    "save.json.tmp": ""
+  },
+  "foes": "紅龍\n白龍",
+  "profile": "existing"
+}

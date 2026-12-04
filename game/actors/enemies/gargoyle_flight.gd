@@ -189,7 +189,7 @@ func _check_hits() -> void:
 			continue
 		if host.global_position.distance_to(victim.global_position) <= tuning.hit_radius + EnemyBase.radius_of(victim):
 			_hit.append(victim)
-			victim.call(&"take_damage", host.data.contact_damage)
+			CombatMath.deliver_damage(victim, host.data.contact_damage, host.global_position)
 
 
 func _land() -> void:

@@ -1,0 +1,12 @@
+{
+  "scope": "Intermediate full regression before the packed dialogue fix, on the ordinary test runner. Other local validation processes were active.",
+  "last_reported_pass": "test_friends_silent_when_busy_and_hidden_during_minigame",
+  "passed_before_signal": 944,
+  "signal": 11,
+  "script_top": "test_zones_and_bubbles_fit_every_phone at tests/line_d/test_camp_v27.gd:246",
+  "binary": "Godot_v4.7.2-stable_linux.x86_64",
+  "sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "elf_build_id": null,
+  "symbols": "No matching separate debug information used; original offsets retained.",
+  "stack_file_sha256": "df56b3e09f66e0dda23a47eb92c524575e281b80e700ff867e630a147dcab2ca"
+}

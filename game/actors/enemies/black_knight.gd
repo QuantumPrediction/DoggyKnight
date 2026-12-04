@@ -211,7 +211,7 @@ func _ai(delta: float) -> void:
 			for victim in victims():
 				if not _charge_hit.has(victim) and global_position.distance_to(victim.global_position) <= charge_width * 0.5 + slam_hit_margin:
 					_charge_hit.append(victim)
-					victim.call(&"take_damage", data.contact_damage)
+					CombatMath.deliver_damage(victim, data.contact_damage, global_position)
 			if _charge_traveled >= _charge_length:
 				if _charge_into_wall:
 					_bonk()
@@ -377,7 +377,7 @@ func _slam() -> void:
 	var damage := scaled_damage(slam_damage)
 	for victim in victims():
 		if global_position.distance_to(victim.global_position) <= slam_radius + slam_hit_margin:
-			victim.call(&"take_damage", damage)
+			CombatMath.deliver_damage(victim, damage, global_position)
 	CombatFx.ring(self, global_position, 6.0, slam_radius + 4.0, 0.3, Color(1.0, 0.85, 0.6, 0.95), 3.0, true)
 	CombatFx.ring(self, global_position, 4.0, slam_radius * 0.6, 0.2, Color(1, 1, 1, 0.6), 2.0, true)
 	for i in 6:

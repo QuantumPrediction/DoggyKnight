@@ -1,0 +1,138 @@
+{
+  "method": "One genuine high-score replay per game and viewport. The sprite measurement intersects its alpha bounding rectangle with the card rectangle, and therefore is not the precise percentage of a character's painted pixels. Knight heads and bowl are nominal anchor points.",
+  "matched_cases": 6,
+  "measurements": [
+    {
+      "activity": "scroll",
+      "viewport_px": [
+        360.0,
+        640.0
+      ],
+      "result_elapsed_sec": 1.6667,
+      "control_raw_sha256": "8a7eff9e0395eeacc117ec167cdb4c258a6a71261428d7e3aeb2db070c4f1087",
+      "candidate_raw_sha256": "2d91330cecaa3bbefe3f012b39e596df24e616bcef54814c39ff128f7f2a0f03",
+      "features": {
+        "goldie": {
+          "measurement": "sprite_alpha_bounding_box_area_intersecting_card_percent",
+          "control": 0.0635,
+          "candidate": 0.0635
+        },
+        "merlin": {
+          "measurement": "sprite_alpha_bounding_box_area_intersecting_card_percent",
+          "control": 0.0,
+          "candidate": 0.0
+        },
+        "merlin_quote": {
+          "measurement": "quote_with_tail_gap_to_card_in_logical_pixels",
+          "control": 59.0,
+          "candidate": 59.0
+        }
+      }
+    },
+    {
+      "activity": "wake",
+      "viewport_px": [
+        360.0,
+        640.0
+      ],
+      "result_elapsed_sec": 1.6667,
+      "control_raw_sha256": "576602ddbffa52887e875a5b763c2404e69f3574150c810063d686878b87268a",
+      "candidate_raw_sha256": "833f895a62d678932cae06df91552da6f19b4c747d813c0fd2841e5822fbf708",
+      "features": {
+        "knight_anchors": {
+          "measurement": "nominal_head_anchors_under_card_of_three",
+          "control": 3,
+          "candidate": 3
+        }
+      }
+    },
+    {
+      "activity": "fish",
+      "viewport_px": [
+        360.0,
+        640.0
+      ],
+      "result_elapsed_sec": 1.6667,
+      "control_raw_sha256": "7b590d90eaba24369f17ee44a2262cb1f6bdf207cdbdaece5cc23824854fc441",
+      "candidate_raw_sha256": "ce18051f9de4846e5be97ba9a438a25ae9ca81f8c0206947741215ec8f92e5ec",
+      "features": {
+        "bowl": {
+          "measurement": "bowl_center_under_card",
+          "control": true,
+          "candidate": false
+        },
+        "goldie": {
+          "measurement": "sprite_alpha_bounding_box_area_intersecting_card_percent",
+          "control": 48.3871,
+          "candidate": 0.0
+        }
+      }
+    },
+    {
+      "activity": "scroll",
+      "viewport_px": [
+        390.0,
+        844.0
+      ],
+      "result_elapsed_sec": 1.6667,
+      "control_raw_sha256": "53243911fb53a97764693bf2bbbfc04e229a8d3c774cf39ff09e3f8aedf35a10",
+      "candidate_raw_sha256": "730aa635ae5ebef214853af2c60e06a192748f462c3478f7d3382236ff09e966",
+      "features": {
+        "goldie": {
+          "measurement": "sprite_alpha_bounding_box_area_intersecting_card_percent",
+          "control": 0.0635,
+          "candidate": 0.0635
+        },
+        "merlin": {
+          "measurement": "sprite_alpha_bounding_box_area_intersecting_card_percent",
+          "control": 0.0,
+          "candidate": 0.0
+        },
+        "merlin_quote": {
+          "measurement": "quote_with_tail_gap_to_card_in_logical_pixels",
+          "control": 59.0,
+          "candidate": 59.0
+        }
+      }
+    },
+    {
+      "activity": "wake",
+      "viewport_px": [
+        390.0,
+        844.0
+      ],
+      "result_elapsed_sec": 1.6667,
+      "control_raw_sha256": "365a1c43f7c68314d937c2092bbbe94c5440e7c5f2d6eebc69d064894d53ca8c",
+      "candidate_raw_sha256": "26498c85a3641907d4f84e3503901a9a6689e4f7d68448309eddee3b9892092c",
+      "features": {
+        "knight_anchors": {
+          "measurement": "nominal_head_anchors_under_card_of_three",
+          "control": 3,
+          "candidate": 3
+        }
+      }
+    },
+    {
+      "activity": "fish",
+      "viewport_px": [
+        390.0,
+        844.0
+      ],
+      "result_elapsed_sec": 1.6667,
+      "control_raw_sha256": "547acaf16e8b31f681e44057181bbdd59dcce8fb6b839b68ed64fbc3cc4f9446",
+      "candidate_raw_sha256": "f0f0a308709fdd40e35ed922458eb14c7cc0d790e700560993ee14744725a562",
+      "features": {
+        "bowl": {
+          "measurement": "bowl_center_under_card",
+          "control": false,
+          "candidate": false
+        },
+        "goldie": {
+          "measurement": "sprite_alpha_bounding_box_area_intersecting_card_percent",
+          "control": 0.0,
+          "candidate": 0.0
+        }
+      }
+    }
+  ]
+}

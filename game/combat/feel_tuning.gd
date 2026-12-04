@@ -69,11 +69,10 @@ extends Resource
 @export var combo_repeat_loyalty: float = 25.0
 
 @export_group("必殺技演出(AP6)")
-@export var ultimate_windup: float = 0.32         ## 舉劍蓄力(畫面變暗、光柱)到斬下的秒數
+@export var ultimate_windup: float = 0.32         ## 職業蓄力到實際出招的秒數
 @export var ultimate_freeze_after: float = 0.22   ## 斬下後敵人再多停頓幾秒
 @export var ultimate_dark_alpha: float = 0.5
 @export var ultimate_dark_time: float = 0.85      ## 變暗的總秒數(含淡入淡出)
-@export var ultimate_pillar_width: float = 14.0
 
 @export_group("頭目演出(AP5)")
 @export var boss_defeat_time: float = 0.85        ## 生命歸零到盔甲散開(之後才離開 enemy 群組),要 ≤ 1.5

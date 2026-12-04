@@ -1,0 +1,207 @@
+## phase2-mobile1.log — Initial type inference error
+== 匯入資源 ==
+SCRIPT ERROR: Parse Error: Cannot infer the type of "confirmed" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://game/commerce/purchase_grants.gd:21)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://platform/purchase_service.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://game/flow/flow_main.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://game/flow/wave_spawner.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://game/flow/endless_checkpoint.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://game/profile/profile_state.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://core/game_state.gd:0)
+ERROR: Failed to load script "res://core/game_state.gd" with error "Parse error".
+
+## phase2-mobile2.log — Test parse error and shop safe-area overflow
+res://tests/mobile/test_shop_flow.gd
+SCRIPT ERROR: Parse Error: Cannot infer the type of "visit" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/mobile/test_shop_flow.gd:73)
+          GDScript backtrace (most recent call first):
+       [0] _run (res://tests/framework/test_runner.gd:30)
+  BROKEN  cannot load script (parse error?)
+
+res://tests/mobile/test_shop_ui.gd
+         [4] wait_frames (res://tests/framework/test_case.gd:69)
+  FAIL    test_all_groups_and_product_details_fit_phone_safe_areas
+          - (360, 640) featured notch=false panel: expected true
+          - (360, 640) featured notch=false back: expected true
+46 tests, 1 failed, 1 broken files
+測試期間發現腳本錯誤(見上方 SCRIPT ERROR)。
+
+## phase2-mobile3.log — Initial minimum-size growth to 591 logical pixels
+  ok      test_restore_buttons_exist_in_shop_and_settings_and_explain_empty_restore
+  FAIL    test_all_groups_and_product_details_fit_phone_safe_areas
+          - (360, 640) featured notch=false panel [P: (5.0, 5.0), S: (170.0, 591.0)] inside [P: (0.0, 0.0), S: (180.0, 320.0)]: expected true
+          - (360, 640) featured notch=false back: expected true
+          - (360, 640) featured notch=false restore: expected true
+          - (360, 640) heroes notch=false panel [P: (5.0, 5.0), S: (170.0, 591.0)] inside [P: (0.0, 0.0), S: (180.0, 320.0)]: expected true
+          - (360, 640) heroes notch=false back: expected true
+          - (360, 640) heroes notch=false restore: expected true
+          - (360, 640) growth notch=false panel [P: (5.0, 5.0), S: (170.0, 591.0)] inside [P: (0.0, 0.0), S: (180.0, 320.0)]: expected true
+          - (360, 640) growth notch=false back: expected true
+          - (360, 640) growth notch=false restore: expected true
+          - (360, 640) currency notch=false panel [P: (5.0, 5.0), S: (170.0, 591.0)] inside [P: (0.0, 0.0), S: (180.0, 320.0)]: expected true
+          - (360, 640) currency notch=false back: expected true
+          - (360, 640) currency notch=false restore: expected true
+          - starter_pack panel [P: (5.0, 5.0), S: (170.0, 591.0)] inside [P: (0.0, 0.0), S: (180.0, 320.0)]: expected true
+          - starter_pack back: expected true
+          - starter_pack restore: expected true
+          - starter_pack confirmation panel [P: (5.0, 5.0), S: (170.0, 591.0)] inside [P: (0.0, 0.0), S: (180.0, 320.0)]: expected true
+          - starter_pack confirmation back: expected true
+          - starter_pack confirmation restore: expected true
+          - remove_ads panel [P: (5.0, 5.0), S: (170.0, 591.0)] inside [P: (0.0, 0.0), S: (180.0, 320.0)]: expected true
+          - remove_ads back: expected true
+          - remove_ads restore: expected true
+          - remove_ads confirmation panel [P: (5.0, 5.0), S: (170.0, 591.0)] inside [P: (0.0, 0.0), S: (180.0, 320.0)]: expected true
+          - remove_ads confirmation back: expected true
+          - remove_ads confirmation restore: expected true
+          - hero_moon_sage panel [P: (5.0, 5.0), S: (170.0, 591.0)] inside [P: (0.0, 0.0), S: (180.0, 320.0)]: expected true
+          - hero_moon_sage back: expected true
+          - hero_moon_sage restore: expected true
+          - hero_moon_sage confirmation panel [P: (5.0, 5.0), S: (170.0, 591.0)] inside [P: (0.0, 0.0), S: (180.0, 320.0)]: expected true
+          - hero_moon_sage confirmation back: expected true
+          - hero_moon_sage confirmation restore: expected true
+          - hero_forest_ranger panel [P: (5.0, 5.0), S: (170.0, 591.0)] inside [P: (0.0, 0.0), S: (180.0, 320.0)]: expected true
+          - hero_forest_ranger back: expected true
+          - hero_forest_ranger restore: expected true
+          - hero_forest_ranger confirmation panel [P: (5.0, 5.0), S: (170.0, 591.0)] inside [P: (0.0, 0.0), S: (180.0, 320.0)]: expected true
+          - hero_forest_ranger confirmation back: expected true
+          - hero_forest_ranger confirmation restore: expected true
+          - hero_shield_warden panel [P: (5.0, 5.0), S: (170.0, 591.0)] inside [P: (0.0, 0.0), S: (180.0, 320.0)]: expected true
+          - hero_shield_warden back: expected true
+          - hero_shield_warden restore: expected true
+          - hero_shield_warden confirmation panel [P: (5.0, 5.0), S: (170.0, 591.0)] inside [P: (0.0, 0.0), S: (180.0, 320.0)]: expected true
+          - hero_shield_warden confirmation back: expected true
+          - hero_shield_warden confirmation restore: expected true
+          - hero_storm_weaver panel [P: (5.0, 5.0), S: (170.0, 591.0)] inside [P: (0.0, 0.0), S: (180.0, 320.0)]: expected true
+          - hero_storm_weaver back: expected true
+          - hero_storm_weaver restore: expected true
+          - hero_storm_weaver confirmation panel [P: (5.0, 5.0), S: (170.0, 591.0)] inside [P: (0.0, 0.0), S: (180.0, 320.0)]: expected true
+          - hero_storm_weaver confirmation back: expected true
+          - hero_storm_weaver confirmation restore: expected true
+          - all_heroes panel [P: (5.0, 5.0), S: (170.0, 591.0)] inside [P: (0.0, 0.0), S: (180.0, 320.0)]: expected true
+          - all_heroes back: expected true
+          - all_heroes restore: expected true
+          - all_heroes confirmation panel [P: (5.0, 5.0), S: (170.0, 591.0)] inside [P: (0.0, 0.0), S: (180.0, 320.0)]: expected true
+          - all_heroes confirmation back: expected true
+          - all_heroes confirmation restore: expected true
+          - growth_fund panel [P: (5.0, 5.0), S: (170.0, 591.0)] inside [P: (0.0, 0.0), S: (180.0, 320.0)]: expected true
+          - growth_fund back: expected true
+          - growth_fund restore: expected true
+          - growth_fund confirmation panel [P: (5.0, 5.0), S: (170.0, 591.0)] inside [P: (0.0, 0.0), S: (180.0, 320.0)]: expected true
+          - growth_fund confirmation back: expected true
+          - growth_fund confirmation restore: expected true
+          - gems_120 panel [P: (5.0, 5.0), S: (170.0, 591.0)] inside [P: (0.0, 0.0), S: (180.0, 320.0)]: expected true
+          - gems_120 back: expected true
+          - gems_120 restore: expected true
+          - gems_120 confirmation panel [P: (5.0, 5.0), S: (170.0, 591.0)] inside [P: (0.0, 0.0), S: (180.0, 320.0)]: expected true
+          - gems_120 confirmation back: expected true
+          - gems_120 confirmation restore: expected true
+          - gems_360 panel [P: (5.0, 5.0), S: (170.0, 591.0)] inside [P: (0.0, 0.0), S: (180.0, 320.0)]: expected true
+          - gems_360 back: expected true
+
+## phase2-full1.log — EventBus contract, release shadowed variable and 300-second timeout
+  ok      test_every_contract_signal_exists_with_exact_arguments
+  FAIL    test_no_signals_outside_the_contract
+          - 合約以外的訊號:shop_requested(請走 docs/requests/ 申請): expected true
+
+  ok      test_real_parts_are_used
+SCRIPT ERROR: Parse Error: There is already a variable named "reward" declared in this scope.
+          at: GDScript::reload (res://ui/screens/results.gd:582)
+          GDScript backtrace (most recent call first):
+         [2] _wait_story_hidden (res://game/flow/flow_main.gd:1361)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: test_two_levels_camp_and_companion (res://tests/integration/test_real_flow.gd:80)
+          GDScript backtrace (most recent call first):
+              [1] wait_frames (res://tests/framework/test_case.gd:69)
+  FAIL    test_two_levels_camp_and_companion
+          - 1-2 之後進營地: expected true
+          - expected 5, got 3
+res://tests/line_a/test_attack_techniques.gd
+SCRIPT ERROR: Parse Error: Could not resolve script "res://ui/screens/results.gd".
+          at: GDScript::reload (res://tests/line_a/test_attack_techniques.gd:5)
+          GDScript backtrace (most recent call first):
+              [0] _run (res://tests/framework/test_runner.gd:30)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "ResultScreen" constant because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/line_a/test_attack_techniques.gd:5)
+          GDScript backtrace (most recent call first):
+              [0] _run (res://tests/framework/test_runner.gd:30)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://ui/screens/results.gd".
+          at: GDScript::reload (res://tests/line_a/test_attack_techniques.gd:217)
+          GDScript backtrace (most recent call first):
+              [0] _run (res://tests/framework/test_runner.gd:30)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "result" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/line_a/test_attack_techniques.gd:217)
+          GDScript backtrace (most recent call first):
+              [0] _run (res://tests/framework/test_runner.gd:30)
+SCRIPT ERROR: Parse Error: Could not parse script from "res://ui/screens/results.gd".
+          at: GDScript::reload (res://tests/line_a/test_attack_techniques.gd:238)
+          GDScript backtrace (most recent call first):
+              [0] _run (res://tests/framework/test_runner.gd:30)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "result" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/line_a/test_attack_techniques.gd:238)
+          GDScript backtrace (most recent call first):
+              [0] _run (res://tests/framework/test_runner.gd:30)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "go" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/line_a/test_attack_techniques.gd:248)
+          GDScript backtrace (most recent call first):
+              [0] _run (res://tests/framework/test_runner.gd:30)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "rest" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/line_a/test_attack_techniques.gd:249)
+          GDScript backtrace (most recent call first):
+       [0] _run (res://tests/framework/test_runner.gd:30)
+  BROKEN  cannot load script (parse error?)
+
+res://tests/line_a/test_captain_fairness.gd
+  ok      test_back_closes_credits
+  FAIL    test_results_have_exactly_the_contract_keys
+          - expected Array[String](["best_stars", "can_revive", "chapter", "chapter_count", "chapter_name", "chapters_cleared", "damage_taken", "difficulty", "equipment_reward", "event_tone", "game_complete", "hero_level", "is_final", "journey_goal", "journey_reward", "kills", "level_count", "level_id", "level_index", "level_name", "mode", "new_best", "next_chapter_unlocked", "next_is_camp", "revive_cost", "save_pending", "snack_bonus", "snacks", "snacks_earned", "star_goals", "stars", "time_sec", "tricks", "victory"]), got ["best_stars", "can_revive", "chapter", "chapter_count", "chapter_name", "chapters_cleared", "damage_taken", "difficulty", "equipment_reward", "event_tone", "game_complete", "growth_rewards", "hero_level", "is_final", "journey_goal", "journey_reward", "kills", "level_count", "level_id", "level_index", "level_name", "mode", "new_best", "next_chapter_unlocked", "next_is_camp", "revive_cost", "save_pending", "snack_bonus", "snacks", "snacks_earned", "star_goals", "stars", "time_sec", "tricks", "victory"]
+  ok      test_failure_flow_and_retry_restores_snapshot
+       [1] _run (res://tests/framework/test_runner.gd:47)
+SCRIPT ERROR: Invalid call. Nonexistent function 'setup' in base 'Nil'.
+          at: test_snack_receipt_separates_gross_and_post_spending_balance (res://tests/line_c/test_field_reward_receipt.gd:42)
+          GDScript backtrace (most recent call first):
+              [1] _run (res://tests/framework/test_runner.gd:48)
+SCRIPT ERROR: Cannot call method 'queue_free' on a null value.
+          at: after_each (res://tests/line_c/test_field_reward_receipt.gd:21)
+          GDScript backtrace (most recent call first):
+       [1] _run (res://tests/framework/test_runner.gd:47)
+SCRIPT ERROR: Invalid call. Nonexistent function 'setup' in base 'Nil'.
+          at: test_illustrated_boss_drop_and_duplicate_match_inventory (res://tests/line_c/test_field_reward_receipt.gd:66)
+          GDScript backtrace (most recent call first):
+              [1] _run (res://tests/framework/test_runner.gd:48)
+SCRIPT ERROR: Cannot call method 'queue_free' on a null value.
+
+## phase2-full-final.log — Results contract update and 300-second timeout
+  ok      test_back_closes_credits
+  FAIL    test_results_have_exactly_the_contract_keys
+          - expected Array[String](["best_stars", "can_revive", "chapter", "chapter_count", "chapter_name", "chapters_cleared", "damage_taken", "difficulty", "equipment_reward", "event_tone", "game_complete", "hero_level", "is_final", "journey_goal", "journey_reward", "kills", "level_count", "level_id", "level_index", "level_name", "mode", "new_best", "next_chapter_unlocked", "next_is_camp", "revive_cost", "save_pending", "snack_bonus", "snacks", "snacks_earned", "star_goals", "stars", "time_sec", "tricks", "victory"]), got ["best_stars", "can_revive", "chapter", "chapter_count", "chapter_name", "chapters_cleared", "damage_taken", "difficulty", "equipment_reward", "event_tone", "game_complete", "growth_rewards", "hero_level", "is_final", "journey_goal", "journey_reward", "kills", "level_count", "level_id", "level_index", "level_name", "mode", "new_best", "next_chapter_unlocked", "next_is_camp", "revive_cost", "save_pending", "snack_bonus", "snacks", "snacks_earned", "star_goals", "stars", "time_sec", "tricks", "victory"]
+  ok      test_failure_flow_and_retry_restores_snapshot
+  ok      test_shop_settings_and_armory_share_modal_ownership_and_return_focus
+測試逾時(300 秒)。常見原因:測試中的 await 等不到訊號,或執行時錯誤令協程中斷。
+
+## phase2-entry-final.log — Title signal conditional tried to read void return
+  ok      test_normal_shop_has_no_fake_price_or_working_purchase_button
+SCRIPT ERROR: Trying to get a return value of a method that returns "void"
+          at: <anonymous lambda> (res://ui/screens/title.gd:222)
+          GDScript backtrace (most recent call first):
+              [2] wait_frames (res://tests/framework/test_case.gd:69)
+SCRIPT ERROR: Trying to get a return value of a method that returns "void"
+          at: <anonymous lambda> (res://ui/screens/title.gd:222)
+          GDScript backtrace (most recent call first):
+6 tests, 0 failed, 0 broken files
+測試期間發現腳本錯誤(見上方 SCRIPT ERROR)。
+
+## phase2-build-final.log — Refused to replace output contaminated by editor import sidecars
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: res://ui/theme/main_theme.tres:30 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/ui/button_normal.png.
+   at: _printerr (scene/resources/resource_format_text.cpp:41)
+ERROR: res://ui/theme/main_theme.tres:30 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/ui/button_normal.png.
+   at: _printerr (scene/resources/resource_format_text.cpp:41)
+ERROR: Failed loading resource: res://ui/theme/main_theme.tres.
+   at: clear (core/io/resource.cpp:822)
+Output contains other files; select a dedicated game directory.

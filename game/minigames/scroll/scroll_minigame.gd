@@ -72,6 +72,8 @@ var _merlin: AnimatedSprite2D
 var _merlin_bubble: MinigameSpeechBubble
 var _merlin_time: float = -1.0
 var _bot_timer: float = 0.0
+var _held_pull := false
+var _control_hint: Label
 
 # 版面(畫面的邏輯像素),由 _on_layout 計算。
 var _roll_y: float = 30.0
@@ -129,7 +131,9 @@ func _on_build() -> void:
 func _on_layout() -> void:
 	var safe := SafeArea.get_safe_rect()
 	var cx := roundf(safe.get_center().x)
-	_roll_y = roundf(safe.position.y + 30.0)
+	_roll_y = roundf(safe.position.y + 74.0)
+	if state in [State.ENDING, State.RESULTS]:
+		_roll_y = minf(safe.position.y + 30.0, safe.end.y - CampResultCard.HEIGHT - 3.0 - 60.0 - 14.0 * _cfg.goldie_scale)
 	_bite_y = _roll_y + 58.0
 	var paper_x := cx - roundf(_cfg.paper_width * 0.5) + 12.0
 	var screen := SafeArea.get_screen_size()
@@ -139,13 +143,21 @@ func _on_layout() -> void:
 	_swipe_zone = Rect2(safe.position.x + 4.0, zone_top, safe.size.x - 8.0, maxf(40.0, zone_bottom - zone_top))
 	_goldie_pos = Vector2(paper_x - 12.0 * _cfg.goldie_scale * 0.5 - 4.0, _bite_y + 2.0)
 	_goldie.position = _goldie_pos
-	_score_label.size = Vector2(70, 12)
-	_score_label.position = Vector2(safe.end.x - 74.0, safe.position.y + 14.0)
+	_score_label.size = Vector2(64, 12)
+	_score_label.position = Vector2(safe.position.x + 4.0, safe.position.y + 46.0)
+	if _control_hint == null:
+		_control_hint = MinigameUi.make_label("", 9)
+		_control_hint.name = "PullInstruction"
+		CampPlayRibbon.style_hint(_control_hint)
+		add_child(_control_hint)
+	_control_hint.position = Vector2(safe.position.x + 4, safe.end.y - 24)
+	_control_hint.size = Vector2(safe.size.x - 8, 18)
 	if _merlin != null and _merlin_time >= 0.0:
 		_update_merlin(0.0)
 
 
 func _on_reset() -> void:
+	_held_pull = false
 	pulled_px = 0.0
 	ink_state = Ink.NONE
 	next_blot = 0
@@ -181,6 +193,7 @@ func _on_reset() -> void:
 
 
 func _on_play_started() -> void:
+	_relayout()
 	_idle_time = 0.0
 
 
@@ -190,6 +203,15 @@ func _on_countdown_process(delta: float) -> void:
 
 
 func _on_play_process(delta: float) -> void:
+	var pulling := controls.pulling()
+	if pulling and not _held_pull:
+		_begin_gesture()
+	if pulling:
+		pull(CampPlayControls.PULL_SPEED * delta)
+	elif _held_pull:
+		if _swipe_distance >= 12.0:
+			swipe_count += 1
+	_held_pull = pulling
 	_anim_time += delta
 	_pull_speed = lerpf(_pull_speed, _pulled_this_frame / maxf(delta, 0.001), 0.25)
 	if _pulled_this_frame > 0.0:
@@ -336,6 +358,7 @@ func _format_score(value: int) -> String:
 
 func _on_paused(paused: bool) -> void:
 	_touch_index = -1
+	_held_pull = false
 	if paused:
 		_goldie.pause()
 	else:
@@ -343,6 +366,7 @@ func _on_paused(paused: bool) -> void:
 
 
 func _on_play_ended(_final_score: int, _final_grade: int) -> void:
+	_relayout()
 	_touch_index = -1
 	_popups.clear()
 	ink_state = Ink.NONE
@@ -544,6 +568,15 @@ func _update_score_label() -> void:
 		var bump := _score_bump / 0.3
 		_score_label.scale = Vector2.ONE * (1.0 + 0.5 * bump * bump)
 		_score_label.add_theme_color_override(&"font_color", MinigameUi.WHITE.lerp(Color("ffe066"), bump))
+		_score_label.visible = state not in [State.ENDING, State.RESULTS]
+	if _control_hint != null:
+		_control_hint.visible = state in [State.COUNTDOWN, State.PLAYING]
+		if ink_state == Ink.STOP:
+			_control_hint.text = tr("CAMP_PLAY_INK_WAIT")
+		elif ink_state == Ink.PASSING:
+			_control_hint.text = tr("CAMP_PLAY_INK_CLEAR")
+		else:
+			_control_hint.text = tr("CAMP_PLAY_SCROLL_KEYS" if controls.mode == "keyboard" else "CAMP_PLAY_SCROLL_PAD" if controls.mode == "pad" else "CAMP_PLAY_SCROLL_TOUCH")
 
 
 func _add_floater(text: String, at: Vector2, color: Color) -> void:
@@ -603,20 +636,11 @@ func _draw() -> void:
 		if y <= screen.y + 10.0:
 			_draw_blot(Vector2(paper.get_center().x, y), i)
 
-	# 卷軸本體(木軸與捲著的紙),紋路隨拉出的長度轉動
-	var roll := Rect2(paper.position.x - 6, _roll_y - 6, paper.size.x + 12, 14)
-	draw_rect(Rect2(roll.position.x - 10, _roll_y - 2, roll.size.x + 20, 5), _cfg.roll_wood_color)
-	draw_rect(Rect2(roll.position.x - 14, _roll_y - 4, 5, 9), _cfg.roll_knob_color)
-	draw_rect(Rect2(roll.end.x + 9, _roll_y - 4, 5, 9), _cfg.roll_knob_color)
-	draw_rect(roll, _cfg.paper_color.darkened(0.08))
-	draw_rect(Rect2(roll.position, Vector2(roll.size.x, 2)), _cfg.paper_color.lightened(0.3))
-	draw_rect(Rect2(roll.position.x, roll.end.y - 2, roll.size.x, 2), _cfg.paper_color.darkened(0.3))
-	var stripe := fmod(pulled_px * 0.5, 6.0)
-	for i in 3:
-		var sy := roll.position.y + 2 + fmod(stripe + i * 4.0, 10.0)
-		draw_rect(Rect2(roll.position.x + 1, sy, roll.size.x - 2, 1), _cfg.paper_line_color)
-	draw_rect(Rect2(roll.position.x, roll.position.y, 2, roll.size.y), _cfg.paper_edge_color)
-	draw_rect(Rect2(roll.end.x - 2, roll.position.y, 2, roll.size.y), _cfg.paper_edge_color)
+	# Painted rolled parchment; the live sheet and ink positions remain legible.
+	var width := paper.size.x + 12.0
+	var height := width * 269.0 / 460.0
+	draw_texture_rect(CampPropArt.prop(5), Rect2(paper.position.x - 6, _roll_y + 8 - height, width, height), false)
+
 
 
 ## 《王室守則》(DS3):卷軸上的一行一行(第 k 行在卷軸上的位置是 k × LINE_GAP 像素,畫面上的 y = 咬住處 + 拉出長度 − 位置)。

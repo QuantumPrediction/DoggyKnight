@@ -1,0 +1,252 @@
+{
+  "base_commit": "69fba46119b2f3cbed07c9a0611af6f1957f0ded",
+  "base_tree": "859c3df6a66928009b2f373ab3027af9d43f7af6",
+  "v20_pck_sha256": "c0f468121b17eba5aea9d2501277a18885a3fd396fe7ab5a3d2af5956a338c66",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "locale": "zh_TW",
+  "method": "Godot headless. Isolated profiles, ordinary whole click/each key down and up through root viewport. Camp chapter 1; title had a saved knight with 25 snacks. No renderer, human or physical controller was tested.",
+  "inventory": {
+    "scene_registrations": {
+      "ARENA": "game/combat/arena.tscn",
+      "HUD": "ui/hud/hud.tscn",
+      "TRICK_CHOICE": "ui/trick_choice/trick_choice.tscn",
+      "PAUSE": "ui/pause/pause.tscn",
+      "TITLE": "ui/screens/title.tscn",
+      "RESULTS": "ui/screens/results.tscn",
+      "FAILURE": "ui/screens/failure.tscn",
+      "CREDITS": "ui/screens/credits.tscn",
+      "CAMP": "game/camp/camp.tscn",
+      "TRANSITION": "ui/transition/transition.tscn",
+      "TUTORIAL": "ui/hints/tutorial.tscn",
+      "DIALOGUE": "ui/dialogue/dialogue_box.tscn",
+      "EVENT_CHOICE": "ui/event_choice/event_choice.tscn",
+      "TRAINING": "game/camp/training.tscn"
+    },
+    "registered_scenes_present": 14,
+    "numbered_levels_present": 36
+  },
+  "source_sha256": {
+    "game/flow/flow_parts.gd": "3b50c7cd80ecea9a6e0fbbf11f6b076408494e95f1692170db71f0c07b7a037f",
+    "game/flow/flow_main.gd": "c6313aa8a9e94ffe115a09b8e6e27c2f2f41b185025b32f2ecc93ceedba60194",
+    "game/camp/training.gd": "77bbf56c792e6f283f21a0909a4e458297d9f8517ef3fec641c1391e44e76e27",
+    "game/camp/training_shop.gd": "a6be05be27abc3b3d26fb5fa1add3947b29e136e5b87610923c0433a1ae9f810",
+    "game/minigames/minigame_ui.gd": "9ca3f7bdabd14b0c6659913733967d0b80021a256d8721e8a9bf1db19dbc5c36",
+    "data/progression/meta_upgrades.tres": "3c41a8442a585a74abead4fd33fea384fa687aa74033c421f9573ded3e782c35",
+    "ui/screens/title.gd": "df20e47d509d5a0c569da7862e4a27591ca888e431020f64c6eeefc84a20e626",
+    "game/camp/camp.gd": "cad1ac788dab92da57667eb1ec7a0386446874d5b456a674c16915473aab596c",
+    "i18n/strings.csv": "bc6e926786de56c9e3cff6358f62396586aa9811cbb9bea910543c23afcf0af0"
+  },
+  "probe_sha256": "0ca87be7b6bdf42ead2c1e50e4cfcaeb272ea5dc3ee6e61cc584a90053218b64",
+  "launcher_sha256": "171338cacb2443fcf7033f1f9bd7f87dea625c8769129185c5538dd76c04f172",
+  "calibration": {
+    "failure": "A pure-Tab launch on a cold title began with no focus and still had none after 18 presses. The final fixture records and then takes an ordinary mouse click, and tests the focus leak with real Tab and Enter.",
+    "failure_log_sha256": "0bcc6df8adc2c1d06c69981aba15d213c6573793fffb37a12e609755a3b4fe42"
+  },
+  "cases": {
+    "camp-360": {
+      "headless_observation_sha256_in_both_runs": "82f79a7c0ba7dd73f1b4fadd7e25d9649420105336803ee80b55d5e519608e30",
+      "launch": "keyboard",
+      "visible_training_buttons_focusable": 0,
+      "training_buttons_total": 6,
+      "navigation_events": [
+        "tab",
+        "enter",
+        "down",
+        "up",
+        "pad_down",
+        "enter",
+        "pad_a"
+      ],
+      "events_focused_inside_training": 0,
+      "training_stayed_open_through_all_navigation": true,
+      "title_journal_opened_behind_training": null,
+      "shown_balance_before_after": [
+        25,
+        15
+      ],
+      "strength_before": {
+        "effect_width": 100,
+        "enabled": true,
+        "focus_mode": 0,
+        "id": "strength",
+        "label_width": 144,
+        "level": 0,
+        "price": "10",
+        "text": "攻擊力 +0%→+8%"
+      },
+      "strength_after": {
+        "effect_width": 107,
+        "enabled": false,
+        "focus_mode": 0,
+        "id": "strength",
+        "label_width": 144,
+        "level": 1,
+        "price": "20",
+        "text": "攻擊力 +8%→+16%"
+      },
+      "second_click_spend_count": 0,
+      "close_succeeded": true,
+      "restored_focus_control": "TrainingButton",
+      "exit_observations": {
+        "final": [],
+        "repeat": [
+          "WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 3 resources still in use at exit (run with --verbose for details)."
+        ]
+      }
+    },
+    "camp-390": {
+      "headless_observation_sha256_in_both_runs": "7c7b34c0eb3589339ae26f5775f9a2d8b7bb39beca861886973d68278965c73f",
+      "launch": "keyboard",
+      "visible_training_buttons_focusable": 0,
+      "training_buttons_total": 6,
+      "navigation_events": [
+        "tab",
+        "enter",
+        "down",
+        "up",
+        "pad_down",
+        "enter",
+        "pad_a"
+      ],
+      "events_focused_inside_training": 0,
+      "training_stayed_open_through_all_navigation": true,
+      "title_journal_opened_behind_training": null,
+      "shown_balance_before_after": [
+        25,
+        15
+      ],
+      "strength_before": {
+        "effect_width": 100,
+        "enabled": true,
+        "focus_mode": 0,
+        "id": "strength",
+        "label_width": 148,
+        "level": 0,
+        "price": "10",
+        "text": "攻擊力 +0%→+8%"
+      },
+      "strength_after": {
+        "effect_width": 107,
+        "enabled": false,
+        "focus_mode": 0,
+        "id": "strength",
+        "label_width": 148,
+        "level": 1,
+        "price": "20",
+        "text": "攻擊力 +8%→+16%"
+      },
+      "second_click_spend_count": 0,
+      "close_succeeded": true,
+      "restored_focus_control": "TrainingButton",
+      "exit_observations": {
+        "final": [
+          "WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 4 resources still in use at exit (run with --verbose for details)."
+        ],
+        "repeat": [
+          "WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 3 resources still in use at exit (run with --verbose for details)."
+        ]
+      }
+    },
+    "title-360": {
+      "headless_observation_sha256_in_both_runs": "6c0016ecf6fa916493c47ea61858a5f83693d78e844901da8855814913c29ee1",
+      "launch": "mouse (launcher not reached by Tab)",
+      "visible_training_buttons_focusable": 0,
+      "training_buttons_total": 6,
+      "navigation_events": [
+        "tab",
+        "enter",
+        "down",
+        "up",
+        "pad_down",
+        "enter",
+        "pad_a"
+      ],
+      "events_focused_inside_training": 0,
+      "training_stayed_open_through_all_navigation": true,
+      "title_journal_opened_behind_training": true,
+      "shown_balance_before_after": [
+        25,
+        15
+      ],
+      "strength_before": {
+        "effect_width": 100,
+        "enabled": true,
+        "focus_mode": 0,
+        "id": "strength",
+        "label_width": 144,
+        "level": 0,
+        "price": "10",
+        "text": "攻擊力 +0%→+8%"
+      },
+      "strength_after": {
+        "effect_width": 107,
+        "enabled": false,
+        "focus_mode": 0,
+        "id": "strength",
+        "label_width": 144,
+        "level": 1,
+        "price": "20",
+        "text": "攻擊力 +8%→+16%"
+      },
+      "second_click_spend_count": 0,
+      "close_succeeded": true,
+      "restored_focus_control": "ArtGalleryButton",
+      "exit_observations": {
+        "final": [],
+        "repeat": []
+      }
+    },
+    "title-390": {
+      "headless_observation_sha256_in_both_runs": "5aece0d43d474ed280af83b3cfa7a2cfad4ecf2cef26f483159466c5d186d414",
+      "launch": "mouse (launcher not reached by Tab)",
+      "visible_training_buttons_focusable": 0,
+      "training_buttons_total": 6,
+      "navigation_events": [
+        "tab",
+        "enter",
+        "down",
+        "up",
+        "pad_down",
+        "enter",
+        "pad_a"
+      ],
+      "events_focused_inside_training": 0,
+      "training_stayed_open_through_all_navigation": true,
+      "title_journal_opened_behind_training": true,
+      "shown_balance_before_after": [
+        25,
+        15
+      ],
+      "strength_before": {
+        "effect_width": 100,
+        "enabled": true,
+        "focus_mode": 0,
+        "id": "strength",
+        "label_width": 148,
+        "level": 0,
+        "price": "10",
+        "text": "攻擊力 +0%→+8%"
+      },
+      "strength_after": {
+        "effect_width": 107,
+        "enabled": false,
+        "focus_mode": 0,
+        "id": "strength",
+        "label_width": 148,
+        "level": 1,
+        "price": "20",
+        "text": "攻擊力 +8%→+16%"
+      },
+      "second_click_spend_count": 0,
+      "close_succeeded": true,
+      "restored_focus_control": "ArtGalleryButton",
+      "exit_observations": {
+        "final": [],
+        "repeat": []
+      }
+    }
+  }
+}

@@ -50,6 +50,8 @@ var _since_line: float = 0.0
 var _last_tap_ms: int = -1000
 var _time: float = 0.0
 var _hidden_by_pause: bool = false
+var _page_press: InputEvent
+var _skip_at_press: bool = false
 
 var _root: Control
 var _dim: ColorRect
@@ -88,8 +90,10 @@ func play(script: DialogueScript) -> void:
 	if _active:
 		_finish()
 	_script = script
+	_skip.visible = script.skippable
 	_index = 0
 	_active = true
+	_page_press = null
 	_speaker = &""
 	_illustration = null
 	if _out_tween != null and _out_tween.is_valid():
@@ -138,6 +142,7 @@ func is_storybook() -> bool:
 
 func _finish() -> void:
 	_active = false
+	_page_press = null
 	_text.visible_characters = -1     # 淡出時顯示整句
 	_next.visible = false
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -155,6 +160,7 @@ func _finish() -> void:
 
 
 func _show_line(first: bool) -> void:
+	_page_press = null
 	_line = _script.lines[_index]
 	var previous_picture := _illustration
 	if _line.illustration != null:
@@ -186,7 +192,7 @@ func _show_line(first: bool) -> void:
 	if _illustration != null and previous_picture != null and previous_picture != _illustration and not first:
 		_turn_page(_illustration)
 	else:
-		_picture.texture = _illustration
+		_show_illustration(_illustration)
 		if _illustration != null and (first or previous_picture == null):
 			_settle(_book, 4.0)
 	if first:
@@ -224,6 +230,11 @@ func _react(expression: StringName, popped: bool) -> void:
 			t.tween_property(_portrait_box, "position:y", base.y, 0.1)
 
 
+func _show_illustration(texture: Texture2D) -> void:
+	_picture.texture = texture
+	_picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if texture != null and texture.get_width() > _picture.size.x else CanvasItem.TEXTURE_FILTER_NEAREST
+
+
 func _turn_page(to: Texture2D) -> void:
 	UiKit.play_sfx(&"page_turn")
 	if _page_tween != null and _page_tween.is_valid():
@@ -233,7 +244,7 @@ func _turn_page(to: Texture2D) -> void:
 	_page_tween = create_tween()
 	_page_tween.tween_property(_book, "scale:x", 0.0, half).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	_page_tween.parallel().tween_property(_book, "modulate", Color(0.7, 0.7, 0.8), half)
-	_page_tween.tween_callback(func() -> void: _picture.texture = to)
+	_page_tween.tween_callback(_show_illustration.bind(to))
 	_page_tween.tween_property(_book, "scale:x", 1.0, half).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	_page_tween.parallel().tween_property(_book, "modulate", Color.WHITE, half)
 
@@ -280,6 +291,11 @@ func _on_tap() -> void:
 	if now - _last_tap_ms < 90:    # 觸控與模擬滑鼠會各送一次,只算一下
 		return
 	_last_tap_ms = now
+	_page_press = null
+	_turn_or_reveal()
+
+
+func _turn_or_reveal() -> void:
 	if not _active or _since_line < CONFIG.tap_guard:
 		return
 	if is_typing():
@@ -287,6 +303,39 @@ func _on_tap() -> void:
 	else:
 		UiKit.play_sfx(&"ui_tap")
 		advance()
+
+
+func _input(event: InputEvent) -> void:
+	if not _active or not _root.is_visible_in_tree():
+		return
+	var viewport := get_viewport()
+	var pad := event as InputEventJoypadButton
+	if event.is_action(&"ui_focus_next") or event.is_action(&"ui_focus_prev"):
+		viewport.set_input_as_handled()
+		if event.is_pressed() and not event.is_echo():
+			_page_press = null
+			if _skip.is_visible_in_tree() and not _skip.has_focus():
+				_skip.grab_focus(true)
+			elif _skip.has_focus():
+				_skip.release_focus()
+		return
+	if not event.is_action(&"ui_accept") and not (pad and pad.button_index == JOY_BUTTON_A):
+		return
+	viewport.set_input_as_handled()
+	if event.is_echo():
+		return
+	if event.is_pressed():
+		if _page_press == null and (_skip.has_focus() or _since_line >= CONFIG.tap_guard):
+			_page_press = event
+			_skip_at_press = _skip.has_focus()
+	elif _page_press != null and event.device == _page_press.device and event.is_match(_page_press):
+		_page_press = null
+		if _skip_at_press != _skip.has_focus():
+			return
+		if _skip_at_press:
+			skip()
+		else:
+			_turn_or_reveal()
 
 
 func _on_root_input(event: InputEvent) -> void:
@@ -300,6 +349,7 @@ func _on_root_input(event: InputEvent) -> void:
 
 func _on_game_paused(paused: bool) -> void:
 	_hidden_by_pause = paused
+	_page_press = null
 	if _active:
 		_root.visible = not paused
 

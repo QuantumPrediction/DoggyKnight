@@ -31,10 +31,6 @@ extends Resource
 @export var sparkle_particles: PackedScene
 ## 升級的那一列閃白光的秒數。
 @export var flash_sec: float = 0.45
-## 「Lv.N!」與「-N」浮起的秒數。
-@export var floater_sec: float = 1.0
-## 零食數由舊值數到新值的秒數。
-@export var counter_sec: float = 0.4
 
 @export_group("顏色")
 @export var backdrop_color: Color = Color(0.06, 0.04, 0.12, 0.9)
@@ -48,5 +44,3 @@ extends Resource
 @export var max_tag_color: Color = Color("8a6a1a")
 @export var close_fill_color: Color = Color("3a8a5a")
 @export var close_border_color: Color = Color("123a24")
-@export var level_up_color: Color = Color("ffe066")
-@export var spend_color: Color = Color("ff8fb0")

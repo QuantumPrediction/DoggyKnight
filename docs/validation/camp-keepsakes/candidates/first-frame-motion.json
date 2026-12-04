@@ -1,0 +1,165 @@
+{
+  "total_ticks": 606,
+  "checks": 32,
+  "passed": 12,
+  "failures": [
+    "360-scroll/card_fixed",
+    "360-scroll/return_fixed_from_first_frame",
+    "360-scroll/paper_fade",
+    "360-wake/card_fixed",
+    "360-wake/return_fixed_from_first_frame",
+    "360-wake/paper_fade",
+    "360-fish/card_fixed",
+    "360-fish/return_fixed_from_first_frame",
+    "360-fish/paper_fade",
+    "360-fish/dog_and_filled_bowl_and_pile_clear_even_through_shadow",
+    "390-scroll/card_fixed",
+    "390-scroll/return_fixed_from_first_frame",
+    "390-scroll/paper_fade",
+    "390-wake/card_fixed",
+    "390-wake/return_fixed_from_first_frame",
+    "390-wake/paper_fade",
+    "390-fish/card_fixed",
+    "390-fish/return_fixed_from_first_frame",
+    "390-fish/paper_fade",
+    "390-fish/dog_and_filled_bowl_and_pile_clear_even_through_shadow"
+  ],
+  "cases": {
+    "360-scroll": {
+      "observed": {
+        "raw_sha256": "ad2fcf8ab37d49829d53730674c0db47f034355f8456ac0953bb21f826ab2905",
+        "ticks": 101,
+        "first_s": 0.0,
+        "last_s": 1.6667,
+        "different_card_rectangles": 2,
+        "different_button_rectangles": 2,
+        "first_alpha": 1.0,
+        "full_alpha_at_s": 0.0,
+        "first_enabled_s": 1.4000000000000001
+      },
+      "checks": {
+        "recorded_every_frame": true,
+        "card_fixed": false,
+        "return_fixed_from_first_frame": false,
+        "paper_fade": false,
+        "gate_unchanged_and_stays_open": true
+      }
+    },
+    "360-wake": {
+      "observed": {
+        "raw_sha256": "603ca86ab7f0caae8be2ee420d02eb4fab15c78a00fbc1aa69c3cb8babd2209d",
+        "ticks": 101,
+        "first_s": 0.0,
+        "last_s": 1.6667,
+        "different_card_rectangles": 14,
+        "different_button_rectangles": 14,
+        "first_alpha": 1.0,
+        "full_alpha_at_s": 0.0,
+        "first_enabled_s": 1.4000000000000001
+      },
+      "checks": {
+        "recorded_every_frame": true,
+        "card_fixed": false,
+        "return_fixed_from_first_frame": false,
+        "paper_fade": false,
+        "gate_unchanged_and_stays_open": true
+      }
+    },
+    "360-fish": {
+      "observed": {
+        "raw_sha256": "0cb320a5f8b113d605b057e6eeca783b9456858584a27892cc1a48594edcb129",
+        "ticks": 101,
+        "first_s": 0.0,
+        "last_s": 1.6667,
+        "different_card_rectangles": 14,
+        "different_button_rectangles": 14,
+        "first_alpha": 1.0,
+        "full_alpha_at_s": 0.0,
+        "first_enabled_s": 1.4000000000000001,
+        "smallest_pile": 6,
+        "overlap_dog_ticks": 4,
+        "bowl_center_under_card_ticks": 5,
+        "pile_under_card_ticks": 11,
+        "pile_under_shadow_ticks": 13,
+        "minimum_gap_to_pile_logical": -20.0,
+        "minimum_gap_including_shadow_logical": -22.0
+      },
+      "checks": {
+        "recorded_every_frame": true,
+        "card_fixed": false,
+        "return_fixed_from_first_frame": false,
+        "paper_fade": false,
+        "gate_unchanged_and_stays_open": true,
+        "dog_and_filled_bowl_and_pile_clear_even_through_shadow": false
+      }
+    },
+    "390-scroll": {
+      "observed": {
+        "raw_sha256": "7d3ca38d921999e73de08fb7d291d1b4b89ff7915a0abf160f27faaca567ba8b",
+        "ticks": 101,
+        "first_s": 0.0,
+        "last_s": 1.6667,
+        "different_card_rectangles": 14,
+        "different_button_rectangles": 14,
+        "first_alpha": 1.0,
+        "full_alpha_at_s": 0.0,
+        "first_enabled_s": 1.4000000000000001
+      },
+      "checks": {
+        "recorded_every_frame": true,
+        "card_fixed": false,
+        "return_fixed_from_first_frame": false,
+        "paper_fade": false,
+        "gate_unchanged_and_stays_open": true
+      }
+    },
+    "390-wake": {
+      "observed": {
+        "raw_sha256": "2ebb26193aee50c774350452efddf743777f42c9c24506cab32cfe7cdf21beb6",
+        "ticks": 101,
+        "first_s": 0.0,
+        "last_s": 1.6667,
+        "different_card_rectangles": 14,
+        "different_button_rectangles": 14,
+        "first_alpha": 1.0,
+        "full_alpha_at_s": 0.0,
+        "first_enabled_s": 1.4000000000000001
+      },
+      "checks": {
+        "recorded_every_frame": true,
+        "card_fixed": false,
+        "return_fixed_from_first_frame": false,
+        "paper_fade": false,
+        "gate_unchanged_and_stays_open": true
+      }
+    },
+    "390-fish": {
+      "observed": {
+        "raw_sha256": "1adb9d5f303c3b2aa345f1c0eb4217e3cd362885be23f87b7271d69726f226c3",
+        "ticks": 101,
+        "first_s": 0.0,
+        "last_s": 1.6667,
+        "different_card_rectangles": 14,
+        "different_button_rectangles": 14,
+        "first_alpha": 1.0,
+        "full_alpha_at_s": 0.0,
+        "first_enabled_s": 1.4000000000000001,
+        "smallest_pile": 6,
+        "overlap_dog_ticks": 4,
+        "bowl_center_under_card_ticks": 5,
+        "pile_under_card_ticks": 11,
+        "pile_under_shadow_ticks": 13,
+        "minimum_gap_to_pile_logical": -20.0,
+        "minimum_gap_including_shadow_logical": -22.0
+      },
+      "checks": {
+        "recorded_every_frame": true,
+        "card_fixed": false,
+        "return_fixed_from_first_frame": false,
+        "paper_fade": false,
+        "gate_unchanged_and_stays_open": true,
+        "dog_and_filled_bowl_and_pile_clear_even_through_shadow": false
+      }
+    }
+  }
+}

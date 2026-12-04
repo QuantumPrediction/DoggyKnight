@@ -1,0 +1,344 @@
+{
+  "ink_rgb_threshold": 4,
+  "inner_rule_median_red_threshold": 60,
+  "required_clear_rows": 4,
+  "cases": [
+    {
+      "case": "base360-below",
+      "inner_rules_y": [
+        6,
+        121
+      ],
+      "ink_y": {
+        "RecordTitle": [
+          14,
+          29
+        ],
+        "RecordStatus": [
+          108,
+          123
+        ]
+      },
+      "quiet_max_rgb_error": 0.484,
+      "top_clear_rows": 7,
+      "bottom_clear_rows": -3,
+      "passed": false
+    },
+    {
+      "case": "base360-record",
+      "inner_rules_y": [
+        6,
+        121
+      ],
+      "ink_y": {
+        "RecordTitle": [
+          14,
+          29
+        ],
+        "RecordStatus": [
+          108,
+          123
+        ]
+      },
+      "quiet_max_rgb_error": 0.484,
+      "top_clear_rows": 7,
+      "bottom_clear_rows": -3,
+      "passed": false
+    },
+    {
+      "case": "base360-tie",
+      "inner_rules_y": [
+        6,
+        121
+      ],
+      "ink_y": {
+        "RecordTitle": [
+          14,
+          29
+        ],
+        "RecordStatus": [
+          108,
+          123
+        ]
+      },
+      "quiet_max_rgb_error": 0.484,
+      "top_clear_rows": 7,
+      "bottom_clear_rows": -3,
+      "passed": false
+    },
+    {
+      "case": "base360-first",
+      "inner_rules_y": [
+        6,
+        121
+      ],
+      "ink_y": {
+        "RecordTitle": [
+          14,
+          29
+        ],
+        "RecordStatus": [
+          108,
+          123
+        ]
+      },
+      "quiet_max_rgb_error": 0.484,
+      "top_clear_rows": 7,
+      "bottom_clear_rows": -3,
+      "passed": false
+    },
+    {
+      "case": "base360-zero",
+      "inner_rules_y": [
+        6,
+        121
+      ],
+      "ink_y": {
+        "RecordTitle": [
+          14,
+          29
+        ],
+        "RecordStatus": [
+          108,
+          124
+        ]
+      },
+      "quiet_max_rgb_error": 0.484,
+      "top_clear_rows": 7,
+      "bottom_clear_rows": -4,
+      "passed": false
+    },
+    {
+      "case": "base360-zero-prior",
+      "inner_rules_y": [
+        6,
+        121
+      ],
+      "ink_y": {
+        "RecordTitle": [
+          14,
+          29
+        ],
+        "RecordStatus": [
+          108,
+          123
+        ]
+      },
+      "quiet_max_rgb_error": 0.484,
+      "top_clear_rows": 7,
+      "bottom_clear_rows": -3,
+      "passed": false
+    },
+    {
+      "case": "base360-revive-offer",
+      "inner_rules_y": [
+        6,
+        121
+      ],
+      "ink_y": {
+        "RecordTitle": [
+          14,
+          29
+        ],
+        "RecordStatus": [
+          108,
+          123
+        ]
+      },
+      "quiet_max_rgb_error": 0.484,
+      "top_clear_rows": 7,
+      "bottom_clear_rows": -3,
+      "passed": false
+    },
+    {
+      "case": "base360-second-down",
+      "inner_rules_y": [
+        6,
+        121
+      ],
+      "ink_y": {
+        "RecordTitle": [
+          14,
+          29
+        ],
+        "RecordStatus": [
+          108,
+          123
+        ]
+      },
+      "quiet_max_rgb_error": 0.484,
+      "top_clear_rows": 7,
+      "bottom_clear_rows": -3,
+      "passed": false
+    },
+    {
+      "case": "notch390-below",
+      "inner_rules_y": [
+        6,
+        121
+      ],
+      "ink_y": {
+        "RecordTitle": [
+          14,
+          29
+        ],
+        "RecordStatus": [
+          108,
+          123
+        ]
+      },
+      "quiet_max_rgb_error": 0.484,
+      "top_clear_rows": 7,
+      "bottom_clear_rows": -3,
+      "passed": false
+    },
+    {
+      "case": "notch390-record",
+      "inner_rules_y": [
+        6,
+        121
+      ],
+      "ink_y": {
+        "RecordTitle": [
+          14,
+          29
+        ],
+        "RecordStatus": [
+          108,
+          123
+        ]
+      },
+      "quiet_max_rgb_error": 0.484,
+      "top_clear_rows": 7,
+      "bottom_clear_rows": -3,
+      "passed": false
+    },
+    {
+      "case": "notch390-tie",
+      "inner_rules_y": [
+        6,
+        121
+      ],
+      "ink_y": {
+        "RecordTitle": [
+          14,
+          29
+        ],
+        "RecordStatus": [
+          108,
+          123
+        ]
+      },
+      "quiet_max_rgb_error": 0.484,
+      "top_clear_rows": 7,
+      "bottom_clear_rows": -3,
+      "passed": false
+    },
+    {
+      "case": "notch390-first",
+      "inner_rules_y": [
+        6,
+        121
+      ],
+      "ink_y": {
+        "RecordTitle": [
+          14,
+          29
+        ],
+        "RecordStatus": [
+          108,
+          123
+        ]
+      },
+      "quiet_max_rgb_error": 0.484,
+      "top_clear_rows": 7,
+      "bottom_clear_rows": -3,
+      "passed": false
+    },
+    {
+      "case": "notch390-zero",
+      "inner_rules_y": [
+        6,
+        121
+      ],
+      "ink_y": {
+        "RecordTitle": [
+          14,
+          29
+        ],
+        "RecordStatus": [
+          108,
+          124
+        ]
+      },
+      "quiet_max_rgb_error": 0.484,
+      "top_clear_rows": 7,
+      "bottom_clear_rows": -4,
+      "passed": false
+    },
+    {
+      "case": "notch390-zero-prior",
+      "inner_rules_y": [
+        6,
+        121
+      ],
+      "ink_y": {
+        "RecordTitle": [
+          14,
+          29
+        ],
+        "RecordStatus": [
+          108,
+          123
+        ]
+      },
+      "quiet_max_rgb_error": 0.484,
+      "top_clear_rows": 7,
+      "bottom_clear_rows": -3,
+      "passed": false
+    },
+    {
+      "case": "notch390-revive-offer",
+      "inner_rules_y": [
+        6,
+        121
+      ],
+      "ink_y": {
+        "RecordTitle": [
+          14,
+          29
+        ],
+        "RecordStatus": [
+          108,
+          123
+        ]
+      },
+      "quiet_max_rgb_error": 0.484,
+      "top_clear_rows": 7,
+      "bottom_clear_rows": -3,
+      "passed": false
+    },
+    {
+      "case": "notch390-second-down",
+      "inner_rules_y": [
+        6,
+        121
+      ],
+      "ink_y": {
+        "RecordTitle": [
+          14,
+          29
+        ],
+        "RecordStatus": [
+          108,
+          123
+        ]
+      },
+      "quiet_max_rgb_error": 0.484,
+      "top_clear_rows": 7,
+      "bottom_clear_rows": -3,
+      "passed": false
+    }
+  ],
+  "failed": 16
+}

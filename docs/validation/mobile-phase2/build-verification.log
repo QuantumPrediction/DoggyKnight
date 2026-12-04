@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MOBILE_ROSTER_OK six characters, nine artworks, v13 disk roundtrip, earned unlock and isolated preview
+MOBILE_SHOP_OK 12 products, 10 milestones, original art, cancel/buy/restore/reload, protected normal save
+SPELL_OK: two distinct translated cues and atlas cells, then a clean dismissal
+FIELD_VISITS_OK three real room 1-2 departures, six emblems and isolated saves
+TRAINING_OK packed five-stat manual, 25 to 15, one permanent rank, isolated visit and return
+PASTIMES_OK 3 packed activities, artwork, captions, return and isolated camp saves
+JOURNAL_OK: 36 packed chapter names, locations and first waves
+PACK_OK: 6 chapters, 36 levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, 29 illustrated textures, production UI, 24 music layers match the source audio packets; tests excluded
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+Web playtest ready in /workspace/scratch/96d4a4f6ee5e/golden-knight/export/build/mobile-phase2-ready (128,482,853 bytes)

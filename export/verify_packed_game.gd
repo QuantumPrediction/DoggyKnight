@@ -1,14 +1,180 @@
 extends SceneTree
-## Run outside the source project with --main-pack DoggyKnight.exe.
+## Run outside the source project with --main-pack pointing to the exported game.
 ## Validates the delivered pack with the matching Godot engine on the build host.
-## This is not a native Windows execution test or a GPU rendering test.
+## Browser and native rendering are exercised separately.
 
 func _initialize() -> void:
 	_check.call_deferred()
 
 
+func _check_pastimes() -> bool:
+	var visit := load("res://game/camp/pastime_visit.tscn") as PackedScene
+	var keepsakes := load("res://assets/illustrated/camp/pastime_keepsakes.webp") as Texture2D
+	var config: Resource = load("res://game/camp/camp_config.tres")
+	var captions := PackedStringArray(["UI_CAMP_MINIGAME", "UI_CAMP_MINIGAME_WAKE", "UI_CAMP_MINIGAME_FISH"])
+	if visit == null or keepsakes == null or keepsakes.get_size() != Vector2(768, 256) or config == null:
+		return false
+	if PackedStringArray(config.minigame_rotation_keys) != captions:
+		return false
+	var file := "user://save.json"
+	var before := FileAccess.get_sha256(file) if FileAccess.file_exists(file) else ""
+	for id: String in ["scroll", "wake", "fish"]:
+		var scene := visit.instantiate()
+		scene.set("activity", id)
+		root.add_child(scene)
+		await process_frame
+		var flow = scene.get_node("Main")
+		var camp = flow.get_camp()
+		var game = camp.get_minigame() if camp != null else null
+		if game == null or game.config.minigame_id != StringName(id):
+			scene.free()
+			return false
+		game.step(game.config.countdown_sec + 0.01)
+		game.step(game.config.duration_sec + 0.01)
+		game.step(game.config.results_delay_sec + 0.01)
+		game.step(game.config.results_min_sec + 0.01)
+		var back := game.find_child("ReturnToCamp", true, false) as Button
+		var entry := camp.find_child("MinigameButton", true, false) as Button
+		var stamp := game.find_child("Keepsake", true, false) as TextureRect
+		var title := game.find_child("Activity", true, false) as Label
+		var expected: String = {"scroll": "王室卷軸", "wake": "叫醒騎士", "fish": "跳跳魚"}[id]
+		if back == null or title == null or stamp == null or back.text != "返回營地" or back.disabled or title.text != expected or stamp.texture.atlas != keepsakes:
+			scene.free()
+			return false
+		back.pressed.emit()
+		var menu_text: String = {"scroll": "拉扯王室卷軸", "wake": "叫醒打瞌睡的騎士", "fish": "接住跳跳魚"}[id]
+		if entry == null or entry.text != menu_text or camp.get_minigame() != null or not flow.save_now() or not flow.save_store.read().camp_pending:
+			scene.free()
+			return false
+		scene.free()
+		await process_frame
+	var after := FileAccess.get_sha256(file) if FileAccess.file_exists(file) else ""
+	if before != after:
+		return false
+	print("PASTIMES_OK 3 packed activities, artwork, captions, return and isolated camp saves")
+	return true
+
+
+func _check_training_visit() -> bool:
+	var atlas := load("res://assets/illustrated/camp/training_insignia.webp") as Texture2D
+	var scene: Node = load("res://game/camp/pastime_visit.tscn").instantiate()
+	if atlas == null or atlas.get_size() != Vector2(576, 384):
+		scene.free()
+		return false
+	var file := "user://save.json"
+	var before := FileAccess.get_sha256(file) if FileAccess.file_exists(file) else ""
+	scene.set("activity", "training")
+	root.add_child(scene)
+	await process_frame
+	var flow = scene.get_node("Main")
+	var camp = flow.get_camp()
+	var training = camp.get_training()
+	var valid: bool = training != null and training.snacks() == 25
+	if valid:
+		var row: Button = training.get_buy_button(&"strength")
+		valid = not row.disabled and training.buy(&"strength") and training.snacks() == 15
+		valid = valid and row.disabled and training.level_of(&"strength") == 1
+		valid = valid and row.get_parent().get_node("Reason").text == "還差 5"
+		valid = valid and flow.save_store.read().snacks == 15 and flow.save_store.read().meta_upgrades.get("strength") == 1
+		training.close()
+		valid = valid and camp.get_training() == null and root.gui_get_focus_owner() == camp.find_child("TrainingButton", true, false)
+	scene.free()
+	var after := FileAccess.get_sha256(file) if FileAccess.file_exists(file) else ""
+	if valid and before == after:
+		print("TRAINING_OK packed five-stat manual, 25 to 15, one permanent rank, isolated visit and return")
+		return true
+	return false
+
+
+func _check_field_visits() -> bool:
+	var art = load("res://ui/illustrated/campaign_field_art.gd")
+	var cells: Array[Rect2] = []
+	for name: StringName in [&"victory", &"provisions", &"camp", &"recovery", &"tactics", &"crossroads"]:
+		var picture: AtlasTexture = art.icon(name)
+		if picture == null or picture.get_size() != Vector2(192, 192) or cells.has(picture.region):
+			return false
+		cells.append(picture.region)
+	var file := "user://save.json"
+	var before := FileAccess.get_sha256(file) if FileAccess.file_exists(file) else ""
+	for role: String in ["knight", "mage", "archer"]:
+		var visit: Node = load("res://game/flow/field_visit.tscn").instantiate()
+		visit.set("profession", role)
+		root.add_child(visit)
+		await process_frame
+		var adventure = visit.get_node("Main")
+		var started: bool = adventure.get_level_index() == 1 and str(root.get_node("GameState").get("hero_class")) == role
+		var written: bool = adventure.save_now() and adventure.save_store.read().get("hero_class") == role
+		visit.free()
+		await process_frame
+		if not started or not written:
+			return false
+	var after := FileAccess.get_sha256(file) if FileAccess.file_exists(file) else ""
+	if before != after:
+		return false
+	print("FIELD_VISITS_OK three real room 1-2 departures, six emblems and isolated saves")
+	return true
+
+
+func _check_mobile_roster() -> bool:
+	var characters = load("res://core/characters.gd")
+	var profiles = load("res://game/profile/profile_state.gd")
+	var access = load("res://game/profile/entitlement_resolver.gd")
+	var store_type = load("res://game/flow/save_store.gd")
+	if characters == null or profiles == null or access == null or store_type == null or store_type.VERSION != 13:
+		return false
+	var profile: Dictionary = profiles.defaults()
+	if access.resolve(profile).unlocked_characters != ["golden_knight"]:
+		return false
+	for id in characters.IDS:
+		var data = characters.get_data(id)
+		if data == null or data.id != id or tr(data.name_key) == data.name_key:
+			return false
+		if characters.IDS.find(id) >= 3:
+			for part in ["portrait", "motion", "ultimate"]:
+				if not load("res://assets/illustrated/characters/%s_%s.webp" % [id, part]) is Texture2D:
+					return false
+	var path := "user://mobile-profile-verification.json"
+	var disk = store_type.new(path)
+	profile.hero_shards = 31
+	if not disk.write_data({"profile": profile}) or disk.read().profile.hero_shards != 31:
+		return false
+	disk.delete()
+	var before := FileAccess.get_sha256("user://save.json") if FileAccess.file_exists("user://save.json") else ""
+	var visit = load("res://game/flow/roster_visit.tscn").instantiate()
+	root.add_child(visit)
+	await process_frame
+	var flow = visit.get_node("Main")
+	var title = flow.get_screen()
+	title.new_game_button.pressed.emit()
+	var picker = title.get_class_select()
+	var valid: bool = picker != null and picker.choices.size() == 6
+	if valid:
+		picker.select(&"storm_weaver")
+		valid = picker.confirm_button.disabled and picker._portrait.texture != null
+		var result: Dictionary = flow._character_transaction("unlock", &"moon_sage", "hero_shards")
+		valid = valid and result.ok and flow.save_store.read().profile.hero_shards == 60
+	visit.free()
+	await process_frame
+	var after := FileAccess.get_sha256("user://save.json") if FileAccess.file_exists("user://save.json") else ""
+	if not valid or before != after:
+		return false
+	print("MOBILE_ROSTER_OK six characters, nine artworks, v13 disk roundtrip, earned unlock and isolated preview")
+	return true
+
+
 func _check() -> void:
-	if ProjectSettings.get_setting("application/config/version") != "0.9.0":
+	TranslationServer.set_locale("zh_TW")
+	if not await _check_mobile_roster():
+		push_error("Packed mobile roster or profile failed")
+		quit(1)
+		return
+	if not await _check_mobile_shop():
+		push_error("Packed mobile commerce failed")
+		quit(1)
+		return
+	var source := ConfigFile.new()
+	var settings_path: String = get_script().resource_path.get_base_dir().get_base_dir().path_join("project.godot")
+	if source.load(settings_path) != OK or ProjectSettings.get_setting("application/config/version") != source.get_value("application", "config/version"):
 		push_error("Unexpected packed game version")
 		quit(1)
 		return
@@ -21,28 +187,187 @@ func _check() -> void:
 		push_error("Missing production arena")
 		quit(1)
 		return
+	var score_layers := 0
+	var source_root := settings_path.get_base_dir()
+	for cue: String in ["straw_windup", "bow_lock"]:
+		var path := "assets/sfx/%s.wav" % cue
+		var packaged := load("res://" + path) as AudioStreamWAV
+		var reference := AudioStreamWAV.load_from_file(source_root.path_join(path), {"compress/mode": 2})
+		if packaged == null or reference == null or packaged.format != AudioStreamWAV.FORMAT_QOA or packaged.data != reference.data or packaged.mix_rate != reference.mix_rate or packaged.stereo or packaged.loop_mode != AudioStreamWAV.LOOP_DISABLED:
+			push_error("Packed enemy cue differs from the original: " + path)
+			quit(1)
+			return
+	for chapter in range(1, 7):
+		var suffix := "" if chapter == 1 else "_%d" % chapter
+		for kind: String in ["field", "boss"]:
+			for layer: String in ["", "_pressure"]:
+				var relative := "assets/music/%s%s%s.ogg" % [kind, suffix, layer]
+				var packed := load("res://" + relative) as AudioStreamOggVorbis
+				var original := AudioStreamOggVorbis.load_from_file(source_root.path_join(relative))
+				if packed == null or original == null or not _same_audio(packed, original):
+					push_error("Packed chapter music differs from the master: " + relative)
+					quit(1)
+					return
+				score_layers += 1
 	var checked: int = 0
 	for chapter: int in range(1, 7):
+		var episode: Resource = load("res://data/levels/chapter_%d.tres" % chapter)
+		if episode == null or episode.level_count() != 6 or episode.prologue == null or episode.teaser == null:
+			push_error("Incomplete story chapter %d" % chapter)
+			quit(1)
+			return
 		for level: int in range(1, 7):
 			var resource: Resource = load("res://data/levels/level_%d_%d.tres" % [chapter, level])
-			if resource == null or resource.get("background") == null:
+			if resource == null or resource.get("background") == null or resource.story_before == null or resource.story_after == null or episode.get_level(level - 1) != resource:
 				push_error("Missing level or background %d-%d" % [chapter, level])
 				quit(1)
 				return
+			if chapter == 1 and level <= 2:
+				var reserve_count := 0
+				for wave in resource.get("waves"):
+					for entry in wave.reinforcements:
+						if entry.pattern == &"line_top":
+							reserve_count += int(entry.count)
+				if reserve_count != 4:
+					push_error("Missing opening reinforcement groups")
+					quit(1)
+					return
 			checked += 1
-	for companion: String in ["bulldog", "lancelot", "tristan", "gawain"]:
+	for companion: String in ["bulldog", "lancelot", "tristan", "gawain", "shield_echo"]:
 		var resource: Resource = load("res://data/companions/%s.tres" % companion)
 		if resource == null or resource.get("scene") == null:
 			push_error("Missing companion " + companion)
 			quit(1)
 			return
+	var ending: Resource = load("res://data/story/c6_teaser.tres")
+	var painting: Texture2D = load("res://assets/story/round_table_homecoming.webp")
+	TranslationServer.set_locale("zh_TW")
+	if tr("STORY_C6_TEASER_02") != "《黃金騎士》全劇終。謝謝你和金毛一起走到這裡。" or tr("UI_CAMPAIGN_REST") != "回標題":
+		push_error("Missing final campaign translations")
+		quit(1)
+		return
+	if painting == null or ending.lines.size() != 2 or ending.lines[0].illustration != painting or ending.lines[1].illustration != painting:
+		push_error("Missing final illustrated homecoming")
+		quit(1)
+		return
 	var art_count := 0
-	for name: String in ["app_icon", "bosses_avalon", "bosses_royal", "camp_sheet", "chapter_1", "chapter_2", "chapter_3", "chapter_4", "chapter_5", "chapter_6", "extra_cast", "foes_elements", "foes_magic", "foes_meadow", "fx_sheet", "hero_sheet", "minigame_worlds", "party_sheet", "story_1", "story_2", "story_3", "story_4", "story_5", "story_6", "story_cast", "title_art", "trick_icons", "ui_icons"]:
+	for name: String in ["app_icon", "bosses_avalon", "bosses_royal", "camp_sheet", "chapter_1", "chapter_2", "chapter_3", "chapter_4", "chapter_5", "chapter_6", "extra_cast", "foes_elements", "foes_magic", "foes_meadow", "fx_sheet", "hero_sheet", "minigame_worlds", "party_sheet", "story_1", "story_2", "story_3", "story_4", "story_5", "story_6", "story_cast", "title_art", "trick_icons", "ui_icons", "combat/shield_echo"]:
 		if load("res://assets/illustrated/%s.png" % name) == null:
 			push_error("Missing illustrated asset: " + name)
 			quit(1)
 			return
 		art_count += 1
+	for motion: String in ["knight", "mage", "archer", "companion_guard", "scarecrow_swing", "archer_draw",
+			"stride_knight", "stride_mage", "stride_archer", "vertical_knight", "vertical_mage", "vertical_archer",
+			"settle_knight", "settle_mage", "settle_archer"]:
+		if load("res://assets/illustrated/motion/%s.png" % motion) == null:
+			push_error("Missing motion atlas " + motion)
+			quit(1)
+			return
+	for asset: String in ["class_codex/knight.webp", "class_codex/mage.webp", "class_codex/archer.webp",
+			"equipment/atelier_cabinets.webp", "equipment/atelier_emblems.webp", "equipment/worn_gear.png",
+			"equipment/worn_blade.png", "equipment/worn_cape.png", "equipment/worn_rank.png"]:
+		if not load("res://assets/illustrated/" + asset) is Texture2D:
+			push_error("Missing class or workshop artwork: " + asset)
+			quit(1)
+			return
+	if not _check_morgana_spells():
+		push_error("Packed Morgana spell captions or artwork do not match their casts")
+		quit(1)
+		return
+	var portraits := load("res://assets/illustrated/camp/fireside_portraits.webp") as Texture2D
+	var visit := load("res://game/camp/fireside_visit.tscn") as PackedScene
+	if portraits == null or portraits.get_size() != Vector2(768, 384) or visit == null:
+		push_error("Missing fireside visit or camp portraits")
+		quit(1)
+		return
+	var visit_scene := visit.instantiate()
+	root.add_child(visit_scene)
+	var book := visit_scene.find_child("CampCompany", true, false)
+	if book == null or PackedStringArray(book.get("members")) != PackedStringArray(["merlin", "bulldog", "tristan"]):
+		push_error("Packed camp visit cannot reach its real cast")
+		quit(1)
+		return
+	var camp = visit_scene.get_node("Camp")
+	var greetings := {
+		"tristan": ["CAMP_TRISTAN_01", "CAMP_TRISTAN_02", "CAMP_TRISTAN_03", "CAMP_TRISTAN_04"],
+		"gawain": ["CAMP_GAWAIN_01", "CAMP_GAWAIN_02", "CAMP_GAWAIN_03", "CAMP_GAWAIN_04"],
+		"morgana": [],
+		"lady_lake": ["CAMP_LADY_01", "CAMP_LADY_02", "CAMP_LADY_04"],
+	}
+	for friend in camp.config.friends:
+		if not greetings.has(friend.id) or PackedStringArray(friend.lines) != PackedStringArray(greetings[friend.id]):
+			push_error("Packed camp dialogue differs for " + String(friend.id))
+			quit(1)
+			return
+		greetings.erase(friend.id)
+	if not greetings.is_empty():
+		push_error("Packed camp cast incomplete")
+		quit(1)
+		return
+	var replies: Array[String] = []
+	camp.friend_spoke.connect(func(_id: StringName, line: String): replies.append(line))
+	book.find_child("tristan", true, false).pressed.emit()
+	var words := book.find_child("Words", true, false) as Label
+	if replies.size() != 1 or replies[0].is_empty() or words.text != tr(replies[0]):
+		push_error("The exported harpist animates without a matching caption")
+		quit(1)
+		return
+	visit_scene.free()
+	if not await _check_field_visits():
+		push_error("Packed field visits or emblems failed")
+		quit(1)
+		return
+	if not await _check_training_visit():
+		push_error("Packed training visit, ledger or launcher focus failed")
+		quit(1)
+		return
+	if not await _check_pastimes():
+		push_error("Packed camp games, localized results or isolated save failed")
+		quit(1)
+		return
+	if not _check_journal():
+		push_error("The packed chapter journal differs from the campaign")
+		quit(1)
+		return
+	var folio := load("res://assets/illustrated/endless/trial_folio.webp") as Texture2D
+	if folio == null or folio.get_size() != Vector2(600, 270) or tr("UI_TRIAL_IMPROVED_RECORD") % 2 != "突破紀錄 · 多 2 波":
+		push_error("Missing endless trial artwork or localized record comparison")
+		quit(1)
+		return
+	var alcoves := load("res://assets/illustrated/equipment/fitting_gallery.webp") as Texture2D
+	if alcoves == null or alcoves.get_size() != Vector2(720, 320):
+		push_error("Missing twin fitting gallery")
+		quit(1)
+		return
+	for technique: String in ["arc_rune", "starfall", "gale_disc"]:
+		var card: Resource = load("res://data/tricks/%s.tres" % technique)
+		if card == null or card.icon == null or card.max_level != 3:
+			push_error("Missing playable attack card: " + technique)
+			quit(1)
+			return
+	for sheet: String in ["folios", "relics"]:
+		var plate := load("res://assets/illustrated/ultimates/%s.png" % sheet) as Texture2D
+		var expected := Vector2(480, 480) if sheet == "folios" else Vector2(384, 256)
+		if plate == null or plate.get_size() != expected:
+			push_error("Missing ultimate artwork: " + sheet)
+			quit(1)
+			return
+	var marks := load("res://assets/illustrated/techniques/combination_marks.webp") as Texture2D
+	if marks == null or marks.get_size() != Vector2(288, 96) or tr("UI_LANDED_PAIRS") != "本關連攜":
+		push_error("Missing pair impact marks or room recap")
+		quit(1)
+		return
+	var figures := load("res://assets/fonts/QuillFigures.ttf") as Font
+	if figures == null or load("res://assets/fonts/StoryDisplay.tres") == null:
+		push_error("Missing combat figures or display typeface")
+		quit(1)
+		return
+	for glyph in "0123456789":
+		if not figures.has_char(glyph.unicode_at(0)):
+			push_error("Missing damage digit " + glyph)
+			quit(1)
+			return
 	if ResourceLoader.exists("res://tests/framework/test_runner.tscn"):
 		push_error("Test scene incorrectly included in playtest")
 		quit(1)
@@ -57,7 +382,141 @@ func _check() -> void:
 		push_error("Desktop pause menu exceeds the base game viewport")
 		quit(1)
 		return
-	print("PACK_OK: %d levels, 4 companions, %d illustrated textures, production UI; tests excluded" % [checked, art_count])
+	print("PACK_OK: 6 chapters, %d levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, %d illustrated textures, production UI, %d music layers match the source audio packets; tests excluded" % [checked, art_count, score_layers])
 	pause.queue_free()
 	await process_frame
 	quit(0)
+
+func _check_mobile_shop() -> bool:
+	var catalog = load("res://game/commerce/commerce_catalog.gd")
+	var mock_store = load("res://game/flow/commerce_mock_save_store.gd")
+	var store_type = load("res://game/flow/save_store.gd")
+	var scene := load("res://game/flow/shop_visit.tscn") as PackedScene
+	var art := load("res://assets/illustrated/shop/royal_outfitter.webp") as Texture2D
+	if scene == null or art == null or art.get_size() != Vector2(1024, 1536) or catalog.RULES.products.size() != 12 or catalog.RULES.milestones.size() != 10:
+		return false
+	for entry in catalog.RULES.products:
+		if tr(entry.description) == entry.description:
+			return false
+	mock_store.new().delete()
+	store_type.new(mock_store.ACCOUNT_PATH).delete()
+	var before := FileAccess.get_sha256("user://save.json") if FileAccess.file_exists("user://save.json") else ""
+	var visit := scene.instantiate()
+	root.add_child(visit)
+	await process_frame
+	var flow = visit.get_node("Main")
+	var valid: bool = flow.purchases.is_mock() and flow._commerce_panel.restore_button.visible
+	flow._close_commerce()
+	await process_frame
+	flow.get_screen().find_child("SettingsButton", true, false).pressed.emit()
+	valid = valid and flow._commerce_panel != null and flow._commerce_panel.restore_button.visible
+	flow._close_commerce()
+	await process_frame
+	flow.get_screen().find_child("ShopButton", true, false).pressed.emit()
+	valid = valid and flow._commerce_panel != null and flow._commerce_panel.restore_button.visible
+	flow.purchases.backend.next_outcome = "cancelled"
+	var cancelled: Dictionary = await flow.purchases.purchaseProduct("gems_360")
+	valid = valid and not cancelled.ok and root.get_node("GameState").equipment.gems == 0
+	var bought: Dictionary = await flow.purchases.purchaseProduct("gems_120")
+	var fund: Dictionary = await flow.purchases.purchaseProduct("growth_fund")
+	valid = valid and bought.ok and fund.ok and root.get_node("GameState").equipment.gems == 160
+	flow._mock_next_milestone()
+	valid = valid and root.get_node("GameState").equipment.gems == 220
+	var restored: Dictionary = await flow.purchases.restorePurchases()
+	valid = valid and restored.ok and flow.purchases.getEntitlements().unlocked_characters.has("dawn_knight")
+	visit.free()
+	await process_frame
+	visit = scene.instantiate()
+	root.add_child(visit)
+	await process_frame
+	valid = valid and root.get_node("GameState").equipment.gems == 220
+	visit.free()
+	await process_frame
+	var after := FileAccess.get_sha256("user://save.json") if FileAccess.file_exists("user://save.json") else ""
+	mock_store.new().delete()
+	store_type.new(mock_store.ACCOUNT_PATH).delete()
+	if not valid or before != after:
+		return false
+	print("MOBILE_SHOP_OK 12 products, 10 milestones, original art, cancel/buy/restore/reload, protected normal save")
+	return true
+
+func _same_audio(packed: AudioStreamOggVorbis, source: AudioStreamOggVorbis) -> bool:
+	var a := packed.packet_sequence
+	var b := source.packet_sequence
+	return a.get("sampling_rate") == b.get("sampling_rate") and a.get("granule_positions") == b.get("granule_positions") and a.get("packet_data") == b.get("packet_data")
+
+## The optional web index is projected from the same packed UI that players open.
+func _check_journal() -> bool:
+	var scene := load("res://ui/illustrated/chapter_journal.tscn") as PackedScene
+	if scene == null or tr("UI_JOURNAL_FIRST_WAVE") != "一般首波":
+		return false
+	var book = scene.instantiate()
+	root.add_child(book)
+	var chapters := []
+	for c in range(1, 7):
+		var data: Resource = load("res://data/levels/chapter_%d.tres" % c)
+		book.select_chapter(c)
+		var title: String = book._caption.text
+		if title != tr(data.display_name) or title == data.display_name:
+			return false
+		var record := {"title": title, "rooms": []}
+		for slot in data.level_count():
+			var room: Resource = data.get_level(slot)
+			book.select_level(slot)
+			var place: String = book._place.text
+			var enemies := PackedStringArray()
+			var ids := []
+			for spawn in room.waves[0].spawns:
+				if spawn.count > 0 and not ids.has(spawn.enemy_id):
+					ids.append(spawn.enemy_id)
+					var enemy: Resource = load("res://data/enemies/%s.tres" % spawn.enemy_id)
+					if enemy == null or tr(enemy.display_name) == enemy.display_name:
+						return false
+					enemies.append(tr(enemy.display_name))
+			if place != tr(room.display_name) or place == room.display_name or enemies.is_empty() or book._enemy_names.text != "\n".join(enemies):
+				return false
+			var images := []
+			if book._figures.get_child_count() != enemies.size():
+				return false
+			for figure in book._figures.get_children():
+				images.append(_journal_region(figure.texture))
+			record.rooms.append({"title": place, "enemies": enemies, "figures": images, "world": _journal_region(book._locations.texture)})
+		chapters.append(record)
+	book.free()
+	var output := OS.get_environment("JOURNAL_WEB_INDEX")
+	if not output.is_empty():
+		var file := FileAccess.open(output, FileAccess.WRITE)
+		if file == null:
+			return false
+		file.store_string(JSON.stringify(chapters, "\t"))
+	print("JOURNAL_OK: 36 packed chapter names, locations and first waves")
+	return true
+
+func _journal_region(tex: AtlasTexture) -> Dictionary:
+	var r := tex.region
+	return {"sheet": tex.atlas.resource_path.get_file(), "box": [r.position.x, r.position.y, r.end.x, r.end.y]}
+
+func _check_morgana_spells() -> bool:
+	var sign_art := load("res://assets/illustrated/bosses/morgana_spell_seals.webp") as Texture2D
+	if sign_art == null or sign_art.get_size() != Vector2(384, 192):
+		return false
+	var hud = load("res://ui/hud/hud.tscn").instantiate()
+	root.add_child(hud)
+	var bus := root.get_node("EventBus")
+	bus.boss_appeared.emit(&"morgana")
+	bus.boss_hp_changed.emit(650, 1950)
+	var sign = hud.get_node("BossBar/SpellSign")
+	var valid := true
+	var expected := {&"clone":"鏡像・一擊打散", &"beam":"月光・避開扇面"}
+	for intent: StringName in expected:
+		bus.boss_intent_changed.emit(&"morgana", intent, 1.0)
+		var icon: AtlasTexture = sign.get_node("Seal").texture
+		var region := Rect2(0 if intent == &"clone" else 192, 0, 192, 192)
+		valid = valid and sign.visible and sign.get_node("Words").text == expected[intent]
+		valid = valid and icon.atlas == sign_art and icon.region == region
+	bus.boss_intent_changed.emit(&"morgana", &"", 0.0)
+	valid = valid and not sign.visible
+	hud.free()
+	if valid:
+		print("SPELL_OK: two distinct translated cues and atlas cells, then a clean dismissal")
+	return valid

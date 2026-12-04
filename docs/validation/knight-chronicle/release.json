@@ -1,0 +1,221 @@
+{
+  "baseline": "fe4fa1da1603e55fa3f637e5178fda3f21b927b1",
+  "ordinary_build": "Godot 4.7.2 --export-pack Web from twice imported release-staged production sources. The exact official single-thread WASM, glue and audio worklets were recovered from verified v24. No engine replacement. Native render probes and this package share the PCK digest.",
+  "package": {
+    "game_sha256": "c9dd3312ff2084ef7f58c8def5f12c943594f0628ae97a2c69941c7abb1d8142",
+    "game_bytes": 70982728,
+    "resources": 2720,
+    "old_resources": 2714,
+    "icu": "64e407b570a21a4b740531a14cd95f0cefc46cef3d8224fd09a0dd386fb7016a",
+    "icu_entries": 1,
+    "production_inputs": "affca20f68c3c9a246ceee145501ccb75bfe352fc2830c4be3c4dafb672c8468",
+    "engine": "4.7.2.stable.official.ed1daf0bf",
+    "baseline_pck": "805b89cf7cc4cbcff9a41866fd89a3325b963ef0f93e1ccee3be242ce2079d64"
+  },
+  "engine_assets": {
+    "official_transport": "passed",
+    "engine_compiled": true,
+    "files": [
+      "index.wasm",
+      "index.pck"
+    ],
+    "chunks": 19,
+    "wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+    "pck": "c9dd3312ff2084ef7f58c8def5f12c943594f0628ae97a2c69941c7abb1d8142"
+  },
+  "journal": {
+    "chapters": 6,
+    "rooms": 36,
+    "names_unchanged": true,
+    "source_sha256": "f28ae0e316198cef5586d609ddb88a844a4bd4d068ff7bf0926b293a1516cacd",
+    "page_sha256": "c8d2b6085b2f683d53508bef5f5e1a920f85d3dfef8bd9c85b43f29e6bde3853",
+    "web_enemy_figures_v24": 55,
+    "web_enemy_figures_v25": 66,
+    "exact_exported_portrait_crops": 66,
+    "exact_landscape_crops": 36,
+    "fixed_rooms": [
+      {
+        "room": "1-5 烏鴉之林",
+        "before": 2,
+        "after": 3
+      },
+      {
+        "room": "2-2 城堡中庭",
+        "before": 2,
+        "after": 3
+      },
+      {
+        "room": "2-4 城牆之上",
+        "before": 2,
+        "after": 3
+      },
+      {
+        "room": "3-5 摩根娜之塔",
+        "before": 2,
+        "after": 3
+      },
+      {
+        "room": "4-3 海盜船",
+        "before": 2,
+        "after": 3
+      },
+      {
+        "room": "4-5 沉沒之城",
+        "before": 2,
+        "after": 3
+      },
+      {
+        "room": "5-3 溫泉谷",
+        "before": 2,
+        "after": 3
+      },
+      {
+        "room": "5-5 火山口",
+        "before": 2,
+        "after": 3
+      },
+      {
+        "room": "6-4 王座大廳",
+        "before": 2,
+        "after": 3
+      },
+      {
+        "room": "6-5 阿瓦隆之門",
+        "before": 2,
+        "after": 4
+      }
+    ]
+  },
+  "gameplay_gallery": {
+    "frames": {
+      "pause.webp": {
+        "dimensions": [
+          360,
+          640
+        ],
+        "sha256": "f0b4e403ff22eedda9105ffa11531b760943e97348c5d0f01d7881cc97705566",
+        "evidence": "docs/validation/knight-chronicle/views/pause.webp"
+      },
+      "guide.webp": {
+        "dimensions": [
+          360,
+          640
+        ],
+        "sha256": "865fb6f54a90bc35b00d4e8f090efc737885cc905f6b622a364903fd3734f17e",
+        "evidence": "docs/validation/knight-chronicle/views/guide.webp"
+      },
+      "difficulty.webp": {
+        "dimensions": [
+          360,
+          640
+        ],
+        "sha256": "f6784e2e15dd4d0988ccde74d06cb7c4cc34aade3602fb4e282da14306f54b16",
+        "evidence": "docs/validation/knight-chronicle/views/difficulty.webp"
+      },
+      "credits.webp": {
+        "dimensions": [
+          360,
+          640
+        ],
+        "sha256": "70eb4bffd20a38fccef475b9f201e7c7d9ec34e5c5dc6e65852e00de79810fce",
+        "evidence": "docs/validation/knight-chronicle/views/credits.webp"
+      }
+    },
+    "trial_links": [
+      "../?visit=trial&role=archer",
+      "../?visit=trial&role=knight",
+      "../?visit=trial&role=mage"
+    ],
+    "page_sha256": "d7d9f5a34546cc8b49df86ac79391257e8cb25ff30139e5dd5c3e741559a508e"
+  },
+  "fonts": {
+    "StorySans": {
+      "localized_ideographs": 825,
+      "file_sha256": "74c5e485c2ba4af8f3f2cdd66c873c693223673f7afb4e93d08362a20e6b4671",
+      "missing": []
+    },
+    "StorySerif": {
+      "localized_ideographs": 825,
+      "file_sha256": "742e689d21aab51fffd580449a8889ae845e2a01aa8784fcd1a9dfd863c0566c",
+      "missing": []
+    }
+  },
+  "old_adventure": {
+    "source": "docs/validation/six-episode-campaign/runs/portrait-candidate-mage7-6-6-entry-save.json",
+    "bytes": 4233,
+    "before_and_after": "db070d0bf98d80398f07b7f5c821be22903653c8dff7f8d3e1bf84c1abf1a989",
+    "packed_verifier_sha256": "70e9f47bb37a730f596720ddca9ab991cbef79ced007e97e711f1e96371ee612",
+    "run_log_sha256": "aabd18f1541bd55322bd3b9a48b54fccc8435a6b1346e59316509150ca98808c"
+  },
+  "isolated_trials": {
+    "knight": {
+      "after": "db070d0bf98d80398f07b7f5c821be22903653c8dff7f8d3e1bf84c1abf1a989",
+      "before": "db070d0bf98d80398f07b7f5c821be22903653c8dff7f8d3e1bf84c1abf1a989",
+      "entered_and_paused": true,
+      "mode": "endless",
+      "role": "knight",
+      "same": true
+    },
+    "mage": {
+      "after": "db070d0bf98d80398f07b7f5c821be22903653c8dff7f8d3e1bf84c1abf1a989",
+      "before": "db070d0bf98d80398f07b7f5c821be22903653c8dff7f8d3e1bf84c1abf1a989",
+      "entered_and_paused": true,
+      "mode": "endless",
+      "role": "mage",
+      "same": true
+    },
+    "archer": {
+      "after": "db070d0bf98d80398f07b7f5c821be22903653c8dff7f8d3e1bf84c1abf1a989",
+      "before": "db070d0bf98d80398f07b7f5c821be22903653c8dff7f8d3e1bf84c1abf1a989",
+      "entered_and_paused": true,
+      "mode": "endless",
+      "role": "archer",
+      "same": true
+    }
+  },
+  "web_source_suite": {
+    "passed": 20,
+    "failed": 0,
+    "raw_log_sha256": "af6f2d6f415401d9923138edf0f4f78cee2d5fa7d0665bff8f11c019c09d5af2"
+  },
+  "shipped_html_navigation": {
+    "passed": 10,
+    "failed": 0,
+    "raw_log_sha256": "36c518fa4c9b0ff1c728d0e12c3d710cfc0f4973530ca1d0b284fe6c63c68984"
+  },
+  "static_bytes": 116761680,
+  "static_file_count": 163,
+  "verified_resources": [
+    "SPELL_OK: two distinct translated cues and atlas cells, then a clean dismissal",
+    "FIELD_VISITS_OK three real room 1-2 departures, six emblems and isolated saves",
+    "TRAINING_OK packed five-stat manual, 25 to 15, one permanent rank, isolated visit and return",
+    "PASTIMES_OK 3 packed activities, artwork, captions, return and isolated camp saves",
+    "JOURNAL_OK: 36 packed chapter names, locations and first waves",
+    "PACK_OK: 6 chapters, 36 levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, 29 illustrated textures, production UI, 24 music layers match the source audio packets; tests excluded"
+  ],
+  "retained_exit_output": [
+    "WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+    "ERROR: 4 resources still in use at exit (run with --verbose for details)."
+  ],
+  "limits": "Actual engine compilation, hashes and URL delivery checks in Node; navigation uses a browser-event harness. Real player comfort, Windows, touch, listening and controller hardware still require external testing.",
+  "web_trial_frames": {
+    "pck_sha256": "c9dd3312ff2084ef7f58c8def5f12c943594f0628ae97a2c69941c7abb1d8142",
+    "page_sha256": "f4416057672284eff5e6279f78c56598e58e1f976c74a261f111883e10b49294",
+    "frames": {
+      "after-entry.webp": {
+        "sha256": "c440005027c7f5c1d45bc26ad4cda2895cbc23c32f40c67fb9fc8f803f7ee8a5",
+        "pixels_sha256": "1ac4fd16fa62c243d999d39adc996d187163adbe42b970c0f2d819ea6006cbae",
+        "record": "3",
+        "wave": 4,
+        "waves_cleared": 3
+      },
+      "after-clear.webp": {
+        "sha256": "ccd00a6ffc78d1886d58f4c845e44adb471c402205d09b85501d81df2a11c762",
+        "pixels_sha256": "5f15f6e5494234ded004bb68d17615e8005007774c7a82dba5a20fd634a75beb",
+        "record": "4",
+        "wave": 4,
+        "waves_cleared": 4
+      }
+    }
+  }
+}

@@ -60,7 +60,7 @@ func _physics_process(delta: float) -> void:
 				if global_position.distance_to(victim.global_position) <= radius + EnemyBase.radius_of(victim) * 0.5:
 					_burned.append(victim.get_instance_id())
 					hits += 1
-					victim.call(&"take_damage", damage)
+					CombatMath.deliver_damage(victim, damage, global_position)
 					var puff := CombatFx.spawn(self, &"dust", victim.global_position + Vector2(0, -6), 0.0, Vector2.ONE * 0.7,
 							Color(1, 1, 1, 0.9), false, 0.5)
 					if puff != null:

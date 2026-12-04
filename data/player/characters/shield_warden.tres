@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=2 format=3]
+[ext_resource type="Script" path="res://core/data/character_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"shield_warden"
+archetype = &"knight"
+name_key = "UI_CHAR_SHIELD_WARDEN"
+description_key = "UI_CHAR_WARDEN_DESC"
+tactic_key = "UI_CHAR_WARDEN_TACTIC"
+ultimate_key = "UI_CHAR_WARDEN_ULT"
+access = &"premium"
+behavior = &"shield_warden"
+tuning = {"guard_window": 0.65, "guard_cooldown": 3.5, "guard_reduction": 0.55, "counter_mult": 1.7, "counter_window": 2.5}
+accent = Color(0.48, 0.8, 0.74, 1)
+motion_soles = Array[float]([0.86762, 0.86443, 0.85805, 0.86124, 0.83254, 0.83892, 0.84211, 0.84211, 0.80383, 0.80702, 0.81021, 0.72089, 0.79745, 0.79745, 0.79745, 0.79745])

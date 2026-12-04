@@ -1,0 +1,91 @@
+{
+  "environment": "Godot 4.7.2 Linux headless Dummy at normal real-time pacing for the short cases. Each output is one run. The full verbose repeat used the existing fixed-60 simulation.",
+  "probe": "See teardown_probe.gd beside this JSON. Launch with godot --headless --audio-driver Dummy --verbose --path <checkout> --script <absolute path/to/teardown_probe.gd> -- [flag]. An isolated XDG_DATA_HOME was used per run.",
+  "control": "efc3d34896c022e86fe027367204874c75aa269e",
+  "candidate_sfx_sha256": "c7de6df92262190937505d0da8e0e34454adb6b51a2c9e7dc60f599f6173b1f7",
+  "short_cases": {
+    "mini-candidate--early": {
+      "named_resources": [
+        "res://assets/sfx/straw_windup.wav (AudioStreamWAV)",
+        "res://assets/sfx/bow_lock.wav (AudioStreamWAV)"
+      ],
+      "diagnostics": [
+        "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+        "ERROR: 2 resources still in use at exit."
+      ]
+    },
+    "mini-candidate--hook": {
+      "named_resources": [
+        "res://assets/sfx/straw_windup.wav (AudioStreamWAV)",
+        "res://assets/sfx/bow_lock.wav (AudioStreamWAV)"
+      ],
+      "diagnostics": [
+        "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+        "ERROR: 2 resources still in use at exit."
+      ]
+    },
+    "mini-candidate--stop": {
+      "named_resources": [],
+      "diagnostics": []
+    },
+    "mini-candidate--unload": {
+      "named_resources": [
+        "res://assets/sfx/straw_windup.wav (AudioStreamWAV)",
+        "res://assets/sfx/bow_lock.wav (AudioStreamWAV)"
+      ],
+      "diagnostics": [
+        "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+        "ERROR: 2 resources still in use at exit."
+      ]
+    },
+    "mini-candidate-legacy": {
+      "named_resources": [
+        "res://assets/sfx/swing.wav (AudioStreamWAV)",
+        "res://assets/sfx/arrow_shot.wav (AudioStreamWAV)"
+      ],
+      "diagnostics": [
+        "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+        "ERROR: 2 resources still in use at exit."
+      ]
+    },
+    "mini-candidate": {
+      "named_resources": [
+        "res://assets/sfx/straw_windup.wav (AudioStreamWAV)",
+        "res://assets/sfx/bow_lock.wav (AudioStreamWAV)"
+      ],
+      "diagnostics": [
+        "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+        "ERROR: 2 resources still in use at exit."
+      ]
+    },
+    "mini-control--stop": {
+      "named_resources": [],
+      "diagnostics": []
+    },
+    "mini-control-legacy": {
+      "named_resources": [
+        "res://assets/sfx/swing.wav (AudioStreamWAV)",
+        "res://assets/sfx/arrow_shot.wav (AudioStreamWAV)"
+      ],
+      "diagnostics": [
+        "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+        "ERROR: 2 resources still in use at exit."
+      ]
+    },
+    "mini-control": {
+      "named_resources": [],
+      "diagnostics": []
+    }
+  },
+  "room_0_verbose_repeat": {
+    "control": {
+      "objectdb_leak_lines": [],
+      "unclaimed_string_names": "StringName: 38 unclaimed string names at exit."
+    },
+    "candidate": {
+      "objectdb_leak_lines": [],
+      "unclaimed_string_names": "StringName: 38 unclaimed string names at exit."
+    }
+  },
+  "conclusion": "Abrupt quit 30 ms into either pair leaves both playing WAVs named by the engine. The control only plays existing sounds with --legacy. stop_all followed by a 50 ms mixer interval before quit gave zero named new WAVs in this sample. Immediate stop/unload and tree_exiting stop still named both. Both full-route verbose repeats produced zero ObjectDB/resource leak lines, while the initial paired runs include variable counts. No original native-crash binary/symbol evidence or device measurements."
+}

@@ -1,0 +1,137 @@
+Command: python export/build_web.py export/build/governance-ready
+Exit code: 0
+Raw build SHA256: 97994a552ddb231d93c1696b9174169d97f05806d3eede4ff5e10e70979c877f
+
+Stage counts (cold import resolves on the second import):
+[
+  {
+    "name": "cold_import",
+    "errors": 72,
+    "script_errors": 0,
+    "parse_errors": 2
+  },
+  {
+    "name": "second_import",
+    "errors": 0,
+    "script_errors": 0,
+    "parse_errors": 0
+  },
+  {
+    "name": "release_export",
+    "errors": 0,
+    "script_errors": 0,
+    "parse_errors": 0
+  },
+  {
+    "name": "packed_game_verification",
+    "errors": 0,
+    "script_errors": 0,
+    "parse_errors": 0
+  }
+]
+
+Cold-import error lines retained:
+ERROR: Cannot open file 'res://i18n/strings.zh_TW.translation'.
+ERROR: Failed loading resource: res://i18n/strings.zh_TW.translation.
+ERROR: Cannot open file 'res://i18n/story.zh_TW.translation'.
+ERROR: Failed loading resource: res://i18n/story.zh_TW.translation.
+ERROR: Cannot open file 'res://.godot/imported/Cubic_11.ttf-bf979df690ab27776663a1e0d882a45e.fontdata'.
+ERROR: Failed loading resource: res://.godot/imported/Cubic_11.ttf-bf979df690ab27776663a1e0d882a45e.fontdata.
+ERROR: Failed loading resource: res://assets/fonts/Cubic_11.ttf.
+ERROR: Unable to open file: res://.godot/imported/button_normal.png-9335d3ffb214a564bccf03f0b2fd6f86.ctex.
+ERROR: Failed loading resource: res://.godot/imported/button_normal.png-9335d3ffb214a564bccf03f0b2fd6f86.ctex.
+ERROR: Failed loading resource: res://assets/ui/button_normal.png.
+ERROR: Unable to open file: res://.godot/imported/button_pressed.png-27151f192e8b65dcdd8e3141b112a622.ctex.
+ERROR: Failed loading resource: res://.godot/imported/button_pressed.png-27151f192e8b65dcdd8e3141b112a622.ctex.
+ERROR: Failed loading resource: res://assets/ui/button_pressed.png.
+ERROR: Unable to open file: res://.godot/imported/button_disabled.png-d7a8bf634ba2e9ccc93dac1790d254f8.ctex.
+ERROR: Failed loading resource: res://.godot/imported/button_disabled.png-d7a8bf634ba2e9ccc93dac1790d254f8.ctex.
+ERROR: Failed loading resource: res://assets/ui/button_disabled.png.
+ERROR: Unable to open file: res://.godot/imported/button_alt_normal.png-1162b43d27381119e2112f3c9b137652.ctex.
+ERROR: Failed loading resource: res://.godot/imported/button_alt_normal.png-1162b43d27381119e2112f3c9b137652.ctex.
+ERROR: Failed loading resource: res://assets/ui/button_alt_normal.png.
+ERROR: Unable to open file: res://.godot/imported/button_alt_pressed.png-33794075bd1e44ca6cf7cc766a024e76.ctex.
+ERROR: Failed loading resource: res://.godot/imported/button_alt_pressed.png-33794075bd1e44ca6cf7cc766a024e76.ctex.
+ERROR: Failed loading resource: res://assets/ui/button_alt_pressed.png.
+ERROR: Unable to open file: res://.godot/imported/panel.png-3b9543c06792d57fdee8f168520a6a81.ctex.
+ERROR: Failed loading resource: res://.godot/imported/panel.png-3b9543c06792d57fdee8f168520a6a81.ctex.
+ERROR: Failed loading resource: res://assets/ui/panel.png.
+ERROR: Unable to open file: res://.godot/imported/panel_dark.png-21411c5ff7c0cb033048e7f337290328.ctex.
+ERROR: Failed loading resource: res://.godot/imported/panel_dark.png-21411c5ff7c0cb033048e7f337290328.ctex.
+ERROR: Failed loading resource: res://assets/ui/panel_dark.png.
+ERROR: Unable to open file: res://.godot/imported/card_normal.png-8ceda8d442648198c14e23feb31bb171.ctex.
+ERROR: Failed loading resource: res://.godot/imported/card_normal.png-8ceda8d442648198c14e23feb31bb171.ctex.
+ERROR: Failed loading resource: res://assets/ui/card_normal.png.
+ERROR: Unable to open file: res://.godot/imported/card_pressed.png-4ba82e50a1490316f921a669f2988edd.ctex.
+ERROR: Failed loading resource: res://.godot/imported/card_pressed.png-4ba82e50a1490316f921a669f2988edd.ctex.
+ERROR: Failed loading resource: res://assets/ui/card_pressed.png.
+ERROR: Unable to open file: res://.godot/imported/ribbon.png-4c3a177ab823158fbb8bc4cebca3c978.ctex.
+ERROR: Failed loading resource: res://.godot/imported/ribbon.png-4c3a177ab823158fbb8bc4cebca3c978.ctex.
+ERROR: Failed loading resource: res://assets/ui/ribbon.png.
+ERROR: Unable to open file: res://.godot/imported/card_evolve_normal.png-3789bad4348c9d0bb2db6f6cfa7b7cb3.ctex.
+ERROR: Failed loading resource: res://.godot/imported/card_evolve_normal.png-3789bad4348c9d0bb2db6f6cfa7b7cb3.ctex.
+ERROR: Failed loading resource: res://assets/ui/card_evolve_normal.png.
+ERROR: Unable to open file: res://.godot/imported/card_evolve_pressed.png-7cafdc61fe54f455a20b3bdbab9048d1.ctex.
+ERROR: Failed loading resource: res://.godot/imported/card_evolve_pressed.png-7cafdc61fe54f455a20b3bdbab9048d1.ctex.
+ERROR: Failed loading resource: res://assets/ui/card_evolve_pressed.png.
+ERROR: Unable to open file: res://.godot/imported/card_merlin_normal.png-236b9d291ae3d1dab011dfd793573e68.ctex.
+ERROR: Failed loading resource: res://.godot/imported/card_merlin_normal.png-236b9d291ae3d1dab011dfd793573e68.ctex.
+ERROR: Failed loading resource: res://assets/ui/card_merlin_normal.png.
+ERROR: Unable to open file: res://.godot/imported/card_merlin_pressed.png-099d59fd885b471f804da4e36cba2c9e.ctex.
+ERROR: Failed loading resource: res://.godot/imported/card_merlin_pressed.png-099d59fd885b471f804da4e36cba2c9e.ctex.
+ERROR: Failed loading resource: res://assets/ui/card_merlin_pressed.png.
+ERROR: Unable to open file: res://.godot/imported/card_morgana_normal.png-55237daaaad3698afc107abeba29f441.ctex.
+ERROR: Failed loading resource: res://.godot/imported/card_morgana_normal.png-55237daaaad3698afc107abeba29f441.ctex.
+ERROR: Failed loading resource: res://assets/ui/card_morgana_normal.png.
+ERROR: Unable to open file: res://.godot/imported/card_morgana_pressed.png-ed3e80e651bcf05b00f175b0ac355b66.ctex.
+ERROR: Failed loading resource: res://.godot/imported/card_morgana_pressed.png-ed3e80e651bcf05b00f175b0ac355b66.ctex.
+ERROR: Failed loading resource: res://assets/ui/card_morgana_pressed.png.
+ERROR: Unable to open file: res://.godot/imported/ribbon_gold.png-11f39d6d8523e965258156ea8a5e2648.ctex.
+ERROR: Failed loading resource: res://.godot/imported/ribbon_gold.png-11f39d6d8523e965258156ea8a5e2648.ctex.
+ERROR: Failed loading resource: res://assets/ui/ribbon_gold.png.
+ERROR: Unable to open file: res://.godot/imported/button_violet_normal.png-311883ec8a92b04abb4c7b1d93b7fe26.ctex.
+ERROR: Failed loading resource: res://.godot/imported/button_violet_normal.png-311883ec8a92b04abb4c7b1d93b7fe26.ctex.
+ERROR: Failed loading resource: res://assets/ui/button_violet_normal.png.
+ERROR: Unable to open file: res://.godot/imported/button_violet_pressed.png-13d72d6625bd0b0e5d4e393dc96a15c9.ctex.
+ERROR: Failed loading resource: res://.godot/imported/button_violet_pressed.png-13d72d6625bd0b0e5d4e393dc96a15c9.ctex.
+ERROR: Failed loading resource: res://assets/ui/button_violet_pressed.png.
+ERROR: res://ui/theme/main_theme.tres:30 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/ui/button_normal.png.
+ERROR: res://ui/theme/main_theme.tres:30 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/ui/button_normal.png.
+ERROR: Failed loading resource: res://ui/theme/main_theme.tres.
+ERROR: Error loading custom project theme 'res://ui/theme/main_theme.tres'
+ERROR: Cannot open file 'res://i18n/strings.zh_TW.translation'.
+ERROR: Failed loading resource: res://i18n/strings.zh_TW.translation.
+ERROR: Cannot open file 'res://i18n/story.zh_TW.translation'.
+ERROR: Failed loading resource: res://i18n/story.zh_TW.translation.
+
+Second import:
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Unable to open Android 'build-tools' directory.
+[   0% ] first_scan_filesystem | Started Project initialization (5 steps)
+[   0% ] first_scan_filesystem | Scanning file structure...
+[  16% ] first_scan_filesystem | Loading global class names...
+[  33% ] first_scan_filesystem | Verifying GDExtensions...
+[  50% ] first_scan_filesystem | Creating autoload scripts...
+[  66% ] first_scan_filesystem | Initializing plugins...
+[  83% ] first_scan_filesystem | Starting file scan...
+[ DONE ] first_scan_filesystem
+
+[   0% ] loading_editor_layout | Started Loading editor (5 steps)
+[   0% ] loading_editor_layout | Loading editor layout...
+[  16% ] loading_editor_layout | Loading docks...
+[ DONE ] loading_editor_layout
+
+
+Packed game verification:
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MOBILE_ROSTER_OK six characters, nine artworks, v13 disk roundtrip, earned unlock and isolated preview
+MOBILE_SHOP_OK 12 products, 10 milestones, original art, cancel/buy/restore/reload, protected normal save
+SPELL_OK: two distinct translated cues and atlas cells, then a clean dismissal
+FIELD_VISITS_OK three real room 1-2 departures, six emblems and isolated saves
+TRAINING_OK packed five-stat manual, 25 to 15, one permanent rank, isolated visit and return
+PASTIMES_OK 3 packed activities, artwork, captions, return and isolated camp saves
+JOURNAL_OK: 36 packed chapter names, locations and first waves
+PACK_OK: 6 chapters, 36 levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, 29 illustrated textures, production UI, 24 music layers match the source audio packets; tests excluded
+Web playtest ready in /workspace/scratch/96d4a4f6ee5e/golden-knight/export/build/governance-ready (128,483,535 bytes)

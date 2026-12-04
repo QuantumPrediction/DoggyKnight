@@ -1,0 +1,90 @@
+{
+  "first.webp": {
+    "version": "candidate",
+    "take": "base360-first.png",
+    "size": [
+      360,
+      640
+    ],
+    "png_sha256": "f01805deb118ac2af7394a0e49cd429a6a9ce40ab4e69109645661705bc61673",
+    "rgb_sha256": "60ad9475e2d08ca52a1320106c9bbc4a3300f20918d7c7e1db706603e0616088",
+    "webp_sha256": "00fff57da3832e07e1448bbc1fe972885563fedf663ec9e05f8eed194e1c6e24"
+  },
+  "below.webp": {
+    "version": "candidate",
+    "take": "base360-below.png",
+    "size": [
+      360,
+      640
+    ],
+    "png_sha256": "6eb1af2c96f6b3cb1207bf8a25e886fc4edaccce00bdee89fb7b772cd000e3b2",
+    "rgb_sha256": "26a725b92932c6e794a56cbc5994cb59f233e1b1009e7af7150b70322547abca",
+    "webp_sha256": "22e905b4b06fd051807a6a523705fd87d14519e12e50cdab3182248017fa6561"
+  },
+  "record.webp": {
+    "version": "candidate",
+    "take": "base360-record.png",
+    "size": [
+      360,
+      640
+    ],
+    "png_sha256": "59e392df5255dba3e3f1f0c0aea051076e87fbdcd1b9e65614ad1464c40136c8",
+    "rgb_sha256": "7bdc200805181173d9fcb7f11a62bef6f48f8305cf882e2ca689b670ba707b8c",
+    "webp_sha256": "b8f260c7c6f5e80e79f6d9f21dec14b3e7520d5ba9b9c0f2818efd68fdc5951b"
+  },
+  "tie.webp": {
+    "version": "candidate",
+    "take": "base360-tie.png",
+    "size": [
+      360,
+      640
+    ],
+    "png_sha256": "88aef4d7da5d0fd6d8f1106bca727c8e985e177f3972dc7c802a3fcb04b5a55a",
+    "rgb_sha256": "aa31eac47b3a964484f907451b05cb97d4e0579e01c375b4814f043a06473cf8",
+    "webp_sha256": "20b970049f3ee2a0eb848f8e63eaa016f27a17f6af9eecfe72561ed6905c4d81"
+  },
+  "before-record.webp": {
+    "version": "control",
+    "take": "base360-record.png",
+    "size": [
+      360,
+      640
+    ],
+    "png_sha256": "c980b106e7283cab8d2f2e05b00a113579a80af114406eeb0f7efa8b93590580",
+    "rgb_sha256": "5cb1fa21d9fcbacae7cb981913660efff40ca2b9362c0f6860e5d285af2597c7",
+    "webp_sha256": "a8ddd5adf332726da97465a8c26c0cc9f981269e541d316ce9448e3c1f4ac38a"
+  },
+  "revive-notch.webp": {
+    "version": "candidate",
+    "take": "notch390-revive-offer.png",
+    "size": [
+      390,
+      844
+    ],
+    "png_sha256": "3c36d862009ed76d3954e9158c06c7a1c40298ff296b0057d16fb9973a1e92e3",
+    "rgb_sha256": "5ecbd7c270e0884d7665b5c2d80dbb296d8c20240c89213fddcb00cc8f925dde",
+    "webp_sha256": "ac014fd404081d45830025615d397f94dd115683259888f70ece018b078cb77a"
+  },
+  "zero.webp": {
+    "version": "candidate",
+    "take": "base360-zero.png",
+    "size": [
+      360,
+      640
+    ],
+    "png_sha256": "f8323e01a50f4d09d389a49f004bfc96f74ec5d03711901ef9cd3d2d128dcd78",
+    "rgb_sha256": "b35cc973f86dcf38fef440a4413a32fbcb41e528a1be5e0f0bf8aee1fa5702b8",
+    "webp_sha256": "bd557a5e70633d50b20155377250e70c741aa5e8357d702aaefbe0f892494ead"
+  },
+  "story-control.webp": {
+    "version": "candidate",
+    "take": "base360-story.png",
+    "size": [
+      360,
+      640
+    ],
+    "png_sha256": "07cd1ca8c97e560c02b2b77508acb120704fb2532a309bc734f35005f6bd2344",
+    "rgb_sha256": "a2e6e134aa2144ebffe3ca1330aa0945f038b1eeb35ae744450c277036a48ef4",
+    "webp_sha256": "42e464ce0b92d6c838f42ecdc424d2a8af3d61ec5866c8c7a520d94b8a17122e"
+  }
+}

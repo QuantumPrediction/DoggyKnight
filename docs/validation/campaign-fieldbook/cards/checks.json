@@ -1,0 +1,292 @@
+{
+  "source": "Linux Godot 4.7.2 / GL Compatibility, five staged offers on a real opening arena per size",
+  "widths": [
+    {
+      "width": 360,
+      "actions": {
+        "evolution": {
+          "owned": [
+            "bark",
+            "roll",
+            "tornado_tail"
+          ],
+          "removed_spin": true,
+          "removed_wag": true
+        },
+        "lake": {
+          "after": [
+            100,
+            100,
+            47
+          ],
+          "before": [
+            44,
+            100,
+            37
+          ],
+          "choice": {
+            "id": "moon_pool",
+            "option": 0,
+            "tone": "merlin"
+          }
+        },
+        "rank": {
+          "offer_ids": [
+            "spin",
+            "roll",
+            "bark"
+          ],
+          "spin": 3
+        },
+        "route": {
+          "actual_route": "vanguard",
+          "after": [
+            100,
+            100,
+            47
+          ],
+          "bark": 3,
+          "before": [
+            100,
+            100,
+            47
+          ],
+          "choice": {
+            "id": "route_knight",
+            "option": 1,
+            "tone": "route"
+          },
+          "pounce": 1
+        },
+        "supply": {
+          "after": [
+            44,
+            100,
+            37
+          ],
+          "before": [
+            63,
+            100,
+            12
+          ],
+          "choice": {
+            "id": "chapter1_supply",
+            "option": 1,
+            "tone": "morgana"
+          }
+        }
+      },
+      "captures_control_candidate_sha256": {
+        "rank": [
+          "ea5b9be2dd083241d01ba4af74d4061cdf3a4e67f2ffc78f2bf3bcda1af50f81",
+          "cf56c3770fb4d2a88ca4e527c4b1f6b80b0a6d7e72e29d6c056838536e1e6eb1"
+        ],
+        "evolution": [
+          "a4fe05dc4279a96661219e3014481bf574302e3f7f2eb2a7c63b21ee05372a91",
+          "f1beb23798d71db55e6a8add48d99c0fbe811c1974866e80dce91b8eb3cde4bd"
+        ],
+        "supply": [
+          "b4efeea4b528e7bd07e4aa78ab842208da0be0f7b49928405f580c5150aab15f",
+          "056fcd138ceaf9ea9123aa434bf2f32771dc7fbd054cb92802172c255c1d5752"
+        ],
+        "lake": [
+          "040f38861faef25c22de9aa4406ebe05827643427120a47811b02da79b578d18",
+          "3ebfd364d3b15c402e15311b548702804b54d113a4b8d77dda46b9809111a23e"
+        ],
+        "route": [
+          "33d4fb354d6c4d7d0faa576af52c49fc2da406ebeeb89dfe011abc4d763b496b",
+          "0c1bb2786882ba03354857374dba026da7053f6e295b99731da2dc750f49bca3"
+        ]
+      },
+      "probe_outputs_sha256": [
+        "a7573cfc3562a45d1a2247aeab34e2c330ccd78ea2876826dd1616b646a1ac64",
+        "ba2a04190a3b2807a89133eddbef3a82b1deb022275609c6914a55c77c96156b"
+      ]
+    },
+    {
+      "width": 390,
+      "actions": {
+        "evolution": {
+          "owned": [
+            "bark",
+            "roll",
+            "tornado_tail"
+          ],
+          "removed_spin": true,
+          "removed_wag": true
+        },
+        "lake": {
+          "after": [
+            100,
+            100,
+            47
+          ],
+          "before": [
+            44,
+            100,
+            37
+          ],
+          "choice": {
+            "id": "moon_pool",
+            "option": 0,
+            "tone": "merlin"
+          }
+        },
+        "rank": {
+          "offer_ids": [
+            "spin",
+            "roll",
+            "bark"
+          ],
+          "spin": 3
+        },
+        "route": {
+          "actual_route": "vanguard",
+          "after": [
+            100,
+            100,
+            47
+          ],
+          "bark": 3,
+          "before": [
+            100,
+            100,
+            47
+          ],
+          "choice": {
+            "id": "route_knight",
+            "option": 1,
+            "tone": "route"
+          },
+          "pounce": 1
+        },
+        "supply": {
+          "after": [
+            44,
+            100,
+            37
+          ],
+          "before": [
+            63,
+            100,
+            12
+          ],
+          "choice": {
+            "id": "chapter1_supply",
+            "option": 1,
+            "tone": "morgana"
+          }
+        }
+      },
+      "captures_control_candidate_sha256": {
+        "rank": [
+          "2fd160348a83b79d86f2614cfe047ba16250c9035d30aa0e6a151e0342a16291",
+          "40c4225e91a0fc1d8848d656b9e2605b77bfdf535a91e3d517e12ad44c30c8b4"
+        ],
+        "evolution": [
+          "28e7ba5c5802cd4a4ad04daec68ad9dc53da09b7a06ec52b2df20388bdab4cd1",
+          "b595e2139deb9affd04ebcd6d131f66da6a358f536fb74d0f98bb3c00b014073"
+        ],
+        "supply": [
+          "bc2ca55959431eef73ea5ac112a97419bddcfe40f476a16f22ec0589eb5f3866",
+          "e30518c155f3bf3921cb38b63be852ac6f7171a592d1c36e4c347dcac8249a3c"
+        ],
+        "lake": [
+          "d1ca9d395b918ddc09ad188b43948e397b45eb7f11af89a6a1ef6c73b8e6f5ff",
+          "fd70a10d0310e08d4694afad49bff9738ce503be0a2b0bc5fa9d8130ec4c46bb"
+        ],
+        "route": [
+          "d29519e913b2bfa434e78df49d97d66c57bba9a0e17be63da029a0c4c3a68976",
+          "9d75d3792b73c472855b6c4b453d0d5f8fdf8a143b6086cc59ec52dbc0a60afb"
+        ]
+      },
+      "probe_outputs_sha256": [
+        "a87ffe5b0e7fedbe262e45e80ad4bf91f866d35f21bcc56b336f1496ceb8e793",
+        "f931c48bef566ac6cbf9aa3f980a56bddc071ab7e0d6ef1d1799f1747fdd4a2c"
+      ]
+    }
+  ],
+  "frames_sampled_per_version": 400,
+  "frames_with_any_card_rectangle_different_from_first_sample": [
+    400,
+    0
+  ],
+  "explicitly_named_cards_control_candidate": [
+    0,
+    24
+  ],
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "control_pck_sha256": "bf71e7ac18b9773aff0984b21c9d8a54714ab29cd0a5b47eef2ff7c4ecdd9150",
+  "candidate_pck_sha256": "805b89cf7cc4cbcff9a41866fd89a3325b963ef0f93e1ccee3be242ce2079d64",
+  "source_sha256": {
+    "ui/common/choice_card_menu.gd": "a3d1303b771551ab50b080cbc7e106b331b612872a5f792d5376121f3c085ee0",
+    "ui/event_choice/event_choice.gd": "393ea91c40f205ee4f23abdba82563036515891cba533cf61bab968e064c94a3",
+    "ui/event_choice/roadside_preview.gd": "a35b37891f0cf48f25be86f6cdc6992589a72fc6c5de9428f06ac3d0a6ac4f45",
+    "ui/trick_choice/trick_choice.gd": "526c4a30d11b03be8e86329853b137fd8c0f168e1c1c093b2f95168bfcc98681",
+    "ui/trick_choice/trick_field_notes.gd": "5b8f7a0f5b0fedac515780708f026cd1ccf77e4a84260f66eade59b5ea3f2341",
+    "tests/line_c/test_field_decisions.gd": "a164918908a684dea80bacaefd99a7850cc40a52e9b9ad8ea228b22220f765e6",
+    "docs/validation/campaign-fieldbook/tools/cards_probe.gd": "a6d20ccb738828d94ecc35ec59c92742220968f1c8a731fe6cb66eb72d22011f",
+    "docs/validation/campaign-fieldbook/tools/vigor_matrix.gd": "d77915e0094deb2c6d9806b7974d2b3d8492e79dcd6aaff2cf99ea199b920025"
+  },
+  "vigor_matrix": {
+    "cases": 112,
+    "vigor_captions": 56,
+    "differences": 0,
+    "full_results_sha256": "60a0e6b30734f10eb086f4ffacb0c9fe05c60f43a177f11a41ef1fd9ac334d4e"
+  },
+  "stored_views": {
+    "v23-rank": {
+      "png_sha256": "ea5b9be2dd083241d01ba4af74d4061cdf3a4e67f2ffc78f2bf3bcda1af50f81",
+      "webp_sha256": "aafb1cfa999c0c1fd9b9ca3ad3e7e853fec6f11b74adc1c6042da233e44bb498",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    "v23-supply": {
+      "png_sha256": "b4efeea4b528e7bd07e4aa78ab842208da0be0f7b49928405f580c5150aab15f",
+      "webp_sha256": "4d20ac65075a48909d118adb01f06f60e97742187830c0ee63d850a4202d3f31",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    "rank": {
+      "png_sha256": "cf56c3770fb4d2a88ca4e527c4b1f6b80b0a6d7e72e29d6c056838536e1e6eb1",
+      "webp_sha256": "fd9321ebad2d14f6848ca1b30f85eab8afccd1be6e4f277f1ac43f13a7203374",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    "supply": {
+      "png_sha256": "056fcd138ceaf9ea9123aa434bf2f32771dc7fbd054cb92802172c255c1d5752",
+      "webp_sha256": "9a2957b5896466c5fdf0021ef0bef30ff64d92b7683c010f09ce94ff168e761b",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    "route": {
+      "png_sha256": "0c1bb2786882ba03354857374dba026da7053f6e295b99731da2dc750f49bca3",
+      "webp_sha256": "de5d0350ba21f1c82ac91e22f4fc8972ee2d849ba883dea61376f6ef11acaebc",
+      "dimensions": [
+        360,
+        640
+      ]
+    },
+    "lake": {
+      "png_sha256": "3ebfd364d3b15c402e15311b548702804b54d113a4b8d77dda46b9809111a23e",
+      "webp_sha256": "281c38c166dca41ec2277db0287309df711b18a9f3c6f57086612f6b2e47fbb5",
+      "dimensions": [
+        360,
+        640
+      ]
+    }
+  },
+  "known_limitations": [
+    "A first, unshipped candidate left the wallet count directly on top of underlying HUD text. The final version paints an opaque backing. The intermediate bitmap was lost when the old worker reset; the failure is retained here.",
+    "Third chapter and route cap were staged at first-room arena for the two-version comparison. Human interpretation, screen readers, physical phone and controller are untested.",
+    "Native audio resource warnings during test shutdown remain separately tracked."
+  ]
+}

@@ -1,3 +1,7 @@
+> 2026-12-04 Phase 2: `purchase_service.gd` now supplies the five requested purchase methods, local purchase-event hooks and guarded mock delivery. `mock_purchase_backend.gd` persists its own receipt journal; `CommerceMockSaveStore` isolates the test profile. Normal saves see purchase unavailability and keep playing. [Actual behavior, restore semantics and production limits](../docs/validation/mobile-phase2/README.md). Native adapters and an account-bound currency/grant authority remain Phase 4 work.
+
+> 2026-12-03 Phase 1 update: `save_service.gd` supplies transactional candidate saves over the existing SaveStore; `commerce_contracts.gd` declares the future purchase methods, four optional rewarded placements and analytics names. The six-character profile derives rights from distinct sources and never treats the existing IAP/Ads stubs as proof of payment or reward. The isolated roster visit alone injects mock trial grants. No real SDK is connected. The approved later direction is Godot JavaScriptBridge → TypeScript services → Capacitor RevenueCat/AdMob; this supersedes the historical direct-Godot plugin suggestion below. Phase 2–4 require their separate reviews. [Implemented scope](../docs/validation/mobile-phase1/README.md).
+
 # platform/:平台服務的介面(D 線)
 
 這個資料夾放「遊戲以外的服務」的介面:廣告、內購、分析,以及本機遊玩記錄。
@@ -60,6 +64,8 @@ ads.show_rewarded(&"continue")
   (資料只留在使用者自己的手機,開發者收不到,不算「收集」)。
 - 超過 512 KB 時,舊記錄改名為 `playlog.old.jsonl`,只留一份舊檔。
 - 需要整合工作階段把它註冊為 Autoload「PlayLog」:`docs/requests/20261115-D-playlog-autoload.md`。
+
+《黃金騎士》沿用原名「金毛騎士」的桌面資料夾，舊的存檔與遊玩記錄可在下列路徑找到。
 
 擁有人怎樣拿到記錄:
 

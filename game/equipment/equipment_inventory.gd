@@ -3,7 +3,7 @@ extends RefCounted
 ## Offline prototype economy. Currency grants from real payments are deliberately absent.
 const RULES: EquipmentRules = preload("res://data/equipment/catalog.tres")
 const SLOTS: Array[String] = ["weapon", "armor", "treasure_a", "treasure_b"]
-const HEROES: Array[String] = ["knight", "mage", "archer"]
+const HEROES: Array[String] = ["knight", "mage", "archer", "shield_warden", "storm_weaver", "dawn_knight"]
 const ELEMENTS: Array[String] = ["earth", "water", "fire", "wind"]
 const LIMIT: int = 9999999
 
@@ -71,7 +71,7 @@ static func sanitize(raw: Variant) -> Dictionary:
 static func fits(entry: Dictionary, hero: String, slot: String) -> bool:
 	if entry.is_empty() or not HEROES.has(hero) or not SLOTS.has(slot):
 		return false
-	return (entry.hero == "all" or entry.hero == hero) and (entry.slot == slot or (entry.slot == "treasure" and slot.begins_with("treasure_")))
+	return (entry.hero == "all" or entry.hero == String(Characters.archetype(hero))) and (entry.slot == slot or (entry.slot == "treasure" and slot.begins_with("treasure_")))
 
 static func element_of(profile: Dictionary, id: String) -> String:
 	var entry := item(id)
@@ -250,7 +250,9 @@ static func reward_clear(profile: Dictionary, chapter: int, boss: bool, hard: bo
 		else:
 			profile.boss_misses = mini(int(profile.boss_misses) + 1, RULES.boss_pity - 1)
 	for key in ["coins", "gems", "shards"]:
-		profile[key] = mini(LIMIT, int(profile[key]) + int(reward[key]))
+		var current := int(profile[key])
+		profile[key] = mini(LIMIT, current + int(reward[key]))
+		reward[key] = maxi(0, int(profile[key]) - current)
 	profile.reward_serial += 1
 	profile.last_reward = reward.duplicate(true)
 	return reward
@@ -263,7 +265,10 @@ static func reward_text(reward: Dictionary) -> String:
 		message += "　寶石 +%d" % int(reward.gems)
 	var entry := item(str(reward.get("item", "")))
 	if not entry.is_empty():
-		message += "\n%s%s" % [entry.name, "（重複收藏 → 星鐵）" if reward.get("duplicate", false) else "（新收藏）"]
+		var caption := "（新收藏）"
+		if reward.get("duplicate", false):
+			caption = "（重複收藏 → 星鐵）" if int(reward.get("shards", 0)) > 0 else "（重複收藏，星鐵已滿）"
+		message += "\n%s%s" % [entry.name, caption]
 	return message
 
 

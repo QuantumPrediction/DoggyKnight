@@ -24,6 +24,7 @@ extends RefCounted
 ## 第 7 版:hero_class 記錄故事存檔職業(knight / mage / archer)。
 ## 向下相容:第 1 至 6 版存檔都可以讀,缺的欄位用預設值;
 ## 但第 1 版存檔已經到達第 2 關以後,表示玩家玩過第一關,tutorial_done 視為 true;
+## chapter_departure 是已領完獎、等待進下一章或看完片尾的來源章。舊檔缺此可選欄位預設為 0。
 ## 第 4 版以前沒有 chapters_cleared:chapter_cleared 為 true 時視為 chapters_cleared = 1(DEV_PLAN 4.13)。
 ## chapters_cleared ≥ 1 時 chapter_cleared 一定是 true(第一章通關仍是困難模式與無盡試煉的條件)。
 ## 第 5 版(三章)打完第三章的存檔:那時候沒有第四章,所以 chapter 停在 3;讀檔時(沒有進行中的關卡)
@@ -31,18 +32,19 @@ extends RefCounted
 ##
 ## 防止存檔損毀:先把完整內容寫到「<路徑>.tmp」,關檔之後才改名成正式檔名。
 ## App 在寫入中途被系統強制關閉時,正式存檔仍是上一次的完整版本;
-## 讀檔時會略過(並刪除)殘留的 .tmp。
+## 無法直接覆寫的平台先保留 .bak。讀檔優先正式檔，缺失或 JSON 損毀時用備份。
+## 讀檔時會略過(並刪除)未提交的 .tmp，避免把未完成交易當作已承諾的進度。
 ##
 ## 寫入是同步的(不用 await),所以在 app_backgrounded 裡呼叫可以立即完成。
 
 ## 第 9 版:武器與護甲的元素刻印。舊裝備使用目錄的固有元素，等級與收藏保留。
 ## 第 10 版:護陣實戰提示完成旗標；舊存檔預設未完成。
-const VERSION: int = 11
+const VERSION: int = 13
 ## 營地訓練等級的上限(存檔清理用;實際上限在 data/progression/meta_upgrades.tres)。
 const MAX_META_LEVEL: int = 99
 const DEFAULT_PATH: String = "user://save.json"
 const MAX_STARS: int = 3
-const DIFFICULTIES: Array[String] = ["normal", "hard"]
+const DIFFICULTIES: Array[String] = ["normal", "hard", "reinforced"]
 ## 第 5 版存檔(v2.6)的章數。
 const V5_CHAPTER_COUNT: int = 3
 
@@ -59,9 +61,20 @@ func temp_path() -> String:
 	return path + ".tmp"
 
 
+func backup_path() -> String:
+	return path + ".bak"
+
+
+## Kept separate so storage-failure tests can exercise real files without relying
+## on the host filesystem's overwrite policy.
+func _rename_file(from: String, to: String) -> Error:
+	return DirAccess.rename_absolute(from, to)
+
+
 ## 所有欄位與預設值(沒有存檔、或舊版存檔缺少欄位時用這些)。
 static func defaults() -> Dictionary:
 	return {
+		"profile": ProfileState.defaults(),
 		"equipment": EquipmentInventory.defaults(),
 		"checkpoint": {},
 		"hero_class": "knight",
@@ -81,6 +94,7 @@ static func defaults() -> Dictionary:
 		"endless_best": 0,
 		"chapter": 1,
 		"chapters_cleared": 0,
+		"chapter_departure": 0,
 	}
 
 
@@ -111,14 +125,28 @@ func write_data(data: Dictionary) -> bool:
 	if write_error != OK:
 		push_warning("SaveStore: 寫入暫存檔失敗(%s)" % error_string(write_error))
 		return false
-	var err := DirAccess.rename_absolute(tmp, path)
+	var err := _rename_file(tmp, path)
 	if err != OK and FileAccess.file_exists(path):
-		# 少數平台不允許改名覆蓋既有檔案:先刪舊檔再改名(暫存檔已是完整內容)。
-		DirAccess.remove_absolute(path)
-		err = DirAccess.rename_absolute(tmp, path)
+		# A non-replacing filesystem needs a recovery copy BEFORE removing the
+		# primary. A corrupt primary must never replace an already valid backup.
+		if _read_raw(path) is Dictionary or not _read_raw(backup_path()) is Dictionary:
+			var copied := DirAccess.copy_absolute(path, backup_path())
+			if copied != OK:
+				push_warning("SaveStore: 無法備份存檔，保留原檔(%s)" % error_string(copied))
+				return false
+		var removed := DirAccess.remove_absolute(path)
+		if removed != OK:
+			push_warning("SaveStore: 無法替換存檔，保留原檔(%s)" % error_string(removed))
+			return false
+		err = _rename_file(tmp, path)
+		if err != OK:
+			# If restoration also fails, read() can still use the complete backup.
+			_rename_file(backup_path(), path)
 	if err != OK:
 		push_warning("SaveStore: 無法把暫存檔改名為 %s(%s)" % [path, error_string(err)])
 		return false
+	if FileAccess.file_exists(backup_path()):
+		DirAccess.remove_absolute(backup_path())
 	return true
 
 
@@ -128,13 +156,14 @@ func read() -> Dictionary:
 	if FileAccess.file_exists(temp_path()):
 		# 上一次寫到一半就被中斷;正式檔仍是上一次的完整版本。
 		DirAccess.remove_absolute(temp_path())
-	if not FileAccess.file_exists(path):
-		return {}
-	var text := FileAccess.get_file_as_string(path)
-	var json := JSON.new()
-	var parsed: Variant = json.data if json.parse(text) == OK else null
+	var parsed: Variant = _read_raw(path)
 	if not parsed is Dictionary:
-		push_warning("SaveStore: 存檔內容無效,當作沒有存檔")
+		parsed = _read_raw(backup_path())
+		if parsed is Dictionary:
+			push_warning("SaveStore: 使用上次完整存檔的備份恢復進度")
+	if not parsed is Dictionary:
+		if FileAccess.file_exists(path) or FileAccess.file_exists(backup_path()):
+			push_warning("SaveStore: 存檔內容無效,當作沒有存檔")
 		return {}
 	var raw := parsed as Dictionary
 	var result := sanitize(raw)
@@ -150,12 +179,21 @@ func read() -> Dictionary:
 	return result
 
 
+static func _read_raw(file_path: String) -> Variant:
+	if not FileAccess.file_exists(file_path):
+		return null
+	var json := JSON.new()
+	if json.parse(FileAccess.get_file_as_string(file_path)) != OK:
+		return null
+	return json.data if json.data is Dictionary else null
+
+
 func exists() -> bool:
 	return not read().is_empty()
 
 
 func delete() -> void:
-	for p in [path, temp_path()]:
+	for p in [path, temp_path(), backup_path()]:
 		if FileAccess.file_exists(p):
 			DirAccess.remove_absolute(p)
 
@@ -164,11 +202,18 @@ func delete() -> void:
 static func sanitize(raw: Dictionary) -> Dictionary:
 	var d := defaults()
 	var cleared := clampi(_int_field(raw, "chapters_cleared", d["chapters_cleared"]), 0, GameState.CHAPTER_COUNT)
+	var saved_chapter := clampi(_int_field(raw, "chapter", d["chapter"]), 1, GameState.CHAPTER_COUNT)
+	var checkpoint := AdventureCheckpoint.sanitize(raw.get("checkpoint", {}))
+	var level_index := _int_field(raw, "level_index", d["level_index"])
+	var departure := _int_field(raw, "chapter_departure", 0)
+	if departure != saved_chapter or departure > cleared or level_index != 0 or not checkpoint.is_empty():
+		departure = 0
 	return {
+		"profile": ProfileMigrations.from_save(raw),
 		"equipment": EquipmentInventory.sanitize(raw.get("equipment", {})),
-		"checkpoint": AdventureCheckpoint.sanitize(raw.get("checkpoint", {})),
+		"checkpoint": checkpoint,
 		"hero_class": String(HeroClasses.valid_id(raw.get("hero_class", "knight"))),
-		"level_index": _int_field(raw, "level_index", d["level_index"]),
+		"level_index": level_index,
 		"snacks": _int_field(raw, "snacks", d["snacks"]),
 		"sound_on": _bool_field(raw, "sound_on", d["sound_on"]),
 		"music_on": _bool_field(raw, "music_on", d["music_on"]),
@@ -182,7 +227,8 @@ static func sanitize(raw: Dictionary) -> Dictionary:
 		"story_seen": _seen_field(raw.get("story_seen", {})),
 		"meta_upgrades": _meta_field(raw.get("meta_upgrades", {})),
 		"endless_best": _int_field(raw, "endless_best", d["endless_best"]),
-		"chapter": clampi(_int_field(raw, "chapter", d["chapter"]), 1, GameState.CHAPTER_COUNT),
+		"chapter": saved_chapter,
+		"chapter_departure": departure,
 		"chapters_cleared": cleared,
 	}
 
@@ -212,7 +258,7 @@ static func _bool_field(raw: Dictionary, key: String, fallback: bool) -> bool:
 	return value if value is bool else fallback
 
 
-## "normal" 或 "hard";其他值 → "normal"。
+## 儲存一般、困難及自選增援，舊檔與未知模式回到一般。
 static func _difficulty_field(value: Variant) -> String:
 	if (value is String or value is StringName) and DIFFICULTIES.has(String(value)):
 		return String(value)

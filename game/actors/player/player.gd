@@ -43,6 +43,7 @@ const ULT_Z := 9                          ## 必殺技時金毛升到暗幕(8)�
 @export var ability_tuning: AbilityTuning = DEFAULT_ABILITY_TUNING
 
 var loadout: HeroClassData
+var character_behavior: CharacterBehavior
 var _focus_elapsed: float = 0.0
 
 var equipment_combat := EquipmentCombat.new()
@@ -86,7 +87,13 @@ var _ult_left: float = -1.0
 var _ult_overlay: ScreenTint
 var _cheer_left: float = 0.0
 var _cheer_count: int = 0
-var _run_time: float = 0.0
+## Painted footfalls use ground distance. Combat continues to use the original SpriteFrames clock.
+var stride_direction := Vector2.ZERO
+var stride_cycle := 0.0
+var stride_moving := false
+var stride_settle_left := 0.0
+var _stride_length := 1.0
+var _run_time := 0.0  ## The existing spin uses this clock independently of the painted feet.
 var _last_pickup_haptic: float = -10.0
 var _spin_total: float = SPIN_VISUAL_TIME
 var _was_moving: bool = false
@@ -107,7 +114,10 @@ var revive_count: int = 0
 
 func _ready() -> void:
 	loadout = HeroClasses.get_data(GameState.hero_class)
+	character_behavior = CharacterBehavior.create(self, GameState.current_character())
 	sprite = $Sprite as AnimatedSprite2D
+	var frames := sprite.sprite_frames
+	_stride_length = loadout.stats.move_speed * frames.get_frame_count(&"run") / frames.get_animation_speed(&"run")
 	joystick = get_node_or_null(^"JoystickLayer/Joystick") as TouchJoystick
 	if feel == null:
 		feel = CombatFx.feel()
@@ -121,7 +131,7 @@ func _ready() -> void:
 		joystick.configure(tuning)
 	abilities = AbilitySet.new(self, ability_tuning)
 	abilities.rebuild(GameState.active_tricks)
-	equipment_combat.setup(GameState.run_equipment, String(GameState.hero_class))
+	equipment_combat.setup(GameState.run_equipment, GameState.equipment_identity())
 	EventBus.companion_blocked.connect(_on_equipment_block)
 	EventBus.companion_counter_granted.connect(_on_companion_counter)
 	EventBus.player_combat_status_requested.connect(_refresh_combat_readiness)
@@ -166,6 +176,7 @@ func _physics_process(delta: float) -> void:
 	var stats := GameState.player_stats
 	var input := get_move_input()
 	var moving := input != Vector2.ZERO
+	var direction := input if input.is_normalized() else input.normalized()
 	equipment_combat.tick(delta, moving)
 	_publish_combat_readiness()
 	if _pounce_left >= 0.0:
@@ -178,7 +189,7 @@ func _physics_process(delta: float) -> void:
 				sprite.flip_h = facing.x < 0.0
 			return
 	if moving and not _was_moving and abilities.roll.try_roll():
-		_begin_roll(input)
+		_begin_roll(direction)
 	_was_moving = moving
 	var speed := stats.move_speed * abilities.speed_mult()
 	var target_velocity := input * speed
@@ -186,15 +197,19 @@ func _physics_process(delta: float) -> void:
 	var rate := speed / maxf(ramp_time, 0.001)
 	velocity = velocity.move_toward(target_velocity, rate * delta)
 	var real_velocity := velocity
+	# Spawning outside the arena can snap the body inwards on its first tick.
+	# Only the part of the step inside the playable bounds belongs to a footfall.
+	var step_start := CombatMath.clamp_to_bounds(global_position, _arena_margin)
 	velocity *= ts
 	move_and_slide()
 	velocity = real_velocity
 	global_position = CombatMath.clamp_to_bounds(global_position, _arena_margin)
 	if moving:
-		facing = input
+		facing = direction
+	character_behavior.tick(delta, moving and global_position.distance_to(step_start) > 0.001)
 	_update_attack(delta, moving)
 	abilities.update(delta)
-	_update_visuals(delta)
+	_update_visuals(delta, global_position - step_start)
 	_publish_tactics()
 	if abilities.is_zooming() or abilities.roll.is_rolling():
 		queue_redraw()
@@ -202,7 +217,7 @@ func _physics_process(delta: float) -> void:
 
 # --- 合約方法 ------------------------------------------------------------------
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: int, origin: Vector2 = Vector2.INF) -> void:
 	if _downed or amount <= 0 or invuln_left > 0.0 or abilities.is_invulnerable():
 		return
 	var final := CombatMath.damage_taken(amount, GameState.player_stats)
@@ -210,6 +225,7 @@ func take_damage(amount: int) -> void:
 	if guard != 1.0:
 		final = maxi(1, roundi(float(final) * guard))
 	final = equipment_combat.incoming(final)
+	final = character_behavior.incoming(final, origin)
 	for companion in get_tree().get_nodes_in_group(&"companion"):
 		if companion is BulldogCompanion and companion.is_protecting(global_position):
 			final = companion.protect_player(global_position, final)
@@ -290,7 +306,7 @@ func revive() -> void:
 
 # --- 移動輸入 ------------------------------------------------------------------
 
-## 目前的移動方向(長度 0 或 1)。
+## 向量的角度是移動方向，長度是要求的速度比例。
 func get_move_input() -> Vector2:
 	if _override_active:
 		return _override_vector
@@ -357,7 +373,7 @@ func _start_windup() -> void:
 	var stats := GameState.player_stats
 	# Commit only when a target is actually within reach (including its body radius).
 	# Searching farther made melee spend cooldown on empty space before enemies arrived.
-	_attack_target = _nearest_enemy(stats.attack_range)
+	_attack_target = _nearest_enemy(character_behavior.reach(stats.attack_range))
 	if _attack_target == null:
 		return
 	if _attack_target != null:
@@ -381,6 +397,8 @@ func _cancel_windup() -> void:
 
 
 func _swing() -> void:
+	if character_behavior.try_attack():
+		return
 	if loadout.id != &"knight":
 		_fire_projectile()
 		return
@@ -397,6 +415,8 @@ func _swing() -> void:
 		crit_count += 1
 	if not hits.is_empty():
 		mult *= _consume_attack_charge()
+	if not hits.is_empty():
+		mult *= character_behavior.attack_multiplier()
 	var damage := CombatMath.player_damage(stats, GameState.next_level_bonus, mult)
 	swing_count += 1
 	last_swing_hits = hits.size()
@@ -429,12 +449,20 @@ func _swing() -> void:
 		Sfx.play(&"hit")
 	var style := DamageNumber.Style.CRIT if power else DamageNumber.Style.NORMAL
 	var stop := tuning.hitstop_time * (1.6 if power else 1.0)
+	var primary: Node2D = hits[0]
+	for enemy in hits:
+		if global_position.distance_squared_to(enemy.global_position) < global_position.distance_squared_to(primary.global_position):
+			primary = enemy
+	var contact := primary.global_position
+	var primary_id := primary.get_instance_id()
 	var bursts := 0
 	for enemy in hits:
 		_strike(enemy, damage, tuning.knockback_speed, style, bursts < feel.hit_bursts_per_swing)
 		bursts += 1
 		if enemy.has_method(&"apply_hitstop"):
 			enemy.call(&"apply_hitstop", stop)
+	abilities.primary_impact(self, contact, primary_id, facing)
+	character_behavior.on_contact(contact, primary_id)
 	add_loyalty(tuning.loyalty_per_hit * hits.size())
 	_hitstop_left = stop
 	sprite.speed_scale = 0.0
@@ -496,7 +524,7 @@ func can_use_ultimate() -> bool:
 
 
 ## 王者之劍:以金毛為中心的大範圍斬擊。忠誠度未滿時不做任何事,傳回 false。
-## 演出(AP6):按下的一刻忠誠度歸零、發 ultimate_used;畫面變暗、金毛舉劍、天上降下光柱,
+## 按下時扣除忠誠度並發 ultimate_used。場地淡暗，職業筆觸在角色身邊聚集。
 ## 所有敵人停住;ultimate_windup 秒後斬下(ultimate_burst、大震動、heavy 震動),
 ## 範圍內的敵人受到攻擊力 × ultimate_damage_mult 的傷害。整段時間金毛無敵、不能移動。
 func use_ultimate() -> bool:
@@ -504,6 +532,7 @@ func use_ultimate() -> bool:
 		return false
 	loyalty = 0.0
 	ultimate_count += 1
+	_clear_stride()
 	_cancel_windup()
 	_hitstop_left = 0.0
 	velocity = Vector2.ZERO
@@ -513,12 +542,14 @@ func use_ultimate() -> bool:
 	for node in get_tree().get_nodes_in_group(ENEMY_GROUP):
 		if node.has_method(&"apply_hitstop"):
 			node.call(&"apply_hitstop", windup + feel.ultimate_freeze_after)
+	# Below GroundFx (-10) and live enemy marks (-1), above the illustrated ground (-100).
 	_ult_overlay = CombatFx.tint(self, Color(0.03, 0.0, 0.1, feel.ultimate_dark_alpha),
-			maxf(feel.ultimate_dark_time, windup + 0.2), 0.08, 0.35, ULT_Z - 1)
+			maxf(feel.ultimate_dark_time, windup + 0.2), 0.08, 0.35, -12)
 	if _ult_overlay != null:
-		_ult_overlay.pillar = true
-		_ult_overlay.pillar_at = global_position
-		_ult_overlay.pillar_width = feel.ultimate_pillar_width
+		_ult_overlay.charge_role = GameState.current_character() if Characters.IDS.find(GameState.current_character()) >= 3 else loadout.id
+		_ult_overlay.charge_at = global_position
+		_ult_overlay.charge_facing = facing
+		_ult_overlay.charge_seconds = windup
 	z_index = ULT_Z
 	# 舉劍:停在攻擊動畫的第一格,身體拉高。
 	_play(&"attack", true)
@@ -553,31 +584,26 @@ func _tick_ultimate(delta: float) -> void:
 
 func _ultimate_strike() -> void:
 	_ult_left = -1.0
+	character_behavior.on_ultimate()
 	var damage := CombatMath.player_damage(GameState.player_stats, GameState.next_level_bonus,
 			tuning.ultimate_damage_mult)
 	var targets := _enemies_in_radius(tuning.ultimate_radius)
+	var burst_at := global_position
 	if loadout.id != &"knight":
-		_class_ultimate()
+		burst_at = _class_ultimate()
 		targets.clear()
 	Sfx.play(&"ultimate")
 	CombatFx.haptic(feel.haptic_ultimate)
 	CombatFx.trauma(self, feel.trauma_ultimate)
 	if loadout.id == &"knight":
-		var size := tuning.ultimate_radius * 2.0
-		var fx_frames := CombatFx.frames(&"ultimate_slash", self)
-		var fx_scale := 2.5
-		if fx_frames != null and fx_frames.get_frame_count(&"default") > 0:
-			fx_scale = size / maxf(1.0, fx_frames.get_frame_texture(&"default", 0).get_width())
-		CombatFx.spawn(self, &"ultimate_slash", global_position, 0.0, Vector2.ONE * fx_scale)
-		CombatFx.ring(self, global_position, 8.0, tuning.ultimate_radius, 0.4, Color(1.0, 0.86, 0.35, 0.95), 3.0)
-	# 白色閃光與爆發的光點放在暗幕之上、金毛之下,不會蓋住金毛。
-	var overlay_ok := _ult_overlay != null and is_instance_valid(_ult_overlay) and _ult_overlay.is_inside_tree()
-	var flash := CombatFx.ring(self, global_position, 4.0, tuning.ultimate_radius * 0.8, 0.18, Color(1, 1, 1, 0.5), 1.0, false, true)
-	if flash != null and overlay_ok:
-		flash.reparent(_ult_overlay)
-		flash.z_index = 0
-	CombatFx.particles(self, &"ultimate_burst", global_position, not overlay_ok, true,
-			_ult_overlay if overlay_ok else null)
+		UltimateImprint.place(self, GameState.current_character() if Characters.IDS.find(GameState.current_character()) >= 3 else loadout.id, global_position, tuning.ultimate_radius, facing)
+		CombatFx.ring(self, global_position, 8.0, tuning.ultimate_radius, 0.4, Color("efc46ab0"), 1.5, true)
+	# Keep the burst at the original point in the event sequence. Particle creation
+	# shares engine randomness with pickup scatter. Only the painting and anchor vary.
+	var burst := CombatFx.particles(self, &"ultimate_burst", burst_at, true, true)
+	if burst != null and loadout.id != &"knight":
+		burst.scale = Vector2.ONE * (0.27 if loadout.id == &"archer" else 0.52)
+		burst.modulate = Color("a4d4bd") if loadout.id == &"archer" else Color("b3b3fc")
 	sprite.play()
 	sprite.scale = Vector2(1.2, 0.85)
 	sprite.position = Vector2.ZERO
@@ -740,6 +766,7 @@ func _try_pounce() -> bool:
 
 
 func _begin_pounce(target: Node2D, ability: PounceAbility) -> void:
+	_clear_stride()
 	_pounce_ability = ability
 	_pounce_target = target
 	_pounce_from = global_position
@@ -813,6 +840,7 @@ func _begin_roll(direction: Vector2) -> void:
 
 ## 裝死(play_dead):這一下本來會睡著,改為剩 1 活力。先倒下裝死一下,再跳起來(無敵、震開敵人)。
 func _save_by_playing_dead() -> void:
+	_clear_stride()
 	var taken := maxi(0, GameState.vigor - 1)
 	GameState.vigor = 1
 	play_dead_count += 1
@@ -1030,31 +1058,73 @@ func _tick_feedback(delta: float) -> void:
 		sprite.visible = true
 
 
-func _update_visuals(delta: float) -> void:
+func _clear_stride() -> void:
+	stride_direction = Vector2.ZERO
+	stride_cycle = 0.0
+	stride_moving = false
+	stride_settle_left = 0.0
+
+
+func _update_stride(step: Vector2, delta: float, running: bool, action: bool) -> void:
+	if action:
+		_clear_stride()
+		return
+	var distance := step.length()
+	if distance > 0.0001:
+		var direction := step / distance
+		# Land on the nearest contact before changing the leading foot in a reversal.
+		if not stride_moving or direction.dot(stride_direction) < -0.5:
+			stride_cycle = roundf(stride_cycle * 2.0) * 0.5
+		stride_cycle = fposmod(stride_cycle + distance / _stride_length, 1.0)
+		stride_direction = direction
+		stride_moving = true
+		stride_settle_left = 0.0
+	else:
+		if stride_moving:
+			# About one quarter of a normal stride to transfer weight to both feet.
+			stride_settle_left = _stride_length / loadout.stats.move_speed * 0.25
+		else:
+			stride_settle_left = maxf(0.0, stride_settle_left - delta)
+		stride_moving = false
+		if running and stride_direction == Vector2.ZERO:
+			# An actor spawned against a wall can meet the boundary on its very first step.
+			stride_direction = facing
+
+
+func _update_visuals(delta: float, ground_step: Vector2) -> void:
 	_hurt_anim_left = maxf(0.0, _hurt_anim_left - delta)
 	_attack_anim_left = maxf(0.0, _attack_anim_left - delta)
 	if absf(facing.x) > 0.05:
 		sprite.flip_h = facing.x < 0.0
 	var running := velocity.length() > 4.0 and _hurt_anim_left <= 0.0 and _windup_left < 0.0 and _attack_anim_left <= 0.0
+	var spinning := _spin_left > 0.0
+	var action := _hurt_anim_left > 0.0 or _windup_left >= 0.0 or _attack_anim_left > 0.0 or spinning or celebrating
+	_update_stride(ground_step, delta, running, action)
 	# 蓄力時維持壓扁的姿勢,其他時候慢慢回復原狀。
 	if _windup_left < 0.0:
 		sprite.scale = sprite.scale.move_toward(Vector2.ONE, delta * 2.5)
 		var offset := Vector2.ZERO
+		if running and _hop_left <= 0.0:
+			_run_time += delta
 		if _hop_left > 0.0:
 			_hop_left = maxf(0.0, _hop_left - delta)
 			offset = Vector2(0, -3.0 * sin(PI * _hop_left / HOP_TIME))
-		elif running:
-			# 跑步時上下彈。
-			_run_time += delta
-			offset = Vector2(0, -roundf(absf(sin(_run_time * 12.0)) * feel.run_bob))
-		if _hop_left > 0.0 or running:
+		elif spinning and running:
+			offset.y = -absf(sin(_run_time * 12.0)) * feel.run_bob
+		elif stride_moving:
+			# The painted airborne poses already provide lift. Ease the body through the two contacts.
+			offset.y = -0.5 * feel.run_bob * pow(sin(TAU * stride_cycle), 2)
+		if _hop_left > 0.0 or stride_moving or (spinning and running):
 			sprite.position = offset
 		else:
 			sprite.position = sprite.position.move_toward(offset, delta * 30.0)
 	# 跑步時身體往前傾(斜切,像素圖不會變糊)。
 	var lean := 0.0
-	if running:
+	if spinning and running:
 		lean = -feel.run_lean * signf(facing.x) if absf(facing.x) > 0.05 else 0.0
+	elif stride_moving:
+		# Partial input leans less. A reversal keeps its weight in the direction still being travelled.
+		lean = -feel.run_lean * clampf(ground_step.x / maxf(loadout.stats.move_speed * delta, 0.0001), -1.0, 1.0)
 	sprite.skew = move_toward(sprite.skew, lean, delta * 3.0)
 	if _spin_left > 0.0:
 		_spin_left = maxf(0.0, _spin_left - delta)
@@ -1071,7 +1141,8 @@ func _update_visuals(delta: float) -> void:
 		_footstep_timer -= delta * (2.0 if abilities.is_zooming() else 1.0)
 		if _footstep_timer <= 0.0:
 			_footstep_timer = tuning.footstep_interval
-			CombatFx.particles(self, &"footstep_dust", global_position + Vector2(-facing.x * 3.0, _frame_size.y * 0.4), true)
+			if stride_moving or _spin_left > 0.0:
+				CombatFx.particles(self, &"footstep_dust", global_position + Vector2(-facing.x * 3.0, _frame_size.y * 0.4), true)
 	elif celebrating:
 		_cheer(delta)
 	else:
@@ -1098,6 +1169,7 @@ func _cheer(delta: float) -> void:
 
 
 func _go_down() -> void:
+	_clear_stride()
 	_downed = true
 	_resolve_companion_counter(&"cancelled")
 	_publish_combat_readiness()
@@ -1199,7 +1271,7 @@ func projectile_impact_damage(mult: float, is_ultimate: bool) -> int:
 	return CombatMath.player_damage(GameState.player_stats, GameState.next_level_bonus, mult)
 
 
-func _class_ultimate() -> void:
+func _class_ultimate() -> Vector2:
 	var target := _nearest_enemy(GameState.player_stats.attack_range)
 	if target != null:
 		_face_toward(target.global_position)
@@ -1207,14 +1279,15 @@ func _class_ultimate() -> void:
 		for i in loadout.ultimate_projectiles:
 			var angle := (float(i) - float(loadout.ultimate_projectiles - 1) * 0.5) * loadout.ultimate_spread
 			HeroProjectile.launch(self, facing.rotated(angle), loadout.ultimate_mult, true)
-		return
+		return global_position
 	var center := target.global_position if target != null else global_position
 	var damage := projectile_impact_damage(loadout.ultimate_mult, true)
-	CombatFx.ring(self, center, 6.0, loadout.ultimate_radius, 0.5, loadout.accent, 2.0)
-	CombatFx.spawn(self, &"magic_orb", center, 0.0, Vector2.ONE * 3.0)
+	CombatFx.ring(self, center, 6.0, loadout.ultimate_radius, 0.5, loadout.accent, 1.5, true)
+	UltimateImprint.place(self, GameState.current_character() if Characters.IDS.find(GameState.current_character()) >= 3 else loadout.id, center, loadout.ultimate_radius, facing)
 	for enemy in get_tree().get_nodes_in_group(ENEMY_GROUP):
 		if _is_valid_target(enemy) and center.distance_to(enemy.global_position) - _radius_of(enemy) <= loadout.ultimate_radius:
-			_strike(enemy, damage, tuning.ultimate_knockback_speed * 0.5)
+			_strike(enemy, damage, tuning.ultimate_knockback_speed * 0.5, DamageNumber.Style.ULTIMATE)
+	return center
 
 
 func focus_fraction() -> float:
@@ -1321,6 +1394,7 @@ func tactics_status() -> Dictionary:
 	if phase != &"unavailable" and is_inside_tree() and not is_queued_for_deletion():
 		warnings = AttackTelegraph.warning_counts(get_tree(), global_position, tuning.body_radius)
 	return {"hero": loadout.id, "phase": phase, "focus": fraction,
+		"character": character_behavior.status() if character_behavior != null else {},
 		"warning_count": warnings.x, "locked_warning_count": warnings.y,
 		"focus_bonus": loadout.focus_mult, "focus_seconds": loadout.focus_time,
 		"roll": roll_state, "roll_left": roll.cooldown_left, "roll_total": roll.cooldown(),
@@ -1345,6 +1419,9 @@ func _publish_tactics() -> void:
 	var key := "%s:%s:%d:%s:%d:%d:%d:%s:%d:%d" % [status.hero, status.phase, roundi(float(status.focus) * 20.0),
 		status.roll, ceili(float(status.roll_left) * 10.0), ceili(float(status.roll_active_left) * 10.0), ceili(float(status.attack_left) * 10.0), float(status.focus) >= 1.0,
 		status.warning_count, status.locked_warning_count]
+	var character: Dictionary = status.get("character", {})
+	if not character.is_empty():
+		key += ":%s:%d" % [character.key, roundi(float(character.fraction) * 20.0)]
 	if key != _tactics_key:
 		_tactics_key = key
 		EventBus.player_tactics_changed.emit(status)

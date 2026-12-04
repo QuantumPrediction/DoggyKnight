@@ -37,6 +37,7 @@ signal event_offered(event_id: StringName, options: Array)   # v2.4:關卡中途
 signal snacks_changed(total: int)           # v2.4:零食總數改變
 
 signal equipment_requested()
+signal shop_requested()
 signal companion_blocked(at: Vector2)
 signal companion_guard_requested()
 signal companion_guard_status_requested()

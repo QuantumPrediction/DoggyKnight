@@ -1,0 +1,741 @@
+{
+  "cases": [
+    {
+      "chapter": 1,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_03",
+          "motion": "cast"
+        }
+      },
+      "stop": 1,
+      "toast": "即將開放"
+    },
+    {
+      "chapter": 1,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_05",
+          "motion": "cast"
+        }
+      },
+      "stop": 2,
+      "toast": "即將開放"
+    },
+    {
+      "chapter": 2,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_04",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_06",
+          "motion": "cast"
+        }
+      },
+      "stop": 1,
+      "toast": "即將開放"
+    },
+    {
+      "chapter": 2,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_04",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_05",
+          "motion": "cast"
+        }
+      },
+      "stop": 2,
+      "toast": "即將開放"
+    },
+    {
+      "chapter": 3,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "lady_lake": {
+          "actor": "lady_lake",
+          "line": "CAMP_LADY_01",
+          "motion": "cast"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_02",
+          "motion": "lance"
+        }
+      },
+      "stop": 1,
+      "toast": "即將開放"
+    },
+    {
+      "chapter": 3,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "lady_lake": {
+          "actor": "lady_lake",
+          "line": "CAMP_LADY_03",
+          "motion": "cast"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_01",
+          "motion": "lance"
+        }
+      },
+      "stop": 2,
+      "toast": "即將開放"
+    },
+    {
+      "chapter": 4,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_02",
+          "motion": "cast"
+        },
+        "tristan": {
+          "actor": "tristan",
+          "line": "CAMP_TRISTAN_01",
+          "motion": "play"
+        }
+      },
+      "stop": 1,
+      "toast": "即將開放"
+    },
+    {
+      "chapter": 4,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_02",
+          "motion": "cast"
+        },
+        "tristan": {
+          "actor": "tristan",
+          "line": "CAMP_TRISTAN_03",
+          "motion": "play"
+        }
+      },
+      "stop": 2,
+      "toast": "即將開放"
+    },
+    {
+      "chapter": 5,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "gawain": {
+          "actor": "gawain",
+          "line": "CAMP_GAWAIN_04",
+          "motion": "slam"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_04",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_05",
+          "motion": "cast"
+        }
+      },
+      "stop": 1,
+      "toast": "即將開放"
+    },
+    {
+      "chapter": 5,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "gawain": {
+          "actor": "gawain",
+          "line": "CAMP_GAWAIN_01",
+          "motion": "slam"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_01",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_06",
+          "motion": "cast"
+        }
+      },
+      "stop": 2,
+      "toast": "即將開放"
+    },
+    {
+      "chapter": 6,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "gawain": {
+          "actor": "gawain",
+          "line": "CAMP_GAWAIN_04",
+          "motion": "slam"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_04",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_06",
+          "motion": "cast"
+        },
+        "tristan": {
+          "actor": "tristan",
+          "line": "CAMP_TRISTAN_04",
+          "motion": "play"
+        }
+      },
+      "stop": 1,
+      "toast": "即將開放"
+    },
+    {
+      "chapter": 6,
+      "device": "360",
+      "entry_px": [
+        140.0,
+        484.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "gawain": {
+          "actor": "gawain",
+          "line": "CAMP_GAWAIN_04",
+          "motion": "slam"
+        },
+        "lady_lake": {
+          "actor": "lady_lake",
+          "line": "CAMP_LADY_01",
+          "motion": "cast"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_02",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_06",
+          "motion": "cast"
+        },
+        "morgana": {
+          "actor": "morgana",
+          "line": "",
+          "motion": "cast"
+        },
+        "tristan": {
+          "actor": "tristan",
+          "line": "CAMP_TRISTAN_04",
+          "motion": "play"
+        }
+      },
+      "stop": 2,
+      "toast": "即將開放"
+    },
+    {
+      "chapter": 1,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_03",
+          "motion": "cast"
+        }
+      },
+      "stop": 1,
+      "toast": "即將開放"
+    },
+    {
+      "chapter": 1,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_05",
+          "motion": "cast"
+        }
+      },
+      "stop": 2,
+      "toast": "即將開放"
+    },
+    {
+      "chapter": 2,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_04",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_06",
+          "motion": "cast"
+        }
+      },
+      "stop": 1,
+      "toast": "即將開放"
+    },
+    {
+      "chapter": 2,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_04",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_05",
+          "motion": "cast"
+        }
+      },
+      "stop": 2,
+      "toast": "即將開放"
+    },
+    {
+      "chapter": 3,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "lady_lake": {
+          "actor": "lady_lake",
+          "line": "CAMP_LADY_01",
+          "motion": "cast"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_02",
+          "motion": "lance"
+        }
+      },
+      "stop": 1,
+      "toast": "即將開放"
+    },
+    {
+      "chapter": 3,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "lady_lake": {
+          "actor": "lady_lake",
+          "line": "CAMP_LADY_03",
+          "motion": "cast"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_01",
+          "motion": "lance"
+        }
+      },
+      "stop": 2,
+      "toast": "即將開放"
+    },
+    {
+      "chapter": 4,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_02",
+          "motion": "cast"
+        },
+        "tristan": {
+          "actor": "tristan",
+          "line": "CAMP_TRISTAN_01",
+          "motion": "play"
+        }
+      },
+      "stop": 1,
+      "toast": "即將開放"
+    },
+    {
+      "chapter": 4,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_02",
+          "motion": "cast"
+        },
+        "tristan": {
+          "actor": "tristan",
+          "line": "CAMP_TRISTAN_03",
+          "motion": "play"
+        }
+      },
+      "stop": 2,
+      "toast": "即將開放"
+    },
+    {
+      "chapter": 5,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "gawain": {
+          "actor": "gawain",
+          "line": "CAMP_GAWAIN_04",
+          "motion": "slam"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_04",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_05",
+          "motion": "cast"
+        }
+      },
+      "stop": 1,
+      "toast": "即將開放"
+    },
+    {
+      "chapter": 5,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "gawain": {
+          "actor": "gawain",
+          "line": "CAMP_GAWAIN_01",
+          "motion": "slam"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_01",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_06",
+          "motion": "cast"
+        }
+      },
+      "stop": 2,
+      "toast": "即將開放"
+    },
+    {
+      "chapter": 6,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "gawain": {
+          "actor": "gawain",
+          "line": "CAMP_GAWAIN_04",
+          "motion": "slam"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_04",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_06",
+          "motion": "cast"
+        },
+        "tristan": {
+          "actor": "tristan",
+          "line": "CAMP_TRISTAN_04",
+          "motion": "play"
+        }
+      },
+      "stop": 1,
+      "toast": "即將開放"
+    },
+    {
+      "chapter": 6,
+      "device": "390",
+      "entry_px": [
+        156.0,
+        668.0,
+        80.0,
+        52.0
+      ],
+      "reactions": {
+        "bulldog": {
+          "actor": "bulldog",
+          "line": "CAMP_BULLDOG_BARK",
+          "motion": "bark"
+        },
+        "gawain": {
+          "actor": "gawain",
+          "line": "CAMP_GAWAIN_04",
+          "motion": "slam"
+        },
+        "lady_lake": {
+          "actor": "lady_lake",
+          "line": "CAMP_LADY_01",
+          "motion": "cast"
+        },
+        "lancelot": {
+          "actor": "lancelot",
+          "line": "CAMP_LANCELOT_02",
+          "motion": "lance"
+        },
+        "merlin": {
+          "actor": "merlin",
+          "line": "CAMP_MERLIN_06",
+          "motion": "cast"
+        },
+        "morgana": {
+          "actor": "morgana",
+          "line": "",
+          "motion": "cast"
+        },
+        "tristan": {
+          "actor": "tristan",
+          "line": "CAMP_TRISTAN_04",
+          "motion": "play"
+        }
+      },
+      "stop": 2,
+      "toast": "即將開放"
+    }
+  ],
+  "display": "X11",
+  "engine": "4.7.2-stable (official)",
+  "failures": [],
+  "screens": {
+    "360-c1-1-open": "41b6de57162c39a42f7b461c48c7cb84fbf3ebd7c405bf2c0dc83f344952feac",
+    "360-c4-1-open": "f638c619b01e77f944d33707b1f3641ba1c2f5b6f98f485aadb4f53eab142771",
+    "360-c6-2-open": "4420fc61cfb88f869a21671075990d089acf7b4ef40f5dc0e48e3cf901bab727",
+    "390-c1-1-open": "6903e7bdcdb0432a3622c22679a80552e5eff5f8b09ef8fd5488f5188156ec5c",
+    "390-c4-1-open": "c409336d82e8d768062bd1ffb085625c926a860929e64abf54b6e3800625738d",
+    "390-c6-2-open": "4e460a7fa1d7a0e88cf2ddf0a6059037bff6ff8db89abf510e480b81abfbb407"
+  }
+}

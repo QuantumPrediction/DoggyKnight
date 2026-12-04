@@ -47,8 +47,8 @@ static func install() -> void:
 
 		for constant in [&"outline_size", &"shadow_offset_x", &"shadow_offset_y"]:
 			theme.set_constant(constant, type, 0)
-	# Literary headings, readable sans body and figures. Two bundled CJK families.
-	var serif := load("res://assets/fonts/StorySerif.otf") as Font
+	# Stronger brush terminals keep display headings distinct from the reading face.
+	var serif := preload("res://assets/fonts/StoryDisplay.tres")
 	for type in [&"LabelTitle", &"LabelBig", &"LabelHeading"]:
 		theme.set_type_variation(type, &"Label")
 		theme.set_font(&"font", type, serif)
@@ -61,5 +61,13 @@ static func install() -> void:
 	focus.border_color = Color("fff2c5")
 	focus.set_border_width_all(1)
 	focus.set_expand_margin_all(1)
-	for type in [&"Button", &"ButtonAlt", &"ButtonViolet", &"CardButton"]:
+	for type in [&"Button", &"ButtonAlt", &"ButtonViolet"]:
 		theme.set_stylebox(&"focus", type, focus)
+	# Draw inside the parchment so focus stays legible over any battlefield.
+	var card_focus := StyleBoxFlat.new()
+	card_focus.draw_center = false
+	card_focus.border_color = Color("205249")
+	card_focus.set_border_width_all(2)
+	card_focus.set_corner_radius_all(2)
+	for type in [&"CardButton", &"CardEvolve", &"CardMerlin", &"CardMorgana"]:
+		theme.set_stylebox(&"focus", type, card_focus)

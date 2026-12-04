@@ -1,0 +1,7 @@
+{
+  "local_preview": "http://127.0.0.1:4173/camp/",
+  "prior_observation": "WebGL 2 unavailable; existing camp gallery visible",
+  "updated_preview": "UI verification blocked by two Emulation.setFocusEmulationEnabled timeouts after the browser inventory succeeded",
+  "rendered_new_frames": 0,
+  "hardware_controller_tested": false
+}

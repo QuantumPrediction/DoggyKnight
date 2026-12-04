@@ -1,0 +1,167 @@
+{
+  "probe_sha256": "2880704251399cff256f3c84029054a61110721721e8f66ed80f86aa3c2f497e",
+  "control_raw_sha256": "be2d51c59a9648e9654c3368f147c88f0c6e2d11c735672b77fdb479bce81f11",
+  "candidate_raw_sha256": "c99d2e0826c6e274add5eb9bd53dcb062cc8a1fa8fb66967ea01aed89ea0e0eb",
+  "matched_activity_count": 3,
+  "rows": [
+    {
+      "activity": "scroll",
+      "after_fresh_press": {
+        "closed": 1,
+        "finished": 1,
+        "opened": 2
+      },
+      "after_release": {
+        "closed": 1,
+        "finished": 1,
+        "opened": 1
+      },
+      "bank_after_reentry": {
+        "bonus": 0.0,
+        "satisfaction": 15,
+        "snacks": 11,
+        "vigor": 30
+      },
+      "bank_at_result": {
+        "bonus": 0.0,
+        "satisfaction": 15,
+        "snacks": 11,
+        "vigor": 30
+      },
+      "bank_on_menu": {
+        "bonus": 0.0,
+        "satisfaction": 15,
+        "snacks": 11,
+        "vigor": 30
+      },
+      "before_fresh_reentry": {
+        "closed": 1,
+        "finished": 1,
+        "opened": 1
+      },
+      "closed_on_down": false,
+      "during_echo": {
+        "closed": 0,
+        "finished": 1,
+        "opened": 1
+      },
+      "early_fresh_rejected": true,
+      "early_fresh_sec": 1.3833,
+      "focus_on_menu": "MinigameButton",
+      "fresh_command": "enter",
+      "fresh_return_works": true,
+      "grade": 0,
+      "held_from_play_seconds_left": 0.0333,
+      "late_release_sec": 1.4167,
+      "next_down_sec": 1.4333,
+      "previous_playing_touch_released_on_action_kept_open": true,
+      "score": 0
+    },
+    {
+      "activity": "wake",
+      "after_fresh_press": {
+        "closed": 1,
+        "finished": 1,
+        "opened": 2
+      },
+      "after_release": {
+        "closed": 1,
+        "finished": 1,
+        "opened": 1
+      },
+      "bank_after_reentry": {
+        "bonus": 0.0,
+        "satisfaction": 15,
+        "snacks": 11,
+        "vigor": 30
+      },
+      "bank_at_result": {
+        "bonus": 0.0,
+        "satisfaction": 15,
+        "snacks": 11,
+        "vigor": 30
+      },
+      "bank_on_menu": {
+        "bonus": 0.0,
+        "satisfaction": 15,
+        "snacks": 11,
+        "vigor": 30
+      },
+      "before_fresh_reentry": {
+        "closed": 1,
+        "finished": 1,
+        "opened": 1
+      },
+      "closed_on_down": false,
+      "during_echo": {
+        "closed": 0,
+        "finished": 1,
+        "opened": 1
+      },
+      "early_fresh_rejected": true,
+      "early_fresh_sec": 1.3833,
+      "focus_on_menu": "MinigameButton",
+      "fresh_command": "space",
+      "fresh_return_works": true,
+      "grade": 0,
+      "held_from_play_seconds_left": 0.0333,
+      "late_release_sec": 1.4167,
+      "next_down_sec": 1.4333,
+      "previous_playing_touch_released_on_action_kept_open": true,
+      "score": 0
+    },
+    {
+      "activity": "fish",
+      "after_fresh_press": {
+        "closed": 1,
+        "finished": 1,
+        "opened": 2
+      },
+      "after_release": {
+        "closed": 1,
+        "finished": 1,
+        "opened": 1
+      },
+      "bank_after_reentry": {
+        "bonus": 0.0,
+        "satisfaction": 15,
+        "snacks": 11,
+        "vigor": 30
+      },
+      "bank_at_result": {
+        "bonus": 0.0,
+        "satisfaction": 15,
+        "snacks": 11,
+        "vigor": 30
+      },
+      "bank_on_menu": {
+        "bonus": 0.0,
+        "satisfaction": 15,
+        "snacks": 11,
+        "vigor": 30
+      },
+      "before_fresh_reentry": {
+        "closed": 1,
+        "finished": 1,
+        "opened": 1
+      },
+      "closed_on_down": false,
+      "during_echo": {
+        "closed": 0,
+        "finished": 1,
+        "opened": 1
+      },
+      "early_fresh_rejected": true,
+      "early_fresh_sec": 1.3833,
+      "focus_on_menu": "MinigameButton",
+      "fresh_command": "pad_a",
+      "fresh_return_works": true,
+      "grade": 0,
+      "held_from_play_seconds_left": 0.0333,
+      "late_release_sec": 1.4167,
+      "next_down_sec": 1.4333,
+      "previous_playing_touch_released_on_action_kept_open": true,
+      "score": 29
+    }
+  ]
+}

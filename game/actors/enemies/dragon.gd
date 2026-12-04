@@ -361,7 +361,7 @@ func _breathe_hits() -> void:
 		var r := radius_of(victim)
 		if CombatMath.in_sector(global_position, _breath_dir, victim.global_position, breath_radius + r * 0.5, half, r + 2.0):
 			_breath_hit.append(victim)
-			victim.call(&"take_damage", damage)
+			CombatMath.deliver_damage(victim, damage, global_position)
 
 
 # --- 火球(紅龍) -------------------------------------------------------------------

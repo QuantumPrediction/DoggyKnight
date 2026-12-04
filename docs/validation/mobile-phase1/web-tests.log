@@ -1,0 +1,28 @@
+✔ the three switchable fittings show the matching before and after native captures (9.054111ms)
+✔ the tower alone loads its two verified takes and leaving stops playback (10.6341ms)
+✔ audition waits for input and switches one player, artwork and active score together (4.338623ms)
+✔ a late playback failure cannot replace the currently selected cue status (9.240237ms)
+✔ a combat sample replays from its onset, then yields the same player to the score (1.904086ms)
+✔ a startup fetch rejection reopens once, then offers manual retry on persistent failure (15.823117ms)
+✔ successful startup clears the retry and keeps the running game and its exit screen visible (6.298341ms)
+✔ offline, denied storage, missing graphics, diagnostics and non-network errors offer manual controls (13.163638ms)
+✔ an exit during startup cancels a scheduled reload and keeps its status (2.209205ms)
+✔ each camp game starts an isolated visit with a fixed activity argument (18.621581ms)
+✔ training opens its own visit and offers the matching illustrated fallback (1.482965ms)
+✔ the fixed camp visit returns to the ordinary adventure on a clean exit (4.097007ms)
+✔ the fixed journal opens read-only and offers all chapters without WebGL (2.430802ms)
+✔ wheat field practice opens a permitted class and the illustrated fallback (4.077419ms)
+✔ trial uses the isolated game scene and sends unsupported devices back to the trial gallery (3.961247ms)
+✔ nested hosting verifies both files and compiles the reassembled engine (37.538526ms)
+✔ a missing part reports its HTTP failure (9.811137ms)
+✔ a valid gzip stream with changed, same-length game bytes fails the fingerprint (8.406037ms)
+✔ the trial gallery selects only recorded frames and describes the correct wave outcome (9.689728ms)
+✔ each on-demand film and poster belongs to its matched native take (22.154176ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 245.883917

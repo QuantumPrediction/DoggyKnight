@@ -1,0 +1,16 @@
+[  1122.950] _XSERVTransSocketOpenCOTSServer: Unable to open socket for local
+[  1122.950] _XSERVTransOpen: transport open failed for local/c340a80d9f72:99
+[  1122.950] _XSERVTransMakeAllCOTSServerListeners: failed to open listener for local
+[  1122.950] _XSERVTransSocketOpenCOTSServer: Unable to open socket for unix
+[  1122.950] _XSERVTransOpen: transport open failed for unix/c340a80d9f72:99
+[  1122.950] _XSERVTransMakeAllCOTSServerListeners: failed to open listener for unix
+[  1122.950] (EE) 
+Fatal server error:
+[  1122.950] (EE) Cannot establish any listening sockets - Make sure an X server isn't already running(EE) 
+[  1122.950] (EE) 
+Please consult the The X.Org Foundation support 
+	 at http://wiki.x.org
+ for help. 
+[  1122.950] (EE) Please also check the log file at "/tmp/golden-xorg.log" for additional information.
+[  1122.950] (EE) 
+[  1122.950] (EE) Server terminated with error (1). Closing log file.

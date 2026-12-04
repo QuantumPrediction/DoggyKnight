@@ -9,6 +9,7 @@ const BAR_HEIGHT: float = 7.0
 var name_label: Label
 var bar: PixelBar
 var icon: TextureRect
+var spell_sign: MorganaSpellSign
 var phase: int = 1
 var boss_id: StringName = &"black_knight"
 
@@ -25,6 +26,9 @@ func _ready() -> void:
 	name_label = UiKit.label(tr("ENEMY_BLACK_KNIGHT"), &"LabelLight", HORIZONTAL_ALIGNMENT_LEFT)
 	name_label.name = "Name"
 	add_child(name_label)
+	spell_sign = MorganaSpellSign.new()
+	spell_sign.name = "SpellSign"
+	add_child(spell_sign)
 	bar = PixelBar.new()
 	bar.name = "Bar"
 	bar.fill_color = PaletteColors.VIOLET
@@ -41,6 +45,8 @@ func _ready() -> void:
 ## 再沒有才用黑騎士。
 func set_boss(enemy_id: StringName) -> void:
 	var code := String(enemy_id).to_upper()
+	if boss_id != enemy_id:
+		spell_sign.set_intent(&"")
 	boss_id = enemy_id
 	var text := tr("ENEMY_" + code)
 	if text == "ENEMY_" + code:
@@ -84,6 +90,8 @@ func is_shown() -> bool:
 func reset() -> void:
 	_shown = false
 	phase = 1
+	spell_sign.set_intent(&"")
+	spell_sign.suspend(false)
 	set_boss(&"black_knight")
 	bar.fill_color = PaletteColors.VIOLET
 	bar.fill_light = PaletteColors.LILAC
@@ -97,6 +105,7 @@ func layout(width: float) -> void:
 	icon.position = Vector2(0, 0)
 	name_label.size = name_label.get_minimum_size()
 	name_label.position = Vector2(11, -3)
+	spell_sign.position = Vector2(width - MorganaSpellSign.SIGN_SIZE.x, -4)
 	bar.position = Vector2(0, 10)
 	bar.size = Vector2(width, BAR_HEIGHT)
 

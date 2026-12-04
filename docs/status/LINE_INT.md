@@ -1,3 +1,383 @@
+# Integration checkpoint — ASGA adopted; whole-game merge VETO
+
+2026-12-04 (Hong Kong). The owner requested ASGA Governance Verdict review and
+repository integration. Merge authorization is explicit; the earlier draft-only
+restriction is superseded. The owner has now supplied `docs/ASGA_PLAYBOOK.md` and
+adopted it as the standing workflow. The complete four-role review returns VETO
+for the whole-game merge: missing rendered/device/browser-persistence evidence
+and unresolved exit-resource warnings. The definition is no longer a blocker;
+do not request the rules or merge authorization again.
+
+PR #53 now targets `claude/sleepy-hawking-8cvkvl` at `d9188279e0b4720dd35b7b7532f42a9dbb6f4b8e`.
+All 31 original PR heads form one ancestor chain; the 78-commit baseline merges
+to the exact candidate tree. Source fix `184099bc54c6da8693c9b0e3769cea3d261dc34c`
+preserves ownership and receipt evidence when provider input is malformed.
+Two red regressions were reproduced, and the focused suite now passes 59/59;
+web tests pass 21/21. The complete game suite passes **1,190/1,190**, and the
+release PCK verifies roster, commerce and all six chapters/36 rooms. The cold
+import recovered on its second pass; release/packed checks were clean. Existing
+shutdown resource warnings remain. [Review and evidence](../validation/governance-merge/README.md).
+
+[Scope](../requests/20261204-INT-governance-merge.md). Next: obtain the missing actual rendered/mobile/persistence
+evidence and attribute the exit-resource warnings, then repeat the ASGA decision
+on the exact candidate before a head-SHA-guarded merge. Native rendering, actual devices, real payments and Phase 3 remain open.
+Public v29 was not redeployed. Historical checkpoints below retain their original
+session limits and do not cancel the latest merge authorization.
+
+---
+
+# Integration checkpoint — mobile Phase 2
+
+2026-12-04 (Hong Kong). `codex/mobile-phase2` continues Phase 1 `29abb217f0f80c9613ee17276719a7e2b7e0bb4d` / draft #52 under the owner's continuation instruction. [Contract](../requests/20261204-INT-mobile-phase2.md) · [24 implemented changes and review gates](../validation/mobile-phase2/README.md).
+
+PurchaseService and the passive shop now use a persistent isolated mock, saved receipts and idempotent deliveries. Normal saves cannot accept mock purchases. Restore exists in Settings and Shop. The starter invitation needs first-clear eligibility and 60 completed gameplay seconds; fund awards use ten real rooms and survive repeated restore/relaunch. Schema is v13. No real payment or ad playback is active.
+
+[Draft #53](https://github.com/QuantumPrediction/DoggyKnight/pull/53) contains implementation `b65c957c7fb64d63ddcaf1eee08c00eb50b70d55` (tree `fe47465c76beb4109036f8762a4993925bf427cb`). Public **v29** deployed from Site source `c2e0765b857c1519d40fb860b5fa87872050b7c3`. [Independent shop test](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=shop).
+
+Final full regression **1,187/1,187** (900-second allowance), focused mobile **56/56**, web **21/21**, 112 shop layout states and packed commerce/campaign checks passed. Exact checks and publication receipts are maintained in `docs/validation/mobile-phase2`. The final public v29 file/hash and Wasm compilation check passed. Known shutdown resource warnings remain. The public v28 asset check was recovered and passed. Headless UI checks do not replace rendering: this browser lacks WebGL 2 and local Xorg could not open display sockets. Original art was inspected; composed UI, actual phones, browser reload persistence and real billing remain open.
+
+Stop before Phase 3, merge or native/store activation. Finish the Phase 2 review candidate, then obtain the phase review with those limits disclosed. Historical instructions below refer to their dated session and do not cancel this later continuation authorization.
+
+---
+
+# Integration checkpoint — mobile Phase 1
+
+[Draft #52](https://github.com/QuantumPrediction/DoggyKnight/pull/52) contains implementation `a7d203529169dfbf77f95673537c69ff45fd4d60` (tree `92ff01c656dfb55dc9817ed3dd53ce46545ab75f`). Public **v28** deployed successfully from Site source `969b1f82759879483cec4e12b61d9d19a325d6b5`. [Normal game](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [Isolated roster visit](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=roster) · [Release receipt](../validation/mobile-phase1/release.json). The final public-browser handoff could not complete because the execution/browser environment disconnected; the earlier local diagnostic is not a final public rendering check. Resume from the remote `codex/mobile-phase1` branch.
+
+2026-12-03 (Hong Kong). Branch `codex/mobile-phase1`, base plan `bd57d8fd9417e0f75ddac1a524a51551675b52e9`; stacked over #51. The owner approved implementation. [Scope, 24 upgrades, progression and outstanding gate](../validation/mobile-phase1/README.md). Final checks and release IDs are maintained in that directory. The final game implementation passes 1,160/1,160 tests, focused mobile tests 29/29 and web tests 20/20. The final PCK verifies the six-character visit and original campaign. Publication provenance is recorded in the release receipt. Preserve the WebGL 2 visual verification limitation and existing shutdown warnings.
+
+Do not advance to Phase 2, merge, activate payments or claim native/store readiness. Next: verify live rendered selector/combat, durable browser reload and actual phone controls, then obtain the Phase 1 review. Existing source/art/draft-PR publication authorization persists; do not request it again.
+
+---
+
+# 整合進度　訓練手記
+
+## 2026-12-03 · 手機商業化 Phase 1 提案，尚未實作
+
+擁有人新增六角色、選擇性廣告、IAP 及 Capacitor 四階段方向，並明確要求「先檢查並提出 Phase 1 確切改檔，再寫程式」。本輪已核對三職、六章、v11 存檔、角色／裝備耦合、續玩與平台空介面。[完整提案與 24 項待辦](../requests/20261203-INT-mobile-phase1-plan.md)。上輪 27 項不重算。
+
+計畫分支 `codex/mobile-phase1-plan` 接續已核對遠端的 #51 head `2aaf7ec00f712174d542e7f655f4b4b1358cad4e`。本輪只改提案及兩份交接文件；沒有遊戲程式、SDK、存檔格式或網站變更，也沒有新增遊戲驗證／畫面。公開版本仍是 v27。下一步請擁有人確認 Phase 1 的六角色／舊檔保留三職／每日共享一次試玩設計，之後實作並交付本階段驗證，再確認是否進 Phase 2。
+
+## 2026-12-03 · 營地手藝與軍械工坊
+
+[草稿 #51](https://github.com/QuantumPrediction/DoggyKnight/pull/51) 的 `codex/knight-craft-pass` 接續 #50 的 `b37be37cac62076b5ec634d8ab0c4e794babe0c2`。完成 27 項正式改動：三款活動道具、數字計時／星級目標／暫停、鍵盤與模擬手把操作、結算人物排位，以及工坊貨架、焦點、確認與扣款收據。[逐項清單](../validation/knight-craft-pass/README.md)
+
+完整回歸 **1,131/1,131**；網頁 **20/20**。新舊出貨檔 **30/30** 正式營地結果相同，另 **6/6** 出貨檔視窗輸入／安全區檢查。14 場景、六章 36 關重新載入。[證據](../validation/knight-craft-pass/checks.json)
+
+沒有新版原生截圖：X11 顯示 socket 建立失敗；瀏覽器缺 WebGL 2，稍後連線逾時。已檢視新原稿，遊戲合成畫面仍待實機；網頁明示原有截圖屬前版。退出資源警告保留。下一步在可渲染環境重播六組活動，補拍畫面並試用實體手把的工坊流程。Windows 包未更新。公開網站 v27 已部署，出貨來源 `bced546be7b78c28fdfdb4ead5cf98af365bb4b7`，已驗證程式提交 `b39f9a95fdffacd41b6612998e2386231c30ef1a`。[發佈紀錄](../validation/knight-craft-pass/release.json)。
+
+## Previous checkpoint
+
+## 本輪　戰鬥暫停、圖鑑、試煉與歸途
+
+2026-12-03 香港。[草稿 #50](https://github.com/QuantumPrediction/DoggyKnight/pull/50) 疊在 #49 的 `fe4fa1da1603e55fa3f637e5178fda3f21b927b1`。實作 `463d4a40acff79d135303ce49047f06e207a24f0`，tree `643156f8101ab108e214efe7d6317e59460ef991`。公開試玩 v25 來源 `f3e96a6c5cb034d98b6270f355bf28468f7fde6c`。28 項改動分布在暫停、敵招、出征、無盡、六章圖鑑和片尾。三項設定有六種手繪開關；可靜音學兩種敵招，按返回會回到暫停；難度列出本章星數、敵人和通關回報，取消選職後工坊保留原職業；結尾加入阿瓦隆歸途及可停讀的完整授權。[試玩三職無盡](https://doggy-knight-playtest.quantumprediction.chatgpt.site/trials/) · [28 項及對照實拍](../validation/knight-chronicle/README.md)
+
+兩個原生直向尺寸實測。無盡戰場最佳紀錄與磁碟相符由 38/58 升至 58/58，58 個波次的物理幀、12 份倒下戰報及 12 份存檔指紋與 v24 相同。72 頁圖鑑的首波肖像由 110/132 補齊至 132/132。六個暫停按鈕在每個尺寸各 24 個時點保持原位。三職短訪均保留既有第六章法師存檔。完整回歸 1,114/1,114，網頁 20/20，出貨網頁導覽 10/10；退出資源警告保留。[完整日誌與版本](../validation/knight-chronicle/checks.json)
+
+下一個獨立可量度的畫面是「叫醒騎士」三個背景頭像與結算分數卡。目標玩家 0 人，真機、實體手把、聆聽和獨立品質評核仍待驗。暫評 6–6.5/10。
+
+## 上輪　從麥田清點戰利品到回營
+
+2026-12-02 香港。[草稿 #49](https://github.com/QuantumPrediction/DoggyKnight/pull/49) 的 `codex/campaign-fieldbook` 接續草稿 #48 的 `01e4bce7909bcb1a639f472a93fd0e9a051856e8`。正式程式與資源提交 `809540c80eda43bc0a7b8e36d57841913a71b12b`，網站 v24 來源 `24553726f18a14aa52e59dcff9eeb14eef8a549f`。本輪 31 項包括勝利收據和實得掉落、技能等級和進化、事件活力、營地下一站、重試零食、選職焦點及序章逐頁。新增六枚 GPT Image 插畫與三職業共用的正式麥田試行。三次短訪前後既有法師存檔 779 bytes 逐位元組相同。[31 項清單與對照](../validation/campaign-fieldbook/README.md) · [選職試玩及五張原生實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/fieldbook/)
+
+Linux/X11 360×640 及 390×844 模擬瀏海。八次實際結算與基準的完整戰報、存檔全相同；24 次入營出發及六次活動返營正確；112 個事件效果與正式套用相同。十二組倒下與重試操作保持相同結果和錢包。完整回歸 1,107/1,107、網頁 19/19，另一次並行渲染下三個計時斷言失敗。長視窗需滑動一次才可看完戰報，原生退出仍有警告。[來源與兩輪日誌](../validation/campaign-fieldbook/checks.json)
+
+下一個介面工作包是暫停選單三組開關的圖示區分；文字已有開、關，三組仍各自共用同一圖格。真人 0 位，手機、Windows、實體手把、聆聽及外部評審仍待實驗，暫評 6–6.5/10。
+
+
+2026-12-01 香港。分支 `codex/illustrated-training-manual` 疊在[草稿 #47](https://github.com/QuantumPrediction/DoggyKnight/pull/47)。標題與正式營地共用五項能力插畫、等級刻度、差額和實際花費。結帳寫入中斷時保住原有零食，重試只升一次。
+
+四個入口／尺寸組合各十份測試存檔。方向與 Tab 的 128 個觀察均能留在手記內，20 組正常交易與 v22 一致。保留首版文字重合、舊版誤開圖鑑、拒寫後帳本不同及成功提示蓋字的案例。下一輪優先首章過關卡的零食所得，八次入帳都正確但卡片沒有列出。目標玩家 0 人，實機與外部評審待補。[試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=training) · [驗證紀錄](../validation/training-manual/README.md)
+
+公開 v23 的全套測試 1,082/1,082、網頁 18/18。Linux 兩個尺寸逐幀覆核，最終 260/260 幀的餘額與磁碟一致，徽章外無變動；50e612c 候選仍有梅林星光越界，已保存。離場資源警告仍在。[發佈與原生畫面指紋](../validation/training-manual/checks.json)
+
+## 上輪　營地小遊戲
+
+2026-12-01 香港。[草稿 #47](https://github.com/QuantumPrediction/DoggyKnight/pull/47) 接續[草稿 #46](https://github.com/QuantumPrediction/DoggyKnight/pull/46) 的 `69fba46119b2f3cbed07c9a0611af6f1957f0ded`。王室卷軸、叫醒騎士和跳跳魚各有專屬插畫，成績卡顯示實際獎勵或滿值提示。返回鍵於卡片淡入期間固定，離開時焦點回到原營地遊戲。三個短訪入口使用正式遊戲，獨立進度留在記憶體。[三款試玩和原生實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/camp/#pastimes)
+
+Linux 原生兩種尺寸合計 30 組得分、評級與入帳全數吻合，6 張遊玩畫面逐檔一致。成功返回由 6/30 提升至 30/30，超框由 16/30 降至 0。連看 606 幀，魚局堆魚、碗與角色在兩個尺寸均清出卡片；節拍場背景三位騎士頭部位置仍被成績卡遮住。全套 1,079/1,079、網頁 17/17，退出仍有資源警告。最終 v22 網站來源為 `d42cadb04fc8adf07159a12f9017b44355548798`。操作 v21 接魚時發現回營按鈕誤寫王室卷軸，修正翻譯鍵匯出後，六章十二處營地的入場及回營名稱由 6/12 提升至 12/12。公開網站完成引擎編譯和六章檔案校驗；缺少 WebGL 2 時可用備援按鈕打開三張 360×640 實拍。[對照、失敗候選與指紋](../validation/camp-keepsakes/README.md)
+
+按正式入口清點 14 個主要畫面及六章 36 關。下一輪優先永久訓練。營地可用鍵盤開窗，但五項升級和返回都不能取得焦點；從標題開訓練，按 Tab、Enter 可誤開後方的旅途圖鑑。既有價錢和加成可對帳。目標玩家 0 人；手機、手把、Windows、聆聽、長局與市場驗收待補，暫評 6–6.5/10。[跨畫面清點與四例訓練覆測](../validation/camp-keepsakes/surface-audit.md)
+
+## 上輪　塔頂施法提示
+
+2026-12-01 香港。`codex/morgana-spell-signs` 接續[草稿 #45](https://github.com/QuantumPrediction/DoggyKnight/pull/45) 的 `d40b71cc55f90d820859328180298cbfe047c2e1`。正式 3-6 摩根娜的「鏡像・一擊打散」「月光・避開扇面」跟隨實際決定的下一招，圖章和文字排在頭目名稱旁。逐階情況下兩者都較招式專屬地面圖形早 72 個物理幀。黑騎士仍有自己的轉階橫幅，摩根娜入場的共用提示仍可能短暫遮住角色。[觀看兩段正式實錄](https://doggy-knight-playtest.quantumprediction.chatgpt.site/chapters/?chapter=3&room=6#spells)
+
+兩種尺寸、八組實戰配對共 2,910 幀，出貨資料的座標、招式、預警與傷害一致。保留最初中文字框超高、選牌介面誤留在戰場前的失敗樣本，已修正並重錄。全套遊戲 1,076/1,076、專項 4/4、網頁 16/16，離場資源警告仍在。下輪先改三種營地小遊戲無法用鍵盤或模擬手把離開結算，以及返回後失焦。目標玩家 0 人；實體手機、手把、Windows、聆聽、長局和市場待測，暫評 6–6.5/10。[對照、指紋及重跑方式](../validation/morgana-spells/README.md)
+
+[草稿 #46](https://github.com/QuantumPrediction/DoggyKnight/pull/46) 的實作提交為 `338b8611424e20bf7994333195962a5a5eaed0bd`，tree `b306537c01bc7ac6426cfc684037d864d38079b1`。公開試玩 v20 的網站來源為 `1f018dc79303d61b5884188f2acb131a7bdfb2b3`。兩段 360×640 實錄均在正式網站播放，引擎編譯與六章資料校驗通過。此 Chromium 缺少 WebGL 2，替代按鈕已實際開到第一關圖鑑。
+
+## 上輪　六章旅途圖鑑
+
+2026-12-01 香港。從[草稿 #44](https://github.com/QuantumPrediction/DoggyKnight/pull/44) 的 `5bfc23adcd7de1d8e23b8bd124c62e4de2eca786` 接續。六章三十六關共用正式章名、關名和一般首波名冊。六枚原創章徽、六個可點地景縮圖及整幅直向插畫已接到玩家可開啟的圖鑑。瀏覽鎖定章保留出征及存檔狀態，按系統返回會先收起圖鑑。
+
+完整 Godot 1,072/1,072、網頁 15/15。用四種存檔、兩個尺寸比對 288 次翻關、48 個出征選擇、8 次正式進場；控制的 8 次返回均誤開退出確認，出貨檔 8 次均正確。獨立入口另測空白與既有存檔。下輪先比較 3-6 摩根娜分身和旋轉月光的轉階提示。尚無目標玩家，手機、手把、Windows、聆聽、長局及市場待測，暫評 6–6.5/10。[實拍、配對紀錄與未解問題](../validation/chapter-journal/README.md)
+
+公開試玩 v19 的網站來源為 `a01d41259eb2e19196a428c319afb99ffd9c9323`。正式網站逐頁操作六章 36 關，每頁圖片均完成解碼，公開引擎與資料校驗通過。這台 Chromium 回報缺 WebGL 2，實際按下替代按鈕即可翻到第一關。GitHub 自動審批拒絕公開不可檢視的壓縮原始紀錄，倉庫保留明文比對、失敗樣本及指紋。[從雙龍之巢翻圖鑑](https://doggy-knight-playtest.quantumprediction.chatgpt.site/chapters/?chapter=5&room=6)
+
+## 上輪　營火同伴
+
+2026-12-01 香港。從[草稿 #43](https://github.com/QuantumPrediction/DoggyKnight/pull/43) 的 `88bc2b8a75dc13d3be4d4138b2be17917cf31a62` 接續。六章十二個營地的「同伴」已接到場景內的人物。名冊有七位的原創肖像，崔斯坦彈琴，摩根娜施法；台詞及冷卻沿用場內人物。第四章的獨立短訪可直接玩，離開後可以開始一般冒險。[營地短訪](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=camp) · [遊戲實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/camp/)
+
+首個準備發佈的 PCK 漏掉三位訪客共十一句台詞。改用具名翻譯鍵陣列後，最終匯出檔核對全部十一句，手動操作也能連續讀到崔斯坦兩句不同回應。兩個直向尺寸共 24 對營地，控制及出貨檔的 78 次人物與台詞、動作均相同。完整 Godot 1,070/1,070、營地 64/64、網頁 14/14。中間版一次 SIGSEGV 及離場警告已留存，全解析度 GPT Image 原稿的 GitHub 上傳被拒，原稿留在本地。[驗證、未通過的候選與原始堆疊](../validation/camp-company/README.md)
+
+下一輪先處理章名。全解鎖後選第一至五章，標題副標仍寫第六章，圖鑑 36 頁中有 24 頁章名與主線不一致。另保留三種小遊戲結算的按鍵及滿狀態獎勵文字。目標玩家 0 人，實體手機、手把、Windows、聆聽、長局及市場證據仍缺，整體暫評 6–6.5/10。[逐頁核對](../validation/camp-company/chapter-audit.json)
+
+[草稿 #44](https://github.com/QuantumPrediction/DoggyKnight/pull/44) 的受測提交為 `9281c09111da5f41acf398286ee82211656fe4cb`，tree `c1d1a43a1e730799a0015e6bf4218246119640f9`。公開試玩 v18 的網站來源為 `273e6a9ec7522b2422108721b5fce024ac8dfea1`。營地頁四張 360×640 圖片均已解碼，公開引擎編譯及六章資料校驗通過；此 Chromium 缺 WebGL 2，已實際點按「看營地實拍」回到相簿。
+
+## 上輪　無盡試煉戰績
+
+2026-12-01 香港。`codex/endless-trial-record` 以[草稿 #42](https://github.com/QuantumPrediction/DoggyKnight/pull/42) 的 `507518dbe882a26c7ca6af5123e5b2d363226c81` 為起點。試煉倒下時，金毛徽章旁顯示本輪已清波數、個人最佳及距離。先前最佳 41 波時，本局 43 波即顯示突破 2 波；復活再清一波顯示突破 3 波。[試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [戰績實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/trials/) · [測試條件](../validation/endless-record/README.md)
+
+下輪優先接通六章十二個營地的「同伴」入口，依在場角色提供已有互動。之後處理三種小遊戲結算無法用 Enter／模擬手把 A 離開的問題，需驗證觸控、鍵盤和真正手把。真人、實體手機、獨立複核及市場證據仍待補，暫評 6–6.5/10。[額外介面覆測](../validation/endless-record/surfaces.md)
+
+九個狀態、兩個尺寸共 18 對原生畫面，兩個故事控制逐像素相同。完整 Godot 1,067/1,067、無盡流程 8/8、結算 22/22、網頁 13/13。保留兩次失敗候選及離場警告。[建置及實拍指紋](../validation/endless-record/checks.json)
+
+[草稿 #43](https://github.com/QuantumPrediction/DoggyKnight/pull/43) 的公開實作為 `e2c8b5c418d9986e69e23d854f30f73ea00ae8fa`，完整 tree `969da9a6e7cee77686c9946c14305044e6b4982e`。試玩 v17 的網站來源為 `feff3fb4cd68c5fe52f7cc51ffd3c682ec5ae602`。公開戰績頁五張 360×640 圖片均已解碼，引擎編譯及六章檔案校驗通過。本次 Chromium 缺少 WebGL 2，遊戲畫面取自 Linux 原生實跑。
+
+## 上輪　軍械工坊雙人試穿
+
+從[草稿 #41](https://github.com/QuantumPrediction/DoggyKnight/pull/41) 的 `91095ce46c1471708d05c50d061ae2bf71da1765` 接續。工坊左邊穿身上裝備、右邊試穿買入／持有／下一鍛／滿鍛等級。數值及特效跟隨實際試穿版本。首輪 360×640 的三職已持有史詩狀態都有裁切，已改用短橫額及並排操作。兩個尺寸共 60 對原生畫面、78 個雙人展示均完整；指定等級數值錯置由 46 次降至 0 次。預覽滿鍛後買入只得 Lv.1。[網頁試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [三職實拍](https://doggy-knight-playtest.quantumprediction.chatgpt.site/armory/) · [紀錄及重跑](../validation/fitting-room/README.md)
+
+[草稿 #42](https://github.com/QuantumPrediction/DoggyKnight/pull/42) 的實作提交 `3954870f8103a083d454ee0f02b5bfde9f3bb0c7`，完整 tree `df02cc2a29a9bb602085576b6de2c3cbbb98b03b`。公開試玩 v16 網站來源 `7c6fc590993fa2d3a137f34d21383b4c403cb23d`。公開 Chromium 實點三職新舊版本，六張照片均解碼；引擎編譯及六章檔案指紋通過。該環境缺少 WebGL 2。
+
+全套遊戲 1,063/1,063、裝備專項 57/57、網頁 12/12。封包另核對六章 36 關與 24 層音樂。遊戲全套離場仍報資源及 RID 警告。[建置指紋](../validation/fitting-room/checks.json)
+
+下輪先將無盡模式已有的本輪波數、最佳成績及破紀錄狀態接到倒下頁。之後依序處理營地同伴按鈕與選章地標。真人試玩、Windows／手機／手把及聆聽驗收仍待進行，暫評 6–6.5/10。[十四個正式場景及動態介面盤點](../validation/fitting-room/surfaces.md)
+
+## 上輪　三職必殺技
+
+2026-11-30 香港。以[草稿 #40](https://github.com/QuantumPrediction/DoggyKnight/pull/40) 的 `085e6ba4cce580be125ef2688136fce91559d957` 為對照，完成騎士金弧、法師落星、弓手五箭的正式演出。就緒按鈕各有職業紋章，完整招式名在戰場上方展開，連擊出現時仍留在原位。[網頁試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [三職原速實錄](https://doggy-knight-playtest.quantumprediction.chatgpt.site/ultimates/)
+
+三職 276 幀戰鬥軌跡、經驗珠散落與收取均與對照吻合。舊版角色附近在出招一幀測得的箭線像素皆為 0，現為 74／62／52。原速影片共 21 個比對時點逐像素一致。全套 1,062/1,062，網頁 11/11。保留首版 71／64 幀經驗珠差異、弓手初次 X11 警告與全套退出時的資源訊息。[逐幀與失敗記錄](../validation/ultimate-art/README.md) · [畫面巡查](../validation/ultimate-art/surfaces.md)
+
+[草稿 #41](https://github.com/QuantumPrediction/DoggyKnight/pull/41) 的公開實作為 `d1b3a7c32f737523e0299a5b3b4a93d5f3fa897a`，受測 tree `5826722361dd504a045b31c2cc0fc600fa976874`。公開 v15 的網站來源為 `3d847aa875c0c552028c8355259802ef5fb082af`。三段影片都在公開頁播至 2.05 秒結尾。引擎編譯和六章封包驗證均通過；本次雲端 Chromium 缺少 WebGL 2，戰鬥畫面由 Linux 原生遊戲核對。[發佈檢查](../validation/ultimate-art/checks.json)
+
+下輪可比較工坊「身上」與「試穿」的武器輪廓；手機需另錄未經提示首次施放、第一個看漏的警示及幀時間。目標玩家 0，暫評 6–6.5/10。
+
+## 上輪　首章兩種敵方起手聲
+
+2026-11-30 香港。`codex/committed-attack-audio` 接續[草稿 #39](https://github.com/QuantumPrediction/DoggyKnight/pull/39) 的 `efc3d34896c022e86fe027367204874c75aa269e`。貼近角色的揮棒起手和箭線鎖定，各有一種原創短音。可在暫停選單點選動作重聽。首章 seed19 兩路共 15,989 個觀測幀與原版吻合，新錄得 201 次近戰、33 次弓兵聲音啟播。神射通過 1-4，後續到模擬時限。遊騎保留三次倒下。[網頁試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [聲音及動作](https://doggy-knight-playtest.quantumprediction.chatgpt.site/music/#combat) · [逐招、混音與畫面](../validation/attack-sounds/README.md)
+
+[草稿 #40](https://github.com/QuantumPrediction/DoggyKnight/pull/40) 的受測提交為 `01bcce97ede95810df82a5e746a6cfb0686d2b9c`，tree `bc8dc736c6ddb3283c7630cb650fec586050e335`。公開試玩 v14 的網站來源為 `616ee9fdba9ab34b7cfc2676695dd6d1dfff677a`。遊戲 1,059/1,059、網頁 10/10。Chromium 在公開頁將兩個短音播至結尾，亦通過引擎編譯與六章資料核對。此瀏覽器缺少 WebGL 2；暫停選單以 Linux 原生畫面及指標操作驗證。[測試、首輪失敗及公開結果](../validation/attack-sounds/checks.json)
+
+下輪在手機喇叭及耳機做首輪無提示觀察，記首次聽漏或混淆的音、反應和裝置。一秒七聲的遊騎 t11206–11265 留作之後重聽。配樂最密處的首 50 毫秒，木棒與弓聲都可能低於配樂。目標玩家與實際聆聽評審 0，暫評 6–6.5/10。
+
+## 上輪　六章配樂與升級卡
+
+2026-11-30 香港。`codex/chapter-scores-and-upgrade-cards` 接續 [#38](https://github.com/QuantumPrediction/DoggyKnight/pull/38) 的 `04da56b0eed2b94a520d2576162c96c0aa25af85`。六章各有一首探索曲、一首頭目曲，各配同長戰況聲部。十二首共約 13 分 55 秒，試聽頁可直接播放整首。舊音訊原樣對照，主奏與戰況層落後 56–92 毫秒的起播從 3/48 次降至 0/48 次，新配樂 12 次起播亦未錄得逾 2 毫秒偏移。24 條 Ogg 重建後逐檔相同，Web 封裝內音訊封包逐一吻合。[六章試聽](https://doggy-knight-playtest.quantumprediction.chatgpt.site/music/) · [曲目、驗證與原始失敗](../validation/chapter-score/README.md)
+
+[草稿 #39](https://github.com/QuantumPrediction/DoggyKnight/pull/39) 已公開。受測程式提交 `c0b118b50b2b1522f4a091f250f43e38fe8a4613`，tree `9ab1e89db779d624656201c76d6045011a080011`。公開試玩 v13 的網站來源為 `b481dfba644359e1112c7e02706373463c0f7863`。遊戲回歸 1,048/1,048，網頁測試 9/9。Chromium 逐首點播，十二首都推進至少八秒，公開引擎及六章資料檢查亦通過。首次逾時及翻譯鍵修正前的失敗已留存。[網頁檔案與逐曲驗證](../validation/chapter-score/web-validation.json)
+
+法師「握手」依實際命中數顯示 4、3、2 下及雙倍傷害。梅林額外一級及上限同樣反映在卡面。彗星印的兩項連攜各自一行，八項升級卡專測通過。[360×640 畫面](../validation/chapter-score/mage-upgrade-cards.png)
+
+下一輪請在手機喇叭及耳機記錄高戰況配樂下，玩家第一次聽漏哪個敵方警示、所在章節及時間。目標玩家和聆聽評審仍 0，暫評 6–6.5/10。
+
+## 上輪　首章實玩與復活護陣
+
+
+2026-11-30 香港。分支 `codex/revive-combat-controls` 接續[草稿 #37](https://github.com/QuantumPrediction/DoggyKnight/pull/37) 的 `1b00f40f88bfe50b9eba548f03b9a885cf467563`。用空存檔選普通法師、連咒和借盾，在 Linux 360×640 以鍵盤和指標玩到第一章完。六關結算依次為 0:44、0:52、1:02、1:06、1:11、0:38，共 13/18 星。1-4 和 1-5 各倒下一次，各花 39 和 47 個遊戲零食復活。1-4 戰報實際列出風刃連雷 7 次、落星引雷 4 次、風刃落星 1 次。[逐關成績、原圖指紋與來源](../validation/chapter-one-hands-on/checks.json) · [交叉火線](../validation/chapter-one-hands-on/frames/mage-encirclement-crossfire.png) · [連攜戰報](../validation/chapter-one-hands-on/frames/04-encirclement-result.png)
+
+**本輪修正。** 在這兩關，復活後護陣觸控鈕和戰術提示消失，1-4 用 Q 仍能發動。兩個控制項在收到失敗事件後一直沿用「已結束」狀態。現在由正式流程確認復活後才重新取得角色與盾犬狀態。兩項新增回歸在原版失敗，候選專項 8/8、全套 1,046/1,046。神射重測從既有 seed19 存檔出發，1-4 通過且沒有倒下；在 1-5 倒下後花 47 零食，用指標點原位置 (225, 548)，盾犬回應，並顯示「受保護 2.7s」。測試也覆蓋同一觸控矩形、無同伴的關卡，以及勝利後繼續隱藏。保留退出資源警告。[舊版兩項失敗](../validation/chapter-one-hands-on/baseline-guard.txt) · [候選專項](../validation/chapter-one-hands-on/candidate-guard.txt) · [法師復活](../validation/chapter-one-hands-on/frames/mage-ravens-revived.png) · [神射復活](../validation/chapter-one-hands-on/frames/archer-ravens-revived.png) · [點盾後](../validation/chapter-one-hands-on/frames/archer-ravens-click-guard.png)
+
+**待改進的玩家體驗**
+
+- 選牌。「握手」Lv2、Lv3 都寫「每第 4 下攻擊雙倍傷害」。正式規則按打中次數算，一至三級分別每 4、3、2 下觸發。彗星印已有兩個搭配時，最後一個「星」溢出卡邊。下一輪先讓每張牌寫清本次升級的差額，再用兩個搭配、三級把戲、同一畫幅驗收。[二級](../validation/chapter-one-hands-on/frames/handshake-rank-2.png) · [三級與溢字](../validation/chapter-one-hands-on/frames/handshake-rank-3-and-comet.png)
+- 工坊。在營地花 100 金幣買林地皮甲並裝備。買前比較 Lv1 和 Lv5 的法師，人物變化集中在肩胸的 40×40 像素範圍，兩次下方都寫「活力 75 → 80」。外觀確實換級，購買比較沿用當前入手等級。下一輪可分清「買入 Lv1」和「鍛至 Lv5」，並把滿級輪廓帶進戰鬥。用相同姿勢、相同鏡頭及移動中盲辨驗收。[Lv1](../validation/chapter-one-hands-on/frames/jacket-rank-1.png) · [Lv5](../validation/chapter-one-hands-on/frames/jacket-rank-5.png)
+- 演出與遭遇。法師「星落術」沿用劍形按鈕，切入橫幅把名稱斷成兩行。第一版可用落星或杖首圖示，完整排出術名，重複施放時觀察敵方預警可見性。1-4 的交叉箭線已會迫使人移動；首兩關的開放場地較相近，可以先試一個麥田缺口配合烏鴉進場，觀察玩家是否改走另一條路。[必殺橫幅](../validation/chapter-one-hands-on/frames/mage-starfall-banner.png) · [黑騎士預警](../validation/chapter-one-hands-on/frames/mage-boss-guard.png)
+- 開場與重試。略過序章後，1-1 拔劍對話另有一次略過。可先讓玩家走近劍、停步打出第一發，再續看繪本。黑騎士倒下只剩空盔甲的揭曉值得保留。戰報顯示受傷星的上限，已有的 `damage_taken` 可用來解釋差幾點。原始遊玩日誌在兩次復活後通關均記 −1 秒；本輪用六張結算原圖核對，後續分析復活時長前應單獨處理日誌。[原始日誌](../validation/chapter-one-hands-on/mage-playlog.jsonl) · [結局揭曉](../validation/chapter-one-hands-on/frames/mage-boss-story.png)
+
+公開 v11 的引擎及遊戲檔案檢查成功，本輪雲端 Chromium 缺 WebGL 2。上述操作為維護者代理實玩。神射重測和法師流程的職業與輸入不同。目標玩家 0，實體手機、聆聽、留存及獨立評審待驗，維持暫評 6–6.5/10。既有 6–8 人無提示方案仍可接續。
+
+## 前輪　實戰連攜印記與過關戰報
+
+[草稿 #37](https://github.com/QuantumPrediction/DoggyKnight/pull/37) 疊在 #36。公開實作 `7e097c6094aef82c36988ccdb8617d471f4153e9` 與本地受測提交 `06b5d50a65e624444671720dd657fb009469ee0c` 共用 tree `e1a83193f8d30d5ce236eca296d4690c5659afd7`。同一公開試玩網址已更新至 v11，公開頁面重新載入驗證通過。
+
+2026-11-27 香港。分支 `codex/technique-field-guide` 接續草稿 #36 的 `bc73d06d965cadd49f552ec6f53c50cc1a271629`。追加攻擊實際扣血才顯示對應印記及計入本關戰報。首章 1-4 同一幀的戰報顯示風刃連雷 5 次、落星引雷 7 次、風刃落星 2 次。戰技卡在戰報上有了與升級時相同的插畫，星章恢復正方形。
+
+戰技與結算 14/14，全套 1,044/1,044。兩路各通六章 36 關，法師 152 次連攜、弓手 48 次；兩個完成存檔與 #36 的雜湊一致。已保存普通一擊、三種追加效果及結算的五組真實 Linux 前後畫面，首次拉長的星章與執行失敗也已記錄。雲端 Chromium 可驗證網頁引擎與資料；該環境缺少 WebGL 2。下一步觀察無提示玩家在近身閃光中首次看懂哪一種連攜，以及是否據此選下一張牌。目標玩家仍 0，實體手機、聆聽、留存與外部評核待驗，暫評 6–6.5/10。[戰報、逐幀及限制](../validation/technique-confirmation/README.md)
+
+## 上輪　選角、穿戴與攻擊連攜
+
+[草稿 #36](https://github.com/QuantumPrediction/DoggyKnight/pull/36)。正式實作 `ef073bec982e5f064994ac6c0ee170ea9cbba0a7`、本地受測提交 `3b31f548ca8b811212cc22820e8da7f88ba7e041` 共用 tree `fa91807a082da3812be811ec70190633812a9715`。
+
+2026-11-27 香港。以 #35 的 `b5887097e9e193e8198a814d739ff5a3a8fc2b68` 開出 `codex/illustrated-armory-combinations`。首章兩個額外敵波已標明為敵人；三職各有打法插畫。商店可預覽自身、試穿與最高級外觀，戰場根據真正穿戴的武器與護甲獨立作畫。Lv4 與 Lv8 另添本章佩章。擁有人已確認移除標題「製作名單」，六章終幕及片尾保留。
+
+三種戰技三級可疊，三對有不同實際命中行為。全套 1,039/1,039、裝備 56/56、戰技 9/9、選角 10/10 通過。法師與弓箭手空存檔各通 36 關、零倒下，重啟完成存檔相符。已保存 108 張穿戴畫面的指紋、實際截圖和初版失敗；兩店首屏均能點三件商品。公開網頁試玩 v10 已上線。雲端瀏覽器通過引擎與遊戲資料檢查，缺少 WebGL 2；真正戰鬥取自 Linux 原生。下一項驗收是由目標玩家在手機小畫面辨認穿戴及主動選出第一組連攜，記錄首次看不清的時點。真人仍零、暫評 6–6.5/10。[畫面與重跑](../validation/illustrated-armory/README.md) · [公開試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/)
+
+## 先前的六章冒險
+
+
+[草稿 #35](https://github.com/QuantumPrediction/DoggyKnight/pull/35) · 網頁 v9 已公開上線。公開實作 `ed50d7dff44b9a414d3e88c0abe03e3d7f4919c8` 與本地受測提交共用 tree `f8a0c2b883a8eea7539913803c3933759e133498`。
+
+2026-11-27（香港）。從 #34 的 `de04fd387e36f946f28f0f1f6bc6bc6e60710564` 分出 `codex/six-episode-campaign`。六章原有 36 關的開場、營地、頭目和收尾已連成完整旅程。玩家可在章末出發或休息，下次開啟接在已領獎的位置。6-6 之後可看湖畔圓桌繪本和名單。第四至六章補上船上、火山口和影營的在地抉擇。
+
+法師 seed 7、弓手 seed 19 各從空存檔完成 36 關、12 營地、7 名頭目並重啟讀檔，兩路皆零倒下。#34 在相同直向條件分別卡在 4-6、2-6，新版 72 個前進操作及 12 個章末次要操作整塊均可點。首輪 1,014 項有四個舊預期／資料匯入不符，最終 1,014/1,014，0 broken。Web 資料及正式 PCK 已核對，Linux 原生另存 11 個 360×640 真實畫面。[直接試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [證據、失敗樣本與重跑](../validation/six-episode-campaign/README.md)
+
+下一輪觀察真正玩家會否自然找到跨章和回來繼續的操作，並在支援 WebGL 2 的實際手機上記錄長局幀時間與首次看不清的時點。目標玩家仍 0 人，暫評 6–6.5/10。原生退出警告和歷史崩潰仍待獨立追蹤。
+
+## 上輪　首關借盾試箭
+
+[草稿 #34](https://github.com/QuantumPrediction/DoggyKnight/pull/34) 疊在 #33。公開實作 `217083ae126e9e401f69535a41e77910a801c4e0` 與本地驗證快照 `25bffa55e6338078e85908fd09acba40534ebf7f` 具有同一完整 tree `820d2df679c3d2029242f7f5d9da00ce571aa97e`。
+
+以 #33 `53b07837d21c4cd7f0178992f73779092e49389c` 為控制。1-1 第一波後可在原有的路線卡勾選「借盾試箭」，第二波便有盾犬之影助戰。兩名稻草人護前排，一名既有弓手在後排，一換一、總數照舊，弓手的基礎經驗多 1。玩家可選任一職業路線、提早清敵或不使用盾。1-2 沒有盾影，1-3 照原故事會合。另加 GPT Image 的爪印小盾牌，點選、鍵盤焦點和瀏海版面均有對照。[美術來源](../validation/first-shield/art.json)
+
+- 全新普通存檔的三職兩種子，原回應政策由 1-3 的 131.62–148.52 秒縮至 1-1 的 29.87–34.27 秒首次普通反擊命中，6/6。五場先擋箭，一場先實際減傷。不按盾的六場無反擊。前兩個出場次序在同一政策只錄得 2/6、3/6，均保留。[逐場紀錄、時鐘與成對畫面](../validation/first-shield/README.md)
+- 第二條職業路線另測 seed 31，三職一般與援軍六場都在 1-1 命中反擊、完成 1-3。略過挑戰的 24 組、54 次歷史結算遊戲欄位相符，兩個三倒戰報保留。完整回歸 1,009/1,009，網頁測試 7/7。[另一條路線](../validation/first-shield/other-routes.tsv) · [回歸與發布指紋](../validation/first-shield/release-checks.json)
+- 原生測量曾有兩次 SIGSEGV，中斷當次無完整戰報。原始位移、引擎 SHA-256、缺少 GNU build ID 及串行重跑另存，根因待查。最終弓手攔箭幀同時有必殺橫幅跨過場中央。下次無提示觀察先記玩家是否注意到借盾、如何描述第一次格擋、能否趁蓄力再命中。[原生堆疊](../validation/first-shield/engine/README.md) · [攔箭原圖](../validation/first-shield/frames/03-block-arrow.png)
+
+網頁試玩第 8 版已在原網址更新。公開檔案檢查成功編譯引擎、核對六章資料。戰鬥實證來自 360×640 Linux 原生畫面；本輪雲端瀏覽器缺 WebGL 2。真人目標玩家 0，手機、Windows、手把、聆聽與留存未驗；暫評維持 6–6.5/10。[開啟試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/)
+
+## 前輪　首戰輕推走位與停步出招
+
+[草稿 #33](https://github.com/QuantumPrediction/DoggyKnight/pull/33) 疊在 #32 的 `5ac568a2f118deb07730f50fd68a0c2fd7a1f3a9`。公開實作 `2a30dba1952b3dbf798e05ab0f8df18adabdf223` 和本地 `f101cd5e38829b495ebdb5deb10a72057195dc3a` 共用 tree `2db511a28953e33e8e39d417d38793cb49ef8169`。浮動搖桿現在可用力幅調整步速，四秒內還未出手的首關提示安靜淡出。暫停會凍結教學。保留原有滿幅速度、已學翻滾的 18 個保護幀與護陣按鈕。輕推翻滾的移動距離較短。
+
+同機舊版 1,001/1,001，定稿 1,004/1,004，網頁 7/7。三職同一手勢在射程邊緣停步再擊由 0/3 變成 3/3。每版各兩次、3,291 幀可重現，鎖定的 1,665 幀全欄一致。全速一般 31/43、援軍 7/19 的 24 組共 54 份逐次戰報玩法欄位符合 #32。保留兩個謹慎弓手三倒及離場警告。首次回歸的護陣測試仍要求九單位拖距全速而失敗，已改測實際半速，持續核對警示熱區、原拖動與按鈕位置。[逐次結果、逐幀指紋與操作取捨](../validation/touch-precision/README.md)
+
+公開試玩第 7 版的網站來源為 `c3913b71e6db3174372d2ff9dd3e6caeeccaec5b`，全站檔案共 65,876,003 bytes。公開 HTTPS 已編譯引擎並核對六章資料。兩份壓縮逐幀檔的公開建立被自動審批拒絕，理由是無法檢查二進位內容。完整逐幀檔留在本地，草稿提供可閱讀的每次結果、指紋和重現方式。[公開試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/)
+
+下一輪量新檔至首次自然護陣機會。11 個完成兩關的一般 bot 光戰鬥中位已用 104.85 秒，另 1 個三倒。實際操作 Linux 360×640 的弓手可以在完全未走位時先造成傷害。停步提示亦蓋到部分戰術面板，要記錄玩家第一個看不清的時點。目標玩家 0 人，手機效能、留存、銷售、獨立複核均未驗證，維持 6–6.5/10。[24 項品質與競品差距](../QUALITY_9_ROADMAP_ZH.md)
+
+## 前輪　黃金騎士的轉身與收步
+
+[草稿 #32](https://github.com/QuantumPrediction/DoggyKnight/pull/32) 疊在 #31。公開實作 `19f2f7ba6441cb273e88fba38311335393e5f517` 與本地受測提交 `dddfb1a329152253d948a227862d9f4665f1a8d6` 共用 tree `a4a564f494ee133366704d774aeee9110c12f420`。公開試玩第 6 版網站來源為 `36a0a0c6076273f045d76c1e9727a9772077c85d`，共 65,877,538 bytes。兩個全新 Chromium 設定均在首次取檔失敗後自動恢復到標題。七項網頁測試通過。公開 HTTPS 完成六章檔案核對與引擎編譯，該雲端瀏覽器缺 WebGL 2；具備軟體 WebGL 2 的 Linux Chromium 以本地同版進行戰鬥，連向公開站則遇憑證信任錯誤。[發布證據](../validation/natural-motion/release-checks.json)
+
+《黃金騎士》（The Golden Knight）沿用原公開試玩網址。工作分支 `codex/golden-knight-movement` 接續 #31 的 `9b7ed6c449087ae8a89daea997fcecde707b085e`。Linux 以 #31 的舊存檔點「繼續冒險」，可帶原弓手與援軍選項回到 1-1，三項設定與進度指紋相同。[試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [雙語封面與續玩](../validation/natural-motion/identity/README.md)
+
+- 三職業新繪十二幅正、背面落腳與站姿。反向時逆著行進方向繪畫的 18 幀降至 0。每職業頂牆 54 幀，跑姿切換 17→0 次。半速和全速走同一段距離，姿勢切換原為 15、7 次，現在均為 7 次。[動圖與逐幀對照](../validation/natural-motion/README.md)
+- 1,656 筆物理幀逐位元組相同。131 幀攻擊畫格、54 幀翻滾的畫格與變形核對相同。已保留翻滾傾斜誤差、生成點在界外產生錯向、封面英文溢出及原生取景截頂的初稿。完整回歸由基準 995/995 至候選 1,001/1,001，兩版退出均列出 27 個物件、21 個資源及 RID 警告。歷史原生崩潰維持獨立追蹤。
+- 首章 24 組、54 次戰鬥結算的遊戲欄位與原檔一致。一般模式謹慎弓手 seed43、援軍模式謹慎弓手 seed7 仍各三倒。各次執行的退出警告照錄。[一般模式](../validation/natural-motion/combat/normal-31-43.json) · [援軍模式](../validation/natural-motion/combat/reinforced-7-19.json)
+- 下一輪先觀察初玩者在第一波的第一次停步和反向，再記下敵方起手或同伴格擋首次看不清的時點；手機量首次載入及首個多人同場波次幀時間。現行觸控輕推半徑一半與推滿均為全速，下輪優先觀察玩家能否微調後停步出手。實際目標玩家仍 0 人，手機、Windows、手把、聆聽、長局及留存待驗。暫評 6–6.5/10。[既有無提示入口](../validation/scene-lifetime/archer-trial.md)
+
+## 前輪　首章動作、字樣與援軍
+
+[草稿 #31](https://github.com/QuantumPrediction/DoggyKnight/pull/31) 的公開實作是 `47800ef8dea959dda41715269ec86e72a9372a60`。
+
+2026-11-24 香港。分支 `codex/first-chapter-playfeel` 疊在 #30 的 `d2e9b2b3443cbe1ff1ca3d45f597fe3cdcd5ff98`。本地實作 `89bb901629acbe2ad8c66d13a5fd673652a62268`，受測 tree `ab2cd9ad601ef96a0aac7964820a3cb81ff13af6`。[直接試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [實拍與動圖](../validation/playfeel/README.md)
+
+- 三職業共 48 幅 GPT Image 跑姿。原速度下側跑四格增至八格，向上、向下各有四個朝向正確的姿勢。480 筆側跑及攻擊事件、540 個縱向走位物理幀前後一致。
+- 關卡與選角換上較重的題字，傷害使用原創數字、暴擊標記與必殺星芒。受擊血條顯示實扣。固定稻草人外框在 42 幀內被飄字覆蓋的幀數，由基準 32、初稿 37，降低至最終 1。
+- 第一章選角按「迎戰援軍」，每關通關擊倒為 20、28 隻；一般為 16、24。兩種各跑 24 組，108 次結算資料全部與對照吻合。一般 23/24 完成、6 倒，援軍 22/24、9 倒；謹慎弓手 7、31 在援軍三倒，舊版弓手 43 的敗局也有保存。三個強制加兵候選均因新增敗局撤回。一般與援軍原曾共用統計欄位，使兩項回歸失敗，現已分開保存必出隊伍與可選隊伍。[完整失敗與比較](../validation/playfeel/pacing/README.md)
+- 全套基準 980/980，首次整合 993/995，資料分欄後兩組專項 28/28、全套 995/995、網頁傳輸 3/3。兩版退出仍列出 33 個 ObjectDB 物件、24 個資源及 RID 警告。
+- 已發布公開網站第 5 版，網站來源提交 `2978dd9a56af1815fc26c9120cf792eff4b8c8b1`，共 65,561,349 bytes。公開 HTTPS 核對六章檔案與引擎編譯通過，雲端瀏覽器缺少 WebGL 2。本地 Linux Chromium 第一次載入中斷，檔案核對後重開成功，實際進入法師 1-1、選升級與路線、暫停及讀回存檔。真人和手機幀時間仍待驗，目標玩家零人，暫評 6–6.5/10。接著以兩種出征選項各收首次試玩，記下第一次認不出動作或提示的時點。
+
+## 前輪　公開網頁試玩
+
+[草稿 PR #30　網頁試玩版](https://github.com/QuantumPrediction/DoggyKnight/pull/30)
+
+`codex/browser-playtest` 接續草稿 #29 的 `5255b03d3fde6cad3aa5aa535141e47fd53099ef`，沿用三職業、六章 36 關與四位同伴。公開受測提交 `6e92a9a291ea251b609c4a621a0a6488cd83da0b` 與本地 `87fad8bf8f3c7959bfad8c079fef1da767f1d2f0` 共用 tree `7b612484923336e43db1566bcf1e9fbdec3531c0`。[直接試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [操作與重建](../../export/WEB.md)
+
+瀏覽器能選弓箭手、進入 1-1 戰鬥，鍵盤走位、停步射擊、Esc 暫停。重新整理後，從「繼續冒險」回到弓箭手入關安全點。首段選牌實際發現「狙」「游」「梭」顯示為方框。兩款網頁字體逐一補齊翻譯表缺的七字，重玩同一關後兩條路線及說明可讀，方向鍵和 Enter 可以選游擊。[戰鬥畫面](../validation/browser-playtest/archer-combat.jpg) · [原路線卡](../validation/browser-playtest/archer-routes-before.jpg) · [修正後](../validation/browser-playtest/archer-routes.jpg)
+
+公開站共 64,263,088 bytes。Godot 全套 980/980，另三項傳輸測試通過，含缺件及同長度損壞。引擎編譯和全部資料指紋在公開網址核對；戰鬥實操使用同版 Linux Chromium 軟體 WebGL 2。本機可連公開站的瀏覽器缺少 WebGL 2，另一個可繪圖的瀏覽器對該站顯示憑證錯誤。原有退出警告仍在。下一步記錄真手機的首次載入、觸控反應與首次疑惑。目標玩家仍 0 人，暫評 6–6.5/10。[公開檔案檢查](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?check=1) · [既有無提示試玩](../validation/scene-lifetime/archer-trial.md)
+
+## 前輪　稻草人弓兵拉弓與放箭
+
+[草稿 #29](https://github.com/QuantumPrediction/DoggyKnight/pull/29) 的公開受測提交是 `8ad38aa95469d922e62873330122e45b1061af9e`，與本地受測提交 `c304e2f38cf82392e9f48accf3fe1a82fe2ac0ec` 共用 tree `56a8c456fdfa294e07957f9b88fbfb0e107726b3`。同機基準 #28 完整回歸 975/975，兩版的退出警告數量相同。
+
+2026-11-23（香港）。`codex/archer-draw-motion` 接續草稿 #28 的 `f082bb3de6c919dd5ce2f894f7350d7d2bc7b791`。敵方弓兵會半拉弓追蹤、鎖線時滿弓、放箭當幀空弦、接著收弓。GPT Image 共繪製三個角度各四個動作。第一稿的正、背面有側射錯覺，已重畫。專項也發現正斜角誤翻向，初測 3/4，修正後含暫停恢復的專項 4/4。[原生動圖、原稿與驗證](../validation/archer-draw-motion/README.md)
+
+六場各 100 幀，前後戰鬥紀錄逐位元組吻合。四個方向各在第 75 幀命中一次，鎖線後側移的金毛避過一箭，暈眩中止零發射。Linux 360×640 共 33 對，四對控制全圖相同，另 29 對只變更弓兵範圍；19 幀地面預警的 30,756 個原可見外段樣本，以及 12 幀末端的 2,112 個樣本全數保留。向左滿弓仍遮住腳邊 85 個原可見像素。背向鏡頭時，箭筒遮住拉弦手，放手首幀的飛箭短暫蓋身。
+
+完整回歸首次在 300 秒完成 830 項後逾時，沿用專案的 900 秒上限重跑，全套 979/979，0 broken。退出仍列出 33 個 ObjectDB 物件、24 個資源及 RID 警告。下一步在既有無提示試玩記錄首次看錯鎖線的時點、實際暴露人數及真手機幀時間。目標玩家 0 人，暫評 6–6.5/10。[試玩入口](../validation/scene-lifetime/archer-trial.md)
+
+## 前輪　普通稻草人揮擊
+
+草稿 #28 的受測提交為 `8861967f615ded8d46348742d0606dab138d882e`，完整 tree 為 `a02bb497f20822fba88e826a10b360c93b9ede56`。[草稿 PR #28](https://github.com/QuantumPrediction/DoggyKnight/pull/28)
+
+2026-11-23（香港）。`codex/scarecrow-swing-art` 接續草稿 #27 的 `334fd00`。普通近戰兵用側、前、背三組動作顯示預警開始、轉熱、揮出和收叉。六個固定場景共 330 筆逐幀資料與舊版相同，四個方向各命中一次，中止個案零傷害，精英保留原圖。完整回歸 975/975，含新專項 3/3。
+
+Linux X11 實拍 24 對 360×640 畫面，17 對差異只在稻草人繪製範圍，七對控制完全一致。11 個預警時點的 1,927 個舊版可見外弧像素樣本全數保留。正面抬叉時仍遮住原先可見的 116 個扇形內部像素，側面揮出時刀光遮住部分叉尖。下一步是真手機幀時間及無提示試玩記錄。目標玩家 0 人，暫評 6–6.5/10。[遊戲動圖、原圖與對照](../validation/scarecrow-swing-art/README.md)
+
+## 前輪　戰場寶箱的辨識與開蓋
+
+2026-11-23（香港）。[草稿 #27](https://github.com/QuantumPrediction/DoggyKnight/pull/27) 疊在 #26 的 `b413b36`。普通、精英、頭目各有一種箱形和三格開蓋。固定 60 Hz，三個獎勵仍在第 36／62／88 幀各觸發一次。414 筆逐幀資料在本地及 Ubuntu 均與舊版相同，全套 972/972。十二格的箱腳相差最多 1 像素。十對 360×640 原生畫面已永久保存，每對在箱體以外有 0 像素不同。
+
+拾取首幀仍有主角與光圈遮住搭扣，頭目第 94 幀的彩紙遮住部分王冠。下一步用真手機記錄首次錯認等級的時點。目標玩家仍為 0，暫評 6–6.5/10。舊版一次乾淨匯入發生原生崩潰，已保留原始堆疊及執行檔指紋。[開蓋示範、原生畫面與驗證](../validation/field-chests/README.md)
+
+## 前輪　貝德維爾護盾動作與原生畫面歸檔
+
+2026-11-23（香港）。沿用 [草稿 #26](https://github.com/QuantumPrediction/DoggyKnight/pull/26) 的 `codex/storybook-combat-motion`，沒有建立平行工作包或合併。
+
+| 項目 | 本輪結果 |
+| --- | --- |
+| 動作 | GPT Image 依現有貝德維爾形象製作舉盾、架盾、實際格擋及盾撞四格。只讀正式動畫時鐘與既有閃光，不加計時、碰撞、傷害或訊號 |
+| 圖格 | 四輪廓不同，alpha ≥32/255 均未貼邊，腳底線誤差 2 像素；原稿、遊戲圖及完整提示均保存並有 SHA-256 |
+| 測試 | 第一輪測試因錯用框架沒有的 assertion helper 成為 1 broken，已保留。修正後專項 10/10、全套 970/970；既有護陣、警示、觸控、存檔與長局均通過。三職業 480 筆物理事件仍為 `6eceb282…408d` |
+| 截圖 | 五張最終圖及十張前後原圖在 artifact 到期前取回；兩個整包及逐張 SHA-256 全吻合，現永久放入 `validation/hero-motion` |
+| 限制 | 本機沒有 X11／Wayland／Xvfb，未產生新的 360×640 原生候選圖或手機幀時間。退出仍有 27 ObjectDB、21 資源及 RID 警告。目標玩家 0 人，暫評 6–6.5/10 |
+
+下一步在可用的原生顯示環境固定鏡頭取得四狀態及 360×640 混戰畫面；若新角色輪廓遮住更多敵方預警就撤回。真人無提示試玩、Windows／手機／手把、聆聽、留存及市場仍待驗收。[比較門檻](../requests/20261123-INT-companion-shield-motion.md) · [驗證紀錄](../validation/companion-shield-motion/README.md) · [已永久保存的原生畫面](../validation/hero-motion/native-final/)
+
+## 前輪　三職業美術與動作
+
+2026-11-23（香港）。[草稿 #26](https://github.com/QuantumPrediction/DoggyKnight/pull/26) 的 `codex/storybook-combat-motion` 接續 [#25](https://github.com/QuantumPrediction/DoggyKnight/pull/25)。公開受測來源 `7429b3634c19ff04dea5cbf9c461776d93dc73fb`；移除臨時驗證流程後的遊戲 tree 為 `b0007fe639d0007225c25f127d84542d1404a099`。
+
+| 項目 | 本輪結果 |
+| --- | --- |
+| 角色 | 騎士、法師、弓箭手各有四個跑姿和四段普通攻擊，真正出手才換圖，另有各自的眨眼、歡呼及蜷睡 |
+| 裝備與特效 | 三把起始武器、三件寶物、箭矢、經驗晶片及骨頭零食。友方劍光、法球、命中各四格 |
+| 閱讀 | 真實 Linux 渲染驗出「緒」缺字令翻滾提示超出面板。改為「起步可翻滾」後，五個場景由 1/5 到 5/5 通過；按鈕與預警的位置照舊 |
+| 回歸 | Ubuntu 全套 968/968，美術 8/8、警示 9/9，三職業 480 筆戰鬥紀錄逐位元組相同。原環境與歷史兩路三倒吻合。Ubuntu 舊新版均為神射三倒、遊騎兩倒後通章，兩份戰報及兩份存檔同機逐位元組吻合，跨機差異待查 |
+| 交接 | 五張最終原生遊戲截圖可看至 2027-02-21（香港）。十張前後原始對照短期保存，指紋在專案。當工作環境可用，依既有授權手動補存原圖。禁止讓 CI 取得倉庫寫權的實際審批已遵守 |
+
+下一輪優先處理同伴舉盾、格擋和反擊的辨識度，並觀察真手機 360×640 混戰與幀時間。目標玩家 0 人，Windows／手機／手把、聆聽、留存及市場仍待驗收，暫評 6–6.5/10。[動作示範](../validation/hero-motion/hero-demo.gif) · [實際遊戲截圖](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/45067182880/artifacts/14772175663) · [驗證紀錄](../validation/hero-motion/README.md)
+
+## 前輪　首章鍵盤選牌與恢復戰鬥
+
+2026-11-23（香港）。[草稿 #25](https://github.com/QuantumPrediction/DoggyKnight/pull/25) 分支 `codex/keyboard-choice-cards` 基於 [草稿 #24](https://github.com/QuantumPrediction/DoggyKnight/pull/24) 的 `8859306a2c29769b02c36101d2b6104f4e91358c`。公開實作 `9b9e02e37e795fd8e8839e303484e8f604643307` 與本地受測提交共用 tree `71cd5438cc9ba363a1d99cf50ad696689fe045a2`。
+
+| 項目 | 本輪結果 |
+| --- | --- |
+| 卡關 | #24 的路線及升級卡不能取得焦點。方向鍵／Enter 選不到遊騎，正式戰鬥繼續暫停。另一個對照中底下按鈕被啟動兩次 |
+| 操作 | 首張卡取得焦點，在本批以方向鍵或 Tab 循環，Enter／空白鍵確認。手把南側面鍵沿用卡片的確認處理。按住或自動重複會保留選擇機會，指標仍可直接點其他卡 |
+| 驗證 | 同一測試檔在原版 7 項有 5 項失敗，本輪 7/7，全套 959/959。正式弓手流程取得遊騎、打滾、指定升級並恢復戰鬥，空白鍵沒有誤放必殺技。兩條種子 19 戰報及兩份存檔逐位元組吻合，仍各三次倒下 |
+| 尚待驗收 | 本輪沒有原生畫面，觸控與手把使用引擎事件。目標玩家 0 人，暫評 6–6.5/10。退出資源警告、原生崩潰、實機、聆聽、長局與市場驗證仍在追蹤 |
+
+接續時從新存檔用 Windows 鍵盤／手把走完標題、選角、路線、首次升級與恢復戰鬥，另在手機核對第一次點選。實機尚未到位時，可先讓正式 GUI 收到同一路徑的輸入，記錄第一個必須改用滑鼠的地方。原有 6–8 人無提示試玩可獨立進行。[修正前後、完整輸出與重跑](../validation/choice-card-input/README.md) · [兩條路線試玩入口](../validation/scene-lifetime/archer-trial.md)
+
+## 前輪　首章兩條弓手路線的無提示試玩
+
+2026-11-22（香港）。[草稿 #24](https://github.com/QuantumPrediction/DoggyKnight/pull/24) 分支 `codex/archer-guard-trial-pair` 接續 [草稿 #23](https://github.com/QuantumPrediction/DoggyKnight/pull/23) 的 `a6595b21a970c1f7b7586cb7d8e7e461863b7959`。公開實作 `9b67f1b365e98031bc96bc042e7875ae8b59f6f8` 與本地受測來源同 tree `7d088aebe14c1cd3bfe79296e4f5a563f14ebf20`。
+
+| 項目 | 交接 |
+| --- | --- |
+| 已完成 | 保留原神射入口，新增遊騎 1-4 入口。兩份存檔直接來自各自的正式 1-3 過關流程，完整工程戰報均逐位元組吻合，各三次倒下照錄 |
+| 操作與隔離 | 兩路都能續玩、閱讀開場、移動及按 Q 呼喚同伴。重開遊騎可取得乾淨的教學狀態。兩場同時啟動後，既有存檔、備份、暫存檔及遊玩紀錄的四個指紋均相同 |
+| 回歸 | 完整 952/952。#22 與本分支各通過同一組三項試玩檢查，既有外框工具九項通過。原始退出警告隨測試輸出保留 |
+| 下一步 | 6–8 位自願玩家各進行約五分鐘首輪，自由選擇走位或停步。分路記錄實際反擊機會、附近預警、下一動作及事後原話。退出、未接觸與無法判定都保留 |
+| 尚待驗收 | 目標玩家 0 人。遊騎護陣按鈕與神射戰術面板的遮擋仍在，本輪沒有新原生畫面。原生崩潰、長局、Windows／手機／手把、聆聽、留存及市場尚待驗證，沿用 6–6.5/10 |
+
+[啟動指令與主持人紀錄表](../validation/scene-lifetime/archer-trial.md) · [來源、重跑及驗證](../validation/archer-guard-trial/README.md)
+
+## 前輪　事件卡、存檔及暫停操作
+
+2026-11-22（香港）。接續 `codex/guard-hud-contour`／[草稿 PR #23](https://github.com/QuantumPrediction/DoggyKnight/pull/23)，未合併。正式修正 source commit `c79919cdb39636c6b3a619f31caf9f909b89634e`，tree `59bde2a97f460c125745ef96eddb3edb3de8e9a5`。
+
+| 項目 | 本輪結果 |
+| --- | --- |
+| 選擇卡 | 修正小圖示越界、標題壓到說明、淺底淺字及數值換行；保留全部選項代價 |
+| 存檔 | 非覆寫平台先備份再替換；失敗仍可恢復上一個完整檢查點，v11 不變 |
+| 暫停 | 開啟及重開聚焦「繼續」，Enter 可直接恢復戰鬥 |
+| 驗證 | 新增 10 個存檔、1 個暫停、3 個卡片案例；恢復後完整 950 項與比較器 9 項通過，原始警告保留 |
+| 恢復 | 發布前環境重置，恢復的六個核心來源／測試／showcase 檔案與先前 Git 指紋相同；原生圖片遺失，沒有冒充已保存證據 |
+| HUD | 0.60 透明底板候選在四個關鍵畫面中三個未過，已撤回；原有兩次三倒下回放結果不變 |
+| 未完成 | 原生崩潰／資源退出警告、長局、真人、Windows／手機／手把／聲音；暫評仍為 6–6.5/10 |
+
+[實作、原始回歸及限制](../validation/detail-recovery/README.md)。下一步以首章無提示試玩確認「防守到反擊」的讀招及取捨，再做一個具體玩法改動；不要只累積監測文件。沒有新安裝包或商店／付款啟用。
+
+---
+
+## 以下為先前診斷階段的歷史記錄
+
+# 整合進度　1-4 固定介面底板與預警外框
+
+2026-11-22（香港）。`codex/guard-hud-contour` 基於 #22 合併點 `d9188279e0b4720dd35b7b7532f42a9dbb6f4b8e`。已登記神射戰術面板、遊騎護陣按鈕的配對門檻，工具會分辨所選外框與前景裝飾並核對控件／逐幀／戰報。獨立覆核後封死缺欄位或 null manifest 的假通過，並核對 #22 十個 HUD／持久化錨點；9 個工具檢查、正式預警 8 項及完整 936 項通過。原有 70 個畫面指紋保留。本機 X11 未能開啟，新原畫及真人場次均為 0，正式遊戲未改。下一步在相符原生環境先錄原版成對畫面，保留兩條三次倒下及未解遮擋。[登記及重跑](../validation/hud-contour/README.md)
+
+公開為[草稿 PR #23](https://github.com/QuantumPrediction/DoggyKnight/pull/23)，直接以 #22 合併後的預設分支為基底。公開實作 `cd5f12ec0dc72117106d28cb9ff52eef119db826`，完整 tree `8f8b003e59d0ab20dc55609181a92d5017d7d023`；其後只補交接文件，未合併。
+
+---
+
 # 整合進度　1-4 反擊成功卡避讓
 
 2026-11-21（香港）。工作分支 `codex/guard-success-toast` 的證據以 [PR #21](https://github.com/QuantumPrediction/DoggyKnight/pull/21) 合併點 `8d21d1bc56f73741e9fa9b003715095395421877` 為基準；接續前核對實際預設分支及進行中的 PR。

@@ -1,0 +1,146 @@
+{
+  "base360/below": {
+    "lines": 4,
+    "font_boxes_inside": true,
+    "top_clearance_px": 6.0,
+    "bottom_clearance_px": 10.0,
+    "bottom_inner_rule_card_row": 121,
+    "last_status_ink_card_row": 114,
+    "empty_rows_before_inner_rule": 6
+  },
+  "base360/record": {
+    "lines": 4,
+    "font_boxes_inside": true,
+    "top_clearance_px": 6.0,
+    "bottom_clearance_px": 10.0,
+    "bottom_inner_rule_card_row": 121,
+    "last_status_ink_card_row": 114,
+    "empty_rows_before_inner_rule": 6
+  },
+  "base360/tie": {
+    "lines": 4,
+    "font_boxes_inside": true,
+    "top_clearance_px": 6.0,
+    "bottom_clearance_px": 10.0,
+    "bottom_inner_rule_card_row": 121,
+    "last_status_ink_card_row": 115,
+    "empty_rows_before_inner_rule": 5
+  },
+  "base360/first": {
+    "lines": 4,
+    "font_boxes_inside": true,
+    "top_clearance_px": 6.0,
+    "bottom_clearance_px": 10.0,
+    "bottom_inner_rule_card_row": 121,
+    "last_status_ink_card_row": 114,
+    "empty_rows_before_inner_rule": 6
+  },
+  "base360/zero": {
+    "lines": 4,
+    "font_boxes_inside": true,
+    "top_clearance_px": 6.0,
+    "bottom_clearance_px": 10.0,
+    "bottom_inner_rule_card_row": 121,
+    "last_status_ink_card_row": 115,
+    "empty_rows_before_inner_rule": 5
+  },
+  "base360/zero-prior": {
+    "lines": 4,
+    "font_boxes_inside": true,
+    "top_clearance_px": 6.0,
+    "bottom_clearance_px": 10.0,
+    "bottom_inner_rule_card_row": 121,
+    "last_status_ink_card_row": 114,
+    "empty_rows_before_inner_rule": 6
+  },
+  "base360/revive-offer": {
+    "lines": 4,
+    "font_boxes_inside": true,
+    "top_clearance_px": 6.0,
+    "bottom_clearance_px": 10.0,
+    "bottom_inner_rule_card_row": 121,
+    "last_status_ink_card_row": 114,
+    "empty_rows_before_inner_rule": 6
+  },
+  "base360/second-down": {
+    "lines": 4,
+    "font_boxes_inside": true,
+    "top_clearance_px": 6.0,
+    "bottom_clearance_px": 10.0,
+    "bottom_inner_rule_card_row": 121,
+    "last_status_ink_card_row": 114,
+    "empty_rows_before_inner_rule": 6
+  },
+  "notch390/below": {
+    "lines": 4,
+    "font_boxes_inside": true,
+    "top_clearance_px": 6.0,
+    "bottom_clearance_px": 10.0,
+    "bottom_inner_rule_card_row": 121,
+    "last_status_ink_card_row": 114,
+    "empty_rows_before_inner_rule": 6
+  },
+  "notch390/record": {
+    "lines": 4,
+    "font_boxes_inside": true,
+    "top_clearance_px": 6.0,
+    "bottom_clearance_px": 10.0,
+    "bottom_inner_rule_card_row": 121,
+    "last_status_ink_card_row": 114,
+    "empty_rows_before_inner_rule": 6
+  },
+  "notch390/tie": {
+    "lines": 4,
+    "font_boxes_inside": true,
+    "top_clearance_px": 6.0,
+    "bottom_clearance_px": 10.0,
+    "bottom_inner_rule_card_row": 121,
+    "last_status_ink_card_row": 115,
+    "empty_rows_before_inner_rule": 5
+  },
+  "notch390/first": {
+    "lines": 4,
+    "font_boxes_inside": true,
+    "top_clearance_px": 6.0,
+    "bottom_clearance_px": 10.0,
+    "bottom_inner_rule_card_row": 121,
+    "last_status_ink_card_row": 114,
+    "empty_rows_before_inner_rule": 6
+  },
+  "notch390/zero": {
+    "lines": 4,
+    "font_boxes_inside": true,
+    "top_clearance_px": 6.0,
+    "bottom_clearance_px": 10.0,
+    "bottom_inner_rule_card_row": 121,
+    "last_status_ink_card_row": 115,
+    "empty_rows_before_inner_rule": 5
+  },
+  "notch390/zero-prior": {
+    "lines": 4,
+    "font_boxes_inside": true,
+    "top_clearance_px": 6.0,
+    "bottom_clearance_px": 10.0,
+    "bottom_inner_rule_card_row": 121,
+    "last_status_ink_card_row": 114,
+    "empty_rows_before_inner_rule": 6
+  },
+  "notch390/revive-offer": {
+    "lines": 4,
+    "font_boxes_inside": true,
+    "top_clearance_px": 6.0,
+    "bottom_clearance_px": 10.0,
+    "bottom_inner_rule_card_row": 121,
+    "last_status_ink_card_row": 114,
+    "empty_rows_before_inner_rule": 6
+  },
+  "notch390/second-down": {
+    "lines": 4,
+    "font_boxes_inside": true,
+    "top_clearance_px": 6.0,
+    "bottom_clearance_px": 10.0,
+    "bottom_inner_rule_card_row": 121,
+    "last_status_ink_card_row": 114,
+    "empty_rows_before_inner_rule": 6
+  }
+}

@@ -100,7 +100,7 @@ func _burst() -> void:
 	var damage := data.contact_damage
 	for victim in victims():
 		if global_position.distance_to(victim.global_position) <= burst_radius + burst_hit_margin:
-			victim.call(&"take_damage", damage)
+			CombatMath.deliver_damage(victim, damage, global_position)
 	_play(&"burst", true)
 	CombatFx.ring(self, global_position, 3.0, burst_radius + 3.0, 0.25, Color(FLAME_HOT, 0.95), 2.0)
 	CombatFx.ring(self, global_position, 2.0, burst_radius, 0.3, Color(FLAME, 0.5), 1.0, true, true)

@@ -33,6 +33,7 @@ const INFO_ROW_H: float = 12.0
 var level_badge: TextureRect
 var level_label: Label
 var vigor_bar: PixelBar
+var vigor_loss: Label
 var exp_bar: PixelBar
 var loyalty_bar: PixelBar
 var pause_button: Button
@@ -61,6 +62,7 @@ var guard_coach: GuardCoach
 var companion_guard: CompanionGuardControl
 var boss_tactic: Label
 var combat_readout: CombatReadout
+var character_label: Label
 
 var _plate: NinePatchRect
 var _bar_icons: Array[TextureRect] = []
@@ -76,7 +78,10 @@ var _celebration_tween: Tween
 var _celebrating: bool = false
 var _snacks: int = -1
 var _snack_tween: Tween
+var _vigor_loss_tween: Tween
 var _endless_record_shown: bool = false
+var _trial_previous_best: int = 0
+var _trial_cleared: int = 0
 
 
 func _ready() -> void:
@@ -89,6 +94,7 @@ func _ready() -> void:
 	EventBus.loyalty_changed.connect(_on_loyalty_changed)
 	EventBus.ultimate_used.connect(_on_ultimate_used)
 	EventBus.wave_started.connect(_on_wave_started)
+	EventBus.wave_cleared.connect(_on_trial_clear)
 	EventBus.level_started.connect(_on_level_started)
 	EventBus.level_completed.connect(_on_level_completed)
 	EventBus.level_failed.connect(_on_level_failed)
@@ -108,6 +114,8 @@ func _ready() -> void:
 	loyalty_bar.set_values(0, 1)
 	loyalty_bar.snap_to_value()
 	set_snacks(GameState.snacks, false)
+	_trial_previous_best = GameState.endless_best
+	_trial_cleared = 0
 	_refresh_endless(0)
 	_refresh_resonance()
 	relayout()
@@ -151,6 +159,21 @@ func _build() -> void:
 			preload("res://assets/ui/icon_heart.png"), 7)
 	vigor_bar.low_ratio = CONFIG.low_vigor_ratio
 	vigor_bar.segments = 5
+	vigor_loss = UiKit.label("", &"LabelLight", HORIZONTAL_ALIGNMENT_RIGHT)
+	vigor_loss.name = "VigorLoss"
+	vigor_loss.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vigor_loss.add_theme_font_override(&"font", preload("res://assets/fonts/QuillFigures.ttf"))
+	vigor_loss.add_theme_font_size_override(&"font_size", 8)
+	vigor_loss.add_theme_color_override(&"font_color", Color("fff0d6"))
+	vigor_loss.add_theme_color_override(&"font_outline_color", Color("482832"))
+	vigor_loss.add_theme_constant_override(&"outline_size", 1)
+	vigor_loss.clip_text = true
+	vigor_loss.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	vigor_bar.add_child(vigor_loss)
+	vigor_loss.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	vigor_loss.offset_top = -1
+	vigor_loss.offset_right = -2
+	vigor_loss.hide()
 	exp_bar = _make_bar("ExpBar", PaletteColors.SKY, PaletteColors.SKY_L, PaletteColors.WATER,
 			preload("res://assets/ui/icon_exp.png"), 5)
 	loyalty_bar = _make_bar("LoyaltyBar", PaletteColors.GOLD, PaletteColors.GOLD_L, PaletteColors.GOLD_D,
@@ -199,6 +222,16 @@ func _build() -> void:
 	companion_guard = CompanionGuardControl.new()
 	companion_guard.name = "CompanionGuard"
 	add_child(companion_guard)
+	character_label = UiKit.label(Characters.display_name(GameState.current_character()), &"LabelLight")
+	character_label.name = "CharacterIdentity"
+	var run: Dictionary = GameState.profile.active_run
+	if not run.is_empty() and run.get("trial", false) and run.get("character_id") == String(GameState.current_character()):
+		character_label.text += " · " + tr("UI_CHAR_TRIAL_BADGE")
+	character_label.add_theme_font_size_override("font_size", 7)
+	character_label.add_theme_color_override("font_outline_color", Color("102923"))
+	character_label.add_theme_constant_override("outline_size", 2)
+	character_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(character_label)
 	combat_readout = CombatReadout.new()
 	combat_readout.name = "CombatReadout"
 	add_child(combat_readout)
@@ -251,6 +284,7 @@ func _build() -> void:
 	cut_in = CutIn.new()
 	cut_in.name = "CutIn"
 	add_child(cut_in)
+	move_child(cut_in, 0) # Boss intentions, counters and controls always draw above the painting.
 
 	evolution = EvolutionShow.new()
 	evolution.name = "Evolution"
@@ -362,6 +396,7 @@ func apply_layout(safe: Rect2, game: Rect2) -> void:
 	ultimate_button.position = pos.floor()
 	companion_guard.position = Vector2(maxf(safe.position.x + MARGIN + 8.0, pos.x - 47.0), minf(pos.y, safe.end.y - 49.0)).floor()
 	combat_readout.position = Vector2(safe.position.x + MARGIN, minf(pos.y, safe.end.y - CombatReadout.HEIGHT - MARGIN)).floor()
+	character_label.position = combat_readout.position - Vector2(0, 11)
 	ultimate_label.size = ultimate_label.get_minimum_size()
 	ultimate_label.position = Vector2(
 		floorf(minf(ultimate_button.position.x + 16.0 - ultimate_label.size.x * 0.5, safe.end.x - MARGIN - ultimate_label.size.x)),
@@ -479,14 +514,27 @@ func _on_ultimate_pressed() -> void:
 
 func _on_ultimate_used() -> void:
 	_hide_ultimate()
-	cut_in.play(CONFIG.cut_in_time)
+	cut_in.play(CONFIG.cut_in_time, [boss_bar, boss_tactic, guard_coach, companion_guard,
+			combat_readout, ultimate_button, ultimate_label, banner, resonance_icon, resonance_label])
 
 
 func _on_pause_pressed() -> void:
 	AppLifecycle.simulate_back()      # 按鍵音與輕震由 UiKit.button 處理
 
 
-func _on_player_damaged(_amount: int) -> void:
+func _on_player_damaged(amount: int) -> void:
+	if amount <= 0:
+		return
+	# The bar receives final damage after armour and guarding. One label shows the latest hit.
+	if _vigor_loss_tween != null:
+		_vigor_loss_tween.kill()
+	vigor_loss.text = "−%d" % amount
+	vigor_loss.modulate.a = 1.0
+	vigor_loss.show()
+	_vigor_loss_tween = create_tween()
+	_vigor_loss_tween.tween_interval(0.40)
+	_vigor_loss_tween.tween_property(vigor_loss, "modulate:a", 0.0, 0.18)
+	_vigor_loss_tween.tween_callback(vigor_loss.hide)
 	var heart := _bar_icons[0]
 	var base := Vector2(heart.position.x, heart.position.y)
 	var t := create_tween()
@@ -531,6 +579,9 @@ func _on_combo_changed(count: int) -> void:
 
 
 func _on_level_started(level_id: StringName) -> void:
+	if _vigor_loss_tween != null:
+		_vigor_loss_tween.kill()
+	vigor_loss.hide()
 	boss_tactic.hide()
 	_refresh_resonance()
 	_banner_queue.clear()
@@ -541,6 +592,8 @@ func _on_level_started(level_id: StringName) -> void:
 	combo.set_count(0)
 	_boss_level = is_boss_level(level_id) and not is_endless()
 	_endless_record_shown = false
+	_trial_previous_best = GameState.endless_best
+	_trial_cleared = 0
 	_refresh_endless(0)
 	var id := String(level_id)
 	var key := "LEVEL_" + id.replace("-", "_").to_upper()
@@ -612,20 +665,34 @@ func _refresh_endless(wave: int) -> void:
 	if not on:
 		return
 	wave_label.text = str(wave)
-	var record := wave > GameState.endless_best and GameState.endless_best > 0
-	best_label.text = str(maxi(GameState.endless_best, wave))
-	best_label.modulate = Color(PaletteColors.YELLOW) if record else Color.WHITE
+	wave_label.accessibility_name = tr("UI_ENDLESS_WAVE") % wave
+	_show_trial_best()
 	relayout()
+
+
+func _show_trial_best() -> void:
+	var best := maxi(_trial_previous_best, _trial_cleared)
+	best_label.text = str(best)
+	best_label.accessibility_name = tr("UI_TRIAL_PERSONAL_BEST") % best
+	best_label.modulate = Color(PaletteColors.YELLOW) if _trial_cleared > _trial_previous_best else Color.WHITE
 
 
 func _on_endless_wave(index: int) -> void:
 	_refresh_endless(index)
 	var delay := 0.3 if title_card.is_playing() else 0.0
-	if index > GameState.endless_best and GameState.endless_best > 0 and not _endless_record_shown:
+	queue_banner(tr("UI_ENDLESS_WAVE") % index, BANNER_HOLD, false, delay)
+
+
+func _on_trial_clear(index: int) -> void:
+	if not is_endless() or index <= _trial_cleared:
+		return
+	_trial_cleared = index
+	_show_trial_best()
+	relayout()
+	if index > _trial_previous_best and not _endless_record_shown:
 		_endless_record_shown = true
-		queue_banner(tr("UI_ENDLESS_NEW_BEST") % index, BANNER_HOLD, false, delay)
-	else:
-		queue_banner(tr("UI_ENDLESS_WAVE") % index, BANNER_HOLD, false, delay)
+		var key := "UI_TRIAL_FIRST_CLEAR" if _trial_previous_best == 0 else "UI_ENDLESS_NEW_BEST"
+		queue_banner(tr(key) % index, BANNER_HOLD, false, 0.0)
 
 
 func _on_boss_phase_changed(phase: int) -> void:
@@ -633,18 +700,20 @@ func _on_boss_phase_changed(phase: int) -> void:
 	if not _boss_banner_shown:
 		_boss_banner_shown = true
 		queue_banner(tr("UI_BOSS"), BOSS_BANNER_HOLD, true)
-	elif phase >= 2:
+	elif phase >= 2 and boss_bar.boss_id != &"morgana":
 		var angry := tr("UI_BOSS_ANGRY") if boss_bar.boss_id == &"black_knight" \
 				else tr("UI_BOSS_ANGRY_NAMED") % boss_bar.name_label.text
 		queue_banner(angry, BOSS_BANNER_HOLD, true)
 
 
 func _on_level_completed(_level_id: StringName) -> void:
+	boss_bar.spell_sign.suspend(true)
 	boss_tactic.hide()
 	celebrate()
 
 
 func _on_level_failed(_level_id: StringName) -> void:
+	boss_bar.spell_sign.suspend(true)
 	boss_tactic.hide()
 	combo.set_count(0)
 	_banner_queue.clear()
@@ -766,6 +835,9 @@ func _refresh_resonance() -> void:
 
 
 func _on_boss_intent(enemy_id: StringName, intent: StringName, remaining: float) -> void:
+	if enemy_id == &"morgana" and boss_bar.boss_id == enemy_id:
+		boss_bar.spell_sign.set_intent(intent)
+		return
 	if enemy_id != &"scarecrow_captain":
 		return
 	boss_tactic.visible = intent != &"" and not _celebrating
@@ -775,6 +847,13 @@ func _on_boss_intent(enemy_id: StringName, intent: StringName, remaining: float)
 	boss_tactic.text = tr(key) % remaining if intent == &"opening" else tr(key)
 	boss_tactic.add_theme_color_override("font_color", Color("abefda") if intent == &"opening" else Color("ffe3a7"))
 	relayout()
+
+
+## The paid revive keeps the current arena and HUD. A full retry creates new ones.
+func resume_after_revive() -> void:
+	boss_bar.spell_sign.suspend(false)
+	combat_readout.resume_after_revive()
+	companion_guard.resume_after_revive()
 
 
 func show_guard_lesson() -> void:

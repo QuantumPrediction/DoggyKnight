@@ -1,0 +1,144 @@
+{
+  "total_ticks": 606,
+  "checks": 32,
+  "passed": 32,
+  "failures": [],
+  "cases": {
+    "360-scroll": {
+      "observed": {
+        "raw_sha256": "98600bb723e684ab4bfc2f2c014ea6520e8278129b6cee5ce5ac3ad14542c8e1",
+        "ticks": 101,
+        "first_s": 0.0,
+        "last_s": 1.6667,
+        "different_card_rectangles": 1,
+        "different_button_rectangles": 1,
+        "first_alpha": 0.800000011920929,
+        "full_alpha_at_s": 0.25,
+        "first_enabled_s": 1.4000000000000001
+      },
+      "checks": {
+        "recorded_every_frame": true,
+        "card_fixed": true,
+        "return_fixed_from_first_frame": true,
+        "paper_fade": true,
+        "gate_unchanged_and_stays_open": true
+      }
+    },
+    "360-wake": {
+      "observed": {
+        "raw_sha256": "bda2f4f2f795100369a978d796276ed8ecc37da65376ca9b0ce4118fa3c9ee3d",
+        "ticks": 101,
+        "first_s": 0.0,
+        "last_s": 1.6667,
+        "different_card_rectangles": 1,
+        "different_button_rectangles": 1,
+        "first_alpha": 0.800000011920929,
+        "full_alpha_at_s": 0.25,
+        "first_enabled_s": 1.4000000000000001
+      },
+      "checks": {
+        "recorded_every_frame": true,
+        "card_fixed": true,
+        "return_fixed_from_first_frame": true,
+        "paper_fade": true,
+        "gate_unchanged_and_stays_open": true
+      }
+    },
+    "360-fish": {
+      "observed": {
+        "raw_sha256": "7b8a06db72ff2c65203833052bff443c3a8efb1b69fcb80cb6a01d913317703a",
+        "ticks": 101,
+        "first_s": 0.0,
+        "last_s": 1.6667,
+        "different_card_rectangles": 1,
+        "different_button_rectangles": 1,
+        "first_alpha": 0.800000011920929,
+        "full_alpha_at_s": 0.25,
+        "first_enabled_s": 1.4000000000000001,
+        "smallest_pile": 6,
+        "overlap_dog_ticks": 0,
+        "bowl_center_under_card_ticks": 0,
+        "pile_under_card_ticks": 0,
+        "pile_under_shadow_ticks": 0,
+        "minimum_gap_to_pile_logical": 2.0,
+        "minimum_gap_including_shadow_logical": 0.0
+      },
+      "checks": {
+        "recorded_every_frame": true,
+        "card_fixed": true,
+        "return_fixed_from_first_frame": true,
+        "paper_fade": true,
+        "gate_unchanged_and_stays_open": true,
+        "dog_and_filled_bowl_and_pile_clear_even_through_shadow": true
+      }
+    },
+    "390-scroll": {
+      "observed": {
+        "raw_sha256": "720f82258c3b885d0a9871d83ac73df1e4270c60a6ce252d9a8c67018e099348",
+        "ticks": 101,
+        "first_s": 0.0,
+        "last_s": 1.6667,
+        "different_card_rectangles": 1,
+        "different_button_rectangles": 1,
+        "first_alpha": 0.800000011920929,
+        "full_alpha_at_s": 0.25,
+        "first_enabled_s": 1.4000000000000001
+      },
+      "checks": {
+        "recorded_every_frame": true,
+        "card_fixed": true,
+        "return_fixed_from_first_frame": true,
+        "paper_fade": true,
+        "gate_unchanged_and_stays_open": true
+      }
+    },
+    "390-wake": {
+      "observed": {
+        "raw_sha256": "4eccb66118bda2ba89a57b42a86b8e2db4ae5397db4c4959938ba7912f6e75d8",
+        "ticks": 101,
+        "first_s": 0.0,
+        "last_s": 1.6667,
+        "different_card_rectangles": 1,
+        "different_button_rectangles": 1,
+        "first_alpha": 0.800000011920929,
+        "full_alpha_at_s": 0.25,
+        "first_enabled_s": 1.4000000000000001
+      },
+      "checks": {
+        "recorded_every_frame": true,
+        "card_fixed": true,
+        "return_fixed_from_first_frame": true,
+        "paper_fade": true,
+        "gate_unchanged_and_stays_open": true
+      }
+    },
+    "390-fish": {
+      "observed": {
+        "raw_sha256": "ad2fd19f818e8f85dbeb6cae28d932702ed5ada6663e8b5a9d2c602430c69592",
+        "ticks": 101,
+        "first_s": 0.0,
+        "last_s": 1.6667,
+        "different_card_rectangles": 1,
+        "different_button_rectangles": 1,
+        "first_alpha": 0.800000011920929,
+        "full_alpha_at_s": 0.25,
+        "first_enabled_s": 1.4000000000000001,
+        "smallest_pile": 6,
+        "overlap_dog_ticks": 0,
+        "bowl_center_under_card_ticks": 0,
+        "pile_under_card_ticks": 0,
+        "pile_under_shadow_ticks": 0,
+        "minimum_gap_to_pile_logical": 2.0,
+        "minimum_gap_including_shadow_logical": 0.0
+      },
+      "checks": {
+        "recorded_every_frame": true,
+        "card_fixed": true,
+        "return_fixed_from_first_frame": true,
+        "paper_fade": true,
+        "gate_unchanged_and_stays_open": true,
+        "dog_and_filled_bowl_and_pile_clear_even_through_shadow": true
+      }
+    }
+  }
+}

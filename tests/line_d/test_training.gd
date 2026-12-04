@@ -178,6 +178,7 @@ func test_buying_spends_snacks_and_emits() -> void:
 	_training.upgraded.connect(func(id: StringName, level: int) -> void: upgraded.append([id, level]))
 	_training.get_buy_button(&"vitality").pressed.emit()
 	assert_eq(GameState.snacks, 15, "扣 10 個零食")
+	assert_eq((_training.find_child("Snacks", true, false) as Label).text, "15", "餘額在同一操作內更新")
 	assert_eq(GameState.meta_upgrades.get(&"vitality"), 1, "活力 1 級")
 	assert_eq(changed.count, 1, "發 snacks_changed")
 	assert_eq(changed.last_args(), [15], "傳零食總數")
@@ -189,10 +190,61 @@ func test_buying_spends_snacks_and_emits() -> void:
 	assert_true(_training.get_effect_text(&"vitality").contains("+10%"))
 
 
+func test_strength_receipt_and_shortfall_share_the_live_wallet() -> void:
+	GameState.snacks = 25
+	_open()
+	assert_true(_training.buy(&"strength"))
+	var row := _training.get_buy_button(&"strength").get_parent() as Control
+	assert_eq((row.get_node("Reason") as Label).text, tr("TRAINING_SHORT") % 5)
+	assert_eq((_training.find_child("Hint", true, false) as Label).text,
+			tr("TRAINING_PURCHASED") % [tr("TRAINING_STRENGTH_NAME"), 1, 10])
+	assert_false(_training.buy(&"strength"))
+	assert_eq(GameState.snacks, 15)
+	GameState.snacks = 20
+	EventBus.snacks_changed.emit(20)
+	assert_eq((row.get_node("Reason") as Label).text, "")
+	assert_false(_training.get_buy_button(&"strength").disabled)
+
+
+func test_failed_training_write_preserves_wallet_and_rank_for_retry() -> void:
+	GameState.snacks = 25
+	_open()
+	var changed := watch_signal(EventBus.snacks_changed)
+	var upgraded := watch_signal(_training.upgraded)
+	_training.commit_purchase = func() -> bool: return false
+	assert_false(_training.buy(&"strength"))
+	assert_eq(GameState.snacks, 25)
+	assert_eq(GameState.meta_upgrades, {})
+	assert_eq(changed.count, 0)
+	assert_eq(upgraded.count, 0)
+	assert_eq((_training.find_child("Hint", true, false) as Label).text, tr("TRAINING_SAVE_FAILED"))
+	assert_false(_training.get_buy_button(&"strength").disabled)
+	_training.commit_purchase = Callable()
+	assert_true(_training.buy(&"strength"))
+	assert_eq(GameState.snacks, 15)
+	assert_eq(upgraded.count, 1)
+
+
+func test_training_rows_stay_focusable_at_zero_and_at_max() -> void:
+	GameState.meta_upgrades = {&"luck": 5}
+	_open()
+	for id in IDS:
+		var button := _training.get_buy_button(id)
+		var row := button.get_parent() as Control
+		assert_true(button.disabled)
+		row.grab_focus(true)
+		assert_true(row.has_focus())
+		assert_true(row.accessibility_description.contains(_training.get_effect_text(id)))
+	assert_eq(_training.get_price_text(&"luck"), tr("TRAINING_MAX"))
+	assert_eq(_training.get_buy_button(&"luck").get_parent().get_node("Reason").text, "")
+
+
 func test_upgrade_effect_spawns_particles() -> void:
 	GameState.snacks = 10
 	_open()
-	var fx := _training.find_child("Fx", true, false) as Control
+	var row := _training.get_buy_button(&"agility").get_parent() as Control
+	var fx := row.get_node("Fx") as Control
+	assert_true(fx.clip_contents)
 	var before := fx.get_child_count()
 	_training.buy(&"agility")
 	assert_true(fx.get_child_count() >= before + 2, "star_burst 與 sparkle")

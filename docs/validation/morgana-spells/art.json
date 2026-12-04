@@ -1,0 +1,17 @@
+{
+  "generator": "GPT Image",
+  "transparent_source": true,
+  "source_dimensions": [
+    1774,
+    887
+  ],
+  "source_sha256": "b8e9277eab875a378a2cd70af8d36c37b571793b90b13892bd301fbb569c239e",
+  "runtime": "assets/illustrated/bosses/morgana_spell_seals.webp",
+  "runtime_dimensions": [
+    384,
+    192
+  ],
+  "runtime_sha256": "3630cdcff019ee0bec0b71a737b33315c847728ee49df5f5d09c83ade5d2e8d4",
+  "preparation": "Two equal horizontal cells, tight alpha crop, fit to 188 square in two transparent 192 square cells. Lossless WebP.",
+  "prompt": "Use case: original game-art asset for The Golden Knight, an Arthurian illustrated storybook adventure starring a golden retriever knight. Design ONE diptych sheet of two distinct, readable painted spell insignia that belong to the red fox sorceress Morgana. Wide horizontal image, two square emblem cells side by side in ONE evenly spaced row. Both seals at equal optical size, on transparent canvas, generous clear gutters and safe margin, entirely within their own half. No lettering, no glyphs, no numerals, no wordmarks, no arrows, no axes. Fine gouache on vellum and antique gold cloisonné lapel-pin craftsmanship, the richly painted Arthur Rackham–era fantasy book tradition. Left: TWO small sharp-eared fox profiles in mirrored opposing poses, one ivory/silver and one periwinkle, clearly outlined as two separated forms, within a distinct silver hand-mirror silhouette, restrained blue-violet enamel. It should read 'two mirror doubles' at the size of a thumbnail. Right: a pale gold crescent moon at the pivot of ONE broad luminous sweeping teal and gold comet arc, open fan-shape reminiscent of a folding fan opening from the crescent; one broad arc wedge rather than a ring. Dark petrol and warm saffron enamel. Asymmetric low-detail silhouettes, wide expressive brush shapes with just a few fine engraved incisions, bright ivory highlights framing both marks. Each standalone icon must still be legible at 18–22 pixels; make the fox double and the broad angled fan very different in outline even in grayscale. One coherent master sheet, two adjacent independent collectibles, no landscape or scenery, no game UI, no fake text, no checkerboard drawing, true transparent negative space between the two silhouettes and outside. The actual HUD words and rules are typeset in the game separately."
+}

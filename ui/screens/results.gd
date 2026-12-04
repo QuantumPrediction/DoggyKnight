@@ -17,7 +17,9 @@ extends Control
 ## (打完最後一章才是 true);舊資料沒有這個鍵時,打完第 CHAPTER_COUNT 章才算全劇終。
 
 signal continue_pressed
+signal rest_pressed
 
+const FieldRewardReceipt := preload("res://ui/screens/field_reward_receipt.gd")
 const PANEL_WIDTH: float = 164.0
 const STAR_BURST: PackedScene = preload("res://assets/fx/particles/star_burst.tscn")
 const CONFETTI: PackedScene = preload("res://assets/fx/particles/confetti.tscn")
@@ -28,14 +30,17 @@ const SMALL_EMPTY: Texture2D = preload("res://assets/ui/star_small_empty.png")
 const STAR_DELAY: float = 0.35
 const COUNT_TIME: float = 0.6
 
+var reward_receipt: FieldRewardReceipt
 var continue_button: Button
 var title_label: Label
 var level_label: Label
 var time_value: Label
 var kills_value: Label
 var level_value: Label
-var tricks_row: HBoxContainer
+var tricks_row: HFlowContainer
+var pairs_box: VBoxContainer
 var footer_label: Label
+var journey_receipt: Label
 var stars_row: HBoxContainer
 var star_rects: Array[TextureRect] = []
 var goals_box: VBoxContainer
@@ -46,6 +51,10 @@ var hard_badge: NinePatchRect
 
 var _result: Dictionary = {}
 var _panel: PanelContainer
+var _report: VBoxContainer
+var _scroll: ScrollContainer
+var _actions: HBoxContainer
+var _rest_button: Button
 var _ribbon: PanelContainer
 var _goldie: Control
 var _anim_tween: Tween
@@ -59,15 +68,32 @@ func _ready() -> void:
 	_panel = PanelContainer.new()
 	_panel.custom_minimum_size = Vector2(PANEL_WIDTH, 0)
 	add_child(_panel)
+	var page := VBoxContainer.new()
+	page.add_theme_constant_override(&"separation", 2)
+	_panel.add_child(page)
+	reward_receipt = FieldRewardReceipt.new()
+	reward_receipt.name = "RewardReceipt"
+	page.add_child(reward_receipt)
+	_scroll = ScrollContainer.new()
+	_scroll.name = "ReportScroll"
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.follow_focus = true
+	page.add_child(_scroll)
 	var box := VBoxContainer.new()
+	_report = box
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_theme_constant_override(&"separation", 2)
-	_panel.add_child(box)
+	_scroll.add_child(box)
 	var spacer := Control.new()
 	spacer.custom_minimum_size = Vector2(0, 6)
 	box.add_child(spacer)
 
 	level_label = UiKit.label("", &"LabelSoft")
 	box.add_child(level_label)
+	journey_receipt = UiKit.wrapped_label("", 0, &"LabelSoft")
+	journey_receipt.name = "JourneyReceipt"
+	journey_receipt.add_theme_font_size_override(&"font_size", 9)
+	box.add_child(journey_receipt)
 
 	# Goldie cheering beside the three stars
 	var hero_row := HBoxContainer.new()
@@ -80,6 +106,7 @@ func _ready() -> void:
 	hero_row.add_child(_goldie)
 	stars_row = HBoxContainer.new()
 	stars_row.name = "Stars"
+	stars_row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	stars_row.add_theme_constant_override(&"separation", 3)
 	stars_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	hero_row.add_child(stars_row)
@@ -95,6 +122,11 @@ func _ready() -> void:
 	goals_box.add_theme_constant_override(&"separation", 0)
 	box.add_child(goals_box)
 
+	pairs_box = VBoxContainer.new()
+	pairs_box.name = "LandedPairs"
+	pairs_box.add_theme_constant_override(&"separation", 0)
+	box.add_child(pairs_box)
+
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override(&"h_separation", 10)
@@ -105,8 +137,9 @@ func _ready() -> void:
 	level_value = _stat_row(grid, tr("UI_LEVEL"))
 
 	box.add_child(UiKit.label(tr("UI_TRICKS"), &"LabelSoft", HORIZONTAL_ALIGNMENT_LEFT))
-	tricks_row = HBoxContainer.new()
-	tricks_row.add_theme_constant_override(&"separation", 4)
+	tricks_row = HFlowContainer.new()
+	tricks_row.add_theme_constant_override(&"h_separation", 4)
+	tricks_row.add_theme_constant_override(&"v_separation", 1)
 	tricks_row.custom_minimum_size = Vector2(0, 16)
 	box.add_child(tricks_row)
 
@@ -116,15 +149,23 @@ func _ready() -> void:
 	progress.name = "Progress"
 	box.add_child(progress)
 
-	footer_label = UiKit.wrapped_label("", PANEL_WIDTH - 16, &"", HORIZONTAL_ALIGNMENT_CENTER)
+	footer_label = UiKit.wrapped_label("", 0, &"", HORIZONTAL_ALIGNMENT_CENTER)
 	box.add_child(footer_label)
 
 	continue_button = UiKit.button(tr("UI_NEXT"))
 	continue_button.name = "ContinueButton"
 	continue_button.pressed.connect(func() -> void: continue_pressed.emit())
-	var button_row := CenterContainer.new()
-	button_row.add_child(continue_button)
-	box.add_child(button_row)
+	_actions = HBoxContainer.new()
+	_actions.alignment = BoxContainer.ALIGNMENT_CENTER
+	_actions.add_theme_constant_override(&"separation", 4)
+	_actions.add_child(continue_button)
+	continue_button.gui_input.connect(_read_report_key)
+	_rest_button = UiKit.button(tr("UI_CAMPAIGN_REST"), &"ButtonAlt", Vector2(46, 26))
+	_rest_button.name = "RestButton"
+	_rest_button.pressed.connect(func() -> void: rest_pressed.emit())
+	_actions.add_child(_rest_button)
+	_rest_button.gui_input.connect(_read_report_key)
+	page.add_child(_actions)
 
 	_ribbon = PanelContainer.new()
 	_ribbon.theme_type_variation = &"Ribbon"
@@ -218,6 +259,8 @@ func has_stars() -> bool:
 
 func _apply() -> void:
 	var is_final: bool = _result.get("is_final", false)
+	reward_receipt.present(_result)
+	_scroll.scroll_vertical = 0
 	hard_badge.visible = StringName(str(_result.get("difficulty", "normal"))) == &"hard"
 	title_label.text = final_title(chapter_of(_result), is_game_complete(_result)) if is_final else tr("UI_LEVEL_CLEAR")
 	var level_name := String(_result.get("level_name", ""))
@@ -225,19 +268,33 @@ func _apply() -> void:
 	time_value.text = UiKit.format_time(float(_result.get("time_sec", 0.0)))
 	kills_value.text = str(int(_result.get("kills", 0)))
 	level_value.text = "%s %d" % [tr("UI_LEVEL_SHORT"), int(_result.get("hero_level", GameState.hero_level))]
+	_show_landed_pairs(_result.get("landed_pairs", {}))
 	for c in tricks_row.get_children():
+		tricks_row.remove_child(c)
 		c.queue_free()
 	var tricks: Array = _result.get("tricks", [])
 	if tricks.is_empty():
 		tricks_row.add_child(UiKit.label(tr("UI_NONE"), &"LabelSoft", HORIZONTAL_ALIGNMENT_LEFT))
 	for id: Variant in tricks:
 		tricks_row.add_child(_trick_chip(StringName(str(id))))
-	if is_final:
-		footer_label.text = tr("UI_THANKS")
+	_rest_button.visible = is_final
+	continue_button.custom_minimum_size = Vector2(74, 26) if is_final else UiKit.BUTTON_SIZE
+	continue_button.text = tr("UI_NEXT")
+	if is_final and is_game_complete(_result):
+		continue_button.text = tr("UI_CAMPAIGN_EPILOGUE")
+		footer_label.text = tr("UI_CAMPAIGN_HOMECOMING")
+	elif is_final:
+		var next_chapter := chapter_of(_result) + 1
+		continue_button.text = tr("UI_CAMPAIGN_DEPART") % chapter_short(next_chapter)
+		footer_label.text = tr("CHAPTER_%d" % next_chapter)
 	elif _result.get("next_is_camp", false):
+		continue_button.text = tr("UI_LEDGER_ENTER_CAMP")
 		footer_label.text = tr("UI_NEXT_CAMP")
 	else:
 		footer_label.text = ""
+		var destination := _following_room()
+		if not destination.is_empty():
+			continue_button.text = tr("UI_LEDGER_GO_ROOM") % destination
 	var equipment_reward: Dictionary = _result.get("equipment_reward", {})
 	if not equipment_reward.is_empty():
 		footer_label.text += ("\n" if not footer_label.text.is_empty() else "") + EquipmentInventory.reward_text(equipment_reward)
@@ -250,6 +307,7 @@ func _apply() -> void:
 		star.scale = Vector2.ONE
 	_shown_stars = 0
 	for c in goals_box.get_children():
+		goals_box.remove_child(c)
 		c.queue_free()
 	var goals: Array = _result.get("star_goals", [])
 	for goal: Variant in goals:
@@ -266,8 +324,35 @@ func _apply() -> void:
 		var total := int(_result["level_count"])
 		progress.set_progress(idx, total)
 		progress_label.text = tr("UI_CHAPTER_PROGRESS_N") % [chapter_short(chapter_of(_result)), mini(idx + 1, total), total]
+	if _result.get("victory", false):
+		continue_button.grab_focus(true)
+	_present_journey()
 	_layout()
 	_start_show.call_deferred()
+
+
+## Resolve the actual campaign sequence. Untagged and legacy results retain the generic action.
+func _following_room() -> String:
+	if not _result.has("level_index") or not _result.has("level_id"):
+		return ""
+	var chapter := load("res://data/levels/chapter_%d.tres" % chapter_of(_result)) as ChapterData
+	var index := int(_result.level_index)
+	var current := chapter.get_level(index)
+	var next := chapter.get_level(index + 1)
+	if current == null or current.id != StringName(str(_result.level_id)) or next == null:
+		return ""
+	return tr(next.display_name)
+
+
+func _read_report_key(event: InputEvent) -> void:
+	var direction := 0
+	if event.is_action_pressed(&"ui_page_down", true):
+		direction = 1
+	elif event.is_action_pressed(&"ui_page_up", true):
+		direction = -1
+	if direction != 0:
+		_scroll.scroll_vertical += direction * maxi(12, floori(_scroll.size.y) - 12)
+		get_viewport().set_input_as_handled()
 
 
 func _goal_row(goal: Dictionary) -> Control:
@@ -281,8 +366,30 @@ func _goal_row(goal: Dictionary) -> Control:
 	var text := String(goal.get("text", ""))
 	if text.is_empty():
 		text = tr(String(goal.get("key", "")))
+	var gap := ""
+	if not met and goal.has("value"):
+		var limit := int(goal.value)
+		match String(goal.get("key", "")):
+			StarRating.KEY_TIME:
+				var seconds := float(_result.get("time_sec", 0.0)) - limit
+				if seconds > 0.0:
+					gap = tr("UI_LEDGER_TIME_OVER") % (ceilf(snappedf(seconds * 10.0, 0.000001)) / 10.0)
+			StarRating.KEY_DAMAGE, StarRating.KEY_NO_DAMAGE:
+				if _result.has("damage_taken"):
+					var damage := int(_result.damage_taken)
+					text = tr("UI_LEDGER_DAMAGE_LIMIT") % [damage, limit]
+					if damage > limit:
+						gap = tr("UI_LEDGER_DAMAGE_OVER") % (damage - limit)
 	var l := UiKit.label(text, &"" if met else &"LabelSoft", HORIZONTAL_ALIGNMENT_LEFT)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	row.add_child(l)
+	if not gap.is_empty():
+		var note := UiKit.label(gap, &"", HORIZONTAL_ALIGNMENT_RIGHT)
+		note.name = "MissedBy"
+		note.add_theme_font_size_override(&"font_size", 8)
+		note.add_theme_color_override(&"font_color", Color("79432d"))
+		row.add_child(note)
 	return row
 
 
@@ -295,9 +402,15 @@ func _start_show() -> void:
 	if _star_tween != null and _star_tween.is_valid():
 		_star_tween.kill()
 	_panel.pivot_offset = _panel.size * 0.5
-	_panel.scale = Vector2(0.85, 0.85)
+	_panel.scale = Vector2.ONE
 	_anim_tween = create_tween()
-	_anim_tween.tween_property(_panel, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if reward_receipt.visible:
+		# The player can depart immediately. Keep hit targets fixed during the reveal.
+		reward_receipt.self_modulate = Color("d3be90")
+		_anim_tween.tween_property(reward_receipt, "self_modulate", Color.WHITE, 0.18)
+	else:
+		_panel.scale = Vector2(0.85, 0.85)
+		_anim_tween.tween_property(_panel, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	var time_sec := float(_result.get("time_sec", 0.0))
 	var kills := int(_result.get("kills", 0))
 	_anim_tween.parallel().tween_method(func(v: float) -> void: time_value.text = UiKit.format_time(v),
@@ -336,8 +449,9 @@ func _light_star(i: int) -> void:
 		sfx.call(&"play", &"star", 0.0, 1.0 + 0.12 * i)
 	Haptics.play(&"light")
 	var fx := STAR_BURST.instantiate() as Node2D
-	fx.position = star.get_global_rect().get_center() - get_global_rect().position
-	add_child(fx)
+	fx.z_index = 0
+	fx.position = star.position + star.size * 0.5
+	stars_row.add_child(fx)
 
 
 ## 目前已經亮起的星星數(測試用)。
@@ -365,15 +479,56 @@ func _final_confetti() -> void:
 		var fx := CONFETTI.instantiate() as CPUParticles2D
 		fx.position = Vector2(x, safe.position.y + safe.size.y * 0.25)
 		fx.direction = Vector2(0.5 if x < safe.get_center().x else -0.5, -1)
+		# Keep confetti off the numbers being read.
+		fx.z_index = 0
 		add_child(fx)
+		move_child(fx, _panel.get_index())
+
+
+func _show_landed_pairs(counts: Dictionary) -> void:
+	for child in pairs_box.get_children():
+		pairs_box.remove_child(child)
+		child.queue_free()
+	pairs_box.hide()
+	for id in AttackTechniques.PAIR_IDS:
+		var count := int(counts.get(id, 0))
+		if count <= 0:
+			continue
+		if not pairs_box.visible:
+			pairs_box.show()
+			pairs_box.add_child(UiKit.label(tr("UI_LANDED_PAIRS"), &"LabelSoft", HORIZONTAL_ALIGNMENT_LEFT))
+		var row := HBoxContainer.new()
+		row.name = id
+		row.add_theme_constant_override(&"separation", 3)
+		var mark := AtlasTexture.new()
+		mark.atlas = AttackTechniques.MARKS
+		mark.region = AttackTechniques.mark_region(id)
+		row.add_child(_report_icon(mark, 18))
+		var title := UiKit.label(tr("PAIR_%s" % String(id).to_upper()), &"", HORIZONTAL_ALIGNMENT_LEFT)
+		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(title)
+		row.add_child(UiKit.label(tr("UI_PAIR_COUNT") % count, &"", HORIZONTAL_ALIGNMENT_RIGHT))
+		pairs_box.add_child(row)
+
+
+func _report_icon(texture: Texture2D, side: int) -> TextureRect:
+	var icon := UiKit.texture_rect(null)
+	icon.texture = texture
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	icon.custom_minimum_size = Vector2(side, side)
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return icon
 
 
 func _trick_chip(id: StringName) -> Control:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 1)
-	var path := "res://assets/icons/tricks/%s.png" % id
-	if ResourceLoader.exists(path):
-		row.add_child(UiKit.texture_rect(load(path) as Texture2D))
+	var card := TrickDeck.load_trick(id)
+	if card != null and card.icon != null:
+		if AttackTechniques.IDS.has(id):
+			row.add_child(_report_icon(card.icon, 16))
+		else:
+			row.add_child(UiKit.texture_rect(card.icon))
 	var key := "TRICK_%s_NAME" % String(id).to_upper()
 	row.add_child(UiKit.label(tr(key) if tr(key) != key else String(id), &"", HORIZONTAL_ALIGNMENT_LEFT))
 	return row
@@ -387,8 +542,15 @@ func _layout() -> void:
 	if not is_inside_tree():
 		return
 	var safe := SafeArea.get_safe_rect()
-	_panel.size = _panel.get_minimum_size()
 	_ribbon.size = _ribbon.get_minimum_size()
+	# Keep both actions on screen, even when long trick lists and equipment drops need scrolling.
+	var border := _panel.get_theme_stylebox(&"panel").get_minimum_size().y
+	var reserved := ceilf(_ribbon.size.y * 0.5) + border + _actions.get_combined_minimum_size().y + 6.0
+	var report_height := minf(_report.get_combined_minimum_size().y, maxf(1, safe.size.y - reserved))
+	# Use the existing report height so the departure action stays anchored.
+	var receipt_height := reward_receipt.get_combined_minimum_size().y + 2.0 if reward_receipt.visible else 0.0
+	_scroll.custom_minimum_size.y = maxf(1.0, report_height - receipt_height)
+	_panel.size = _panel.get_combined_minimum_size()
 	var total := Vector2(_panel.size.x, _panel.size.y + _ribbon.size.y * 0.5)
 	var pos := UiKit.center_in(safe, total)
 	_ribbon.position = Vector2(floorf(safe.get_center().x - _ribbon.size.x * 0.5), pos.y)
@@ -406,3 +568,27 @@ func _layout() -> void:
 		var anchor := stars_row.get_global_rect()
 		new_best_label.position = Vector2(floorf(minf(anchor.end.x - new_best_label.size.x * 0.4,
 				safe.end.x - new_best_label.size.x - 2)), floorf(anchor.position.y - new_best_label.size.y * 0.6))
+		new_best_label.modulate.a = 1.0 if _scroll.get_global_rect().encloses(new_best_label.get_global_rect()) else 0.0
+
+
+func _present_journey() -> void:
+	var reward: Dictionary = _result.get("journey_reward", {})
+	journey_receipt.text = ""
+	if not reward.is_empty():
+		journey_receipt.text = tr("UI_JOURNEY_RESULT") % [int(reward.shards), Characters.display_name(reward.character_id), int(reward.mastery)]
+		if reward.get("rank_up", false):
+			journey_receipt.text += "\n" + tr("UI_JOURNEY_RANK_UP") % tr(JourneyProgression.RULES.mastery_keys[JourneyProgression.rank_for(int(reward.mastery))])
+	var growth: Array = _result.get("growth_rewards", [])
+	for milestone_reward: Dictionary in growth:
+		journey_receipt.text += "\n" + tr("UI_SHOP_RESULT_FUND") % [milestone_reward.stage, CommerceCatalog.reward_copy(milestone_reward.reward)]
+	var goal := str(_result.get("journey_goal", ""))
+	if goal != "":
+		journey_receipt.text += ("\n" if journey_receipt.text != "" else "") + goal
+	if _result.get("save_pending", false):
+		show_save_error()
+	journey_receipt.visible = journey_receipt.text != ""
+
+func show_save_error() -> void:
+	journey_receipt.text = tr("UI_JOURNEY_SAVE_PENDING")
+	journey_receipt.show()
+	continue_button.text = tr("UI_CHAR_RETRY_SAVE")

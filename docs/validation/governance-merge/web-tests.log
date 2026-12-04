@@ -1,0 +1,29 @@
+✔ the three switchable fittings show the matching before and after native captures (9.720706ms)
+✔ the tower alone loads its two verified takes and leaving stops playback (10.169011ms)
+✔ audition waits for input and switches one player, artwork and active score together (5.772142ms)
+✔ a late playback failure cannot replace the currently selected cue status (6.809076ms)
+✔ a combat sample replays from its onset, then yields the same player to the score (1.755457ms)
+✔ a startup fetch rejection reopens once, then offers manual retry on persistent failure (19.407731ms)
+✔ successful startup clears the retry and keeps the running game and its exit screen visible (4.546325ms)
+✔ offline, denied storage, missing graphics, diagnostics and non-network errors offer manual controls (9.033228ms)
+✔ an exit during startup cancels a scheduled reload and keeps its status (2.611588ms)
+✔ each camp game starts an isolated visit with a fixed activity argument (9.122374ms)
+✔ training opens its own visit and offers the matching illustrated fallback (3.960482ms)
+✔ the fixed camp visit returns to the ordinary adventure on a clean exit (5.836789ms)
+✔ the fixed journal opens read-only and offers all chapters without WebGL (2.262331ms)
+✔ wheat field practice opens a permitted class and the illustrated fallback (4.034863ms)
+✔ trial uses the isolated game scene and sends unsupported devices back to the trial gallery (3.243961ms)
+✔ shop is a fixed isolated mock visit and cannot inject an arbitrary scene (3.169429ms)
+✔ nested hosting verifies both files and compiles the reassembled engine (40.497698ms)
+✔ a missing part reports its HTTP failure (5.198608ms)
+✔ a valid gzip stream with changed, same-length game bytes fails the fingerprint (6.429684ms)
+✔ the trial gallery selects only recorded frames and describes the correct wave outcome (16.497427ms)
+✔ each on-demand film and poster belongs to its matched native take (25.551624ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 245.516691

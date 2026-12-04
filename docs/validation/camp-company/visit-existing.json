@@ -1,0 +1,15 @@
+{
+  "after": {
+    "user://save.json": "8304192e0db0c2baa4e03c25e5c70d1f93f0e6b1f1c3fe54202748de4538729f",
+    "user://save.json.bak": "2ed788412bc12f2fb0ef204d4dc166c983142673e5de076bd5e3b006f3c9feed",
+    "user://save.json.tmp": ""
+  },
+  "before": {
+    "user://save.json": "8304192e0db0c2baa4e03c25e5c70d1f93f0e6b1f1c3fe54202748de4538729f",
+    "user://save.json.bak": "2ed788412bc12f2fb0ef204d4dc166c983142673e5de076bd5e3b006f3c9feed",
+    "user://save.json.tmp": ""
+  },
+  "closed": true,
+  "profile": "existing",
+  "tristan_reacted": true
+}

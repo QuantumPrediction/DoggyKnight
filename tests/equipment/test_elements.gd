@@ -3,11 +3,11 @@ extends TestCase
 func after_each() -> void:
 	GameState.meta_upgrades = {}
 	GameState.equipment = EquipmentInventory.defaults()
-	GameState.hero_class = &"knight"
+	GameState.select_character(&"golden_knight")
 	GameState.reset_run()
 
 func profile_for(hero: String, weapon_element: String, armor_element: String) -> Dictionary:
-	var weapon: String = {"knight": "training_sword", "mage": "apprentice_staff", "archer": "ash_bow"}[hero]
+	var weapon: String = {"knight": "training_sword", "mage": "apprentice_staff", "archer": "ash_bow"}[String(Characters.archetype(hero))]
 	var p := EquipmentInventory.defaults()
 	p.owned = {weapon: 1, "quilted_vest": 1}
 	p.loadouts = {hero: {"weapon": weapon, "armor": "quilted_vest"}}

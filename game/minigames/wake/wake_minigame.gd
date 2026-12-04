@@ -71,6 +71,7 @@ func _on_build() -> void:
 	add_child(_combo_label)
 	_hint_label = MinigameUi.make_label(tr("MINIGAME_WAKE_HINT"), MinigameUi.FONT_S)
 	_hint_label.name = "Hint"
+	CampPlayRibbon.style_hint(_hint_label)
 	add_child(_hint_label)
 
 
@@ -87,9 +88,9 @@ func _on_layout() -> void:
 	_head_y = _table_y - 6.0 - 6.0 * maxf(_cfg.knight_scale, 1.0)
 	_zone = Rect2(safe.position.x, safe.position.y + 24.0, safe.size.x, _pad_y + _cfg.pad_height - safe.position.y - 24.0)
 	_score_label.size = Vector2(70, 12)
-	_score_label.position = Vector2(safe.end.x - 74.0, safe.position.y + 14.0)
+	_score_label.position = Vector2(safe.end.x - 74.0, safe.position.y + 46.0)
 	_combo_label.size = Vector2(80, 12)
-	_combo_label.position = Vector2(safe.position.x + 4.0, safe.position.y + 14.0)
+	_combo_label.position = Vector2(safe.position.x + 4.0, safe.position.y + 46.0)
 	_hint_label.size = Vector2(safe.size.x - 8.0, 14.0)
 	_hint_label.position = Vector2(safe.position.x + 4.0, _pad_y - 20.0)
 
@@ -291,7 +292,7 @@ func _result_extra_lines() -> PackedStringArray:
 
 
 func _results_top_min() -> float:
-	return SafeArea.get_safe_rect().position.y + 24.0
+	return SafeArea.get_safe_rect().position.y + 78.0
 
 
 func _countdown_center() -> Vector2:
@@ -300,6 +301,10 @@ func _countdown_center() -> Vector2:
 
 
 func _on_play_input(event: InputEvent) -> bool:
+	var lane := CampPlayControls.wake_lane(event)
+	if lane >= 0:
+		tap_lane(lane)
+		return true
 	var touch := event as InputEventScreenTouch
 	if touch == null or not touch.pressed or not _zone.has_point(touch.position):
 		return false
@@ -359,6 +364,7 @@ func _tick(delta: float) -> void:
 		p["age"] = float(p["age"]) + delta
 	_popups = _popups.filter(func(p: Dictionary) -> bool: return float(p["age"]) < 0.8)
 	_hint_label.visible = state == State.COUNTDOWN or (state == State.PLAYING and play_elapsed < _cfg.hint_play_sec)
+	_hint_label.text = tr("CAMP_PLAY_WAKE_KEYS" if controls.mode == "keyboard" else "CAMP_PLAY_WAKE_PAD" if controls.mode == "pad" else "MINIGAME_WAKE_HINT")
 	_update_labels()
 
 
@@ -390,6 +396,9 @@ func _draw() -> void:
 		return
 	var screen := SafeArea.get_screen_size()
 	_draw_hall(screen)
+	if state == State.RESULTS:
+		_draw_result_company()
+		return
 	for i in _knights.size():
 		_draw_knight(i)
 	_draw_table(screen)
@@ -398,6 +407,17 @@ func _draw() -> void:
 	_draw_popups()
 	if state == State.COUNTDOWN:
 		_draw_hint()
+
+
+func _draw_result_company() -> void:
+	# The three actual guests remain above the report, never underneath it.
+	var safe := SafeArea.get_safe_rect()
+	var panel := _results_panel_rect()
+	var top := maxf(safe.position.y + 4, panel.position.y - 68)
+	for i in _knights.size():
+		var code: String = ["bulldog", "lancelot", "tristan", "gawain"][i % 4]
+		var at := Vector2(_lane_x[i] - 19, top)
+		draw_texture_rect(StoryArt.actor(code, 3 if _ending_cheer else 0), Rect2(at, Vector2(38, 59)), false)
 
 
 ## 城堡大廳:石牆、拱窗(月亮)、兩面圓桌旗、燭台。
@@ -513,17 +533,15 @@ func _draw_pads() -> void:
 		var press := roundf(lit * 2.0)
 		var r := Rect2(rect.position + Vector2(0, press), rect.size - Vector2(0, press))
 		draw_rect(Rect2(rect.position + Vector2(0, 2), rect.size), Color(0, 0, 0, 0.35))
-		draw_rect(r.grow(1), MinigameUi.INK)
-		draw_rect(r, plume.darkened(0.35).lerp(plume, 0.3 + 0.7 * lit + 0.25 * _beat_pulse))
-		draw_rect(Rect2(r.position, Vector2(r.size.x, 2)), plume.lightened(0.3))
-		# 墊子上畫一個小鬧鐘(叫醒!)
+		draw_rect(r.grow(1), Color("d3b782"))
+		draw_rect(r, Color("213c3b").lerp(plume.darkened(0.25), 0.2 + 0.7 * lit))
+		draw_rect(Rect2(r.position + Vector2(2, 2), Vector2(r.size.x - 4, 1)), Color("ad9567"))
+		# Painted brass bell, same readable target and fixed hit area.
 		var c := r.get_center().round()
-		draw_circle(c, 6.0, MinigameUi.INK)
-		draw_circle(c, 5.0, MinigameUi.WHITE)
-		draw_rect(Rect2(c + Vector2(0, -3), Vector2(1, 4)), MinigameUi.INK)
-		draw_rect(Rect2(c + Vector2(0, 0), Vector2(3, 1)), MinigameUi.INK)
-		draw_rect(Rect2(c + Vector2(-6, -7), Vector2(3, 2)), MinigameUi.INK)
-		draw_rect(Rect2(c + Vector2(4, -7), Vector2(3, 2)), MinigameUi.INK)
+		draw_texture_rect(CampPropArt.prop(4), Rect2(c - Vector2(9, 14), Vector2(18, 28)), false)
+		if controls.mode != "touch":
+			var key: String = ["J", "K", "L"][i % 3] if controls.mode == "keyboard" else ["←", "↓", "→"][i % 3]
+			draw_string(_score_label.get_theme_font(&"font"), r.position + Vector2(3, 11), key, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("fff0cc"))
 
 
 func _draw_popups() -> void:

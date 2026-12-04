@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Hong_Kong",
+  "source_commit": "184099bc54c6da8693c9b0e3769cea3d261dc34c",
+  "source_tree": "2980fca9ace59928b79034d9edbef429f9a3f3d7",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "baseline_fingerprints": {
+    "source_art_files_checked": 37,
+    "logs_checked": 4,
+    "mismatches": []
+  },
+  "regression": {
+    "game": {
+      "passed": 1190,
+      "failed": 0,
+      "broken_files": 0
+    },
+    "mobile": {
+      "passed": 59,
+      "failed": 0,
+      "included_in_game": true
+    },
+    "web": {
+      "passed": 21,
+      "failed": 0
+    }
+  },
+  "reproduction": {
+    "tests": 58,
+    "failed": 2,
+    "broken_files": 0,
+    "expected_failures": [
+      "test_malformed_verified_values_preserve_all_cached_and_earned_rights",
+      "test_parseable_corrupt_provider_journal_preserves_rights_and_receipt_evidence"
+    ]
+  },
+  "release_build": {
+    "passed": true,
+    "command": "python export/build_web.py export/build/governance-ready",
+    "raw_log_sha256": "97994a552ddb231d93c1696b9174169d97f05806d3eede4ff5e10e70979c877f",
+    "archived_log": "build-verification.log",
+    "archived_log_scope": "Stage counts, cold-import errors, complete second-import and packed-verifier outputs. Repetitive import/export progress is omitted.",
+    "stages": [
+      {
+        "name": "cold_import",
+        "errors": 72,
+        "script_errors": 0,
+        "parse_errors": 2
+      },
+      {
+        "name": "second_import",
+        "errors": 0,
+        "script_errors": 0,
+        "parse_errors": 0
+      },
+      {
+        "name": "release_export",
+        "errors": 0,
+        "script_errors": 0,
+        "parse_errors": 0
+      },
+      {
+        "name": "packed_game_verification",
+        "errors": 0,
+        "script_errors": 0,
+        "parse_errors": 0
+      }
+    ],
+    "web_files": 165,
+    "web_bytes": 128483535,
+    "web_tree_sha256": "a8598fd3a8f472a914a094636483e2f303247f8dece84ba430f5d1fb18f3782d",
+    "web_tree_hash_recipe": "SHA256 of sorted UTF-8 relative-path TAB file-sha256 LF records",
+    "artifacts": {
+      "index.wasm": {
+        "size": 39514754,
+        "type": "application/wasm",
+        "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+        "parts": [
+          "payload/2098992a9f7264506a44890b8f046764043688e4969aacee8734a49b50167e76.bin",
+          "payload/18531f90c356ff48da2cc561683dd5f5878e2a28dd148ea01bbc3e50a6b6b554.bin",
+          "payload/b47a1b73a36d0753ba5898ae711c84342c319215197125f43018fb26d662ffed.bin",
+          "payload/e9cee5913e41d659c5fc0d40dfcd972ac958a84792c334e2d35c9e9baa4e93cc.bin",
+          "payload/6bda27ab837a6c39f2ce1f3bf6dc82df11f4210d93422cc34310748849d2d611.bin",
+          "payload/8ea7ec6cfc99c789e52565048422c91b9613ccdc3a45911fb59cef3e05458c1d.bin",
+          "payload/9022a4cf1c867184f14cbb01c07fe7e92ed0ebb629a5c87d6907f4d7e70c388f.bin"
+        ]
+      },
+      "index.pck": {
+        "size": 82746964,
+        "type": "application/octet-stream",
+        "sha256": "e4e4f6ddfc2680a4de42a8854a7fdaf3750226a43dde37f43e5e9519fe956ad9",
+        "parts": [
+          "payload/d9abd776eb1e3c17cf6421cc6aef68f5c935accb37f1b081c8f0326251ed6155.bin",
+          "payload/187d1bb5870a7d0295e6f8ad3f5b89c2b1c33ee0d95684448e52822557be59da.bin",
+          "payload/8367b73a6ec04e9a5976d64238da5e4cc2ed8117d46d2b6fe03530a36120cffb.bin",
+          "payload/8de3e5d0791fdf365b073597d00bcf65aa4c9a4d58eb3dee904ce8905c70b126.bin",
+          "payload/dfae48692899398b10ffcd9247565f2b339ba625be53f1861e9ef03d92283470.bin",
+          "payload/7f9d4f1266d0405621b10b6afc77d96108c827c0f740f2a366df9d3d8a15add2.bin",
+          "payload/a9c53d51ff6280a4cd96034e2e7819eb0e9697d3cd7344480c79765367efdbe0.bin",
+          "payload/1784f330346495f49722c3a8124e9776acba8966527cb9d1031263ba30eaf275.bin",
+          "payload/63c96a71e6b97da5471bea10b46c58638399e26348013e5e07d88a100dcabdac.bin",
+          "payload/14be8d2a8351dbd422e1a93c25e1913fcc3b3b728eeba52ac2f10995ed5266ae.bin",
+          "payload/cdf5ab2bb22ea2878eb0d50274557b2bc806698fe08c8ff819666b5ef82e0a0e.bin",
+          "payload/f7036557948244439deb93c37360020eafcafe965d9a6e75c221daf2f02b8a91.bin",
+          "payload/f763ba8337e119386a9a6ab058a4a5ba018642d568bad188086f55f99bd11182.bin",
+          "payload/0526989cec5fa06a3b454117cfbae68cc04be8ebcfa9578ee6692f608615349a.bin"
+        ]
+      }
+    }
+  },
+  "sources_sha256": {
+    "game/profile/entitlement_resolver.gd": "49ae46e752920d285dddc41259feee17a2568e95b8975ff741233cdc81cf161e",
+    "platform/mock_purchase_backend.gd": "9e2ca793ddcec775b4d0f7ac82533a66c22eae834ffe80f0fffe120aab57e8ec",
+    "tests/mobile/test_entitlements.gd": "521cb81dc8825a30e14a0264167c43a36d64349e8f97c03ac0feb32bfab08e79",
+    "tests/mobile/test_purchase_service.gd": "13a08712e2a4648495a9ad074e244cca37eea57634ebe54eaa1f8c363d3df7ba"
+  },
+  "logs": {
+    "build-verification.log": {
+      "bytes": 9281,
+      "sha256": "49326cb85199a4df305923be41253e78f1936b07dd7ac463ac7c9db4cc09e115"
+    },
+    "game-tests.log": {
+      "bytes": 97954,
+      "sha256": "d297f8a4709e87ef415566297d3d725cf229e6025302eccb14c3c1140a4a42cf"
+    },
+    "mobile-tests.log": {
+      "bytes": 10935,
+      "sha256": "9131c0d319d8709d0de36e39102ab9da343140b0ffeb16c9085ea66a0a5686d0"
+    },
+    "red-regressions.log": {
+      "bytes": 29898,
+      "sha256": "b54f1e55a914dc5d97246e7a01ae48469d96710a3b41ff7be841bd8866830abc"
+    },
+    "web-tests.log": {
+      "bytes": 2087,
+      "sha256": "db4925d7d97d66e5342c611a8396d4520bf8f84d4e5079dff66a545aace36242"
+    }
+  },
+  "github_checks_observed": 0,
+  "github_reviews_observed": 0,
+  "credential_pattern_scan": {
+    "changed_utf8_files": 1029,
+    "patterns": [
+      "private_key",
+      "github_token",
+      "aws_access_key"
+    ],
+    "hits": 0,
+    "security_certification": false
+  },
+  "governance": {
+    "merge_authorized": true,
+    "asga_status": "VETO",
+    "asga_reason": "Whole-game merge requires actual rendering, physical-phone controls/performance and durable browser reload evidence; exit-resource warnings remain unattributed.",
+    "merged": false,
+    "phase_3_started": false,
+    "real_payments_enabled": false,
+    "public_site_redeployed": false,
+    "asga_definition_received": true,
+    "asga_playbook_sha256": "8d41231625b4dba28502a99be582f4f21fa90d3d9f1f28ccbe4a85eb4a7b8ba6",
+    "reviewed_candidate": "e7850c4b1ee5918665cb7298afcf6535753b4516",
+    "review_execution": "Read-only source, diff and hash review of existing logs; no game test rerun in ASGA adoption step."
+  },
+  "release_limits": {
+    "new_rendered_gameplay_verified": false,
+    "browser_durable_reload_verified": false,
+    "physical_devices_verified": false,
+    "native_billing_verified": false,
+    "shutdown_resource_warnings_remain": true
+  }
+}

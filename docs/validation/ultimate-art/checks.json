@@ -1,0 +1,78 @@
+{
+  "control_head": "085e6ba4cce580be125ef2688136fce91559d957",
+  "control_tree": "3c5d9979a68ff7419e45e9496edcf46936440158",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "tests": {
+    "game": 1062,
+    "failed": 0,
+    "broken_files": 0,
+    "web": 11,
+    "web_failed": 0,
+    "exit_messages": [
+      "WARNING: 3 RIDs of type \"CanvasItem\" were leaked.",
+      "WARNING: 39 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+      "ERROR: 27 resources still in use at exit (run with --verbose for details).",
+      "ERROR: 1 RID allocations of type 'P11GodotBody2D' were leaked at exit.",
+      "ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit."
+    ],
+    "full_log_sha256": "0922ed8db8d572ad9eb681097ff1da40c69f6630074b4b7080149d5e75fbdab0",
+    "web_log_sha256": "2983da0739b44c619ede3eb6011f25fbdb98ed9f67736364090486b7e9315fec"
+  },
+  "paired_physics": {
+    "frames_per_role": 92,
+    "scene_comparison": "comparison.json",
+    "pickup_comparison": "loot-comparison.json",
+    "each_final_frame_identical": true,
+    "camera_and_touch_rects_match": true
+  },
+  "rendered_previews": {
+    "source": "movies.json",
+    "per_role_frames": 123,
+    "fps": 60,
+    "matched_native_rgb_frames": 21,
+    "sound": false
+  },
+  "web_build": {
+    "bytes": 105875388,
+    "packed": {
+      "index.wasm": {
+        "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+        "compressed_bytes": 10115449,
+        "chunks": 7
+      },
+      "index.pck": {
+        "sha256": "7aa16c02e475922e06ef1429e44cd3d492b56639a795bb68f44b172bad0cce01",
+        "compressed_bytes": 64156959,
+        "chunks": 11
+      }
+    }
+  },
+  "target_players": 0,
+  "physical_phone_frame_times": null,
+  "independent_quality_score": null,
+  "implementation": {
+    "draft_pr": 41,
+    "base_pr": 40,
+    "public_commit": "d1b3a7c32f737523e0299a5b3b4a93d5f3fa897a",
+    "local_equivalent_commit": "801d4622860a6571657842ce22810a7a8afeea84",
+    "tree": "5826722361dd504a045b31c2cc0fc600fa976874"
+  },
+  "public": {
+    "site": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/",
+    "version": 15,
+    "source_commit": "3d847aa875c0c552028c8355259802ef5fb082af",
+    "gallery": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/ultimates/",
+    "test_browser": "cloud Chromium",
+    "three_videos_played_to_end": true,
+    "each_duration_s": 2.05,
+    "decoded_size": [
+      360,
+      640
+    ],
+    "media_errors": 0,
+    "public_wasm_compiled": true,
+    "public_six_chapter_data_verified": true,
+    "ordinary_gameplay_in_cloud_browser": "WebGL 2 unavailable",
+    "native_gameplay_fixture": "Linux X11 GL Compatibility llvmpipe"
+  }
+}
