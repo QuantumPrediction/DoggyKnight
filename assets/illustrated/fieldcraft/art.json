@@ -1,0 +1,91 @@
+{
+  "generator": "OpenAI image_gen",
+  "date": "2026-12-04",
+  "transparent": true,
+  "sheets": [
+    {
+      "path": "assets/illustrated/fieldcraft/insignia.webp",
+      "grid": [
+        4,
+        4
+      ],
+      "pixels": [
+        768,
+        768
+      ],
+      "sha256": "25be23a1671723a56fe07f0644a08cbc022e6df5e42020515b0cec1be0315a90",
+      "raw_sha256": "1d0ffc90c2eb71c3a47fa10217bca780f0866387a6ac64a81cb0f038e42472d0",
+      "prompt": "Produce an ORIGINAL production-ready transparent PNG sprite atlas for The Golden Knight, a hand-painted Arthurian adventure starring golden retriever knights. STRICT layout: a SQUARE image divided into exactly FOUR columns and FOUR rows, a regular invisible 4x4 grid of 16 individually isolated square motifs. Every motif centered in its own cell with at least 12% clear transparent padding on all sides. One object only per tile. NO words, letters, numerals, labels, cell-lines, shadows outside silhouettes or common background. Style: British storybook gouache, warm irregular sepia ink, verdigris, ochre gilt and lapis enamel, simple silhouettes readable at 16 pixels, illustrated heirloom objects, matte not glossy 3D. Exact rows left to right: R1: (1) empty circular bronze wayfinder bezel with hollow transparent centre, four cardinal ticks; (2) circular dark green stitched leather thumb button embossed with golden paw; (3) bronze wheat sprig wreath open in its centre; (4) silver oak leaf wreath open in its centre. R2: (1) gilded royal laurel wreath with tiny crown above and OPEN hollow center for a number; (2) dark iron canine knight helm in friendly side profile on heraldic shield; (3) same iron canine helm, with a clearly visible diagonal red-gold crack and crimson plume; (4) diagonal ivory goose quill with burnished pen nib. R3: (1) antique gold wax seal with a prominent check mark; (2) a bright upright amber camping lantern casting no external glow; (3) a tied dark leather knot; (4) compact silhouette of a small castle gate with twin towers. R4: (1) round annular alchemist's radiant eight-point gold coronet with hollow centre; (2) small turned brass decorative book corner in L shape; (3) amber faceted sunburst for a single fleck of magic; (4) a small indigo and gilt pointed ribbon bookmark. Consistent scale, no light colored square mat, bake no ground plane.",
+      "cells": [
+        "compass",
+        "paw_cap",
+        "wheat_wreath",
+        "oak_wreath",
+        "crowned_wreath",
+        "helm",
+        "enraged_helm",
+        "quill",
+        "completed_seal",
+        "current_lantern",
+        "future_knot",
+        "castle_gate",
+        "coronet",
+        "book_corner",
+        "treasure_spark",
+        "bookmark"
+      ]
+    },
+    {
+      "path": "assets/illustrated/fieldcraft/chapters_and_threats.webp",
+      "grid": [
+        3,
+        3
+      ],
+      "pixels": [
+        576,
+        576
+      ],
+      "sha256": "82f67ca351ab6cff2de39764775e2758958403a4c527aeaa9b35e2e75363e571",
+      "raw_sha256": "543f15490d6f0566bfe39eb5acf516a794431107036f8bb3863022ba0bd13613",
+      "prompt": "Production sprite atlas of NINE independent miniature Arthurian book illuminations, invisibly arranged in an EXACT evenly spaced 3 columns by 3 rows GRID in a square transparent canvas. Each isolated object occupies 70–76% of its tile; clear gutters all around. Original Golden Knight canine storybook style with strong sepia pen silhouette, hand laid gold leaf, matte gouache, bold simple form and rich colored enamel at small sizes. NO text, letters, digits, labels, frames or common ground. Row 1 L-R: a sword embedded in a rough grey stone with wheat; a small oaken round table seen from above with a painted heraldic shield lying atop; an ivory hand emerging from turquoise lake water with a silver sword. Row 2 L-R: a mossy bronze bell half-submerged in blue river water; two intertwined dragon heads, one ruby red and the other pearl white; a torn deep navy and antique gold knight's campaign standard lying against a dented helm. Row 3 L-R: a distinct round sunburst scorch mark for a radial spell, a three-claw ochre slashing fan to indicate a sweeping arc, a single crimson tipped rightward fletched dart indicating a charge. Make each of these nine images separate and readable. Transparent background.",
+      "cells": [
+        "sword_in_stone",
+        "round_table",
+        "lady_of_the_lake",
+        "drowned_bell",
+        "red_and_white_dragons",
+        "camlann_standard",
+        "impact",
+        "fan_claw",
+        "charge_arrow"
+      ]
+    },
+    {
+      "path": "assets/illustrated/motion/field_chests.png",
+      "grid": [
+        4,
+        3
+      ],
+      "pixels": [
+        512,
+        384
+      ],
+      "sha256": "992eaa654ad2ca8b1326aa431ee074d5c8810919262028831d192aeb4df6361b",
+      "raw_sha256": "8e47960e0f0bef7cc7079bc8208a6e7861cf113d01854b50c6bd8248763066bc",
+      "prompt": "Make a game-ready TRANSPARENT sprite animation sheet of 12 small treasure chests for a lovingly hand painted canine medieval storybook game. Exact layout: FOUR evenly spaced COLUMNS (animation frames), THREE evenly spaced ROWS (three treasure classes), landscape 4:3, twelve cells total, absolutely aligned on a regular grid. Each cell is square with transparent margins. All boxes are drawn in the SAME slightly elevated three-quarter front perspective facing right. For every row the wooden bottom remains IDENTICAL in material, footprint and baseline (at 76% down cell); only the hinged lid and the visible treasure change. COLUMN 1 closed and latched, COLUMN 2 small ajar at 20 degrees, COLUMN 3 halfway open at 55 degrees, COLUMN 4 fully open lid 85 degrees with contents visible. ROW 1: ordinary small honey oak provision coffer, narrow iron hoops and one carved bone clasp, bread provisions inside. ROW 2: elite deep teal enamel travel strongbox with a silver moon-shaped clasp, silver pieces inside. ROW 3: royal oxblood and gilt vaulted relic chest with a canine-crown clasp, golden coins and a faint sun gem inside. Warm storybook gouache and pen, rich matte lacquer, readable silhouettes, amber and blue shadows. No humanoids, text, labels, cell grid, plinths, halos or floating particles. Real alpha transparent everywhere between objects, sufficient gutters so sprites never overlap.",
+      "rows": [
+        "provisions",
+        "lunar_silver",
+        "royal_sunstone"
+      ],
+      "columns": [
+        "closed",
+        "unlatched",
+        "half_open",
+        "open"
+      ],
+      "foot_row": 109,
+      "replaces": "docs/validation/field-chests/art.json"
+    }
+  ]
+}

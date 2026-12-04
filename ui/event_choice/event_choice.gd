@@ -231,6 +231,9 @@ func _make_card(opt: Dictionary, index: int, estimate: String, starter: String) 
 		icon_path = LADY_PORTRAIT
 	if icon_path != "" and ResourceLoader.exists(icon_path):
 		var tex := load(icon_path) as Texture2D
+		if route and BuildRoutes.is_route_event(event_id):
+			var profession := StringName(String(event_id).trim_prefix("route_"))
+			tex = UltimateArt.seal(profession)
 		if tex != null:
 			var icon := _card_image(tex, Vector2(12, 12))
 			icon.name = "Icon"
@@ -259,7 +262,7 @@ func _card_image(texture: Texture2D, dimensions: Vector2) -> TextureRect:
 	image.texture = texture
 	image.custom_minimum_size = dimensions
 	image.size = dimensions
-	image.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	image.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return image
 

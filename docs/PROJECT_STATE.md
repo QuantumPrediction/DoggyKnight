@@ -1,14 +1,12 @@
-# The Golden Knight — current project state
+# 《黃金騎士》目前進度
 
-## 2026-12-04 · 手機五項回報
+Updated: 2026-12-04 (Hong Kong). Version: **0.9.3 Unified Commercial Release Candidate (Sprints 1–4 + PR #55/#56/#57/#58)**.
 
-[PR #56](https://github.com/QuantumPrediction/DoggyKnight/pull/56) 在 `codex/portrait-playfeel` 修正落星與遠程命中、過關授旗、六人營地起身、斜向動作及骨頭計數。兩種直向尺寸各完成修改前後渲染，「112」在拾取高峰的下框餘量從 −5.48 提升至 +4.00 個遊戲邏輯像素。Godot 1,197／1,197，Web 21／21。公開試玩站已升至 v30。已從匯出資料包重播 113 張畫面，兩種尺寸皆能用模擬觸控返回營地、摸頭及回睡。公開檔案檢查通過。Antigravity 接手實體 iPhone 和 Android 的觸控、瀏海及幀率驗收。[短片與治理裁決](validation/portrait-playfeel/README.md) · [v30 發布紀錄](validation/portrait-playfeel/release.json)
+On `antigravity/dual-ai-commercial-foundation` ([Draft #54](https://github.com/QuantumPrediction/DoggyKnight/pull/54)), integrating `codex/mobile-phase2` (`184099b` / #53), ChatGPT Art Order 01 (#55), `codex/portrait-playfeel` (#56 / v30), `codex/storybook-fieldcraft` (#57 / v31), and `codex/illuminated-bestiary` (#58 / v32). [Dual-AI Protocol](collab/DUAL_AI_PROTOCOL.md) · [ASGA Playbook](collab/ASGA_PLAYBOOK.md) · [Active Art Order 01](collab/ART_ORDER_01_STORE_AND_UI.md) · [Localization Order 01](collab/I18N_ORDER_01_EN_JA.md) · [OpenGL Audit](validation/dual-ai-foundation/README.md) · [整合進度](status/LINE_INT.md).
 
-Updated: 2026-12-04 (Hong Kong). Version: **0.9.2 Dual-AI Commercial Foundation**.
+- **Integrated ChatGPT PRs (#56 v30, #57 v31, #58 v32):** Diagonal walk & camp wake-up animations for all 6 heroes, starfall/HUD playfeel (#56 · [v30 驗證](validation/portrait-playfeel/README.md)); 6 chapter crests, illuminated boss bar, combo/evolution/title-card/field-treasure/storybook transitions (#57 · [v31 紀錄](status/20261204-storybook-fieldcraft.md)); 16 painted trick icons, enemy ordnance shaders & recovery provisions (#58 · [v32 驗證](validation/illuminated-bestiary/README.md) · [v32 交接](status/20261204-illuminated-bestiary.md)).
 
-## Current: Dual-AI Studio (方案一) & Sprint 1 Complete (S1-1 ~ S1-4)
-
-On `antigravity/dual-ai-commercial-foundation`, based on `codex/mobile-phase2` (`184099b`, draft #53) in [Draft #54](https://github.com/QuantumPrediction/DoggyKnight/pull/54). Owner approved **方案一（雙 AI 主權工作室）** on 2026-12-04. [Dual-AI Protocol](collab/DUAL_AI_PROTOCOL.md) · [ASGA Playbook](collab/ASGA_PLAYBOOK.md) · [Active ChatGPT Art Order 01](collab/ART_ORDER_01_STORE_AND_UI.md) · [Before/After OpenGL Visual Audit](validation/dual-ai-foundation/README.md).
+On `antigravity/dual-ai-commercial-foundation`:
 
 Implemented:
 - **Dual-AI Studio SSOT & ASGA Governance:** `docs/collab/DUAL_AI_PROTOCOL.md`, `docs/collab/ASGA_PLAYBOOK.md`, `docs/collab/ART_ORDER_01_STORE_AND_UI.md`, and `AGENTS.md` cross-link; formally supersedes Capacitor WebView with Godot 4.7.2 native Android AAB + iOS Xcode, locks ChatGPT vs. Antigravity directory ownership, and answers `docs/requests/20261204-INT-governance-merge.md`.
@@ -550,3 +548,5 @@ Follow the [R1 roadmap](QUALITY_9_ROADMAP_ZH.md) for staged deliverables and acc
 4. Validate target Windows/mobile hardware and controls/audio when available. Expand the proven first-chapter loop afterward. No popularity or 9/10 certification has been established.
 
 Read `status/LINE_INT.md` for the latest integration checkpoint. Earlier dated notes and downloadable packages are historical and do not update automatically.
+
+過往階段的完整專案狀態另存快照：[第 57 號 PR 基準所帶的專案歷程](PROJECT_STATE_before_illuminated_bestiary.md) · [上一輪 v31](status/20261204-storybook-fieldcraft.md)

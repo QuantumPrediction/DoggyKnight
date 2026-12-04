@@ -6,6 +6,7 @@ extends Node2D
 ## 場上沒有敵人一小段時間後(或過關時),寶箱自己滑向金毛,獎勵不會因為換關而漏掉。
 ## 圖:assets/sprites/chest/chest_frames.tres(idle、open;C 線原地替換)。數值在 data/enemies/loot_tuning.tres。
 
+const Art = preload("res://ui/illustrated/fieldcraft_art.gd")
 const GROUP: StringName = &"chest"
 const PLAYER_GROUP: StringName = &"player"
 const ENEMY_GROUP: StringName = &"enemy"
@@ -31,6 +32,7 @@ var _force_magnet: bool = false
 
 
 func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	add_to_group(GROUP)
 	if tuning == null:
 		tuning = Loot.tuning()
@@ -73,12 +75,14 @@ func _physics_process(delta: float) -> void:
 				phase = Phase.IDLE
 				if _sprite != null:
 					_sprite.position.y = 0.0
-					_sprite.scale = Vector2(1.2, 0.8)
+					_sprite.scale = Vector2(1.08, 0.94)
 				CombatFx.particles(self, &"footstep_dust", global_position, true)
 		Phase.IDLE, Phase.MAGNET:
 			_tick_waiting(delta)
 		Phase.OPEN:
 			_linger_left -= delta
+			if _sprite != null:
+				_sprite.scale = _sprite.scale.move_toward(Vector2.ONE, 1.2 * delta)
 			if _sprite != null and _linger_left < 0.25:
 				_sprite.modulate.a = clampf(_linger_left / 0.25, 0.0, 1.0)
 			if _linger_left <= 0.0:
@@ -129,7 +133,7 @@ func open() -> void:
 	_linger_left = tuning.chest_open_linger if tuning != null else 0.7
 	if _sprite != null:
 		_sprite.position = Vector2.ZERO
-		_sprite.scale = Vector2(1.15, 0.9)
+		_sprite.scale = Vector2(1.04, 0.97)
 		if _sprite.sprite_frames != null and _sprite.sprite_frames.has_animation(&"open"):
 			_sprite.play(&"open")
 	CombatFx.sfx(&"chest_open", &"pickup")
@@ -138,7 +142,7 @@ func open() -> void:
 	CombatFx.particles(self, &"sparkle", top, false, true)
 	CombatFx.particles(self, &"star_burst", top, false, tier > 0)
 	if tier >= 2:
-		CombatFx.particles(self, &"confetti", top, false, true)
+		CombatFx.particles(self, &"sparkle", top + Vector2(0, -5), false, true)
 	var glow := _glow()
 	CombatFx.ring(self, global_position + Vector2(0, -6), 3.0, 18.0 + 6.0 * float(tier), 0.4, Color(glow, 0.95), 2.0)
 	CombatFx.ring(self, global_position + Vector2(0, -6), 2.0, 12.0, 0.25, Color(1, 1, 1, 0.5), 1.0, false, true)
@@ -164,27 +168,26 @@ func _tint() -> Color:
 
 
 func _draw() -> void:
-	# 腳下的光與頭上的光柱(打開後光柱散開淡出)。全部用程式畫,不會被 C 線換圖影響。
 	var glow := _glow()
-	var pulse := 0.75 + 0.25 * sin(_age * 4.0)
-	var fade := 1.0
-	if phase == Phase.OPEN:
-		fade = clampf(_linger_left / maxf(tuning.chest_open_linger, 0.001), 0.0, 1.0)
-	var lift := _sprite.position.y if _sprite != null else 0.0
-	draw_set_transform(Vector2(0, 1), 0.0, Vector2(1.0, 0.45))
-	draw_circle(Vector2.ZERO, 13.0 + 2.0 * float(tier), Color(glow, glow.a * 0.7 * pulse * fade))
-	draw_circle(Vector2.ZERO, 8.0, Color(glow, minf(1.0, glow.a * 1.1) * pulse * fade))
+	var pulse := 0.84 + 0.16 * sin(_age * 3.0)
+	var fade := clampf(_linger_left / maxf(tuning.chest_open_linger, 0.001), 0.0, 1.0) if opened else 1.0
+	var lift := maxf(0, -_sprite.position.y) if _sprite != null else 0.0
+	var height_ratio := clampf(lift / maxf(tuning.chest_pop_height, 1), 0, 1)
+	draw_set_transform(Vector2(0, 0.8), 0.0, Vector2(1.0, 0.30))
+	draw_circle(Vector2.ZERO, (10.0 + tier) * (1.0 - 0.34 * height_ratio), Color(Color("352d24"), (0.43 - 0.18 * height_ratio) * fade), true, -1, true)
+	draw_arc(Vector2.ZERO, 10.0 + tier, 0, TAU, 40, Color(glow, 0.38 * (1.0 - height_ratio) * pulse * fade), 1.2, true)
 	draw_set_transform(Vector2.ZERO)
 	if phase == Phase.POP:
 		return
-	var beam_w := 6.0 + 2.0 * float(tier)
-	var beam_h := 34.0 + 10.0 * float(tier)
-	if phase == Phase.OPEN:
-		beam_w += 10.0 * (1.0 - fade)
-	var beam := Rect2(Vector2(-beam_w * 0.5, -beam_h + lift - 4.0), Vector2(beam_w, beam_h))
-	draw_rect(_snap(beam), Color(glow, 0.28 * pulse * fade))
-	draw_rect(_snap(beam.grow_individual(-beam_w * 0.3, 0, -beam_w * 0.3, 0)), Color(1, 1, 1, 0.12 * pulse * fade))
-
-
-static func _snap(rect: Rect2) -> Rect2:
-	return Rect2(rect.position.round(), rect.size.round())
+	var h := 24.0 + 6.0 * tier
+	var spread := 2.0 + tier + (1.0 - fade) * 5
+	var base := Vector2(0, -9)
+	var rim := Color(glow.lerp(Color("ffe5ad"), 0.45), 0.41 * pulse * fade)
+	var clear := Color(rim, 0.0)
+	var points := PackedVector2Array([base + Vector2(-2, 0), base + Vector2(-spread - 3, -h), base + Vector2(spread + 3, -h), base + Vector2(2, 0)])
+	draw_polygon(points, PackedColorArray([rim, clear, clear, rim]))
+	for i in tier + 1:
+		var t := fposmod(_age * 0.48 + i * 0.37, 1.0)
+		var star := Vector2(sin(t * PI + i * 2) * (2.0 + i), -14 - t * h)
+		var scale_px := 2.2 + 2.8 * sin(t * PI)
+		draw_texture_rect(Art.mark(Art.GLINT), Rect2(star - Vector2.ONE * scale_px * 0.5, Vector2.ONE * scale_px), false, Color(Color.WHITE, sin(PI * t) * fade))

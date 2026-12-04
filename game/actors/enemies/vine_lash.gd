@@ -1,11 +1,9 @@
 class_name VineLash
 extends Node2D
-## v2.6 綠騎士的藤鞭(程式畫的):沿著預警線很快地甩出去(extend_time 秒)、停一下,再縮回淡出。
+## v2.6 綠騎士的藤鞭:沿著預警線很快地甩出去(extend_time 秒)、停一下,再縮回淡出。
 ## 只是畫面;打中的判定在 GreenKnightBoss._lash()(和預警線同一個範圍)。在群組 combat_fx。
 
-const VINE := Color("3f7a32")
-const VINE_LIGHT := Color("8fcf5a")
-const LEAF := Color("5fa83a")
+var _sprig := BestiaryArt.subject("relics", &"sprig")
 
 var direction: Vector2 = Vector2.RIGHT
 var length: float = 100.0
@@ -30,6 +28,7 @@ static func lash(host: Node, from: Vector2, dir: Vector2, p_length: float, p_wid
 
 
 func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	add_to_group(&"combat_fx")
 	z_index = 1
 
@@ -43,24 +42,34 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var reach := length * clampf(_age / maxf(extend_time, 0.001), 0.0, 1.0)
-	var fade := 1.0 - clampf((_age - extend_time - hold_time) / maxf(fade_time, 0.001), 0.0, 1.0)
-	var normal := direction.orthogonal()
-	var points := PackedVector2Array()
-	var steps := maxi(4, int(reach / 6.0))
+	var unfurl := clampf(_age / maxf(extend_time, 0.001), 0.0, 1.0)
+	var retract := smoothstep(0.0, maxf(fade_time, 0.001), _age - extend_time - hold_time)
+	var reach := length * unfurl * (1.0 - retract)
+	if reach <= 0.1:
+		return
+	var sections := maxi(1, ceili(length / 19.0))
+	var segment := length / sections
+	var fade := 1.0 - retract
+	draw_set_transform(Vector2.ZERO, direction.angle(), Vector2.ONE)
+	var stem := PackedVector2Array()
+	var steps := maxi(2, ceili(reach / 5.0))
 	for i in steps + 1:
-		var t := float(i) / float(steps)
-		var wave := sin(t * 9.0 + _age * 30.0) * width * 0.18 * (1.0 - t * 0.5)
-		points.append(direction * reach * t + normal * wave)
-	if points.size() >= 2:
-		draw_polyline(points, Color(0, 0, 0, 0.35 * fade), width * 0.55 + 2.0)
-		draw_polyline(points, Color(VINE, fade), width * 0.55)
-		draw_polyline(points, Color(VINE_LIGHT, 0.8 * fade), 1.0)
-	# 小葉子。
-	var leaves := int(reach / 14.0)
-	for i in leaves:
-		var at := direction * (7.0 + 14.0 * float(i)) + normal * (3.0 if i % 2 == 0 else -3.0)
-		draw_circle(at, 2.0, Color(LEAF, fade))
-	# 鞭梢的白光(打中的一刻)。
-	if _age <= extend_time + hold_time:
-		draw_circle(direction * reach, width * 0.4, Color(1, 1, 0.85, 0.7 * fade))
+		var x := reach * float(i) / steps
+		stem.append(Vector2(x, sin(x * 0.11 - _age * 11.0) * width * 0.14))
+	draw_polyline(stem, Color(Color("313521"), fade), width * 0.48, true)
+	draw_polyline(stem, Color(Color("788343"), fade), width * 0.26, true)
+	for i in sections:
+		var x := i*segment
+		var span := minf(segment, reach - x)
+		if span <= 0.0:
+			break
+		var wave := sin(float(i)*0.9 - _age*12.0) * width*0.1
+		var y := -width*0.55 + wave
+		var rect := Rect2(x, y, span + minf(0.7, reach-x-span), width)
+		var source := Rect2(2.0, 21.0, 122.0*span/segment, 82.0)
+		draw_texture_rect_region(_sprig, rect, source, Color(1,1,1,fade))
+	var tip := stem[-1]
+	var barb := PackedVector2Array([tip, tip - Vector2(minf(reach, 4.5), width*0.34), tip - Vector2(minf(reach, 2.5), 0.0)])
+	if reach > 2.0:
+		draw_colored_polygon(barb, Color(Color("d8ba71"), fade))
+	draw_set_transform(Vector2.ZERO)

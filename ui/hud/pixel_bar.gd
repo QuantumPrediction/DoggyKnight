@@ -29,6 +29,7 @@ var _shown: float = 1.0
 var _trail: float = 1.0
 var _trail_wait: float = 0.0
 var _time: float = 0.0
+var _gain_from := 1.0
 var _gain_flash: float = 0.0
 
 
@@ -37,14 +38,17 @@ func _ready() -> void:
 
 
 func set_values(current: float, maximum: float) -> void:
+	var previous := ratio()
 	max_value = maxf(maximum, 0.0001)
 	value = clampf(current, 0.0, max_value)
 	var r := ratio()
-	if r < _shown:
-		_trail = maxf(_trail, _shown)
+	if r < previous:
+		_gain_flash = 0.0
+		_trail = maxf(_trail, maxf(previous, _shown))
 		_trail_wait = TRAIL_DELAY
-	elif r > _shown + 0.001:
-		_gain_flash = 0.25
+	elif r > previous + 0.001:
+		_gain_from = minf(previous, _gain_from) if _gain_flash > 0.0 else previous
+		_gain_flash = 0.38
 	queue_redraw()
 
 
@@ -66,6 +70,8 @@ func is_low() -> bool:
 func snap_to_value() -> void:
 	_shown = ratio()
 	_trail = _shown
+	_trail_wait = 0.0
+	_gain_flash = 0.0
 	queue_redraw()
 
 
@@ -117,16 +123,21 @@ func _draw() -> void:
 	if fill_w > 0.0:
 		var col := fill_color
 		var light := fill_light
-		if flash_when_full and is_full() and fmod(_time, 0.5) < 0.25:
-			col = PaletteColors.YELLOW
-			light = PaletteColors.WHITE
-		if is_low() and fmod(_time, 0.62) < 0.18:
-			col = light
-			light = PaletteColors.WHITE
-		if _gain_flash > 0.0 and fmod(_gain_flash, 0.1) > 0.05:
-			col = gain_color
+		if is_low():
+			var beat := pow(maxf(0.0, sin(TAU * _time / 0.88)), 5)
+			col = col.lerp(light, beat * 0.48)
 		draw_rect(Rect2(inner.position, Vector2(fill_w, inner.size.y)), col)
 		draw_rect(Rect2(inner.position, Vector2(fill_w, 1)), light)
+		if _gain_flash > 0:
+			var start := clampf(inner.size.x * _gain_from, 0.0, fill_w)
+			if fill_w > start:
+				draw_rect(Rect2(inner.position + Vector2(start, 0), Vector2(fill_w - start, inner.size.y)), Color(gain_color, _gain_flash / 0.38 * 0.62))
+		if flash_when_full and is_full() and fill_w > 4:
+			var head := fmod(_time / 1.8, 1.0) * (fill_w + 8) - 4
+			var start := clampf(head - 3, 0, fill_w)
+			var end := clampf(head + 1, 0, fill_w)
+			if end > start:
+				draw_rect(Rect2(inner.position + Vector2(start, 0), Vector2(end - start, inner.size.y)), Color("fff0ab9c"))
 		if inner.size.y >= 4:
 			draw_rect(Rect2(inner.position + Vector2(0, inner.size.y - 1), Vector2(fill_w, 1)), fill_dark)
 		# v2.5 (CR3):亮面的小反光(左上兩格)與填色前端的一條亮邊,像一管有光澤的液體
