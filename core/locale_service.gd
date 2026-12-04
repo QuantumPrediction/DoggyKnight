@@ -13,7 +13,13 @@ const LOCALE_LABELS := {
 	"zh_TW": "繁體中文",
 	"en": "English",
 	"ja": "日本語",
+	"ko": "한국어",
 }
+
+
+static func _has_korean_font_glyphs() -> bool:
+	var font := load("res://assets/fonts/StorySans.otf") as Font
+	return font != null and font.has_char(0xAC00) and font.has_char(0xD55C)
 
 
 static func supported_locales() -> PackedStringArray:
@@ -22,6 +28,8 @@ static func supported_locales() -> PackedStringArray:
 		list.append("en")
 	if ResourceLoader.exists("res://i18n/strings.ja.translation"):
 		list.append("ja")
+	if ResourceLoader.exists("res://i18n/strings.ko.translation") and _has_korean_font_glyphs():
+		list.append("ko")
 	return list
 
 
@@ -34,6 +42,8 @@ static func normalize_locale(code: String) -> String:
 		return "en"
 	if lower.begins_with("ja") and supported.has("ja"):
 		return "ja"
+	if lower.begins_with("ko") and supported.has("ko"):
+		return "ko"
 	return DEFAULT_LOCALE
 
 

@@ -110,6 +110,22 @@ Integrated all 8 WebP + 4 JSON files delivered by ChatGPT under `ART_ORDER_01_ST
 3. **S3-3 Full Codebase Exhaustive Regression (`tools/run_tests.sh`):**
    - **Official `TEST_TIMEOUT=900 bash tools/run_tests.sh`: 1,203 / 1,203 PASS** (`0 failed, 0 broken files`, exit code `0`, 0 script errors).
 
+## Sprint 4 Complete (`S4-1` ~ `S4-4`) — Mobile Payload Slimming (`74.43 MB`), Global Store Pack & 1,206/1,206 PASS
+
+1. **S4-1 Mobile Package Slimming (`< 80 MB` Commercial Target Achieved):**
+   - Fixed critical `export_presets.cfg` exclusion gap: added `docs/*` (**201 MB** of validation screenshots & markdown) to `exclude_filter` on `Android`, `Android AAB`, `Android Sandbox`, and `iOS`, enforced by `tests/line_d/test_export_presets.gd`.
+   - Switched 47 large `assets/illustrated/**/*.png.import` textures (`>= 256 KB`) from Lossless (`compress/mode=0`) to Lossy WebP (`compress/mode=1`, `quality=0.88`) without altering source PNG files or `ART_MANIFEST.json` hashes: `.godot/imported/*.ctex` shrunk **`93.8 MB → 43.96 MB`** (`-49.8 MB`), bringing estimated mobile PCK total to **`74.43 MB`** (`ctex 43.96 + music 22.34 + sfx 0.85 + fonts 4.91 + code/data 2.36`).
+   - Re-rendered all 23 live OpenGL frames after WebP compression and visually verified zero quality degradation and zero alpha artifacts on `camp_360x640.png`, `hud_1_4_guard_360x640.png`, `armory_360x640.png`, and `results_1_6_360x640.png`.
+2. **S4-2 Korean (`ko`) Font-Guarded Pipeline (`tools/rebuild_story_fonts.py`, `core/locale_service.gd`):**
+   - Upgraded `tools/rebuild_story_fonts.py` to subset Kana (`0x3040..0x30FF`) and Hangul (`0xAC00..0xD7A3`, `0x3130..0x318F`) alongside CJK Unified Ideographs from Noto CJK (existing OFL 1.1 license).
+   - Added font-glyph guard (`LocaleService._has_korean_font_glyphs()`) so `ko` only activates when BOTH `strings.ko.translation` AND Hangul font glyphs are bundled (zero Tofu `□□□` risk).
+3. **S4-3 Global App Store & Google Play Submission Pack (`store/`, `export/release_audit.py`):**
+   - Authored commercial v1.0 global ASO listings and privacy policy: `store/listing_en.md`, `store/listing_ja.md`, `store/privacy_policy_en.md`, updated `store/README.md`.
+   - Added Commercial v1.0 Compliance Matrix to `store/content_rating_answers.md`, `store/data_safety_answers.md`, and `store/app_privacy_answers.md` locking the **13+ General Audience (Non-Kids / Non-Designed-for-Families)** red line, IAP/StoreKit 2/Play Billing declarations, and Forge Chest 20%/10-pull pity odds disclosure.
+   - Added one-command pre-submission auditor `export/release_audit.py` (**AUDIT PASS**, `74.43 MB < 80 MB`) and `tests/mobile/test_release_readiness.gd`.
+4. **S4-4 Exhaustive Regression Verification:**
+   - **Official `TEST_TIMEOUT=900 bash tools/run_tests.sh`: 1,206 / 1,206 PASS** (`0 failed, 0 broken files`, exit code `0`, 0 script errors).
+
 ## Remaining Gates (Honest Disclosure)
-- Remaining `en` camp/story rows + full `ja` copywriting (`docs/collab/I18N_ORDER_01_EN_JA.md`), Korean Hangul font bundling (`NotoSansKR`) + `ko` strings, real Google Play Billing / StoreKit 2 / AdMob live key activation, and physical iOS/Android device playtesting remain open.
+- Remaining `en` camp/story rows + full `ja` copywriting (`docs/collab/I18N_ORDER_01_EN_JA.md`), Korean Hangul font subset rebuild (`fontTools`) + `ko` strings, real Google Play Billing / StoreKit 2 / AdMob live key activation & server receipt verification, and physical iOS/Android device playtesting remain open until store launch sign-off.
 - Known Godot exit resource warnings (pre-existing ObjectDB/RID/resource cleanup messages in headless exit) remain unchanged from baseline.

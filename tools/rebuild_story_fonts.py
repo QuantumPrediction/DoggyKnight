@@ -16,11 +16,18 @@ def localized_ideographs(project):
         with source.open(encoding="utf-8-sig", newline="") as stream:
             for row in csv.reader(stream):
                 for field in row[1:]:
-                    points.update(ord(char) for char in field if 0x3400 <= ord(char) <= 0x9fff)
+                    for char in field:
+                        cp = ord(char)
+                        # CJK Unified Ideographs, Hiragana/Katakana, and Hangul Syllables/Jamo
+                        if (0x3040 <= cp <= 0x30FF) or (0x3400 <= cp <= 0x9FFF) or (0xAC00 <= cp <= 0xD7A3) or (0x3130 <= cp <= 0x318F):
+                            points.add(cp)
     return points
 
 
-def rebuild(project, requested, translated_only):
+def rebuild(project, requested, translated_only, include_korean_base=False):
+    if include_korean_base:
+        # Include Hangul compatibility jamo + KS X 1001 common syllables range if explicitly requested
+        requested = set(requested) | set(range(0xAC00, 0xD7A4))
     for family in ("Sans", "Serif"):
         destination = project / "assets/fonts" / f"Story{family}.otf"
         with TTFont(destination) as current:
@@ -42,10 +49,10 @@ def rebuild(project, requested, translated_only):
             selection.populate(unicodes=original | requested)
             selection.subset(font)
             if translated_only and not (original | requested) <= set(font.getBestCmap()):
-                raise ValueError(f"Incomplete Traditional Chinese coverage for {destination.name}")
+                raise ValueError(f"Incomplete CJK/Kana/Hangul coverage for {destination.name}")
             font.save(destination)
             print(f"{destination.name}: {len(font.getBestCmap())} code points"
-                  + (f", added {''.join(map(chr, sorted(missing)))}" if translated_only else ""))
+                  + (f", added {len(missing)} glyphs" if translated_only else ""))
 
 
 def main():

@@ -5,15 +5,18 @@
 
 | 檔案 | 內容 |
 | --- | --- |
-| `listing_zh-Hant.md` | 商店頁面文字:名稱、簡短說明、完整說明、App Store 副標題與關鍵字 |
-| `privacy_policy_zh-Hant.md` | 隱私權政策(內容:不收集任何資料)。要放在任何可公開瀏覽的網址 |
-| `data_safety_answers.md` | Google Play「資料安全」表單的建議答案 |
-| `app_privacy_answers.md` | Apple「App 隱私」標籤的建議答案 |
-| `content_rating_answers.md` | Google Play(IARC)與 Apple 年齡分級問卷的建議答案 |
+| `listing_zh-Hant.md` | 商店頁面文字(繁體中文):名稱、簡短說明、完整說明、App Store 副標題與關鍵字 |
+| `listing_en.md` | 全球英文商店頁 ASO 文案（6 章 36 關、6 英雄犬、軍械工坊與留存賣點） |
+| `listing_ja.md` | 日本市場日文商店頁 ASO 文案（ゴールデンナイト、片手絵本RPG） |
+| `privacy_policy_zh-Hant.md` | 隱私權政策（繁中原型版）；商用 1.0 同步參閱英文版 |
+| `privacy_policy_en.md` | 全球英文隱私權政策（涵蓋 13+ 一般大眾、原生內購與自願激勵廣告揭露） |
+| `data_safety_answers.md` | Google Play「資料安全」表單建議答案（含商用 1.0 13+ 非兒童專區紅線） |
+| `app_privacy_answers.md` | Apple「App 隱私」標籤建議答案（含 StoreKit 2 / ATT 商用 1.0 清單） |
+| `content_rating_answers.md` | Google Play(IARC)與 Apple 年齡分級建議答案（含鍛造寶箱機率揭露） |
 | `screenshots/capture.gd` | 自動截圖腳本,輸出商店要求的尺寸 |
 
-這些答案**只在目前的設計下成立**:不連網、沒有廣告、沒有內購、沒有分析、沒有帳號。
-加入任何一項(見 `platform/README.md`),全部都要重填。
+送審前請在專案根目錄執行 `python3 export/release_audit.py` 一鍵檢核體積（< 80 MB）、排除清單、多語系佔位符與商店檔案完整性。
+原型答案只在關閉金流／廣告時成立；商用 1.0 啟用真實金流或激勵廣告前，請依各檔底部的「商用 v1.0 上架更新清單」逐項填寫。
 
 ## 自動截圖
 

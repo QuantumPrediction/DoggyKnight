@@ -26,9 +26,16 @@ Implemented:
   - **S3-2 7-Day Knight's Welcome Carnival & Offline Royal Patrol (`game/progression/retention_rewards.gd`, `ui/characters/journey_panel.gd`, `title.gd`, `flow_main.gd`):** Cumulative 7-day check-in (Day 7: 60 Gems + 10 Hero Shards) and 12h-capped offline patrol rewards scaled by `chapters_cleared`, stored in `user://retention.cfg` (zero v13 schema mutation) with atomic `SaveService` commits (`FlowMain._retention_transaction`) and golden Title `JourneyButton` highlight. Visually verified in `journey_rewards_zh_360x640.png` & `journey_rewards_en_540x960.png`; covered by `tests/mobile/test_retention_rewards.gd` and multi-language CSV test `tests/core/test_project_settings.gd`.
   - **S3-3 Exhaustive Verification:** Official `TEST_TIMEOUT=900 bash tools/run_tests.sh` passed **1,203 / 1,203** (`0 failed, 0 broken files`, exit code `0`, 0 script errors) + 23 live OpenGL Xvfb frames (`360×640`, `540×960`, `390×844` notched) visually audited. Known Godot exit resource warnings remain unchanged.
 
+- **Sprint 4 Complete (`S4-1` ~ `S4-4`) — Mobile Package `< 80 MB` (`74.43 MB`), Global Store Pack & 1,206/1,206 PASS:**
+  - **S4-1 Mobile Payload Slimming (`export_presets.cfg`, 47 `assets/illustrated/**/*.png.import`):** Excluded `docs/*` (201 MB) from Android/AAB/Sandbox/iOS presets (`test_export_presets.gd` enforced); switched 47 large illustrated PNG imports to Lossy WebP (`mode=1, q=0.88`), cutting `.godot/imported/*.ctex` from `93.8 MB → 43.96 MB` and estimated mobile PCK to **`74.43 MB`** (`< 80 MB`). Re-audited live OpenGL frames with zero visible degradation or alpha fringe.
+  - **S4-2 Korean Font-Guarded Pipeline (`tools/rebuild_story_fonts.py`, `core/locale_service.gd`):** Extended font subsetter for Kana & Hangul and guarded `ko` in `LocaleService` behind live Hangul glyph detection (preventing Tofu boxes).
+  - **S4-3 Global Store ASO & Compliance Pack (`store/`, `export/release_audit.py`, `tests/mobile/test_release_readiness.gd`):** Added `store/listing_en.md`, `store/listing_ja.md`, `store/privacy_policy_en.md`, and Commercial v1.0 compliance addenda locking the **13+ Non-Kids / Non-Designed-for-Families** red line + Forge Chest odds disclosure; `python3 export/release_audit.py` passed (`74.43 MB`, 905 keys / 293 EN with 100% placeholder parity).
+  - **S4-4 Exhaustive Verification:** Official `TEST_TIMEOUT=900 bash tools/run_tests.sh` passed **1,206 / 1,206** (`0 failed, 0 broken files`, exit code `0`, 0 script errors).
+
 Next concrete steps:
-1. Dispatch `docs/collab/I18N_ORDER_01_EN_JA.md` to ChatGPT when ready to complete remaining `en` + full `ja` copywriting; bundle `NotoSansKR` for `ko` in Sprint 4 alongside native Android AAB / iOS Xcode build & store console setup.
-2. No PR merged and no real payment/ad SDK activated in this commit.
+1. Dispatch `docs/collab/I18N_ORDER_01_EN_JA.md` to ChatGPT when ready to complete remaining `en` + full `ja` copywriting; coordinate owner review of Draft PR #54 (`antigravity/dual-ai-commercial-foundation`) and PR #53/#55 merge sequencing.
+2. Upon owner go-live authorization: configure real Play Console / App Store Connect product IDs, AdMob/MAX rewarded ad units, host `store/privacy_policy_en.md`, build native Android AAB (`export/build_android.sh aab`) & iOS Xcode archive, and execute physical-device QA.
+3. No PR merged and no real payment/ad SDK activated in this commit.
 
 ## Previous: Phase 2 shop candidate
 
