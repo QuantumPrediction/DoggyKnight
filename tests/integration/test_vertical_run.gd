@@ -50,9 +50,15 @@ func check_role(role: StringName) -> void:
 				player.sprite.flip_h = noise < 0.0
 				assert_eq(paint(player, Vector2(noise, direction.y), cycle), drawing)
 				assert_true(skin.transform.x.x > 0.0, "small changes in X cannot swap the painted weapon hand")
-	for direction: Vector2 in [Vector2(1, 1), Vector2(-1, -1), Vector2.RIGHT]:
-		assert_eq(paint(player, direction, 0.64).atlas.resource_path, side_path)
-		assert_eq(StoryArt.stride_phase(player.sprite, player.sprite.sprite_frames.get_frame_count(&"run"), 8), 5)
+	var diagonal_path := "res://assets/illustrated/motion/diagonal_%s.webp" % Characters.valid_id(role)
+	for direction: Vector2 in [Vector2(1, 1), Vector2(-1, -1)]:
+		var tile := paint(player, direction, 0.64)
+		assert_eq(tile.atlas.resource_path, diagonal_path)
+		assert_eq(tile.region.position.x, (5 if direction.y < 0.0 else 2) * StoryArt.HERO_TILE.x)
+		assert_eq(skin.scale.x < 0.0, direction.x < 0.0)
+		assert_false(WornGear.SOCKETS.locate(String(role), tile).is_empty(), "斜向奔跑時保留裝備插槽")
+	assert_eq(paint(player, Vector2.RIGHT, 0.64).atlas.resource_path, side_path)
+	assert_eq(StoryArt.stride_phase(player.sprite, player.sprite.sprite_frames.get_frame_count(&"run"), 8), 5)
 
 func test_knight_front_rear_and_diagonal() -> void:
 	await check_role(&"knight")
@@ -68,16 +74,18 @@ func test_turn_margin_and_animation_transition() -> void:
 	var side := paint(player, Vector2.RIGHT, 0.0)
 	var down := paint(player, Vector2.DOWN, 0.0)
 	assert_ne(side, down)
-	for tilt: float in [1.55, 1.605, 1.24, 1.59]:
-		assert_eq(paint(player, Vector2(1, tilt), 0.0), down, "retain view within the turn margin")
-	assert_eq(paint(player, Vector2(1, 1.18), 0.0), side)
-	assert_eq(paint(player, Vector2(1, 1.50), 0.0), side)
-	assert_eq(paint(player, Vector2(1, 1.70), 0.0), down)
+	for angle: float in [68.0, 66.0, 69.0]:
+		assert_eq(paint(player, Vector2.RIGHT.rotated(deg_to_rad(angle)), 0.0), down)
+	var diagonal := paint(player, Vector2.ONE, 0.0)
+	assert_ne(diagonal, side)
+	assert_ne(diagonal, down)
+	assert_eq(paint(player, Vector2.RIGHT.rotated(deg_to_rad(68.0)), 0.0), diagonal)
+	assert_eq(paint(player, Vector2.RIGHT.rotated(deg_to_rad(72.0)), 0.0), down)
 	player.sprite.play(&"idle")
 	var skin := player.sprite.get_node("IllustratedActor")
 	skin.call("_update")
 	assert_eq(skin.get("_tex"), StoryArt.motion_pose(&"knight", 0))
-	assert_eq(paint(player, Vector2(1, 1.50), 0.0), side, "a new run starts from the current input")
+	assert_eq(paint(player, Vector2.ONE, 0.0), diagonal)
 
 func test_normal_input_moves_the_actor_in_the_painted_direction() -> void:
 	var player := await start_role(&"archer")
@@ -119,3 +127,26 @@ func test_all_painted_feet_and_weapons_fit_the_registered_gutters() -> void:
 			assert_true(absi(bottom_right.y - 176) <= 2, "foot contact shares the existing ground line")
 			assert_true(bottom_right.y - top_left.y > 130, "the figure has a full painted body")
 	assert_eq(signatures.size(), 24)
+
+
+func test_all_six_identities_keep_their_paint_in_diagonal_run_and_rest() -> void:
+	var prior := GameState.current_character()
+	for id in Characters.IDS:
+		GameState.select_character(id)
+		var player := await start_role(Characters.archetype(id))
+		var sheet := "res://assets/illustrated/motion/diagonal_%s.webp" % id
+		for direction: Vector2 in [Vector2(1, 1), Vector2(-1, -1)]:
+			var tile := paint(player, direction, 0.0)
+			assert_eq(tile.atlas.resource_path, sheet)
+			player.stride_direction = direction.normalized()
+			player.stride_moving = false
+			player.sprite.play(&"idle")
+			var skin := player.sprite.get_node("IllustratedActor")
+			skin.call("_update")
+			var planted: AtlasTexture = skin.get("_tex")
+			assert_eq(planted.atlas.resource_path, sheet)
+			assert_eq(planted.region.position.x, (1 if direction.y > 0 else 4) * StoryArt.HERO_TILE.x)
+			player.stride_direction = Vector2.ZERO
+		arena.free()
+		arena = null
+	GameState.select_character(prior)

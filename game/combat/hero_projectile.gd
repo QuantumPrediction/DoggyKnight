@@ -80,14 +80,16 @@ func _physics_process(delta: float) -> void:
 		var at := enemy.global_position
 		var basic_contact := hits == 0 and not ultimate
 		var primary_id := enemy.get_instance_id()
-		_hit(host, enemy, damage if hits == 0 else maxi(1, roundi(damage * loadout.secondary_mult)))
+		var touch := Geometry2D.get_closest_point_to_segment(at, from, to) if from != to else from
+		var contact := at.move_toward(touch, GoldiePlayer._radius_of(enemy))
+		_hit(host, enemy, damage if hits == 0 else maxi(1, roundi(damage * loadout.secondary_mult)), contact)
 		if loadout.splash_radius > 0.0:
 			CombatFx.ring(host, at, 3.0, loadout.splash_radius, 0.24, loadout.accent, 1.5)
 			for other in get_tree().get_nodes_in_group(&"enemy"):
 				if hit_ids.size() >= MAX_SPLASH_TARGETS:
 					break
 				if host._is_valid_target(other) and not hit_ids.has(other.get_instance_id()) and at.distance_to(other.global_position) <= loadout.splash_radius + GoldiePlayer._radius_of(other):
-					_hit(host, other, maxi(1, roundi(damage * loadout.secondary_mult)))
+					_hit(host, other, maxi(1, roundi(damage * loadout.secondary_mult)), other.global_position)
 		if basic_contact:
 			host.abilities.primary_impact(host, at, primary_id, direction)
 			host.character_behavior.on_contact(at, primary_id)
@@ -105,11 +107,11 @@ func _physics_process(delta: float) -> void:
 	if remaining <= 0.0 or not Layout.ARENA_RECT.grow(12).has_point(global_position):
 		queue_free()
 
-func _hit(host: GoldiePlayer, enemy: Node2D, amount: int) -> void:
+func _hit(host: GoldiePlayer, enemy: Node2D, amount: int, contact: Vector2) -> void:
 	hit_ids.append(enemy.get_instance_id())
 	hits += 1
 	var style := DamageNumber.Style.ULTIMATE if ultimate else DamageNumber.Style.NORMAL
-	host._strike(enemy, amount, host.tuning.knockback_speed * 0.35, style)
+	host._strike(enemy, amount, host.tuning.knockback_speed * 0.35, style, true, contact)
 	host.last_swing_hits += 1
 	host.last_swing_damage = amount
 	if not ultimate:

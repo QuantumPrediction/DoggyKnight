@@ -211,6 +211,29 @@ func test_goldie_reacts_to_petting() -> void:
 	assert_eq(goldie.current_animation(), _camp.config.goldie_animation)
 
 
+func test_wake_is_grounded_and_can_reverse_from_the_current_pose() -> void:
+	_enter()
+	var dog := _camp.get_goldie()
+	var feet := dog.position
+	dog.pet()
+	assert_eq(dog.wake_phase, 0.0)
+	dog.advance(0.18)
+	assert_true(dog.wake_phase > 0.0 and dog.wake_phase < 1.0)
+	var raised := dog.wake_phase
+	dog.pet()
+	assert_eq(dog.wake_phase, raised)
+	dog.advance(_camp.config.pet_react_sec)
+	assert_eq(dog.wake_phase, 1.0)
+	dog.advance(0.24)
+	var lowering := dog.wake_phase
+	assert_true(lowering > 0.0 and lowering < 1.0)
+	dog.pet()
+	assert_eq(dog.wake_phase, lowering)
+	dog.advance(3.0)
+	assert_eq(dog.wake_phase, 0.0)
+	assert_eq(dog.position, feet)
+
+
 func test_tapping_goldie_on_screen_pets_her() -> void:
 	_enter()
 	var zone := _camp.find_child("PetZone", true, false) as Control
