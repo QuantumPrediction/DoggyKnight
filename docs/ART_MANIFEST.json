@@ -198,6 +198,125 @@
       "height": 1226,
       "bytes": 1708020,
       "sha256": "8b947f55435cb7b960519653c4455200805a6a169c9e8651672421b3b8841b4a"
+    },
+    {
+      "file": "assets/illustrated/campaign/victory_standard.webp",
+      "width": 846,
+      "height": 273,
+      "bytes": 65906,
+      "sha256": "4704654d369797cc5da8bc7c9afe77ab7525642ca9639f66cf455e7d05fdb830"
+    },
+    {
+      "file": "assets/illustrated/motion/diagonal_bulldog.webp",
+      "width": 1024,
+      "height": 192,
+      "bytes": 42056,
+      "sha256": "d99bb8e0eab6b088a070ae3d601ca4b3a2f988fe36795118bc3cc655c7a2531d"
+    },
+    {
+      "file": "assets/illustrated/motion/diagonal_dawn_knight.webp",
+      "width": 1536,
+      "height": 192,
+      "bytes": 62504,
+      "sha256": "e1f1b203ddbc1e48da8fef47d2d1f9105a47640cac38350b182bb9ec4527a0de"
+    },
+    {
+      "file": "assets/illustrated/motion/diagonal_forest_ranger.webp",
+      "width": 1536,
+      "height": 192,
+      "bytes": 64102,
+      "sha256": "c68dad44de3078ca22cda3a46442f293c3681d32f377e4390403c02d4aa8cb12"
+    },
+    {
+      "file": "assets/illustrated/motion/diagonal_golden_knight.webp",
+      "width": 1536,
+      "height": 192,
+      "bytes": 64298,
+      "sha256": "5e8f026c55d8468fe5edf87ba88adac9086e3affdc85d937b875ce657d35779b"
+    },
+    {
+      "file": "assets/illustrated/motion/diagonal_moon_sage.webp",
+      "width": 1536,
+      "height": 192,
+      "bytes": 64250,
+      "sha256": "d34c502e95b2d9d35e426ea5db4731f60ac5ccd9f5f5a83fa255641a15c937c9"
+    },
+    {
+      "file": "assets/illustrated/motion/diagonal_scarecrow.webp",
+      "width": 1024,
+      "height": 192,
+      "bytes": 47148,
+      "sha256": "fbfe7c7b78ddbd12f817a461cf315f97132471f566204e3b554ce5b40ecb0e4a"
+    },
+    {
+      "file": "assets/illustrated/motion/diagonal_scarecrow_archer.webp",
+      "width": 1024,
+      "height": 192,
+      "bytes": 44396,
+      "sha256": "c36efdc81d75a6e079cc0bcd77eaeea7f23d18cf8c127fefcb925848533e8b98"
+    },
+    {
+      "file": "assets/illustrated/motion/diagonal_shield_warden.webp",
+      "width": 1536,
+      "height": 192,
+      "bytes": 67846,
+      "sha256": "f35543c6c4a37e929b2004025e9dfc495140145896d0888e103357b8212186e7"
+    },
+    {
+      "file": "assets/illustrated/motion/diagonal_storm_weaver.webp",
+      "width": 1536,
+      "height": 192,
+      "bytes": 71514,
+      "sha256": "8cf17546bfa557998b105fbe1f095776656074bbf07cf05ce754b90d6a6e91ad"
+    },
+    {
+      "file": "assets/illustrated/motion/wake_dawn_knight.webp",
+      "width": 1024,
+      "height": 192,
+      "bytes": 48706,
+      "sha256": "eb1fa75d0d39376b7be3baa47f41d597d7084c1f174aa784d44f321d372045fd"
+    },
+    {
+      "file": "assets/illustrated/motion/wake_forest_ranger.webp",
+      "width": 1024,
+      "height": 192,
+      "bytes": 51990,
+      "sha256": "219e8d80a4e8558fcb2dd855ae4ad4663b27d46dbf60ffe4e918e2b0ffdc5d8f"
+    },
+    {
+      "file": "assets/illustrated/motion/wake_golden_knight.webp",
+      "width": 1024,
+      "height": 192,
+      "bytes": 52884,
+      "sha256": "7554c07d102ce227d513d252fb406d8f40a6b6efeb2849f200543c5f8840e9d4"
+    },
+    {
+      "file": "assets/illustrated/motion/wake_moon_sage.webp",
+      "width": 1024,
+      "height": 192,
+      "bytes": 47220,
+      "sha256": "aa314774d11dd91988e02d60af61b80601e4fafbb918f7357ef87fd651e945a2"
+    },
+    {
+      "file": "assets/illustrated/motion/wake_shield_warden.webp",
+      "width": 1024,
+      "height": 192,
+      "bytes": 56130,
+      "sha256": "fdbcd9a4d5b9eb2b87c3f25d08899c5cf7920009083913762da33956e24f72af"
+    },
+    {
+      "file": "assets/illustrated/motion/wake_storm_weaver.webp",
+      "width": 1024,
+      "height": 192,
+      "bytes": 50160,
+      "sha256": "05d3d10418eabb72f64767dd83f23d84d972d62f6843148bfcd246c3d2df5cb5"
+    },
+    {
+      "file": "assets/illustrated/techniques/starfall_stroke.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 37042,
+      "sha256": "f88fe595af6ed63d6f70adb9ff1388fc8c5db502657c66522ccc2edbe045db11"
     }
   ]
 }

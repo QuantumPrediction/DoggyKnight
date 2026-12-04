@@ -675,8 +675,7 @@ func _poof() -> void:
 func _tick_flash(delta: float) -> void:
 	if _flash_left > 0.0:
 		_flash_left -= delta
-		if _flash_left <= 0.0:
-			_set_flash(0.0)
+		_set_flash(clampf(_flash_left / maxf(flash_time, 0.001), 0.0, 1.0))
 	elif _glow_amount > 0.0 and _material != null:
 		_material.set_shader_parameter(&"flash_color", _glow_color)
 		_material.set_shader_parameter(&"flash", _glow_amount)

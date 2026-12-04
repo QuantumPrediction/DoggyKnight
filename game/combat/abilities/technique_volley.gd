@@ -3,12 +3,12 @@ extends Node2D
 ## A volley belongs to the arena and can only originate from a landed basic attack.
 ## Positions are world-space snapshots. Stars and blades check moving bodies at impact.
 const ARC := preload("res://assets/illustrated/techniques/arc_rune.webp")
-const STAR := preload("res://assets/illustrated/techniques/starfall.webp")
 const DISC := preload("res://assets/illustrated/techniques/gale_disc.webp")
+const STAR_BRUSH := preload("res://assets/illustrated/techniques/starfall_stroke.webp")
 const ARC_LIFE := 0.16
 const DISC_SPEED := 170.0
 const STAR_DELAY := 0.34
-const STAR_FLASH := 0.12
+const STAR_FLASH := 0.20
 
 var caster: WeakRef
 var ranks: Vector3i
@@ -95,7 +95,7 @@ func _near(hero: GoldiePlayer, at: Vector2, radius: float, excluded: Array[int])
 func _hit(hero: GoldiePlayer, enemy: Node2D, multiplier: float) -> bool:
 	var body := enemy as EnemyBase
 	var before := body.hp if body != null else 0
-	hero.ability_hit(enemy, hero.ability_base_damage(multiplier), 0.0)
+	hero.ability_hit(enemy, hero.ability_base_damage(multiplier), 0.0, false)
 	return is_instance_valid(body) and body.hp < before
 
 
@@ -183,16 +183,44 @@ func _draw() -> void:
 		draw_polyline(line, Color("c5f7ff"), 1.0, true)
 		_draw_impact(ARC, Rect2(b - Vector2(5, 5), Vector2(10, 10)), arc.pair)
 	for mark in stars:
-		var at := to_local(mark.at)
-		var left := clampf((float(mark.due) - age) / STAR_DELAY, 0.0, 1.0)
-		var size_px := (10.0 if mark.echo else 15.0) * (1.0 if not mark.struck else 1.25)
-		draw_set_transform(at + Vector2(-5.0, -16.0) * left)
-		_draw_impact(STAR, Rect2(Vector2.ONE * -size_px / 2.0, Vector2.ONE * size_px), mark.get("pair", &""))
-		draw_set_transform(Vector2.ZERO)
+		_draw_star(mark)
 	if travel_left > 0.0:
 		draw_set_transform(to_local(blade_at), heading.angle() + age * 14.0)
 		draw_texture_rect(DISC, Rect2(-7, -7, 14, 14), false)
 		draw_set_transform(Vector2.ZERO)
+
+
+# Both the painted core and its tapering trail follow one curve to the actual impact.
+func _star_position(at: Vector2, t: float) -> Vector2:
+	var side := -1.0 if heading.x >= 0.0 else 1.0
+	var left := 1.0 - t
+	return at + Vector2(side * (5.0 * left + 11.0 * left * left), -26.0 * left)
+
+
+func _draw_star(mark: Dictionary) -> void:
+	var at := to_local(mark.at)
+	var elapsed := age - float(mark.due)
+	var progress := clampf(1.0 + elapsed / STAR_DELAY, 0.0, 1.0)
+	var after := clampf(elapsed / STAR_FLASH, 0.0, 1.0)
+	var power := 0.74 if mark.echo else 1.0
+	var tip := _star_position(at, progress)
+	var tangent := tip - _star_position(at, progress - 0.01)
+	var tint := Color("d5efff") if mark.echo else Color.WHITE
+	var length := (13.0 + 10.0 * progress) * power * (1.0 - after)
+	var span := Vector2(length, (4.0 + 3.0 * progress) * power)
+	var opacity := smoothstep(0.0, 0.16, progress) * (1.0 - after)
+	# The brightest point of the brush is 87% along the stroke, at the collision point.
+	draw_set_transform(tip, tangent.angle())
+	draw_texture_rect_region(STAR_BRUSH, Rect2(-span * Vector2(0.87, 0.5), span), Rect2(0, 94, 256, 68), Color(tint, opacity))
+	draw_set_transform(Vector2.ZERO)
+	if elapsed >= 0.0:
+		var spread := (5.0 + 15.0 * sin(sqrt(after) * PI)) * power
+		var bounds := Rect2(at - Vector2.ONE * spread * 0.5, Vector2.ONE * spread)
+		var fade := Color(tint, 1.0 - after)
+		draw_texture_rect_region(STAR_BRUSH, bounds, Rect2(256, 0, 256, 256), fade)
+		var pair: StringName = mark.get("pair", &"")
+		if pair != &"":
+			draw_texture_rect_region(AttackTechniques.MARKS, bounds.grow(-1.0), AttackTechniques.mark_region(pair), Color(tint, sin(PI * after) * 0.9))
 
 
 func _draw_impact(base: Texture2D, bounds: Rect2, pair: StringName) -> void:

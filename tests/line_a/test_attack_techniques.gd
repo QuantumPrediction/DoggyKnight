@@ -288,3 +288,29 @@ func test_large_painted_card_icons_fit_the_visible_cards_after_layout() -> void:
 		var image := card.get_node("CardIcon") as TextureRect
 		assert_eq(image.size, Vector2(32, 32))
 		assert_true(Rect2(Vector2.ZERO, card.size).encloses(image.get_rect()))
+
+
+func test_ranged_contact_and_star_register_on_the_struck_body() -> void:
+	_start(&"archer")
+	var enemy := _body(Vector2(114, 150))
+	HeroProjectile.launch(player, Vector2.RIGHT)._physics_process(0.8)
+	var spark: OneShotFx
+	for child in arena.get_fx_layer().get_children():
+		if child is OneShotFx and child.player_ink:
+			spark = child
+	assert_not_null(spark)
+	if spark != null:
+		assert_true(spark.global_position.distance_to(enemy.global_position) <= enemy.body_radius)
+	var volley := _cast(Vector3i(0, 1, 0), enemy)
+	var contact := enemy.global_position
+	assert_eq(volley._star_position(contact, 1.0), contact)
+	assert_true(volley._star_position(contact, 0.5).y < contact.y)
+	var hp := enemy.hp
+	volley._physics_process(TechniqueVolley.STAR_DELAY - 0.001)
+	assert_eq(enemy.hp, hp)
+	volley._physics_process(0.002)
+	assert_true(enemy.hp < hp)
+	var landed_hp := enemy.hp
+	volley._physics_process(TechniqueVolley.STAR_FLASH + 0.01)
+	assert_eq(enemy.hp, landed_hp)
+	assert_true(volley.is_queued_for_deletion())

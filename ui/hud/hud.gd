@@ -6,10 +6,10 @@ extends Control
 ##   墊一塊半透明深色底板,在明亮的背景上也看得清楚
 ## - 右上:暫停按鈕(等同 Android 返回鍵:AppLifecycle.simulate_back())
 ## - 上方:頭目血條(boss_hp_changed;第二階段變紅)、波次/頭目橫幅、連擊數(combo_changed)
-## - 畫面中段:關卡標題卡(level_started)、過關慶祝橫幅與彩紙(level_completed)、
+## - 畫面中段:關卡標題卡(level_started)、過關紋章旗幟(level_completed)、
 ##   必殺技切入畫面(ultimate_used)、「等級 N!」彈出文字(leveled_up)
 ## - 戰鬥區右下角:必殺技按鈕(忠誠度滿時出現,按下發 ultimate_requested)
-## v2.4(CV2、CV5):底板最下一行是零食數(snacks_changed,增加時彈一下);無盡試煉
+## v2.4(CV2、CV5):底板最下一行是零食數(snacks_changed,拾取時點亮);無盡試煉
 ##   (GameState.mode == &"endless")時同一行右邊顯示目前波數與最佳紀錄,波次橫幅改成「第 N 波」,
 ##   超過最佳紀錄時出「新紀錄!」;把戲進化演出(trick_evolved,ui/hud/evolution_show.gd)。
 ## 只有暫停與必殺技兩個按鈕會攔觸控(群組 ui_touch_blocker);其他元件都是 MOUSE_FILTER_IGNORE,
@@ -17,7 +17,7 @@ extends Control
 
 const TOUCH_BLOCKER_GROUP: StringName = &"ui_touch_blocker"
 const CONFIG: HudConfig = preload("res://ui/hud/hud_config.tres")
-const CONFETTI: PackedScene = preload("res://assets/fx/particles/confetti.tscn")
+const VICTORY_FLAG := preload("res://assets/illustrated/campaign/victory_standard.webp")
 const SPARKLE: PackedScene = preload("res://assets/fx/particles/sparkle.tscn")
 const MARGIN: float = 4.0
 const BAR_MAX_WIDTH: float = 96.0
@@ -27,8 +27,7 @@ const BOSS_BANNER_HOLD: float = 2.2
 const ULTIMATE_INSET: Vector2 = Vector2(6, 6)
 const ULTIMATE_BOTTOM_CLEARANCE: float = 14.0
 const BOSS_LEVEL_SUFFIX: String = "1-6"
-## 底板第四行(零食、無盡波數)的高度;下面的頭目血條、連擊、橫幅都往下移這麼多。
-const INFO_ROW_H: float = 12.0
+const INFO_INSET := 3.0
 
 var level_badge: TextureRect
 var level_label: Label
@@ -46,7 +45,7 @@ var combo: ComboCounter
 var title_card: TitleCard
 var cut_in: CutIn
 var level_pop: Label
-var celebration: PanelContainer
+var celebration: TextureRect
 var celebration_label: Label
 var snack_icon: TextureRect
 var snack_label: Label
@@ -289,12 +288,17 @@ func _build() -> void:
 	title_card.name = "TitleCard"
 	add_child(title_card)
 
-	celebration = PanelContainer.new()
+	celebration = TextureRect.new()
 	celebration.name = "Celebration"
-	celebration.theme_type_variation = &"RibbonBig"
+	celebration.texture = VICTORY_FLAG
+	celebration.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	celebration.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	celebration.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	celebration.visible = false
+	celebration.hide()
 	celebration_label = UiKit.label(tr("UI_LEVEL_CLEAR"), &"LabelTitle")
+	celebration_label.add_theme_color_override(&"font_color", Color("fff2cb"))
+	celebration_label.add_theme_color_override(&"font_shadow_color", Color("2d261c"))
+	celebration_label.add_theme_constant_override(&"shadow_offset_y", 1)
 	celebration.add_child(celebration_label)
 	add_child(celebration)
 
@@ -389,19 +393,20 @@ func apply_layout(safe: Rect2, game: Rect2) -> void:
 		bar.position = Vector2(bar_x + icon_w, y + floorf((9.0 - bar.size.y) * 0.5))
 		y += 8.0
 	_plate.position = Vector2(bar_x - 3, top_left.y - 2)
-	_plate.size = Vector2(bar_w + icon_w + 6, 28 + INFO_ROW_H)
-	_layout_info_row(bar_x, y, _plate.position.x + _plate.size.x - 3.0)
+	var plate_width := bar_w + icon_w + 6.0
+	var bottom := _layout_info_row(bar_x, y, _plate.position.x + plate_width - INFO_INSET)
+	_plate.size = Vector2(plate_width, ceilf(bottom + INFO_INSET - _plate.position.y))
 	character_label.size = character_label.get_minimum_size()
 	character_label.position = Vector2(top_left.x, _plate.position.y + _plate.size.y + 1.0).floor()
 
 	var boss_w := floorf(minf(160.0, safe.size.x - MARGIN * 2 - 8))
 	boss_bar.layout(boss_w)
-	boss_bar.position = Vector2(floorf(safe.get_center().x - boss_w * 0.5), top_left.y + 32 + INFO_ROW_H)
+	boss_bar.position = Vector2(floorf(safe.get_center().x - boss_w * 0.5), _plate.get_rect().end.y + 5.0)
 	boss_tactic.position = Vector2(boss_bar.position.x, boss_bar.position.y + boss_bar.size.y + 1)
 	boss_tactic.size = Vector2(boss_w, 11)
 
 	combo.position = Vector2(floorf(safe.end.x - MARGIN - combo.size.x),
-			top_left.y + INFO_ROW_H + (56.0 if boss_bar.visible else 32.0))
+			_plate.get_rect().end.y + (29.0 if boss_bar.visible else 5.0))
 
 	_layout_banner(safe)
 
@@ -426,28 +431,42 @@ func apply_layout(safe: Rect2, game: Rect2) -> void:
 func _layout_banner(safe: Rect2) -> void:
 	banner.size = banner.get_minimum_size()
 	var cx := safe.position.x + safe.size.x * 0.5
-	var y := safe.position.y + INFO_ROW_H + (62.0 if boss_bar.visible or _boss_level else 40.0)
+	var y := _plate.get_rect().end.y + (31.0 if boss_bar.visible or _boss_level else 9.0)
 	banner.position = Vector2(floorf(cx - banner.size.x * 0.5), floorf(y))
 
 
 ## 零食在左;無盡試煉時波數與最佳紀錄靠右。y 是第四行的頂端,right 是底板內側的右緣。
-func _layout_info_row(x: float, y: float, right: float) -> void:
-	snack_icon.position = Vector2(x, y + 1.0)
-	for l: Label in [snack_label, wave_label, best_label]:
-		l.size = l.get_minimum_size()
-	snack_label.position = Vector2(x + 11.0, y - 1.0)
-	snack_label.pivot_offset = Vector2(0, snack_label.size.y * 0.5)
-	best_label.position = Vector2(floorf(right - best_label.size.x), y - 1.0)
-	best_icon.position = Vector2(best_label.position.x - 10.0, y + 1.0)
-	wave_label.position = Vector2(floorf(best_icon.position.x - 4.0 - wave_label.size.x), y - 1.0)
-	wave_icon.position = Vector2(wave_label.position.x - 10.0, y + 1.0)
+func _layout_info_row(x: float, y: float, right: float) -> float:
+	for label: Label in [snack_label, wave_label, best_label]:
+		label.size = label.get_minimum_size()
+	var row_height := ceilf(maxf(snack_label.size.y, snack_icon.size.y * 1.18)) + 2.0
+	snack_icon.position = Vector2(x, floorf(y + (row_height - snack_icon.size.y) * 0.5))
+	snack_label.position = Vector2(x + 11.0, floorf(y + (row_height - snack_label.size.y) * 0.5))
+	var wave_x := right - best_label.size.x - 14.0 - wave_label.size.x - 10.0
+	# Full counters in unusually long endless runs can share a second line.
+	if wave_icon.visible and wave_x < snack_label.get_rect().end.x + INFO_INSET:
+		y += row_height
+	best_label.position = Vector2(floorf(right - best_label.size.x), floorf(y + (row_height - best_label.size.y) * 0.5))
+	best_icon.position = Vector2(best_label.position.x - 10.0, floorf(y + (row_height - best_icon.size.y) * 0.5))
+	wave_icon.position = Vector2(floorf(wave_x), floorf(y + (row_height - wave_icon.size.y) * 0.5))
+	wave_label.position = Vector2(wave_icon.position.x + 10.0, floorf(y + (row_height - wave_label.size.y) * 0.5))
+	return y + row_height
 
 
 func _layout_celebration(safe: Rect2) -> void:
-	celebration.size = celebration.get_minimum_size()
-	celebration.pivot_offset = celebration.size * 0.5
-	celebration.position = Vector2(floorf(safe.get_center().x - celebration.size.x * 0.5),
-			floorf(safe.position.y + safe.size.y * 0.3))
+	var width := floorf(minf(154.0, safe.size.x - MARGIN * 4.0))
+	celebration.size = Vector2(width, width * VICTORY_FLAG.get_height() / VICTORY_FLAG.get_width())
+	celebration.pivot_offset = celebration.size * Vector2(0.5, 0.66)
+	celebration.position = (Vector2(safe.get_center().x - width * 0.5, safe.position.y + safe.size.y * 0.28)).floor()
+	# Keep the title on the cloth below the medallion in every locale.
+	var label_rect := Rect2(celebration.size * Vector2(0.16, 0.45), celebration.size * Vector2(0.68, 0.33))
+	var font := celebration_label.get_theme_font(&"font")
+	var pts := 13
+	while pts > 6 and font.get_string_size(celebration_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, pts).x > label_rect.size.x:
+		pts -= 1
+	celebration_label.add_theme_font_size_override(&"font_size", pts)
+	celebration_label.size = Vector2(label_rect.size.x, celebration_label.get_minimum_size().y)
+	celebration_label.position = (label_rect.get_center() - celebration_label.size * 0.5).round()
 
 
 # --------------------------------------------------------------------------
@@ -606,7 +625,9 @@ func _on_level_started(level_id: StringName) -> void:
 	_banner_queue.clear()
 	_boss_banner_shown = false
 	_celebrating = false
-	celebration.visible = false
+	if _celebration_tween != null:
+		_celebration_tween.kill()
+	celebration.hide()
 	boss_bar.reset()
 	combo.set_count(0)
 	_boss_level = is_boss_level(level_id) and not is_endless()
@@ -652,24 +673,26 @@ func _on_snacks_changed(total: int) -> void:
 	set_snacks(total, true)
 
 
-## 顯示零食數;animate 時(增加)數字與圖示彈一下。
+## 字形保持在第四行基線。只有骨頭圖示和墨色回應拾取。
 func set_snacks(total: int, animate: bool) -> void:
 	var gained := _snacks >= 0 and total > _snacks
+	var old_length := snack_label.text.length()
 	_snacks = total
 	snack_label.text = str(maxi(total, 0))
-	snack_label.size = snack_label.get_minimum_size()
+	if old_length != snack_label.text.length():
+		relayout()
+	if _snack_tween != null:
+		_snack_tween.kill()
+	snack_icon.scale = Vector2.ONE
+	snack_label.modulate = Color.WHITE
 	if not (animate and gained) or not is_inside_tree():
 		return
-	if _snack_tween != null and _snack_tween.is_valid():
-		_snack_tween.kill()
 	snack_icon.pivot_offset = snack_icon.size * 0.5
+	snack_label.modulate = Color("ffe198")
 	_snack_tween = create_tween().set_ignore_time_scale(true)
-	_snack_tween.tween_property(snack_label, "scale", Vector2(1.4, 1.4), 0.06)
-	_snack_tween.parallel().tween_property(snack_icon, "scale", Vector2(1.5, 1.5), 0.06)
-	_snack_tween.parallel().tween_property(snack_label, "modulate", Color(PaletteColors.YELLOW), 0.06)
-	_snack_tween.tween_property(snack_label, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_snack_tween.parallel().tween_property(snack_icon, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_snack_tween.parallel().tween_property(snack_label, "modulate", Color.WHITE, 0.3)
+	_snack_tween.tween_property(snack_icon, "scale", Vector2.ONE * 1.18, 0.07)
+	_snack_tween.tween_property(snack_icon, "scale", Vector2.ONE, 0.15).set_trans(Tween.TRANS_SINE)
+	_snack_tween.parallel().tween_property(snack_label, "modulate", Color.WHITE, 0.23)
 
 
 static func is_endless() -> bool:
@@ -738,7 +761,7 @@ func _on_level_failed(_level_id: StringName) -> void:
 	_banner_queue.clear()
 
 
-## 過關慶祝:大橫幅彈出、左右兩邊噴彩紙。
+## 先展旗，再讓玩家讀清楚章節結算前的勝利標題。
 func celebrate() -> void:
 	if _celebrating:
 		return
@@ -746,28 +769,20 @@ func celebrate() -> void:
 	combo.set_count(0)
 	_hide_ultimate()
 	_banner_queue.clear()
-	banner.visible = false
-	celebration.visible = true
-	celebration.modulate.a = 1.0
+	banner.hide()
 	_layout_celebration(SafeArea.get_safe_rect())
-	celebration.scale = Vector2(0.2, 0.2)
-	celebration.rotation = -0.2
-	if _celebration_tween != null and _celebration_tween.is_valid():
-		_celebration_tween.kill()
+	celebration.scale = Vector2(0.87, 0.95)
+	celebration.modulate.a = 0.0
+	celebration_label.modulate.a = 0.0
+	celebration.show()
 	_celebration_tween = create_tween().set_ignore_time_scale(true)
-	_celebration_tween.tween_property(celebration, "scale", Vector2(1.15, 1.15), 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_celebration_tween.parallel().tween_property(celebration, "rotation", 0.0, 0.3).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	_celebration_tween.tween_property(celebration, "scale", Vector2.ONE, 0.12)
-	_celebration_tween.tween_interval(maxf(0.2, CONFIG.celebration_time - 0.6))
-	_celebration_tween.tween_property(celebration, "modulate:a", 0.0, 0.25)
-	_celebration_tween.tween_callback(func() -> void: celebration.visible = false)
-	var safe := SafeArea.get_safe_rect()
-	var left := _spawn_fx(CONFETTI, Vector2(safe.position.x + 14, safe.position.y + safe.size.y * 0.32))
-	var right := _spawn_fx(CONFETTI, Vector2(safe.end.x - 14, safe.position.y + safe.size.y * 0.32))
-	if left != null:
-		left.direction = Vector2(0.5, -1)
-	if right != null:
-		right.direction = Vector2(-0.5, -1)
+	_celebration_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_celebration_tween.tween_property(celebration, "modulate:a", 1.0, 0.18)
+	_celebration_tween.parallel().tween_property(celebration, "scale", Vector2.ONE, 0.32)
+	_celebration_tween.parallel().tween_property(celebration_label, "modulate:a", 1.0, 0.18).set_delay(0.12)
+	_celebration_tween.tween_interval(maxf(0.0, CONFIG.celebration_time - 0.56))
+	_celebration_tween.tween_property(celebration, "modulate:a", 0.0, 0.24)
+	_celebration_tween.tween_callback(celebration.hide)
 
 
 func is_celebrating() -> bool:

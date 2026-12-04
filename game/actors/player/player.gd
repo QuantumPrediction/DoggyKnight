@@ -488,12 +488,19 @@ func _spawn_trail(attack_range: float, power: bool) -> void:
 
 
 func _strike(enemy: Node2D, damage: int, knockback: float,
-		style: DamageNumber.Style = DamageNumber.Style.NORMAL, burst: bool = true) -> void:
-	var spark_at := enemy.global_position.lerp(global_position, 0.35)
+		style: DamageNumber.Style = DamageNumber.Style.NORMAL, burst: bool = true, contact := Vector2.INF,
+		paint_impact := true) -> void:
+	var spark_at := contact
+	if spark_at == Vector2.INF:
+		spark_at = enemy.global_position.move_toward(global_position, _radius_of(enemy) * 0.65)
+	var body := enemy as EnemyBase
+	var before := body.hp if body != null else 0
 	if enemy.has_method(&"hit"):
 		enemy.call(&"hit", damage, global_position, knockback, style)
 	else:
 		enemy.call(&"take_damage", damage)
+	if not paint_impact or (is_instance_valid(body) and body.hp >= before):
+		return
 	CombatFx.spawn(self, &"hit_spark", spark_at, randf() * TAU)
 	if burst:
 		CombatFx.particles(self, &"hit_burst", spark_at)
@@ -633,10 +640,10 @@ func ability_base_damage(multiplier: float) -> int:
 	return CombatMath.player_damage(GameState.player_stats, GameState.next_level_bonus, multiplier)
 
 
-func ability_hit(target: Node2D, damage: int, knockback: float) -> void:
+func ability_hit(target: Node2D, damage: int, knockback: float, paint_impact := true) -> void:
 	if not _is_valid_target(target):
 		return
-	_strike(target, damage, knockback)
+	_strike(target, damage, knockback, DamageNumber.Style.NORMAL, true, target.global_position, paint_impact)
 	add_loyalty(tuning.loyalty_per_hit)
 
 
