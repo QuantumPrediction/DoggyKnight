@@ -134,6 +134,17 @@ func _run() -> void:
 		for id: String in GameState.equipment.owned:
 			if EquipmentInventory.item(id).slot in ["weapon", "armor"]:
 				EquipmentInventory.transact(GameState.equipment, "attune", id, String(hero_class), equipment_element)
+	# This isolated audit save buys earned test heroes through the real unlock path.
+	var test_character := Characters.valid_id(hero_class)
+	if not EntitlementResolver.owns(GameState.profile, test_character):
+		var shard_cost := Characters.get_data(test_character).shards
+		GameState.profile.hero_shards = maxi(int(GameState.profile.hero_shards), shard_cost)
+		var purchase := HeroUnlocks.purchase(GameState.profile, GameState.equipment, test_character, "hero_shards")
+		if not purchase.get("ok", false):
+			push_error("Playthrough could not unlock %s: %s" % [test_character, purchase.get("reason", "")])
+			get_tree().quit(2)
+			return
+	GameState.select_character(test_character)
 	_starting_equipment = EquipmentInventory.loadout(GameState.equipment, String(hero_class))
 	GameState.difficulty = &"hard" if hard else &"normal"
 	if not hard and OS.get_cmdline_user_args().has("--reinforced"):
