@@ -80,7 +80,7 @@ func _ready() -> void:
 	w_style.set_content_margin_all(3)
 	wallet_bar.add_theme_stylebox_override(&"panel", w_style)
 	page.add_child(wallet_bar)
-	_wallet = _note(wallet_bar, "", 8)
+	_wallet = _note(wallet_bar, "", 7)
 	_wallet.add_theme_color_override(&"font_color", Color("fce2a5"))
 
 	var tabs := HBoxContainer.new()
@@ -428,6 +428,15 @@ func render() -> void:
 
 
 func _forge_exchange_section() -> void:
+	if RewardedAdService.can_offer_daily_supply(GameState.profile):
+		var vip := RewardedAdService.is_ad_free(GameState.profile)
+		var left := RewardedAdService.remaining_today(RewardedAdService.PLACEMENT_DAILY_SUPPLY)
+		var cap := int(RewardedAdService.DAILY_CAPS[RewardedAdService.PLACEMENT_DAILY_SUPPLY])
+		var detail_key := "UI_AD_DAILY_SUPPLY_DETAIL_FREE" if vip else "UI_AD_DAILY_SUPPLY_DETAIL_AD"
+		var pill_text := tr("UI_AD_CLAIMED_TODAY") if left <= 0 else (tr("UI_AD_CLAIM_FREE") if vip else tr("UI_AD_WATCH"))
+		var supply_icon := _sheet_cell(GEMS_SHEET_PATH, 0, 2, 2)
+		var supply_card := _card_button(_body, "DailyGemSupply", tr("UI_AD_DAILY_SUPPLY"), tr(detail_key) % [left, cap], pill_text, tr("UI_SHOP_TAG_RECOMMENDED") if left > 0 else "", supply_icon if supply_icon != null else StoryArt.ui_icon("icon_exp"), left > 0, left <= 0, _claim_daily_supply)
+		supply_card.disabled = left <= 0
 	var heading := _note(_body, tr("UI_FORGE_SECTION"), 9)
 	heading.add_theme_color_override(&"font_color", Color("ffe09e"))
 	var pity := _note(_body, tr("UI_FORGE_PITY_HINT") % ForgeExchange.pulls_to_pity(GameState.equipment), 7)
@@ -440,6 +449,27 @@ func _forge_exchange_section() -> void:
 		var affordable := ForgeExchange.can_afford(snap, entry.id)
 		var card := _card_button(_body, "Forge_" + entry.id, tr(entry.title), tr(entry.detail), price_text, tag, _product_icon(entry), entry.id == "forge_chest_10", false, _redeem_forge.bind(entry.id))
 		card.modulate = Color.WHITE if affordable else Color(0.82, 0.86, 0.86, 0.92)
+
+
+func _claim_daily_supply() -> void:
+	if _busy:
+		return
+	var current: Dictionary = service.snapshot.call() if service != null and service.snapshot.is_valid() else {"profile": GameState.profile, "equipment": GameState.equipment}
+	var result: Dictionary
+	if service != null and service.store != null and service.snapshot.is_valid() and service.adopt.is_valid():
+		result = SaveService.new(service.store).commit(current, func(candidate: Dictionary) -> Dictionary:
+			return RewardedAdService.claim_daily_supply(candidate))
+		if result.get("ok", false):
+			service.adopt.call(result.saved)
+			result.erase("saved")
+	else:
+		result = RewardedAdService.claim_daily_supply(current)
+	if result.get("ok", false):
+		UiKit.play_sfx(&"evolve")
+		_feedback.text = tr("UI_AD_SUPPLY_SUCCESS") % int(result.get("gems", RewardedAdService.DAILY_SUPPLY_GEMS))
+		render()
+	else:
+		_feedback.text = message(result)
 
 
 func _redeem_forge(offer_id: String) -> void:

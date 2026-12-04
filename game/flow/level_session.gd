@@ -119,6 +119,7 @@ func build() -> void:
 	add_child(arena)
 	if level.background != null:
 		FlowParts.call_if_present(arena, &"set_background", [level.background])
+	FlowParts.call_if_present(arena, &"setup_stage_props", [GameState.chapter, GameState.level_index])
 	for companion_id in level.companions:
 		if not arriving.has(companion_id):
 			FlowParts.call_if_present(arena, &"spawn_companion", [companion_id])

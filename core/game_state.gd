@@ -42,8 +42,7 @@ var chapters_cleared: int = 0     # v2.6:已打完的最高章數(0 至 CHAPTER_
 
 
 func _ready() -> void:
-	# 原型只有繁體中文(DEV_PLAN 第 10 節);字串在 i18n/strings.csv。
-	TranslationServer.set_locale("zh_TW")
+	LocaleService.apply_saved()
 	reset_run()
 
 

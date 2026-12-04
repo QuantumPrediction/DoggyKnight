@@ -202,6 +202,16 @@ func _check_hits(a: Vector2, b: Vector2) -> bool:
 			if segment_distance(a, b, dog.global_position) <= r:
 				_block(dog)
 				return true
+	# Tactical cover props stop non-piercing enemy projectiles (arrows/bolts).
+	if not data.pierce and not data.returns:
+		for node in get_tree().get_nodes_in_group(ArenaProp.GROUP):
+			var prop := node as ArenaProp
+			if prop == null or not prop.blocks_projectiles or prop.is_queued_for_deletion():
+				continue
+			if segment_distance(a, b, prop.global_position) <= ArenaProp.COVER_RADIUS + data.hit_radius:
+				CombatFx.spawn(self, &"dust", global_position, randf() * TAU, Vector2.ONE * 0.9, Color(0.95, 0.9, 0.78))
+				_stop(-direction * 14.0)
+				return true
 	for victim in _victims():
 		var id := victim.get_instance_id()
 		if _hit_ids.has(id):

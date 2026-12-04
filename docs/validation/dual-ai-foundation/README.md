@@ -79,7 +79,24 @@ Integrated all 8 WebP + 4 JSON files delivered by ChatGPT under `ART_ORDER_01_ST
 - **Batch 3 Arena Props (`arena_props_sheet.webp` + `arena_props_art.json`):** Verified clean 4×2 RGBA sprite sheet (`1024×512`), zero bleed, ready for Sprint 2 arena prop placement.
 - **Post-Integration Regression:** `mobile` **62/62**, `test_class_select_score` **10/10**, `test_story_and_class_input` **4/4**, `test_illustrated` **5/5** (**81/81 PASS**, 0 script errors).
 
+## Sprint 2 Complete (`S2-1` ~ `S2-3`) — Live OpenGL & Regression Audit
+
+1. **S2-1 Tactical Battlefield Cover & Healing Fountains (`game/combat/arena_prop.gd`, `arena.gd`, `enemy_projectile.gd`, `level_session.gd`):**
+   - Places chapter-themed props from PR #55's `arena_props_sheet.webp` across all 36 rooms (`Ch.1` hay bale + paw crate, `Ch.2` moss rune pillar + brazier, `Ch.3` ice crystal + fountain, `Ch.4` pirate barrel + crate, `Ch.5` crystal + brazier, `Ch.6` shadow obelisk + brazier), with Room 3 featuring an interactive `healing_fountain` (+3 vigor/3.5s within 24px).
+   - Non-piercing enemy projectiles block cleanly against props; `_free_spot` avoids prop bases; `clear()` preserves stage props; all 36 layouts maintain `>=40px` clearance from `PLAYER_START` and `>=60px` navigable corridor.
+   - Live OpenGL frames verified grounded (`GROUND_CONTACT = (128, 204)`, `WORLD_SCALE = 0.125`): `frames/arena_props_ch1_360x640.png`, `frames/arena_props_ch3_fountain_360x640.png`.
+2. **S2-2 Global Multi-Language Foundation (`core/locale_service.gd`, `core/game_state.gd`, `ui/shop/purchase_settings.gd`, `ui/common/ui_kit.gd`, `i18n/strings.csv`, `project.godot`):**
+   - Forensic font audit proved bundled fonts (`StorySans.otf`, `StorySerif.otf`, `Cubic_11.ttf`) natively support `zh_TW`, `en`, and `ja`, while lacking `ko` Hangul (blocking Tofu `□□□` shipping).
+   - Added persisted `LocaleService` (`user://locale.cfg`, zero v13 save breakage), compact 3-column SFX/Music/Haptics bar + `LanguageToggle` in `PurchaseSettings`, locale-aware wrapping in `UiKit.wrapped_label` (`AUTOWRAP_WORD_SMART` for `en`, `AUTOWRAP_ARBITRARY` for CJK), and 258 storefront/UI/Hero/Shop/Forge/Settings English strings (`i18n/strings.en.translation`) with 100% placeholder parity.
+   - Published `docs/collab/I18N_ORDER_01_EN_JA.md` for ChatGPT to finish remaining `en` + full `ja` copywriting.
+   - Live English OpenGL frames verified: `frames/shop_en_540x960.png`, `frames/settings_en_360x640.png`, `frames/class_select_en_360x640.png`.
+3. **S2-3 Native Godot 4 Commerce & Opt-In Rewarded-Ad Bridge (`platform/native_store_bridge.gd`, `game/commerce/rewarded_ad_service.gd`, `ui/shop/shop_panel.gd`):**
+   - `NativeStoreBridge`: canonical 12/12 `SKU_MAP` matching `CommerceCatalog.RULES.products` + Android `GodotGooglePlayBilling` / iOS `InAppStore` detection & readiness report, strictly fail-closed (`LIVE_BILLING_ENABLED = false`).
+   - `RewardedAdService`: opt-in `revive`, `double_victory`, and `daily_supply` (+15 gems, 2/day cap) with verified Permanent Ad-Free VIP instant-claim synergy and anti-tamper guard; surfaces in Shop Currency tab only for verified Ad-Free VIPs or when live ads are enabled.
+4. **Sprint 2 Post-Edit Regression (10 Suites — 147 / 147 PASS, 0 Script Errors):**
+   - `mobile` **65/65** (incl. `test_sprint2_commercial.gd`) · `test_arena_props` **3/3** · `test_arena` **12/12** · `test_enemies` **14/14** · `test_flow` **18/18** · `test_export_presets` **11/11** · `test_platform` **4/4** · `test_strings_and_sfx` **5/5** · `test_class_select_score` **10/10** · `test_illustrated` **5/5**.
+
 ## Remaining Gates (Honest Disclosure)
-- Full 1,187-test exhaustive suite was not re-run in this turn (349/349 Sprint 1 targeted suites + 81/81 post-art-integration suites passed).
-- `arena_props_sheet.webp` in-arena obstacle placement, global localization (`en`, `ja`, `ko`), native Google Play Billing / StoreKit 2 / AdMob SDK integration, and physical iOS/Android device playtesting remain open for Sprint 2.
+- Full 1,187-test exhaustive suite was not re-run in this turn (349/349 Sprint 1 + 147/147 Sprint 2 targeted suites passed).
+- Remaining `en` camp/story rows + full `ja` translation (`docs/collab/I18N_ORDER_01_EN_JA.md`), equipment catalog `name` localization (e.g. `尋路葉盤` in English subtitle), Korean font bundling (`NotoSansKR`) + `ko` strings, real Google Play Billing / StoreKit 2 / AdMob live key activation, and physical iOS/Android device playtesting remain open.
 - Known Godot exit resource warnings (pre-existing ObjectDB/resource cleanup messages in headless exit) remain unchanged from baseline.

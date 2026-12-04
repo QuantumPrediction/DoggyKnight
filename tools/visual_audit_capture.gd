@@ -183,6 +183,52 @@ func _run() -> void:
 	await _snap("hud_1_4_guard_360x640.png")
 	hud.queue_free()
 	bg.queue_free()
+	await get_tree().process_frame
+
+	# 11. Sprint 2: Live CombatArena with Ch.1 Hay Bale + Supply Crate props
+	await _set_window(Vector2i(360, 640), false)
+	var arena1 := preload("res://game/combat/arena.tscn").instantiate() as CombatArena
+	add_child(arena1)
+	arena1.set_background(load("res://assets/backgrounds/meadow.tscn") as PackedScene)
+	arena1.setup_stage_props(1, 0)
+	await _snap("arena_props_ch1_360x640.png")
+	arena1.queue_free()
+	await get_tree().process_frame
+
+	# 12. Sprint 2: Live CombatArena Ch.3 Room 3 with Ice Crystal + Healing Fountain
+	var arena3 := preload("res://game/combat/arena.tscn").instantiate() as CombatArena
+	add_child(arena3)
+	arena3.setup_stage_props(3, 2)
+	await _snap("arena_props_ch3_fountain_360x640.png")
+	arena3.queue_free()
+	await get_tree().process_frame
+
+	# 13. Sprint 2: Live English (en) Royal Shop (540x960), Settings, and 6-Hero Select (360x640)
+	LocaleService.apply_locale("en", false)
+	await _set_window(Vector2i(540, 960), false)
+	var shop_en := ShopPanel.new()
+	shop_en.service = service
+	add_child(shop_en)
+	await _snap("shop_en_540x960.png")
+	shop_en.queue_free()
+	await get_tree().process_frame
+
+	await _set_window(Vector2i(360, 640), false)
+	var settings_en := PurchaseSettings.new()
+	settings_en.service = service
+	add_child(settings_en)
+	await _snap("settings_en_360x640.png")
+	settings_en.queue_free()
+	await get_tree().process_frame
+
+	var picker_en := HeroClassSelect.new()
+	picker_en.mock_allowed = true
+	add_child(picker_en)
+	picker_en.select(&"shield_warden")
+	await _snap("class_select_en_360x640.png")
+	picker_en.queue_free()
+	await get_tree().process_frame
+	LocaleService.apply_locale("zh_TW", false)
 
 	store.delete()
 	SaveStore.new(CommerceMockSaveStore.ACCOUNT_PATH).delete()

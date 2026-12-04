@@ -174,7 +174,7 @@ func get_spawn_points() -> Array[Vector2]:
 ## 清場:移除敵人(立刻離開群組 "enemy",不發 enemy_died)、經驗珠與特效;連擊歸零、結束慢動作。主角與同伴保留。
 func clear() -> void:
 	for node in entities.get_children():
-		if node == player or node.is_in_group(COMPANION_GROUP):
+		if node == player or node.is_in_group(COMPANION_GROUP) or node.is_in_group(ArenaProp.GROUP):
 			continue
 		if node.is_in_group(ENEMY_GROUP):
 			node.remove_from_group(ENEMY_GROUP)
@@ -192,6 +192,35 @@ func clear() -> void:
 		combo.reset()
 	_slots.clear()
 	slow_motion(1.0, 0.0)
+
+
+func clear_props() -> void:
+	if entities == null:
+		return
+	for node in entities.get_children():
+		if node.is_in_group(ArenaProp.GROUP):
+			node.remove_from_group(ArenaProp.GROUP)
+			node.queue_free()
+
+
+func setup_stage_props(chapter: int, level_index: int) -> void:
+	clear_props()
+	if entities == null:
+		return
+	for spec in ArenaProp.layout_for(chapter, level_index):
+		var prop := ArenaProp.new()
+		prop.setup(spec.id, spec.position)
+		entities.add_child(prop)
+
+
+func get_props() -> Array[Node]:
+	var result: Array[Node] = []
+	if entities == null:
+		return result
+	for node in entities.get_children():
+		if node.is_in_group(ArenaProp.GROUP) and not node.is_queued_for_deletion():
+			result.append(node)
+	return result
 
 
 ## 讀取 data/companions/<companion_id>.tres 生成同伴,放在主角身旁。同一個同伴已在場上時傳回原本那隻。
@@ -460,6 +489,8 @@ func _update_camera(delta: float) -> void:
 func _free_spot(at: Vector2, radius: float) -> Vector2:
 	var spacing := maxf(spawn_spacing, radius * 2.0 + 2.0)
 	var others := get_tree().get_nodes_in_group(ENEMY_GROUP)
+	var props := get_props()
+	var prop_clearance := ArenaProp.BODY_RADIUS + radius + 4.0
 	_spawn_counter += 1
 	var turn := float(_spawn_counter) * GOLDEN_ANGLE
 	for k in 24:
@@ -471,6 +502,12 @@ func _free_spot(at: Vector2, radius: float) -> Vector2:
 			if other != null and other.global_position.distance_to(candidate) < spacing:
 				free = false
 				break
+		if free:
+			for p_node in props:
+				var prop := p_node as Node2D
+				if prop != null and prop.global_position.distance_to(candidate) < prop_clearance:
+					free = false
+					break
 		if free:
 			return candidate
 	return CombatMath.clamp_to_arena(at + Vector2.from_angle(turn) * spacing, radius)
