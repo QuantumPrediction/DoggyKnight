@@ -1,0 +1,709 @@
+{
+  "schema_version": 1,
+  "art_order": "ART_ORDER_01",
+  "batch": 2,
+  "date": "2026-12-04",
+  "generator": "OpenAI image_gen",
+  "encoder": {
+    "pillow": "13.0.0",
+    "libwebp": "1.6.0"
+  },
+  "sources": [
+    {
+      "id": "starter_bundle",
+      "generator": "OpenAI image_gen",
+      "date": "2026-12-04",
+      "source_file": "exec-79a6a1cd-1cdf-4666-bc83-c329f50e544d.png",
+      "source_size_px": [
+        1881,
+        836
+      ],
+      "source_mode": "RGB",
+      "source_sha256": "b6ffbe1f6ef891989005ed52a94473d2b5886891cf16abace378d3a46c585aa4",
+      "source_byte_size": 2840434,
+      "transparent_background_requested": false,
+      "generation_prompt": "Original Golden Knight / DoggyKnight game art. Premium hand-painted storybook fantasy, charming anthropomorphic dogs and Arthurian medieval craft. Finely drawn dark umber contours, gouache brush textures, warm honey gold, muted sage, midnight teal, aged brass and cream. Expressive readable silhouettes, sophisticated illustrated indie game, not pixel art, not 3D, no glossy plastic, no baked-in text, no typography, no UI buttons, no watermark.\nProduce a finished opaque wide storybook painting for a mobile game's first-victory starter bundle, requested canvas 1440x640, aspect ratio EXACTLY 9:4, later resized to 720x320. High-quality editorial fantasy illustration, tactile watercolor and gouache layers, fine umber ink drawing, no photographic or 3D look.\nScene: inviting firelit oak table inside a woodland royal outfitter's shop. Main still-life cluster sits in LEFT and MIDDLE two-thirds of the painting. An open book-shaped treasure box with leather cover panels, brass corner fittings and softly glowing cream lining. Resting in it, the Leaf Compass: a beautiful round antique brass pocket compass, hinged ring at top, cream radial sunburst face, dark blue leaf-like pointed needle, tiny central golden sun hub, a real green oak leaf embracing its lower-left bezel. Absolutely NO N/E/S/W or other letters or numerals on the compass face. It glows warm gold with subtle sage light. Beside it a plump midnight-teal cloth pouch overflowing with a modest handful of gold coins, several faceted pale-aqua/blue gemstones in small clusters, and a rich honey-gold royal satin ribbon draped around the open treasure box. Ribbon is blank with subtle woven paw/leaf decorative motifs, no writing. Craft details: gently worn brass, real wooden grain brushwork, soft cloth folds, carefully readable gems.\nComposition: the entire bottom-right rectangle from x=65% to96% and y=62% to94% MUST remain subdued plain deep warm-brown tabletop, low contrast, free of jewels, sparkles, ribbon or hero props, so the engine can overlay a price and tag. It must look naturally painted and quiet, not like a drawn UI panel. Right background softly out of focus in paint, warm ember light at upper left, sage-green woodland hints. Strong focal hierarchy on luminous compass, second pouch, third gems. Complete objects within frame; no characters needed.\nNo typography, text, numbers, price labels, fake buttons, frames, watermark, gacha wheel, checkmarks or modern symbols. Rich, inviting, premium hand-painted art consistent with an Arthurian golden-dog storybook.",
+      "referenced_image_paths": [],
+      "raw_png_policy": "原始生成 PNG 保留於工作區，不放入遊戲匯出目錄；以來源 SHA-256 記錄。"
+    },
+    {
+      "id": "growth_fund",
+      "generator": "OpenAI image_gen",
+      "date": "2026-12-04",
+      "source_file": "exec-e8d3b81b-8531-403c-a6ba-cac4aafd3092.png",
+      "source_size_px": [
+        2172,
+        724
+      ],
+      "source_mode": "RGB",
+      "source_sha256": "9389def68e12337c7db57aeba6f8bf3c38907bb87f432aac69cfdbdc40cb95e9",
+      "source_byte_size": 2910439,
+      "transparent_background_requested": false,
+      "generation_prompt": "Original Golden Knight / DoggyKnight game art. Premium hand-painted storybook fantasy, charming anthropomorphic dogs and Arthurian medieval craft. Finely drawn dark umber contours, gouache brush textures, warm honey gold, muted sage, midnight teal, aged brass and cream. Expressive readable silhouettes, sophisticated illustrated indie game, not pixel art, not 3D, no glossy plastic, no baked-in text, no typography, no UI buttons, no watermark.\nIdentity-preserving transformation of the supplied Dawn Knight portrait into a finished cinematic journey banner. Preserve the golden retriever fur and face, ivory armor with brass-gold edging and sun breastplate, crimson gold-leaf embroidered cloak, red sash, sun clasp, and silver sword with ornate golden guard. Change the pose from the portrait to a quiet heroic three-quarter rear/side view facing right toward sunrise, full body seen, not a close-up. This is an environment illustration.\n\nRequested canvas 1440x480, EXACT 3:1 aspect ratio, opaque RGB wide horizontal painting for a 720x240 Stage Growth Fund banner. Scene: an ancient cobblestone road curves from foreground lower center across gently rising sage hills toward the luminous distant ivory towers and gate of Avalon castle at the far right, bathed in gold sunrise. Dawn Knight stands on the road around x=54%, with complete ears, head, sword and boots inside the frame, head around y=24%, facing right. Golden rim light along the red cloak, expressive noble canine profile. Along the RIGHT edge of the path, in progression toward castle, place small clusters of sparkling blue gems, then a beautifully silhouetted set of royal ivory-and-gold armor on an ornamental pedestal, then an Avalon chalice silhouette gleaming in distant sunlight. These are in-world treasures placed beside the road, never UI icons or reward tiles. Rich hand-painted leaves and warm cream mist suggest discovery and achievement.\n\nCritical layout: LEFTMOST 36% of the whole banner is intentionally uncluttered deep muted midnight-teal / sage woodland shadow with a few softly painted tree trunks at the far edge. Keep this area middle-dark, low detail and even tone for runtime title overlay. No hero, gems, sparks, landmarks or bright branches inside this left title zone. Open sunrise and detailed castle are on the right. Clean negative space must be naturally part of the landscape, no drawn panel or gradient graphic. Fine dark-umber contours and visible gouache, refined children's fantasy storybook, warm honey gold rather than neon. No typography, letters, numbers, prices, captions, UI frames, buttons or watermarks.",
+      "referenced_image_paths": [
+        "assets/illustrated/characters/dawn_knight_portrait.webp"
+      ],
+      "raw_png_policy": "原始生成 PNG 保留於工作區，不放入遊戲匯出目錄；以來源 SHA-256 記錄。"
+    },
+    {
+      "id": "gems_tiers",
+      "generator": "OpenAI image_gen",
+      "date": "2026-12-04",
+      "source_file": "exec-f7152616-9655-474b-96d1-8fa938ebef56.png",
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "source_mode": "RGBA",
+      "source_sha256": "4b0c5cc8f1f0a3a95691269590119a3c0b26da08ee7e9b9ee32ed230f10e9fc2",
+      "source_byte_size": 1423351,
+      "transparent_background_requested": true,
+      "generation_prompt": "Original Golden Knight / DoggyKnight game art. Premium hand-painted storybook fantasy, charming anthropomorphic dogs and Arthurian medieval craft. Finely drawn dark umber contours, gouache brush textures, warm honey gold, muted sage, midnight teal, aged brass and cream. Expressive readable silhouettes, sophisticated illustrated indie game, not pixel art, not 3D, no glossy plastic, no baked-in text, no typography, no UI buttons, no watermark.\nCreate a production inventory sprite atlas for the Golden Knight royal shop: exactly FOUR separate hand-painted gemstone bundle icons in an exact 2 by 2 grid. Requested canvas 1024x1024 RGBA; each equal quadrant is 512x512. GENUINELY TRANSPARENT BACKGROUND with real alpha outside each isolated icon, including gaps through handles and between sparkles. No white paper background, no painted checkerboard, no colored rectangles, no floor planes, no cast shadows or oval ground blobs. Painterly gouache texture belongs only INSIDE the objects. No outlines of cells, no labels or UI.\nComposition: center each complete bundle in its own quadrant. Keep ALL opaque and translucent painted pixels, including sparkles/glow, at least 14 percent of the cell away from every cell edge. Generous real empty space. Small contained glows, no rays extending into gutters. All silhouettes cleanly separated. Shared upper-left warm light, front three-quarter tabletop object view, same visual language and blue gemstone family. Every gem is sharply faceted pale-aqua to rich cerulean, subtle cream highlights, never shiny plastic.\nTop left: smallest quantity, one small midnight-teal velvet pouch gathered and tied loosely with a rich gold cord and tassels, showing just several translucent pale-aqua blue gems peeking out. A couple little gems at the base. This is deliberately the smallest and simplest bundle, approximately 52 percent cell width.\nTop right: medium quantity, an open small warm oak wooden jewel box with simple brass hinges and subtle leaf carving, filled to its lip with glittering blue gems and restrained light. Clearly more gems than top left, approximately 60 percent cell width.\nBottom left: large quantity, an open brass-inlaid royal wood chest with a dark-teal interior, handsome paw-shaped brass latch, holding a mound of many blue gems above the rim, a few tiny contained golden star sparkles. Rich but restrained royal craftsmanship, approximately 68 percent cell width.\nBottom right: largest and most substantial quantity, broad grand royal treasury chest with ornate aged gold/brass bands, sapphire accents, deep midnight-teal panels, open sculpted lid and a great overflowing abundance of blue gems; soft honey-gold light glowing from within, more generous mass and jewels than every other tier, approximately 72 percent cell width. Warm crafted metal, hand-drawn linework, no photorealistic rendering.\nThe order MUST be pouch, small wooden box, brass royal chest, largest royal treasury, in reading order. No currency amounts, words, numbers, letters, badges, buttons, stars outside safe margin, or watermarks. Entire items fully contained, true alpha background.",
+      "referenced_image_paths": [],
+      "raw_png_policy": "原始生成 PNG 保留於工作區，不放入遊戲匯出目錄；以來源 SHA-256 記錄。"
+    },
+    {
+      "id": "commerce_badges",
+      "generator": "OpenAI image_gen",
+      "date": "2026-12-04",
+      "source_file": "exec-b3cdc03e-5915-41f9-9640-14f5010e372d.png",
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "source_mode": "RGBA",
+      "source_sha256": "4f48bcefed4a25d7b84b3ed0590ca592a0e38cd80c754af7a799adc0e3ee6e17",
+      "source_byte_size": 2128135,
+      "transparent_background_requested": true,
+      "generation_prompt": "Original Golden Knight / DoggyKnight game art. Premium hand-painted storybook fantasy, charming anthropomorphic dogs and Arthurian medieval craft. Finely drawn dark umber contours, gouache brush textures, warm honey gold, muted sage, midnight teal, aged brass and cream. Expressive readable silhouettes, sophisticated illustrated indie game, not pixel art, not 3D, no glossy plastic, no baked-in text, no typography, no UI buttons, no watermark.\nCreate one production sprite atlas of FOUR ornate royal commerce emblems for a charming Arthurian dog-knight game. Exact 2x2 equal grid, requested 1024x1024 RGBA, each quadrant 512x512. GENUINELY TRANSPARENT alpha background. Each emblem is a complete isolated painted object, held together as one readable silhouette. Empty transparent space through gaps and around all objects. No paper, white background, painted checkerboards, ground planes, shadows, UI containers, decorative cell frames, letters, numbers, prices or watermark.\n\nEvery emblem fits in the central 70 percent of its own cell with at least 15 percent completely clear transparent margin on all four sides. Never spill across a quadrant, even with glow. Large legible shapes at mobile icon size. Warm upper-left light, front three-quarter angle, fine umber ink outlines, layered gouache, matte velvet, softly worn metal with warm painted glints. Shared honey-gold, muted sage, midnight teal, red velvet, sapphire and cream palette; NOT 3D, plastic, vector or emoji.\n\nTOP LEFT — royal monthly privilege insignia: a royal pass medallion with a small richly detailed gold crown at its top, one prominent faceted blue sapphire in the central aged-brass shield-shaped badge, and draped deep red velvet ribbon flowing behind it. No card text, no date, no number. Regal but friendly medieval craftsmanship, consistent dog-paw ornamental detail is allowed.\n\nTOP RIGHT — seasonal knight pass: a compact curled cream parchment scroll with ornate gold-lacquered rollers, TWO elegant silver swords crossed diagonally behind the scroll, and a large round royal dog-paw crest on its face. Blank parchment apart from the pictorial paw crest. Gold and midnight-teal accents. Sword tips fully in cell. Do not use writing, lines pretending to be writing, or a progress tracker.\n\nBOTTOM LEFT — permanent ad-free privilege: an elegant golden feather, a deep red wax seal bearing a tiny dog-paw impression, and a luminous ivory-and-gold shield joined into one refined emblem. Golden feather sits diagonally across the shield; warm cream light emanates softly from shield edge but stays close to it. Clean calm privilege, no crossed-out video icon, no modern play button, no prohibition sign, no letters.\n\nBOTTOM RIGHT — royal forge chest: a compact closed-to-mostly-closed ironwork treasure chest with midnight-blue enamel panels, ornate aged-gold bands, small sapphire cabochons, a paw-crest lock and sturdy feet. Lid opened just a narrow sliver with warm golden inner light. Clearly a crafted iron chest rather than the open wooden gem tier chests. No loose gems hiding the lock, no flames, no surroundings.\n\nOnly these four emblems in reading order. Entire objects including sword tips, crown, ribbon tails, feather ends and chest feet completely visible, comfortable transparent padding. Real alpha, no baked-in UI or words.",
+      "referenced_image_paths": [],
+      "raw_png_policy": "原始生成 PNG 保留於工作區，不放入遊戲匯出目錄；以來源 SHA-256 記錄。"
+    }
+  ],
+  "project_references": [
+    {
+      "file": "assets/illustrated/characters/dawn_knight_portrait.webp",
+      "sha256": "c9905517d6157210396afdc2f7e00d12e37c4a5ae658626800313dab67a63b2c"
+    },
+    {
+      "file": "assets/illustrated/equipment/equipment_atlas.png",
+      "sha256": "fcd903fc02e2a73b6cdce25be7cb9aab0289ea9cde73b2cffbcb7be1fd0dd266"
+    },
+    {
+      "file": "docs/ART_PROMPTS.json",
+      "sha256": "1229843ce99b467dba3bfa8730c2c36ec2fe29fcaf22d43c41b44e642428bb16"
+    }
+  ],
+  "reference_use_note": "晨曦立繪為生成輸入。既有裝備圖集只供目視核對尋路葉盤造型，未傳入生成器。",
+  "process": "兩張不透明橫幅均全圖 Lanczos 縮放且維持原比例，RGB WebP Q88。兩張透明圖集逐格裁取並等比排版成 1024×1024 RGBA，WebP Q90。",
+  "atlas_process": {
+    "source_grid_rounding": "每格以 round(index * source_dimension / grid_count) 取得半開區間；相鄰格無重疊。",
+    "content_frame": "以來源 alpha >= 2 的外框加 1 來源像素裁取；alpha=1 的離散背景雜點可落在裁框外。裁框內不改任何 Alpha 值、不去背重畫。",
+    "resample": "Lanczos 等比縮放；RGBA 重採樣採預乘 Alpha，貼回新透明圖集時不重複套遮罩。",
+    "alpha_preservation": "PNG 原生 Alpha 經縮放後，以 WebP alpha_quality=100 編碼；已逐像素比對編碼前後 Alpha 完全一致。",
+    "bounds_convention": "xywh 像素座標；範圍左上含、右下不含；row/column/index 皆由 0 起，閱讀順序。",
+    "safe_margin_measurement": "最終 WebP 解碼後，以任何 alpha > 0 的像素外框量測四邊留白；每邊 >= ceil(cell_size * 0.12)。",
+    "occupancy_measurement": "物件佔格百分比為 alpha >= 2 可見外框的最長邊 / cell_size，並非填色面積比。"
+  },
+  "assets": [
+    {
+      "file": "pack_starter_bundle.webp",
+      "size_px": [
+        720,
+        320
+      ],
+      "mode": "RGB",
+      "webp_quality": 88,
+      "webp_method": 6,
+      "alpha_quality": null,
+      "byte_size": 74108,
+      "sha256": "ecee9cccec4678f3b804d34bfc6fca9acaf00f1c0fc9a23a9356ae6b708c5d7c",
+      "source_id": "starter_bundle",
+      "sheet_crop_xywh": [
+        0,
+        0,
+        1881,
+        836
+      ],
+      "runtime_text_safe_xywh": [
+        486,
+        200,
+        206,
+        100
+      ],
+      "repository_path": "assets/illustrated/shop/pack_starter_bundle.webp"
+    },
+    {
+      "file": "growth_fund_banner.webp",
+      "size_px": [
+        720,
+        240
+      ],
+      "mode": "RGB",
+      "webp_quality": 88,
+      "webp_method": 6,
+      "alpha_quality": null,
+      "byte_size": 50470,
+      "sha256": "c7b3b5543cc14cf84b9d6430bfbdf5283ca9a1eceff4f3de8d877e4f0cf8464d",
+      "source_id": "growth_fund",
+      "sheet_crop_xywh": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "runtime_text_safe_xywh": [
+        20,
+        32,
+        216,
+        146
+      ],
+      "repository_path": "assets/illustrated/shop/growth_fund_banner.webp"
+    },
+    {
+      "file": "gems_tiers_sheet.webp",
+      "size_px": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "webp_quality": 90,
+      "webp_method": 6,
+      "alpha_quality": 100,
+      "byte_size": 200680,
+      "sha256": "58b6d822360a5a4fbf3a67971ba275f0bc7dd3486c8fa3a4ad872f8dc2128315",
+      "source_id": "gems_tiers",
+      "grid": [
+        2,
+        2
+      ],
+      "cell_size_px": [
+        512,
+        512
+      ],
+      "cells": [
+        {
+          "index": 0,
+          "column": 0,
+          "row": 0,
+          "atlas_xywh": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "source_grid_xywh": [
+            0,
+            0,
+            627,
+            627
+          ],
+          "source_content_frame_xywh": [
+            163,
+            175,
+            337,
+            338
+          ],
+          "resized_size_px": [
+            279,
+            280
+          ],
+          "paste_xy_in_cell": [
+            116,
+            116
+          ],
+          "contact_line_y_in_cell": null,
+          "alpha_bbox_xywh_in_cell": [
+            116,
+            116,
+            279,
+            280
+          ],
+          "visible_alpha2_bbox_xywh_in_cell": [
+            117,
+            116,
+            278,
+            279
+          ],
+          "solid_alpha128_bbox_xywh_in_cell": [
+            120,
+            118,
+            272,
+            273
+          ],
+          "transparent_margins_ltrb_px": [
+            116,
+            116,
+            117,
+            116
+          ],
+          "transparent_fraction": 0.814236,
+          "decoded_rgba_sha256": "9b6ed50fc92122eb5deb3743e6dbfee6377bfdcc5e596fce1dd3d5846f8f98f6",
+          "visible_max_extent_fraction": 0.544922,
+          "id": "gems_120",
+          "depicts": "小型寶石絨袋",
+          "visual_tier_amount": 120
+        },
+        {
+          "index": 1,
+          "column": 1,
+          "row": 0,
+          "atlas_xywh": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "source_grid_xywh": [
+            627,
+            0,
+            627,
+            627
+          ],
+          "source_content_frame_xywh": [
+            726,
+            114,
+            385,
+            417
+          ],
+          "resized_size_px": [
+            295,
+            320
+          ],
+          "paste_xy_in_cell": [
+            108,
+            96
+          ],
+          "contact_line_y_in_cell": null,
+          "alpha_bbox_xywh_in_cell": [
+            108,
+            96,
+            295,
+            320
+          ],
+          "visible_alpha2_bbox_xywh_in_cell": [
+            109,
+            98,
+            294,
+            318
+          ],
+          "solid_alpha128_bbox_xywh_in_cell": [
+            113,
+            102,
+            287,
+            311
+          ],
+          "transparent_margins_ltrb_px": [
+            108,
+            96,
+            109,
+            96
+          ],
+          "transparent_fraction": 0.739441,
+          "decoded_rgba_sha256": "45e24526e55d3a682d51cb019818c0d09127814a8fafdaac87d1fde9458df755",
+          "visible_max_extent_fraction": 0.621094,
+          "id": "gems_360",
+          "depicts": "開蓋木盒",
+          "visual_tier_amount": 360
+        },
+        {
+          "index": 2,
+          "column": 0,
+          "row": 1,
+          "atlas_xywh": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "source_grid_xywh": [
+            0,
+            627,
+            627,
+            627
+          ],
+          "source_content_frame_xywh": [
+            102,
+            702,
+            451,
+            442
+          ],
+          "resized_size_px": [
+            354,
+            347
+          ],
+          "paste_xy_in_cell": [
+            79,
+            82
+          ],
+          "contact_line_y_in_cell": null,
+          "alpha_bbox_xywh_in_cell": [
+            79,
+            82,
+            354,
+            347
+          ],
+          "visible_alpha2_bbox_xywh_in_cell": [
+            79,
+            82,
+            354,
+            347
+          ],
+          "solid_alpha128_bbox_xywh_in_cell": [
+            82,
+            85,
+            348,
+            340
+          ],
+          "transparent_margins_ltrb_px": [
+            79,
+            82,
+            79,
+            83
+          ],
+          "transparent_fraction": 0.641911,
+          "decoded_rgba_sha256": "1bdecb18037bf4e5e85b3a1b549a56b26ad5a140ca156b7aec2f75566675a032",
+          "visible_max_extent_fraction": 0.691406,
+          "id": "gems_800",
+          "depicts": "鑲銅皇家寶箱",
+          "visual_tier_amount": 800
+        },
+        {
+          "index": 3,
+          "column": 1,
+          "row": 1,
+          "atlas_xywh": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "source_grid_xywh": [
+            627,
+            627,
+            627,
+            627
+          ],
+          "source_content_frame_xywh": [
+            645,
+            653,
+            533,
+            515
+          ],
+          "resized_size_px": [
+            382,
+            369
+          ],
+          "paste_xy_in_cell": [
+            65,
+            71
+          ],
+          "contact_line_y_in_cell": null,
+          "alpha_bbox_xywh_in_cell": [
+            65,
+            71,
+            382,
+            369
+          ],
+          "visible_alpha2_bbox_xywh_in_cell": [
+            65,
+            71,
+            382,
+            368
+          ],
+          "solid_alpha128_bbox_xywh_in_cell": [
+            68,
+            74,
+            376,
+            362
+          ],
+          "transparent_margins_ltrb_px": [
+            65,
+            71,
+            65,
+            72
+          ],
+          "transparent_fraction": 0.601574,
+          "decoded_rgba_sha256": "eb72a7d0565cafa1ae736048289725269ca3e3049c5e59f187f6e919cd60697c",
+          "visible_max_extent_fraction": 0.746094,
+          "id": "gems_1800",
+          "depicts": "大型王室珍寶庫箱",
+          "visual_tier_amount": 1800
+        }
+      ],
+      "repository_path": "assets/illustrated/shop/gems_tiers_sheet.webp"
+    },
+    {
+      "file": "commerce_badges_sheet.webp",
+      "size_px": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "webp_quality": 90,
+      "webp_method": 6,
+      "alpha_quality": 100,
+      "byte_size": 239540,
+      "sha256": "f734fc747ae62d2e7179a68ea3c37d09d3c5cec099f2cfd39c8fa1689e388fc8",
+      "source_id": "commerce_badges",
+      "grid": [
+        2,
+        2
+      ],
+      "cell_size_px": [
+        512,
+        512
+      ],
+      "cells": [
+        {
+          "index": 0,
+          "column": 0,
+          "row": 0,
+          "atlas_xywh": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "source_grid_xywh": [
+            0,
+            0,
+            627,
+            627
+          ],
+          "source_content_frame_xywh": [
+            34,
+            38,
+            565,
+            563
+          ],
+          "resized_size_px": [
+            376,
+            375
+          ],
+          "paste_xy_in_cell": [
+            68,
+            68
+          ],
+          "contact_line_y_in_cell": null,
+          "alpha_bbox_xywh_in_cell": [
+            68,
+            68,
+            376,
+            375
+          ],
+          "visible_alpha2_bbox_xywh_in_cell": [
+            68,
+            68,
+            376,
+            375
+          ],
+          "solid_alpha128_bbox_xywh_in_cell": [
+            70,
+            70,
+            371,
+            370
+          ],
+          "transparent_margins_ltrb_px": [
+            68,
+            68,
+            68,
+            69
+          ],
+          "transparent_fraction": 0.674736,
+          "decoded_rgba_sha256": "5a7a0702025460aac502dae4efd50df3f8dd0e76e719b09fb2ea617d62d069ab",
+          "visible_max_extent_fraction": 0.734375,
+          "id": "royal_monthly_card",
+          "depicts": "皇冠紅緞藍寶石徽章"
+        },
+        {
+          "index": 1,
+          "column": 1,
+          "row": 0,
+          "atlas_xywh": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "source_grid_xywh": [
+            627,
+            0,
+            627,
+            627
+          ],
+          "source_content_frame_xywh": [
+            684,
+            52,
+            509,
+            553
+          ],
+          "resized_size_px": [
+            346,
+            376
+          ],
+          "paste_xy_in_cell": [
+            83,
+            68
+          ],
+          "contact_line_y_in_cell": null,
+          "alpha_bbox_xywh_in_cell": [
+            83,
+            68,
+            346,
+            376
+          ],
+          "visible_alpha2_bbox_xywh_in_cell": [
+            83,
+            68,
+            346,
+            376
+          ],
+          "solid_alpha128_bbox_xywh_in_cell": [
+            85,
+            71,
+            342,
+            370
+          ],
+          "transparent_margins_ltrb_px": [
+            83,
+            68,
+            83,
+            68
+          ],
+          "transparent_fraction": 0.722908,
+          "decoded_rgba_sha256": "d2f77dc331723caca547330b80ed050fddeaa0bca9aa57857a97416c8ea83b98",
+          "visible_max_extent_fraction": 0.734375,
+          "id": "season_knight_pass",
+          "depicts": "雙劍卷軸狗爪王徽"
+        },
+        {
+          "index": 2,
+          "column": 0,
+          "row": 1,
+          "atlas_xywh": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "source_grid_xywh": [
+            0,
+            627,
+            627,
+            627
+          ],
+          "source_content_frame_xywh": [
+            65,
+            650,
+            502,
+            568
+          ],
+          "resized_size_px": [
+            332,
+            376
+          ],
+          "paste_xy_in_cell": [
+            90,
+            68
+          ],
+          "contact_line_y_in_cell": null,
+          "alpha_bbox_xywh_in_cell": [
+            90,
+            68,
+            332,
+            376
+          ],
+          "visible_alpha2_bbox_xywh_in_cell": [
+            91,
+            68,
+            331,
+            376
+          ],
+          "solid_alpha128_bbox_xywh_in_cell": [
+            109,
+            70,
+            311,
+            371
+          ],
+          "transparent_margins_ltrb_px": [
+            90,
+            68,
+            90,
+            68
+          ],
+          "transparent_fraction": 0.662689,
+          "decoded_rgba_sha256": "4d00f858264d99a668ad70363062d623521cd90736911a24f0d16c732f573ab4",
+          "visible_max_extent_fraction": 0.734375,
+          "id": "permanent_ad_free",
+          "depicts": "金羽紅蠟光盾"
+        },
+        {
+          "index": 3,
+          "column": 1,
+          "row": 1,
+          "atlas_xywh": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "source_grid_xywh": [
+            627,
+            627,
+            627,
+            627
+          ],
+          "source_content_frame_xywh": [
+            658,
+            718,
+            546,
+            462
+          ],
+          "resized_size_px": [
+            376,
+            318
+          ],
+          "paste_xy_in_cell": [
+            68,
+            97
+          ],
+          "contact_line_y_in_cell": null,
+          "alpha_bbox_xywh_in_cell": [
+            68,
+            97,
+            376,
+            318
+          ],
+          "visible_alpha2_bbox_xywh_in_cell": [
+            68,
+            97,
+            375,
+            318
+          ],
+          "solid_alpha128_bbox_xywh_in_cell": [
+            70,
+            100,
+            370,
+            313
+          ],
+          "transparent_margins_ltrb_px": [
+            68,
+            97,
+            68,
+            97
+          ],
+          "transparent_fraction": 0.634251,
+          "decoded_rgba_sha256": "62786c0926e33c90b6efa44da1b9c2ee5ba78f224efc684a26a7146e972889b3",
+          "visible_max_extent_fraction": 0.732422,
+          "id": "royal_forge_chest",
+          "depicts": "鍛造藍寶石鐵箱"
+        }
+      ],
+      "repository_path": "assets/illustrated/shop/commerce_badges_sheet.webp"
+    }
+  ],
+  "runtime_text": "價格、數量、標籤及標題全部由程式疊加；橫幅 runtime_text_safe_xywh 僅指定構圖留白，尚未測試實際字型對比。",
+  "commercial_scope": "所有徽章與寶石級距僅為美術工單語意，不新增、啟用或更改 IAP、月卡、賽季、抽箱產品或交易邏輯。",
+  "integration_status": "素材交付；Shop 與 Godot OpenGL 實機驗收由 Antigravity 執行。"
+}
