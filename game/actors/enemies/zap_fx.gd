@@ -1,6 +1,6 @@
 class_name ZapFx
 extends Node2D
-## v2.7 電電水母放電的樣子(程式畫的):從中心往外的幾條鋸齒狀小閃電,很快閃兩下就消失。
+## v2.7 電電水母放電的樣子(程式畫的):電枝從中心展開，沿同一道紋理收光。
 ## 只是畫面;打中的判定在 JellyfishEnemy(和預警圈同一個範圍)。放在特效層,在群組 combat_fx。
 
 const BOLT := Color(1.0, 0.95, 0.5)
@@ -11,7 +11,8 @@ var lifetime: float = 0.28
 var bolts: int = 7
 
 var _age: float = 0.0
-var _seed: int = 0
+var _branches: Array[PackedVector2Array] = []
+var _star := BestiaryArt.subject("relics", &"moonstar")
 
 
 static func zap(host: Node, at: Vector2, p_radius: float) -> ZapFx:
@@ -25,8 +26,17 @@ static func zap(host: Node, at: Vector2, p_radius: float) -> ZapFx:
 
 
 func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	add_to_group(&"combat_fx")
-	_seed = randi()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = randi()
+	for i in bolts:
+		var axis := Vector2.from_angle(TAU * float(i) / bolts + rng.randf_range(-0.22, 0.22))
+		var points := PackedVector2Array([Vector2.ZERO])
+		for j in range(1,5):
+			var step := j*0.25
+			points.append(axis*radius*step + axis.orthogonal()*rng.randf_range(-2.4,2.4)*(1.0-step))
+		_branches.append(points)
 
 
 func _process(delta: float) -> void:
@@ -38,18 +48,12 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var blink := int(_age / 0.07) % 2 == 0
-	var a := 1.0 if blink else 0.55
-	var rng := RandomNumberGenerator.new()
-	rng.seed = _seed + int(_age / 0.07)
-	draw_circle(Vector2.ZERO, radius * 0.35, Color(GLOW, 0.35 * a))
-	for i in bolts:
-		var dir := Vector2.from_angle(TAU * float(i) / float(bolts) + rng.randf_range(-0.25, 0.25))
-		var normal := dir.orthogonal()
-		var prev := Vector2.ZERO
-		for k in range(1, 5):
-			var t := float(k) / 4.0
-			var p := dir * radius * t + normal * rng.randf_range(-3.0, 3.0) * (1.0 - t * 0.5)
-			draw_line(prev, p, Color(GLOW, 0.6 * a), 3.0)
-			draw_line(prev, p, Color(BOLT, a), 1.0)
-			prev = p
+	var t := clampf(_age / maxf(lifetime, 0.001),0.0,1.0)
+	var alpha := 1.0 - smoothstep(0.30,1.0,t)
+	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE * lerpf(0.48,1.0,smoothstep(0.0,0.35,t)))
+	for points in _branches:
+		draw_polyline(points, Color(GLOW,0.46*alpha),2.4,true)
+		draw_polyline(points, Color(BOLT,alpha),0.8,true)
+	var side := Vector2.ONE * radius * (0.85 - 0.35*t)
+	draw_texture_rect(_star,Rect2(-side*0.5,side),false,Color(1,1,1,alpha))
+	draw_set_transform(Vector2.ZERO)

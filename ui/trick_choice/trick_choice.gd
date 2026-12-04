@@ -123,17 +123,13 @@ func _make_card(trick: TrickData) -> Button:
 	_paper_card(card, Color("f1e1b6") if evolution else Color("e9dec4"), Color("9f7537") if evolution else Color("827157"))
 	card.name = "Card_%s" % trick.id
 	card.pressed.connect(_on_card_pressed.bind(cards.size()))
-	var icon_tex := trick.icon
-	if icon_tex == null:
-		var path := "res://assets/icons/tricks/%s.png" % trick.id
-		if ResourceLoader.exists(path):
-			icon_tex = load(path) as Texture2D
+	var icon_tex := trick.display_icon() if trick.icon != null else EvolutionInfo.icon_of(trick.id)
 	var icon := UiKit.texture_rect(null)
 	icon.name = "CardIcon"
 	icon.texture = icon_tex
 	# 進化卡片的大圖示往上移,下面放「甲 + 乙」兩個原把戲的小圖示
-	if AttackTechniques.IDS.has(trick.id):
-		icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.custom_minimum_size = Vector2(32, 32)
 	icon.position = Vector2(6, 3.0 if evolution else floorf((CARD_SIZE.y - 32) * 0.5))
 	icon.size = Vector2(32, 32)
@@ -216,15 +212,10 @@ func _make_card(trick: TrickData) -> Button:
 	# Once attached, the inherited font resolves; shrink the pre-tree fallback size.
 	_fit_badge.call_deferred(badge)
 	if evolution:
-		# 標記一直輕輕跳動,卡片閃金光
-		badge.pivot_offset = badge.size * 0.5
-		var bt := badge.create_tween().set_loops()
-		bt.tween_property(badge, "scale", Vector2(1.12, 1.12), 0.35).set_trans(Tween.TRANS_SINE)
-		bt.tween_property(badge, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_SINE)
-		var gt := card.create_tween().set_loops()
-		gt.tween_interval(0.9)
-		gt.tween_property(card, "self_modulate", Color(1.35, 1.25, 0.9), 0.15)
-		gt.tween_property(card, "self_modulate", Color.WHITE, 0.3)
+		# One warm emboss on arrival; ink and title stay readable while choosing.
+		var reveal := badge.create_tween()
+		badge.modulate = Color("dab77a")
+		reveal.tween_property(badge, "modulate", Color.WHITE, 0.34)
 	return card
 
 func _fit_badge(badge: PanelContainer) -> void:
@@ -232,7 +223,19 @@ func _fit_badge(badge: PanelContainer) -> void:
 		return
 	badge.reset_size()
 	badge.position = Vector2(CARD_SIZE.x - badge.size.x - 3, 3)
-	badge.pivot_offset = badge.size * 0.5
+	var label := badge.get_parent().get_node(^"Name") as Label
+	var available := maxf(12.0, badge.position.x - label.position.x - 3.0)
+	var font := label.get_theme_font(&"font")
+	var points := 11
+	while points > 8 and font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x > available:
+		points -= 1
+	label.add_theme_font_size_override(&"font_size", points)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.size.x = available
+	label.size.y = label.get_minimum_size().y
+	var desc := badge.get_parent().get_node(^"Description") as Label
+	desc.position.y = maxf(21.0, label.position.y + label.size.y + 2.0)
+	_layout()
 
 
 ## 進化卡片:大圖示下面顯示「甲 + 乙」兩個原把戲的小圖示。
@@ -247,7 +250,12 @@ func _add_evolution_parts(card: Button, trick: TrickData, text_x: float, desc: L
 	for i in parents.size():
 		if i > 0:
 			row.add_child(UiKit.label("+", &"LabelSoft"))
-		row.add_child(UiKit.texture_rect(EvolutionInfo.icon_of(parents[i])))
+		var parent_art := UiKit.texture_rect(null)
+		parent_art.texture = EvolutionInfo.icon_of(parents[i])
+		parent_art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		parent_art.custom_minimum_size = Vector2(14, 14)
+		parent_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		row.add_child(parent_art)
 	card.add_child(row)
 	row.size = row.get_combined_minimum_size()
 	row.position = Vector2(floorf(maxf(2.0, (text_x - row.size.x) * 0.5)), 36)

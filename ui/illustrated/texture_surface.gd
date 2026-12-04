@@ -48,7 +48,7 @@ func _update() -> void:
 		elif path.begins_with("res://assets/icons/tricks/"):
 			var index := StoryArt.TRICKS.find(_code)
 			if index >= 0:
-				_tex = StoryArt.cell("trick_icons", index % 4, index / 4)
+				_tex = EvolutionInfo.icon_of(StringName(_code))
 				_kind = "image" if _tex != null else ""
 		elif path.begins_with("res://assets/story/"):
 			_tex = StoryArt.story(_code)

@@ -17,7 +17,7 @@ const PLAYER_GROUP: StringName = &"player"
 const COMPANION_GROUP: StringName = &"companion"
 const MAX_RETURN_TIME := 4.0
 const TRAIL_LENGTH := 5
-const HALO_DARK := Color(0.12, 0.02, 0.06, 0.32)
+const WAKE_INK := Color("372c343f")
 
 enum State { FLYING, RETURNING, FALLING }
 
@@ -35,7 +35,7 @@ var blocked: bool = false
 var hits: int = 0
 
 var _hit_ids: Array[int] = []
-var _sprite: AnimatedSprite2D
+var _sprite: Node2D
 var _age: float = 0.0
 var _fall_left: float = 0.0
 var _fall_total: float = 0.3
@@ -113,14 +113,11 @@ static func segment_distance(a: Vector2, b: Vector2, p: Vector2) -> float:
 func _ready() -> void:
 	add_to_group(GROUP)
 	z_index = 1
-	var frames := CombatFx.frames(data.fx, self) if data != null else null
-	if frames != null and frames.has_animation(&"default"):
-		_sprite = AnimatedSprite2D.new()
-		_sprite.sprite_frames = frames
-		_sprite.scale = Vector2.ONE * data.visual_scale
-		_sprite.rotation = direction.angle()
-		add_child(_sprite)
-		_sprite.play(&"default")
+	if data != null:
+		_sprite = BestiaryArt.missile_sprite(data, self)
+		if _sprite != null:
+			_sprite.rotation = direction.angle()
+			add_child(_sprite)
 
 
 func _physics_process(delta: float) -> void:
@@ -130,8 +127,8 @@ func _physics_process(delta: float) -> void:
 		_trail.push_front(global_position)
 		if _trail.size() > TRAIL_LENGTH:
 			_trail.pop_back()
-	if _sprite != null:
-		_sprite.speed_scale = CombatFx.time_scale
+	if _sprite is AnimatedSprite2D:
+		(_sprite as AnimatedSprite2D).speed_scale = CombatFx.time_scale
 	match state:
 		State.FLYING:
 			var step := minf(speed * delta, maxf(0.0, length - traveled))
@@ -151,7 +148,6 @@ func _physics_process(delta: float) -> void:
 			var home := _home()
 			var to_home := home - global_position
 			var step := data.return_speed * speed_mult * delta
-			_spin(delta)
 			if to_home.length() <= step + 3.0:
 				_caught()
 				return
@@ -159,6 +155,7 @@ func _physics_process(delta: float) -> void:
 				_stop(Vector2.ZERO)
 				return
 			direction = to_home.normalized()
+			_spin(delta)
 			var from := global_position
 			global_position += direction * step
 			_check_hits(from, global_position)
@@ -252,6 +249,7 @@ func _block(dog: Node2D) -> void:
 
 func _start_return() -> void:
 	state = State.RETURNING
+	_trail.clear()
 	_return_time = 0.0
 	_hit_ids.clear()          # 飛回來的路上也會打中(看得到的同一條線)
 
@@ -283,30 +281,28 @@ func _stop(drift: Vector2, fade: float = -1.0, spin: float = 0.0) -> void:
 		shooter.call(&"projectile_lost", self)
 
 
-## 投射物的「光暈」:在任何背景上都看得清楚(品質標準 2:危險的東西最顯眼)。
-## 地上的影子 → 殘影 → 深色外框 → 會閃的亮色光暈 → 圖(子節點,畫在最上面)。
+## Keep the head and the swept path distinct, including on a bright battlefield.
 func _draw() -> void:
-	if state == State.FALLING:
+	if data == null:
 		return
-	var r := maxf(2.5, data.hit_radius) * maxf(1.0, data.visual_scale * 0.8)
-	var pulse := 0.5 + 0.5 * sin(_age * 18.0)
-	draw_set_transform(Vector2(0, 6), 0.0, Vector2(1.0, 0.4))
-	draw_circle(Vector2.ZERO, r + 1.0, Color(0, 0, 0, 0.28))
+	var r := clampf(data.hit_radius * 0.75, 2.0, 5.5)
+	var resting := state == State.FALLING
+	draw_set_transform(Vector2(0, 2 if resting else 5), 0.0, Vector2(1, 0.32))
+	draw_circle(Vector2.ZERO, r + 2, Color("2b211b54"), true, -1.0, true)
 	draw_set_transform(Vector2.ZERO)
+	if resting:
+		return
+	var head := Vector2.ZERO
 	for i in _trail.size():
-		var k := 1.0 - float(i + 1) / float(_trail.size() + 1)
-		draw_circle(_trail[i] - global_position, r * (0.5 + 0.5 * k), Color(data.trail_color, data.trail_color.a * k * 0.7))
-	if data.spin_speed != 0.0:
-		# 會旋轉的(乾草叉):圓形光暈。
-		draw_circle(Vector2.ZERO, r + 4.0, HALO_DARK)
-		draw_circle(Vector2.ZERO, r + 2.0 + pulse, Color(data.trail_color, 0.5))
-	else:
-		# 直直飛的(箭、劍氣):沿著飛行方向的膠囊形光暈。
-		var back := -direction * (5.0 + r)
-		var front := direction * minf(3.0, r * 0.5)
-		draw_line(back, front, HALO_DARK, r * 2.0 + 4.0)
-		draw_circle(back, r + 2.0, HALO_DARK)
-		draw_circle(front, r + 2.0, HALO_DARK)
-		draw_line(back * 0.8, front, Color(data.trail_color, 0.45 + 0.25 * pulse), r * 2.0 + 1.0)
+		var tail_point := to_local(_trail[i])
+		var amount := 1.0 - float(i) / _trail.size()
+		var tip_width := maxf(0.35, r * 0.6 * amount)
+		if tail_point.distance_squared_to(head) > 0.02:
+			draw_line(tail_point, head, WAKE_INK, tip_width + 0.9, true)
+			draw_line(tail_point, head, Color(data.trail_color, 0.75 * amount), tip_width, true)
+		head = tail_point
+	if state == State.RETURNING:
+		# An open hook reads as a returning blade even without colour.
+		draw_arc(Vector2.ZERO, r + 2.0, direction.angle() + 1.9, direction.angle() + 4.4, 10, Color("ffe6a7cb"), 1.0, true)
 	if _sprite == null:
-		draw_circle(Vector2.ZERO, maxf(1.5, data.hit_radius), Color(1, 1, 1, 0.9))
+		draw_circle(Vector2.ZERO, r, Color("ffe4a4"), true, -1.0, true)

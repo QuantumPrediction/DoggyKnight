@@ -1,0 +1,77 @@
+{
+  "artist": "OpenAI image_gen",
+  "medium": "Gouache and ink",
+  "tricks": {
+    "discipline": [
+      "sit",
+      "wag",
+      "fetch",
+      "shake",
+      "spin",
+      "bark",
+      "pounce",
+      "roll"
+    ],
+    "instinct": [
+      "dig",
+      "sniff",
+      "play_dead",
+      "zoomies",
+      "tornado_tail",
+      "lion_roar",
+      "high_five",
+      "meteor_pounce"
+    ]
+  },
+  "ordnance": {
+    "columns": 4,
+    "rows": 3,
+    "cell_px": 128,
+    "order": [
+      "arrow",
+      "pitchfork",
+      "thorn",
+      "magic_orb",
+      "snowball",
+      "ice_shard",
+      "bubble",
+      "ink_blob",
+      "fireball",
+      "moon_orb",
+      "sword_wave",
+      "shadow_slash"
+    ]
+  },
+  "relics": {
+    "columns": 4,
+    "rows": 3,
+    "cell_px": 128,
+    "order": [
+      "shard",
+      "twin_shards",
+      "crystal_cluster",
+      "biscuit",
+      "biscuit_pair",
+      "treat_pouch",
+      "coals",
+      "flame",
+      "ink",
+      "quill",
+      "sprig",
+      "moonstar"
+    ]
+  },
+  "recovery": {
+    "columns": 1,
+    "rows": 3,
+    "cell_px": [
+      640,
+      160
+    ],
+    "order": [
+      "resting",
+      "revive_available",
+      "revive_spent"
+    ]
+  }
+}
