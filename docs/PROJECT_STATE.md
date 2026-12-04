@@ -1,5 +1,9 @@
 # The Golden Knight — current project state
 
+## 2026-12-04 · 手機五項回報
+
+[PR #56](https://github.com/QuantumPrediction/DoggyKnight/pull/56) 在 `codex/portrait-playfeel` 修正落星與遠程命中、過關授旗、六人營地起身、斜向動作及骨頭計數。兩種直向尺寸各完成修改前後渲染，「112」在拾取高峰的下框餘量從 −5.48 提升至 +4.00 個遊戲邏輯像素。Godot 1,197／1,197，Web 21／21。Antigravity 下一步驗收實體裝置觸控與動作。公開試玩站沿用先前版本。[短片與治理裁決](validation/portrait-playfeel/README.md)
+
 Updated: 2026-12-04 (Hong Kong). Version: **0.9.2 Dual-AI Commercial Foundation**.
 
 ## Current: Dual-AI Studio (方案一) & Sprint 1 Complete (S1-1 ~ S1-4)

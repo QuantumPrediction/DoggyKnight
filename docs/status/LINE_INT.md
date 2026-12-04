@@ -1,5 +1,9 @@
 # Integration checkpoint — Dual-AI Commercial Foundation & Sprint 1 (S1-1 ~ S1-4)
 
+## 2026-12-04 · 手機五項回報
+
+[PR #56](https://github.com/QuantumPrediction/DoggyKnight/pull/56) 在 `codex/portrait-playfeel` 修正落星與遠程命中、過關授旗、六人營地起身、斜向動作及骨頭計數。兩種直向尺寸各完成修改前後渲染，「112」在拾取高峰的下框餘量從 −5.48 提升至 +4.00 個遊戲邏輯像素。Godot 1,197／1,197，Web 21／21。Antigravity 下一步驗收實體裝置觸控與動作。公開試玩站沿用先前版本。[短片與治理裁決](../validation/portrait-playfeel/README.md)
+
 2026-12-04 (Hong Kong). Branch `antigravity/dual-ai-commercial-foundation` ([Draft #54](https://github.com/QuantumPrediction/DoggyKnight/pull/54)) continues `codex/mobile-phase2` (`184099b` / draft #53) under the owner's explicit **方案一（雙 AI 主權工作室）** decision. [Protocol](../collab/DUAL_AI_PROTOCOL.md) · [ASGA Playbook](../collab/ASGA_PLAYBOOK.md) · [ART_ORDER_01_STORE_AND_UI](../collab/ART_ORDER_01_STORE_AND_UI.md) · [Before/After OpenGL Audit](../validation/dual-ai-foundation/README.md).
 
 - Completed: Dual-AI studio protocol, `ASGA_PLAYBOOK.md`, and aligned `ART_ORDER_01_STORE_AND_UI.md`; **S1-1** (Golden Retriever shopkeeper revealed cleanly in `UiKit.place_backdrop` + `ShopPanel`, `star_empty` 24px green-tip bleed trimmed in `art_catalog.gd`, floating glow heart in `camp_goldie.gd`, floating Merlin grounded `y: -20 → -4` in `camp_config.tres`, heraldic HUD badge & illustrated revive snack); **S1-2** (1-4 HUD occlusion cleared in `CombatReadout` + `GuardCoach`, CJK `AUTOWRAP_ARBITRARY` in `UiKit` + `results.gd`, compacted `EquipmentScreen` header, `StarterInvitation` primary CTA, `60 像素` → `近距離`); **S1-3** (15 duplicate `.wav` music loops removed, ~20 MB saved); **S1-4** (`ForgeExchange` breaking 1,500-gem & dead hero-shard ceiling + visual Growth Fund milestone cards + `ART_ORDER_01_STORE_AND_UI.md` auto-wire hooks).

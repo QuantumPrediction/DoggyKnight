@@ -1,0 +1,184 @@
+{
+  "baseline": "d8bf270b559dea3ec13819efff19c5b2f3e670db",
+  "implementation": "91ab89f97922121b6da94cf15dfd85f9fce0c738",
+  "tested_source_tree": "5b86c0f7c926ff77cbd4058a26fe29e6df268537",
+  "engine": "Godot 4.7.2.stable.official.ed1daf0bf",
+  "renderer": "OpenGL 4.5 Compatibility / Mesa llvmpipe",
+  "simulated_top_bottom_inset_logical_px": [
+    24,
+    10
+  ],
+  "viewport_frames_per_version": {
+    "360x640": 94,
+    "390x844": 19
+  },
+  "game_tests": {
+    "passed": 1197,
+    "failed": 0,
+    "broken_files": 0
+  },
+  "web_tests": {
+    "passed": 21,
+    "failed": 0
+  },
+  "new_original_webps": 17,
+  "total_webp_bytes": 938152,
+  "wallet_label_bounds_at_70_ms_logical_pixels": {
+    "before": [
+      {
+        "viewport": "360x640",
+        "bones": 1,
+        "bottom_clearance": -5.48,
+        "right_clearance": 88.95
+      },
+      {
+        "viewport": "360x640",
+        "bones": 99,
+        "bottom_clearance": -5.48,
+        "right_clearance": 81.2
+      },
+      {
+        "viewport": "360x640",
+        "bones": 112,
+        "bottom_clearance": -5.48,
+        "right_clearance": 73.45
+      },
+      {
+        "viewport": "360x640",
+        "bones": 9999,
+        "bottom_clearance": -5.48,
+        "right_clearance": 65.69
+      },
+      {
+        "viewport": "360x640",
+        "bones": 1234567,
+        "bottom_clearance": -5.48,
+        "right_clearance": 42.44
+      },
+      {
+        "viewport": "390x844",
+        "bones": 1,
+        "bottom_clearance": -5.48,
+        "right_clearance": 88.95
+      },
+      {
+        "viewport": "390x844",
+        "bones": 99,
+        "bottom_clearance": -5.48,
+        "right_clearance": 81.2
+      },
+      {
+        "viewport": "390x844",
+        "bones": 112,
+        "bottom_clearance": -5.48,
+        "right_clearance": 73.45
+      },
+      {
+        "viewport": "390x844",
+        "bones": 9999,
+        "bottom_clearance": -5.48,
+        "right_clearance": 65.69
+      },
+      {
+        "viewport": "390x844",
+        "bones": 1234567,
+        "bottom_clearance": -5.48,
+        "right_clearance": 42.44
+      }
+    ],
+    "after": [
+      {
+        "viewport": "360x640",
+        "bones": 1,
+        "bottom_clearance": 4.0,
+        "right_clearance": 91.0
+      },
+      {
+        "viewport": "360x640",
+        "bones": 99,
+        "bottom_clearance": 4.0,
+        "right_clearance": 85.0
+      },
+      {
+        "viewport": "360x640",
+        "bones": 112,
+        "bottom_clearance": 4.0,
+        "right_clearance": 79.0
+      },
+      {
+        "viewport": "360x640",
+        "bones": 9999,
+        "bottom_clearance": 4.0,
+        "right_clearance": 73.0
+      },
+      {
+        "viewport": "360x640",
+        "bones": 1234567,
+        "bottom_clearance": 4.0,
+        "right_clearance": 55.0
+      },
+      {
+        "viewport": "390x844",
+        "bones": 1,
+        "bottom_clearance": 4.0,
+        "right_clearance": 91.0
+      },
+      {
+        "viewport": "390x844",
+        "bones": 99,
+        "bottom_clearance": 4.0,
+        "right_clearance": 85.0
+      },
+      {
+        "viewport": "390x844",
+        "bones": 112,
+        "bottom_clearance": 4.0,
+        "right_clearance": 79.0
+      },
+      {
+        "viewport": "390x844",
+        "bones": 9999,
+        "bottom_clearance": 4.0,
+        "right_clearance": 73.0
+      },
+      {
+        "viewport": "390x844",
+        "bones": 1234567,
+        "bottom_clearance": 4.0,
+        "right_clearance": 55.0
+      }
+    ]
+  },
+  "web_preset_pack_sha256": "dccfb3627746823dd20e4014af6770b099dadf5a11357dbe94ca9fbde08db911",
+  "pack_checks": [
+    "MOBILE_ROSTER_OK six characters, nine artworks, v13 disk roundtrip, earned unlock and isolated preview",
+    "MOBILE_SHOP_OK 12 products, 10 milestones, original art, cancel/buy/restore/reload, protected normal save",
+    "SPELL_OK: two distinct translated cues and atlas cells, then a clean dismissal",
+    "FIELD_VISITS_OK three real room 1-2 departures, six emblems and isolated saves",
+    "TRAINING_OK packed five-stat manual, 25 to 15, one permanent rank, isolated visit and return",
+    "PASTIMES_OK 3 packed activities, artwork, captions, return and isolated camp saves",
+    "JOURNAL_OK: 36 packed chapter names, locations and first waves",
+    "PACK_OK: 6 chapters, 36 levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, 29 illustrated textures, production UI, 24 music layers match the source audio packets; tests excluded"
+  ],
+  "visual_capture_notes": [
+    "capture_portrait_feedback: fixed 60 Hz; marked film frames are decoded OpenGL readbacks",
+    "Repeated movement and star segments in the comparison movie are editorial loops."
+  ],
+  "capture_exit_resources": {
+    "control": [
+      "res://assets/music/camp.ogg::OggPacketSequence_5xagg (OggPacketSequence)",
+      "res://assets/music/camp.ogg (AudioStreamOggVorbis)"
+    ],
+    "release": [
+      "res://assets/music/camp.ogg::OggPacketSequence_5xagg (OggPacketSequence)",
+      "res://assets/music/camp.ogg (AudioStreamOggVorbis)"
+    ]
+  },
+  "physical_devices_tested": 0,
+  "public_site_deployed": false,
+  "media_sha256": {
+    "five-reports.webp": "2cd510139c9735ada1ea10cecd4a73553ef24f67c6e0e83c3386bb848839121c",
+    "playtest.mp4": "0bc7de6abbe4be45c21f9011603d72252bb4555ec8b5819dd9890620f093cfc7",
+    "portrait-notch.webp": "59a9d54b1330b17979b845e376105814b0a44654b821df73c5272f4f01754b06"
+  }
+}
