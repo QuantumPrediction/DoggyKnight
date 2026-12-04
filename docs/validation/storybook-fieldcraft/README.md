@@ -45,11 +45,15 @@
 | 監證師 | 通過 | 公開版更新前後各 72 幀，逐一比對兩種直向尺寸。另在乾淨的 Sprint 3 與 PR 版各重播同樣的 72 幀。 |
 | 架構師 | 通過 | 衝鋒和掃擊仍使用既有預警尺寸及方向，素材沿用 StoryArt 快取與原寶箱動畫格線。既有重複領取、一次獎勵、舊存檔和觸控測試全過。 |
 | 代碼詩人 | 通過 | 檢視 112 連擊、頭目與進化同時出現、快速翻頁、結算捲動和最窄畫幅。路線、按鈕與招式名稱各有固定位置。 |
-| 審計師 | 通過本輪試玩交付 | Godot 完整回歸 1,209/1,209、Web 21/21、六個專項回歸全部通過。Godot 完整套件結束時仍報資源回收訊息，見下段。實體手機、真機效能、商店發行交由 Antigravity 驗收。 |
+| 審計師 | 通過本輪試玩交付 | PR 版 Godot 1,209/1,209、公開試玩組合 Godot 1,203/1,203、Web 21/21。六個專項回歸全過。Godot 完整套件結束時仍報資源回收訊息，見下段。實體手機、真機效能、商店發行交由 Antigravity 驗收。 |
 
 完整回歸輸出為 `1209 tests, 0 failed, 0 broken files`，程序正常結束，無腳本錯誤。引擎結束時列出 3 個 CanvasItem RID、39 個 ObjectDB 實例、27 個仍被引用的資源，以及各 1 個物理與虛擬材質 RID。乾淨的 Sprint 3 基底另跑了 1,203 項並全數通過，結束時的殘留物件種類和數量逐項相同。單跑本輪六個專項測試時正常結束，沒有資源殘留訊息。OpenGL 使用 Linux / Mesa llvmpipe，視窗顯示無法切換垂直同步。實體 iOS、Android 的觸感、耗電和幀時間尚待量測。
 
-可在獨立測試存檔環境重播並執行檢核：
+公開試玩組合另行完成全套回歸，輸出為 `1203 tests, 0 failed, 0 broken files`。對實際發行的 PCK 再以觸控事件離開訓練、撫摸、起身及坐回。兩種尺寸均只計一次撫摸，起身進度依序為 0.382、1.0、0.0，全段腳點固定。
+
+程式核對位置涵蓋[預警幾何](../../../game/combat/attack_telegraph.gd#L154)、[拇指回收](../../../game/actors/player/touch_joystick.gd#L126)、[頭目狀態](../../../ui/hud/boss_bar.gd#L66)、[狀態條](../../../ui/hud/pixel_bar.gd#L40)、[接地陰影](../../../game/combat/chest.gd#L170)、[章節路線](../../../ui/screens/chapter_strip.gd#L25)、[繪本換頁](../../../ui/dialogue/dialogue_box.gd#L250)及[換景輸入](../../../ui/transition/transition.gd#L25)。
+
+可在獨立測試存檔環境重播並執行檢核。
 
 ```bash
 XDG_DATA_HOME="$(mktemp -d)" FIELDCRAFT_FRAMES="$(mktemp -d)" godot --rendering-method gl_compatibility --fixed-fps 60 --audio-driver Dummy res://tools/capture_fieldcraft.tscn
