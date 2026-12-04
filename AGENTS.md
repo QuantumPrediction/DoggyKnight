@@ -1,3 +1,5 @@
+Read `docs/ASGA_PLAYBOOK.md` before substantive work; apply its risk tier, evidence and Governance Verdict requirements.
+
 # Golden Knight continuation
 
 For this repository, start with `docs/PROJECT_STATE.md`. It is the current handoff;
@@ -27,6 +29,8 @@ Read `CLAUDE.md` and the relevant development contract before implementation.
 - On 2026-12-04 the owner explicitly requested an ASGA Governance Verdict review
   and repository PR merge. This later instruction authorizes the merge after the
   requested review and supersedes the earlier draft-only merge limit. The ASGA
-  criteria are currently awaiting owner clarification; do not invent a standard
-  or claim certification. See `docs/requests/20261204-INT-governance-merge.md` and
-  the current handoff. Real payments, Phase 3 and store activation remain gated.
+  criteria were supplied later that day in `docs/ASGA_PLAYBOOK.md`. The completed
+  review is VETO for the whole-game merge: required rendered/device/persistence
+  evidence is missing and exit-resource warnings are not yet attributed. See
+  `docs/validation/governance-merge/README.md`. Do not ask for the rules or merge
+  authorization again. Real payments, Phase 3 and store activation remain gated.

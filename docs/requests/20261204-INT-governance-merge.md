@@ -12,10 +12,12 @@ stack. Integrating only #53 into its current Phase 1 base would not update the
 default branch. Verify ancestry and final tree before a guarded merge;
 preserve source history and do not bypass repository protections.
 
-The ASGA definition is not present in the current repository, available skills
-or retrieved project context. The owner has been asked for the intended rules.
-An ordinary engineering review must not be represented as ASGA certification.
-Keep the requested named review pending until its criteria are known.
+The owner subsequently supplied ASGA_UNIVERSAL_AI_PLAYBOOK.md and requested it
+as the default workflow. Its exact text is now `docs/ASGA_PLAYBOOK.md` (SHA-256
+`8d41231625b4dba28502a99be582f4f21fa90d3d9f1f28ccbe4a85eb4a7b8ba6`).
+The definition gap is resolved. Apply all four roles to the original whole-game
+merge scope; do not narrow the scope after seeing missing evidence. The actual
+verdict and unresolved gates are in `docs/validation/governance-merge/README.md`.
 
 Authorized preparatory fixes are limited to defects found in this review:
 reject malformed provider entitlement values before changing cached rights;

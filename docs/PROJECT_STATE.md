@@ -2,7 +2,7 @@
 
 Updated: 2026-12-04 (Hong Kong). Version: **0.9.1 development source**.
 
-## Current: Governance review and integration preparation
+## Current: ASGA adopted; whole-game merge verdict VETO
 
 The owner explicitly requested an **ASGA Governance Verdict review and merge** on
 2026-12-04. This supersedes the earlier draft-only merge limit. PR #53 now targets
@@ -18,11 +18,15 @@ ownership and receipt evidence are preserved; valid backup recovery and explicit
 verified-empty revocation remain supported. The two defects were reproduced
 before the fix. [Review contract](requests/20261204-INT-governance-merge.md).
 
-The requested ASGA definition was not found in the repository, available rules or
-retrieved project context. The owner has been asked for the intended criteria.
-Do not label the ordinary engineering review as an ASGA pass or merge before that
-requested review is resolved. This is a missing review specification, not a
-request to repeat merge authorization. [Governance review and findings](validation/governance-merge/README.md)
+The owner has now supplied the [ASGA Playbook](ASGA_PLAYBOOK.md) and requested
+it as the standing workflow. The missing-definition blocker is resolved. The
+four-role review returns **VETO for the whole-game upgrade merge**: actual
+rendering/playability, physical-phone controls/performance and durable browser
+reload are unverified; exit-resource warnings still need attribution. Passing
+headless tests is not evidence for those gates. No further rule clarification or
+merge authorization is needed. Next: verify those exact candidate workflows and
+identify whether the exit warnings arise from test fixtures, engine or gameplay.
+A later governance-only checkpoint does not change the tested game source. [Governance review and findings](validation/governance-merge/README.md)
 and [checks](validation/governance-merge/checks.json) record **1,190/1,190 game
 tests**, including **59/59 mobile**, **21/21 web**, and successful release-mode
 PCK verification of roster, shop purchase/restore/reload/isolation and six

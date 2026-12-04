@@ -1,13 +1,39 @@
-# Governance verdict — ASGA criteria pending
+# ASGA 治理裁決 — VETO：整體遊戲合併仍缺必要實證
 
 2026-12-04, Asia/Hong_Kong. This is a source-integration review, not a mobile-store
 release approval. [Owner scope](../../requests/20261204-INT-governance-merge.md).
 
-**Requested ASGA review: BLOCKED — the intended rules have not been provided.**
-The repository, available rules and retrieved project context did not define
-ASGA. A clarification is pending. The engineering assessment below is explicitly
-not an invented ASGA score, certification or independent reviewer approval.
-The owner has already authorized merging; no repeat merge permission is needed.
+擁有人現已提供並要求長期採用 [ASGA Playbook](../../ASGA_PLAYBOOK.md)。原文 SHA-256：
+`8d41231625b4dba28502a99be582f4f21fa90d3d9f1f28ccbe4a85eb4a7b8ba6`。
+先前「缺少 ASGA 定義」的障礙已解除。此次裁決依原文第 2 節審計師的核心風險門檻及第 4 節 Tier 3 流程執行。
+合併授權已存在，無須重複批准；但既有授權不代表尚未驗證的項目已通過。
+
+**ASGA 整體遊戲升級合併裁決：VETO。** 範圍仍為 `d9188279 → e7850c4` 的
+整條開發歷史，包含戰鬥、移動、動畫、角色、進度與商店，不能縮小為兩項購買資料修正以取得 PASS。
+本次是讀取原始碼、差異與既有日誌的審查，沒有重新執行遊戲測試。
+已逐檔核對四個來源及五份日誌指紋；`184099b → e7850c4` 只有文件／證據變更。
+
+## 四角色證據
+
+- **監證師：** 購買資料兩項根因已有紅燈重現及修正：損壞的 provider 權益被存檔清理器轉成空權益；可解析但結構損壞的收據檔被當作新帳戶。
+  目前拒絕發生在 `game/profile/entitlement_resolver.gd:20` 及 `platform/mock_purchase_backend.gd:92`。
+  對照 `red-regressions.log:27`、`:1122` 與 `mobile-tests.log:27`、`:102`。
+- **架構師：** 保留 `game/commerce/commerce_catalog.gd:3` 的商品 SSOT，及
+  `platform/purchase_service.gd:11` 的固定 mock 存檔隔離；不增加服務、SDK 或改動數值。
+  原本的全遊戲合併規格要求實際操作與呈現證據，不能用資料層通過取代。
+- **代碼詩人：** 修正在原有邊界拒絕無效資料，複用既有目錄與存檔契約，沒有新增平行購買系統。
+  本輪僅整合治理入口及證據，未修改遊戲實作。整體視覺／操作打磨尚不能認證：
+  `tests/mobile/test_shop_ui.gd:70` 是模擬尺寸／瀏海與矩形檢查，
+  `tests/mobile/test_shop_flow.gd:75` 是場景重建與本機檔案檢查，均非實機畫面或瀏覽器持久重開。
+- **審計師：VETO。** 既有 **1,190 game（含 59 mobile）、21 web** 與正式匯出包檢查通過，
+  來源為 `game-tests.log:1795`、`mobile-tests.log:169`、`web-tests.log:22` 及
+  `build-verification.log:129`。但 `../mobile-phase2/checks.json:85` 明列實際瀏覽器遊玩、
+  原生渲染、實機及瀏覽器持久重開未驗。`game-tests.log:1796` 保留退出資源警告，
+  尚未辨明是測試物件、引擎或正式玩法的生命週期問題；不能把它們宣稱為已修復，也不能據此虛稱已證實正式遊戲的運行中洩漏。
+
+原文將「手機觸控與效能未驗、資源洩漏」列為核心風險審查項目。解除否決需在同一候選完成
+實際渲染／遊玩、手機觸控與效能、關閉瀏覽器後恢復存檔，並定位及驗證退出警告。
+必要實作修正後重跑適用的完整測試。可繼續已授權且不依賴裝置的工作；不得把 VETO 寫成 ASGA PASS。
 
 **Merge: prepared, not executed.** [PR #53](https://github.com/QuantumPrediction/DoggyKnight/pull/53)
 now targets the actual default branch `claude/sleepy-hawking-8cvkvl`. It includes
@@ -30,7 +56,7 @@ been closed, squashed, force-pushed or reported as merged by this review.
 - PR #53 has no submitted reviews or review threads, no commit statuses and no
   check runs at inspection. The protected-branch list and ruleset list are empty.
   This is not a green GitHub Actions result. GitHub reports the retargeted PR as
-  conflict-free; its draft state remains until the named review is resolved.
+  conflict-free; it remains a draft because the required ASGA gates have not passed.
 
 ## Engineering assessment
 
@@ -45,9 +71,9 @@ been closed, squashed, force-pushed or reported as merged by this review.
 | Web packaging/navigation regression | 21 tests, zero failed | PASS |
 | Release-mode packed game | Six characters, shop cancel/buy/restore/reload, normal-save isolation, six chapters/36 rooms and production resources verify in the final PCK | PASS |
 | Credentials in changed source | 1,029 changed UTF-8 files scanned for private-key, GitHub-token and AWS-key patterns; zero hits | PASS for these patterns only |
-| Actual rendered shop/roster/combat and durable browser reload | Previous environment lacks WebGL 2; no new composed game frames or browser-persistence test | BLOCKED for release verification |
+| Actual rendered shop/roster/combat and durable browser reload | Previous environment lacks WebGL 2; no new composed game frames or browser-persistence test | BLOCKED for required gameplay review |
 | Physical phones/controller and native purchases/consent | No physical-device test; native services not active | NOT_RUN; release prerequisite |
-| ASGA compliance | Missing definition/rubric | BLOCKED |
+| ASGA whole-game merge | Definition supplied; mandatory gameplay/device/persistence evidence absent and exit warnings unattributed | VETO |
 
 Commands: `TEST_TIMEOUT=900 tools/run_tests.sh`, `tools/run_tests.sh mobile`,
 `node --test tests/web/*.test.cjs`, and
@@ -91,10 +117,12 @@ This change is metadata only and has not merged any source.
 
 ## Remaining decisions and operating limits
 
-The ordinary engineering evidence supports keeping these two fixes. It does not
-resolve the user-specified ASGA gate. Once the owner supplies the rules, apply
-them to this exact evidence, refresh the head/base/protections, and use a merge
-commit guarded by the reviewed head SHA only if the requested review passes.
+The engineering evidence supports keeping the two fixes. The supplied ASGA
+criteria now yield VETO for the original whole-game merge scope. Complete the
+missing required checks and warning attribution, refresh head/base/protections,
+and use a head-SHA-guarded merge only when the requested review passes or the
+owner explicitly changes that requirement with the actual limitations understood.
+Such a scope decision is not evidence that an unrun technical check passed.
 Verify the resulting default tree and actual PR states before reporting success.
 Do not silently close the dependent PRs as individually reviewed or merged.
 

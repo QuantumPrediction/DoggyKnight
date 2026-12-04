@@ -150,12 +150,16 @@
   },
   "governance": {
     "merge_authorized": true,
-    "asga_status": "BLOCKED",
-    "asga_reason": "Requested definition/rubric unavailable; owner clarification pending",
+    "asga_status": "VETO",
+    "asga_reason": "Whole-game merge requires actual rendering, physical-phone controls/performance and durable browser reload evidence; exit-resource warnings remain unattributed.",
     "merged": false,
     "phase_3_started": false,
     "real_payments_enabled": false,
-    "public_site_redeployed": false
+    "public_site_redeployed": false,
+    "asga_definition_received": true,
+    "asga_playbook_sha256": "8d41231625b4dba28502a99be582f4f21fa90d3d9f1f28ccbe4a85eb4a7b8ba6",
+    "reviewed_candidate": "e7850c4b1ee5918665cb7298afcf6535753b4516",
+    "review_execution": "Read-only source, diff and hash review of existing logs; no game test rerun in ASGA adoption step."
   },
   "release_limits": {
     "new_rendered_gameplay_verified": false,
