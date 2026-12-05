@@ -176,6 +176,10 @@ func _title_language() -> void:
 	flow.free()
 	_open("scroll", 2)
 	_play()
+	var jp_scroll := game as ScrollMinigame
+	while jp_scroll.ink_state == ScrollMinigame.Ink.NONE:
+		jp_scroll.simulate_swipe(25.0, 5)
+	_advance(float(jp_scroll.config.get("ink_still_sec")) * 0.46)
 	await _snap("scroll-japanese")
 	game.free()
 	game = null
