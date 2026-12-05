@@ -248,6 +248,146 @@
       "key": "combat_recovery_premium_heroes",
       "transparent": true,
       "prompt": "Create a production mobile game animation asset to fill the three missing BETWEEN poses of each hero in the supplied model sheet. Supplied reference has three different heroes stacked as rows, with exact downed and standing poses as bookends. Return a new transparent 3 rows by 3 columns game sprite sheet, NINE isolated full-body figures total, equal cell spacing, no lettering, no labels, no guides or lines, no backgrounds or cast shadows. Preserve the named rows in the same order. Within each row depict the same single golden retriever anthropomorphic knight, facing screen RIGHT three-quarter profile, from the side at ground level. Preserve the exact costume, fur identity and weapon from the reference in all three frames. Natural knees, elbows and paws, double-hinged hind legs in boots for these bipedal heroes. Column one lifts head and shoulder off ground using one gauntleted forearm, rear still on ground, low and compact; column two rises onto one knee with one boot planted and the weapon held close to the floor, body half-height; column three has both boot soles planted and straightens out of a slight crouch, weapon returns near its standing grip, almost the upright bipedal pose of the paired right-hand original. DO NOT paint a naked four-legged pet. Increase silhouette height clearly from left to right. Preserve the exact palette and materials. Hand-drawn medieval children's book natural-media gouache, honey fur with fine russet ink, clear boot/hand silhouettes and soft watercolor modeling as in reference, usable at 100px in-game. Give each individual a generous transparent gutter including all cloak and weapon extremities. Same camera, body size and facing direction across all 9 cells. Fill three equal horizontal bands, e.g. rows at 18%, 50%, 82% of sheet height, no merging between figures.\nTop row green cloak and silver-gold plate, distinctive broad paw-emblem shield and short sword. Middle row dark purple robe and teal crystal-tipped wooden staff. Bottom row warm cream/gold armor, crimson cape and short silver sword with gilt guard."
+    },
+    {
+      "key": "p0_storefront_goldie_portrait",
+      "transparent": true,
+      "prompt": "Production master for The Golden Knight, a hand-painted Arthurian dog storybook game. The supplied cast sheet is a continuity MODEL REFERENCE only. Draw one new isolated color portrait of Goldie, the honey-gold golden retriever protagonist, facing right in three-quarter view, head held just slightly high, near eye meeting the viewer; warm dark almond eyes with one precise bright glint, recognizable long broad muzzle, soft charcoal nose, floppy feathered ears, a confident kind smile with a small warm tongue accent. Keep his face proportions adult and expressive as in the upper-left model: a retriever, never fox, corgi, cub, wolf or human. Bold simple outer shape and just a few beautiful flowing tufts, ear edge with a few larger brush cuts, a subtly wind-lifted forelock. One cobalt-blue folded travel cape, broad indigo shadow, small brass round fleur-de-lis clasp, one worn warm iron pauldron edged in brass. Original fresh composition and paint, tighter and more sculptural than the reference medallion. Strong warm directional side light, cool violet/brown lower planes; visible dry gouache brushwork, finely engraved ochre ink in selected edges, striking clean value grouping that reads at 48px. Close head-and-shoulder cameo; eyes and nose are the emphasis, neckline and shoulders taper gracefully into a compact standalone silhouette; no hands, hero body, weapon, paws, additional characters, helmet, crown or lettering. Square working plate with comfortable CLEAR margin all around the fully drawn silhouette, shoulders included. SINGLE transparent-background foreground on real alpha. No disk, no crest, no ring, no border, no floor or cast shadow, no background or opaque square. All painting is within the character, no floating sparks or surrounding light. No copy of the labeled model sheet.",
+      "date": "2026-12-05",
+      "source_sha256": "165fd098684c499c3df7f82ebdd20e491e00744a5ba6a3411666de097e18ce9d",
+      "reference_assets": [
+        "assets/illustrated/app_icon.png",
+        "assets/illustrated/class_codex/knight.webp",
+        "assets/illustrated/camp/fireside_portraits.webp",
+        "assets/illustrated/title_art.png",
+        "assets/illustrated/chapter_1.png"
+      ],
+      "outputs": [
+        "assets/app_icon/icon_1024.png",
+        "assets/app_icon/android_foreground.png"
+      ],
+      "packaging": {
+        "apple": {
+          "canvas_px": [
+            1024,
+            1024
+          ],
+          "portrait_width_px": 986,
+          "top_left_px": [
+            10,
+            60
+          ],
+          "background_prompt": "p0_storefront_ink_teal_ground",
+          "mode": "RGB"
+        },
+        "android": {
+          "source_bbox_size": [
+            1085,
+            1219
+          ],
+          "layer_origin": [
+            116,
+            89
+          ],
+          "layer_size": [
+            204,
+            230
+          ]
+        }
+      }
+    },
+    {
+      "key": "p0_storefront_ink_teal_ground",
+      "transparent": false,
+      "prompt": "Paint a completely opaque square FULL-BLEED background plate for a deluxe gouache-fantasy game's launcher icon. This is the background layer ONLY. Midnight petrol-green/ink teal in the upper right, deep green blue on left, slightly lighter brushed teal glow off centre to the upper left (around x0.32 y0.36), with a quiet cool, rolling indigo-teal underpainting near the bottom. Quiet, tactile, hand-laid opaque gouache and subtle fibrous book-board tooth, broad graceful diagonally rising facets of tone like light filtering into a forest. Restrained, broad and legible: well over 90 percent of the field should remain deep cool dark jewel teal to make a golden dog's face pop. Saturated painted color right to all FOUR square corners at the same intensity as the neighbouring edges. No vignette-to-black, no transparent edges, no mask, no castle, leaves, branches, sun, objects, characters, fur, badges, stars, radiating spokes, concentric rings, borders, writing, white margins or pattern. Flat 2D scanned painting, no embossed plastic, no wallpaper mock-up or canvas on a table. 1:1 square.",
+      "date": "2026-12-05",
+      "source_sha256": "2d2edc97edbe825c4703d27d701fd72489b05c2c875e40ec76d5fce106c77bb8",
+      "outputs": [
+        "assets/app_icon/icon_1024.png",
+        "assets/app_icon/android_background.png"
+      ],
+      "packaging": {
+        "apple": {
+          "size_px": [
+            1024,
+            1024
+          ],
+          "foreground_prompt": "p0_storefront_goldie_portrait"
+        },
+        "android": {
+          "size_px": [
+            432,
+            432
+          ],
+          "mode": "RGB"
+        }
+      }
+    },
+    {
+      "key": "p0_storefront_adaptive_single_ink",
+      "transparent": true,
+      "prompt": "Create the SINGLE-INK Android themed launcher glyph of this exact golden retriever knight from the supplied color portrait. This is an EDIT of the portrait into a bold emblem that still reads at 32 px; retain the same right-facing three-quarter head, sweeping forelock, large drooping near ear, rounded projecting muzzle, friendly mouth and one asymmetrical cape shoulder. Dog first, knight second. Use a strong compact almost-square silhouette of a HEAD with just a collar and a single simple fleur-de-lis clasp, not torso armour, much like a carefully cut woodblock stamp or a heraldic bookplate mark. High design economy: one or two boldly carved eye openings, broad ear fold, sweeping cheek/muzzle separation and a single opening for the smiling mouth. Make these negative cuts substantial and open enough to survive thumbnail reduction, avoid lots of little flakes, thin hatch marks or isolated tiny rivets. The near eye should be a friendly almond with clear brow and the nose unmistakable. ALL visible material is one uniform pure BLACK ink. The background and intentional negative shapes inside the face, muzzle and collar are REAL TRANSPARENCY (alpha); transparent support never forms an enclosing disk or square. Do not draw white paint or color, no cast shadow, gradients, grayscale shading, drop shadow, frame, badge surround, circle, letters, signature, helpers, crop marks, or a two-panel image. Center the entire detached graphic inside a square with a margin on all four sides. A quietly regal golden retriever, not a wolf or spaniel, not a human.",
+      "date": "2026-12-05",
+      "source_sha256": "212e9520b16e930da6e72db6b63c88e2565e1af7f1395dfe04cbce8b1346cc89",
+      "reference_prompt_key": "p0_storefront_goldie_portrait",
+      "outputs": [
+        "assets/app_icon/android_monochrome.png"
+      ],
+      "packaging": {
+        "android": {
+          "source_bbox_size": [
+            990,
+            1152
+          ],
+          "layer_origin": [
+            118,
+            94
+          ],
+          "layer_size": [
+            193,
+            225
+          ]
+        },
+        "ink_rgb": [
+          255,
+          255,
+          255
+        ],
+        "shape_channel": "alpha"
+      }
+    },
+    {
+      "key": "p0_storefront_sword_in_stone",
+      "transparent": false,
+      "prompt": "Create ONE bespoke panoramic illustrated feature graphic for the Arthurian golden retriever RPG The Golden Knight, as a full-bleed hand-painted storybook double-page spread, approximately 2.05:1 landscape. The supplied cast sheet is only a continuity guide to individual dog breeds, outfits and the Camelot palette; do not reproduce reference layouts, text or medallions. Tell one unmistakable story in a single glance: Goldie, an anthropomorphic GOLDEN RETRIEVER (honey fur, dropped ears, cobalt cloak with brass clasp, light steel and brass shoulder armour) braces one boot on a mossy stone and leans back, both forepaws wrapped around the SAME hilt as he pulls one gleaming Excalibur blade up from a clearly visible fissure in the stone. Show a short bright length of blade between the crossguard and the stone, aligned in one straight axis. Weight, tension, an expressive determined face looking at the hilt; blue cape lifts to the left. The golden blade and his honey face make one clear focal cluster at x35–43%, y33–60%. At the FAR LEFT close behind him, smaller and subordinate, Bedivere is a stocky tan BULLDOG with folded ears, a blue-and-ivory shield and iron armour; Merlin is an old small shaggy ivory Shih Tzu DOG, blue-violet starry wizard hat and spectacles, watching in wonder. Three dogs total, physically clean readable silhouettes; no humans. Middle distance at x52–59% a small but recognizable sunlit Camelot castle on a low ridge, painted with a few confident shapes, far less bright than the sword. Dawn sidelight on old armour, warm ochre, muted blue-green hills and desaturated morning sky, one beautifully curved shape of dark oak leaves framing ONLY the far left and bottom left. Thick rich dry gouache brushwork over warm laid paper, expressive organic ink edges, painterly narrative depth like a premium vintage book jacket. Keep the RIGHTMOST 35% genuinely quiet: airy pale silvery-sage sky gradually melting into light low-contrast meadow only, with restful values suitable for later dark localized copy. No dog, sword, tower, branches, tall flowers, frames or decorative motifs in this right third. Stage all important art in the middle vertical 65% with natural bleed above and below for a 1024 by 500 final; no letterboxing, no white margin. NO WORDS, letters, title, logo, badge, play button, watermark or UI. This is narrative key art, not an app-icon portrait, three hero portraits or a film poster.",
+      "date": "2026-12-05",
+      "source_sha256": "8632084618b4db6dc26226fa6ed43c447052309a8eab524a46b6bf19bdf136a2",
+      "reference_assets": [
+        "assets/illustrated/app_icon.png",
+        "assets/illustrated/class_codex/knight.webp",
+        "assets/illustrated/camp/fireside_portraits.webp",
+        "assets/illustrated/title_art.png",
+        "assets/illustrated/chapter_1.png"
+      ],
+      "outputs": [
+        "assets/app_icon/feature_graphic_1024x500.png"
+      ],
+      "packaging": {
+        "size_px": [
+          1024,
+          500
+        ],
+        "mode": "RGB",
+        "framing": "center crop to aspect, Lanczos",
+        "quiet_side": "right 35%",
+        "suggested_copy_rect_xywh_px": [
+          690,
+          56,
+          270,
+          202
+        ],
+        "suggested_copy_color": "#17292B"
+      }
     }
   ]
 }

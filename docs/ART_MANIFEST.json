@@ -436,6 +436,41 @@
       "height": 192,
       "bytes": 33484,
       "sha256": "fb86b5f48550821ea9f55cd96a51b5ed9b187ac88488e16782f29c75f9de3a7c"
+    },
+    {
+      "file": "assets/app_icon/icon_1024.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 1849154,
+      "sha256": "1d7abece3860812f97219dc4b30227bc15d65d9f135c42e6015af6c760238a3e"
+    },
+    {
+      "file": "assets/app_icon/android_background.png",
+      "width": 432,
+      "height": 432,
+      "bytes": 213324,
+      "sha256": "8bf4c4f8d6ae90b6029c3d8010a123a056b1bfd8321e1ab39bcf7a9f708cdb3d"
+    },
+    {
+      "file": "assets/app_icon/android_foreground.png",
+      "width": 432,
+      "height": 432,
+      "bytes": 96528,
+      "sha256": "b40238fc486e90832b11717de56c7cd9a8158da0ceaab3a1b402bb6caedf2ec5"
+    },
+    {
+      "file": "assets/app_icon/android_monochrome.png",
+      "width": 432,
+      "height": 432,
+      "bytes": 29437,
+      "sha256": "1db98b05fc1568e58f8c2ad3234c562ee7aeca94031dc9a3c67845bc9d732f71"
+    },
+    {
+      "file": "assets/app_icon/feature_graphic_1024x500.png",
+      "width": 1024,
+      "height": 500,
+      "bytes": 1015638,
+      "sha256": "61db2bb3c37a3315d1cbb7096c51e18180d34fa502e0d2fc81ee030a3acc251d"
     }
   ]
 }
