@@ -19,7 +19,7 @@ def build_music_room(site):
     art = ROOT / "assets/illustrated"
     audio = ROOT / "assets/music"
     with (ROOT / "i18n/strings.csv").open(newline="", encoding="utf-8-sig") as text:
-        names = dict(row for row in csv.reader(text) if row)
+        names = {row["keys"]: row["zh_TW"] for row in csv.DictReader(text)}
     masters = json.loads((audio / "score_manifest.json").read_text())
     chapters = []
     for chapter in range(1, 7):

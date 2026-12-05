@@ -16,6 +16,11 @@ func _check_pastimes() -> bool:
 		return false
 	if PackedStringArray(config.minigame_rotation_keys) != captions:
 		return false
+	for id in ["coast", "winter", "autumn", "hall", "scriptorium", "tools", "knights", "vellum", "cloth", "medal", "pause_page"]:
+		var artwork := load("res://assets/illustrated/camp/workshop/" + id + ".webp") as Texture2D
+		if artwork == null or artwork.get_width() <= 0:
+			push_error("Missing workshop painting in release: " + id)
+			return false
 	var file := "user://save.json"
 	var before := FileAccess.get_sha256(file) if FileAccess.file_exists(file) else ""
 	for id: String in ["scroll", "wake", "fish"]:
@@ -51,7 +56,7 @@ func _check_pastimes() -> bool:
 	var after := FileAccess.get_sha256(file) if FileAccess.file_exists(file) else ""
 	if before != after:
 		return false
-	print("PASTIMES_OK 3 packed activities, artwork, captions, return and isolated camp saves")
+	print("PASTIMES_OK 3 packed activities, 11 workshop textures, captions, return and isolated camp saves")
 	return true
 
 

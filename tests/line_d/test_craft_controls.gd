@@ -185,3 +185,47 @@ func test_original_reward_is_applied_once_after_pause_and_finish() -> void:
 	assert_eq(GameState.snacks, snacks)
 	assert_eq(game.rewards, rewards)
 	assert_eq(game.grade, game.config.grading.grade_for(game.score))
+
+
+func test_pausing_preserves_the_age_of_the_countdown_and_active_session() -> void:
+	_make("scroll")
+	game.start()
+	game.step(0.52)
+	var age := game.get_state_time()
+	var countdown := game.countdown_left
+	game.pause_game()
+	game.step(12.0)
+	game.resume_game()
+	assert_almost_eq(game.get_state_time(), age)
+	assert_almost_eq(game.countdown_left, countdown)
+	game.step(countdown)
+	game.step(0.4)
+	game.pause_game()
+	game.step(3.0)
+	game.resume_game()
+	assert_almost_eq(game.get_state_time(), 0.4)
+	assert_almost_eq(game.play_elapsed, 0.4)
+
+
+func test_long_frame_never_adds_playtime_beyond_the_remaining_clock() -> void:
+	_make("fish")
+	game.step(0.25)
+	game.step(20.0)
+	assert_almost_eq(game.play_elapsed, game.config.duration_sec)
+	assert_almost_eq(game.time_left, 0.0)
+	assert_eq(game.state, MinigameBase.State.ENDING)
+
+
+func test_workshop_props_keep_their_painted_aspect_ratio_and_distinct_silhouettes() -> void:
+	for i in CampWorkshopArt.REGIONS.size():
+		var prop := CampWorkshopArt.prop(i) as AtlasTexture
+		assert_true(Rect2(Vector2.ZERO, prop.atlas.get_size()).encloses(prop.region))
+		assert_true(prop.region.has_area())
+		assert_eq(prop, CampWorkshopArt.prop(i))
+	assert_true(CampWorkshopArt.prop(0).get_width() > CampWorkshopArt.prop(0).get_height() * 2)
+	for i in 3:
+		for pose in 3:
+			assert_not_null(CampWorkshopArt.portrait(i, pose))
+	for backdrop in ["coast", "winter", "autumn", "scriptorium", "hall"]:
+		var art := CampWorkshopArt.texture(backdrop)
+		assert_true(art.get_height() > art.get_width())

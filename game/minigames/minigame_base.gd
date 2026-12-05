@@ -40,6 +40,7 @@ var rewards: Dictionary = {}
 var reward_target: Object = null
 
 var _paused_from: State = State.IDLE
+var _paused_age := 0.0
 var _state_time: float = 0.0
 var _overlay: Control
 var _countdown_label: Label
@@ -108,9 +109,9 @@ func start() -> void:
 
 ## 推進時間。_process 每格呼叫;測試可以直接呼叫以精確控制時間。
 func step(delta: float) -> void:
-	_clock += delta
-	_state_time += delta
 	if state != State.PAUSED:
+		_clock += delta
+		_state_time += delta
 		_count_pop = maxf(0.0, _count_pop - delta)
 		_go_left = maxf(0.0, _go_left - delta)
 		for i in _star_pop.size():
@@ -124,9 +125,10 @@ func step(delta: float) -> void:
 				countdown_left = 0.0
 				_begin_play()
 		State.PLAYING:
-			time_left = maxf(0.0, time_left - delta)
-			play_elapsed += delta
-			_on_play_process(delta)
+			var played := minf(time_left, delta)
+			time_left = maxf(0.0, time_left - played)
+			play_elapsed += played
+			_on_play_process(played)
 			if time_left <= 0.0:
 				_end_play()
 		State.ENDING:
@@ -148,6 +150,7 @@ func pause_game() -> void:
 	if state != State.COUNTDOWN and state != State.PLAYING:
 		return
 	_paused_from = state
+	_paused_age = _state_time
 	controls.clear()
 	_set_state(State.PAUSED)
 	_on_paused(true)
@@ -160,6 +163,7 @@ func resume_game() -> void:
 	controls.clear()
 	_resume_button.release_focus()
 	_set_state(_paused_from)
+	_state_time = _paused_age
 	_on_paused(false)
 
 
@@ -253,7 +257,7 @@ func _return_to_camp() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var touch := event as InputEventScreenTouch
-	if touch != null and touch.pressed:
+	if touch != null and touch.pressed and not touch.canceled:
 		if state == State.PAUSED:
 			resume_game()
 			get_viewport().set_input_as_handled()
@@ -491,20 +495,27 @@ func _build_overlay() -> void:
 
 	_countdown_label = MinigameUi.make_label("", MinigameUi.FONT_XL, Color("ffe066"))
 	_countdown_label.name = "Countdown"
-	_countdown_label.add_theme_constant_override(&"outline_size", 6)
+	_countdown_label.add_theme_constant_override(&"outline_size", 2)
+	_countdown_label.add_theme_font_override(&"font", preload("res://assets/fonts/StoryDisplay.tres"))
+	_countdown_label.add_theme_font_size_override(&"font_size", 29)
 	_overlay.add_child(_countdown_label)
 
 	_go_label = MinigameUi.make_label("", MinigameUi.FONT_XL, Color("ffe066"))
 	_go_label.name = "Go"
-	_go_label.add_theme_constant_override(&"outline_size", 6)
+	_go_label.add_theme_constant_override(&"outline_size", 3)
+	_go_label.add_theme_font_override(&"font", preload("res://assets/fonts/StoryDisplay.tres"))
+	_go_label.add_theme_font_size_override(&"font_size", 22)
 	_go_label.visible = false
 	_overlay.add_child(_go_label)
 
 	_pause_box = VBoxContainer.new()
 	_pause_box.name = "PauseBox"
 	_pause_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_pause_box.add_child(MinigameUi.make_label(tr("UI_PAUSED"), MinigameUi.FONT_L))
-	_pause_box.add_child(MinigameUi.make_label(tr("MINIGAME_TAP_TO_CONTINUE"), MinigameUi.FONT_S))
+	var paused_title := MinigameUi.make_label(tr("UI_PAUSED"), 15, Color("493922"))
+	paused_title.add_theme_font_override(&"font", preload("res://assets/fonts/StoryDisplay.tres"))
+	paused_title.add_theme_constant_override(&"outline_size", 0)
+	_pause_box.add_child(paused_title)
+	_pause_box.add_theme_constant_override(&"separation", 4)
 	_resume_button = UiKit.button(tr("CAMP_PLAY_RESUME"), &"ButtonAlt", Vector2(116, 24), true)
 	_resume_button.pressed.connect(resume_game)
 	_pause_box.add_child(_resume_button)
@@ -533,8 +544,8 @@ func _layout_overlay() -> void:
 	_go_label.size = Vector2(120, 48)
 	_go_label.position = (_countdown_center() - _go_label.size * 0.5).round()
 	_go_label.pivot_offset = _go_label.size * 0.5
-	_pause_box.size = Vector2(safe.size.x - 16, 0)
-	_pause_box.position = Vector2(safe.position.x + 8, center.y + 16).round()
+	_pause_box.size = Vector2(minf(126, safe.size.x - 22), 0)
+	_pause_box.position = Vector2(center.x - _pause_box.size.x * 0.5, center.y - 5).round()
 	var panel := _results_panel_rect()
 	_results_box.size = panel.size
 	_results_box.position = panel.position
@@ -565,11 +576,11 @@ func _update_overlay() -> void:
 		_countdown_label.text = str(maxi(1, ceili(countdown_left)))
 		# 每個數字出現時從大縮回來
 		var pop := _count_pop / 0.3
-		_countdown_label.scale = Vector2.ONE * (1.0 + 0.6 * pop * pop)
+		_countdown_label.scale = Vector2.ONE * (1.0 + 0.18 * pop * pop)
 	_go_label.visible = _go_left > 0.0 and state == State.PLAYING
 	if _go_label.visible:
 		var t := 1.0 - _go_left / 0.7
-		_go_label.scale = Vector2.ONE * (1.6 - 0.6 * minf(1.0, t * 4.0) + 0.15 * maxf(0.0, t - 0.5))
+		_go_label.scale = Vector2.ONE * (1.12 - 0.12 * smoothstep(0.0, 0.38, t))
 		_go_label.modulate.a = clampf(_go_left / 0.25, 0.0, 1.0)
 	_pause_box.visible = state == State.PAUSED
 	_results_box.visible = state == State.RESULTS
@@ -598,18 +609,23 @@ func _draw_overlay() -> void:
 		return
 	match state:
 		State.COUNTDOWN:
-			# 倒數數字後面的圓,每秒縮小一次。
-			var frac := countdown_left - floorf(countdown_left)
-			var center := _countdown_label.position + _countdown_label.size * 0.5
-			_overlay.draw_circle(center, 20.0 + frac * 6.0, Color(MinigameUi.INK, 0.55))
-			_overlay.draw_arc(center, 22.0 + frac * 6.0, -PI / 2.0, -PI / 2.0 + TAU * frac, 32, Color("ffe066"), 2.0)
+			var frac := fposmod(countdown_left, 1.0)
+			var center := _countdown_center()
+			_overlay.draw_texture_rect(CampWorkshopArt.texture("medal"), Rect2(center - Vector2(24, 24), Vector2(48, 48)), false)
+			_overlay.draw_arc(center, 22.5, -PI * 0.5, -PI * 0.5 + TAU * frac, 56, Color("edce86"), 1.1, true)
 		State.PAUSED:
-			var screen := SafeArea.get_screen_size()
-			_overlay.draw_rect(Rect2(Vector2.ZERO, screen), Color(0, 0, 0, 0.55))
-			var center := SafeArea.get_safe_rect().get_center()
-			MinigameUi.draw_pause_icon(_overlay, center - Vector2(0, 12), MinigameUi.WHITE)
-			var press := fmod(_clock, 1.0) < 0.3
-			MinigameUi.draw_hand(_overlay, center + Vector2(2, 80), press)
+			var safe := SafeArea.get_safe_rect()
+			var center := safe.get_center()
+			_overlay.draw_rect(Rect2(Vector2.ZERO, SafeArea.get_screen_size()), Color(0.06, 0.09, 0.08, 0.64))
+			var extent := Vector2(minf(154, safe.size.x - 6), 132)
+			var panel := Rect2(center - extent * 0.5, extent)
+			_overlay.draw_texture_rect(CampWorkshopArt.texture("pause_page"), panel, false)
+			var token: Texture2D
+			match config.minigame_id:
+				&"fish": token = CampPropArt.prop(3)
+				&"wake": token = CampWorkshopArt.prop(8)
+				_: token = CampWorkshopArt.prop(6)
+			CampWorkshopArt.fit(_overlay, token, Rect2(center - Vector2(21, 47), Vector2(42, 36)))
 		State.RESULTS:
 			var screen := SafeArea.get_screen_size()
 			var dim := clampf(_state_time / 0.25, 0.0, 1.0)
@@ -617,19 +633,3 @@ func _draw_overlay() -> void:
 
 		_:
 			pass
-
-
-func _draw_time_bar() -> void:
-	var rect := _time_bar_rect()
-	var ratio := time_ratio()
-	var warning := state == State.PLAYING and time_left <= config.time_warning_sec and fmod(_clock, 0.4) < 0.2
-	_overlay.draw_rect(rect.grow(1), MinigameUi.INK)
-	_overlay.draw_rect(rect, Color("4a4560"))
-	var fill := Color("ff6b5a") if warning else Color("7ed957")
-	_overlay.draw_rect(Rect2(rect.position, Vector2(roundf(rect.size.x * ratio), rect.size.y)), fill)
-	# 沙漏圖示
-	var icon := rect.position + Vector2(-9, -1)
-	_overlay.draw_rect(Rect2(icon, Vector2(6, 1)), MinigameUi.WHITE)
-	_overlay.draw_rect(Rect2(icon + Vector2(0, 7), Vector2(6, 1)), MinigameUi.WHITE)
-	_overlay.draw_colored_polygon(PackedVector2Array([icon + Vector2(1, 1), icon + Vector2(5, 1), icon + Vector2(3, 4)]), Color("ffd34d"))
-	_overlay.draw_colored_polygon(PackedVector2Array([icon + Vector2(3, 4), icon + Vector2(5, 7), icon + Vector2(1, 7)]), Color("ffd34d"))

@@ -76,27 +76,27 @@ CAMP_MINIGAME_DONE,今晚玩過了，明天再來!,
 CAMP_SANDBOX_TITLE,D 線測試,
 CAMP_SANDBOX_CAMP,進入營地,
 CAMP_SANDBOX_STRESS,壓力測試(40 隻敵人),
-MINIGAME_SCROLL_LENGTH,%d 公分,
-MINIGAME_TAP_TO_CONTINUE,點一下繼續,
-MINIGAME_REWARD_VIGOR,活力 +%d,
-MINIGAME_REWARD_SATISFACTION,滿意度 +%d,
-MINIGAME_REWARD_BONUS,下一關攻擊 +%d%%,
+MINIGAME_SCROLL_LENGTH,%d 公分,%d cm
+MINIGAME_TAP_TO_CONTINUE,點一下繼續,Tap to continue
+MINIGAME_REWARD_VIGOR,活力 +%d,Vigor +%d
+MINIGAME_REWARD_SATISFACTION,滿意度 +%d,Contentment +%d
+MINIGAME_REWARD_BONUS,下一關攻擊 +%d%%,Next stage ATK +%d%%
 CAMP_SANDBOX_NOTCH,模擬瀏海,
 CAMP_SANDBOX_CAMP2,第二次營地(有鬥牛犬),
 CAMP_BULLDOG_BARK,汪!,
-MINIGAME_GO,拉!,
-MINIGAME_PERFECT,完美!,
-MINIGAME_GOOD,好!,
-MINIGAME_PERFECT_COUNT,完美停住 ×%d(+%d 公分),
+MINIGAME_GO,拉!,Pull!
+MINIGAME_PERFECT,完美!,Perfect!
+MINIGAME_GOOD,好!,Good!
+MINIGAME_PERFECT_COUNT,完美停住 ×%d(+%d 公分),Perfect ×%d (+%d cm)
 CAMP_MERLIN_01,老夫年輕時，一個咒語就能點亮整座城！,
 CAMP_MERLIN_02,咦，老夫的眼鏡呢？……原來戴在臉上。,
 CAMP_MERLIN_03,好騎士也要好好休息，多讓人摸摸頭吧。,
 CAMP_MERLIN_04,營火、星星和好朋友，就是最好的魔法。,
 CAMP_MERLIN_05,別看老夫這樣，老夫可是會飛的……大概。,
 CAMP_MERLIN_06,《王室守則》第一條：國王要早點睡覺。,
-MINIGAME_SCROLL_TITLE,王室守則,
-MINIGAME_SCROLL_RULE,第%d條,
-MINIGAME_MERLIN_ASK,讀完了嗎？,
+MINIGAME_SCROLL_TITLE,王室守則,Royal Code
+MINIGAME_SCROLL_RULE,第%d條,Rule %d
+MINIGAME_MERLIN_ASK,讀完了嗎？,Read it all?
 UI_BOSS_ANGRY,黑騎士認真起來了!,
 UI_NEXT_CAMP,下一站:營地,
 UI_NONE,(沒有),
@@ -233,7 +233,7 @@ ENDLESS_BEST,最佳：第 %d 波,
 ENDLESS_NEW_BEST,新紀錄！,
 ENDLESS_SNACKS,得到零食 %d 個,
 ENDLESS_OVER,試煉結束,
-MINIGAME_REWARD_SNACKS,零食 +%d,
+MINIGAME_REWARD_SNACKS,零食 +%d,Treats +%d
 CAMP_TRAINING,訓練,
 TRAINING_TITLE,訓練手記,
 TRAINING_WALLET,零食,
@@ -307,13 +307,13 @@ CAMP_LADY_02,小水珠喜歡你呢，牠們在你頭上跳舞。,
 CAMP_LADY_03,梅林小時候在這裡玩水，還跌進湖裡呢。,
 CAMP_LADY_04,薩摩耶的毛不怕水……只是很難吹乾。,
 UI_CAMP_MINIGAME_WAKE,叫醒打瞌睡的騎士,
-MINIGAME_WAKE_GO,起床！,
-MINIGAME_WAKE_HINT,圈圈縮到騎士頭上時，點他！,
-MINIGAME_WAKE_SCORE,%d 分,
-MINIGAME_WAKE_RESULT,完美 ×%d，最高連擊 ×%d,
-MINIGAME_WAKE_COMBO,連擊 ×%d,
-MINIGAME_WAKE_SNORE,呼嚕……,
-MINIGAME_WAKE_CHEER,汪！,
+MINIGAME_WAKE_GO,起床！,Wake up!
+MINIGAME_WAKE_HINT,光圈貼近騎士時敲鈴。,Ring when the halo meets the knight.
+MINIGAME_WAKE_SCORE,%d 分,%d pts
+MINIGAME_WAKE_RESULT,完美 ×%d，最高連擊 ×%d,Perfect ×%d · Best streak ×%d
+MINIGAME_WAKE_COMBO,連擊 ×%d,Streak ×%d
+MINIGAME_WAKE_SNORE,呼嚕……,Zzz…
+MINIGAME_WAKE_CHEER,汪！,Woof!
 CAMP_SANDBOX_C2,第二章營地(蘭斯洛特),
 CAMP_SANDBOX_C3,第三章營地(湖中仙女),
 CAMP_SANDBOX_BOSS,頭目壓力測試,
@@ -380,14 +380,14 @@ CAMP_GAWAIN_02,我脖子上的小木桶？是熱可可，要喝嗎？,
 CAMP_GAWAIN_03,有沒有誰迷路了呢？救援騎士來救你！,
 CAMP_GAWAIN_04,我的大鐵鎚很重很重，抱抱卻很溫柔喔。,
 UI_CAMP_MINIGAME_FISH,接住跳跳魚,
-MINIGAME_FISH_GO,接住！,
-MINIGAME_FISH_HINT,左右拖曳，用碗接住魚！,
-MINIGAME_FISH_SCORE,%d 分,
-MINIGAME_FISH_COMBO,連續 ×%d,
-MINIGAME_FISH_RESULT,接住 %d 條，金魚 ×%d,
-MINIGAME_FISH_BOOT,呸！,
-MINIGAME_FISH_MISS,噗通！,
-MINIGAME_FISH_CHEER,汪！,
+MINIGAME_FISH_GO,接住！,Catch!
+MINIGAME_FISH_HINT,拖曳狗碗對準落點，避開舊靴。,Drag the bowl to the shadow. Dodge boots!
+MINIGAME_FISH_SCORE,%d 分,%d pts
+MINIGAME_FISH_COMBO,連續 ×%d,Streak ×%d
+MINIGAME_FISH_RESULT,接住 %d 條，金魚 ×%d,Caught %d · Gold ×%d
+MINIGAME_FISH_BOOT,呸！,Bleh!
+MINIGAME_FISH_MISS,噗通！,Splash!
+MINIGAME_FISH_CHEER,汪！,Woof!
 CAMP_SANDBOX_ROW_CAMP1,各章的第一次營地,
 CAMP_SANDBOX_ROW_CAMP2,各章的第二次營地,
 ENEMY_TWIN_DRAGONS,紅龍與白龍,
@@ -581,14 +581,14 @@ UI_JOURNAL_NEXT,下一章,
 UI_JOURNAL_FIRST_WAVE,一般首波,
 UI_MORGANA_MIRROR_SIGN,鏡像・一擊打散,
 UI_MORGANA_BEAM_SIGN,月光・避開扇面,
-CAMP_RESULT_TITLE,營地評價,
-CAMP_RESULT_SCROLL,王室卷軸,
-CAMP_RESULT_WAKE,叫醒騎士,
-CAMP_RESULT_FISH,跳跳魚,
-CAMP_RESULT_RETURN,返回營地,
-CAMP_RESULT_VIGOR_FULL,活力已滿,
-CAMP_RESULT_SATISFACTION_FULL,滿意度已滿,
-CAMP_RESULT_BOTH_FULL,活力與滿意度已滿,
+CAMP_RESULT_TITLE,營地評價,Camp rewards
+CAMP_RESULT_SCROLL,王室卷軸,Royal Scroll
+CAMP_RESULT_WAKE,叫醒騎士,Wake the Knights
+CAMP_RESULT_FISH,跳跳魚,Leaping Fish
+CAMP_RESULT_RETURN,返回營地,Back to camp
+CAMP_RESULT_VIGOR_FULL,活力已滿,Vigor full
+CAMP_RESULT_SATISFACTION_FULL,滿意度已滿,Contentment full
+CAMP_RESULT_BOTH_FULL,活力與滿意度已滿,Vigor and contentment full
 CAMP_STOP_COUNT,營地 %d / %d,
 CAMP_ACTIVITY_LEFT,可玩 %d 次,
 CAMP_ACTIVITY_UNLIMITED,不限次數,
@@ -666,20 +666,20 @@ UI_DESK_CREDIT_KEYS,翻頁鍵或手把肩鍵翻頁,
 UI_TRIAL_FIRST_CLEAR,首次紀錄！清除 %d 波,
 UI_JOURNAL_ARCHER_CAPTION,"稻草人
 弓兵",
-CAMP_PLAY_PAUSE,暫停活動,
-CAMP_PLAY_RESUME,繼續活動,
-CAMP_PLAY_SECONDS,%d 秒,
-CAMP_PLAY_ALL_STARS,三星目標已達成,
-CAMP_PLAY_NEXT_STAR,第 %d 星 · 還差 %d,
-CAMP_PLAY_WAKE_KEYS,J / K / L · 對應左中右,
-CAMP_PLAY_WAKE_PAD,方向鍵 左 / 下 / 右 · 敲鈴,
-CAMP_PLAY_FISH_KEYS,A / D 或左右鍵 · 接魚避靴,
-CAMP_PLAY_FISH_PAD,左搖桿 / 左右鍵 · 接魚避靴,
-CAMP_PLAY_SCROLL_KEYS,按住空白鍵拉 · 遇墨放開,
-CAMP_PLAY_SCROLL_PAD,按住 A 拉 · 遇墨放開,
-CAMP_PLAY_SCROLL_TOUCH,向下拉卷軸 · 遇墨停手,
-CAMP_PLAY_INK_WAIT,放開 · 等墨跡通過,
-CAMP_PLAY_INK_CLEAR,墨跡通過 · 可以再拉,
+CAMP_PLAY_PAUSE,暫停活動,Pause activity
+CAMP_PLAY_RESUME,繼續活動,Resume
+CAMP_PLAY_SECONDS,%d 秒,%d s
+CAMP_PLAY_ALL_STARS,三星目標已達成,All three stars earned
+CAMP_PLAY_NEXT_STAR,第 %d 星 · 還差 %d,Star %d · %d to go
+CAMP_PLAY_WAKE_KEYS,J / K / L · 對應左中右,J / K / L · left to right
+CAMP_PLAY_WAKE_PAD,方向鍵 左 / 下 / 右 · 敲鈴,D-pad left / down / right
+CAMP_PLAY_FISH_KEYS,A / D 或左右鍵 · 接魚避靴,A / D or arrows · dodge boots
+CAMP_PLAY_FISH_PAD,左搖桿 / 左右鍵 · 接魚避靴,Stick or D-pad · dodge boots
+CAMP_PLAY_SCROLL_KEYS,按住空白鍵拉 · 遇墨放開,Hold Space · release at ink
+CAMP_PLAY_SCROLL_PAD,按住 A 拉 · 遇墨放開,Hold A · release at ink
+CAMP_PLAY_SCROLL_TOUCH,向下拉卷軸 · 遇墨停手,Pull down · let go at ink
+CAMP_PLAY_INK_WAIT,放開 · 等墨跡通過,Let the ink pass
+CAMP_PLAY_INK_CLEAR,墨跡通過 · 可以再拉,Ink cleared · pull again
 UI_CHAR_GOLDEN_KNIGHT,金毛騎士,Golden Knight
 UI_CHAR_MOON_SAGE,月光賢者,Moon Sage
 UI_CHAR_FOREST_RANGER,森林遊俠,Forest Ranger
@@ -1079,3 +1079,9 @@ EQUIP_FX_PACK,連攜 +%.1f%%,Pack +%.1f%%
 EQUIP_FX_WAVE_HEAL,清波治療 %.1f%%,Wave Heal %.1f%%
 EQUIP_FX_CONTROL,震懾 %.2f 秒,Stun %.2fs
 EQUIP_FX_ULT_HEAL,必殺治療 %.1f%%,Ult Heal %.1f%%
+CAMP_WORK_EARLY,稍早,Early
+CAMP_WORK_LATE,稍遲,Late
+CAMP_WORK_VOW_1,守護同伴,Guard friends
+CAMP_WORK_VOW_2,遵守承諾,Keep vows
+CAMP_WORK_VOW_3,分享糧食,Share food
+CAMP_WORK_VOW_4,輕步護林,Tread lightly

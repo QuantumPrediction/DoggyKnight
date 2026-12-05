@@ -445,3 +445,52 @@ func test_every_minigame_can_play_itself_with_bot_step() -> void:
 		assert_true(game.grade >= int(expected[path]), "%s:bot_step 至少 %d 顆星(%d 顆、%d 分)" % [path.get_file(), expected[path], game.grade, game.score])
 		game.queue_free()
 		await wait_frames(1)
+
+
+func test_painted_bowl_uses_only_actual_catches_and_forgets_the_previous_run() -> void:
+	_start_playing()
+	_game.items.clear()
+	for kind: int in [1, 0, 0, 0, 0, 1, 2, 0, 1]:
+		var item := {"land": 0.0, "flight": 1.0, "launch_u": 0.5, "u": 0.5,
+			"kind": kind, "result": FishMinigame.Hit.NONE, "judged_at": -1.0}
+		_game.items.append(item)
+		_game._judge(_game.items.size() - 1, _game.item_x(item))
+	assert_eq(_game._bowl_kinds, [0, 0, 0, 1, 0, 1])
+	assert_eq(_game.goldens, 3)
+	assert_eq(_game.caught, 8)
+	_game.start()
+	assert_true(_game._bowl_kinds.is_empty())
+
+
+func test_moving_catch_is_sampled_when_the_fish_lands_at_different_frame_rates() -> void:
+	for fps in [30, 60, 120]:
+		_new_game(77)
+		_start_playing()
+		_game.items.clear()
+		var fish := {"land": 0.010, "flight": 1.0, "launch_u": 0.5, "u": 0.5,
+			"kind": FishMinigame.Kind.FISH, "result": FishMinigame.Hit.NONE, "judged_at": -1.0}
+		_game.items.append(fish)
+		# Already within the narrow band at impact, moving out before a 30 Hz redraw.
+		_game.goldie_x = _game.item_x(fish)
+		_game.move_to(_game.goldie_range().y)
+		while int(fish.result) == FishMinigame.Hit.NONE:
+			_game.step(1.0 / fps)
+		assert_eq(fish.result, FishMinigame.Hit.PERFECT, "%d Hz" % fps)
+		assert_almost_eq(float(fish.judged_at), 0.010, 0.00001)
+
+
+func test_cancelled_drag_releases_only_its_owner_and_stops_the_target() -> void:
+	_start_playing()
+	var press := InputEventScreenTouch.new()
+	press.index = 3
+	press.position = _game.touch_zone().end - Vector2(4, 4)
+	press.pressed = true
+	assert_true(_game._on_play_input(press))
+	var cancel := InputEventScreenTouch.new()
+	cancel.canceled = true
+	cancel.index = 4
+	assert_false(_game._on_play_input(cancel))
+	cancel.index = 3
+	assert_true(_game._on_play_input(cancel))
+	assert_eq(_game.target_x, _game.goldie_x)
+	assert_eq(_game._finger, -1)
