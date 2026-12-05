@@ -30,7 +30,7 @@ TRICK_BARK_NAME,吠叫,
 TRICK_BARK_DESC,每 8 秒震懾附近敵人,
 UI_NEW_GAME,開始冒險,Start Adventure
 UI_CONTINUE,繼續冒險,Continue
-UI_CREDITS,製作名單,
+UI_CREDITS,製作名單,Credits
 UI_CLOSE,關閉,
 UI_RETRY,再試一次,Try Again
 UI_BACK_TO_TITLE,回標題,Title
@@ -61,14 +61,14 @@ UI_NO,否,
 UI_THE_END,第一章 完,
 UI_THANKS,感謝試玩!,
 UI_CAMP,營地,
-UI_CAMP_MINIGAME,拉扯王室卷軸,
+UI_CAMP_MINIGAME,拉扯王室卷軸,Royal Scroll
 UI_CAMP_COMPANION,同伴,
 UI_CAMP_CONTINUE,繼續冒險,
 UI_COMING_SOON,即將開放,
-UI_GRADE_0,再加油!,
-UI_GRADE_1,不錯!,
-UI_GRADE_2,很棒!,
-UI_GRADE_3,完美!,
+UI_GRADE_0,再加油!,Keep trying!
+UI_GRADE_1,不錯!,Nice work!
+UI_GRADE_2,很棒!,Splendid!
+UI_GRADE_3,完美!,Perfect!
 CAMP_VIGOR,活力,
 CAMP_SATISFACTION,滿意度,
 CAMP_BONUS,下一關攻擊 +%d%%,
@@ -108,7 +108,7 @@ UI_CREDITS_ENGINE,遊戲引擎　Godot Engine,
 UI_CREDITS_FONT,字型使用 Noto Sans CJK TC、Noto Serif CJK TC 與俐方體 11 號（Cubic 11）。戰鬥數字使用本作的 Golden Knight Quill。,
 UI_CREDITS_THANKS,感謝每一位試玩的朋友!,
 UI_THIRD_PARTY,Godot 引擎與內含元件的授權,
-UI_VERSION,版本 %s,
+UI_VERSION,版本 %s,Version %s
 UI_LEVEL_SHORT,Lv,
 UI_COMBO,連擊,
 UI_LEVEL_POP,等級 %d!,
@@ -133,11 +133,11 @@ STAR_DAMAGE,失去的活力不超過 %d,Take <= %d damage
 STAR_NO_DAMAGE,完全沒被打中,No damage taken
 COMPANION_BULLDOG_WOOF,汪!,
 UI_SKIP,略過,
-UI_DIFFICULTY,選擇難度,
-UI_DIFFICULTY_NORMAL,一般,
-UI_DIFFICULTY_HARD,困難,
-UI_DIFFICULTY_NORMAL_DESC,剛剛好的冒險,
-UI_DIFFICULTY_HARD_DESC,敵人更硬、更痛、出手更快！,
+UI_DIFFICULTY,選擇難度,Difficulty
+UI_DIFFICULTY_NORMAL,一般,Normal
+UI_DIFFICULTY_HARD,困難,Hard
+UI_DIFFICULTY_NORMAL_DESC,剛剛好的冒險,A steady adventure
+UI_DIFFICULTY_HARD_DESC,敵人更硬、更痛、出手更快！,Faster and tougher foes
 UI_BACK,返回,Back
 UI_HARD_BADGE,困難,
 UI_MERLIN_TIP,梅林的小提示,
@@ -262,8 +262,8 @@ UI_EVENT_TITLE,命運的岔路,
 UI_EVENT_HINT,選一張卡片，想清楚喔！,
 UI_EVENT_MERLIN,梅林的祝福,
 UI_EVENT_MORGANA,摩根娜的誘惑,
-UI_ENDLESS,無盡試煉,
-UI_TRAINING,訓練,
+UI_ENDLESS,無盡試煉,Endless
+UI_TRAINING,訓練,Training
 UI_ENDLESS_WAVE,第 %d 波,
 UI_ENDLESS_BEST,最佳 %d,
 UI_ENDLESS_NEW_BEST,新紀錄！第 %d 波,
@@ -306,9 +306,9 @@ CAMP_LADY_01,湖水記得很多往事，也會記得你的笑聲。,
 CAMP_LADY_02,小水珠喜歡你呢，牠們在你頭上跳舞。,
 CAMP_LADY_03,梅林小時候在這裡玩水，還跌進湖裡呢。,
 CAMP_LADY_04,薩摩耶的毛不怕水……只是很難吹乾。,
-UI_CAMP_MINIGAME_WAKE,叫醒打瞌睡的騎士,
+UI_CAMP_MINIGAME_WAKE,叫醒打瞌睡的騎士,Wake the Knights
 MINIGAME_WAKE_GO,起床！,Wake up!
-MINIGAME_WAKE_HINT,光圈貼近騎士時敲鈴。,Ring when the halo meets the knight.
+MINIGAME_WAKE_HINT,光圈貼近騎士時敲鈴。,Ring as the halo meets the knight.
 MINIGAME_WAKE_SCORE,%d 分,%d pts
 MINIGAME_WAKE_RESULT,完美 ×%d，最高連擊 ×%d,Perfect ×%d · Best streak ×%d
 MINIGAME_WAKE_COMBO,連擊 ×%d,Streak ×%d
@@ -327,7 +327,7 @@ UI_CHAPTER_PROGRESS_N,%s %d/%d,%s %d/%d
 UI_CHAPTER_END,%s 完,%s Complete
 UI_GAME_END,全劇終,
 UI_CHAPTER_CLEARED_N,%s 完成！,%s Cleared!
-UI_ALL_CHAPTERS_CLEARED,全部章節完成！,
+UI_ALL_CHAPTERS_CLEARED,全部章節完成！,All chapters cleared!
 UI_EVENT_LADY,湖中仙女的祝福,
 CHAPTER_4,第四章 沉沒之國,Ch.4 The Sunken Realm
 CHAPTER_5,第五章 紅龍與白龍,Ch.5 Red & White Dragons
@@ -379,9 +379,9 @@ CAMP_GAWAIN_01,白天的我力氣最大喔！晚上嘛……先睡一下。,
 CAMP_GAWAIN_02,我脖子上的小木桶？是熱可可，要喝嗎？,
 CAMP_GAWAIN_03,有沒有誰迷路了呢？救援騎士來救你！,
 CAMP_GAWAIN_04,我的大鐵鎚很重很重，抱抱卻很溫柔喔。,
-UI_CAMP_MINIGAME_FISH,接住跳跳魚,
+UI_CAMP_MINIGAME_FISH,接住跳跳魚,Leaping Fish
 MINIGAME_FISH_GO,接住！,Catch!
-MINIGAME_FISH_HINT,拖曳狗碗對準落點，避開舊靴。,Drag the bowl to the shadow. Dodge boots!
+MINIGAME_FISH_HINT,拖曳狗碗對準落點，避開舊靴。,Follow the shadow. Dodge boots!
 MINIGAME_FISH_SCORE,%d 分,%d pts
 MINIGAME_FISH_COMBO,連續 ×%d,Streak ×%d
 MINIGAME_FISH_RESULT,接住 %d 條，金魚 ×%d,Caught %d · Gold ×%d
@@ -575,7 +575,7 @@ UI_CAMP_VISIT_GAWAIN,看他揮鎚,
 UI_CAMP_VISIT_LADY_LAKE,聽她說話,
 UI_CAMP_VISIT_MORGANA,看她施法,
 UI_CAMP_MORGANA_GESTURE,摩根娜舉起新月法杖，杖尖閃了一下。,
-UI_JOURNAL_OPEN,旅途圖鑑,
+UI_JOURNAL_OPEN,旅途圖鑑,Field Guide
 UI_JOURNAL_PREVIOUS,上一章,
 UI_JOURNAL_NEXT,下一章,
 UI_JOURNAL_FIRST_WAVE,一般首波,
@@ -650,12 +650,14 @@ UI_DESK_BOW,弓手 · 拉弓,
 UI_DESK_MUTED,靜音中 · 可翻看兩種招式,
 UI_DESK_LISTENING,正在試聽,
 UI_DESK_BACK_PAUSE,回到暫停,
-UI_DESK_BACK_DEPARTURE,回到出征選單,
-UI_DESK_CHAPTER_STARS,本章已得 %d / %d 星,
+UI_DESK_BACK_DEPARTURE,回到出征選單,Back to departure
+UI_DESK_CHAPTER_STARS,本章已得 %d / %d 星,Chapter stars %d / %d
 UI_DESK_HARD_TERMS,"小怪活力 ×%s · 頭目 ×%s
-傷害 ×%s · 預警時長 %d%%",
+傷害 ×%s · 預警時長 %d%%","Enemy HP ×%s · Boss ×%s
+Damage ×%s · Warning %d%%"
 UI_DESK_CLEAR_TERMS,"過關獎勵
-金幣 ×%s · 零食 ×%s",
+金幣 ×%s · 零食 ×%s","Clear rewards
+Gold ×%s · Treats ×%s"
 UI_DESK_HOMECOMING,歸途 · 阿瓦隆,
 UI_DESK_HOMECOMING_ALT,藍披風金毛與持盾同伴望向湖畔城堡,
 UI_DESK_STOP_ROLL,暫停捲動,

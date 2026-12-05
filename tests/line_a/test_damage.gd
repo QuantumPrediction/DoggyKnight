@@ -135,3 +135,82 @@ func test_revive_wakes_the_player_up() -> void:
 	assert_eq(GameState.vigor, 100)
 	assert_eq(vigor.last_args(), [100, 100])
 	assert_true(player.joystick.enabled)
+
+
+func test_all_six_real_revives_use_the_four_painted_stages_without_changing_the_lock() -> void:
+	for id in Characters.IDS:
+		GameState.select_character(id)
+		GameState.reset_run()
+		make_arena()
+		player.set_physics_process(false)
+		await wait_frames(2)
+		player.global_position = Vector2(90, 180)
+		player.facing = Vector2.UP
+		player.stride_direction = Vector2.UP
+		player.stride_moving = true
+		player.take_damage(100000)
+		assert_true(player.is_downed())
+		assert_eq(player.illustrated_revive_phase(), -1.0, "sleeping alone does not start a revive")
+		assert_eq(player.stride_direction, Vector2.ZERO)
+		var skin := player.sprite.get_node("IllustratedActor")
+		var worn: WornGear = skin.get("_worn")
+		var equipment_before := GameState.run_equipment.duplicate(true)
+		player.revive()
+		player.set_move_override(Vector2.RIGHT)
+		var at := player.global_position
+		var protection := player.invuln_left
+		var swings := player.swing_count
+		var duration := player.tuning.revive_wake_time
+		var sheet := "res://assets/illustrated/motion/wake_%s.webp" % id
+		for stage in 4:
+			if stage > 0:
+				player._physics_process(duration * 0.25)
+			var phase := player.illustrated_revive_phase()
+			skin.call("_update")
+			var tex := skin.get("_tex") as AtlasTexture
+			assert_eq(tex.atlas.resource_path, sheet)
+			assert_eq(tex.region, Rect2(256 * stage, 0, 256, 192))
+			assert_almost_eq(phase, stage * 0.25, 0.001)
+			assert_true(player.is_waking())
+			assert_eq(player.global_position, at, "held input cannot move during the existing revive lock")
+			assert_eq(player.velocity, Vector2.ZERO)
+			assert_eq(player.swing_count, swings)
+			assert_eq(player.sprite.animation, &"idle", "paint must not replace the original animation clock")
+			assert_almost_eq(player.invuln_left, protection - duration * stage * 0.25, 0.001)
+			skin.call("_update")
+			assert_eq(player.illustrated_revive_phase(), phase, "drawing is a read-only observer of the revive")
+		# The original inclusive endpoint stays locked; the next tick releases normally.
+		player._physics_process(duration * 0.25)
+		assert_true(player.is_waking())
+		assert_almost_eq(player.illustrated_revive_phase(), 1.0, 0.001)
+		player._physics_process(0.001)
+		assert_false(player.is_waking())
+		assert_eq(player.illustrated_revive_phase(), -1.0)
+		skin.call("_update")
+		var recovered: AtlasTexture = skin.get("_tex")
+		assert_ne(recovered.atlas.resource_path, sheet)
+		assert_eq(skin.get("_wake_blend"), 0.0, "a completed revive leaves no blended sleep image")
+		assert_null(skin.get("_wake_next"))
+		assert_eq(skin.get("_worn"), worn)
+		assert_eq(worn.character_id, id)
+		assert_eq(GameState.current_character(), id)
+		assert_eq(GameState.run_equipment, equipment_before)
+		arena.free()
+		arena = null
+		player = null
+
+
+func test_zero_duration_revive_releases_the_paint_immediately() -> void:
+	make_arena()
+	player.set_physics_process(false)
+	await wait_frames(2)
+	player.tuning = player.tuning.duplicate()
+	player.tuning.revive_wake_time = 0.0
+	player.take_damage(100000)
+	player.revive()
+	assert_false(player.is_waking())
+	assert_eq(player.illustrated_revive_phase(), -1.0)
+	var skin := player.sprite.get_node("IllustratedActor")
+	skin.call("_update")
+	var tex := skin.get("_tex") as AtlasTexture
+	assert_false(tex.atlas.resource_path.contains("wake_"))

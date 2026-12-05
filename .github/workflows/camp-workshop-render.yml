@@ -56,7 +56,6 @@ jobs:
             "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/$engine.zip" \
             --output "$RUNNER_TEMP/godot.zip"
           echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $RUNNER_TEMP/godot.zip" | sha256sum --check
-          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $RUNNER_TEMP/godot.zip" | sha256sum --check
           unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
           mv "$RUNNER_TEMP/$engine" "$RUNNER_TEMP/godot"
           echo "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e  $RUNNER_TEMP/godot" | sha256sum --check

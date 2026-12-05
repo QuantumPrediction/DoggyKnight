@@ -12,8 +12,8 @@ var _camp: CampGoldie
 var _party_lead: GoldiePlayer
 var _bulldog: BulldogCompanion
 var _walker: CharacterBody2D
-var _camp_next: Texture2D
-var _camp_blend := 0.0
+var _wake_next: Texture2D
+var _wake_blend := 0.0
 enum RunView { SIDE, FRONT, REAR, FRONT_DIAGONAL, REAR_DIAGONAL }
 var _run_view := RunView.SIDE
 
@@ -34,6 +34,7 @@ func _ready() -> void:
 			EventBus.leveled_up.connect(_hero_leveled_up)
 			StoryArt.texture("motion/vertical_" + String(role))
 			StoryArt.texture("motion/settle_" + String(role))
+			StoryArt.texture("motion/wake_" + String(GameState.current_character()))
 	elif actor_code == "camp_goldie":
 		_camp = sprite.get_parent().get_parent() as CampGoldie
 		StoryArt.texture("motion/wake_" + String(GameState.current_character()))
@@ -83,16 +84,25 @@ func _update() -> void:
 	var flip := sprite.flip_h
 	var texture: Texture2D
 	var premium_pose := -1
+	var previous_blend := _wake_blend
+	_wake_blend = 0.0
+	_wake_next = null
 	if _player != null:
 		var id := GameState.current_character()
 		var role := HeroClasses.valid_id(GameState.hero_class)
 		var travel := sprite.animation in [&"run", &"idle"] and _player.stride_direction != Vector2.ZERO
 		var heading := _player.stride_direction if travel else _player.facing
-		_run_view = _travel_view(heading) if travel or sprite.animation == &"run" else RunView.SIDE
+		# Actions clear the stride, but the settled idle still faces the last valid target.
+		# Attack, hurt, sleep and victory continue to own their original paintings.
+		_run_view = _travel_view(heading) if travel or sprite.animation in [&"run", &"idle"] else RunView.SIDE
 		var diagonal := _run_view in [RunView.FRONT_DIAGONAL, RunView.REAR_DIAGONAL]
 		var moving := _player.stride_moving if travel else sprite.animation == &"run"
 		var cycle := _player.stride_cycle if travel else (sprite.frame + sprite.frame_progress) / count
-		if diagonal:
+		var revive_phase := _player.illustrated_revive_phase()
+		if revive_phase >= 0.0:
+			# All four poses fit inside the existing revive; the last quarter holds the stand.
+			texture = _wake_drawing(id, minf(revive_phase * 4.0, 3.0))
+		elif diagonal:
 			var step: int = [0, 1, 2, 1][clampi(floori(cycle * 4.0), 0, 3)] if moving else 1
 			var column := step + (3 if _run_view == RunView.REAR_DIAGONAL else 0)
 			texture = StoryArt.cell("motion/diagonal_" + String(id), column, 0, 6, 1)
@@ -117,15 +127,7 @@ func _update() -> void:
 				texture = StoryArt.motion_pose(role, 0)
 			flip = heading.x < 0.0
 	elif _camp != null:
-		var phase := _camp.wake_phase * 3.0
-		var index := clampi(floori(phase), 0, 3)
-		var sheet := "motion/wake_" + String(GameState.current_character())
-		texture = StoryArt.cell(sheet, index, 0, 4, 1)
-		var blend := smoothstep(0.56, 1.0, phase - index)
-		if blend != _camp_blend:
-			_camp_blend = blend
-			queue_redraw()
-		_camp_next = StoryArt.cell(sheet, mini(index + 1, 3), 0, 4, 1)
+		texture = _wake_drawing(GameState.current_character(), _camp.wake_phase * 3.0)
 	elif _bulldog != null:
 		var guard := _bulldog.illustrated_guard_pose()
 		if guard >= 0:
@@ -176,10 +178,19 @@ func _update() -> void:
 	# Anchor the idle breath at the painted soles rather than bobbing the entire body.
 	position.y = (at.y + size.y * StoryArt.HERO_SOLE_Y / StoryArt.HERO_TILE.y) * (1.0 - breath) * (-1.0 if sprite.flip_v else 1.0)
 	sprite.self_modulate.a = 0.0 if texture != null else 1.0
-	if texture != _tex or rect != _rect:
+	if texture != _tex or rect != _rect or previous_blend != _wake_blend:
 		_tex = texture
 		_rect = rect
 		queue_redraw()
+
+
+func _wake_drawing(id: StringName, phase: float) -> Texture2D:
+	var index := clampi(floori(phase), 0, 3)
+	var sheet := "motion/wake_" + String(id)
+	_wake_blend = smoothstep(0.56, 1.0, phase - index)
+	_wake_next = StoryArt.cell(sheet, mini(index + 1, 3), 0, 4, 1)
+	return StoryArt.cell(sheet, index, 0, 4, 1)
+
 
 func _travel_view(heading: Vector2) -> RunView:
 	# A four-degree dead band at both boundaries keeps analog input from flickering.
@@ -206,9 +217,9 @@ func _drawing(count: int) -> Texture2D:
 
 func _draw() -> void:
 	if _tex != null:
-		if _camp_blend > 0.0 and _camp_next != null:
-			draw_texture_rect(_tex, _rect, false, Color(1, 1, 1, 1.0 - _camp_blend))
-			draw_texture_rect(_camp_next, _rect, false, Color(1, 1, 1, _camp_blend))
+		if _wake_blend > 0.0 and _wake_next != null:
+			draw_texture_rect(_tex, _rect, false, Color(1, 1, 1, 1.0 - _wake_blend))
+			draw_texture_rect(_wake_next, _rect, false, Color(1, 1, 1, _wake_blend))
 		elif _worn != null:
 			_worn.draw_hero(self, _tex, _rect)
 		else:

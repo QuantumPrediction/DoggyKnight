@@ -138,7 +138,8 @@ func _on_layout() -> void:
 	_combo_label.size = Vector2(80, 12)
 	_combo_label.position = Vector2(safe.position.x + 4.0, safe.position.y + 46.0)
 	_hint_label.size = Vector2(safe.size.x - 8.0, 14.0)
-	_hint_label.position = Vector2(safe.position.x + 4.0, _shore_y + 10.0)
+	# Reserve the footer below the touch area, clear of every fish arc and the bowl.
+	_hint_label.position = Vector2(safe.position.x + 4.0, safe.end.y - _hint_label.size.y - 3.0)
 	_place_goldie()
 
 

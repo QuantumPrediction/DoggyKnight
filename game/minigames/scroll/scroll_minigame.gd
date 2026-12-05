@@ -126,7 +126,12 @@ func _on_build() -> void:
 	_merlin_bubble = MinigameSpeechBubble.new()
 	_merlin_bubble.name = "MerlinBubble"
 	_merlin_bubble.max_width = 120.0
+	_merlin_bubble.fill_color = Color("f0dfb3")
+	_merlin_bubble.text_color = Color("35291f")
 	add_child(_merlin_bubble)
+	# 演出和泡泡共用 step() 的時鐘,不另靠引擎幀數推進彈出文字。
+	_merlin_bubble.set_process(false)
+	state_changed.connect(_on_scroll_state_changed)
 
 
 func _on_layout() -> void:
@@ -385,9 +390,8 @@ func _on_play_ended(_final_score: int, _final_grade: int) -> void:
 	_anim_time = 0.0
 	_play_goldie(_cfg.goldie_tangled_animation)
 	_update_score_label()
-	# 梅林從右邊走進來。泡泡移到最上層:評價畫面變暗時,「讀完了嗎?」仍然看得清楚。
+	# 梅林在收卷演出中問話;泡泡保留在結果遮罩之下,進入評價時收起。
 	_merlin_time = 0.0
-	move_child(_merlin_bubble, -1)
 	_merlin.visible = _merlin.sprite_frames != null
 	_play_merlin(&"run")
 	_update_merlin(0.0)
@@ -413,6 +417,12 @@ func _on_results_process(delta: float) -> void:
 	_update_floaters(delta)
 	_goldie.rotation = 0.0
 	_front.queue_redraw()
+
+
+## 在切換狀態的同一幀收回,不等下一次 results process 才留下殘影。
+func _on_scroll_state_changed(new_state: State) -> void:
+	if new_state != State.ENDING:
+		_merlin_bubble.hide_bubble()
 
 
 ## 已經拉出幾條《王室守則》(條目編號經過金毛嘴巴的數目)。
@@ -449,11 +459,19 @@ func _update_merlin(delta: float) -> void:
 	_merlin.position = Vector2(roundf(lerpf(start.x, target.x, ease_t)), target.y + roundf(hop))
 	if t >= 1.0 and _merlin.animation != &"idle":
 		_play_merlin(&"idle")
+	if state != State.ENDING or _merlin_time < _cfg.merlin_ask_delay_sec:
+		_merlin_bubble.hide_bubble()
+		return
 	var anchor := (_merlin.position + Vector2(-2.0, -12.0 * _cfg.merlin_scale - 1.0)).round()
-	if _merlin_time >= _cfg.merlin_ask_delay_sec and not _merlin_bubble.is_showing():
+	if not _merlin_bubble.is_showing():
 		_merlin_bubble.show_text(tr(_cfg.merlin_ask_key), anchor, 0.0)
-	elif _merlin_bubble.is_showing():
+	else:
 		_merlin_bubble.move_to(anchor)
+	# 舊像素泡泡在 POP_SEC 內只畫白框。卷軸改為文字與紙框一起淡入,
+	# 進度直接取自梅林演出時間,因此一般播放、快進及版面重排完全一致。
+	var speech_age := maxf(0.0, _merlin_time - _cfg.merlin_ask_delay_sec)
+	_merlin_bubble.advance(maxf(0.0, MinigameSpeechBubble.POP_SEC + speech_age - _merlin_bubble.age))
+	_merlin_bubble.modulate.a = smoothstep(0.0, MinigameSpeechBubble.POP_SEC, speech_age)
 
 
 func _play_merlin(animation: StringName) -> void:

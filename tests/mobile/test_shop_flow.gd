@@ -94,3 +94,31 @@ func test_mock_visit_survives_reload_without_changing_normal_save() -> void:
 	normal.delete()
 	CommerceMockSaveStore.new().delete()
 	SaveStore.new(CommerceMockSaveStore.ACCOUNT_PATH).delete()
+
+
+func test_switching_language_updates_the_same_title_and_keeps_the_players_place() -> void:
+	var previous := LocaleService.current_locale()
+	LocaleService.apply_locale("zh_TW", false)
+	flow = (load(MAIN_SCENE) as PackedScene).instantiate() as FlowMain
+	flow.save_path = SAVE_PATH
+	add_child(flow)
+	await wait_frames(2)
+	var title: Control = flow.get_screen()
+	var settings := title.find_child("SettingsButton", true, false) as Button
+	settings.grab_focus(true)
+	settings.pressed.emit()
+	var panel := flow._commerce_panel as PurchaseSettings
+	assert_not_null(panel)
+	panel.language_button.pressed.emit()
+	await wait_frames(2)
+	assert_eq(LocaleService.current_locale(), "en")
+	assert_true(panel.language_button.has_focus())
+	assert_eq(title.new_game_button.text, "Start Adventure")
+	assert_eq(settings.text, "Settings")
+	assert_eq(title.get_window().title, "The Golden Knight")
+	panel.back()
+	await wait_frames(2)
+	assert_null(flow._commerce_panel)
+	assert_eq(flow.get_screen(), title)
+	assert_true(settings.has_focus())
+	LocaleService.apply_locale(previous, true)

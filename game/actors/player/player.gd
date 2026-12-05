@@ -911,6 +911,14 @@ func is_waking() -> bool:
 	return _wake_left >= 0.0 or _flop_left >= 0.0
 
 
+## Read-only paint clock: -1 outside the real revive, 0 asleep, 1 ready to stand.
+## The renderer must never advance or prolong the existing movement/invulnerability clocks.
+func illustrated_revive_phase() -> float:
+	if _wake_left < 0.0:
+		return -1.0
+	return 1.0 - clampf(_wake_left / maxf(tuning.revive_wake_time, 0.001), 0.0, 1.0)
+
+
 ## 把 radius 內的敵人往外推(stun > 0 時也暈眩幾秒)。
 func _push_enemies(radius: float, speed: float, stun: float) -> void:
 	if not is_inside_tree():

@@ -373,6 +373,7 @@ func test_layout_fits_every_phone() -> void:
 				assert_true(Rect2(Vector2.ZERO, size).has_point(Vector2(_game.item_x(item), _game.catch_y())), "%s:落點在畫面內" % label)
 			var hint := _game.get_node("Hint") as Label
 			assert_true(safe.encloses(Rect2(hint.position, hint.size)), "%s:提示在安全區內" % label)
+			assert_true(hint.position.y >= zone.end.y, "%s:教學提示在魚與觸控範圍下方" % label)
 	SafeArea.simulate_notch = false
 	root.size = original
 	ScreenFit.call(&"_refit")

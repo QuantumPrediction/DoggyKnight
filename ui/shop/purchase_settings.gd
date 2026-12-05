@@ -9,6 +9,7 @@ var _feedback: Label
 var restore_button: Button
 var language_button: Button
 var _busy := false
+const MOCK_OUTCOMES := ["verified", "cancelled", "failed", "pending"]
 
 
 func _ready() -> void:
@@ -60,9 +61,10 @@ func _rebuild_contents() -> void:
 		mode.name = "MockOutcome"
 		mode.custom_minimum_size.y = 24
 		mode.add_theme_font_size_override(&"font_size", 8)
-		for key in ["verified", "cancelled", "failed", "pending"]:
+		for key in MOCK_OUTCOMES:
 			mode.add_item(tr("UI_SHOP_MOCK_" + key.to_upper()))
-		mode.item_selected.connect(func(index: int) -> void: service.backend.next_outcome = ["verified", "cancelled", "failed", "pending"][index])
+		mode.select(maxi(0, MOCK_OUTCOMES.find(service.backend.next_outcome)))
+		mode.item_selected.connect(func(index: int) -> void: service.backend.next_outcome = MOCK_OUTCOMES[index])
 		_page.add_child(mode)
 	_feedback = UiKit.wrapped_label(feedback_text, 150, &"LabelSoft")
 	_feedback.name = "RestoreFeedback"
@@ -84,6 +86,7 @@ func _cycle_language() -> void:
 	var next_code := LocaleService.cycle_locale(true)
 	locale_changed.emit(next_code)
 	_rebuild_contents()
+	language_button.grab_focus(true)
 
 
 func _button(copy: String, action: Callable) -> Button:
