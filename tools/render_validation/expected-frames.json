@@ -271,6 +271,12 @@
       "simulated_notch": false
     },
     {
+      "file": "360x640-scroll-japanese.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
       "file": "360x640-scroll-merlin.png",
       "width": 360,
       "height": 640,
@@ -314,6 +320,18 @@
     },
     {
       "file": "360x640-title-english-settings.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-title-japanese-return.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-title-japanese-settings.png",
       "width": 360,
       "height": 640,
       "simulated_notch": false
@@ -619,6 +637,12 @@
       "simulated_notch": true
     },
     {
+      "file": "390x844-scroll-japanese.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
       "file": "390x844-scroll-merlin.png",
       "width": 390,
       "height": 844,
@@ -662,6 +686,18 @@
     },
     {
       "file": "390x844-title-english-settings.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-title-japanese-return.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-title-japanese-settings.png",
       "width": 390,
       "height": 844,
       "simulated_notch": true

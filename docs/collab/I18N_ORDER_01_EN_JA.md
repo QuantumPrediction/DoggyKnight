@@ -1,13 +1,15 @@
 # Localization Work Order 01 — Full EN Completion & JA (`i18n/strings.csv`, `i18n/story.csv`)
 
-> **Owner**: ChatGPT / Codex (Multilingual Copywriter)  
+> **Status**: **COMPLETED** (2026-12-04, Sprint 6 on `antigravity/dual-ai-commercial-foundation` / Draft PR #54) — Do NOT duplicate this order.  
+> **Completion Summary**: Both `i18n/strings.csv` (`1,057 / 1,057` keys) and `i18n/story.csv` (`411 / 411` keys) now have 100% `zh_TW` / `en` / `ja` parity with 100% placeholder parity and zero `zh_TW` alteration. `assets/fonts/StorySans.otf` & `StorySerif.otf` were rebuilt from Noto CJK (`tools/rebuild_story_fonts.py`) to **0 missing glyphs** across all 1,711 unique trilingual characters, and live OpenGL visual verification passed across `zh_TW`, `en`, and `ja`. Future optional Korean (`ko`) expansion remains deferred to a future `I18N_ORDER_02` (guarded by `LocaleService._has_korean_font_glyphs()`).  
+> **Owner**: ChatGPT / Codex (Multilingual Copywriter — closed; completed in Sprint 6)  
 > **Reviewer**: Antigravity (Font Glyph & Live OpenGL Layout Audit)  
-> **Target Branch**: `i18n/order-01-en-ja` (branched from latest `antigravity/dual-ai-commercial-foundation`)  
+> **Target Branch**: `antigravity/dual-ai-commercial-foundation` (Draft PR #54)  
 > **Allowed Write Paths**: `i18n/strings.csv`, `i18n/story.csv` ONLY (do NOT touch `ui/`, `game/`, `core/`, `project.godot`).
 
-## 1. Forensic Font Verification (Already Checked by Antigravity)
-- Bundled fonts (`assets/fonts/StorySans.otf`, `StorySerif.otf`, `Cubic_11.ttf`) have **100% native glyph coverage** for **`zh_TW`**, **`en`**, and **`ja` (Hiragana, Katakana, Kanji)**.
-- **DO NOT add `ko` yet**: bundled fonts currently lack Korean Hangul glyphs (`0/8` tested) and would render Tofu boxes `□□□`. Korean (`ko`) will be dispatched in `I18N_ORDER_02` after Antigravity bundles `NotoSansKR`.
+## 1. Forensic Font Verification (Updated in Sprint 6)
+- Bundled fonts (`assets/fonts/StorySans.otf`, `StorySerif.otf`, `Cubic_11.ttf`) have **100% verified glyph coverage (0 missing out of 1,711 unique characters)** for **`zh_TW`**, **`en`**, and **`ja` (Hiragana, Katakana, Shinjitai & Traditional Kanji)** after rebuilding `StorySans.otf` & `StorySerif.otf` via `tools/rebuild_story_fonts.py`.
+- **DO NOT add `ko` yet**: bundled fonts currently lack Korean Hangul glyphs and `LocaleService._has_korean_font_glyphs()` enforces fail-closed protection against Tofu boxes `□□□`. Korean (`ko`) will be dispatched in `I18N_ORDER_02` only if/when Noto Sans/Serif KR Hangul glyphs are bundled.
 
 ## 2. Scope
 1. **`i18n/strings.csv`**:

@@ -24,7 +24,7 @@ jobs:
     env:
       REPOSITORY: ${{ github.repository }}
       CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-      BASELINE_SHA: ac092edc03fec3167b4ed5b639b71e6e6528c6bb
+      BASELINE_SHA: c83fcbe934f82a195dcb0cb2fe1b1d5251bc4e9e
     steps:
       - name: Fetch exact public revisions without credentials
         shell: bash

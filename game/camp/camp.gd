@@ -1153,6 +1153,10 @@ func _build() -> void:
 	_title = Waystation.caption(&"Title", 12, Waystation.CREAM, HORIZONTAL_ALIGNMENT_LEFT)
 	_title.add_theme_font_override(&"font", Waystation.DISPLAY)
 	_title.text = tr(route_chapter.display_name) if route_chapter != null else tr("UI_CAMP")
+	_title.clip_text = true
+	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	if _title.text.length() > 12:
+		_title.add_theme_font_size_override(&"font_size", 9)
 	_header.add_child(_title)
 	_stop = Waystation.caption(&"CampStop", 9, Waystation.BRASS, HORIZONTAL_ALIGNMENT_LEFT)
 	var number := route_chapter.camp_after.find(GameState.level_index) + 1 if route_chapter != null else 0
@@ -1160,6 +1164,8 @@ func _build() -> void:
 	_header.add_child(_stop)
 	_wallet_caption = Waystation.caption(&"SnackCaption", 9, Waystation.BRASS, HORIZONTAL_ALIGNMENT_RIGHT)
 	_wallet_caption.text = tr("TRAINING_WALLET")
+	if _wallet_caption.text.length() > 4:
+		_wallet_caption.add_theme_font_size_override(&"font_size", 8)
 	_header.add_child(_wallet_caption)
 	_wallet = Waystation.caption(&"SnackBalance", 11, Waystation.CREAM, HORIZONTAL_ALIGNMENT_RIGHT)
 	_header.add_child(_wallet)
@@ -1215,7 +1221,7 @@ func _build() -> void:
 	_training_button = _make_menu_button("TrainingButton", tr("CAMP_TRAINING"), Color("3a5a8a"), Color("12243a"), open_training, middle, half)
 	_companion_button = _make_menu_button("CompanionButton", tr("UI_CAMP_COMPANION"), Color("5a5670"), Color("24203a"), open_companion, middle, half)
 	_companion_button.disabled = company_members().is_empty()
-	_equipment_button = _make_menu_button("EquipmentButton", "軍械", Color("7b6336"), Color("302518"), func() -> void: EventBus.equipment_requested.emit(), middle, half)
+	_equipment_button = _make_menu_button("EquipmentButton", tr("UI_CAMP_ARMORY"), Color("7b6336"), Color("302518"), func() -> void: EventBus.equipment_requested.emit(), middle, half)
 	if MinigameUi.has_shared_theme():
 		_companion_button.theme_type_variation = &"ButtonAlt"
 	_continue_button = _make_menu_button("ContinueButton", tr("UI_CAMP_CONTINUE"), Color("3a8a5a"), Color("123a24"), leave_camp)
@@ -1347,11 +1353,11 @@ func _layout() -> void:
 	_camp_stamp.position = Vector2(4, 2)
 	_camp_stamp.size = Vector2(26, 26)
 	_title.position = Vector2(33, 1)
-	_title.size = Vector2(width - 83, 15)
+	_title.size = Vector2(width - 89, 15)
 	_stop.position = Vector2(34, 17)
 	_stop.size = Vector2(width - 84, 11)
-	_wallet_caption.position = Vector2(width - 28, 2)
-	_wallet_caption.size = Vector2(22, 11)
+	_wallet_caption.position = Vector2(width - 36, 2)
+	_wallet_caption.size = Vector2(30, 11)
 	_wallet.position = Vector2(width - 62, 13)
 	_wallet.size = Vector2(56, 15)
 	var stats_y := _header.position.y + 30

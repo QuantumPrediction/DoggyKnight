@@ -1,1089 +1,1135 @@
-keys,zh_TW,en
-GAME_TITLE,黃金騎士,The Golden Knight
-UI_GAME_TITLE_EN,The Golden Knight,The Golden Knight
-CHAPTER_1,第一章 石中劍,Ch.1 Sword in the Stone
-LEVEL_1_1,1-1 石中劍之丘,1-1 Hill of Excalibur
-LEVEL_1_2,1-2 麥田小徑,1-2 Wheatfield Path
-LEVEL_1_3,1-3 老朋友,1-3 Old Friend
-LEVEL_1_4,1-4 稻草人包圍網,1-4 Scarecrow Ring
-LEVEL_1_5,1-5 烏鴉之林,1-5 Crow Woods
-LEVEL_1_6,1-6 黑騎士之橋,1-6 Black Knight's Bridge
-ENEMY_SCARECROW,稻草人兵,
-ENEMY_SCARECROW_ELITE,精英稻草人兵,
-ENEMY_CROW,烏鴉斥候,
-ENEMY_BLACK_KNIGHT,黑騎士,
-COMPANION_BULLDOG,貝德維爾的鬥牛犬,
-TRICK_SIT_NAME,坐下,
-TRICK_SIT_DESC,受到的傷害 −20%,
-TRICK_WAG_NAME,搖尾巴,
-TRICK_WAG_DESC,移動速度 +15%,
-TRICK_FETCH_NAME,尋回,
-TRICK_FETCH_DESC,拾取範圍 +50%、經驗 +20%,
-TRICK_SHAKE_NAME,握手,
-TRICK_SHAKE_DESC,每第 4 次命中造成雙倍傷害,
-UI_SHAKE_FIRST,每 %d 次命中,
-UI_SHAKE_RANK,每 %d → %d 次命中,
-UI_SHAKE_DAMAGE,該擊傷害 ×%s,
-TRICK_SPIN_NAME,轉圈,
-TRICK_SPIN_DESC,每 6 秒迴旋斬一次,
-TRICK_BARK_NAME,吠叫,
-TRICK_BARK_DESC,每 8 秒震懾附近敵人,
-UI_NEW_GAME,開始冒險,Start Adventure
-UI_CONTINUE,繼續冒險,Continue
-UI_CREDITS,製作名單,Credits
-UI_CLOSE,關閉,
-UI_RETRY,再試一次,Try Again
-UI_BACK_TO_TITLE,回標題,Title
-UI_NEXT,繼續,
-UI_PAUSED,暫停,Paused
-UI_RESUME,繼續,
-UI_THREAT_GUIDE,敵招圖解與試聽,
-UI_THREAT_CLUB,試聽揮棒,
-UI_THREAT_CLUB_STEP,兩聲木響，走出紅色扇形。,
-UI_THREAT_BOW,試聽拉弓,
-UI_THREAT_BOW_STEP,聽到拉弓聲，橫移走出箭線。,
-UI_THREAT_MUTED,音效已關閉,
-UI_SOUND_ON,音效・開,
-UI_SOUND_OFF,音效・關,
-UI_LEVEL_CLEAR,過關!,
-UI_LEVEL_FAILED,金毛睡著了…,
-UI_TIME,用時,
-UI_KILLS,擊倒,
-UI_TRICKS,學會的把戲,
-UI_LEVEL,等級,
-UI_LEVEL_UP,升級!選一個把戲,
-UI_WAVE,第 %d/%d 波,
-UI_BOSS,頭目來了!,
-UI_ULTIMATE,王者之劍,
-UI_QUIT_CONFIRM,要離開遊戲嗎?,
-UI_YES,是,
-UI_NO,否,
-UI_THE_END,第一章 完,
-UI_THANKS,感謝試玩!,
-UI_CAMP,營地,
-UI_CAMP_MINIGAME,拉扯王室卷軸,Royal Scroll
-UI_CAMP_COMPANION,同伴,
-UI_CAMP_CONTINUE,繼續冒險,
-UI_COMING_SOON,即將開放,
-UI_GRADE_0,再加油!,Keep trying!
-UI_GRADE_1,不錯!,Nice work!
-UI_GRADE_2,很棒!,Splendid!
-UI_GRADE_3,完美!,Perfect!
-CAMP_VIGOR,活力,
-CAMP_SATISFACTION,滿意度,
-CAMP_BONUS,下一關攻擊 +%d%%,
-CAMP_MINIGAME_DONE,今晚玩過了，明天再來!,
-CAMP_SANDBOX_TITLE,D 線測試,
-CAMP_SANDBOX_CAMP,進入營地,
-CAMP_SANDBOX_STRESS,壓力測試(40 隻敵人),
-MINIGAME_SCROLL_LENGTH,%d 公分,%d cm
-MINIGAME_TAP_TO_CONTINUE,點一下繼續,Tap to continue
-MINIGAME_REWARD_VIGOR,活力 +%d,Vigor +%d
-MINIGAME_REWARD_SATISFACTION,滿意度 +%d,Contentment +%d
-MINIGAME_REWARD_BONUS,下一關攻擊 +%d%%,Next stage ATK +%d%%
-CAMP_SANDBOX_NOTCH,模擬瀏海,
-CAMP_SANDBOX_CAMP2,第二次營地(有鬥牛犬),
-CAMP_BULLDOG_BARK,汪!,
-MINIGAME_GO,拉!,Pull!
-MINIGAME_PERFECT,完美!,Perfect!
-MINIGAME_GOOD,好!,Good!
-MINIGAME_PERFECT_COUNT,完美停住 ×%d(+%d 公分),Perfect ×%d (+%d cm)
-CAMP_MERLIN_01,老夫年輕時，一個咒語就能點亮整座城！,
-CAMP_MERLIN_02,咦，老夫的眼鏡呢？……原來戴在臉上。,
-CAMP_MERLIN_03,好騎士也要好好休息，多讓人摸摸頭吧。,
-CAMP_MERLIN_04,營火、星星和好朋友，就是最好的魔法。,
-CAMP_MERLIN_05,別看老夫這樣，老夫可是會飛的……大概。,
-CAMP_MERLIN_06,《王室守則》第一條：國王要早點睡覺。,
-MINIGAME_SCROLL_TITLE,王室守則,Royal Code
-MINIGAME_SCROLL_RULE,第%d條,Rule %d
-MINIGAME_MERLIN_ASK,讀完了嗎？,Read it all?
-UI_BOSS_ANGRY,黑騎士認真起來了!,
-UI_NEXT_CAMP,下一站:營地,
-UI_NONE,(沒有),
-UI_LICENSES,授權聲明,
-UI_CREDITS_TEAM,製作,
-UI_CREDITS_GAME,企劃與製作　《黃金騎士》團隊,
-UI_CREDITS_ART,繪本插畫使用 OpenAI GPT Image 製作。像素圖由程式繪製，音效與配樂由程式合成。,
-UI_CREDITS_ENGINE,遊戲引擎　Godot Engine,
-UI_CREDITS_FONT,字型使用 Noto Sans CJK TC、Noto Serif CJK TC 與俐方體 11 號（Cubic 11）。戰鬥數字使用本作的 Golden Knight Quill。,
-UI_CREDITS_THANKS,感謝每一位試玩的朋友!,
-UI_THIRD_PARTY,Godot 引擎與內含元件的授權,
-UI_VERSION,版本 %s,Version %s
-UI_LEVEL_SHORT,Lv,
-UI_COMBO,連擊,
-UI_LEVEL_POP,等級 %d!,
-UI_WAVE_FINAL,最後一波!,
-UI_NEW_BEST,新紀錄!,
-UI_BEST_STARS,最佳,
-UI_CHAPTER_PROGRESS,第一章 %d/%d,Ch.1 %d/%d
-UI_MUSIC_ON,音樂・開,
-UI_MUSIC_OFF,音樂・關,
-UI_HAPTICS_ON,震動・開,
-UI_HAPTICS_OFF,震動・關,
-UI_TRICK_NEW,新招,
-UI_TRICK_LEVEL,%d級,
-UI_TUTORIAL_MOVE,輕推慢走，推遠快跑,
-UI_TUTORIAL_ATTACK,放手!金毛會自動揮劍,
-UI_TUTORIAL_DONE,做得好!,
-UI_SLEEPING,呼嚕…呼嚕…,
-UI_TAP_ANYWHERE,點一下繼續,
-STAR_CLEAR,過關,Stage Clear
-STAR_TIME,%d 秒內過關,Clear within %ds
-STAR_DAMAGE,失去的活力不超過 %d,Take <= %d damage
-STAR_NO_DAMAGE,完全沒被打中,No damage taken
-COMPANION_BULLDOG_WOOF,汪!,
-UI_SKIP,略過,
-UI_DIFFICULTY,選擇難度,Difficulty
-UI_DIFFICULTY_NORMAL,一般,Normal
-UI_DIFFICULTY_HARD,困難,Hard
-UI_DIFFICULTY_NORMAL_DESC,剛剛好的冒險,A steady adventure
-UI_DIFFICULTY_HARD_DESC,敵人更硬、更痛、出手更快！,Faster and tougher foes
-UI_BACK,返回,Back
-UI_HARD_BADGE,困難,
-UI_MERLIN_TIP,梅林的小提示,
-UI_CHAPTER_CLEARED,第一章 完成！,Chapter 1 Cleared!
-UI_MIDBOSS,強敵出現！,
-UI_BOSS_ANGRY_NAMED,%s認真起來了！,
-ENEMY_SCARECROW_ARCHER,稻草人弓兵,
-ENEMY_ARMORED_HUSK,空盔甲兵,
-ENEMY_SCARECROW_CAPTAIN,稻草人隊長,
-COMPANION_BULLDOG_CLANG,鏘!,
-TRICK_POUNCE_NAME,撲擊,
-TRICK_POUNCE_DESC,停下時撲向近距離敵人再揮劍,
-TRICK_ROLL_NAME,打滾,
-TRICK_ROLL_DESC,開始移動時翻滾 0.3 秒無敵，冷卻 3 秒,
-TRICK_DIG_NAME,挖寶,
-TRICK_DIG_DESC,敵人更常掉零食，吃到零食回復 2 活力,
-TRICK_SNIFF_NAME,嗅嗅,
-TRICK_SNIFF_DESC,拾取範圍 +30%，暴擊率 +8%,
-TRICK_PLAY_DEAD_NAME,裝死,
-TRICK_PLAY_DEAD_DESC,每關一次：睡著前留下 1 活力並無敵 2 秒,
-TRICK_ZOOMIES_NAME,暴衝,
-TRICK_ZOOMIES_DESC,打倒敵人後 2 秒移動速度 +30%,
-TRICK_TORNADO_TAIL_NAME,旋風尾,
-TRICK_TORNADO_TAIL_DESC,轉圈＋搖尾巴：旋風一直繞著金毛轉,
-TRICK_LION_ROAR_NAME,獅王吼,
-TRICK_LION_ROAR_DESC,吠叫＋坐下：吼聲範圍加倍還會造成傷害,
-TRICK_HIGH_FIVE_NAME,擊掌連打,
-TRICK_HIGH_FIVE_DESC,握手＋尋回：每第 3 下攻擊放出飛向敵人的掌印,
-TRICK_METEOR_POUNCE_NAME,流星撲擊,
-TRICK_METEOR_POUNCE_DESC,撲擊＋暴衝：撲擊落地時震飛附近敵人,
-TRICK_EVOLVE,進化！,
-LEVEL_ENDLESS,無盡試煉,
-EVENT_MERLIN,梅林的祝福,
-EVENT_MORGANA,摩根娜的誘惑,
-EVENT_SWORD_GLOW_TITLE,石中劍的微光,
-EVENT_SWORD_GLOW_MERLIN,溫暖的光,
-EVENT_SWORD_GLOW_MERLIN_DESC,梅林把劍光變成暖暖的毯子：活力回滿,
-EVENT_SWORD_GLOW_MORGANA,狐狸的耳語,
-EVENT_SWORD_GLOW_MORGANA_DESC,攻擊 +30%，但活力上限 −20%,
-EVENT_WHEAT_CART_TITLE,翻倒的麥車,
-EVENT_WHEAT_CART_MERLIN,梅林的小筆記,
-EVENT_WHEAT_CART_MERLIN_DESC,「我記得有個好把戲……」下一個把戲升兩級,
-EVENT_WHEAT_CART_MORGANA,偷吃的麥餅,
-EVENT_WHEAT_CART_MORGANA_DESC,得到 25 個零食，但活力只剩一半,
-EVENT_SAUSAGE_TITLE,貝德維爾的香腸,
-EVENT_SAUSAGE_MERLIN,分享香腸,
-EVENT_SAUSAGE_MERLIN_DESC,和貝德維爾一起吃：馬上學一個新把戲,
-EVENT_SAUSAGE_MORGANA,紫色的香腸,
-EVENT_SAUSAGE_MORGANA_DESC,移動速度 +25%，但受到的傷害 +25%,
-EVENT_PURPLE_FEATHER_TITLE,紫色羽毛,
-EVENT_PURPLE_FEATHER_MERLIN,梅林的護身符,
-EVENT_PURPLE_FEATHER_MERLIN_DESC,受到的傷害 −15%，回復 30% 活力,
-EVENT_PURPLE_FEATHER_MORGANA,戴上羽毛,
-EVENT_PURPLE_FEATHER_MORGANA_DESC,攻擊 +45%，但活力上限 −25%,
-EVENT_CROW_WHISPER_TITLE,烏鴉的悄悄話,
-EVENT_CROW_WHISPER_MERLIN,梅林的指南針,
-EVENT_CROW_WHISPER_MERLIN_DESC,經驗 +25%，拾取範圍 +30%,
-EVENT_CROW_WHISPER_MORGANA,聽烏鴉說,
-EVENT_CROW_WHISPER_MORGANA_DESC,攻擊更快 15%，但活力上限 −20%,
-EVENT_BRIDGE_MIST_TITLE,橋上的霧,
-EVENT_BRIDGE_MIST_MERLIN,梅林的燈籠,
-EVENT_BRIDGE_MIST_MERLIN_DESC,回復 40% 活力，再得到 10 個零食,
-EVENT_BRIDGE_MIST_MORGANA,霧中的低語,
-EVENT_BRIDGE_MIST_MORGANA_DESC,攻擊 +40%，但受到的傷害 +30%,
-EVENT_STAR_SHOWER_TITLE,流星雨,
-EVENT_STAR_SHOWER_MERLIN,向流星許願,
-EVENT_STAR_SHOWER_MERLIN_DESC,梅林說流星會教把戲：學兩個新把戲,
-EVENT_STAR_SHOWER_MORGANA,撿起紫色流星,
-EVENT_STAR_SHOWER_MORGANA_DESC,得到 40 個零食，但活力上限 −15%,
-EVENT_MOON_POOL_TITLE,月光池,
-EVENT_MOON_POOL_MERLIN,泡泡腳,
-EVENT_MOON_POOL_MERLIN_DESC,活力回滿，再得到 10 個零食,
-EVENT_MOON_POOL_MORGANA,喝一口池水,
-EVENT_MOON_POOL_MORGANA_DESC,攻擊 +50%，但移動速度 −15%,
-EVENT_PIRATE_DECK_TITLE,海盜船的浪頭,
-EVENT_PIRATE_DECK_MERLIN,跟崔斯坦的拍子走,
-EVENT_PIRATE_DECK_MERLIN_DESC,下一個基本把戲可多升 1 級。,
-EVENT_PIRATE_DECK_MORGANA,跳上船頭搶救零食,
-EVENT_PIRATE_DECK_MORGANA_DESC,零食 +25，目前活力減半。,
-EVENT_CRATER_SUPPLIES_TITLE,火口的補給袋,
-EVENT_CRATER_SUPPLIES_MERLIN,跟高文踏過熱石,
-EVENT_CRATER_SUPPLIES_MERLIN_DESC,下一個基本把戲可多升 1 級。,
-EVENT_CRATER_SUPPLIES_MORGANA,搶救熱石上的補給,
-EVENT_CRATER_SUPPLIES_MORGANA_DESC,零食 +25，目前活力減半。,
-EVENT_WISP_LANTERN_TITLE,影營的鬼火燈,
-EVENT_WISP_LANTERN_MERLIN,借燈光尋找補給,
-EVENT_WISP_LANTERN_MERLIN_DESC,回復活力上限的 40%，零食 +10。,
-EVENT_WISP_LANTERN_MORGANA,讓鬼火附在武器上,
-EVENT_WISP_LANTERN_MORGANA_DESC,攻擊 +40%，受到的傷害 +30%。,
-ENDLESS_TITLE,無盡試煉,
-ENDLESS_WAVE,第 %d 波,
-ENDLESS_BEST,最佳：第 %d 波,
-ENDLESS_NEW_BEST,新紀錄！,
-ENDLESS_SNACKS,得到零食 %d 個,
-ENDLESS_OVER,試煉結束,
-MINIGAME_REWARD_SNACKS,零食 +%d,Treats +%d
-CAMP_TRAINING,訓練,
-TRAINING_TITLE,訓練手記,
-TRAINING_WALLET,零食,
-TRAINING_SHORT,還差 %d,
-TRAINING_COST,零食 %d,
-TRAINING_SAVE_FAILED,未能存檔，零食已保留,
-TRAINING_PURCHASED,%s升至 %d 級 · 零食 −%d,
-TRAINING_HINT,用零食訓練，效果永久保留,
-TRAINING_CLOSE,返回,
-TRAINING_MAX,滿級,
-TRAINING_LEVEL_UP,Lv.%d！,
-TRAINING_VITALITY_NAME,活力,
-TRAINING_VITALITY_DESC,活力上限 %s,
-TRAINING_STRENGTH_NAME,力量,
-TRAINING_STRENGTH_DESC,攻擊力 %s,
-TRAINING_AGILITY_NAME,敏捷,
-TRAINING_AGILITY_DESC,移動速度 %s,
-TRAINING_LOYALTY_NAME,忠誠,
-TRAINING_LOYALTY_DESC,忠誠累積 %s,
-TRAINING_LUCK_NAME,幸運,
-TRAINING_LUCK_DESC,寶箱零食 %s,
-CAMP_SANDBOX_TRAINING,訓練(送 50 個零食),
-UI_TRICK_EVOLVE,進化！,
-UI_EVOLVED,把戲進化！,
-UI_EVENT_TITLE,命運的岔路,
-UI_EVENT_HINT,選一張卡片，想清楚喔！,
-UI_EVENT_MERLIN,梅林的祝福,
-UI_EVENT_MORGANA,摩根娜的誘惑,
-UI_ENDLESS,無盡試煉,Endless
-UI_TRAINING,訓練,Training
-UI_ENDLESS_WAVE,第 %d 波,
-UI_ENDLESS_BEST,最佳 %d,
-UI_ENDLESS_NEW_BEST,新紀錄！第 %d 波,
-UI_REVIVE,用 %d 個零食復活,Revive (%d Snacks)
-UI_REVIVE_HINT,金毛吃了零食就會醒來！,A tasty snack wakes Goldie right up!
-CHAPTER_2,第二章 圓桌騎士,Ch.2 Knights of the Round
-CHAPTER_3,第三章 湖中仙女,Ch.3 Lady of the Lake
-LEVEL_2_1,2-1 城下町,
-LEVEL_2_2,2-2 城堡中庭,
-LEVEL_2_3,2-3 王家書庫,
-LEVEL_2_4,2-4 城牆之上,
-LEVEL_2_5,2-5 魔法花園,
-LEVEL_2_6,2-6 綠色禮拜堂,
-LEVEL_3_1,3-1 迷霧湖畔,
-LEVEL_3_2,3-2 妖精森林,
-LEVEL_3_3,3-3 月光石陣,
-LEVEL_3_4,3-4 水晶洞窟,
-LEVEL_3_5,3-5 摩根娜之塔,
-LEVEL_3_6,3-6 塔頂,
-ENEMY_GARGOYLE,石像鬼,
-ENEMY_GARGOYLE_ELITE,石像鬼統領,
-ENEMY_SPELLBOOK,魔法書,
-ENEMY_FOXFIRE,狐火,
-ENEMY_SHADOW_WOLF,影狼,
-ENEMY_PHANTOM_KNIGHT,幻影黑騎士,
-ENEMY_GREEN_KNIGHT,綠騎士,
-ENEMY_MORGANA,摩根娜,
-COMPANION_LANCELOT,蘭斯洛特,
-CHAPTER_SHORT_1,第一章,Ch.1
-CHAPTER_SHORT_2,第二章,Ch.2
-CHAPTER_SHORT_3,第三章,Ch.3
-UI_CHAPTER_PROGRESS_ANY,%s %d/%d,%s %d/%d
-UI_CHAPTER_CLEARED_ANY,%s 完成！,%s Cleared!
-UI_CHAPTER_UNLOCKED,%s 已經開啟！,%s Unlocked!
-CAMP_LANCELOT_01,我從不睡午覺，所以今晚的守夜交給我。,
-CAMP_LANCELOT_02,貝德維爾的香腸？我只是幫他試吃而已。,
-CAMP_LANCELOT_03,尾巴捲起來是因為驕傲，才不是開心！,
-CAMP_LANCELOT_04,別碰我的羽飾！……好吧，只能摸一下。,
-CAMP_LADY_01,湖水記得很多往事，也會記得你的笑聲。,
-CAMP_LADY_02,小水珠喜歡你呢，牠們在你頭上跳舞。,
-CAMP_LADY_03,梅林小時候在這裡玩水，還跌進湖裡呢。,
-CAMP_LADY_04,薩摩耶的毛不怕水……只是很難吹乾。,
-UI_CAMP_MINIGAME_WAKE,叫醒打瞌睡的騎士,Wake the Knights
-MINIGAME_WAKE_GO,起床！,Wake up!
-MINIGAME_WAKE_HINT,光圈貼近騎士時敲鈴。,Ring as the halo meets the knight.
-MINIGAME_WAKE_SCORE,%d 分,%d pts
-MINIGAME_WAKE_RESULT,完美 ×%d，最高連擊 ×%d,Perfect ×%d · Best streak ×%d
-MINIGAME_WAKE_COMBO,連擊 ×%d,Streak ×%d
-MINIGAME_WAKE_SNORE,呼嚕……,Zzz…
-MINIGAME_WAKE_CHEER,汪！,Woof!
-CAMP_SANDBOX_C2,第二章營地(蘭斯洛特),
-CAMP_SANDBOX_C3,第三章營地(湖中仙女),
-CAMP_SANDBOX_BOSS,頭目壓力測試,
-ENEMY_STONE_CLANG,鏘!,
-ENEMY_MORGANA_CLONE,摩根娜的鏡像,
-COMPANION_LANCELOT_SHOUT,看槍!,
-UI_CHAPTER_SHORT_1,第一章,Ch.1
-UI_CHAPTER_SHORT_2,第二章,Ch.2
-UI_CHAPTER_SHORT_3,第三章,Ch.3
-UI_CHAPTER_PROGRESS_N,%s %d/%d,%s %d/%d
-UI_CHAPTER_END,%s 完,%s Complete
-UI_GAME_END,全劇終,
-UI_CHAPTER_CLEARED_N,%s 完成！,%s Cleared!
-UI_ALL_CHAPTERS_CLEARED,全部章節完成！,All chapters cleared!
-UI_EVENT_LADY,湖中仙女的祝福,
-CHAPTER_4,第四章 沉沒之國,Ch.4 The Sunken Realm
-CHAPTER_5,第五章 紅龍與白龍,Ch.5 Red & White Dragons
-CHAPTER_6,第六章 卡姆蘭之戰,Ch.6 Battle of Camlann
-UI_CHAPTER_SHORT_4,第四章,Ch.4
-UI_CHAPTER_SHORT_5,第五章,Ch.5
-UI_CHAPTER_SHORT_6,第六章,Ch.6
-LEVEL_4_1,4-1 金色沙灘,
-LEVEL_4_2,4-2 海邊懸崖,
-LEVEL_4_3,4-3 海盜船,
-LEVEL_4_4,4-4 海底珊瑚礁,
-LEVEL_4_5,4-5 沉沒之城,
-LEVEL_4_6,4-6 海底宮殿,
-LEVEL_5_1,5-1 雪原,
-LEVEL_5_2,5-2 冰之洞窟,
-LEVEL_5_3,5-3 溫泉谷,
-LEVEL_5_4,5-4 雪崩山道,
-LEVEL_5_5,5-5 火山口,
-LEVEL_5_6,5-6 雙龍之巢,
-LEVEL_6_1,6-1 卡姆蘭平原,
-LEVEL_6_2,6-2 影之營地,
-LEVEL_6_3,6-3 被佔領的城下町,
-LEVEL_6_4,6-4 王座大廳,
-LEVEL_6_5,6-5 阿瓦隆之門,
-LEVEL_6_6,6-6 阿瓦隆之丘,
-ENEMY_CRAB,螃蟹海盜,
-ENEMY_CRAB_ELITE,寄居蟹將軍,
-ENEMY_JELLYFISH,電電水母,
-ENEMY_KRAKEN,章魚王,
-ENEMY_SNOWMAN,雪人兵,
-ENEMY_SNOWMAN_ELITE,雪人隊長,
-ENEMY_SALAMANDER,火蜥蜴,
-ENEMY_RED_DRAGON,紅龍,
-ENEMY_WHITE_DRAGON,白龍,
-ENEMY_SHADOW_KNIGHT,影子騎士,
-ENEMY_LANTERN_WISP,提燈鬼火,
-ENEMY_MORDRED,莫德雷德,
-ENEMY_MORDRED_DUEL,莫德雷德,
-COMPANION_TRISTAN,崔斯坦,
-COMPANION_GAWAIN,高文,
-CHAPTER_SHORT_4,第四章,Ch.4
-CHAPTER_SHORT_5,第五章,Ch.5
-CHAPTER_SHORT_6,第六章,Ch.6
-CAMP_TRISTAN_01,我為今晚寫了一首歌，叫《香腸之歌》！,
-CAMP_TRISTAN_02,腿短才好！彈豎琴時，琴剛好在我的高度。,
-CAMP_TRISTAN_03,大耳朵聽得好清楚喔，連星星眨眼都聽見。,
-CAMP_TRISTAN_04,一起來唱：汪汪嗚汪！……咦，大家呢？,
-CAMP_GAWAIN_01,白天的我力氣最大喔！晚上嘛……先睡一下。,
-CAMP_GAWAIN_02,我脖子上的小木桶？是熱可可，要喝嗎？,
-CAMP_GAWAIN_03,有沒有誰迷路了呢？救援騎士來救你！,
-CAMP_GAWAIN_04,我的大鐵鎚很重很重，抱抱卻很溫柔喔。,
-UI_CAMP_MINIGAME_FISH,接住跳跳魚,Leaping Fish
-MINIGAME_FISH_GO,接住！,Catch!
-MINIGAME_FISH_HINT,拖曳狗碗對準落點，避開舊靴。,Follow the shadow. Dodge boots!
-MINIGAME_FISH_SCORE,%d 分,%d pts
-MINIGAME_FISH_COMBO,連續 ×%d,Streak ×%d
-MINIGAME_FISH_RESULT,接住 %d 條，金魚 ×%d,Caught %d · Gold ×%d
-MINIGAME_FISH_BOOT,呸！,Bleh!
-MINIGAME_FISH_MISS,噗通！,Splash!
-MINIGAME_FISH_CHEER,汪！,Woof!
-CAMP_SANDBOX_ROW_CAMP1,各章的第一次營地,
-CAMP_SANDBOX_ROW_CAMP2,各章的第二次營地,
-ENEMY_TWIN_DRAGONS,紅龍與白龍,
-ENEMY_ECHO_BLACK_KNIGHT,黑騎士的幻影,
-ENEMY_ECHO_GREEN_KNIGHT,綠騎士的幻影,
-COMPANION_TRISTAN_SHOUT,啦啦啦！,
-COMPANION_GAWAIN_SHOUT,嘿呀！,
-COMPANION_SHIELD_CALL,交給我們！,
-BOSS_DRAGON_SULK,哼！,
-BOSS_MORDRED_SHIELD,劍鞘的守護！,
-BOSS_MORDRED_FLEE,哼！下次再分勝負！,
-UI_TUTORIAL_MOVE_PC,WASD／方向鍵移動,
-UI_TUTORIAL_ATTACK_PC,放開移動鍵！自動揮劍,
+keys,zh_TW,en,ja
+GAME_TITLE,黃金騎士,The Golden Knight,ゴールデンナイト
+UI_GAME_TITLE_EN,The Golden Knight,The Golden Knight,The Golden Knight
+CHAPTER_1,第一章 石中劍,Ch.1 Sword in the Stone,第1章 岩の剣
+LEVEL_1_1,1-1 石中劍之丘,1-1 Hill of Excalibur,1-1 岩の剣の丘
+LEVEL_1_2,1-2 麥田小徑,1-2 Wheatfield Path,1-2 麦畑の小道
+LEVEL_1_3,1-3 老朋友,1-3 Old Friend,1-3 昔なじみ
+LEVEL_1_4,1-4 稻草人包圍網,1-4 Scarecrow Ring,1-4 かかしの包囲網
+LEVEL_1_5,1-5 烏鴉之林,1-5 Crow Woods,1-5 カラスの森
+LEVEL_1_6,1-6 黑騎士之橋,1-6 Black Knight's Bridge,1-6 黒騎士の橋
+ENEMY_SCARECROW,稻草人兵,Scarecrow,かかし兵
+ENEMY_SCARECROW_ELITE,精英稻草人兵,Elite Scarecrow,精鋭かかし兵
+ENEMY_CROW,烏鴉斥候,Crow Scout,カラス斥候
+ENEMY_BLACK_KNIGHT,黑騎士,Black Knight,黒騎士
+COMPANION_BULLDOG,貝德維爾的鬥牛犬,Bedivere's Bulldog,ベディヴィアのブルドッグ
+TRICK_SIT_NAME,坐下,Sit,おすわり
+TRICK_SIT_DESC,受到的傷害 −20%,Damage taken −20%,受けるダメージ −20%
+TRICK_WAG_NAME,搖尾巴,Tail Wag,しっぽ振り
+TRICK_WAG_DESC,移動速度 +15%,Move speed +15%,移動速度 +15%
+TRICK_FETCH_NAME,尋回,Fetch,とってこい
+TRICK_FETCH_DESC,拾取範圍 +50%、經驗 +20%,"Pickup range +50%, EXP +20%",回収範囲 +50%、経験値 +20%
+TRICK_SHAKE_NAME,握手,Paw Shake,おて
+TRICK_SHAKE_DESC,每第 4 次命中造成雙倍傷害,Every 4th hit deals double damage,4回命中ごとにダメージ2倍
+UI_SHAKE_FIRST,每 %d 次命中,Every %d hits,%d回命中ごと
+UI_SHAKE_RANK,每 %d → %d 次命中,Every %d → %d hits,%d → %d回命中ごと
+UI_SHAKE_DAMAGE,該擊傷害 ×%s,Hit damage ×%s,その一撃のダメージ ×%s
+TRICK_SPIN_NAME,轉圈,Spin Slash,くるりん斬り
+TRICK_SPIN_DESC,每 6 秒迴旋斬一次,Whirlwind slash every 6s,6秒ごとに回転斬り
+TRICK_BARK_NAME,吠叫,Bark,ワン吠え
+TRICK_BARK_DESC,每 8 秒震懾附近敵人,Stuns nearby foes every 8s,8秒ごとに周囲の敵をひるませる
+UI_NEW_GAME,開始冒險,Start Adventure,冒険をはじめる
+UI_CONTINUE,繼續冒險,Continue,つづきから
+UI_CREDITS,製作名單,Credits,クレジット
+UI_CLOSE,關閉,Close,閉じる
+UI_RETRY,再試一次,Try Again,もう一度
+UI_BACK_TO_TITLE,回標題,Title,タイトルへ
+UI_NEXT,繼續,Continue,つづく
+UI_PAUSED,暫停,Paused,一時停止
+UI_RESUME,繼續,Resume,再開
+UI_THREAT_GUIDE,敵招圖解與試聽,Enemy Cues & Audio,敵の合図と試聴
+UI_THREAT_CLUB,試聽揮棒,Hear Club Swing,こん棒の音を聴く
+UI_THREAT_CLUB_STEP,兩聲木響，走出紅色扇形。,Two wooden knocks—step out of the red arc.,木の音が2回鳴ったら、赤い扇形の外へ避けよう。
+UI_THREAT_BOW,試聽拉弓,Hear Bowstring,弓の音を聴く
+UI_THREAT_BOW_STEP,聽到拉弓聲，橫移走出箭線。,Hear the bowstring draw—sidestep the arrow line.,弓を引く音がしたら、横へ動いて矢筋を外そう。
+UI_THREAT_MUTED,音效已關閉,Sound is muted,効果音がオフです
+UI_SOUND_ON,音效・開,SFX · On,効果音・オン
+UI_SOUND_OFF,音效・關,SFX · Off,効果音・オフ
+UI_LEVEL_CLEAR,過關!,Stage Clear!,ステージクリア！
+UI_LEVEL_FAILED,金毛睡著了…,Goldie Fell Asleep…,ゴールデンは眠ってしまった…
+UI_TIME,用時,Time,タイム
+UI_KILLS,擊倒,Defeated,たおした数
+UI_TRICKS,學會的把戲,Tricks Learned,覚えたワザ
+UI_LEVEL,等級,Level,レベル
+UI_LEVEL_UP,升級!選一個把戲,Level Up! Pick a Trick,レベルアップ！ワザを選ぼう
+UI_WAVE,第 %d/%d 波,Wave %d/%d,第 %d/%d 波
+UI_BOSS,頭目來了!,Boss Incoming!,ボス出現！
+UI_ULTIMATE,王者之劍,Excalibur,エクスカリバー
+UI_QUIT_CONFIRM,要離開遊戲嗎?,Leave the game?,ゲームを終了しますか？
+UI_YES,是,Yes,はい
+UI_NO,否,No,いいえ
+UI_THE_END,第一章 完,Ch.1 Complete,第1章 完
+UI_THANKS,感謝試玩!,Thanks for playing!,遊んでくれてありがとう！
+UI_CAMP,營地,Camp,キャンプ
+UI_CAMP_MINIGAME,拉扯王室卷軸,Royal Scroll,王室ルール巻物引き
+UI_CAMP_COMPANION,同伴,Allies,仲間
+UI_CAMP_CONTINUE,繼續冒險,Continue Quest,冒険へ戻る
+UI_COMING_SOON,即將開放,Coming Soon,準備中
+UI_GRADE_0,再加油!,Keep trying!,もうひと息！
+UI_GRADE_1,不錯!,Nice work!,いいね！
+UI_GRADE_2,很棒!,Splendid!,すごい！
+UI_GRADE_3,完美!,Perfect!,パーフェクト！
+CAMP_VIGOR,活力,Vigor,元気
+CAMP_SATISFACTION,滿意度,Mood,ごきげん
+CAMP_BONUS,下一關攻擊 +%d%%,Next Stage ATK +%d%%,次のステージ攻撃 +%d%%
+CAMP_MINIGAME_DONE,今晚玩過了，明天再來!,Played tonight—try again next camp!,今夜はもう遊んだよ、また明日！
+CAMP_SANDBOX_TITLE,D 線測試,Line D Sandbox,Dライン検証
+CAMP_SANDBOX_CAMP,進入營地,Enter Camp,キャンプに入る
+CAMP_SANDBOX_STRESS,壓力測試(40 隻敵人),Stress Test (40 Foes),負荷テスト（敵40体）
+MINIGAME_SCROLL_LENGTH,%d 公分,%d cm,%d cm
+MINIGAME_TAP_TO_CONTINUE,點一下繼續,Tap to continue,タップでつづく
+MINIGAME_REWARD_VIGOR,活力 +%d,Vigor +%d,元気 +%d
+MINIGAME_REWARD_SATISFACTION,滿意度 +%d,Contentment +%d,ごきげん +%d
+MINIGAME_REWARD_BONUS,下一關攻擊 +%d%%,Next stage ATK +%d%%,次のステージ攻撃 +%d%%
+CAMP_SANDBOX_NOTCH,模擬瀏海,Simulate Notch,ノッチ模擬
+CAMP_SANDBOX_CAMP2,第二次營地(有鬥牛犬),Camp 2 (w/ Bedivere),2回目のキャンプ（ベディヴィア）
+CAMP_BULLDOG_BARK,汪!,Woof!,ワン！
+MINIGAME_GO,拉!,Pull!,引け！
+MINIGAME_PERFECT,完美!,Perfect!,パーフェクト！
+MINIGAME_GOOD,好!,Good!,グッド！
+MINIGAME_PERFECT_COUNT,完美停住 ×%d(+%d 公分),Perfect ×%d (+%d cm),完璧ストップ ×%d（+%d cm）
+CAMP_MERLIN_01,老夫年輕時，一個咒語就能點亮整座城！,"In my youth, a single spell could light the whole castle!",わしが若い頃は、呪文ひとつで城中を照らせたものじゃ！
+CAMP_MERLIN_02,咦，老夫的眼鏡呢？……原來戴在臉上。,"Eh, where are my glasses? …Oh, right on my nose.",おや、眼鏡はどこじゃ？……なんだ、顔にかけておったわ。
+CAMP_MERLIN_03,好騎士也要好好休息，多讓人摸摸頭吧。,Even brave knights need rest—enjoy plenty of head pats.,立派な騎士も休むのが仕事じゃ。頭をなでてもらうがよい。
+CAMP_MERLIN_04,營火、星星和好朋友，就是最好的魔法。,"Campfires, starlight, and dear friends are the finest magic.",焚き火と星とよい仲間、それが一番の魔法じゃよ。
+CAMP_MERLIN_05,別看老夫這樣，老夫可是會飛的……大概。,Don't underestimate me—I can still fly… probably.,こう見えても、わしは空を飛べるのじゃ……たぶん。
+CAMP_MERLIN_06,《王室守則》第一條：國王要早點睡覺。,Royal Code Rule 1: A king must go to bed early.,『王室ルール』第一条：王は早寝すべし。
+MINIGAME_SCROLL_TITLE,王室守則,Royal Code,王室ルール
+MINIGAME_SCROLL_RULE,第%d條,Rule %d,第%d条
+MINIGAME_MERLIN_ASK,讀完了嗎？,Read it all?,読み終わったかの？
+UI_BOSS_ANGRY,黑騎士認真起來了!,The Black Knight gets serious!,黒騎士が本気になった！
+UI_NEXT_CAMP,下一站:營地,Next Stop: Camp,次の目的地：キャンプ
+UI_NONE,(沒有),(None),（なし）
+UI_LICENSES,授權聲明,Licenses,ライセンス
+UI_CREDITS_TEAM,製作,Credits,制作
+UI_CREDITS_GAME,企劃與製作　《黃金騎士》團隊,Design & Dev　The Golden Knight Team,企画・制作　『ゴールデンナイト』チーム
+UI_CREDITS_ART,繪本插畫使用 OpenAI GPT Image 製作。像素圖由程式繪製，音效與配樂由程式合成。,"Storybook art created with OpenAI GPT Image. Pixel sprites, SFX, and music crafted procedurally.",絵本イラストは OpenAI GPT Image にて制作。ドット絵・効果音・BGMはプログラム合成。
+UI_CREDITS_ENGINE,遊戲引擎　Godot Engine,Engine　Godot Engine,ゲームエンジン　Godot Engine
+UI_CREDITS_FONT,字型使用 Noto Sans CJK TC、Noto Serif CJK TC 與俐方體 11 號（Cubic 11）。戰鬥數字使用本作的 Golden Knight Quill。,"Fonts: Noto Sans CJK, Noto Serif CJK, Cubic 11. Combat numerals: Golden Knight Quill.",フォント：Noto Sans CJK、Noto Serif CJK、Cubic 11。戦闘数字は本作オリジナル。
+UI_CREDITS_THANKS,感謝每一位試玩的朋友!,Thank you to every adventurer!,遊んでくれたすべての皆さまへ感謝を！
+UI_THIRD_PARTY,Godot 引擎與內含元件的授權,Godot Engine & Third-Party Licenses,Godot エンジンと第三者ライセンス
+UI_VERSION,版本 %s,Version %s,バージョン %s
+UI_LEVEL_SHORT,Lv,Lv,Lv
+UI_COMBO,連擊,Combo,コンボ
+UI_LEVEL_POP,等級 %d!,Level %d!,レベル %d！
+UI_WAVE_FINAL,最後一波!,Final Wave!,最終波！
+UI_NEW_BEST,新紀錄!,New Best!,新記録！
+UI_BEST_STARS,最佳,Best,ベスト
+UI_CHAPTER_PROGRESS,第一章 %d/%d,Ch.1 %d/%d,第1章 %d/%d
+UI_MUSIC_ON,音樂・開,Music · On,BGM・オン
+UI_MUSIC_OFF,音樂・關,Music · Off,BGM・オフ
+UI_HAPTICS_ON,震動・開,Haptics · On,振動・オン
+UI_HAPTICS_OFF,震動・關,Haptics · Off,振動・オフ
+UI_TRICK_NEW,新招,NEW,新ワザ
+UI_TRICK_LEVEL,%d級,Lv.%d,Lv.%d
+UI_TUTORIAL_MOVE,輕推慢走，推遠快跑,"Drag gently to walk, further to run",軽く引いて歩き、大きく引いて走る
+UI_TUTORIAL_ATTACK,放手!金毛會自動揮劍,Release! Goldie swings automatically,指を離すと自動で剣を振るよ！
+UI_TUTORIAL_DONE,做得好!,Well done!,よくできました！
+UI_SLEEPING,呼嚕…呼嚕…,Zzz… Zzz…,すやすや…
+UI_TAP_ANYWHERE,點一下繼續,Tap to Continue,タップでつづく
+STAR_CLEAR,過關,Stage Clear,ステージクリア
+STAR_TIME,%d 秒內過關,Clear within %ds,%d秒以内にクリア
+STAR_DAMAGE,失去的活力不超過 %d,Take <= %d damage,失った元気 %d以下
+STAR_NO_DAMAGE,完全沒被打中,No damage taken,ノーダメージでクリア
+COMPANION_BULLDOG_WOOF,汪!,Woof!,ワン！
+UI_SKIP,略過,Skip,スキップ
+UI_DIFFICULTY,選擇難度,Difficulty,難易度を選ぶ
+UI_DIFFICULTY_NORMAL,一般,Normal,ふつう
+UI_DIFFICULTY_HARD,困難,Hard,むずかしい
+UI_DIFFICULTY_NORMAL_DESC,剛剛好的冒險,A steady adventure,ちょうどよい冒険
+UI_DIFFICULTY_HARD_DESC,敵人更硬、更痛、出手更快！,Faster and tougher foes,敵がより強く、素早く、手ごわい！
+UI_BACK,返回,Back,戻る
+UI_HARD_BADGE,困難,Hard,むずかしい
+UI_MERLIN_TIP,梅林的小提示,Merlin's Tip,マーリンの助言
+UI_CHAPTER_CLEARED,第一章 完成！,Chapter 1 Cleared!,第1章 クリア！
+UI_MIDBOSS,強敵出現！,Strong Foe Ahead!,強敵出現！
+UI_BOSS_ANGRY_NAMED,%s認真起來了！,%s gets serious!,%sが本気になった！
+ENEMY_SCARECROW_ARCHER,稻草人弓兵,Scarecrow Archer,かかし弓兵
+ENEMY_ARMORED_HUSK,空盔甲兵,Hollow Armor,空っぽの鎧兵
+ENEMY_SCARECROW_CAPTAIN,稻草人隊長,Scarecrow Captain,かかし隊長
+COMPANION_BULLDOG_CLANG,鏘!,Clang!,ガキン！
+TRICK_POUNCE_NAME,撲擊,Pounce,とびかかり
+TRICK_POUNCE_DESC,停下時撲向近距離敵人再揮劍,Leap to a nearby foe on stop before swinging,止まると近くの敵へ飛びかかって斬る
+TRICK_ROLL_NAME,打滾,Tumble Roll,ごろりん回避
+TRICK_ROLL_DESC,開始移動時翻滾 0.3 秒無敵，冷卻 3 秒,0.3s invincible roll when moving (3s CD),動き出し0.3秒無敵ロール（待機3秒）
+TRICK_DIG_NAME,挖寶,Treasure Dig,ほりほり
+TRICK_DIG_DESC,敵人更常掉零食，吃到零食回復 2 活力,More snack drops; snacks restore +2 Vigor,おやつ出現率アップ、拾うと元気+2
+TRICK_SNIFF_NAME,嗅嗅,Keen Sniff,くんくん
+TRICK_SNIFF_DESC,拾取範圍 +30%，暴擊率 +8%,"Pickup range +30%, Crit chance +8%",回収範囲 +30%、会心率 +8%
+TRICK_PLAY_DEAD_NAME,裝死,Play Dead,ねたふり
+TRICK_PLAY_DEAD_DESC,每關一次：睡著前留下 1 活力並無敵 2 秒,Once per stage: survive at 1 Vigor w/ 2s shield,各ステージ1回：元気1で耐え2秒無敵
+TRICK_ZOOMIES_NAME,暴衝,Zoomies,爆走ダッシュ
+TRICK_ZOOMIES_DESC,打倒敵人後 2 秒移動速度 +30%,+30% Move Speed for 2s after a KO,敵を倒すと2秒間、移動速度 +30%
+TRICK_TORNADO_TAIL_NAME,旋風尾,Tornado Tail,トルネードテイル
+TRICK_TORNADO_TAIL_DESC,轉圈＋搖尾巴：旋風一直繞著金毛轉,Spin + Wag: A whirlwind orbits Goldie nonstop,くるりん＋しっぽ：竜巻が常に周囲を回る
+TRICK_LION_ROAR_NAME,獅王吼,Lion's Roar,ライオンロア
+TRICK_LION_ROAR_DESC,吠叫＋坐下：吼聲範圍加倍還會造成傷害,Bark + Sit: Double roar radius & deals damage,ワン吠え＋おすわり：範囲2倍＆ダメージ追加
+TRICK_HIGH_FIVE_NAME,擊掌連打,High-Five Flurry,ハイタッチ連打
+TRICK_HIGH_FIVE_DESC,握手＋尋回：每第 3 下攻擊放出飛向敵人的掌印,Shake + Fetch: Every 3rd hit fires a homing paw,おて＋とってこい：3回ごとに誘導肉球弾
+TRICK_METEOR_POUNCE_NAME,流星撲擊,Meteor Pounce,メテオダイブ
+TRICK_METEOR_POUNCE_DESC,撲擊＋暴衝：撲擊落地時震飛附近敵人,Pounce + Zoomies: Landing blasts foes away,とびかかり＋爆走：着地衝撃で周囲を吹き飛ばす
+TRICK_EVOLVE,進化！,Evolved!,進化！
+LEVEL_ENDLESS,無盡試煉,Endless Trial,エンドレス試練
+EVENT_MERLIN,梅林的祝福,Merlin's Blessing,マーリンの祝福
+EVENT_MORGANA,摩根娜的誘惑,Morgana's Bargain,モルガナの誘惑
+EVENT_SWORD_GLOW_TITLE,石中劍的微光,Glow of Excalibur,岩の剣のかがやき
+EVENT_SWORD_GLOW_MERLIN,溫暖的光,Warm Light,あたたかな光
+EVENT_SWORD_GLOW_MERLIN_DESC,梅林把劍光變成暖暖的毯子：活力回滿,Merlin turns swordlight into a cozy blanket: Full Vigor,マーリンが剣の光を毛布に：元気全回復
+EVENT_SWORD_GLOW_MORGANA,狐狸的耳語,Fox's Whisper,きつねのささやき
+EVENT_SWORD_GLOW_MORGANA_DESC,攻擊 +30%，但活力上限 −20%,"ATK +30%, Max Vigor −20%",攻撃 +30%、最大元気 −20%
+EVENT_WHEAT_CART_TITLE,翻倒的麥車,Overturned Wheat Cart,横転した麦荷車
+EVENT_WHEAT_CART_MERLIN,梅林的小筆記,Merlin's Notes,マーリンのメモ
+EVENT_WHEAT_CART_MERLIN_DESC,「我記得有個好把戲……」下一個把戲升兩級,"""I remember a neat trick…"" Next trick +2 levels",「よいワザを思い出したぞ」次のワザが+2レベル
+EVENT_WHEAT_CART_MORGANA,偷吃的麥餅,Stolen Biscuits,こっそり麦ビスケット
+EVENT_WHEAT_CART_MORGANA_DESC,得到 25 個零食，但活力只剩一半,"Gain 25 Snacks, Vigor halved",おやつ+25、ただし現在の元気が半分に
+EVENT_SAUSAGE_TITLE,貝德維爾的香腸,Bedivere's Sausages,ベディヴィアのソーセージ
+EVENT_SAUSAGE_MERLIN,分享香腸,Share a Bite,わけっこする
+EVENT_SAUSAGE_MERLIN_DESC,和貝德維爾一起吃：馬上學一個新把戲,Eat with Bedivere: Learn 1 new trick now,ベディヴィアと一緒に食べる：新ワザを1つ習得
+EVENT_SAUSAGE_MORGANA,紫色的香腸,Purple Sausage,紫色のソーセージ
+EVENT_SAUSAGE_MORGANA_DESC,移動速度 +25%，但受到的傷害 +25%,"Move Speed +25%, Damage taken +25%",移動速度 +25%、受けるダメージ +25%
+EVENT_PURPLE_FEATHER_TITLE,紫色羽毛,Violet Feather,紫の羽根
+EVENT_PURPLE_FEATHER_MERLIN,梅林的護身符,Merlin's Charm,マーリンのお守り
+EVENT_PURPLE_FEATHER_MERLIN_DESC,受到的傷害 −15%，回復 30% 活力,"Damage taken −15%, Restore 30% Vigor",受けるダメージ −15%、元気30%回復
+EVENT_PURPLE_FEATHER_MORGANA,戴上羽毛,Wear the Feather,羽根を飾る
+EVENT_PURPLE_FEATHER_MORGANA_DESC,攻擊 +45%，但活力上限 −25%,"ATK +45%, Max Vigor −25%",攻撃 +45%、最大元気 −25%
+EVENT_CROW_WHISPER_TITLE,烏鴉的悄悄話,Crow's Secret,カラスのないしょ話
+EVENT_CROW_WHISPER_MERLIN,梅林的指南針,Merlin's Compass,マーリンの羅針盤
+EVENT_CROW_WHISPER_MERLIN_DESC,經驗 +25%，拾取範圍 +30%,"EXP +25%, Pickup range +30%",経験値 +25%、回収範囲 +30%
+EVENT_CROW_WHISPER_MORGANA,聽烏鴉說,Listen to the Crow,カラスの話を聞く
+EVENT_CROW_WHISPER_MORGANA_DESC,攻擊更快 15%，但活力上限 −20%,"Attack speed +15%, Max Vigor −20%",攻撃速度 +15%、最大元気 −20%
+EVENT_BRIDGE_MIST_TITLE,橋上的霧,Mist on the Bridge,橋の上の霧
+EVENT_BRIDGE_MIST_MERLIN,梅林的燈籠,Merlin's Lantern,マーリンのランタン
+EVENT_BRIDGE_MIST_MERLIN_DESC,回復 40% 活力，再得到 10 個零食,Restore 40% Vigor & gain 10 Snacks,元気40%回復＆おやつ+10
+EVENT_BRIDGE_MIST_MORGANA,霧中的低語,Mist Whispers,霧のささやき
+EVENT_BRIDGE_MIST_MORGANA_DESC,攻擊 +40%，但受到的傷害 +30%,"ATK +40%, Damage taken +30%",攻撃 +40%、受けるダメージ +30%
+EVENT_STAR_SHOWER_TITLE,流星雨,Meteor Shower,流れ星
+EVENT_STAR_SHOWER_MERLIN,向流星許願,Wish on a Star,星に願う
+EVENT_STAR_SHOWER_MERLIN_DESC,梅林說流星會教把戲：學兩個新把戲,Starlight teaches you 2 new tricks!,星の教え：新しいワザを2つ習得
+EVENT_STAR_SHOWER_MORGANA,撿起紫色流星,Violet Meteor,紫の流星を拾う
+EVENT_STAR_SHOWER_MORGANA_DESC,得到 40 個零食，但活力上限 −15%,"Gain 40 Snacks, Max Vigor −15%",おやつ+40、最大元気 −15%
+EVENT_MOON_POOL_TITLE,月光池,Moonlit Pool,月光の泉
+EVENT_MOON_POOL_MERLIN,泡泡腳,Dip Your Paws,足湯につかる
+EVENT_MOON_POOL_MERLIN_DESC,活力回滿，再得到 10 個零食,Full Vigor & gain 10 Snacks,元気全回復＆おやつ+10
+EVENT_MOON_POOL_MORGANA,喝一口池水,Sip the Pool,泉の水を飲む
+EVENT_MOON_POOL_MORGANA_DESC,攻擊 +50%，但移動速度 −15%,"ATK +50%, Move Speed −15%",攻撃 +50%、移動速度 −15%
+EVENT_PIRATE_DECK_TITLE,海盜船的浪頭,Pirate Ship Swell,海賊船の大波
+EVENT_PIRATE_DECK_MERLIN,跟崔斯坦的拍子走,Follow Tristan's Beat,トリスタンの拍子に乗る
+EVENT_PIRATE_DECK_MERLIN_DESC,下一個基本把戲可多升 1 級。,Next basic trick gains +1 bonus level.,次の基本ワザがさらに+1レベル。
+EVENT_PIRATE_DECK_MORGANA,跳上船頭搶救零食,Grab Bow Snacks,船首のおやつを救出
+EVENT_PIRATE_DECK_MORGANA_DESC,零食 +25，目前活力減半。,"Snacks +25, current Vigor halved.",おやつ+25、現在の元気が半分に。
+EVENT_CRATER_SUPPLIES_TITLE,火口的補給袋,Crater Supply Sack,火口の補給袋
+EVENT_CRATER_SUPPLIES_MERLIN,跟高文踏過熱石,Cross with Gawain,ガウェインと熱岩を渡る
+EVENT_CRATER_SUPPLIES_MERLIN_DESC,下一個基本把戲可多升 1 級。,Next basic trick gains +1 bonus level.,次の基本ワザがさらに+1レベル。
+EVENT_CRATER_SUPPLIES_MORGANA,搶救熱石上的補給,Snatch Hot Supplies,熱い補給袋をつかむ
+EVENT_CRATER_SUPPLIES_MORGANA_DESC,零食 +25，目前活力減半。,"Snacks +25, current Vigor halved.",おやつ+25、現在の元気が半分に。
+EVENT_WISP_LANTERN_TITLE,影營的鬼火燈,Shadow Camp Wisp,影の陣の鬼火灯
+EVENT_WISP_LANTERN_MERLIN,借燈光尋找補給,Search by Lantern,灯りで補給を探す
+EVENT_WISP_LANTERN_MERLIN_DESC,回復活力上限的 40%，零食 +10。,Restore 40% Max Vigor & Snacks +10.,最大元気の40%回復、おやつ+10。
+EVENT_WISP_LANTERN_MORGANA,讓鬼火附在武器上,Infuse Weapon,鬼火を武器に宿す
+EVENT_WISP_LANTERN_MORGANA_DESC,攻擊 +40%，受到的傷害 +30%。,"ATK +40%, Damage taken +30%.",攻撃 +40%、受けるダメージ +30%。
+ENDLESS_TITLE,無盡試煉,Endless Trial,エンドレス試練
+ENDLESS_WAVE,第 %d 波,Wave %d,第 %d 波
+ENDLESS_BEST,最佳：第 %d 波,Best: Wave %d,ベスト：第 %d 波
+ENDLESS_NEW_BEST,新紀錄！,New Record!,新記録！
+ENDLESS_SNACKS,得到零食 %d 個,Earned %d Snacks,おやつ %d個を獲得
+ENDLESS_OVER,試煉結束,Trial Complete,試練終了
+MINIGAME_REWARD_SNACKS,零食 +%d,Treats +%d,おやつ +%d
+CAMP_TRAINING,訓練,Training,修行
+TRAINING_TITLE,訓練手記,Training Manual,修行の手帳
+TRAINING_WALLET,零食,Snacks,おやつ
+TRAINING_SHORT,還差 %d,Need %d,あと %d
+TRAINING_COST,零食 %d,Snacks %d,おやつ %d
+TRAINING_SAVE_FAILED,未能存檔，零食已保留,Save failed; snacks kept,保存失敗、おやつは減りません
+TRAINING_PURCHASED,%s升至 %d 級 · 零食 −%d,%s Lv.%d · Snacks −%d,%sがLv.%dに · おやつ −%d
+TRAINING_HINT,用零食訓練，效果永久保留,Train with snacks for permanent boosts,おやつで修行すると効果がずっと残るよ
+TRAINING_CLOSE,返回,Back,戻る
+TRAINING_MAX,滿級,MAX,最大
+TRAINING_LEVEL_UP,Lv.%d！,Lv.%d!,Lv.%d！
+TRAINING_VITALITY_NAME,活力,Vitality,元気
+TRAINING_VITALITY_DESC,活力上限 %s,Max Vigor %s,最大元気 %s
+TRAINING_STRENGTH_NAME,力量,Strength,ちから
+TRAINING_STRENGTH_DESC,攻擊力 %s,Attack Power %s,攻撃力 %s
+TRAINING_AGILITY_NAME,敏捷,Agility,すばやさ
+TRAINING_AGILITY_DESC,移動速度 %s,Move Speed %s,移動速度 %s
+TRAINING_LOYALTY_NAME,忠誠,Loyalty,きずな
+TRAINING_LOYALTY_DESC,忠誠累積 %s,Loyalty Gain %s,きずな上昇 %s
+TRAINING_LUCK_NAME,幸運,Luck,こううん
+TRAINING_LUCK_DESC,寶箱零食 %s,Chest Snacks %s,宝箱おやつ %s
+CAMP_SANDBOX_TRAINING,訓練(送 50 個零食),Training (+50 Snacks),修行（おやつ50個つき）
+UI_TRICK_EVOLVE,進化！,Evolved!,進化！
+UI_EVOLVED,把戲進化！,Trick Evolved!,ワザ進化！
+UI_EVENT_TITLE,命運的岔路,Fork of Fate,運命の分かれ道
+UI_EVENT_HINT,選一張卡片，想清楚喔！,Choose one card carefully!,カードを1枚選ぼう！
+UI_EVENT_MERLIN,梅林的祝福,Merlin's Blessing,マーリンの祝福
+UI_EVENT_MORGANA,摩根娜的誘惑,Morgana's Bargain,モルガナの誘惑
+UI_ENDLESS,無盡試煉,Endless,エンドレス試練
+UI_TRAINING,訓練,Training,修行
+UI_ENDLESS_WAVE,第 %d 波,Wave %d,第 %d 波
+UI_ENDLESS_BEST,最佳 %d,Best %d,ベスト %d
+UI_ENDLESS_NEW_BEST,新紀錄！第 %d 波,New Best! Wave %d,新記録！第 %d 波
+UI_REVIVE,用 %d 個零食復活,Revive (%d Snacks),おやつ %d個で復活
+UI_REVIVE_HINT,金毛吃了零食就會醒來！,A tasty snack wakes Goldie right up!,おやつを食べればすぐ起きるよ！
+CHAPTER_2,第二章 圓桌騎士,Ch.2 Knights of the Round,第2章 円卓の騎士
+CHAPTER_3,第三章 湖中仙女,Ch.3 Lady of the Lake,第3章 湖の乙女
+LEVEL_2_1,2-1 城下町,2-1 Castle Town,2-1 城下町
+LEVEL_2_2,2-2 城堡中庭,2-2 Courtyard,2-2 城の中庭
+LEVEL_2_3,2-3 王家書庫,2-3 Royal Library,2-3 王立書庫
+LEVEL_2_4,2-4 城牆之上,2-4 Castle Ramparts,2-4 城壁の上
+LEVEL_2_5,2-5 魔法花園,2-5 Magic Garden,2-5 魔法の庭園
+LEVEL_2_6,2-6 綠色禮拜堂,2-6 Green Chapel,2-6 緑の礼拝堂
+LEVEL_3_1,3-1 迷霧湖畔,3-1 Misty Lakeshore,3-1 霧の湖畔
+LEVEL_3_2,3-2 妖精森林,3-2 Fae Forest,3-2 妖精の森
+LEVEL_3_3,3-3 月光石陣,3-3 Moonstone Circle,3-3 月光の石陣
+LEVEL_3_4,3-4 水晶洞窟,3-4 Crystal Cavern,3-4 水晶の洞窟
+LEVEL_3_5,3-5 摩根娜之塔,3-5 Morgana's Tower,3-5 モルガナの塔
+LEVEL_3_6,3-6 塔頂,3-6 Tower Summit,3-6 塔の頂上
+ENEMY_GARGOYLE,石像鬼,Gargoyle,ガーゴイル
+ENEMY_GARGOYLE_ELITE,石像鬼統領,Gargoyle Captain,ガーゴイル統領
+ENEMY_SPELLBOOK,魔法書,Spellbook,魔導書
+ENEMY_FOXFIRE,狐火,Foxfire,きつね火
+ENEMY_SHADOW_WOLF,影狼,Shadow Wolf,影オオカミ
+ENEMY_PHANTOM_KNIGHT,幻影黑騎士,Phantom Black Knight,黒騎士の幻影
+ENEMY_GREEN_KNIGHT,綠騎士,Green Knight,緑の騎士
+ENEMY_MORGANA,摩根娜,Morgana,モルガナ
+COMPANION_LANCELOT,蘭斯洛特,Lancelot,ランスロット
+CHAPTER_SHORT_1,第一章,Ch.1,第1章
+CHAPTER_SHORT_2,第二章,Ch.2,第2章
+CHAPTER_SHORT_3,第三章,Ch.3,第3章
+UI_CHAPTER_PROGRESS_ANY,%s %d/%d,%s %d/%d,%s %d/%d
+UI_CHAPTER_CLEARED_ANY,%s 完成！,%s Cleared!,%s クリア！
+UI_CHAPTER_UNLOCKED,%s 已經開啟！,%s Unlocked!,%s が開放されました！
+CAMP_LANCELOT_01,我從不睡午覺，所以今晚的守夜交給我。,"I never nap, so leave tonight's watch to me.",昼寝はしない主義だ。今夜の見張りは任せろ。
+CAMP_LANCELOT_02,貝德維爾的香腸？我只是幫他試吃而已。,Bedivere's sausages? I was merely taste-testing!,ベディヴィアのソーセージ？味見をしていただけだ！
+CAMP_LANCELOT_03,尾巴捲起來是因為驕傲，才不是開心！,My tail curls from pride—not happiness!,しっぽが丸いのは誇りの証だ、嬉しいわけじゃない！
+CAMP_LANCELOT_04,別碰我的羽飾！……好吧，只能摸一下。,"Hands off my plume! …Fine, just one pat.",羽飾りに触るな！……まあ、ひと撫でだけならいい。
+CAMP_LADY_01,湖水記得很多往事，也會記得你的笑聲。,The lake remembers old tales—and your laughter too.,湖は古い物語と、あなたの笑い声を覚えています。
+CAMP_LADY_02,小水珠喜歡你呢，牠們在你頭上跳舞。,The little droplets adore you—look at them dance.,しずくたちがあなたを気に入って、頭の上で踊っていますよ。
+CAMP_LADY_03,梅林小時候在這裡玩水，還跌進湖裡呢。,Young Merlin splashed here once and tumbled right in.,マーリンも昔ここで遊んで、湖に落ちたのですよ。
+CAMP_LADY_04,薩摩耶的毛不怕水……只是很難吹乾。,Samoyed fur shrugs off water… drying takes forever.,サモエドの毛は水に強いのですが、乾かすのが大変で。
+UI_CAMP_MINIGAME_WAKE,叫醒打瞌睡的騎士,Wake the Knights,ねぼすけ騎士を起こせ
+MINIGAME_WAKE_GO,起床！,Wake up!,起きて！
+MINIGAME_WAKE_HINT,光圈貼近騎士時敲鈴。,Ring as the halo meets the knight.,輪が騎士の頭に重なったらタップ！
+MINIGAME_WAKE_SCORE,%d 分,%d pts,%d 点
+MINIGAME_WAKE_RESULT,完美 ×%d，最高連擊 ×%d,Perfect ×%d · Best streak ×%d,パーフェクト ×%d、最大コンボ ×%d
+MINIGAME_WAKE_COMBO,連擊 ×%d,Streak ×%d,コンボ ×%d
+MINIGAME_WAKE_SNORE,呼嚕……,Zzz…,ぐうぐう…
+MINIGAME_WAKE_CHEER,汪！,Woof!,ワン！
+CAMP_SANDBOX_C2,第二章營地(蘭斯洛特),Ch.2 Camp (Lancelot),第2章キャンプ（ランスロット）
+CAMP_SANDBOX_C3,第三章營地(湖中仙女),Ch.3 Camp (Lady of Lake),第3章キャンプ（湖の乙女）
+CAMP_SANDBOX_BOSS,頭目壓力測試,Boss Stress Test,ボス負荷テスト
+ENEMY_STONE_CLANG,鏘!,Clang!,カキン！
+ENEMY_MORGANA_CLONE,摩根娜的鏡像,Morgana's Mirror,モルガナの鏡像
+COMPANION_LANCELOT_SHOUT,看槍!,En garde!,参る！
+UI_CHAPTER_SHORT_1,第一章,Ch.1,第1章
+UI_CHAPTER_SHORT_2,第二章,Ch.2,第2章
+UI_CHAPTER_SHORT_3,第三章,Ch.3,第3章
+UI_CHAPTER_PROGRESS_N,%s %d/%d,%s %d/%d,%s %d/%d
+UI_CHAPTER_END,%s 完,%s Complete,%s 完
+UI_GAME_END,全劇終,The End,物語 完
+UI_CHAPTER_CLEARED_N,%s 完成！,%s Cleared!,%s クリア！
+UI_ALL_CHAPTERS_CLEARED,全部章節完成！,All chapters cleared!,全章クリア！
+UI_EVENT_LADY,湖中仙女的祝福,Lady's Blessing,湖の乙女の祝福
+CHAPTER_4,第四章 沉沒之國,Ch.4 The Sunken Realm,第4章 沈んだ王国
+CHAPTER_5,第五章 紅龍與白龍,Ch.5 Red & White Dragons,第5章 赤竜と白竜
+CHAPTER_6,第六章 卡姆蘭之戰,Ch.6 Battle of Camlann,第6章 カムランの戦い
+UI_CHAPTER_SHORT_4,第四章,Ch.4,第4章
+UI_CHAPTER_SHORT_5,第五章,Ch.5,第5章
+UI_CHAPTER_SHORT_6,第六章,Ch.6,第6章
+LEVEL_4_1,4-1 金色沙灘,4-1 Golden Beach,4-1 黄金の砂浜
+LEVEL_4_2,4-2 海邊懸崖,4-2 Sea Cliffs,4-2 海辺の崖
+LEVEL_4_3,4-3 海盜船,4-3 Pirate Ship,4-3 海賊船
+LEVEL_4_4,4-4 海底珊瑚礁,4-4 Coral Reef,4-4 海底サンゴ礁
+LEVEL_4_5,4-5 沉沒之城,4-5 Sunken City,4-5 沈んだ都
+LEVEL_4_6,4-6 海底宮殿,4-6 Abyssal Palace,4-6 海底宮殿
+LEVEL_5_1,5-1 雪原,5-1 Snowfields,5-1 雪原
+LEVEL_5_2,5-2 冰之洞窟,5-2 Ice Cavern,5-2 氷の洞窟
+LEVEL_5_3,5-3 溫泉谷,5-3 Hot Springs,5-3 温泉の谷
+LEVEL_5_4,5-4 雪崩山道,5-4 Avalanche Pass,5-4 雪崩の峠
+LEVEL_5_5,5-5 火山口,5-5 Volcanic Crater,5-5 火山口
+LEVEL_5_6,5-6 雙龍之巢,5-6 Twin Dragons' Lair,5-6 双竜の巣
+LEVEL_6_1,6-1 卡姆蘭平原,6-1 Plains of Camlann,6-1 カムラン平原
+LEVEL_6_2,6-2 影之營地,6-2 Shadow Camp,6-2 影の野営地
+LEVEL_6_3,6-3 被佔領的城下町,6-3 Occupied Town,6-3 占領された城下町
+LEVEL_6_4,6-4 王座大廳,6-4 Throne Hall,6-4 玉座の間
+LEVEL_6_5,6-5 阿瓦隆之門,6-5 Gate of Avalon,6-5 アヴァロンの門
+LEVEL_6_6,6-6 阿瓦隆之丘,6-6 Hill of Avalon,6-6 アヴァロンの丘
+ENEMY_CRAB,螃蟹海盜,Crab Pirate,カニ海賊
+ENEMY_CRAB_ELITE,寄居蟹將軍,Hermit General,ヤドカリ将軍
+ENEMY_JELLYFISH,電電水母,Zap Jellyfish,びりびりクラゲ
+ENEMY_KRAKEN,章魚王,King Kraken,大ダコ王
+ENEMY_SNOWMAN,雪人兵,Snowman Soldier,雪だるま兵
+ENEMY_SNOWMAN_ELITE,雪人隊長,Snowman Captain,雪だるま隊長
+ENEMY_SALAMANDER,火蜥蜴,Salamander,火トカゲ
+ENEMY_RED_DRAGON,紅龍,Red Dragon,赤竜
+ENEMY_WHITE_DRAGON,白龍,White Dragon,白竜
+ENEMY_SHADOW_KNIGHT,影子騎士,Shadow Knight,影の騎士
+ENEMY_LANTERN_WISP,提燈鬼火,Lantern Wisp,ちょうちん鬼火
+ENEMY_MORDRED,莫德雷德,Mordred,モードレッド
+ENEMY_MORDRED_DUEL,莫德雷德,Mordred,モードレッド
+COMPANION_TRISTAN,崔斯坦,Tristan,トリスタン
+COMPANION_GAWAIN,高文,Gawain,ガウェイン
+CHAPTER_SHORT_4,第四章,Ch.4,第4章
+CHAPTER_SHORT_5,第五章,Ch.5,第5章
+CHAPTER_SHORT_6,第六章,Ch.6,第6章
+CAMP_TRISTAN_01,我為今晚寫了一首歌，叫《香腸之歌》！,I wrote a ballad for tonight: The Sausage Song!,今夜の新曲『ソーセージのうた』を作ったよ！
+CAMP_TRISTAN_02,腿短才好！彈豎琴時，琴剛好在我的高度。,Short legs are great—my harp sits at the perfect height!,足が短いと竪琴がちょうどいい高さで弾けるんだ！
+CAMP_TRISTAN_03,大耳朵聽得好清楚喔，連星星眨眼都聽見。,Big ears hear everything—even stars twinkling.,大きな耳なら、星が瞬く音まで聞こえるよ。
+CAMP_TRISTAN_04,一起來唱：汪汪嗚汪！……咦，大家呢？,"Sing along: Woof-a-wooo! …Hey, where did everyone go?",一緒に歌おう、ワンワオーン！……あれ、みんなは？
+CAMP_GAWAIN_01,白天的我力氣最大喔！晚上嘛……先睡一下。,I'm strongest in daylight! At night… quick nap first.,昼間は力もちだよ！夜は……ちょっとお昼寝かな。
+CAMP_GAWAIN_02,我脖子上的小木桶？是熱可可，要喝嗎？,My neck barrel? Hot cocoa—want a sip?,首の小樽？あったかいココアだよ、飲む？
+CAMP_GAWAIN_03,有沒有誰迷路了呢？救援騎士來救你！,Anyone lost? Rescue Knight to the rescue!,迷子はいないかな？レスキュー騎士がお助けするよ！
+CAMP_GAWAIN_04,我的大鐵鎚很重很重，抱抱卻很溫柔喔。,"My hammer is heavy, but my hugs are super gentle!",ハンマーは重いけど、ハグはとっても優しいんだ。
+UI_CAMP_MINIGAME_FISH,接住跳跳魚,Leaping Fish,とび魚キャッチ
+MINIGAME_FISH_GO,接住！,Catch!,キャッチ！
+MINIGAME_FISH_HINT,拖曳狗碗對準落點，避開舊靴。,Follow the shadow. Dodge boots!,左右に動かしてボウルで魚をキャッチ！
+MINIGAME_FISH_SCORE,%d 分,%d pts,%d 点
+MINIGAME_FISH_COMBO,連續 ×%d,Streak ×%d,連続 ×%d
+MINIGAME_FISH_RESULT,接住 %d 條，金魚 ×%d,Caught %d · Gold ×%d,%d匹キャッチ、金魚 ×%d
+MINIGAME_FISH_BOOT,呸！,Bleh!,ぺっ！
+MINIGAME_FISH_MISS,噗通！,Splash!,ぽちゃん！
+MINIGAME_FISH_CHEER,汪！,Woof!,ワン！
+CAMP_SANDBOX_ROW_CAMP1,各章的第一次營地,Chapter Camp 1s,各章の1回目キャンプ
+CAMP_SANDBOX_ROW_CAMP2,各章的第二次營地,Chapter Camp 2s,各章の2回目キャンプ
+ENEMY_TWIN_DRAGONS,紅龍與白龍,Red & White Dragons,赤竜と白竜
+ENEMY_ECHO_BLACK_KNIGHT,黑騎士的幻影,Echo of Black Knight,黒騎士の残影
+ENEMY_ECHO_GREEN_KNIGHT,綠騎士的幻影,Echo of Green Knight,緑の騎士の残影
+COMPANION_TRISTAN_SHOUT,啦啦啦！,La-la-la!,ラララ♪
+COMPANION_GAWAIN_SHOUT,嘿呀！,Heave-ho!,よいしょ！
+COMPANION_SHIELD_CALL,交給我們！,Leave it to us!,任せて！
+BOSS_DRAGON_SULK,哼！,Hmph!,ふんっ！
+BOSS_MORDRED_SHIELD,劍鞘的守護！,Scabbard's Ward!,鞘の守り！
+BOSS_MORDRED_FLEE,哼！下次再分勝負！,Hmph! Next time!,ふん、次こそ決着だ！
+UI_TUTORIAL_MOVE_PC,WASD／方向鍵移動,WASD / Arrows to move,WASD／矢印キーで移動
+UI_TUTORIAL_ATTACK_PC,放開移動鍵！自動揮劍,Release move to auto-swing!,キーを離して自動攻撃！
 UI_DESKTOP_CONTROLS,"WASD／方向鍵移動
 放開移動鍵：自動攻擊
-Space 必殺技 · Esc 暫停",
-UI_CLASS_SELECT,選擇出征職業,Choose Your Knight
-UI_CLASS_KNIGHT,騎士,Knight
-UI_CLASS_MAGE,法師,Mage
-UI_CLASS_ARCHER,弓箭手,Archer
-UI_CLASS_KNIGHT_DESC,揮劍橫掃近身敵人，活力充足。,Sweeping melee strikes with sturdy vigor.
-UI_CLASS_MAGE_DESC,法球爆開，傷害附近敵人。,Arcane orbs burst on impact to hit nearby foes.
-UI_CLASS_ARCHER_DESC,箭矢穿透兩個目標，擅長遠距離。,Piercing arrows strike through two foes from afar.
-UI_CLASS_KNIGHT_TACTIC,靠近敵群側面，停步揮劍；移動避開紅色預警。,Flank foes and stop to swing; step clear of red warnings.
-UI_CLASS_MAGE_TACTIC,利用走位聚攏敵人，再停步施法；詠唱期間仍可移動取消。,"Herd enemies together, then stop to cast; move to cancel anytime."
-UI_CLASS_ARCHER_TACTIC,停步 0.7 秒進入專注，傷害提升 35%；移動會重置。,Stand still 0.7s to focus for +35% damage; moving resets focus.
-UI_CLASS_KNIGHT_ULT,王者之劍,Excalibur
-UI_CLASS_MAGE_ULT,星落術,Starfall
-UI_CLASS_ARCHER_ULT,疾風箭陣,Gale Volley
-UI_CLASS_ULTIMATE,必殺技 · %s,Finisher · %s
-UI_CLASS_STATS,活力 %d　射程 %d,Vigor %d  Range %d
-UI_CLASS_VIGOR,活力,Vigor
-UI_CLASS_RANGE,射程,Range
-UI_CLASS_FINISHER,必殺技,Finisher
-UI_CLASS_DEPART,以此職業出征,Embark
-UI_TUTORIAL_RANGED,停步自動瞄準，移動避開攻擊,
-UI_GUARD_READY_PC,Q 護陣,
-UI_GUARD_READY,呼喚護陣,
-UI_GUARD_APPROACH,趕來中,
-UI_GUARD_HOLD,護陣 %.1fs,
-UI_GUARD_DAZED,同伴暈眩,
-UI_GUARD_COOLDOWN,護陣 %ds,
-UI_GUARD_CALLED,我來守護！,
-UI_GUARD_COUNTER,換你反擊！,
-UI_GUARD_HELP,呼喚貝德維爾。圈內減傷 35%；首次擋擊後 3 秒內下一擊 +25%。冷卻 10 秒。,
-UI_GUARD_PAUSE_HELP,護陣：Q／盾牌 · 留在圈內,
-UI_CAPTAIN_SWEEP,橫掃將至 · 離開扇形,
-UI_CAPTAIN_THROW,乾草叉 · 向側面閃,
-UI_CAPTAIN_RETURNING,乾草叉會飛回 · 避開路線,
-UI_CAPTAIN_OPENING,空檔 %.1fs · 靠近停步反擊,
-UI_CAPTAIN_RALLY,召來援兵 · 先清小兵,
-UI_CAPTAIN_SHOUT,隊長蓄勢 · 暫時無法命中,
-UI_GUARD_INSIDE,受保護 %.1fs,
-UI_GUARD_OUTSIDE,圈外 %.1fs,
-UI_GUARD_CHARGE,蓄力 +%d%% · %.1fs,
-UI_GUARD_LESSON_REPLAY,再看護陣提示,
-UI_GUARD_LESSON_SKIP,略過本輪提示；暫停可重看,
-UI_COACH_EVADE,先閃避・再護陣,
-UI_COACH_START_PC,避開紅區。按 Q 護陣；靠近同伴讓牠擋彈。,
-UI_COACH_START_TOUCH,避開紅區。點盾牌護陣；靠近同伴讓牠擋彈。,
-UI_COACH_DANGER,先躲這一招,
-UI_COACH_DANGER_BODY,隊長正在出招。先避開紅區或回旋叉。,
-UI_COACH_COUNTER,反擊蓄力已備妥,
-UI_COACH_STOP,先找空檔；停下會自動攻擊。別急著換血。,
-UI_COACH_RANGE,目標還太遠。避開危險再靠近攻擊距離。,
-UI_COACH_RECOVER,攻擊尚在恢復。留意上方蓄力倒數。,
-UI_COACH_STRIKE,正在準備普通攻擊；命中才用掉蓄力。,
-UI_COACH_INSIDE,你在護陣內,
-UI_COACH_BLOCK,同伴擋彈也能給蓄力；不用故意挨打。,
-UI_COACH_OUTSIDE,已離開護陣,
-UI_COACH_RETURN,圈外沒有護陣減傷。安全時才回到圈內。,
-UI_COACH_APPROACH,同伴正趕來,
-UI_COACH_APPROACH_BODY,護陣尚未展開。繼續避開敵人的攻擊。,
-UI_COACH_WAIT,先靠走位避險,
-UI_COACH_WAIT_BODY,護陣恢復中。避開紅區；準備好再呼喚。,
-UI_COACH_DONE,反擊成功！,
-UI_COACH_DONE_BODY,蓄力已用在普通攻擊。暫停可重看提示。,
-UI_ROUTE_TITLE,選擇起步路線,
-UI_ROUTE_HINT,本輪有效；滿級不再升，把戲自由選,
-UI_ROUTE_TONE,起步技能＋1級,
-UI_ROUTE_ACTIVE,升級 · %s,
-UI_ROUTE_RECOMMEND,搭配,
-UI_ENCOUNTER_SUPPLY,磨坊的補給車,
-UI_ENCOUNTER_LESSON,風車下的練習,
-UI_ENCOUNTER_WATCH,守望岔路,
-ROUTE_BULWARK_NAME,守陣,
-ROUTE_BULWARK_DESC,吠叫暈眩近敵。受擊 −10%，移速 −8%。守住護陣，再找空檔反擊。,
-ROUTE_VANGUARD_NAME,追擊,
-ROUTE_VANGUARD_DESC,停步向近敵撲擊。移速 +10%，受擊 +10%。找空檔突進，切忌久站。,
-ROUTE_SPELLWEAVER_NAME,連咒,
-ROUTE_SPELLWEAVER_DESC,握手增加連擊。攻擊間隔 −10%，移速 −8%。停步施法，連續壓制。,
-ROUTE_MISTWALKER_NAME,踏霧,
-ROUTE_MISTWALKER_DESC,起步打滾短暫無敵。射程 +12%，攻擊 −10%。閃避後再施法。,
-ROUTE_MARKSMAN_NAME,狙擊,
-ROUTE_MARKSMAN_DESC,嗅嗅增加暴擊。射程 +15%，攻擊間隔 +10%。拉遠距離，瞄準出手。,
-ROUTE_OUTRIDER_NAME,游擊,
-ROUTE_OUTRIDER_DESC,起步打滾短暫無敵。移速 +10%，射程 −10%。穿梭後停步射擊。,
-EVENT_SUPPLY_REST,圍坐分享,
-EVENT_SUPPLY_REST_DESC,回復活力上限的45%。現在補給，不取零食。,
-EVENT_SUPPLY_CACHE,搬走補給,
-EVENT_SUPPLY_CACHE_DESC,獲得25零食；目前活力只保留70%。適合狀態充足時。,
-EVENT_LESSON_PREPARE,先記住要領,
-EVENT_LESSON_PREPARE_DESC,下一個基本把戲額外升1級。保留到選用，不超過滿級。,
-EVENT_LESSON_TRY,立即試招,
-EVENT_LESSON_TRY_DESC,現在多選1次把戲；本輪受到的傷害增加10%。,
-EVENT_WATCH_GUARD,結伴前進,
-EVENT_WATCH_GUARD_DESC,本輪受擊 −15%，移速 −8%。慢一點，穩住陣形。,
-EVENT_WATCH_SCOUT,登高觀察,
-EVENT_WATCH_SCOUT_DESC,本輪射程 +12%，受擊 +15%。看得遠，也更怕近敵。,
-UI_TACTIC_MOVING,移步閃避,
-UI_TACTIC_BUSY,動作進行中,
-UI_TACTIC_RECOVERING,收招中,
-UI_TACTIC_OUT_OF_RANGE,靠近目標再停步,
-UI_TACTIC_WINDUP_KNIGHT,揮劍起手,
-UI_TACTIC_WINDUP_MAGE,詠唱中,
-UI_TACTIC_WINDUP_ARCHER,彎弓中,
-UI_TACTIC_READY_KNIGHT,準備揮劍,
-UI_TACTIC_READY_MAGE,準備施法,
-UI_TACTIC_READY_ARCHER,準備射擊,
-UI_TACTIC_FOCUS_FULL,專注 ×%.2f,
-UI_TACTIC_FOCUS,站定專注 %d%%,
-UI_TACTIC_ATTACK_WAIT,下次攻擊 %.1f 秒,
-UI_TACTIC_STOP_KNIGHT,停步揮斬,
-UI_TACTIC_STOP_MAGE,停步施放法球,
-UI_TACTIC_DODGE,移動時停止普通攻擊,
-UI_TACTIC_ROLL_ACTIVE,翻滾保護 %.1f 秒,
-UI_TACTIC_ROLL_WAIT,翻滾冷卻 %.1f 秒,
-UI_TACTIC_ROLL_STOP,停步後可再翻滾,
-UI_TACTIC_ROLL_READY,起步可翻滾,
-UI_TACTIC_WAITING,等候下一波,
-UI_TACTIC_ROLL_BUSY,動作完成後可翻滾,
-UI_TACTIC_WARNING_TRACKING,瞄準追蹤中,
-UI_TACTIC_WARNING_LOCKED,預警內，先移開,
-UI_TACTIC_WARNING_OVERLAP,預警重疊，移開,
-UI_REINFORCED_DEPART,挑戰更多敵人,
-UI_REINFORCED_HINT,挑戰時，首兩關各多 4 隻敵方稻草人。,
-COMPANION_SHIELD_ECHO,石中劍的盾影,
+Space 必殺技 · Esc 暫停","WASD / Arrows: Move
+Release: Auto-Attack
+Space: Finisher · Esc: Pause","WASD／矢印：移動
+離す：自動攻撃
+Space：必殺技 · Esc：一時停止"
+UI_CLASS_SELECT,選擇出征職業,Choose Your Knight,出撃する騎士を選ぶ
+UI_CLASS_KNIGHT,騎士,Knight,騎士
+UI_CLASS_MAGE,法師,Mage,魔導士
+UI_CLASS_ARCHER,弓箭手,Archer,弓使い
+UI_CLASS_KNIGHT_DESC,揮劍橫掃近身敵人，活力充足。,Sweeping melee strikes with sturdy vigor.,近距離の敵をなぎ払う、元気たっぷりの剣士。
+UI_CLASS_MAGE_DESC,法球爆開，傷害附近敵人。,Arcane orbs burst on impact to hit nearby foes.,着弾時に広がる魔弾で周囲の敵をまとめて攻撃。
+UI_CLASS_ARCHER_DESC,箭矢穿透兩個目標，擅長遠距離。,Piercing arrows strike through two foes from afar.,2体を貫く矢を放つ、遠距離戦の名手。
+UI_CLASS_KNIGHT_TACTIC,靠近敵群側面，停步揮劍；移動避開紅色預警。,Flank foes and stop to swing; step clear of red warnings.,敵の側面へ回り止まって斬る。赤い予兆は避けよう。
+UI_CLASS_MAGE_TACTIC,利用走位聚攏敵人，再停步施法；詠唱期間仍可移動取消。,"Herd enemies together, then stop to cast; move to cancel anytime.",敵を集めて止まって詠唱。動けばいつでも中断可能。
+UI_CLASS_ARCHER_TACTIC,停步 0.7 秒進入專注，傷害提升 35%；移動會重置。,Stand still 0.7s to focus for +35% damage; moving resets focus.,0.7秒静止で集中し威力+35%。動くとリセット。
+UI_CLASS_KNIGHT_ULT,王者之劍,Excalibur,エクスカリバー
+UI_CLASS_MAGE_ULT,星落術,Starfall,スターフォール
+UI_CLASS_ARCHER_ULT,疾風箭陣,Gale Volley,疾風の矢雨
+UI_CLASS_ULTIMATE,必殺技 · %s,Finisher · %s,必殺技 · %s
+UI_CLASS_STATS,活力 %d　射程 %d,Vigor %d  Range %d,元気 %d　射程 %d
+UI_CLASS_VIGOR,活力,Vigor,元気
+UI_CLASS_RANGE,射程,Range,射程
+UI_CLASS_FINISHER,必殺技,Finisher,必殺技
+UI_CLASS_DEPART,以此職業出征,Embark,この騎士で出撃
+UI_TUTORIAL_RANGED,停步自動瞄準，移動避開攻擊,Stop to aim automatically; move to dodge,止まると自動照準、動いて回避
+UI_GUARD_READY_PC,Q 護陣,Q Guard,Q 護衛
+UI_GUARD_READY,呼喚護陣,Call Guard,護衛を呼ぶ
+UI_GUARD_APPROACH,趕來中,Incoming,駆けつけ中
+UI_GUARD_HOLD,護陣 %.1fs,Guard %.1fs,護衛 %.1fs
+UI_GUARD_DAZED,同伴暈眩,Ally Dazed,仲間ひるみ
+UI_GUARD_COOLDOWN,護陣 %ds,Guard %ds,護衛 %ds
+UI_GUARD_CALLED,我來守護！,I've got you!,僕が守る！
+UI_GUARD_COUNTER,換你反擊！,Counter now!,今だ反撃！
+UI_GUARD_HELP,呼喚貝德維爾。圈內減傷 35%；首次擋擊後 3 秒內下一擊 +25%。冷卻 10 秒。,Summon Bedivere: −35% damage inside ring; blocking boosts next hit +25% for 3s (10s CD).,ベディヴィア召喚：円内ダメージ−35%、初回ガード後3秒間、次撃+25%（待機10秒）。
+UI_GUARD_PAUSE_HELP,護陣：Q／盾牌 · 留在圈內,Guard: Q / Shield · Stay in ring,護衛：Q／盾ボタン · 円内にとどまる
+UI_CAPTAIN_SWEEP,橫掃將至 · 離開扇形,Sweep incoming · Leave arc,なぎ払い接近 · 扇形から離れて
+UI_CAPTAIN_THROW,乾草叉 · 向側面閃,Pitchfork · Sidestep,熊手投げ · 横へ避けよう
+UI_CAPTAIN_RETURNING,乾草叉會飛回 · 避開路線,Fork returning · Clear path,熊手が戻る · 軌道を外そう
+UI_CAPTAIN_OPENING,空檔 %.1fs · 靠近停步反擊,Opening %.1fs · Move in & stop,すき %.1fs · 近づいて反撃
+UI_CAPTAIN_RALLY,召來援兵 · 先清小兵,Backup arrived · Clear adds,増援出現 · 先に周囲を片付けよう
+UI_CAPTAIN_SHOUT,隊長蓄勢 · 暫時無法命中,Captain roaring · Invulnerable,隊長が気合溜め · 一時無敵
+UI_GUARD_INSIDE,受保護 %.1fs,Protected %.1fs,護衛中 %.1fs
+UI_GUARD_OUTSIDE,圈外 %.1fs,Outside %.1fs,円外 %.1fs
+UI_GUARD_CHARGE,蓄力 +%d%% · %.1fs,Charged +%d%% · %.1fs,反撃 +%d%% · %.1fs
+UI_GUARD_LESSON_REPLAY,再看護陣提示,Replay Guard Guide,護衛ガイドを再表示
+UI_GUARD_LESSON_SKIP,略過本輪提示；暫停可重看,Guide skipped; replay in Pause,今回はスキップ（一時停止から再表示可）
+UI_COACH_EVADE,先閃避・再護陣,Dodge First · Then Guard,まず回避・それから護衛
+UI_COACH_START_PC,避開紅區。按 Q 護陣；靠近同伴讓牠擋彈。,Dodge red zones. Press Q to guard; let ally block shots.,赤予兆を避け、Qで護衛。仲間に弾を防がせよう。
+UI_COACH_START_TOUCH,避開紅區。點盾牌護陣；靠近同伴讓牠擋彈。,Dodge red zones. Tap Shield to guard; let ally block shots.,赤予兆を避け、盾タップで護衛。弾を防がせよう。
+UI_COACH_DANGER,先躲這一招,Dodge This First,まずはこの技を回避
+UI_COACH_DANGER_BODY,隊長正在出招。先避開紅區或回旋叉。,Captain attacking—clear red arcs and returning fork.,隊長が攻撃中。赤い範囲と戻る熊手を避けよう。
+UI_COACH_COUNTER,反擊蓄力已備妥,Counter Ready!,反撃チャージ完了
+UI_COACH_STOP,先找空檔；停下會自動攻擊。別急著換血。,Find an opening; stop to auto-strike safely.,すきを見つけて止まれば自動攻撃。無理は禁物。
+UI_COACH_RANGE,目標還太遠。避開危險再靠近攻擊距離。,"Target too far—dodge first, then close in.",相手が遠いよ。安全に近づいてから止まろう。
+UI_COACH_RECOVER,攻擊尚在恢復。留意上方蓄力倒數。,Recovering—watch the charge timer above.,攻撃の硬直中。上のチャージ時間に注目。
+UI_COACH_STRIKE,正在準備普通攻擊；命中才用掉蓄力。,Winding up—charge triggers on hit.,通常攻撃を準備中。命中するとチャージ消費。
+UI_COACH_INSIDE,你在護陣內,Inside Guard Ring,護衛サークル内
+UI_COACH_BLOCK,同伴擋彈也能給蓄力；不用故意挨打。,Ally blocks also charge counter—no need to get hit.,仲間の弾防ぎでも反撃が溜まるよ。
+UI_COACH_OUTSIDE,已離開護陣,Left Guard Ring,護衛サークル外
+UI_COACH_RETURN,圈外沒有護陣減傷。安全時才回到圈內。,No shield buff outside; return when safe.,円外は軽減なし。安全になったら戻ろう。
+UI_COACH_APPROACH,同伴正趕來,Ally On the Way,仲間が駆けつけ中
+UI_COACH_APPROACH_BODY,護陣尚未展開。繼續避開敵人的攻擊。,Guard ring not up yet—keep dodging!,まだ展開前。敵の攻撃を避け続けよう。
+UI_COACH_WAIT,先靠走位避險,Stay Mobile,今は回避に専念
+UI_COACH_WAIT_BODY,護陣恢復中。避開紅區；準備好再呼喚。,Guard recharging—dodge red zones until ready.,護衛リチャージ中。準備できるまで回避しよう。
+UI_COACH_DONE,反擊成功！,Counter Landed!,反撃成功！
+UI_COACH_DONE_BODY,蓄力已用在普通攻擊。暫停可重看提示。,Charge spent on hit. Replay tips in Pause anytime.,反撃が決まった！一時停止からいつでも見直せるよ。
+UI_ROUTE_TITLE,選擇起步路線,Choose Starting Style,出撃スタイルを選ぶ
+UI_ROUTE_HINT,本輪有效；滿級不再升，把戲自由選,Active this run; free trick picks afterward,この冒険中有効・ワザは自由に選択可能
+UI_ROUTE_TONE,起步技能＋1級,Starter Trick +1 Lv,初期ワザ＋1レベル
+UI_ROUTE_ACTIVE,升級 · %s,Style · %s,スタイル · %s
+UI_ROUTE_RECOMMEND,搭配,Synergy,おすすめ
+UI_ENCOUNTER_SUPPLY,磨坊的補給車,Mill Supply Cart,風車小屋の補給車
+UI_ENCOUNTER_LESSON,風車下的練習,Windmill Drill,風車下のけいこ
+UI_ENCOUNTER_WATCH,守望岔路,Watchtower Fork,見張りの分かれ道
+ROUTE_BULWARK_NAME,守陣,Bulwark,堅守
+ROUTE_BULWARK_DESC,吠叫暈眩近敵。受擊 −10%，移速 −8%。守住護陣，再找空檔反擊。,"Bark stuns foes. Dmg −10%, Spd −8%. Hold guard and counter.",ワン吠えで敵を怯ませる。被弾−10%、速度−8%。
+ROUTE_VANGUARD_NAME,追擊,Vanguard,突撃
+ROUTE_VANGUARD_DESC,停步向近敵撲擊。移速 +10%，受擊 +10%。找空檔突進，切忌久站。,"Pounce on stop. Spd +10%, Dmg +10%. Strike openings, stay agile.",止まって飛びかかる。速度+10%、被弾+10%。
+ROUTE_SPELLWEAVER_NAME,連咒,Spellweaver,連呪
+ROUTE_SPELLWEAVER_DESC,握手增加連擊。攻擊間隔 −10%，移速 −8%。停步施法，連續壓制。,"Paw Shake combos. Attack cd −10%, Spd −8%. Cast relentlessly.",おてで連撃強化。攻撃間隔−10%、速度−8%。
+ROUTE_MISTWALKER_NAME,踏霧,Mistwalker,霧歩み
+ROUTE_MISTWALKER_DESC,起步打滾短暫無敵。射程 +12%，攻擊 −10%。閃避後再施法。,"Roll invulnerability. Range +12%, ATK −10%. Dodge then cast.",回避ロール付与。射程+12%、攻撃−10%。
+ROUTE_MARKSMAN_NAME,狙擊,Marksman,狙撃
+ROUTE_MARKSMAN_DESC,嗅嗅增加暴擊。射程 +15%，攻擊間隔 +10%。拉遠距離，瞄準出手。,"Keen Sniff crits. Range +15%, Attack cd +10%. Snipe from afar.",くんくんで会心強化。射程+15%、間隔+10%。
+ROUTE_OUTRIDER_NAME,游擊,Outrider,遊撃
+ROUTE_OUTRIDER_DESC,起步打滾短暫無敵。移速 +10%，射程 −10%。穿梭後停步射擊。,"Roll invulnerability. Spd +10%, Range −10%. Weave and shoot.",回避ロール付与。速度+10%、射程−10%。
+EVENT_SUPPLY_REST,圍坐分享,Share Around Fire,みんなで休憩
+EVENT_SUPPLY_REST_DESC,回復活力上限的45%。現在補給，不取零食。,Restore 45% Max Vigor now; take no snacks.,最大元気の45%を回復。おやつは取らない。
+EVENT_SUPPLY_CACHE,搬走補給,Take Supply Cache,補給箱を運ぶ
+EVENT_SUPPLY_CACHE_DESC,獲得25零食；目前活力只保留70%。適合狀態充足時。,Gain 25 Snacks; keep 70% current Vigor.,おやつ+25、現在の元気が70%になる。
+EVENT_LESSON_PREPARE,先記住要領,Study the Form,コツを覚える
+EVENT_LESSON_PREPARE_DESC,下一個基本把戲額外升1級。保留到選用，不超過滿級。,Next basic trick gains +1 bonus level (up to cap).,次の基本ワザがさらに+1レベル（上限まで）。
+EVENT_LESSON_TRY,立即試招,Practice Live,今すぐ試す
+EVENT_LESSON_TRY_DESC,現在多選1次把戲；本輪受到的傷害增加10%。,Pick 1 extra trick now; take +10% damage this run.,今すぐワザを1回追加選択。この冒険中、被弾+10%。
+EVENT_WATCH_GUARD,結伴前進,March Together,足並みをそろえる
+EVENT_WATCH_GUARD_DESC,本輪受擊 −15%，移速 −8%。慢一點，穩住陣形。,"Damage taken −15%, Move Speed −8% this run.",この冒険中、被弾−15%、移動速度−8%。
+EVENT_WATCH_SCOUT,登高觀察,Scout from High,高台から見張る
+EVENT_WATCH_SCOUT_DESC,本輪射程 +12%，受擊 +15%。看得遠，也更怕近敵。,"Range +12%, Damage taken +15% this run.",この冒険中、射程+12%、被弾+15%。
+UI_TACTIC_MOVING,移步閃避,Moving / Dodging,移動・回避中
+UI_TACTIC_BUSY,動作進行中,In Action,行動中
+UI_TACTIC_RECOVERING,收招中,Recovering,硬直中
+UI_TACTIC_OUT_OF_RANGE,靠近目標再停步,"Move closer, then stop",近づいて止まろう
+UI_TACTIC_WINDUP_KNIGHT,揮劍起手,Swinging,剣を構え中
+UI_TACTIC_WINDUP_MAGE,詠唱中,Casting,詠唱中
+UI_TACTIC_WINDUP_ARCHER,彎弓中,Drawing Bow,弓引き中
+UI_TACTIC_READY_KNIGHT,準備揮劍,Ready to Swing,斬撃準備よし
+UI_TACTIC_READY_MAGE,準備施法,Ready to Cast,魔法準備よし
+UI_TACTIC_READY_ARCHER,準備射擊,Ready to Shoot,射撃準備よし
+UI_TACTIC_FOCUS_FULL,專注 ×%.2f,Focus ×%.2f,集中 ×%.2f
+UI_TACTIC_FOCUS,站定專注 %d%%,Focusing %d%%,静止集中 %d%%
+UI_TACTIC_ATTACK_WAIT,下次攻擊 %.1f 秒,Next hit %.1fs,次の攻撃 %.1f秒
+UI_TACTIC_STOP_KNIGHT,停步揮斬,Stop to Slash,止まって斬撃
+UI_TACTIC_STOP_MAGE,停步施放法球,Stop to Cast Orb,止まって魔弾
+UI_TACTIC_DODGE,移動時停止普通攻擊,Moving pauses attacks,移動中は攻撃停止
+UI_TACTIC_ROLL_ACTIVE,翻滾保護 %.1f 秒,Roll Shield %.1fs,回避無敵 %.1f秒
+UI_TACTIC_ROLL_WAIT,翻滾冷卻 %.1f 秒,Roll CD %.1fs,回避待機 %.1f秒
+UI_TACTIC_ROLL_STOP,停步後可再翻滾,Stop to reset roll,止まると再回避可
+UI_TACTIC_ROLL_READY,起步可翻滾,Move to Roll,動き出しで回避
+UI_TACTIC_WAITING,等候下一波,Next wave soon,次の波を待機
+UI_TACTIC_ROLL_BUSY,動作完成後可翻滾,Roll after action,動作後に回避可
+UI_TACTIC_WARNING_TRACKING,瞄準追蹤中,Enemy tracking,狙われている
+UI_TACTIC_WARNING_LOCKED,預警內，先移開,In warning—move!,危険！すぐ離れて
+UI_TACTIC_WARNING_OVERLAP,預警重疊，移開,Overlapping danger!,重複予兆！回避
+UI_REINFORCED_DEPART,挑戰更多敵人,Extra Foes Challenge,強敵増援チャレンジ
+UI_REINFORCED_HINT,挑戰時，首兩關各多 4 隻敵方稻草人。,Adds 4 extra scarecrows to stages 1-1 & 1-2.,序盤2ステージにかかし兵が4体ずつ増えます。
+COMPANION_SHIELD_ECHO,石中劍的盾影,Shield Echo of Excalibur,岩の剣の盾影
 UI_SHIELD_ECHO_OFF,"借盾試箭（可選）
-下波盾犬同行，迎戰一名弓手",
+下波盾犬同行，迎戰一名弓手","Borrow Shield Echo (Optional)
+Shield pup joins against an archer","盾影を借りる（任意）
+盾犬と弓兵に挑む"
 UI_SHIELD_ECHO_ON,"已借盾影　選路線出發
-面向弓手，見箭線就按護陣",
-UI_SHIELD_ECHO_COUNTER_HINT,擋下後靠近敵人，再停步反擊,
-UI_CAMPAIGN_DEPART,前往%s,To %s
-UI_CAMPAIGN_EPILOGUE,翻開終幕,Open Epilogue
-UI_CAMPAIGN_HOMECOMING,圓桌為你留了位子,A seat awaits at the Round Table
-UI_CAMPAIGN_REST,回標題,Title
-TRICK_ARC_RUNE_NAME,連雷符,
-TRICK_ARC_RUNE_DESC,每三擊向近敵跳雷,
-TRICK_STARFALL_NAME,彗星印,
-TRICK_STARFALL_DESC,每三擊在原地落星,
-TRICK_GALE_DISC_NAME,迴風刃,
-TRICK_GALE_DISC_DESC,每三擊穿擊後方敵人,
-UI_TECH_PAIR,連攜,
-TECH_ARC_GALE,雷多跳一敵,
-TECH_ARC_STAR,星命中再跳雷,
-TECH_GALE_STAR,風刃首擊再落星,
-UI_LANDED_PAIRS,本關連攜,
-UI_PAIR_COUNT,%d 次,
-PAIR_ARC_GALE,風刃連雷,
-PAIR_ARC_STAR,落星引雷,
-PAIR_GALE_STAR,風刃落星,
-TECH_HINT_ARC,配迴風刃可再跳一敵,
-TECH_HINT_STAR,配連雷符可在落點引雷,
-TECH_HINT_GALE,配彗星印可再落一星,
-UI_TRIAL_CLEARED_TOTAL,清除 %d 波,
-UI_TRIAL_PERSONAL_BEST,個人最佳 %d 波,
-UI_TRIAL_WAIT_FIRST,首波尚未通過,
-UI_TRIAL_FIRST_RECORD,首次立下紀錄,
-UI_TRIAL_IMPROVED_RECORD,突破紀錄 · 多 %d 波,
-UI_TRIAL_BELOW_RECORD,距最佳差 %d 波,
-UI_TRIAL_TIED_RECORD,追平紀錄,
-UI_CAMP_COMPANY_TITLE,營火同伴,
-UI_CAMP_ABOUT_MERLIN,戴星帽的西施犬法師。,
-UI_CAMP_ABOUT_BULLDOG,帶著圓盾的鬥牛犬護衛。,
-UI_CAMP_ABOUT_LANCELOT,戴藍羽頭盔的柴犬槍騎士。,
-UI_CAMP_ABOUT_TRISTAN,帶著木豎琴的柯基吟遊騎士。,
-UI_CAMP_ABOUT_GAWAIN,掛著救援木桶的聖伯納騎士。,
-UI_CAMP_ABOUT_LADY_LAKE,守護湖水的白色薩摩耶。,
-UI_CAMP_ABOUT_MORGANA,手持新月法杖的狐狸女巫。,
-UI_CAMP_VISIT_MERLIN,請他施法,
-UI_CAMP_VISIT_BULLDOG,打個招呼,
-UI_CAMP_VISIT_LANCELOT,看他舞槍,
-UI_CAMP_VISIT_TRISTAN,聽他彈琴,
-UI_CAMP_VISIT_GAWAIN,看他揮鎚,
-UI_CAMP_VISIT_LADY_LAKE,聽她說話,
-UI_CAMP_VISIT_MORGANA,看她施法,
-UI_CAMP_MORGANA_GESTURE,摩根娜舉起新月法杖，杖尖閃了一下。,
-UI_JOURNAL_OPEN,旅途圖鑑,Field Guide
-UI_JOURNAL_PREVIOUS,上一章,
-UI_JOURNAL_NEXT,下一章,
-UI_JOURNAL_FIRST_WAVE,一般首波,
-UI_MORGANA_MIRROR_SIGN,鏡像・一擊打散,
-UI_MORGANA_BEAM_SIGN,月光・避開扇面,
-CAMP_RESULT_TITLE,營地評價,Camp rewards
-CAMP_RESULT_SCROLL,王室卷軸,Royal Scroll
-CAMP_RESULT_WAKE,叫醒騎士,Wake the Knights
-CAMP_RESULT_FISH,跳跳魚,Leaping Fish
-CAMP_RESULT_RETURN,返回營地,Back to camp
-CAMP_RESULT_VIGOR_FULL,活力已滿,Vigor full
-CAMP_RESULT_SATISFACTION_FULL,滿意度已滿,Contentment full
-CAMP_RESULT_BOTH_FULL,活力與滿意度已滿,Vigor and contentment full
-CAMP_STOP_COUNT,營地 %d / %d,
-CAMP_ACTIVITY_LEFT,可玩 %d 次,
-CAMP_ACTIVITY_UNLIMITED,不限次數,
-CAMP_ACTIVITY_FINISHED,今夜已完成,
-CAMP_ACTIVITY_UNAVAILABLE,未開放,
-CAMP_TRAIN_FULL,全部滿級,
-CAMP_TRAIN_AVAILABLE,可學 %d 項,
-CAMP_TRAIN_SHORT,差 %d 零食,
-CAMP_GUEST_COUNT,%d 位在場,
-CAMP_LOADOUT_COUNT,已裝 %d/%d,
-UI_FIELD_SPIN_SWEEP,迴旋斬半徑 %s,
-UI_FIELD_BARK_STUN,震懾近敵 %s 秒,
-UI_FIELD_ROLL_SAFE,起步翻滾無敵 %s 秒,
-UI_FIELD_RECHARGE,冷卻 %s 秒,
-UI_FIELD_RECIPE_HINT,配%s · 任一滿級,
-UI_FIELD_RECIPE_READY,可進化 · %s,
-UI_FIELD_RECIPE_FUSE,選用會取代兩個原把戲,
-UI_FIELD_RANK,等級 %d → %d / %d,
-UI_FIELD_VIGOR_AFTER,選後活力 %d/%d,
-UI_FIELD_VIGOR_FULL,活力已滿 %d/%d,
-UI_FIELD_EVENT_WALLET,目前活力 %d/%d　零食 %d,
-UI_LEDGER_REWARDS,過關所得,Stage Rewards
-UI_LEDGER_SNACKS,零食 +%d,Snacks +%d
-UI_LEDGER_BALANCE,袋中零食 %d,Pouch %d
-UI_LEDGER_BREAKDOWN,途中 %d ＋ 過關 %d,Loot %d + Clear %d
-UI_LEDGER_COINS,金幣,Coins
-UI_LEDGER_GEMS,寶石,Gems
-UI_LEDGER_SHARDS,星鐵,Star Iron
-UI_LEDGER_NEW_RELIC,新收藏,New Relic
-UI_LEDGER_DUPLICATE,重複收藏・已換星鐵,Duplicate · Converted to Star Iron
-UI_LEDGER_DUPLICATE_FULL,重複收藏・星鐵已滿,Duplicate · Star Iron Full
-UI_LEDGER_FULL,金幣已滿,Coins Full
-UI_LEDGER_ENTER_CAMP,進入營地,Enter Camp
-UI_LEDGER_GO_ROOM,前往 %s,To %s
-UI_LEDGER_TIME_OVER,慢 %.1f 秒,+%.1fs over
-UI_LEDGER_DAMAGE_OVER,超出 %d 點,+%d over
-UI_LEDGER_DAMAGE_LIMIT,失去活力 %d / %d,Vigor Lost %d / %d
-UI_RECOVERY_WAVES,已清 %d / %d 波,Cleared %d / %d Waves
-UI_RECOVERY_POUCH,手上零食 %d,Snacks in Pouch: %d
-UI_RECOVERY_AFTER,原地醒來 · 還剩 %d 份,Wake right here · %d left
-UI_RECOVERY_SHORT,要 %d 份復活 · 還差 %d 份,Needs %d to revive · %d short
-UI_RECOVERY_USED_STORY,本關已用過復活,Revive already used this stage
-UI_RECOVERY_USED_ENDLESS,本輪已用過復活,Revive already used this run
-UI_RECOVERY_RETRY_ROOM,重回本關起點,Retry Stage
-UI_RECOVERY_RETRY_TRIAL,從第一波再戰,Restart from Wave 1
-UI_RECOVERY_ULT_TIP,連擊能更快集滿忠誠，使出%s。,Combos fill Loyalty faster to unleash %s.
-UI_RECOVERY_RETRY_WALLET,重試本關 · 零食 %d,Retry Stage · %d Snacks
+面向弓手，見箭線就按護陣","Shield Echo Ready · Pick Style
+Face archer & Guard arrow lines","盾影あり　スタイルを選んで出撃
+矢筋を見たら護衛！"
+UI_SHIELD_ECHO_COUNTER_HINT,擋下後靠近敵人，再停步反擊,"Block, close in, then stop to counter",防いだら近づき、止まって反撃
+UI_CAMPAIGN_DEPART,前往%s,To %s,%sへ進む
+UI_CAMPAIGN_EPILOGUE,翻開終幕,Open Epilogue,エピローグへ
+UI_CAMPAIGN_HOMECOMING,圓桌為你留了位子,A seat awaits at the Round Table,円卓にあなたの席があります
+UI_CAMPAIGN_REST,回標題,Title,タイトルへ
+TRICK_ARC_RUNE_NAME,連雷符,Chain Rune,連雷の符
+TRICK_ARC_RUNE_DESC,每三擊向近敵跳雷,Every 3rd hit arcs lightning to a foe,3撃ごとに近くの敵へ雷が連鎖
+TRICK_STARFALL_NAME,彗星印,Comet Seal,彗星の印
+TRICK_STARFALL_DESC,每三擊在原地落星,Every 3rd hit drops a star on target,3撃ごとにその場へ星が降る
+TRICK_GALE_DISC_NAME,迴風刃,Gale Disc,旋風刃
+TRICK_GALE_DISC_DESC,每三擊穿擊後方敵人,Every 3rd hit pierces foes behind,3撃ごとに後方の敵を貫く風刃
+UI_TECH_PAIR,連攜,Combo,連携
+TECH_ARC_GALE,雷多跳一敵,Lightning jumps +1 foe,雷がさらに1体へ連鎖
+TECH_ARC_STAR,星命中再跳雷,Star impact sparks lightning,星の着弾で雷が発生
+TECH_GALE_STAR,風刃首擊再落星,First gale hit calls a star,風刃の初撃で星が降る
+UI_LANDED_PAIRS,本關連攜,Combos Landed,決まった連携
+UI_PAIR_COUNT,%d 次,%d×,%d 回
+PAIR_ARC_GALE,風刃連雷,Storm Disc,風刃連雷
+PAIR_ARC_STAR,落星引雷,Starlight Arc,落星引雷
+PAIR_GALE_STAR,風刃落星,Comet Gale,風刃落星
+TECH_HINT_ARC,配迴風刃可再跳一敵,Pair w/ Gale Disc for +1 chain,旋風刃と連携で連鎖+1
+TECH_HINT_STAR,配連雷符可在落點引雷,Pair w/ Chain Rune to spark on hit,連雷の符と連携で着弾放電
+TECH_HINT_GALE,配彗星印可再落一星,Pair w/ Comet Seal to drop a star,彗星の印と連携で追撃星
+UI_TRIAL_CLEARED_TOTAL,清除 %d 波,Cleared %d Waves,%d 波クリア
+UI_TRIAL_PERSONAL_BEST,個人最佳 %d 波,Best: %d Waves,自己ベスト %d 波
+UI_TRIAL_WAIT_FIRST,首波尚未通過,Wave 1 not yet cleared,第1波はまだ未クリア
+UI_TRIAL_FIRST_RECORD,首次立下紀錄,First record set!,初記録を達成！
+UI_TRIAL_IMPROVED_RECORD,突破紀錄 · 多 %d 波,New Best · +%d Waves,記録更新 · +%d 波
+UI_TRIAL_BELOW_RECORD,距最佳差 %d 波,%d Waves shy of best,ベストまであと %d 波
+UI_TRIAL_TIED_RECORD,追平紀錄,Tied Personal Best,自己ベストに並んだ
+UI_CAMP_COMPANY_TITLE,營火同伴,Fireside Company,焚き火の仲間たち
+UI_CAMP_ABOUT_MERLIN,戴星帽的西施犬法師。,Star-hatted Shih Tzu wizard.,星帽子のシーズー魔導士。
+UI_CAMP_ABOUT_BULLDOG,帶著圓盾的鬥牛犬護衛。,Round-shield Bulldog guardian.,丸盾を構えるブルドッグ護衛。
+UI_CAMP_ABOUT_LANCELOT,戴藍羽頭盔的柴犬槍騎士。,Blue-plumed Shiba lancer.,青羽兜の柴犬槍騎士。
+UI_CAMP_ABOUT_TRISTAN,帶著木豎琴的柯基吟遊騎士。,Harp-strumming Corgi bard.,竪琴を奏でるコーギー吟遊騎士。
+UI_CAMP_ABOUT_GAWAIN,掛著救援木桶的聖伯納騎士。,Rescue-barrel St. Bernard knight.,小樽を提げたセントバーナード騎士。
+UI_CAMP_ABOUT_LADY_LAKE,守護湖水的白色薩摩耶。,White Samoyed guardian of the lake.,湖を守る真っ白なサモエド。
+UI_CAMP_ABOUT_MORGANA,手持新月法杖的狐狸女巫。,Crescent-staff fox sorceress.,三日月杖を持つきつねの魔女。
+UI_CAMP_VISIT_MERLIN,請他施法,Watch a Spell,魔法を見る
+UI_CAMP_VISIT_BULLDOG,打個招呼,Say Hello,あいさつする
+UI_CAMP_VISIT_LANCELOT,看他舞槍,Watch Lance Drill,槍さばきを見る
+UI_CAMP_VISIT_TRISTAN,聽他彈琴,Hear a Song,演奏を聴く
+UI_CAMP_VISIT_GAWAIN,看他揮鎚,Watch Hammer,大槌を見る
+UI_CAMP_VISIT_LADY_LAKE,聽她說話,Listen to Her,お話を聴く
+UI_CAMP_VISIT_MORGANA,看她施法,Watch Her Cast,魔法を見る
+UI_CAMP_MORGANA_GESTURE,摩根娜舉起新月法杖，杖尖閃了一下。,Morgana lifts her crescent staff with a subtle flash.,モルガナが三日月の杖を掲げ、先端がきらりと光った。
+UI_JOURNAL_OPEN,旅途圖鑑,Field Guide,旅の図鑑
+UI_JOURNAL_PREVIOUS,上一章,Prev Ch.,前の章
+UI_JOURNAL_NEXT,下一章,Next Ch.,次の章
+UI_JOURNAL_FIRST_WAVE,一般首波,Opening Wave,最初の敵
+UI_MORGANA_MIRROR_SIGN,鏡像・一擊打散,Mirror · 1 Hit Breaks,鏡像・一撃で消去
+UI_MORGANA_BEAM_SIGN,月光・避開扇面,Moonbeam · Clear Arc,月光・扇形を回避
+CAMP_RESULT_TITLE,營地評價,Camp rewards,キャンプ評価
+CAMP_RESULT_SCROLL,王室卷軸,Royal Scroll,王室巻物
+CAMP_RESULT_WAKE,叫醒騎士,Wake the Knights,騎士起こし
+CAMP_RESULT_FISH,跳跳魚,Leaping Fish,とび魚
+CAMP_RESULT_RETURN,返回營地,Back to camp,キャンプへ戻る
+CAMP_RESULT_VIGOR_FULL,活力已滿,Vigor full,元気まんたん
+CAMP_RESULT_SATISFACTION_FULL,滿意度已滿,Contentment full,ごきげん最大
+CAMP_RESULT_BOTH_FULL,活力與滿意度已滿,Vigor and contentment full,元気もごきげんも最大
+CAMP_STOP_COUNT,營地 %d / %d,Camp %d / %d,キャンプ %d / %d
+CAMP_ACTIVITY_LEFT,可玩 %d 次,%d left,残り %d 回
+CAMP_ACTIVITY_UNLIMITED,不限次數,Unlimited,回数制限なし
+CAMP_ACTIVITY_FINISHED,今夜已完成,Done Tonight,今夜は完了
+CAMP_ACTIVITY_UNAVAILABLE,未開放,Locked,未開放
+CAMP_TRAIN_FULL,全部滿級,All Maxed,すべて最大
+CAMP_TRAIN_AVAILABLE,可學 %d 項,%d ready,%d 件強化可
+CAMP_TRAIN_SHORT,差 %d 零食,Need %d,あと %d
+CAMP_GUEST_COUNT,%d 位在場,%d here,%d 人在席
+CAMP_LOADOUT_COUNT,已裝 %d/%d,Gear %d/%d,装備 %d/%d
+UI_FIELD_SPIN_SWEEP,迴旋斬半徑 %s,Spin radius %s,回転斬り半径 %s
+UI_FIELD_BARK_STUN,震懾近敵 %s 秒,Stuns nearby %ss,周囲ひるみ %s秒
+UI_FIELD_ROLL_SAFE,起步翻滾無敵 %s 秒,Roll shield %ss,回避無敵 %s秒
+UI_FIELD_RECHARGE,冷卻 %s 秒,Cooldown %ss,待機 %s秒
+UI_FIELD_RECIPE_HINT,配%s · 任一滿級,Pair %s · Max either,%sと連携 · どちらかが最大
+UI_FIELD_RECIPE_READY,可進化 · %s,Evolve Ready · %s,進化可能 · %s
+UI_FIELD_RECIPE_FUSE,選用會取代兩個原把戲,Replaces both base tricks,元の2つのワザと入れ替わります
+UI_FIELD_RANK,等級 %d → %d / %d,Lv.%d → %d / %d,Lv.%d → %d / %d
+UI_FIELD_VIGOR_AFTER,選後活力 %d/%d,Vigor After %d/%d,選択後の元気 %d/%d
+UI_FIELD_VIGOR_FULL,活力已滿 %d/%d,Vigor Full %d/%d,元気まんたん %d/%d
+UI_FIELD_EVENT_WALLET,目前活力 %d/%d　零食 %d,Vigor %d/%d　Snacks %d,元気 %d/%d　おやつ %d
+UI_LEDGER_REWARDS,過關所得,Stage Rewards,クリア報酬
+UI_LEDGER_SNACKS,零食 +%d,Snacks +%d,おやつ +%d
+UI_LEDGER_BALANCE,袋中零食 %d,Pouch %d,所持おやつ %d
+UI_LEDGER_BREAKDOWN,途中 %d ＋ 過關 %d,Loot %d + Clear %d,道中 %d ＋ クリア %d
+UI_LEDGER_COINS,金幣,Coins,コイン
+UI_LEDGER_GEMS,寶石,Gems,ジェム
+UI_LEDGER_SHARDS,星鐵,Star Iron,星鉄
+UI_LEDGER_NEW_RELIC,新收藏,New Relic,初獲得
+UI_LEDGER_DUPLICATE,重複收藏・已換星鐵,Duplicate · Converted to Star Iron,重複・星鉄に変換
+UI_LEDGER_DUPLICATE_FULL,重複收藏・星鐵已滿,Duplicate · Star Iron Full,重複・星鉄が上限
+UI_LEDGER_FULL,金幣已滿,Coins Full,コイン上限
+UI_LEDGER_ENTER_CAMP,進入營地,Enter Camp,キャンプへ
+UI_LEDGER_GO_ROOM,前往 %s,To %s,%sへ進む
+UI_LEDGER_TIME_OVER,慢 %.1f 秒,+%.1fs over,+%.1f秒超過
+UI_LEDGER_DAMAGE_OVER,超出 %d 點,+%d over,%d超過
+UI_LEDGER_DAMAGE_LIMIT,失去活力 %d / %d,Vigor Lost %d / %d,失った元気 %d / %d
+UI_RECOVERY_WAVES,已清 %d / %d 波,Cleared %d / %d Waves,%d / %d 波クリア
+UI_RECOVERY_POUCH,手上零食 %d,Snacks in Pouch: %d,所持おやつ %d
+UI_RECOVERY_AFTER,原地醒來 · 還剩 %d 份,Wake right here · %d left,その場で復活 · 残り %d個
+UI_RECOVERY_SHORT,要 %d 份復活 · 還差 %d 份,Needs %d to revive · %d short,復活に %d個必要 · あと %d個
+UI_RECOVERY_USED_STORY,本關已用過復活,Revive already used this stage,このステージでは復活済み
+UI_RECOVERY_USED_ENDLESS,本輪已用過復活,Revive already used this run,この挑戦では復活済み
+UI_RECOVERY_RETRY_ROOM,重回本關起點,Retry Stage,ステージ最初から
+UI_RECOVERY_RETRY_TRIAL,從第一波再戰,Restart from Wave 1,第1波から再挑戦
+UI_RECOVERY_ULT_TIP,連擊能更快集滿忠誠，使出%s。,Combos fill Loyalty faster to unleash %s.,連撃できずなが速く溜まり、%sを使えます。
+UI_RECOVERY_RETRY_WALLET,重試本關 · 零食 %d,Retry Stage · %d Snacks,やり直す · おやつ %d
 UI_DESK_CONTROL_KEYS,"WASD 或方向鍵移動 · 停步出招
-空白鍵必殺 · Esc 返回",
-UI_DESK_CONTROL_TOUCH,拖曳移動 · 放手出招,
-UI_DESK_CONTROL_PAD,方向鍵選項 · A 確認 · B 返回,
-UI_DESK_GUARD_KEYS,Q 呼喚護陣 · 留在盾圈內,
-UI_DESK_GUARD_TOUCH,點盾牌呼喚護陣 · 留在盾圈內,
-UI_DESK_GUARD_PAD,護陣時留在盾圈內,
-UI_DESK_CUES,敵招圖解,
-UI_DESK_PHASES,起手　　　　蓄勢　　　　出招,
-UI_DESK_CLUB,稻草人 · 揮棒,
-UI_DESK_BOW,弓手 · 拉弓,
-UI_DESK_MUTED,靜音中 · 可翻看兩種招式,
-UI_DESK_LISTENING,正在試聽,
-UI_DESK_BACK_PAUSE,回到暫停,
-UI_DESK_BACK_DEPARTURE,回到出征選單,Back to departure
-UI_DESK_CHAPTER_STARS,本章已得 %d / %d 星,Chapter stars %d / %d
+空白鍵必殺 · Esc 返回","WASD / Arrows move · Stop to strike
+Space Finisher · Esc Back","WASD／矢印で移動 · 止まって攻撃
+Space 必殺技 · Esc 戻る"
+UI_DESK_CONTROL_TOUCH,拖曳移動 · 放手出招,Drag to move · Release to strike,ドラッグで移動 · 離して攻撃
+UI_DESK_CONTROL_PAD,方向鍵選項 · A 確認 · B 返回,D-Pad select · A Confirm · B Back,方向キー選択 · A 決定 · B 戻る
+UI_DESK_GUARD_KEYS,Q 呼喚護陣 · 留在盾圈內,Q Call Guard · Stay in shield ring,Q で護衛召喚 · 盾の円内へ
+UI_DESK_GUARD_TOUCH,點盾牌呼喚護陣 · 留在盾圈內,Tap Shield to Guard · Stay in ring,盾タップで護衛 · 円内にとどまる
+UI_DESK_GUARD_PAD,護陣時留在盾圈內,Stay inside the shield ring,護衛中は盾の円内にとどまる
+UI_DESK_CUES,敵招圖解,Enemy Cues,敵の合図図解
+UI_DESK_PHASES,起手　　　　蓄勢　　　　出招,Windup　　　Charge　　　Strike,構え　　　　溜め　　　　発動
+UI_DESK_CLUB,稻草人 · 揮棒,Scarecrow · Club,かかし · こん棒
+UI_DESK_BOW,弓手 · 拉弓,Archer · Bowstring,弓兵 · 弓引き
+UI_DESK_MUTED,靜音中 · 可翻看兩種招式,Muted · Inspect both visual cues,消音中 · 2種の合図を確認できます
+UI_DESK_LISTENING,正在試聽,Playing cue…,試聴中…
+UI_DESK_BACK_PAUSE,回到暫停,Back to Pause,一時停止へ戻る
+UI_DESK_BACK_DEPARTURE,回到出征選單,Back to departure,出撃メニューへ
+UI_DESK_CHAPTER_STARS,本章已得 %d / %d 星,Chapter stars %d / %d,この章の星 %d / %d
 UI_DESK_HARD_TERMS,"小怪活力 ×%s · 頭目 ×%s
 傷害 ×%s · 預警時長 %d%%","Enemy HP ×%s · Boss ×%s
-Damage ×%s · Warning %d%%"
+Damage ×%s · Warning %d%%","雑魚元気 ×%s · ボス ×%s
+被ダメ ×%s · 予兆時間 %d%%"
 UI_DESK_CLEAR_TERMS,"過關獎勵
 金幣 ×%s · 零食 ×%s","Clear rewards
-Gold ×%s · Treats ×%s"
-UI_DESK_HOMECOMING,歸途 · 阿瓦隆,
-UI_DESK_HOMECOMING_ALT,藍披風金毛與持盾同伴望向湖畔城堡,
-UI_DESK_STOP_ROLL,暫停捲動,
-UI_DESK_START_ROLL,自動捲動,
-UI_DESK_TO_TEAM,回到製作團隊,
-UI_DESK_TO_LICENSES,跳至授權,
-UI_DESK_CREDIT_KEYS,翻頁鍵或手把肩鍵翻頁,
-UI_TRIAL_FIRST_CLEAR,首次紀錄！清除 %d 波,
+Gold ×%s · Treats ×%s","クリア報酬
+コイン ×%s · おやつ ×%s"
+UI_DESK_HOMECOMING,歸途 · 阿瓦隆,Homeward · Avalon,帰路 · アヴァロン
+UI_DESK_HOMECOMING_ALT,藍披風金毛與持盾同伴望向湖畔城堡,Goldie in a blue cape and shield ally gazing at the lakeside castle,青いマントのゴールデンと盾の仲間が湖畔の城を見つめる
+UI_DESK_STOP_ROLL,暫停捲動,Pause Scroll,スクロール停止
+UI_DESK_START_ROLL,自動捲動,Auto Scroll,自動スクロール
+UI_DESK_TO_TEAM,回到製作團隊,Jump to Credits,制作チームへ
+UI_DESK_TO_LICENSES,跳至授權,Jump to Licenses,ライセンスへ
+UI_DESK_CREDIT_KEYS,翻頁鍵或手把肩鍵翻頁,Page Up/Down or bumpers to turn page,Pageキーや肩ボタンでページ送り
+UI_TRIAL_FIRST_CLEAR,首次紀錄！清除 %d 波,First Record! %d Waves Cleared,初記録！%d 波クリア
 UI_JOURNAL_ARCHER_CAPTION,"稻草人
-弓兵",
-CAMP_PLAY_PAUSE,暫停活動,Pause activity
-CAMP_PLAY_RESUME,繼續活動,Resume
-CAMP_PLAY_SECONDS,%d 秒,%d s
-CAMP_PLAY_ALL_STARS,三星目標已達成,All three stars earned
-CAMP_PLAY_NEXT_STAR,第 %d 星 · 還差 %d,Star %d · %d to go
-CAMP_PLAY_WAKE_KEYS,J / K / L · 對應左中右,J / K / L · left to right
-CAMP_PLAY_WAKE_PAD,方向鍵 左 / 下 / 右 · 敲鈴,D-pad left / down / right
-CAMP_PLAY_FISH_KEYS,A / D 或左右鍵 · 接魚避靴,A / D or arrows · dodge boots
-CAMP_PLAY_FISH_PAD,左搖桿 / 左右鍵 · 接魚避靴,Stick or D-pad · dodge boots
-CAMP_PLAY_SCROLL_KEYS,按住空白鍵拉 · 遇墨放開,Hold Space · release at ink
-CAMP_PLAY_SCROLL_PAD,按住 A 拉 · 遇墨放開,Hold A · release at ink
-CAMP_PLAY_SCROLL_TOUCH,向下拉卷軸 · 遇墨停手,Pull down · let go at ink
-CAMP_PLAY_INK_WAIT,放開 · 等墨跡通過,Let the ink pass
-CAMP_PLAY_INK_CLEAR,墨跡通過 · 可以再拉,Ink cleared · pull again
-UI_CHAR_GOLDEN_KNIGHT,金毛騎士,Golden Knight
-UI_CHAR_MOON_SAGE,月光賢者,Moon Sage
-UI_CHAR_FOREST_RANGER,森林遊俠,Forest Ranger
-UI_CHAR_SHIELD_WARDEN,聖盾守衛,Shield Warden
-UI_CHAR_STORM_WEAVER,風暴術士,Storm Weaver
-UI_CHAR_DAWN_KNIGHT,黎明騎士,Dawn Knight
-UI_CHAR_WARDEN_DESC,停步舉盾，擋住正面的攻擊，再把握時機反擊。,"Stop to raise your shield, block frontal strikes, and counter hard."
-UI_CHAR_WARDEN_TACTIC,移動後停步，開啟 {guard_window} 秒正面格擋；格擋成功後下一擊變為 {counter_mult} 倍。格擋冷卻 {guard_cooldown} 秒。,Stop after moving to raise a {guard_window}s front guard; a blocked hit powers your next strike by {counter_mult}x. Cooldown {guard_cooldown}s.
-UI_CHAR_WARDEN_ULT,守誓之盾,Oathbound Aegis
-UI_CHAR_STORM_DESC,移動蓄積電荷；下一次命中把雷光傳向附近敵人。,Build static charge while moving; your next hit arcs lightning between foes.
-UI_CHAR_STORM_TACTIC,移動 {charge_time} 秒蓄滿雷電；下一發命中時，向附近最多 {chain_count} 名敵人連鎖放電。,Move for {charge_time}s to charge; your next hit chains lightning to up to {chain_count} nearby foes.
-UI_CHAR_STORM_ULT,雷鳴星落,Thunder Starfall
-UI_CHAR_DAWN_DESC,近戰命中積蓄晨光，必殺技讓劍刃暫時伸向遠方。,Melee hits build dawnlight; your Finisher extends radiant sword waves.
-UI_CHAR_DAWN_TACTIC,近戰命中 {charge_hits} 次充滿光能；使用必殺後，獲得 {radiance_duration} 秒遠攻光刃。,Land {charge_hits} melee hits to charge; casting Finisher grants {radiance_duration}s of ranged light blades.
-UI_CHAR_DAWN_ULT,破曉光刃,Daybreak Blade
-UI_CHAR_OWNED,已擁有,Owned
-UI_CHAR_LOCKED,待解鎖,Locked
-UI_CHAR_PERMANENT,永久角色 · 可隨時出征,Permanent Hero · Ready Anytime
-UI_CHAR_ACCESS_DENIED,請選擇已擁有的角色，或領取一局試玩。,Pick an owned hero or claim a daily trial.
-UI_CHAR_MASTERY,%s · 完成 %d 關,%s · %d Cleared
-UI_CHAR_MASTERY_NEXT,再完成 %d 關，取得下一枚熟練稱號。,Clear %d more stages for the next mastery title.
-UI_CHAR_UNLOCK_COST,永久解鎖：%d 金幣 或 %d 角色碎片,Unlock: %d Coins or %d Hero Shards
-UI_CHAR_WALLET,持有：%d 金幣 · %d 角色碎片,Owned: %d Coins · %d Hero Shards
-UI_CHAR_USE_COINS,用金幣解鎖,Unlock w/ Coins
-UI_CHAR_USE_SHARDS,用碎片解鎖,Unlock w/ Shards
-UI_CHAR_SHARD_GAP,還差 %d 角色碎片；通關會持續累積。,Need %d more Hero Shards; earned from clears.
-UI_CHAR_SHARD_READY,碎片已足夠，可永久解鎖。,Enough shards to unlock permanently!
-UI_CHAR_TARGET,設為旅途目標,Set Journey Goal
-UI_CHAR_TARGET_SET,目前旅途目標,Active Goal
+弓兵","Scarecrow
+Archer","かかし
+弓兵"
+CAMP_PLAY_PAUSE,暫停活動,Pause activity,一時停止
+CAMP_PLAY_RESUME,繼續活動,Resume,再開する
+CAMP_PLAY_SECONDS,%d 秒,%d s,%d 秒
+CAMP_PLAY_ALL_STARS,三星目標已達成,All three stars earned,星3目標達成！
+CAMP_PLAY_NEXT_STAR,第 %d 星 · 還差 %d,Star %d · %d to go,星%d まであと %d
+CAMP_PLAY_WAKE_KEYS,J / K / L · 對應左中右,J / K / L · left to right,J / K / L · 左／中／右
+CAMP_PLAY_WAKE_PAD,方向鍵 左 / 下 / 右 · 敲鈴,D-pad left / down / right,十字キー 左／下／右 · ベル
+CAMP_PLAY_FISH_KEYS,A / D 或左右鍵 · 接魚避靴,A / D or arrows · dodge boots,A / D または左右キー · 魚キャッチ
+CAMP_PLAY_FISH_PAD,左搖桿 / 左右鍵 · 接魚避靴,Stick or D-pad · dodge boots,スティック／左右 · 魚キャッチ
+CAMP_PLAY_SCROLL_KEYS,按住空白鍵拉 · 遇墨放開,Hold Space · release at ink,Space長押しで引く · インクで離す
+CAMP_PLAY_SCROLL_PAD,按住 A 拉 · 遇墨放開,Hold A · release at ink,A長押しで引く · インクで離す
+CAMP_PLAY_SCROLL_TOUCH,向下拉卷軸 · 遇墨停手,Pull down · let go at ink,下に引いて伸ばす · インクで止める
+CAMP_PLAY_INK_WAIT,放開 · 等墨跡通過,Let the ink pass,離して！インク通過待ち
+CAMP_PLAY_INK_CLEAR,墨跡通過 · 可以再拉,Ink cleared · pull again,通過完了 · 引いてOK！
+UI_CHAR_GOLDEN_KNIGHT,金毛騎士,Golden Knight,ゴールデンナイト
+UI_CHAR_MOON_SAGE,月光賢者,Moon Sage,ムーンセージ
+UI_CHAR_FOREST_RANGER,森林遊俠,Forest Ranger,フォレストレンジャー
+UI_CHAR_SHIELD_WARDEN,聖盾守衛,Shield Warden,シールドウォーデン
+UI_CHAR_STORM_WEAVER,風暴術士,Storm Weaver,ストームウィーバー
+UI_CHAR_DAWN_KNIGHT,黎明騎士,Dawn Knight,ドーンナイト
+UI_CHAR_WARDEN_DESC,停步舉盾，擋住正面的攻擊，再把握時機反擊。,"Stop to raise your shield, block frontal strikes, and counter hard.",立ち止まって盾を構え、正面攻撃を防いで強烈に反撃。
+UI_CHAR_WARDEN_TACTIC,移動後停步，開啟 {guard_window} 秒正面格擋；格擋成功後下一擊變為 {counter_mult} 倍。格擋冷卻 {guard_cooldown} 秒。,Stop after moving to raise a {guard_window}s front guard; a blocked hit powers your next strike by {counter_mult}x. Cooldown {guard_cooldown}s.,移動後に止まると{guard_window}秒間正面ガード。成功すると次の一撃が{counter_mult}倍。待機{guard_cooldown}秒。
+UI_CHAR_WARDEN_ULT,守誓之盾,Oathbound Aegis,誓いの聖盾
+UI_CHAR_STORM_DESC,移動蓄積電荷；下一次命中把雷光傳向附近敵人。,Build static charge while moving; your next hit arcs lightning between foes.,移動して雷を溜め、次の命中で周囲の敵へ電撃を連鎖。
+UI_CHAR_STORM_TACTIC,移動 {charge_time} 秒蓄滿雷電；下一發命中時，向附近最多 {chain_count} 名敵人連鎖放電。,Move for {charge_time}s to charge; your next hit chains lightning to up to {chain_count} nearby foes.,{charge_time}秒移動で雷チャージ完了。次の命中で周囲最大{chain_count}体に連鎖放電。
+UI_CHAR_STORM_ULT,雷鳴星落,Thunder Starfall,サンダースターフォール
+UI_CHAR_DAWN_DESC,近戰命中積蓄晨光，必殺技讓劍刃暫時伸向遠方。,Melee hits build dawnlight; your Finisher extends radiant sword waves.,近接命中で暁光を溜め、必殺技で遠距離まで光刃を放つ。
+UI_CHAR_DAWN_TACTIC,近戰命中 {charge_hits} 次充滿光能；使用必殺後，獲得 {radiance_duration} 秒遠攻光刃。,Land {charge_hits} melee hits to charge; casting Finisher grants {radiance_duration}s of ranged light blades.,近接{charge_hits}回命中で満タン。必殺技後、{radiance_duration}秒間遠距離光刃に変化。
+UI_CHAR_DAWN_ULT,破曉光刃,Daybreak Blade,暁光の剣刃
+UI_CHAR_OWNED,已擁有,Owned,所持済み
+UI_CHAR_LOCKED,待解鎖,Locked,未開放
+UI_CHAR_PERMANENT,永久角色 · 可隨時出征,Permanent Hero · Ready Anytime,永久解放 · いつでも出撃可能
+UI_CHAR_ACCESS_DENIED,請選擇已擁有的角色，或領取一局試玩。,Pick an owned hero or claim a daily trial.,所持済みの騎士か、1回お試しを選んでください。
+UI_CHAR_MASTERY,%s · 完成 %d 關,%s · %d Cleared,%s · %d ステージ達成
+UI_CHAR_MASTERY_NEXT,再完成 %d 關，取得下一枚熟練稱號。,Clear %d more stages for the next mastery title.,あと %d ステージクリアで次の称号を獲得。
+UI_CHAR_UNLOCK_COST,永久解鎖：%d 金幣 或 %d 角色碎片,Unlock: %d Coins or %d Hero Shards,永久解放：%d コイン または %d かけら
+UI_CHAR_WALLET,持有：%d 金幣 · %d 角色碎片,Owned: %d Coins · %d Hero Shards,所持：%d コイン · %d かけら
+UI_CHAR_USE_COINS,用金幣解鎖,Unlock w/ Coins,コインで解放
+UI_CHAR_USE_SHARDS,用碎片解鎖,Unlock w/ Shards,かけらで解放
+UI_CHAR_SHARD_GAP,還差 %d 角色碎片；通關會持續累積。,Need %d more Hero Shards; earned from clears.,かけらがあと %d 個必要です（クリアで獲得）。
+UI_CHAR_SHARD_READY,碎片已足夠，可永久解鎖。,Enough shards to unlock permanently!,かけらが揃いました！永久解放できます。
+UI_CHAR_TARGET,設為旅途目標,Set Journey Goal,旅の目標にする
+UI_CHAR_TARGET_SET,目前旅途目標,Active Goal,現在の目標
 UI_CHAR_UNLOCK_CONFIRM,"解鎖 %s
 花費 %d %s，之後餘下 %d。","Unlock %s
-Spend %d %s (%d remaining)."
-UI_CHAR_COINS,金幣,Coins
-UI_CHAR_SHARDS,角色碎片,Hero Shards
-UI_CHAR_CONFIRM_UNLOCK,確認解鎖,Confirm Unlock
-UI_CHAR_SAVE_FAILED,尚未儲存成功，請再試一次；解鎖不會扣款。,Save failed. Please retry; nothing was deducted.
-UI_CHAR_ACTION_FAILED,這次未能完成；請查看餘額或試玩名額。,Action unavailable. Check balance or daily trial.
-UI_CHAR_RETRY_SAVE,重試儲存,Retry Save
-UI_CHAR_TRIAL_RESERVED,試玩已領取,Trial Claimed
-UI_CHAR_TRIAL_MOCK,領取獨立試玩,Claim Mock Trial
-UI_CHAR_TRIAL_FREE,免費領取一局,Claim Free Trial
-UI_CHAR_TRIAL_LATER,每日廣告試玩尚未開放。,Daily ad trial is not yet open.
-UI_CHAR_TRIAL_RULE,兩名進階角色共用每日一次名額。故事試玩可完成整章；續玩不再扣名額。,Shared daily trial between advanced heroes. Good for a full chapter.
-UI_CHAR_TRIAL_RESERVED_NOTE,一局試玩已備妥，出征才開始。,Trial ready—starts when you embark.
-UI_CHAR_TRIAL_ACTIVE_NOTE,試玩正在進行，請從標題繼續原局。,Trial active. Continue from Title.
-UI_CHAR_TRIAL_OCCUPIED,今天的名額已留給另一名角色。,Today's trial is reserved for another hero.
-UI_CHAR_CLOCK_CHANGED,裝置時間有變動；原有試玩仍可繼續。,Device clock changed; active trial continues.
-UI_CHAR_TRIAL_USED,今天已使用一局試玩。,Today's trial has been used.
-UI_CHAR_TRIAL_AVAILABLE,今日還有一局試玩名額。,1 free trial available today.
-UI_CHAR_RESET_IN,下一次更新：%02d 小時 %02d 分鐘,Resets in %02dh %02dm
-UI_CHAR_START_TRIAL,開始一局試玩,Start Trial Run
-UI_CHAR_TRIAL_COMPLETE,這一章試玩已完成。可選擇已擁有的角色繼續旅途。,Chapter trial complete. Pick an owned hero to continue.
-UI_CHAR_BUNDLE_ACCESS,包含於成長基金或全角色包；商店稍後開放。,Included in Growth Fund or All-Heroes Bundle.
-UI_CHAR_VISIT_NOTICE,六角獨立試玩 · 不影響冒險存檔,Roster Preview · Normal save untouched
-UI_CHAR_COUNTER_READY,反擊已就緒,Counter Ready
-UI_CHAR_GUARD_ACTIVE,正面格擋中,Guarding
-UI_CHAR_GUARD_STEP,停步舉盾,Stop to Guard
-UI_CHAR_STORM_READY,連鎖雷已就緒,Chain Ready
-UI_CHAR_STORM_CHARGE,移動蓄電,Move to Charge
-UI_CHAR_DAWN_ACTIVE,光刃形態,Radiant Blade
-UI_CHAR_DAWN_READY,必殺可啟動光刃,Finisher Ready
-UI_CHAR_DAWN_CHARGE,近戰積蓄晨光,Strike to Charge
-UI_JOURNEY_TITLE,旅途手記,Journey Log
-UI_JOURNEY_FIRST_STEP,先完成 1-1：移動閃避，停步出招。,"Clear 1-1 first: move to dodge, stop to strike."
-UI_JOURNEY_TARGET,下一目標：%s，還差 %d 角色碎片。,Next goal: %s (%d Hero Shards needed).
-UI_JOURNEY_TARGET_READY,%s 的碎片已足夠，選角時可解鎖。,%s is ready to unlock in Hero Select!
-UI_JOURNEY_NEXT_STYLE,下一個新玩法：%s。,Next playstyle: %s.
-UI_JOURNEY_CHAPTER,下一目標：完成第 %d 章的頭目戰。,Next goal: Defeat the Chapter %d Boss.
-UI_JOURNEY_MASTERY_GOAL,六章足跡已齊；換一名角色，試出新的搭配。,All 6 chapters explored! Try a new hero build.
-UI_JOURNEY_TOTAL,旅途足跡 %d / %d · 角色碎片 %d,Progress %d / %d · Hero Shards %d
-UI_JOURNEY_REWARDS,首次完成一關：%d 碎片；再次通關：%d 碎片。,First clear: %d Shards · Replay: %d Shards.
-UI_JOURNEY_NO_EXPIRY,足跡、碎片和熟練度會一直保留；按自己的步調冒險。,"Progress, shards, and mastery never expire."
-UI_JOURNEY_CHAPTER_RECORD,第 %d 章 · %d / %d 關完成,Chapter %d · %d / %d Cleared
-UI_JOURNEY_ROSTER,騎士足跡,Knight Roster
+Spend %d %s (%d remaining).","%s を解放
+%d %s を消費します（残り %d）。"
+UI_CHAR_COINS,金幣,Coins,コイン
+UI_CHAR_SHARDS,角色碎片,Hero Shards,騎士のかけら
+UI_CHAR_CONFIRM_UNLOCK,確認解鎖,Confirm Unlock,解放を確定
+UI_CHAR_SAVE_FAILED,尚未儲存成功，請再試一次；解鎖不會扣款。,Save failed. Please retry; nothing was deducted.,保存に失敗しました。通貨は消費されていません。
+UI_CHAR_ACTION_FAILED,這次未能完成；請查看餘額或試玩名額。,Action unavailable. Check balance or daily trial.,実行できません。残高またはお試し枠をご確認ください。
+UI_CHAR_RETRY_SAVE,重試儲存,Retry Save,保存を再試行
+UI_CHAR_TRIAL_RESERVED,試玩已領取,Trial Claimed,お試し取得済み
+UI_CHAR_TRIAL_MOCK,領取獨立試玩,Claim Mock Trial,模擬お試しを取得
+UI_CHAR_TRIAL_FREE,免費領取一局,Claim Free Trial,無料お試しを取得
+UI_CHAR_TRIAL_LATER,每日廣告試玩尚未開放。,Daily ad trial is not yet open.,広告お試しは準備中です。
+UI_CHAR_TRIAL_RULE,兩名進階角色共用每日一次名額。故事試玩可完成整章；續玩不再扣名額。,Shared daily trial between advanced heroes. Good for a full chapter.,上級2騎士で1日1回のお試し枠を共有。1章まるごと遊べます。
+UI_CHAR_TRIAL_RESERVED_NOTE,一局試玩已備妥，出征才開始。,Trial ready—starts when you embark.,お試し準備完了。出撃すると開始します。
+UI_CHAR_TRIAL_ACTIVE_NOTE,試玩正在進行，請從標題繼續原局。,Trial active. Continue from Title.,お試し進行中。タイトルから続きを再開できます。
+UI_CHAR_TRIAL_OCCUPIED,今天的名額已留給另一名角色。,Today's trial is reserved for another hero.,本日のお試し枠は別の騎士に使用中です。
+UI_CHAR_CLOCK_CHANGED,裝置時間有變動；原有試玩仍可繼續。,Device clock changed; active trial continues.,端末時刻の変更を検知しました。現在のお試しは継続できます。
+UI_CHAR_TRIAL_USED,今天已使用一局試玩。,Today's trial has been used.,本日のお試しは使用済みです。
+UI_CHAR_TRIAL_AVAILABLE,今日還有一局試玩名額。,1 free trial available today.,本日のお試しが1回残っています。
+UI_CHAR_RESET_IN,下一次更新：%02d 小時 %02d 分鐘,Resets in %02dh %02dm,次の更新まで：%02d時間 %02d分
+UI_CHAR_START_TRIAL,開始一局試玩,Start Trial Run,お試し出撃する
+UI_CHAR_TRIAL_COMPLETE,這一章試玩已完成。可選擇已擁有的角色繼續旅途。,Chapter trial complete. Pick an owned hero to continue.,この章のお試しは完了しました。所持騎士で続けられます。
+UI_CHAR_BUNDLE_ACCESS,包含於成長基金或全角色包；商店稍後開放。,Included in Growth Fund or All-Heroes Bundle.,成長ファンドまたは全騎士パックに含まれます。
+UI_CHAR_VISIT_NOTICE,六角獨立試玩 · 不影響冒險存檔,Roster Preview · Normal save untouched,6騎士独立プレビュー · 通常セーブに影響しません
+UI_CHAR_COUNTER_READY,反擊已就緒,Counter Ready,反撃準備OK
+UI_CHAR_GUARD_ACTIVE,正面格擋中,Guarding,正面ガード中
+UI_CHAR_GUARD_STEP,停步舉盾,Stop to Guard,止まって盾構え
+UI_CHAR_STORM_READY,連鎖雷已就緒,Chain Ready,連鎖雷準備OK
+UI_CHAR_STORM_CHARGE,移動蓄電,Move to Charge,移動で蓄電
+UI_CHAR_DAWN_ACTIVE,光刃形態,Radiant Blade,光刃モード
+UI_CHAR_DAWN_READY,必殺可啟動光刃,Finisher Ready,必殺で光刃発動
+UI_CHAR_DAWN_CHARGE,近戰積蓄晨光,Strike to Charge,近接で暁光蓄積
+UI_JOURNEY_TITLE,旅途手記,Journey Log,旅の手帳
+UI_JOURNEY_FIRST_STEP,先完成 1-1：移動閃避，停步出招。,"Clear 1-1 first: move to dodge, stop to strike.",まずは1-1をクリア：動いて回避、止まって攻撃。
+UI_JOURNEY_TARGET,下一目標：%s，還差 %d 角色碎片。,Next goal: %s (%d Hero Shards needed).,次の目標：%s（あと %d かけら）
+UI_JOURNEY_TARGET_READY,%s 的碎片已足夠，選角時可解鎖。,%s is ready to unlock in Hero Select!,%s のかけらが揃いました！騎士選択で解放できます。
+UI_JOURNEY_NEXT_STYLE,下一個新玩法：%s。,Next playstyle: %s.,次の新スタイル：%s
+UI_JOURNEY_CHAPTER,下一目標：完成第 %d 章的頭目戰。,Next goal: Defeat the Chapter %d Boss.,次の目標：第%d章のボスを撃破しよう。
+UI_JOURNEY_MASTERY_GOAL,六章足跡已齊；換一名角色，試出新的搭配。,All 6 chapters explored! Try a new hero build.,全6章を踏破！別の騎士で新たな戦い方を試そう。
+UI_JOURNEY_TOTAL,旅途足跡 %d / %d · 角色碎片 %d,Progress %d / %d · Hero Shards %d,旅の足跡 %d / %d · かけら %d
+UI_JOURNEY_REWARDS,首次完成一關：%d 碎片；再次通關：%d 碎片。,First clear: %d Shards · Replay: %d Shards.,初回クリア：%dかけら · 再クリア：%dかけら
+UI_JOURNEY_NO_EXPIRY,足跡、碎片和熟練度會一直保留；按自己的步調冒險。,"Progress, shards, and mastery never expire.",足跡・かけら・熟練度は永久保存。マイペースに進めよう。
+UI_JOURNEY_CHAPTER_RECORD,第 %d 章 · %d / %d 關完成,Chapter %d · %d / %d Cleared,第%d章 · %d / %d ステージ完了
+UI_JOURNEY_ROSTER,騎士足跡,Knight Roster,騎士の記録
 UI_JOURNEY_RESULT,"角色碎片 +%d
 %s · 熟練度累積 %d 關","Hero Shards +%d
-%s · %d Cleared"
-UI_JOURNEY_RANK_UP,取得稱號：%s,Title Earned: %s
-UI_JOURNEY_FAILURE,已取得的碎片與通關足跡會保留。,Collected shards and progress are saved.
-UI_JOURNEY_RANK_0,初上旅途,Novice Pup
-UI_JOURNEY_RANK_1,漸入佳境,Squire
-UI_JOURNEY_RANK_2,熟練旅者,Pathfinder
-UI_JOURNEY_RANK_3,戰術行家,Tactician
-UI_JOURNEY_RANK_4,王國名將,Royal Champion
-UI_JOURNEY_RANK_5,阿瓦隆傳奇,Legend of Avalon
-UI_JOURNEY_SAVE_PENDING,進度尚未儲存成功。請再試一次，完成後即可安心離開。,Save pending. Please retry before leaving.
-UI_CHAR_ENDLESS_RESUME,無盡試煉已保存至第 %d 波。繼續時從下一波開始。,Endless saved at Wave %d. Resume on next wave.
-UI_CHAR_TRIAL_BADGE,本局試玩,Trial
-UI_CHAR_CONTINUE_ENDLESS,繼續無盡試煉,Continue Endless
-UI_CHAR_COIN_GAP,金幣還差 %d,Need %d more Coins
-UI_SHOP_TITLE,王室商店,Royal Shop
-UI_SHOP_SETTINGS,設定,Settings
-UI_SHOP_ARMORY,軍械工坊,Armory
-UI_SHOP_MOCK_NOTICE,獨立模擬存檔 · 所有購買均不收費,Isolated Mock Save · No real charges
-UI_SHOP_PREVIEW_NOTICE,商店預覽 · 真實付款尚未開放,Shop Preview · Real billing not yet active
-UI_SHOP_STARTER,初征禮包,Starter Pack
-UI_SHOP_STARTER_DETAIL,一次性禮包：尋路葉盤 Lv.1、金幣與寶石。裝備也可在冒險中取得；沒有期限。,"One-time pack: Leaf Compass Lv.1, Coins & Gems. Gear can also be earned in-game."
-UI_SHOP_AD_FREE,永久免廣告,Permanent Ad-Free
-UI_SHOP_AD_FREE_DETAIL,永久權益。每日角色試玩可直接領取，次數不變。獎勵復活、雙倍金幣與重抽入口尚待開放。,Permanent pass. Claim daily hero trials and rewarded supplies with zero ad wait.
-UI_SHOP_HERO_EARNED,永久解鎖這名角色。也可用遊戲內金幣或角色碎片免費解鎖。,"Unlock permanently, or earn free with Coins or Hero Shards."
-UI_SHOP_HERO_PREMIUM,永久解鎖這種玩法。也可在選角頁查看每日一局試玩資格。,"Unlock permanently, or try daily via Hero Select."
-UI_SHOP_ALL_HEROES,全角色組合,All-Heroes Bundle
-UI_SHOP_ALL_HEROES_DETAIL,永久解鎖目前六名角色，包括黎明騎士。不包含免廣告或成長基金獎勵。,"Permanently unlocks all 6 heroes, including Dawn Knight. Excludes Ad-Free and Growth Fund."
-UI_SHOP_NEW_HEROES,本次新增：%s,Unlocks: %s
-UI_SHOP_BUNDLE_NO_PRORATE,組合價格固定，已擁有角色不會再次發放，也不折抵價格。,Fixed bundle price; owned heroes are not duplicated or prorated.
-UI_SHOP_FUND,旅程成長基金,Journey Growth Fund
-UI_SHOP_FUND_DETAIL,"立即解鎖黎明騎士；六章內十個指定關卡，共 1,000 寶石與三件裝備。已通關部分立即補領，之後通關自動發獎。","Instantly unlocks Dawn Knight + 1,000 Gems & 3 gear pieces across 10 chapter milestones."
-UI_SHOP_GEMS,%d 寶石,%d Gems
-UI_SHOP_CURRENCY_DETAIL,可重複購買的消耗品。寶石不會過期；恢復購買不會重新發放已領取的寶石。,Repeatable gem pack. Gems never expire.
-UI_SHOP_REWARD_COINS,%d 金幣,%d Coins
-UI_SHOP_REWARD_GEMS,%d 寶石,%d Gems
-UI_SHOP_REWARD_SHARDS,%d 星鐵,%d Star-Iron
-UI_SHOP_DUPLICATE_GEAR,若已收藏相同裝備，改領 %d 星鐵；不覆蓋原有等級。,Duplicate gear converts into %d Star-Iron without losing upgrade rank.
-UI_SHOP_TAB_FEATURED,精選,Featured
-UI_SHOP_TAB_HEROES,角色,Heroes
-UI_SHOP_TAB_GROWTH,旅程,Fund
-UI_SHOP_TAB_CURRENCY,寶石,Gems
-UI_SHOP_RESTORE,恢復購買,Restore
-UI_SHOP_WALLET,金幣 %d · 寶石 %d,Coins %d · Gems %d
-UI_SHOP_OWNED,已擁有,Owned
-UI_SHOP_UNAVAILABLE,尚未開放購買,Unavailable
-UI_SHOP_TRY_MOCK,開啟獨立購買測試,Open Mock Purchase Sandbox
-UI_SHOP_RETURN_NORMAL,回到普通存檔,Return to Normal Save
-UI_SHOP_STARTER_LOCKED,首次通過 1-1 後開放。,Unlocks after clearing 1-1.
-UI_SHOP_CONFIRM,模擬購買「%s」；參考價格 %s，不會收費。,"Mock purchase ""%s"" (%s)? No real charge."
-UI_SHOP_CANCEL,取消,Cancel
-UI_SHOP_CONFIRM_MOCK,確認模擬購買,Confirm Mock Buy
-UI_SHOP_BUY_MOCK,檢視模擬購買 · %s,Mock Buy · %s
-UI_SHOP_MILESTONES,六章旅程 · 十個里程碑,6 Chapters · 10 Milestones
-UI_SHOP_COLLECTED,已領取,Claimed
-UI_SHOP_REACHED,已通關，待領取,Ready
-UI_SHOP_NOT_REACHED,尚未通關,Locked
-UI_SHOP_MOCK_CLEAR,測試：完成下一個里程碑,Test: Clear Next Milestone
-UI_SHOP_WORKING,正在處理，請稍候…,Processing…
-UI_SHOP_PENDING_DELIVERY,有已確認但尚待完成的模擬交易。先補領，毋須再次購買。,Pending confirmed mock receipt found. Claim before buying again.
-UI_SHOP_RETRY_DELIVERY,補領已確認獎勵,Claim Pending Reward
-UI_SHOP_SUCCESS,已保存購買內容。,Purchase saved.
-UI_SHOP_RESTORED,已恢復永久權益；消耗品不會重發。,Permanent entitlements restored.
-UI_SHOP_NOTHING_RESTORE,查詢完成，沒有可恢復的永久購買。,No permanent purchases to restore.
-UI_SHOP_FUND_GRANTED,已自動領取 %d 個基金里程碑。,Auto-claimed %d Growth Fund milestones.
-UI_SHOP_RESULT_FUND,基金 %s：%s,Fund %s: %s
-UI_SHOP_RESULT_CANCELLED,已取消，沒有發放獎勵。,Purchase cancelled.
-UI_SHOP_RESULT_FAILED,查詢失敗，現有權益與餘額維持不變。,Purchase failed. Balances unchanged.
-UI_SHOP_RESULT_UNAVAILABLE,付款服務尚未接通。可開啟獨立測試存檔體驗模擬購買。,Store billing not yet active. Try the mock sandbox.
-UI_SHOP_RESULT_PENDING,尚待核准，未發放獎勵。,Pending approval.
-UI_SHOP_RESULT_SAVE_FAILED,未能保存，獎勵尚未領取。請補領已確認獎勵，勿重複購買。,Save failed. Please retry pending delivery.
-UI_SHOP_RESULT_PROVIDER_SAVE_FAILED,模擬收據未能保存，沒有完成購買。,Mock receipt save failed.
-UI_SHOP_RESULT_ALREADY_OWNED,已擁有此內容，毋須重複購買。,Already owned.
-UI_SHOP_RESULT_NOT_ELIGIBLE,首次通過 1-1 後才會開放。,Clear 1-1 first to unlock.
-UI_SHOP_RESULT_BUSY,上一項操作仍在處理。,Another request is in progress.
-UI_SHOP_RESULT_PENDING_DELIVERY,先補領已確認獎勵，毋須再次購買。,Claim pending receipt first.
-UI_SHOP_RESULT_WALLET_FULL,餘額已達上限；獎勵仍待領取，請先騰出空間。,Wallet full; free up space before claiming.
-UI_SHOP_RESULT_INVALID_RECEIPT,收據未通過核對，沒有更改餘額。,Receipt verification failed.
-UI_SHOP_RESULT_INVALID_PRODUCT,無法取得此商品。,Product unavailable.
-UI_SHOP_RESULT_ALL_MILESTONES,十個示範里程碑均已完成。,All 10 demo milestones completed.
-UI_SHOP_SETTING_SOUND_ON,音效,SFX
-UI_SHOP_SETTING_MUSIC_ON,音樂,Music
-UI_SHOP_SETTING_HAPTICS_ON,震動,Haptics
-UI_SHOP_MOCK_VERIFIED,下次模擬：成功,Next Mock: Verified
-UI_SHOP_MOCK_CANCELLED,下次模擬：取消,Next Mock: Cancelled
-UI_SHOP_MOCK_FAILED,下次模擬：失敗,Next Mock: Failed
-UI_SHOP_MOCK_PENDING,下次模擬：待核准,Next Mock: Pending
-UI_SHOP_STARTER_INVITE,初征完成,First Victory!
-UI_SHOP_STARTER_INVITE_DETAIL,初征禮包已開放。可在商店查看，也可直接繼續冒險；稍後仍能購買。,Starter Pack unlocked! Check the Royal Shop now or anytime later.
-UI_SHOP_SKIP,稍後再看,Later
-UI_SHOP_VIEW_STARTER,查看禮包,View Pack
-UI_SHOP_WALLET_FULL,金幣 %d · 寶石 %d · 星鐵 %d · 碎片 %d,Coins %d · Gems %d · Iron %d · Shards %d
-UI_SHOP_TAG_STARTER,超值首充,Best First Buy
-UI_SHOP_TAG_RECOMMENDED,最推薦,Top Pick
-UI_SHOP_TAG_BUNDLE,全收集,All 6
-UI_SHOP_TAG_POPULAR,熱銷,Popular
-UI_SHOP_TAG_BEST_VALUE,最高回饋,Best Value
-UI_FORGE_SECTION,王室鍛造補給 · 消耗寶石與多餘碎片,Royal Forge · Spend Gems & Extra Shards
-UI_FORGE_PITY_HINT,保底進度：再抽 %d 次必出史詩裝備或星鐵大禮,Epic Pity: %d pulls to guaranteed Epic gear or Star-Iron
-UI_FORGE_CHEST_1,鍛造寶箱 ×1,Forge Chest x1
-UI_FORGE_CHEST_1_DETAIL,60 寶石 · 必得星鐵與金幣，20% 機率出史詩（10 抽保底）,"60 Gems · Guaranteed Star-Iron & Coins, 20% Epic (10-pull pity)"
-UI_FORGE_CHEST_10,鍛造十連箱,Forge Chest x10
-UI_FORGE_CHEST_10_DETAIL,540 寶石（9 折）· 必含至少 1 次史詩裝備或 25 星鐵大獎,540 Gems (10% off) · Guaranteed Epic gear or 25 Star-Iron
-UI_FORGE_SHARD_CRATE,星鐵鍛造匣,Star-Iron Crate
-UI_FORGE_SHARD_CRATE_DETAIL,50 寶石 → 直接兌換 18 星鐵（鍛造升階專用）,50 Gems -> 18 Star-Iron for gear upgrades
-UI_FORGE_COIN_POUCH,皇家金幣袋,Royal Coin Pouch
-UI_FORGE_COIN_POUCH_DETAIL,40 寶石 → 直接兌換 600 金幣,40 Gems -> 600 Coins
-UI_FORGE_SHARD_REFINE,碎片淬鍊,Shard Refining
-UI_FORGE_SHARD_REFINE_DETAIL,10 角色碎片 → 8 星鐵（消化多餘角色碎片）,10 Hero Shards -> 8 Star-Iron
-UI_FORGE_BADGE_PITY,10抽保底,10x Pity
-UI_FORGE_BADGE_TEN,9折必中,10% Off
-UI_FORGE_BADGE_DIRECT,穩定兌換,Direct
-UI_FORGE_BADGE_SURPLUS,碎片轉化,Convert
-UI_FORGE_COST_GEMS,%d 寶石,%d Gems
-UI_FORGE_COST_HERO_SHARDS,%d 碎片,%d Shards
-UI_FORGE_SUCCESS,鍛造補給完成：%s,Forge complete: %s
-UI_FORGE_NEW_GEAR,獲得新史詩裝備：%s,New Epic Gear: %s
-UI_FORGE_INSUFFICIENT,餘額不足，可繼續冒險收集。,Not enough currency. Keep adventuring!
-UI_SETTING_LANGUAGE,語言：%s,Language: %s
-UI_AD_DAILY_SUPPLY,王室免費寶石補給,Royal Daily Gem Supply
-UI_AD_DAILY_SUPPLY_DETAIL_FREE,免廣告特權 · 今日可免費直領 +15 寶石（剩餘 %d/%d）,Ad-Free VIP · Claim +15 Gems instantly (%d/%d left)
-UI_AD_DAILY_SUPPLY_DETAIL_AD,觀看短片補給 +15 寶石（剩餘 %d/%d）,Watch a short video for +15 Gems (%d/%d left)
-UI_AD_CLAIM_FREE,免費直領,Claim Free
-UI_AD_WATCH,觀看領取,Watch Ad
-UI_AD_CLAIMED_TODAY,今日已領完,Done Today
-UI_AD_SUPPLY_SUCCESS,已領取王室補給：+%d 寶石！,Royal Supply claimed: +%d Gems!
-EQUIP_TRAINING_SWORD,衛兵長劍,Guard Longsword
-EQUIP_APPRENTICE_STAFF,橡木法杖,Oak Staff
-EQUIP_ASH_BOW,白蠟木弓,Ashwood Bow
-EQUIP_QUILTED_VEST,衛兵棉甲,Quilted Tunic
-EQUIP_RANGER_JACKET,林地皮甲,Woodland Jerkin
-EQUIP_APPRENTICE_ROBE,見習長袍,Novice Robe
-EQUIP_SUNBLADE,日誓之刃,Sunvow Blade
-EQUIP_MOONSTAFF,月環法杖,Moonring Staff
-EQUIP_STORMBOW,翠雷長弓,Verdant Stormbow
-EQUIP_OATHPLATE,守誓鎧甲,Oathkeeper Plate
-EQUIP_MISTCLOAK,霧行披風,Mistwalker Cloak
-EQUIP_STARROBE,星圖法衣,Starweave Vestment
-EQUIP_PACK_BELL,圓桌召集鈴,Roundtable Bell
-EQUIP_HEARTH_HEART,爐火之心,Hearthstone Heart
-EQUIP_LEAF_COMPASS,尋路葉盤,Leaf Compass
-EQUIP_STAR_HOURGLASS,星砂時計,Stardust Hourglass
-EQUIP_THORN_BADGE,荊棘守護章,Thornward Crest
-EQUIP_AVALON_GRAIL,阿瓦隆聖杯,Grail of Avalon
-EQUIP_ELEM_EARTH,大地,Earth
-EQUIP_ELEM_WATER,流水,Water
-EQUIP_ELEM_FIRE,烈焰,Fire
-EQUIP_ELEM_WIND,疾風,Wind
-UI_RETENTION_PATROL_TITLE,騎士團離線巡邏,Royal Offline Patrol
-UI_RETENTION_PATROL_TIME,已巡邏 %02d:%02d（上限 12 小時）,Patrolled %02dh %02dm (12h max)
-UI_RETENTION_PATROL_WAIT,巡邏中（滿 10 分鐘可領取）,Patrolling (claim at 10m)
-UI_RETENTION_PATROL_CLAIM,領取巡邏補給,Claim Patrol
-UI_RETENTION_PATROL_CLAIMED,已收下巡邏補給：%s,Patrol claimed: %s
-UI_RETENTION_CARNIVAL_TITLE,七日騎士見面禮,7-Day Knight's Welcome
-UI_RETENTION_DAY_LABEL,第%d天,Day %d
-UI_RETENTION_CLAIM_DAY,領取第 %d 天見面禮,Claim Day %d Gift
-UI_RETENTION_CLAIMED_TODAY,今日已簽到 · 明天繼續領取,Checked in · Return tomorrow
-UI_RETENTION_ALL_DONE,七日見面禮已全數領完！,All 7 Welcome Gifts claimed!
-UI_RETENTION_CARNIVAL_CLAIMED,第 %d 天簽到完成：%s,Day %d claimed: %s
-UI_RETENTION_REWARD_HERO_SHARDS,%d 角色碎片,%d Hero Shards
-UI_RETENTION_READY_BADGE,有禮可領,Gift Ready
-UI_REVIVE_FREE_VIP,免廣告免費復活,Free Revive (Ad-Free)
-UI_REVIVE_AD,看廣告免費復活,Watch Ad to Revive
-UI_REVIVE_FREE_HINT,免廣告特權 · 原地免費醒來（不扣零食）,Ad-Free Perk · Instant revive (0 snacks)
-UI_RESULTS_DOUBLE_COINS_VIP,免廣告雙倍 +%d 金幣（剩 %d 次）,Ad-Free 2x +%d Coins (%d left)
-UI_RESULTS_DOUBLE_COINS_AD,看廣告雙倍 +%d 金幣（剩 %d 次）,Watch Ad 2x +%d Coins (%d left)
-UI_RESULTS_DOUBLE_COINS_CLAIMED,已領取雙倍獎勵：金幣 +%d,2x Bonus Claimed: +%d Coins
-UI_RESULTS_DOUBLE_COINS_FULL,金幣已達上限,Coins Wallet Full
-UI_ARMORY_COINS,金幣,Coins
-UI_ARMORY_GEMS,寶石,Gems
-UI_ARMORY_SHARDS,星鐵,Iron
-UI_ARMORY_TAB_OWNED,配裝,Loadout
-UI_ARMORY_TAB_COMMON,普通商店,Common
-UI_ARMORY_TAB_EPIC,史詩商場,Epic
-UI_ARMORY_FILTER_ALL,全部,All
-UI_ARMORY_FILTER_WEAPON,武器,Weapon
-UI_ARMORY_FILTER_ARMOR,護甲,Armor
-UI_ARMORY_FILTER_TREASURE,寶物,Relic
-UI_ARMORY_SLOT_WEAPON,武器,Weapon
-UI_ARMORY_SLOT_ARMOR,護甲,Armor
-UI_ARMORY_SLOT_TREASURE_A,寶物一,Relic I
-UI_ARMORY_SLOT_TREASURE_B,寶物二,Relic II
-UI_ARMORY_SET_GUARDIAN,守誓,Oathguard
-UI_ARMORY_SET_RANGER,林行,Woodstrider
-UI_ARMORY_SET_SCHOLAR,星學,Stargazer
-UI_ARMORY_SET_FX_GUARDIAN,活力 +8%,Vigor +8%
-UI_ARMORY_SET_FX_RANGER,移速 +6%,Speed +6%
-UI_ARMORY_SET_FX_SCHOLAR,經驗 +8%,EXP +8%
-UI_ARMORY_STAT_ATTACK_DAMAGE,攻擊,ATK
-UI_ARMORY_STAT_ATTACK_RANGE,攻擊範圍,Range
-UI_ARMORY_STAT_ATTACK_INTERVAL,攻擊間隔,Interval
-UI_ARMORY_STAT_MAX_VIGOR,活力,Vigor
-UI_ARMORY_STAT_MOVE_SPEED,移速,Speed
-UI_ARMORY_STAT_DAMAGE_TAKEN_MULT,承傷倍率,Dmg Taken
-UI_ARMORY_STAT_PICKUP_RADIUS,拾取,Pickup
-UI_ARMORY_STAT_EXP_MULT,經驗倍率,EXP Rate
-UI_ARMORY_QUALITY_COMMON,普通,Common 
-UI_ARMORY_QUALITY_EPIC,史詩,Epic 
-UI_ARMORY_FOOTER_NOTE,裝備與鍛造會在下一關生效。,Loadouts & upgrades apply next stage.
-UI_ARMORY_RULES,規則,Rules
-UI_ARMORY_BACK,返回,Back
-UI_ARMORY_SHELF_COUNT,%s · %d 件%s,%s · %d Items%s
-UI_ARMORY_EQUIPPED_FIRST, · 已裝備優先, · Equipped First
-UI_ARMORY_EMPTY_OWNED,這一格尚無收藏。,No gear owned in this slot yet.
-UI_ARMORY_EMPTY_SHELF,這個貨架沒有此類裝備。,No items on this shelf.
-UI_ARMORY_GO_TREASURE,前往寶物貨架,Browse Relics
-UI_ARMORY_BROWSE_COMMON,瀏覽普通裝備,Browse Common
-UI_ARMORY_SHOW_ALL,顯示全部,Show All
-UI_ARMORY_PRICE_EPIC,%d 金幣 或 %d 寶石,%d Coins or %d Gems
-UI_ARMORY_PRICE_COINS,%d 金幣,%d Coins
-UI_ARMORY_CHAPTER_OPEN,第 %d 章開放,Opens Ch. %d
-UI_ARMORY_UNOWNED,尚未收藏,Not Owned
-UI_ARMORY_MAXED,鍛造已達上限,Max Forged
-UI_ARMORY_NEED_BOTH,缺金幣及星鐵,Need Coins & Iron
-UI_ARMORY_NEED_COINS,鍛造缺金幣,Need Coins
-UI_ARMORY_NEED_SHARDS,鍛造缺星鐵,Need Star Iron
-UI_ARMORY_CAN_FORGE,可鍛造,Can Forge
-UI_ARMORY_EQUIPPED,已裝備,Equipped
-UI_ARMORY_OWNED,已收藏,Owned
-UI_ARMORY_VIEW_ITEM,%s · 查看裝備,%s · Inspect Gear
-UI_ARMORY_MAX_LV,%s%s · 最高 Lv.%d,%s%s · Lv.%d
-UI_ARMORY_CURRENT_LOADOUT,%s · 目前配裝,%s · Current Loadout
-UI_ARMORY_ATK_VIGOR,攻擊 %d  ·  活力 %d,ATK %d · Vigor %d
-UI_ARMORY_ATK_INTERVAL,攻擊間隔 %.3f 秒,Interval %.3fs
-UI_ARMORY_SLOT_EMPTY,%s · 尚未裝備,%s · Empty
-UI_ARMORY_WORN_LV,身上 · Lv.%d,Worn · Lv.%d
-UI_ARMORY_WORN_BASE,身上 · 初始配裝,Worn · Starter
-UI_ARMORY_TRY_OWNED,持有 Lv.%d,Owned Lv.%d
-UI_ARMORY_TRY_BUY,買入 Lv.1,Buy Lv.1
-UI_ARMORY_TRY_NEXT,下一鍛 Lv.%d,Next Lv.%d
-UI_ARMORY_TRY_MAX,滿鍛 Lv.%d,Max Lv.%d
-UI_ARMORY_TRY_PREFIX,試穿,Try 
-UI_ARMORY_PREVIEW_LV,試穿 · Lv.%d,Preview · Lv.%d
-UI_ARMORY_PREVIEW_EFFECT,試穿本件 · %s,Preview · %s
-UI_ARMORY_COMPARE_SLOT,比較%s,Compare %s
-UI_ARMORY_FORGE_STEP,鍛造 Lv.%d → %d,Forge Lv.%d → %d
-UI_ARMORY_SWAP_COMPARE,換入%s · 與目前配裝比較,Equip in %s · Compare Loadout
-UI_ARMORY_AFTER_FORGE_SLOT,鍛造後（假設裝在此欄）,After Forge (if equipped here)
-UI_ARMORY_NEXT_LV,下一級：%s,Next Lv: %s
-UI_ARMORY_PREVIEW_DISCLAIMER,出發屬性含永久訓練及套裝；不含當局把戲、暴擊及觸發加成。數值沿用實際取整規則。,"Base stats include training & sets; excludes in-run tricks, crits & procs."
-UI_ARMORY_CONFIRM,確認,Confirm
-UI_ARMORY_CANCEL,取消,Cancel
-UI_ARMORY_GET_LV1, · 取得 Lv.1, · Get Lv.1
-UI_ARMORY_FORGE_BTN,鍛造  %d 金幣%s,Forge %d Coins%s
-UI_ARMORY_FORGE_SHARD_ADD, + %d 星鐵, + %d Iron
-UI_ARMORY_FORGE_SHORT,還差 %d 金幣 / %d 星鐵,Need %d Coins / %d Iron
-UI_ARMORY_FORGE_DONE,鍛造已完成 · 最高 Lv.%d,Fully Forged · Max Lv.%d
-UI_ARMORY_UNEQUIP_SLOT,卸下%s,Unequip %s
-UI_ARMORY_EQUIP_SLOT,裝備至%s,Equip %s
-UI_ARMORY_ELEMENT_FREE,元素刻印 · 免費改配,Element Rune · Free
-UI_ARMORY_NOTE_COINS_SHORT,金幣還差 %d,Need %d more Coins
-UI_ARMORY_NOTE_BUY_COINS,使用金幣購買,Buy with Coins
-UI_ARMORY_NOTE_BOTH_SHORT,還差 %d 金幣或 %d 寶石,Need %d Coins or %d Gems
-UI_ARMORY_NOTE_BUY_EITHER,可選金幣或寶石購買,Buy with Coins or Gems
-UI_ARMORY_NOTE_BUY_GEMS,可用寶石購買,Buy with Gems
-UI_ARMORY_NOTE_CAN_COINS,可用金幣購買,Available for Coins
-UI_ARMORY_RUNE_LABEL,%s刻印,%s Rune
-UI_ARMORY_WEAPON_ARMOR_RUNE,武器：%s  ＋  護甲：%s,Weapon: %s + Armor: %s
-UI_ARMORY_RESONANCE_NONE,共鳴未啟動 · 兩件同屬性即可啟動,Resonance inactive · Match 2 elements
-UI_ARMORY_RESONANCE_ACTIVE,%s · 共鳴 2/2,%s · Resonance 2/2
-UI_ARMORY_SHARED_USERS,刻印跟隨物品；目前使用：%s。,Rune follows item; equipped by: %s.
-UI_ARMORY_SHARED_ALL,刻印跟隨物品；共用此物品的職業會一起改變。,Rune follows item across shared classes.
-UI_ARMORY_ELEM_TITLE,%s · 元素刻印,%s · Element Rune
-UI_ARMORY_ELEM_DESC,武器＋護甲同屬性，啟動一種共鳴。寶物不計入這兩件。,Match Weapon + Armor element for Resonance. Relics excluded.
-UI_ARMORY_TWO_PIECE_RES,%s · 兩件共鳴,%s · 2-Piece Resonance
-UI_ARMORY_ELEM_COMPARE_EQ,刻印後與目前比較,Compare after attuning
-UI_ARMORY_ELEM_COMPARE_HYP,假設裝備此物品後，改刻印的差異,Projected change if equipped
-UI_ARMORY_ELEM_RULES,免費、必定成功，保留等級。當關配裝保留到過關；新刻印在下一關生效。,"Free, 100% success, keeps level. Takes effect next stage."
-UI_ARMORY_CONFIRM_ATTUNE,確認刻印,Confirm Rune
-UI_ARMORY_ALREADY_ATTUNED,已是%s刻印,Already %s
-UI_ARMORY_ATTUNE_FREE,刻印為%s · 免費,Attune %s · Free
-UI_ARMORY_SECONDS_FMT,%.3f 秒,%.3fs
-UI_ARMORY_SAME_STATS,基礎屬性相同,Base stats unchanged
-UI_ARMORY_RES_LOST,失去 %s 共鳴,Lose %s Resonance
-UI_ARMORY_RES_GAIN,啟動 %s 共鳴,Activate %s Resonance
-UI_ARMORY_RES_KEEP,%s · 共鳴維持,%s · Resonance Kept
-UI_ARMORY_SET_CHANGE,%s%s：%s,%s%s: %s
-UI_ARMORY_ACTIVATE_PREFIX,啟動 ,Activate 
-UI_ARMORY_LOSE_PREFIX,失去 ,Lose 
-UI_ARMORY_SET_PROGRESS,%s %d/2 · %s,%s %d/2 · %s
-UI_ARMORY_SET_NEED_ONE,再一件啟動,1 more to activate
+%s · %d Cleared","騎士のかけら +%d
+%s · 累計 %d ステージ"
+UI_JOURNEY_RANK_UP,取得稱號：%s,Title Earned: %s,称号獲得：%s
+UI_JOURNEY_FAILURE,已取得的碎片與通關足跡會保留。,Collected shards and progress are saved.,獲得したかけらと進行記録はそのまま残ります。
+UI_JOURNEY_RANK_0,初上旅途,Novice Pup,旅立ちの子犬
+UI_JOURNEY_RANK_1,漸入佳境,Squire,見習い従者
+UI_JOURNEY_RANK_2,熟練旅者,Pathfinder,熟練の旅人
+UI_JOURNEY_RANK_3,戰術行家,Tactician,戦術の達人
+UI_JOURNEY_RANK_4,王國名將,Royal Champion,王国の名将
+UI_JOURNEY_RANK_5,阿瓦隆傳奇,Legend of Avalon,アヴァロンの伝説
+UI_JOURNEY_SAVE_PENDING,進度尚未儲存成功。請再試一次，完成後即可安心離開。,Save pending. Please retry before leaving.,保存が未完了です。再試行してから離れてください。
+UI_CHAR_ENDLESS_RESUME,無盡試煉已保存至第 %d 波。繼續時從下一波開始。,Endless saved at Wave %d. Resume on next wave.,エンドレス試練 第%d波まで記録済み。次の波から再開。
+UI_CHAR_TRIAL_BADGE,本局試玩,Trial,お試し
+UI_CHAR_CONTINUE_ENDLESS,繼續無盡試煉,Continue Endless,試練をつづける
+UI_CHAR_COIN_GAP,金幣還差 %d,Need %d more Coins,コインあと %d
+UI_SHOP_TITLE,王室商店,Royal Shop,王室ショップ
+UI_SHOP_SETTINGS,設定,Settings,設定
+UI_SHOP_ARMORY,軍械工坊,Armory,武器工房
+UI_SHOP_MOCK_NOTICE,獨立模擬存檔 · 所有購買均不收費,Isolated Mock Save · No real charges,独立模擬セーブ · 実際の課金はありません
+UI_SHOP_PREVIEW_NOTICE,商店預覽 · 真實付款尚未開放,Shop Preview · Real billing not yet active,ショッププレビュー · 実決済はまだ無効です
+UI_SHOP_STARTER,初征禮包,Starter Pack,初陣パック
+UI_SHOP_STARTER_DETAIL,一次性禮包：尋路葉盤 Lv.1、金幣與寶石。裝備也可在冒險中取得；沒有期限。,"One-time pack: Leaf Compass Lv.1, Coins & Gems. Gear can also be earned in-game.",1回限定：道しるべの葉盤 Lv.1、コイン＆ジェム。装備は冒険でも入手可能。
+UI_SHOP_AD_FREE,永久免廣告,Permanent Ad-Free,永久広告オフ
+UI_SHOP_AD_FREE_DETAIL,永久權益。每日角色試玩可直接領取，次數不變。獎勵復活、雙倍金幣與重抽入口尚待開放。,Permanent pass. Claim daily hero trials and rewarded supplies with zero ad wait.,永久特典。毎日のお試しや無料補給・復活・2倍報酬を待機なしで即受取。
+UI_SHOP_HERO_EARNED,永久解鎖這名角色。也可用遊戲內金幣或角色碎片免費解鎖。,"Unlock permanently, or earn free with Coins or Hero Shards.",この騎士を永久解放。ゲーム内コインやかけらでも無料解放できます。
+UI_SHOP_HERO_PREMIUM,永久解鎖這種玩法。也可在選角頁查看每日一局試玩資格。,"Unlock permanently, or try daily via Hero Select.",この戦い方を永久解放。騎士選択で1日1回お試しも可能です。
+UI_SHOP_ALL_HEROES,全角色組合,All-Heroes Bundle,全騎士コンプリート
+UI_SHOP_ALL_HEROES_DETAIL,永久解鎖目前六名角色，包括黎明騎士。不包含免廣告或成長基金獎勵。,"Permanently unlocks all 6 heroes, including Dawn Knight. Excludes Ad-Free and Growth Fund.",ドーンナイトを含む全6騎士を永久解放。広告オフ・成長ファンドは別売。
+UI_SHOP_NEW_HEROES,本次新增：%s,Unlocks: %s,新たに解放：%s
+UI_SHOP_BUNDLE_NO_PRORATE,組合價格固定，已擁有角色不會再次發放，也不折抵價格。,Fixed bundle price; owned heroes are not duplicated or prorated.,セット価格固定。所持済み騎士の重複付与や割引はありません。
+UI_SHOP_FUND,旅程成長基金,Journey Growth Fund,旅の成長ファンド
+UI_SHOP_FUND_DETAIL,"立即解鎖黎明騎士；六章內十個指定關卡，共 1,000 寶石與三件裝備。已通關部分立即補領，之後通關自動發獎。","Instantly unlocks Dawn Knight + 1,000 Gems & 3 gear pieces across 10 chapter milestones.","ドーンナイト即解放＋全6章10節目で合計1,000ジェム＆装備3点。既クリア分も即受取。"
+UI_SHOP_GEMS,%d 寶石,%d Gems,%d ジェム
+UI_SHOP_CURRENCY_DETAIL,可重複購買的消耗品。寶石不會過期；恢復購買不會重新發放已領取的寶石。,Repeatable gem pack. Gems never expire.,何度でも購入可能なジェムパック。ジェムに有効期限はありません。
+UI_SHOP_REWARD_COINS,%d 金幣,%d Coins,%d コイン
+UI_SHOP_REWARD_GEMS,%d 寶石,%d Gems,%d ジェム
+UI_SHOP_REWARD_SHARDS,%d 星鐵,%d Star-Iron,%d 星鉄
+UI_SHOP_DUPLICATE_GEAR,若已收藏相同裝備，改領 %d 星鐵；不覆蓋原有等級。,Duplicate gear converts into %d Star-Iron without losing upgrade rank.,所持済み装備は星鉄 %d 個に変換され、強化段階は保持されます。
+UI_SHOP_TAB_FEATURED,精選,Featured,特集
+UI_SHOP_TAB_HEROES,角色,Heroes,騎士
+UI_SHOP_TAB_GROWTH,旅程,Fund,基金
+UI_SHOP_TAB_CURRENCY,寶石,Gems,ジェム
+UI_SHOP_RESTORE,恢復購買,Restore,購入を復元
+UI_SHOP_WALLET,金幣 %d · 寶石 %d,Coins %d · Gems %d,コイン %d · ジェム %d
+UI_SHOP_OWNED,已擁有,Owned,所持済み
+UI_SHOP_UNAVAILABLE,尚未開放購買,Unavailable,販売準備中
+UI_SHOP_TRY_MOCK,開啟獨立購買測試,Open Mock Purchase Sandbox,模擬購入テストを開く
+UI_SHOP_RETURN_NORMAL,回到普通存檔,Return to Normal Save,通常セーブへ戻る
+UI_SHOP_STARTER_LOCKED,首次通過 1-1 後開放。,Unlocks after clearing 1-1.,1-1初回クリア後に開放されます。
+UI_SHOP_CONFIRM,模擬購買「%s」；參考價格 %s，不會收費。,"Mock purchase ""%s"" (%s)? No real charge.",「%s」を模擬購入しますか？（参考価格 %s・無料）
+UI_SHOP_CANCEL,取消,Cancel,キャンセル
+UI_SHOP_CONFIRM_MOCK,確認模擬購買,Confirm Mock Buy,模擬購入を確定
+UI_SHOP_BUY_MOCK,檢視模擬購買 · %s,Mock Buy · %s,模擬購入 · %s
+UI_SHOP_MILESTONES,六章旅程 · 十個里程碑,6 Chapters · 10 Milestones,全6章 · 10のマイルストーン
+UI_SHOP_COLLECTED,已領取,Claimed,受取済み
+UI_SHOP_REACHED,已通關，待領取,Ready,受取可能
+UI_SHOP_NOT_REACHED,尚未通關,Locked,未到達
+UI_SHOP_MOCK_CLEAR,測試：完成下一個里程碑,Test: Clear Next Milestone,テスト：次の節目を達成
+UI_SHOP_WORKING,正在處理，請稍候…,Processing…,処理中です…
+UI_SHOP_PENDING_DELIVERY,有已確認但尚待完成的模擬交易。先補領，毋須再次購買。,Pending confirmed mock receipt found. Claim before buying again.,未受取の確定済み模擬購入があります。先に受け取ってください。
+UI_SHOP_RETRY_DELIVERY,補領已確認獎勵,Claim Pending Reward,未受取の報酬を受け取る
+UI_SHOP_SUCCESS,已保存購買內容。,Purchase saved.,購入内容を保存しました。
+UI_SHOP_RESTORED,已恢復永久權益；消耗品不會重發。,Permanent entitlements restored.,永久特典を復元しました（消耗品は再付与されません）。
+UI_SHOP_NOTHING_RESTORE,查詢完成，沒有可恢復的永久購買。,No permanent purchases to restore.,復元可能な永久購入は見つかりませんでした。
+UI_SHOP_FUND_GRANTED,已自動領取 %d 個基金里程碑。,Auto-claimed %d Growth Fund milestones.,成長ファンド報酬を %d 件自動受取しました。
+UI_SHOP_RESULT_FUND,基金 %s：%s,Fund %s: %s,ファンド %s：%s
+UI_SHOP_RESULT_CANCELLED,已取消，沒有發放獎勵。,Purchase cancelled.,キャンセルしました。報酬は付与されません。
+UI_SHOP_RESULT_FAILED,查詢失敗，現有權益與餘額維持不變。,Purchase failed. Balances unchanged.,処理に失敗しました。残高は変わっていません。
+UI_SHOP_RESULT_UNAVAILABLE,付款服務尚未接通。可開啟獨立測試存檔體驗模擬購買。,Store billing not yet active. Try the mock sandbox.,ストア決済は未有効です。模擬セーブでお試しいただけます。
+UI_SHOP_RESULT_PENDING,尚待核准，未發放獎勵。,Pending approval.,承認待ちです。完了後に付与されます。
+UI_SHOP_RESULT_SAVE_FAILED,未能保存，獎勵尚未領取。請補領已確認獎勵，勿重複購買。,Save failed. Please retry pending delivery.,保存に失敗しました。再購入せず未受取報酬を復元してください。
+UI_SHOP_RESULT_PROVIDER_SAVE_FAILED,模擬收據未能保存，沒有完成購買。,Mock receipt save failed.,模擬レシートの保存に失敗しました。
+UI_SHOP_RESULT_ALREADY_OWNED,已擁有此內容，毋須重複購買。,Already owned.,すでに所持済みです。
+UI_SHOP_RESULT_NOT_ELIGIBLE,首次通過 1-1 後才會開放。,Clear 1-1 first to unlock.,1-1クリア後に購入可能になります。
+UI_SHOP_RESULT_BUSY,上一項操作仍在處理。,Another request is in progress.,別の処理を実行中です。
+UI_SHOP_RESULT_PENDING_DELIVERY,先補領已確認獎勵，毋須再次購買。,Claim pending receipt first.,先に未受取報酬を受け取ってください。
+UI_SHOP_RESULT_WALLET_FULL,餘額已達上限；獎勵仍待領取，請先騰出空間。,Wallet full; free up space before claiming.,所持上限に達しています。枠を空けてから受け取ってください。
+UI_SHOP_RESULT_INVALID_RECEIPT,收據未通過核對，沒有更改餘額。,Receipt verification failed.,レシート検証に失敗しました。残高は変更されていません。
+UI_SHOP_RESULT_INVALID_PRODUCT,無法取得此商品。,Product unavailable.,この商品は現在利用できません。
+UI_SHOP_RESULT_ALL_MILESTONES,十個示範里程碑均已完成。,All 10 demo milestones completed.,10件のデモ節目はすべて完了しました。
+UI_SHOP_SETTING_SOUND_ON,音效,SFX,効果音
+UI_SHOP_SETTING_MUSIC_ON,音樂,Music,BGM
+UI_SHOP_SETTING_HAPTICS_ON,震動,Haptics,振動
+UI_SHOP_MOCK_VERIFIED,下次模擬：成功,Next Mock: Verified,次回模擬：成功
+UI_SHOP_MOCK_CANCELLED,下次模擬：取消,Next Mock: Cancelled,次回模擬：取消
+UI_SHOP_MOCK_FAILED,下次模擬：失敗,Next Mock: Failed,次回模擬：失敗
+UI_SHOP_MOCK_PENDING,下次模擬：待核准,Next Mock: Pending,次回模擬：保留
+UI_SHOP_STARTER_INVITE,初征完成,First Victory!,初勝利おめでとう！
+UI_SHOP_STARTER_INVITE_DETAIL,初征禮包已開放。可在商店查看，也可直接繼續冒險；稍後仍能購買。,Starter Pack unlocked! Check the Royal Shop now or anytime later.,初陣スターターパックが開放されました。いつでもショップで確認できます。
+UI_SHOP_SKIP,稍後再看,Later,あとで見る
+UI_SHOP_VIEW_STARTER,查看禮包,View Pack,パックを見る
+UI_SHOP_WALLET_FULL,金幣 %d · 寶石 %d · 星鐵 %d · 碎片 %d,Coins %d · Gems %d · Iron %d · Shards %d,コイン %d · ジェム %d · 星鉄 %d · かけら %d
+UI_SHOP_TAG_STARTER,超值首充,Best First Buy,初回お得
+UI_SHOP_TAG_RECOMMENDED,最推薦,Top Pick,イチオシ
+UI_SHOP_TAG_BUNDLE,全收集,All 6,全6騎士
+UI_SHOP_TAG_POPULAR,熱銷,Popular,人気
+UI_SHOP_TAG_BEST_VALUE,最高回饋,Best Value,最大還元
+UI_FORGE_SECTION,王室鍛造補給 · 消耗寶石與多餘碎片,Royal Forge · Spend Gems & Extra Shards,王室鍛造補給 · ジェム＆余剰かけら交換
+UI_FORGE_PITY_HINT,保底進度：再抽 %d 次必出史詩裝備或星鐵大禮,Epic Pity: %d pulls to guaranteed Epic gear or Star-Iron,天井まであと %d 回でエピック装備または星鉄確定
+UI_FORGE_CHEST_1,鍛造寶箱 ×1,Forge Chest x1,鍛造宝箱 ×1
+UI_FORGE_CHEST_1_DETAIL,60 寶石 · 必得星鐵與金幣，20% 機率出史詩（10 抽保底）,"60 Gems · Guaranteed Star-Iron & Coins, 20% Epic (10-pull pity)",60ジェム · 星鉄＆コイン確定、20%でエピック（10回天井）
+UI_FORGE_CHEST_10,鍛造十連箱,Forge Chest x10,鍛造10連宝箱
+UI_FORGE_CHEST_10_DETAIL,540 寶石（9 折）· 必含至少 1 次史詩裝備或 25 星鐵大獎,540 Gems (10% off) · Guaranteed Epic gear or 25 Star-Iron,540ジェム（10%割引）· エピック装備または星鉄25確定
+UI_FORGE_SHARD_CRATE,星鐵鍛造匣,Star-Iron Crate,星鉄鍛造箱
+UI_FORGE_SHARD_CRATE_DETAIL,50 寶石 → 直接兌換 18 星鐵（鍛造升階專用）,50 Gems -> 18 Star-Iron for gear upgrades,50ジェム → 星鉄18個に直接交換（装備強化用）
+UI_FORGE_COIN_POUCH,皇家金幣袋,Royal Coin Pouch,王室コイン袋
+UI_FORGE_COIN_POUCH_DETAIL,40 寶石 → 直接兌換 600 金幣,40 Gems -> 600 Coins,40ジェム → 600コインに直接交換
+UI_FORGE_SHARD_REFINE,碎片淬鍊,Shard Refining,かけら精錬
+UI_FORGE_SHARD_REFINE_DETAIL,10 角色碎片 → 8 星鐵（消化多餘角色碎片）,10 Hero Shards -> 8 Star-Iron,騎士のかけら10 → 星鉄8（余剰かけら変換）
+UI_FORGE_BADGE_PITY,10抽保底,10x Pity,10回天井
+UI_FORGE_BADGE_TEN,9折必中,10% Off,10%割引
+UI_FORGE_BADGE_DIRECT,穩定兌換,Direct,確実交換
+UI_FORGE_BADGE_SURPLUS,碎片轉化,Convert,かけら変換
+UI_FORGE_COST_GEMS,%d 寶石,%d Gems,%d ジェム
+UI_FORGE_COST_HERO_SHARDS,%d 碎片,%d Shards,%d かけら
+UI_FORGE_SUCCESS,鍛造補給完成：%s,Forge complete: %s,鍛造補給完了：%s
+UI_FORGE_NEW_GEAR,獲得新史詩裝備：%s,New Epic Gear: %s,新エピック装備獲得：%s
+UI_FORGE_INSUFFICIENT,餘額不足，可繼續冒險收集。,Not enough currency. Keep adventuring!,残高が足りません。冒険で集めよう！
+UI_SETTING_LANGUAGE,語言：%s,Language: %s,言語：%s
+UI_AD_DAILY_SUPPLY,王室免費寶石補給,Royal Daily Gem Supply,王室デイリー無料ジェム
+UI_AD_DAILY_SUPPLY_DETAIL_FREE,免廣告特權 · 今日可免費直領 +15 寶石（剩餘 %d/%d）,Ad-Free VIP · Claim +15 Gems instantly (%d/%d left),広告オフ特典 · 無料で+15ジェム即受取（残り %d/%d）
+UI_AD_DAILY_SUPPLY_DETAIL_AD,觀看短片補給 +15 寶石（剩餘 %d/%d）,Watch a short video for +15 Gems (%d/%d left),動画視聴で+15ジェム獲得（残り %d/%d）
+UI_AD_CLAIM_FREE,免費直領,Claim Free,無料受取
+UI_AD_WATCH,觀看領取,Watch Ad,視聴して受取
+UI_AD_CLAIMED_TODAY,今日已領完,Done Today,本日受取済み
+UI_AD_SUPPLY_SUCCESS,已領取王室補給：+%d 寶石！,Royal Supply claimed: +%d Gems!,王室補給を受け取りました：+%d ジェム！
+EQUIP_TRAINING_SWORD,衛兵長劍,Guard Longsword,衛兵の長剣
+EQUIP_APPRENTICE_STAFF,橡木法杖,Oak Staff,樫の魔杖
+EQUIP_ASH_BOW,白蠟木弓,Ashwood Bow,トネリコの弓
+EQUIP_QUILTED_VEST,衛兵棉甲,Quilted Tunic,衛兵の綿鎧
+EQUIP_RANGER_JACKET,林地皮甲,Woodland Jerkin,森の革ジャケット
+EQUIP_APPRENTICE_ROBE,見習長袍,Novice Robe,見習いローブ
+EQUIP_SUNBLADE,日誓之刃,Sunvow Blade,太陽の誓剣
+EQUIP_MOONSTAFF,月環法杖,Moonring Staff,月環の法杖
+EQUIP_STORMBOW,翠雷長弓,Verdant Stormbow,翠雷の長弓
+EQUIP_OATHPLATE,守誓鎧甲,Oathkeeper Plate,誓守の鎧
+EQUIP_MISTCLOAK,霧行披風,Mistwalker Cloak,霧歩みのマント
+EQUIP_STARROBE,星圖法衣,Starweave Vestment,星図の法衣
+EQUIP_PACK_BELL,圓桌召集鈴,Roundtable Bell,円卓の呼び鈴
+EQUIP_HEARTH_HEART,爐火之心,Hearthstone Heart,暖炉のハート
+EQUIP_LEAF_COMPASS,尋路葉盤,Leaf Compass,道しるべの葉盤
+EQUIP_STAR_HOURGLASS,星砂時計,Stardust Hourglass,星砂の砂時計
+EQUIP_THORN_BADGE,荊棘守護章,Thornward Crest,茨守りの紋章
+EQUIP_AVALON_GRAIL,阿瓦隆聖杯,Grail of Avalon,アヴァロンの聖杯
+EQUIP_ELEM_EARTH,大地,Earth,大地
+EQUIP_ELEM_WATER,流水,Water,流水
+EQUIP_ELEM_FIRE,烈焰,Fire,烈火
+EQUIP_ELEM_WIND,疾風,Wind,疾風
+UI_RETENTION_PATROL_TITLE,騎士團離線巡邏,Royal Offline Patrol,騎士団オフライン巡回
+UI_RETENTION_PATROL_TIME,已巡邏 %02d:%02d（上限 12 小時）,Patrolled %02dh %02dm (12h max),巡回済み %02d:%02d（上限12時間）
+UI_RETENTION_PATROL_WAIT,巡邏中（滿 10 分鐘可領取）,Patrolling (claim at 10m),巡回中（10分で受取可能）
+UI_RETENTION_PATROL_CLAIM,領取巡邏補給,Claim Patrol,巡回報酬を受取
+UI_RETENTION_PATROL_CLAIMED,已收下巡邏補給：%s,Patrol claimed: %s,巡回報酬を受け取りました：%s
+UI_RETENTION_CARNIVAL_TITLE,七日騎士見面禮,7-Day Knight's Welcome,7日間 騎士の歓迎ギフト
+UI_RETENTION_DAY_LABEL,第%d天,Day %d,%d日目
+UI_RETENTION_CLAIM_DAY,領取第 %d 天見面禮,Claim Day %d Gift,%d日目のギフトを受取
+UI_RETENTION_CLAIMED_TODAY,今日已簽到 · 明天繼續領取,Checked in · Return tomorrow,本日受取済み · また明日！
+UI_RETENTION_ALL_DONE,七日見面禮已全數領完！,All 7 Welcome Gifts claimed!,7日間の歓迎ギフトを全受取済み！
+UI_RETENTION_CARNIVAL_CLAIMED,第 %d 天簽到完成：%s,Day %d claimed: %s,%d日目受取完了：%s
+UI_RETENTION_REWARD_HERO_SHARDS,%d 角色碎片,%d Hero Shards,%d 騎士のかけら
+UI_RETENTION_READY_BADGE,有禮可領,Gift Ready,受取可
+UI_REVIVE_FREE_VIP,免廣告免費復活,Free Revive (Ad-Free),広告オフ無料復活
+UI_REVIVE_AD,看廣告免費復活,Watch Ad to Revive,広告を見て無料復活
+UI_REVIVE_FREE_HINT,免廣告特權 · 原地免費醒來（不扣零食）,Ad-Free Perk · Instant revive (0 snacks),広告オフ特典 · おやつ消費なしで即復活
+UI_RESULTS_DOUBLE_COINS_VIP,免廣告雙倍 +%d 金幣（剩 %d 次）,Ad-Free 2x +%d Coins (%d left),広告オフ2倍 +%dコイン（残%d回）
+UI_RESULTS_DOUBLE_COINS_AD,看廣告雙倍 +%d 金幣（剩 %d 次）,Watch Ad 2x +%d Coins (%d left),広告で2倍 +%dコイン（残%d回）
+UI_RESULTS_DOUBLE_COINS_CLAIMED,已領取雙倍獎勵：金幣 +%d,2x Bonus Claimed: +%d Coins,2倍ボーナス受取済み：+%dコイン
+UI_RESULTS_DOUBLE_COINS_FULL,金幣已達上限,Coins Wallet Full,コイン所持上限
+UI_ARMORY_COINS,金幣,Coins,コイン
+UI_ARMORY_GEMS,寶石,Gems,ジェム
+UI_ARMORY_SHARDS,星鐵,Iron,星鉄
+UI_ARMORY_TAB_OWNED,配裝,Loadout,装備
+UI_ARMORY_TAB_COMMON,普通商店,Common,通常店
+UI_ARMORY_TAB_EPIC,史詩商場,Epic,エピック
+UI_ARMORY_FILTER_ALL,全部,All,すべて
+UI_ARMORY_FILTER_WEAPON,武器,Weapon,武器
+UI_ARMORY_FILTER_ARMOR,護甲,Armor,防具
+UI_ARMORY_FILTER_TREASURE,寶物,Relic,秘宝
+UI_ARMORY_SLOT_WEAPON,武器,Weapon,武器
+UI_ARMORY_SLOT_ARMOR,護甲,Armor,防具
+UI_ARMORY_SLOT_TREASURE_A,寶物一,Relic I,秘宝1
+UI_ARMORY_SLOT_TREASURE_B,寶物二,Relic II,秘宝2
+UI_ARMORY_SET_GUARDIAN,守誓,Oathguard,誓守
+UI_ARMORY_SET_RANGER,林行,Woodstrider,森歩
+UI_ARMORY_SET_SCHOLAR,星學,Stargazer,星学
+UI_ARMORY_SET_FX_GUARDIAN,活力 +8%,Vigor +8%,元気 +8%
+UI_ARMORY_SET_FX_RANGER,移速 +6%,Speed +6%,速度 +6%
+UI_ARMORY_SET_FX_SCHOLAR,經驗 +8%,EXP +8%,経験値 +8%
+UI_ARMORY_STAT_ATTACK_DAMAGE,攻擊,ATK,攻撃
+UI_ARMORY_STAT_ATTACK_RANGE,攻擊範圍,Range,射程
+UI_ARMORY_STAT_ATTACK_INTERVAL,攻擊間隔,Interval,攻撃間隔
+UI_ARMORY_STAT_MAX_VIGOR,活力,Vigor,元気
+UI_ARMORY_STAT_MOVE_SPEED,移速,Speed,速度
+UI_ARMORY_STAT_DAMAGE_TAKEN_MULT,承傷倍率,Dmg Taken,被ダメ倍率
+UI_ARMORY_STAT_PICKUP_RADIUS,拾取,Pickup,回収
+UI_ARMORY_STAT_EXP_MULT,經驗倍率,EXP Rate,経験値倍率
+UI_ARMORY_QUALITY_COMMON,普通,Common ,通常
+UI_ARMORY_QUALITY_EPIC,史詩,Epic ,エピック
+UI_ARMORY_FOOTER_NOTE,裝備與鍛造會在下一關生效。,Loadouts & upgrades apply next stage.,装備と鍛造は次のステージから反映されます。
+UI_ARMORY_RULES,規則,Rules,ルール
+UI_ARMORY_BACK,返回,Back,戻る
+UI_ARMORY_SHELF_COUNT,%s · %d 件%s,%s · %d Items%s,%s · %d 点%s
+UI_ARMORY_EQUIPPED_FIRST, · 已裝備優先, · Equipped First, · 装備中優先
+UI_ARMORY_EMPTY_OWNED,這一格尚無收藏。,No gear owned in this slot yet.,この枠の装備はまだありません。
+UI_ARMORY_EMPTY_SHELF,這個貨架沒有此類裝備。,No items on this shelf.,この棚に該当する装備はありません。
+UI_ARMORY_GO_TREASURE,前往寶物貨架,Browse Relics,秘宝の棚へ
+UI_ARMORY_BROWSE_COMMON,瀏覽普通裝備,Browse Common,通常装備を見る
+UI_ARMORY_SHOW_ALL,顯示全部,Show All,すべて表示
+UI_ARMORY_PRICE_EPIC,%d 金幣 或 %d 寶石,%d Coins or %d Gems,%d コイン または %d ジェム
+UI_ARMORY_PRICE_COINS,%d 金幣,%d Coins,%d コイン
+UI_ARMORY_CHAPTER_OPEN,第 %d 章開放,Opens Ch. %d,第%d章で開放
+UI_ARMORY_UNOWNED,尚未收藏,Not Owned,未所持
+UI_ARMORY_MAXED,鍛造已達上限,Max Forged,鍛造上限
+UI_ARMORY_NEED_BOTH,缺金幣及星鐵,Need Coins & Iron,コイン＆星鉄不足
+UI_ARMORY_NEED_COINS,鍛造缺金幣,Need Coins,コイン不足
+UI_ARMORY_NEED_SHARDS,鍛造缺星鐵,Need Star Iron,星鉄不足
+UI_ARMORY_CAN_FORGE,可鍛造,Can Forge,鍛造可能
+UI_ARMORY_EQUIPPED,已裝備,Equipped,装備中
+UI_ARMORY_OWNED,已收藏,Owned,所持済
+UI_ARMORY_VIEW_ITEM,%s · 查看裝備,%s · Inspect Gear,%s · 詳細を見る
+UI_ARMORY_MAX_LV,%s%s · 最高 Lv.%d,%s%s · Lv.%d,%s%s · 最大 Lv.%d
+UI_ARMORY_CURRENT_LOADOUT,%s · 目前配裝,%s · Current Loadout,%s · 現在の装備
+UI_ARMORY_ATK_VIGOR,攻擊 %d  ·  活力 %d,ATK %d · Vigor %d,攻撃 %d  ·  元気 %d
+UI_ARMORY_ATK_INTERVAL,攻擊間隔 %.3f 秒,Interval %.3fs,攻撃間隔 %.3f 秒
+UI_ARMORY_SLOT_EMPTY,%s · 尚未裝備,%s · Empty,%s · 未装備
+UI_ARMORY_WORN_LV,身上 · Lv.%d,Worn · Lv.%d,装備中 · Lv.%d
+UI_ARMORY_WORN_BASE,身上 · 初始配裝,Worn · Starter,装備中 · 初期装備
+UI_ARMORY_TRY_OWNED,持有 Lv.%d,Owned Lv.%d,所持 Lv.%d
+UI_ARMORY_TRY_BUY,買入 Lv.1,Buy Lv.1,購入 Lv.1
+UI_ARMORY_TRY_NEXT,下一鍛 Lv.%d,Next Lv.%d,次強化 Lv.%d
+UI_ARMORY_TRY_MAX,滿鍛 Lv.%d,Max Lv.%d,最大 Lv.%d
+UI_ARMORY_TRY_PREFIX,試穿,Try ,試着
+UI_ARMORY_PREVIEW_LV,試穿 · Lv.%d,Preview · Lv.%d,試着 · Lv.%d
+UI_ARMORY_PREVIEW_EFFECT,試穿本件 · %s,Preview · %s,試着効果 · %s
+UI_ARMORY_COMPARE_SLOT,比較%s,Compare %s,%sと比較
+UI_ARMORY_FORGE_STEP,鍛造 Lv.%d → %d,Forge Lv.%d → %d,鍛造 Lv.%d → %d
+UI_ARMORY_SWAP_COMPARE,換入%s · 與目前配裝比較,Equip in %s · Compare Loadout,%sに装備 · 現在と比較
+UI_ARMORY_AFTER_FORGE_SLOT,鍛造後（假設裝在此欄）,After Forge (if equipped here),鍛造後（この枠に装備時）
+UI_ARMORY_NEXT_LV,下一級：%s,Next Lv: %s,次レベル：%s
+UI_ARMORY_PREVIEW_DISCLAIMER,出發屬性含永久訓練及套裝；不含當局把戲、暴擊及觸發加成。數值沿用實際取整規則。,"Base stats include training & sets; excludes in-run tricks, crits & procs.",基礎能力は修行とセット効果を含み、ステージ内ワザや会心は含みません。
+UI_ARMORY_CONFIRM,確認,Confirm,確定
+UI_ARMORY_CANCEL,取消,Cancel,キャンセル
+UI_ARMORY_GET_LV1, · 取得 Lv.1, · Get Lv.1, · Lv.1を取得
+UI_ARMORY_FORGE_BTN,鍛造  %d 金幣%s,Forge %d Coins%s,鍛造 %d コイン%s
+UI_ARMORY_FORGE_SHARD_ADD, + %d 星鐵, + %d Iron, + %d 星鉄
+UI_ARMORY_FORGE_SHORT,還差 %d 金幣 / %d 星鐵,Need %d Coins / %d Iron,あと %d コイン / %d 星鉄
+UI_ARMORY_FORGE_DONE,鍛造已完成 · 最高 Lv.%d,Fully Forged · Max Lv.%d,鍛造完了 · 最大 Lv.%d
+UI_ARMORY_UNEQUIP_SLOT,卸下%s,Unequip %s,%sから外す
+UI_ARMORY_EQUIP_SLOT,裝備至%s,Equip %s,%sに装備
+UI_ARMORY_ELEMENT_FREE,元素刻印 · 免費改配,Element Rune · Free,属性刻印 · 無料変更
+UI_ARMORY_NOTE_COINS_SHORT,金幣還差 %d,Need %d more Coins,コインあと %d
+UI_ARMORY_NOTE_BUY_COINS,使用金幣購買,Buy with Coins,コインで購入
+UI_ARMORY_NOTE_BOTH_SHORT,還差 %d 金幣或 %d 寶石,Need %d Coins or %d Gems,あと %d コイン または %d ジェム
+UI_ARMORY_NOTE_BUY_EITHER,可選金幣或寶石購買,Buy with Coins or Gems,コインまたはジェムで購入可
+UI_ARMORY_NOTE_BUY_GEMS,可用寶石購買,Buy with Gems,ジェムで購入可能
+UI_ARMORY_NOTE_CAN_COINS,可用金幣購買,Available for Coins,コインで購入可能
+UI_ARMORY_RUNE_LABEL,%s刻印,%s Rune,%s刻印
+UI_ARMORY_WEAPON_ARMOR_RUNE,武器：%s  ＋  護甲：%s,Weapon: %s + Armor: %s,武器：%s  ＋  防具：%s
+UI_ARMORY_RESONANCE_NONE,共鳴未啟動 · 兩件同屬性即可啟動,Resonance inactive · Match 2 elements,共鳴未発動 · 2部位同属性で発動
+UI_ARMORY_RESONANCE_ACTIVE,%s · 共鳴 2/2,%s · Resonance 2/2,%s · 共鳴 2/2
+UI_ARMORY_SHARED_USERS,刻印跟隨物品；目前使用：%s。,Rune follows item; equipped by: %s.,刻印は装備に連動；装備中：%s。
+UI_ARMORY_SHARED_ALL,刻印跟隨物品；共用此物品的職業會一起改變。,Rune follows item across shared classes.,刻印は装備に連動し、共用する騎士すべてに反映されます。
+UI_ARMORY_ELEM_TITLE,%s · 元素刻印,%s · Element Rune,%s · 属性刻印
+UI_ARMORY_ELEM_DESC,武器＋護甲同屬性，啟動一種共鳴。寶物不計入這兩件。,Match Weapon + Armor element for Resonance. Relics excluded.,武器＋防具を同属性にすると共鳴が発動します（秘宝は対象外）。
+UI_ARMORY_TWO_PIECE_RES,%s · 兩件共鳴,%s · 2-Piece Resonance,%s · 2部位共鳴
+UI_ARMORY_ELEM_COMPARE_EQ,刻印後與目前比較,Compare after attuning,刻印後の能力変化
+UI_ARMORY_ELEM_COMPARE_HYP,假設裝備此物品後，改刻印的差異,Projected change if equipped,この装備を着用した場合の変化
+UI_ARMORY_ELEM_RULES,免費、必定成功，保留等級。當關配裝保留到過關；新刻印在下一關生效。,"Free, 100% success, keeps level. Takes effect next stage.",無料・100%成功・強化維持。新刻印は次のステージから反映されます。
+UI_ARMORY_CONFIRM_ATTUNE,確認刻印,Confirm Rune,刻印を確定
+UI_ARMORY_ALREADY_ATTUNED,已是%s刻印,Already %s,現在%s刻印
+UI_ARMORY_ATTUNE_FREE,刻印為%s · 免費,Attune %s · Free,%sに刻印 · 無料
+UI_ARMORY_SECONDS_FMT,%.3f 秒,%.3fs,%.3f 秒
+UI_ARMORY_SAME_STATS,基礎屬性相同,Base stats unchanged,基礎能力に変化なし
+UI_ARMORY_RES_LOST,失去 %s 共鳴,Lose %s Resonance,%s 共鳴を失う
+UI_ARMORY_RES_GAIN,啟動 %s 共鳴,Activate %s Resonance,%s 共鳴を発動
+UI_ARMORY_RES_KEEP,%s · 共鳴維持,%s · Resonance Kept,%s · 共鳴維持
+UI_ARMORY_SET_CHANGE,%s%s：%s,%s%s: %s,%s%s：%s
+UI_ARMORY_ACTIVATE_PREFIX,啟動 ,Activate ,発動 
+UI_ARMORY_LOSE_PREFIX,失去 ,Lose ,解除 
+UI_ARMORY_SET_PROGRESS,%s %d/2 · %s,%s %d/2 · %s,%s %d/2 · %s
+UI_ARMORY_SET_NEED_ONE,再一件啟動,1 more to activate,あと1部位で発動
 UI_ARMORY_ASK_BUY,"%s
 支付 %d %s，取得 Lv.1。","%s
-Pay %d %s for Lv.1."
+Pay %d %s for Lv.1.","%s
+%d %s を支払い、Lv.1 を取得します。"
 UI_ARMORY_ASK_FORGE,"鍛造至 Lv.%d
 支付 %d 金幣%s，必定成功。","Forge to Lv.%d
-Pay %d Coins%s (100%% success)."
+Pay %d Coins%s (100%% success).","Lv.%d へ鍛造
+%d コイン%s を消費（100%%成功）。"
 UI_ARMORY_ASK_ATTUNE,"%s → %s刻印
 免費，保留等級；共用此物品的職業一起改變。","%s → %s Rune
-Free, keeps level; updates shared classes."
+Free, keeps level; updates shared classes.","%s → %s刻印
+無料・レベル維持。共用騎士にも反映されます。"
 UI_ARMORY_ASK_BALANCE,"
 %s餘額 %d → %d","
-%s Balance %d → %d"
-UI_ARMORY_ASK_SHARD_BAL, · 星鐵 %d → %d, · Iron %d → %d
-UI_ARMORY_SAVE_FAIL,無法儲存，請稍後再試。,Save failed. Please try again.
-UI_ARMORY_NEXT_STAGE_TAG, · 下一關生效, · Applies next stage
-UI_ARMORY_HELP_TITLE,工坊手札,Armory Guide
+%s Balance %d → %d","
+%s残高 %d → %d"
+UI_ARMORY_ASK_SHARD_BAL, · 星鐵 %d → %d, · Iron %d → %d, · 星鉄 %d → %d
+UI_ARMORY_SAVE_FAIL,無法儲存，請稍後再試。,Save failed. Please try again.,保存できませんでした。しばらくしてからお試しください。
+UI_ARMORY_NEXT_STAGE_TAG, · 下一關生效, · Applies next stage, · 次ステージで反映
+UI_ARMORY_HELP_TITLE,工坊手札,Armory Guide,工房ガイド
 UI_ARMORY_HELP_1,"地・水・火・風
 武器與護甲各有刻印；兩件同屬性啟動共鳴，混搭保留單件效果。寶物維持原本套裝。刻印免費，所有職業共用同一物品的刻印；普通與史詩都能選四種元素。","Earth · Water · Fire · Wind
-Weapons & Armor hold element runes; matching both activates Resonance. Relics keep set bonuses. Runes are free and shared across classes."
-UI_ARMORY_HELP_2,元素效果不隨鍛造等級倍增；與原有套裝相加。護盾減傷最多 60%、清波治療最多 8%、必殺治療最多 15%。反擊與蓄勢取當次最強加成，不連乘。,"Element effects stack additively with sets. Caps: Shield DR 60%, Wave Heal 8%, Ultimate Heal 15%."
+Weapons & Armor hold element runes; matching both activates Resonance. Relics keep set bonuses. Runes are free and shared across classes.","地・水・火・風
+武器と防具に無料刻印でき、同属性で共鳴が発動します。秘宝は固有セットを維持。刻印は全騎士で共有されます。"
+UI_ARMORY_HELP_2,元素效果不隨鍛造等級倍增；與原有套裝相加。護盾減傷最多 60%、清波治療最多 8%、必殺治療最多 15%。反擊與蓄勢取當次最強加成，不連乘。,"Element effects stack additively with sets. Caps: Shield DR 60%, Wave Heal 8%, Ultimate Heal 15%.",属性効果はセットと加算。上限：盾軽減60%、波回復8%、必殺回復15%。
 UI_ARMORY_HELP_3,"普通上限 Lv.5 · 史詩上限 Lv.9
 鍛造必定成功。星鐵來自頭目；重複史詩換 8 星鐵。","Common max Lv.5 · Epic max Lv.9
-Forging never fails. Earn Star Iron from bosses; duplicate Epics convert to 8 Star Iron."
-UI_ARMORY_HELP_4,頭目每次 20% 掉史詩。連續 4 次未掉，第 5 次必得。物品從當章及較早章池等機率抽取。,Bosses have a 20% Epic drop chance with a 5-kill pity guarantee from unlocked chapter pools.
-UI_ARMORY_HELP_5,每章首次擊敗頭目得 20 寶石。商場明碼選購，沒有付費抽獎。本版尚未開放真實付款。,First boss clear per chapter grants 20 Gems. Direct-price armory with no paid gacha. Real payments are disabled in this build.
-UI_ARMORY_HELP_6,配裝在下一關生效；續玩或重試保留當關檢查點的裝備。未過關的成長與零食會回復到檢查點。,Loadout changes apply next stage; retries keep stage checkpoint gear and restore unspent snacks.
-EQUIP_REWARD_COINS,金幣 +%d,Coins +%d
-EQUIP_REWARD_SHARDS,星鐵 +%d,Star Iron +%d
-EQUIP_REWARD_GEMS,寶石 +%d,Gems +%d
-EQUIP_REWARD_NEW,（新收藏）,(New)
-EQUIP_REWARD_DUP_SHARDS,（重複收藏 → 星鐵）,(Duplicate → Star Iron)
-EQUIP_REWARD_DUP_FULL,（重複收藏，星鐵已滿）,"(Duplicate, Star Iron Full)"
-EQUIP_ELEM_NONE,無,None
-EQUIP_FX_COUNTER,反擊 +%.1f%%,Counter +%.1f%%
-EQUIP_FX_SPLASH,爆炸半徑 +%.1f,Blast Radius +%.1f
-EQUIP_FX_PIERCE,貫穿 +%d,Pierce +%d
-EQUIP_FX_GUARD,護盾減傷 %.1f%%,Guard DR %.1f%%
-EQUIP_FX_AMBUSH,蓄勢 +%.1f%%,Ambush +%.1f%%
-EQUIP_FX_LOYALTY,忠誠 +%.1f%%,Loyalty +%.1f%%
-EQUIP_FX_PACK,連攜 +%.1f%%,Pack +%.1f%%
-EQUIP_FX_WAVE_HEAL,清波治療 %.1f%%,Wave Heal %.1f%%
-EQUIP_FX_CONTROL,震懾 %.2f 秒,Stun %.2fs
-EQUIP_FX_ULT_HEAL,必殺治療 %.1f%%,Ult Heal %.1f%%
-CAMP_WORK_EARLY,稍早,Early
-CAMP_WORK_LATE,稍遲,Late
-CAMP_WORK_VOW_1,守護同伴,Guard friends
-CAMP_WORK_VOW_2,遵守承諾,Keep vows
-CAMP_WORK_VOW_3,分享糧食,Share food
-CAMP_WORK_VOW_4,輕步護林,Tread lightly
+Forging never fails. Earn Star Iron from bosses; duplicate Epics convert to 8 Star Iron.","通常上限 Lv.5 · エピック上限 Lv.9
+鍛造は失敗しません。星鉄はボス報酬、重複エピックは星鉄8個に変換。"
+UI_ARMORY_HELP_4,頭目每次 20% 掉史詩。連續 4 次未掉，第 5 次必得。物品從當章及較早章池等機率抽取。,Bosses have a 20% Epic drop chance with a 5-kill pity guarantee from unlocked chapter pools.,ボスは20%でエピック装備をドロップ。4連続未獲得なら5回目で確定入手。
+UI_ARMORY_HELP_5,每章首次擊敗頭目得 20 寶石。商場明碼選購，沒有付費抽獎。本版尚未開放真實付款。,First boss clear per chapter grants 20 Gems. Direct-price armory with no paid gacha. Real payments are disabled in this build.,各章の初回ボス撃破で20ジェム獲得。明朗価格の工房で、本ビルドは実課金無効です。
+UI_ARMORY_HELP_6,配裝在下一關生效；續玩或重試保留當關檢查點的裝備。未過關的成長與零食會回復到檢查點。,Loadout changes apply next stage; retries keep stage checkpoint gear and restore unspent snacks.,装備変更は次のステージで反映。再挑戦時はチェックポイントの装備とおやつを復元します。
+EQUIP_REWARD_COINS,金幣 +%d,Coins +%d,コイン +%d
+EQUIP_REWARD_SHARDS,星鐵 +%d,Star Iron +%d,星鉄 +%d
+EQUIP_REWARD_GEMS,寶石 +%d,Gems +%d,ジェム +%d
+EQUIP_REWARD_NEW,（新收藏）,(New),（初獲得）
+EQUIP_REWARD_DUP_SHARDS,（重複收藏 → 星鐵）,(Duplicate → Star Iron),（重複 → 星鉄）
+EQUIP_REWARD_DUP_FULL,（重複收藏，星鐵已滿）,"(Duplicate, Star Iron Full)",（重複・星鉄上限）
+EQUIP_ELEM_NONE,無,None,なし
+EQUIP_FX_COUNTER,反擊 +%.1f%%,Counter +%.1f%%,反撃 +%.1f%%
+EQUIP_FX_SPLASH,爆炸半徑 +%.1f,Blast Radius +%.1f,爆発半径 +%.1f
+EQUIP_FX_PIERCE,貫穿 +%d,Pierce +%d,貫通 +%d
+EQUIP_FX_GUARD,護盾減傷 %.1f%%,Guard DR %.1f%%,盾軽減 %.1f%%
+EQUIP_FX_AMBUSH,蓄勢 +%.1f%%,Ambush +%.1f%%,先制 +%.1f%%
+EQUIP_FX_LOYALTY,忠誠 +%.1f%%,Loyalty +%.1f%%,きずな +%.1f%%
+EQUIP_FX_PACK,連攜 +%.1f%%,Pack +%.1f%%,連携 +%.1f%%
+EQUIP_FX_WAVE_HEAL,清波治療 %.1f%%,Wave Heal %.1f%%,波回復 %.1f%%
+EQUIP_FX_CONTROL,震懾 %.2f 秒,Stun %.2fs,ひるみ %.2f 秒
+EQUIP_FX_ULT_HEAL,必殺治療 %.1f%%,Ult Heal %.1f%%,必殺回復 %.1f%%
+UI_HUD_RESONANCE,共鳴,Resonance,共鳴
+UI_CAMP_ARMORY,軍械,Armory,工房
+EQUIP_TX_NOT_FOUND,找不到裝備。,Equipment not found.,装備が見つかりません。
+EQUIP_TX_ALREADY_OWNED,已收藏，請使用鍛造升級。,Already owned; use Forge to upgrade.,所持済みです。鍛造で強化してください。
+EQUIP_TX_CHAPTER_LOCK,抵達第 %d 章後開放購買。,Unlocks for purchase in Chapter %d.,第%d章に到達すると購入できます。
+EQUIP_TX_BAD_CURRENCY,此付款方式不可用。,Payment method unavailable.,この支払い方法は利用できません。
+EQUIP_TX_INSUFFICIENT,餘額不足；可繼續冒險收集。,Not enough currency; keep adventuring to earn more.,残高が不足しています。冒険して集めましょう。
+EQUIP_TX_CANT_UPGRADE,尚未收藏或已達最高等級。,Not owned yet or already at max level.,未所持か最大レベルに達しています。
+EQUIP_TX_FORGE_SHORT,金幣或星鐵不足；升級不會失敗。,Not enough Coins or Star-Iron; upgrades never fail.,コインか星鉄が不足しています（強化失敗なし）。
+EQUIP_TX_CANT_EQUIP,此職業或欄位無法裝備。,Cannot equip on this hero or slot.,この騎士または枠には装備できません。
+EQUIP_TX_NOT_EQUIPPED,此欄位未裝備這件物品。,This item is not equipped in that slot.,この枠には装備されていません。
+EQUIP_TX_CANT_ATTUNE,只能為已收藏、此職業可用的武器或護甲刻印。,Only owned weapons or armor for this hero can be engraved.,所持中で装備可能な武器・防具にのみ刻印できます。
+EQUIP_TX_BAD_DATA,裝備資料無效，請重新讀檔。,Invalid equipment data; please reload.,装備データが無効です。再読み込みしてください。
+EQUIP_TX_INVALID,無效操作。,Invalid action.,無効な操作です。
+EQUIP_TX_DONE_FMT,%s：%s,%s: %s,%s：%s
+EQUIP_TX_DONE_BUY,已收藏,Owned,入手しました
+EQUIP_TX_DONE_UPGRADE,升級完成,Upgraded,強化しました
+EQUIP_TX_DONE_EQUIP,配裝已儲存,Loadout saved,装備を保存しました
+EQUIP_TX_DONE_UNEQUIP,已卸下,Unequipped,外しました
+EQUIP_TX_DONE_ATTUNE,%s刻印已儲存,%s rune saved,%s刻印を保存しました
+EQUIP_TX_WRONG_STATE,請在營地或標題配裝。,Change equipment at camp or the title screen.,装備変更はキャンプかタイトル画面で行ってください。
+EQUIP_TX_SAVE_FAILED,未能儲存，交易已取消。,Could not save; transaction canceled.,セーブできなかったため、取引を中止しました。
+UI_GEMSTORE_UNAVAILABLE,真實付款尚未開放。,Real payments are not enabled yet.,実際の課金はまだ有効になっていません。
+UI_GEMSTORE_NO_PRICE,未能取得平台商品與價格。,Could not load store products and prices.,ストアの商品と価格を取得できませんでした。
+CAMP_WORK_EARLY,稍早,Early,少しはやい
+CAMP_WORK_LATE,稍遲,Late,少しおそい
+CAMP_WORK_VOW_1,守護同伴,Guard friends,仲間を守る
+CAMP_WORK_VOW_2,遵守承諾,Keep vows,誓いを守る
+CAMP_WORK_VOW_3,分享糧食,Share food,食事を分ける
+CAMP_WORK_VOW_4,輕步護林,Tread lightly,森をいたわる

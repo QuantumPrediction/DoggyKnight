@@ -21,6 +21,15 @@ func _check_pastimes() -> bool:
 		if artwork == null or artwork.get_width() <= 0:
 			push_error("Missing workshop painting in release: " + id)
 			return false
+	var release_locale := TranslationServer.get_locale()
+	var translated_vows := {"zh_TW": "守護同伴", "en": "Guard friends", "ja": "仲間を守る"}
+	for language: String in translated_vows:
+		TranslationServer.set_locale(language)
+		var vow := String(TranslationServer.translate("CAMP_WORK_VOW_1"))
+		if vow != translated_vows[language]:
+			push_error("Missing packed workshop translation for " + String(language))
+			return false
+	TranslationServer.set_locale(release_locale)
 	var file := "user://save.json"
 	var before := FileAccess.get_sha256(file) if FileAccess.file_exists(file) else ""
 	for id: String in ["scroll", "wake", "fish"]:
@@ -56,7 +65,7 @@ func _check_pastimes() -> bool:
 	var after := FileAccess.get_sha256(file) if FileAccess.file_exists(file) else ""
 	if before != after:
 		return false
-	print("PASTIMES_OK 3 packed activities, 11 workshop textures, captions, return and isolated camp saves")
+	print("PASTIMES_OK 3 packed activities, 11 workshop textures, trilingual captions, return and isolated camp saves")
 	return true
 
 

@@ -163,7 +163,22 @@ func _title_language() -> void:
 	panel.back()
 	await get_tree().create_timer(0.9).timeout
 	await _snap("title-english-return")
+	settings.pressed.emit()
+	panel = flow._commerce_panel as PurchaseSettings
+	var japanese_switch := panel.find_child("LanguageToggle", true, false) as Button
+	japanese_switch.pressed.emit()
+	for i in 3:
+		await get_tree().process_frame
+	await _snap("title-japanese-settings")
+	panel.back()
+	await get_tree().create_timer(0.9).timeout
+	await _snap("title-japanese-return")
 	flow.free()
+	_open("scroll", 2)
+	_play()
+	await _snap("scroll-japanese")
+	game.free()
+	game = null
 	LocaleService.apply_locale("zh_TW", true)
 	for i in 3:
 		await get_tree().process_frame
