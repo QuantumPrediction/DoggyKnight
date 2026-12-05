@@ -1,0 +1,684 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "base": "ac092edc03fec3167b4ed5b639b71e6e6528c6bb",
+  "tested_source": "5a31df9b2021dd07c7b346f1e30791c648925c22",
+  "workflow": "https://github.com/QuantumPrediction/DoggyKnight/actions/runs/47472320436",
+  "test_cases_passed": 1238,
+  "browser_tests_passed": 22,
+  "viewports": [
+    {
+      "size": [
+        360,
+        640
+      ],
+      "notch": false
+    },
+    {
+      "size": [
+        390,
+        844
+      ],
+      "notch": true
+    }
+  ],
+  "raw_png_count": 232,
+  "capture_script_sha256": "da9918fa390bc1fef6823c95502a540a9287538b5390e07429fd754b9d3fd781",
+  "before_and_after": [
+    {
+      "file": "360x640-combat-before-down.png",
+      "before_sha256": "95a8656af57860f7b2fa79dbcceb8e8a6d129398bdbb5d4276e97d5336a285fa",
+      "after_sha256": "95a8656af57860f7b2fa79dbcceb8e8a6d129398bdbb5d4276e97d5336a285fa"
+    },
+    {
+      "file": "360x640-combat-diagonal-attack-recovery.png",
+      "before_sha256": "b1ea1b2b4388c2ce1489a2c1e4646c30ca0955a863333aa5b69694f6559adbd1",
+      "after_sha256": "d454cf903400203d5d86e8481d96d5836f92729b77710309b602e1d7ceabb8b0"
+    },
+    {
+      "file": "360x640-combat-downed.png",
+      "before_sha256": "94c49aabfeb7ab0eb0997e01161eab65a4ceeffd841c909a6e277bbf037d8d42",
+      "after_sha256": "94c49aabfeb7ab0eb0997e01161eab65a4ceeffd841c909a6e277bbf037d8d42"
+    },
+    {
+      "file": "360x640-combat-north-attack-recovery.png",
+      "before_sha256": "3e600584c342e85bd9bdb7c79c372635c05b2f03fd187d5f5caf7b54232c2bd9",
+      "after_sha256": "3512df5225c7bbb7ad5450601db6c71e0a93c750d782a06a8060f9c29a9d9a02"
+    },
+    {
+      "file": "360x640-combat-north-hurt-recovery.png",
+      "before_sha256": "1a20921db42bb28bee75cb6c8f9cb7fe82d9f3f2b428bcaa5a4710b54e821df2",
+      "after_sha256": "6894f7e00eac59590951b6dffb49fc1326f470527aa2d3ee14a8b5b41def293c"
+    },
+    {
+      "file": "360x640-combat-revive-complete.png",
+      "before_sha256": "9bd001d7a14540b7c20099a384a4a43bc327914529f4ebf404e7b4a4ca26419b",
+      "after_sha256": "410f2758bbbbc7b7932607c71eb17405752788a7bf1743651e8628fdcbdf0afc"
+    },
+    {
+      "file": "360x640-combat-revive-dawn_knight-complete.png",
+      "before_sha256": "29cd889c69a70082aeb8799976dd61bc8fb31b85cabff07d6579cac73f91e7a2",
+      "after_sha256": "597e3dd8c8e3ea43f0c6bbccfe82c57cbaf35a96b2534c61452e527f331b0e53"
+    },
+    {
+      "file": "360x640-combat-revive-dawn_knight-rise.png",
+      "before_sha256": "539994b2377ac0ceff0bc198750c590f4813b22a84eddc86197c2cf7b935a0f6",
+      "after_sha256": "0ac59a554bdd4609601c28edff239d910bbeef1d2b6193760a9adc953a0def07"
+    },
+    {
+      "file": "360x640-combat-revive-forest_ranger-complete.png",
+      "before_sha256": "afa561d7e48df7ed4487975db7a7819118c8364a07139ae6d93e5b448e6b4b2e",
+      "after_sha256": "627ac26d23fa1ea3479412a5a4c4ef16971692b28ef5005b17c742a2bf8518d9"
+    },
+    {
+      "file": "360x640-combat-revive-forest_ranger-rise.png",
+      "before_sha256": "8e3c0ab6a693c919cff2fa758c70b3e2369b008ba0d2802df32744d308e7ed26",
+      "after_sha256": "e59ea98dff8b0132a676a2e6ed027ba2150aaff68b30a8fa8393956b8f77da12"
+    },
+    {
+      "file": "360x640-combat-revive-moon_sage-complete.png",
+      "before_sha256": "37adb0cc3cc221ce5d7ac23dc82b6f957853cd912e1e25bc368f843d3bac03eb",
+      "after_sha256": "aee176076ee7503bee5856a8b7971d50762c7939605aa63c416b1d8fe530b844"
+    },
+    {
+      "file": "360x640-combat-revive-moon_sage-rise.png",
+      "before_sha256": "2a90e463e7aed2cd9c1586b923d718077e3a2bb479f80370909b5ca397089443",
+      "after_sha256": "8f175e59ef7d05f00a48aaf7ebb2b6fd484a5548556c9b5eaa29296678f102ca"
+    },
+    {
+      "file": "360x640-combat-revive-rise.png",
+      "before_sha256": "e1adee3a6f4bc2224e4d0d532c2d40b6372da48d24474cf1ffefc207dd6ae2b9",
+      "after_sha256": "df12501695b72067115dcdfc732b2611f5f08f84049d2d4420195e80e62c1c16"
+    },
+    {
+      "file": "360x640-combat-revive-shield_warden-complete.png",
+      "before_sha256": "1f82b2cad634d903619ba779df7532607e6f6935da84a60ce323098ad0f590f8",
+      "after_sha256": "d3a75e08f591aca766825f2108a447664f8841aa31fff07f17dc55667350bd4f"
+    },
+    {
+      "file": "360x640-combat-revive-shield_warden-rise.png",
+      "before_sha256": "db0c6cb715264de19dc78f06349a460e4a4e0a9b15c5c28c2e904c4994a79b9e",
+      "after_sha256": "b372852734d1f6edca00ab84f31e11d1190c33a9fd38398b744abf59305ca25c"
+    },
+    {
+      "file": "360x640-combat-revive-sleep.png",
+      "before_sha256": "f35709ee791dfd38c57d1f3a6692ba3da93ac69c229506b96ba0544fc6b19ca2",
+      "after_sha256": "faf90248df059329574c305226cef75725054e3fd95c449333f1f07889d181ce"
+    },
+    {
+      "file": "360x640-combat-revive-standing.png",
+      "before_sha256": "2f14494c75dcb94d919ff2c9cfa9e1e815010345afce8baa5e0c3c734178f056",
+      "after_sha256": "2cb1676f968bcacf2a9d67c4ae656d91ea7c5318b39db4c8321af0937a107677"
+    },
+    {
+      "file": "360x640-combat-revive-stir.png",
+      "before_sha256": "5abc5487a2c5c63fadc4a9f103ad1639c4c34217fc0bc8c91c79d936ac4aa186",
+      "after_sha256": "d5d0934d29a41d1a7404cc40dd6c96661705e37cbe65b99c7894625cd01b7531"
+    },
+    {
+      "file": "360x640-combat-revive-storm_weaver-complete.png",
+      "before_sha256": "cea50d3b83f28169fc8f1bf41fcd292972c38411cabbfddfae73a3d4bae8c0bf",
+      "after_sha256": "1a96d8dc90085a2e33bbd9ece0dafd152ddf7e020ff80ed36f8c86dfbc4d9690"
+    },
+    {
+      "file": "360x640-combat-revive-storm_weaver-rise.png",
+      "before_sha256": "491e739b23d806cda67ac0efb2a0db2d4f38e52515c23185d7042c75bb45bfdd",
+      "after_sha256": "4d22483958c1fb27f0286f29c735186d6a142cb5c853b9342b069b22d85617c3"
+    },
+    {
+      "file": "360x640-fish-bowl.png",
+      "before_sha256": "c6c1042bd350f21c65729bcc75a9c64ceb22e7843b946b448ec879dd12351c41",
+      "after_sha256": "8aae82e650f276620f83b8c00987e4d9af276e519b1dda5a48c32c9205e05dc6"
+    },
+    {
+      "file": "360x640-fish-pause.png",
+      "before_sha256": "1f08fae0d0ecba1fd1f58dce4613be2cf7ab59a5b66ad07198810f6e99c174c2",
+      "after_sha256": "59874910069910e93b3fcc7c62e75b2b5b3ba840473c3bdb744aa579b60bebef"
+    },
+    {
+      "file": "360x640-fish-result.png",
+      "before_sha256": "95b9f39242490f2db5b4387bd65d7fcdd09adcaf497f45bd392dea899ddffe1e",
+      "after_sha256": "4d3e7f5d8dd42e7e950f57ca811951d181c24584ee4d782baea0ad0cf5bee157"
+    },
+    {
+      "file": "360x640-fish-shore-4.png",
+      "before_sha256": "d3c53901deb3fa829cec60477445c9838c91d5e0bbf9b4dd8caff961e46a7c75",
+      "after_sha256": "dd7212585ca976b0fe89841480ab20ffe4fe35ac4936f255643eb61e6ee09e2c"
+    },
+    {
+      "file": "360x640-fish-shore-5.png",
+      "before_sha256": "7ee2aae10c90e4410db4ff60114c6bba876603bb08ca9f0b3095b8a62ad69d5a",
+      "after_sha256": "ea996241c24f3fd45e3f80d35073194461a1c74ed6799d8caab8fdf6a557f260"
+    },
+    {
+      "file": "360x640-fish-shore-6.png",
+      "before_sha256": "d3c53901deb3fa829cec60477445c9838c91d5e0bbf9b4dd8caff961e46a7c75",
+      "after_sha256": "f07735db794a1f4d8a387070bd2265290302ad8e8bd0625d3cd60e67ca78da18"
+    },
+    {
+      "file": "360x640-motion-revive-00.png",
+      "before_sha256": "c9d6ac30a28c848dd64968e5f7f9691b2c58fd70500d9f996a0bab0498341336",
+      "after_sha256": "73cb3a699e76946a39b10f3eae965ec4e2247188342aaf39ef5f0eb4817b3783"
+    },
+    {
+      "file": "360x640-motion-revive-02.png",
+      "before_sha256": "4846592ae438a66ef6549f12eda7e13557b336a18c67abc65a31c63907197d5b",
+      "after_sha256": "c4c67d02faac358d2ac5fd8a8057ec5ced2bfdfd5a74d8941288d588d03c0858"
+    },
+    {
+      "file": "360x640-motion-revive-04.png",
+      "before_sha256": "491d230fd79dc584ff5da7ca11f1f3cc0b65e7c61dac679ce845ce7a871c4d7b",
+      "after_sha256": "98fe44dfda1876380e784d132cc68ef328804af7813419f5189e74327ecafb45"
+    },
+    {
+      "file": "360x640-motion-revive-06.png",
+      "before_sha256": "cf8cbb1462eaf3814aa58c83e127b96f10f724a94334536654ef89c468b94de6",
+      "after_sha256": "405087fbb887f739e6e0e46c5df3cd350bc8d01de5071801fc46667a29160854"
+    },
+    {
+      "file": "360x640-motion-revive-08.png",
+      "before_sha256": "b69b6070e865ef9a0b82e4d6663e7c413fe9bfc5cb637121b96a291dc09838f0",
+      "after_sha256": "45ef4a10336dc17e709cce542c63b079f623d735cbc5409e18e0618113dd29b9"
+    },
+    {
+      "file": "360x640-motion-revive-10.png",
+      "before_sha256": "4f2bb02a79cceed783f15aa9722a81d2fde3ad850573f58f24b81ab847a73ba0",
+      "after_sha256": "2d519a3f4ae15f714edbff1fb35daf85e03c07a6f42dd601f2a84a75de33a545"
+    },
+    {
+      "file": "360x640-motion-revive-12.png",
+      "before_sha256": "79da6b09dd4db01d38b22b397061940582d67b08c24cd7e00b7a01d37c347f9e",
+      "after_sha256": "c51de9dcef297b85c73deda464fa9698380dd166c169271d03164058191c0965"
+    },
+    {
+      "file": "360x640-motion-revive-14.png",
+      "before_sha256": "641dd43a676af99dbbfee1d4dec7f5749420a55822c91d58cd07941987af1d85",
+      "after_sha256": "dde9b484196ae8f3aeed7c2f0d3bb971fc5b246f0b27b92a171d0e04fdc845b2"
+    },
+    {
+      "file": "360x640-motion-revive-16.png",
+      "before_sha256": "b05dfb798f7549a9861e336343fbd22895adc6b9577681f3095d83ccb6a7287e",
+      "after_sha256": "28e961b92bc42f5ecf02ee298235d7cfa5de5f577eb1469697a1efccbe331560"
+    },
+    {
+      "file": "360x640-motion-revive-18.png",
+      "before_sha256": "0c594c5b16a587f6dceb9b2e70bf74623d1b3de00ba1ee64f13c2c4f5dd76400",
+      "after_sha256": "066e0b5d429ea5b7119b266aa1217eabc2bb42d8fc2f70b9bd8fff73b59689ac"
+    },
+    {
+      "file": "360x640-motion-revive-20.png",
+      "before_sha256": "80532d504d8bc184b4c84c7c7025a1e62d59f9e813409ffe889ed221f1692348",
+      "after_sha256": "193230c7ca0f83d73d7f90d2c30206e463c1766d41475ace02c7ef58f4c09c9c"
+    },
+    {
+      "file": "360x640-motion-revive-22.png",
+      "before_sha256": "b05eeec4f694237b3fab4b80514682767d126356669f77f26c6ea20ab44d697f",
+      "after_sha256": "aaa97ff3cb4db5c14936cdc89e1b5a6ce9f0bc4ebbadc45f7d3358e19094d9e9"
+    },
+    {
+      "file": "360x640-motion-revive-24.png",
+      "before_sha256": "fd82829f6107591e76e48c977fd8e6998b77b5bbbc2c16015614bedf08a0dd1c",
+      "after_sha256": "a8403a00672d272019c413cd750563be274b4078e2ba837c9531ff675f3ad08b"
+    },
+    {
+      "file": "360x640-motion-revive-26.png",
+      "before_sha256": "4751379d5c107d88b2c1fed82d6e89bf424b9ed85c796b2f60dcbe23380e9766",
+      "after_sha256": "334cd9731129136ca3d57ad2ccaab5f5467d4c75591d16fb8ca1a0cc81310306"
+    },
+    {
+      "file": "360x640-motion-revive-28.png",
+      "before_sha256": "91f7f89c25eb32a2d023490fe1ff2e38ce4705f79d5e97d91e23be0f1de31312",
+      "after_sha256": "8a6514042ee747ec5807251451605615608493b8e707ac93d6f256a07706cd1e"
+    },
+    {
+      "file": "360x640-motion-revive-30.png",
+      "before_sha256": "0c9f0b8f87d2d999c959aa066cc34423c4ef6df143ada2f40752fa96205c5549",
+      "after_sha256": "9e170b58183e1eb133fb660ee04eb2ae5cd7cd7d98c0f6ea2335c97d2be60428"
+    },
+    {
+      "file": "360x640-motion-revive-32.png",
+      "before_sha256": "b4a7daf91b280ea710ecc68e5950a04a70c1f78c55000c6ddbd3024aab93ffec",
+      "after_sha256": "81b06dbe20fc92549c9fa0e8698391e49337fca8d79185b29f9470194cb77336"
+    },
+    {
+      "file": "360x640-scroll-countdown.png",
+      "before_sha256": "29cae41df179cd265ee55a5e42230f57421ba9a774ca81eb4f93f2fb5319df26",
+      "after_sha256": "774e4ffa9a65b8bfbfac8e32dc250d3bff9089fa6e37ef3197c6270656815fc5"
+    },
+    {
+      "file": "360x640-scroll-ink.png",
+      "before_sha256": "20eaa9b6e7e9ad8b7d30bbd1851a1628756687c8b39d7651fcfb954ad469658d",
+      "after_sha256": "1c9880354d705929858467a24d3e2b6c09f4031f97505676e3a1f29e9788cfbb"
+    },
+    {
+      "file": "360x640-scroll-merlin.png",
+      "before_sha256": "5f0ccbba835a16f301fff4a725b3cdf22e1d3105ac235dd3c3b9b24c6030ef8b",
+      "after_sha256": "1df020a3946021cc6f729c90b9b846153e9bbb4b6a727e40a9f997f35fe55e9f"
+    },
+    {
+      "file": "360x640-scroll-page.png",
+      "before_sha256": "485f4028107ca182419249f844424d78258f48de4666226716ce3634a7d93fb8",
+      "after_sha256": "4c5795a2221a335411ce12e23352987f511e72ae8679809eb3087cd5e326fd97"
+    },
+    {
+      "file": "360x640-scroll-pause.png",
+      "before_sha256": "9d1991b112b827913396ee0b5c766ce13f5561c8ff350a905ba5ca20ee8b29b6",
+      "after_sha256": "8f05eea4d2d0bf2a8f9062b16efecba65aa6a9093a3d0d741dec52a9f69a1700"
+    },
+    {
+      "file": "360x640-scroll-result.png",
+      "before_sha256": "4c9fadd55fe7b799ac8b73f49aa1ef0b9eefccf69b72402871b493322394de60",
+      "after_sha256": "7fe5ce72db5aede4a6517c77de21c7db9445bae5d70522d1250f6603948596c4"
+    },
+    {
+      "file": "360x640-scroll-stop.png",
+      "before_sha256": "97d16c1eeffafe700dffc971b9ddb2ca7990def8cba08968cc2068be35437692",
+      "after_sha256": "e69375c6f88af764071966234ff3e637e5d974f0e077704a8ab9a074b6965734"
+    },
+    {
+      "file": "360x640-scroll-wrap.png",
+      "before_sha256": "00f05f49251e44059a4d6674945f70f24c6ba505726c300a3c495ec91fab6a64",
+      "after_sha256": "4072c09119d4d952ef250df3f4dc64e1f9fbeaa4adaf9dec67d65c0e178171f5"
+    },
+    {
+      "file": "360x640-title-english-return.png",
+      "before_sha256": "1dd2d124c3264f59bad0f363efe10d1c217193f4de3ca9104cf0ab65efbcceb8",
+      "after_sha256": "9c95861aee787274a15e86d6461e70b7b1ca0e8ead953e009fc966cacb1f3207"
+    },
+    {
+      "file": "360x640-title-english-settings.png",
+      "before_sha256": "cd28b0f6e0bd70f5d847aa5db0da3767b93b9d5fff88563286ce452dc88b442c",
+      "after_sha256": "5a2bf0c89e0b4cd4288fd0e65fb70a4467356b20364455d3833035987668f1d7"
+    },
+    {
+      "file": "360x640-wake-approach.png",
+      "before_sha256": "c30b85f1bfb988a3b47b081c7939b119f9e2edb4e38ba922c39dff60f9f39125",
+      "after_sha256": "7db700557f988ef631bde30ab7ac9138a8f234f1ac2fd067df9108319c207020"
+    },
+    {
+      "file": "360x640-wake-awake.png",
+      "before_sha256": "1536d043ee68f760c30b9d65671b663091748e9426218baec894fa126b3b895c",
+      "after_sha256": "61bcf8a2c797321dd92eb54f87d2d7b8de6598c122003651ac4ce2b9f79b3fb4"
+    },
+    {
+      "file": "360x640-wake-hall.png",
+      "before_sha256": "6acb41638b065dee83951735c97dcf2dac524bea7dc519814ffa4771eaae2454",
+      "after_sha256": "e7ba1b986094c28a3314476f315f50d1bae5abaded12c90ab235b1592231e97d"
+    },
+    {
+      "file": "360x640-wake-result.png",
+      "before_sha256": "37c8f96a591385ef6b1b23d2c0766d5fef2e0b3f5e8d0ff55eab6b81e2726b42",
+      "after_sha256": "7e6cf322958a6ddbb29e6aa85a082ba62d112d7821e6e9283930005e89f92600"
+    },
+    {
+      "file": "360x640-wake-stir.png",
+      "before_sha256": "6d4590b157144106d11c6ca3280b8cdf22cb6eaf6e0c7003568bc4e93918ccdd",
+      "after_sha256": "e68c66fd55c241a14d986a485bd2a9ee927badd0577c8ef3a51337f4eabb15a1"
+    },
+    {
+      "file": "390x844-combat-before-down.png",
+      "before_sha256": "0b4c1ac93288be7da3bcc42db7fd93a0d1b5ee8733929e603a335e28304f52cd",
+      "after_sha256": "0b4c1ac93288be7da3bcc42db7fd93a0d1b5ee8733929e603a335e28304f52cd"
+    },
+    {
+      "file": "390x844-combat-diagonal-attack-recovery.png",
+      "before_sha256": "2b1d1ba5626b001cacbebd74d6e39391525848f5db9567da5eaef01f61f7f9d8",
+      "after_sha256": "53a645f4801d85325f4300111508cd9ab76d1ede5008fa1e5d5a6898d258c48e"
+    },
+    {
+      "file": "390x844-combat-downed.png",
+      "before_sha256": "35af071f913fd389c18cf8aa8e898dfc737721b9f9515523aec30889a411cb50",
+      "after_sha256": "35af071f913fd389c18cf8aa8e898dfc737721b9f9515523aec30889a411cb50"
+    },
+    {
+      "file": "390x844-combat-north-attack-recovery.png",
+      "before_sha256": "c8a46f8d679fed99693e1f073ac2df871b05eb3ced791272f9bb26438ce41192",
+      "after_sha256": "eb4ab7c15d80707b7b98c9a3ac4684dae10d6f8896dd6ee533473d74cac1413e"
+    },
+    {
+      "file": "390x844-combat-north-hurt-recovery.png",
+      "before_sha256": "b4ea6eb94b11b59d95c582fa53f2e2a67ad849f9bb255f22ed5e39a10f0ee2e2",
+      "after_sha256": "987a984b81532bde22b7370377799ee6c0a5963bf304835dbeeb826f0e8709db"
+    },
+    {
+      "file": "390x844-combat-revive-complete.png",
+      "before_sha256": "786e1efebd21be15b3df21592ddd77fa040025dd5af5b70a047e873ab83a6483",
+      "after_sha256": "31f3a8cf5c607559c5e029c6b67518bc80982f303e56bef7c467fb238121b1ef"
+    },
+    {
+      "file": "390x844-combat-revive-dawn_knight-complete.png",
+      "before_sha256": "a3dec3bde77cd8a283f74dd7a149c8eae0b296cbaa262868e8bdbcb38fe48210",
+      "after_sha256": "d0141e3a077ef8e8b17cbb18bbc33b242038580a2b91f98d8f3e73e5d96d312b"
+    },
+    {
+      "file": "390x844-combat-revive-dawn_knight-rise.png",
+      "before_sha256": "0998b7069e48efafd01032c9c4962b4701db2c4404f926c533dd53a697f1de1f",
+      "after_sha256": "6dc2e3a418e080a917976b7caa4f2b8faacb44b18ed046405a436bc566b2f6c5"
+    },
+    {
+      "file": "390x844-combat-revive-forest_ranger-complete.png",
+      "before_sha256": "156450bd8041853554011638c261cad0965b182cc4baa083d9644437c83d3408",
+      "after_sha256": "f7eb825d8542596ab5f8261a114abde0ceccaf0e8c65842756e2d5651c2c81e1"
+    },
+    {
+      "file": "390x844-combat-revive-forest_ranger-rise.png",
+      "before_sha256": "b7f8e08e0a98947bd5ed4f97810b12a7765cfb6668526703d6b1625da69c0232",
+      "after_sha256": "061b0768827c04fd1f089a4666aaf7242ee4e3524e255f4060933f5308285418"
+    },
+    {
+      "file": "390x844-combat-revive-moon_sage-complete.png",
+      "before_sha256": "7c06934276484dbe44aa9b2e15a17024221de139b9067c606c15f5296a2ef686",
+      "after_sha256": "f91cd27aab273df06735f8f344f905d7f6ceceb098190e1d76cf8857faeda085"
+    },
+    {
+      "file": "390x844-combat-revive-moon_sage-rise.png",
+      "before_sha256": "8b984c94cbdc76c2c6606f5ded27ac8a3fcb950d31859d3f78e6ff146545cc33",
+      "after_sha256": "18609f481569fbee92bfefb5cd53baf925a852e513b92cf307c7c320bb46bf95"
+    },
+    {
+      "file": "390x844-combat-revive-rise.png",
+      "before_sha256": "39740ce1635e406acd9f18bb2edcb9195e7d4287c420e319409d7a07c6ddd10e",
+      "after_sha256": "13cebd7a55ab135284a9e21b178457fc9262241d28ff534957695778c36d3ba2"
+    },
+    {
+      "file": "390x844-combat-revive-shield_warden-complete.png",
+      "before_sha256": "85a429508eb68f6a03634ba8e3d3598a7fc07b986288512b9c193fac7437c269",
+      "after_sha256": "43622bacaed72788e58f93444022ea511323bc0e2f320e935395f23c8e4f2ec7"
+    },
+    {
+      "file": "390x844-combat-revive-shield_warden-rise.png",
+      "before_sha256": "b59bd5302c527a791f3b8ff23249d4413a2d78b9332a5fe7dcd0cb5ff3e0a898",
+      "after_sha256": "6a97d606ac071f2d37bf5ee2e5b4a3e1a097011ad6f420e66a87b70f7b29dfa8"
+    },
+    {
+      "file": "390x844-combat-revive-sleep.png",
+      "before_sha256": "bb6c30ef75d210f6f79c050545d75f487d2cf0fffb1f7cfa88508c764ad72e9a",
+      "after_sha256": "f8f4c00836fbfdae778b33cc84e6641d1d35b38fc3b3f1f6be82e14c88869e75"
+    },
+    {
+      "file": "390x844-combat-revive-standing.png",
+      "before_sha256": "768367be571189d62b6729119ecf60f8db45fc84205973f00c3fa00ac81d1360",
+      "after_sha256": "0987ffba89b5bae3ae5997005a4b6f3364284a78868f7ea81de412a6ff8e2ce6"
+    },
+    {
+      "file": "390x844-combat-revive-stir.png",
+      "before_sha256": "2447e5264c600c3a033d387f6aa34025edf22f4a09a74e690a2f3d0a8579cc99",
+      "after_sha256": "1c51e61a72fd486c71f73ef2737d518ae351726fe62e41fec9b227e66415ce44"
+    },
+    {
+      "file": "390x844-combat-revive-storm_weaver-complete.png",
+      "before_sha256": "1f6b3b8158e29afe971f4efe69d8f1901d3312f00ddd31cb8eee735e3e1262a3",
+      "after_sha256": "bd9e92a452b91d652730dcafcae5e44f4ea88b5e1848dd73d617d352d465cb64"
+    },
+    {
+      "file": "390x844-combat-revive-storm_weaver-rise.png",
+      "before_sha256": "159fb2fd0a8f741326c3775165c8eeed081badd35b2c23a981c53e730f73005c",
+      "after_sha256": "9a820266062372dff665bdeb000da24b523661be69b5d2011d2b73a3b0e47810"
+    },
+    {
+      "file": "390x844-fish-bowl.png",
+      "before_sha256": "234e6343e699041bffc3576eba78e6c39629a176f95d94477a336f66d4fbc68b",
+      "after_sha256": "e0f9179df01bfb39ea71f5ba623ff68dbe2a058c363ade116a5ef4d0876c3b5c"
+    },
+    {
+      "file": "390x844-fish-pause.png",
+      "before_sha256": "5ee44947571d5bf95e9874840821ed30cc2a11af0a3d77f92036dd673ba3e173",
+      "after_sha256": "16259154e31fc32b870e9a13a9635bb0b2b1b07f0f39d0e43cb7b117a45bb3cc"
+    },
+    {
+      "file": "390x844-fish-result.png",
+      "before_sha256": "5f731db62337c1df712cf1efe712ccef5999ba10a71187c5b39a0e24da0fdf4c",
+      "after_sha256": "1c4e3c30819b104f7e83e16bca1b0fa3c8511011f1805fa7fb518352c272336f"
+    },
+    {
+      "file": "390x844-fish-shore-4.png",
+      "before_sha256": "8067a45059f5eccacb0d377f718f5308efd9f4eb5d0fb9bf42719aaf6add3b23",
+      "after_sha256": "48be31df93db65aa9b7354df63757b646d81adf0e5369c53a413a81471803d0c"
+    },
+    {
+      "file": "390x844-fish-shore-5.png",
+      "before_sha256": "3e364cfa69d3e9c8c2554136787cf49369358e71cbe6d139f81ff30dc7c5133c",
+      "after_sha256": "ab8f5c9a8f959aa943dca8c6a5f747314e279f8a31f1e835fc7f40383aeef02d"
+    },
+    {
+      "file": "390x844-fish-shore-6.png",
+      "before_sha256": "8067a45059f5eccacb0d377f718f5308efd9f4eb5d0fb9bf42719aaf6add3b23",
+      "after_sha256": "f76cf43132798200d9810ba753cc6b672dd7d1d4066f88ccc20f6cef8247ee03"
+    },
+    {
+      "file": "390x844-motion-revive-00.png",
+      "before_sha256": "afdb8b94e566587208d9879cbcc69e671e18e104e2900514153103183e8cb9bc",
+      "after_sha256": "433ddf8778aae684c28a1b464056a2b42c04024b2f3e29851260ae6f69a7175a"
+    },
+    {
+      "file": "390x844-motion-revive-02.png",
+      "before_sha256": "fcc0b36dd2c67bff705a558f30d85355e76fedc96677361fc0e74603b918cd3d",
+      "after_sha256": "f04d480397606d3687ae27afd74a38dc8e81bac73181805d90410973ade4c288"
+    },
+    {
+      "file": "390x844-motion-revive-04.png",
+      "before_sha256": "6735632324fce68b4b415f038ad731f46d46728b7f56462da8e804ec462eef6a",
+      "after_sha256": "d259f7f28a7ee31c39521702592c957b6a4b3197d3bddf964c6b0bb620e41bdc"
+    },
+    {
+      "file": "390x844-motion-revive-06.png",
+      "before_sha256": "c7148281b85c5b5f4f247603715653ada10006b3b530437af7ac919f3f5c5c8f",
+      "after_sha256": "efee7faa7b924c3aabb7e24004d7ce811f03b5d9a7fdfc98ae2972cb615f06f6"
+    },
+    {
+      "file": "390x844-motion-revive-08.png",
+      "before_sha256": "d15938c9e7ce19f399f3acacb89483dcdd6fdfb1b9d59ed928b189677d7f1b4e",
+      "after_sha256": "80e0f9c758cbf21ec3a43357e1d39217d0651b963306e564528beabcf7f9e182"
+    },
+    {
+      "file": "390x844-motion-revive-10.png",
+      "before_sha256": "ef0ad24abff55eeb0ef9fd02f8e4142f8b5fa394ad2089e0bb02e2736b90c941",
+      "after_sha256": "b54b14496e341a9d0b89167cbbadb146cba5502ee29d1a60113134d4550da910"
+    },
+    {
+      "file": "390x844-motion-revive-12.png",
+      "before_sha256": "667b048da965446875939ecedb8ec78da1e3ee683abfec9c204d6546d781497e",
+      "after_sha256": "2b45ef6dd819a7a0ced166ff0ff64b40c3e899cac9882e0aebee02373dc26548"
+    },
+    {
+      "file": "390x844-motion-revive-14.png",
+      "before_sha256": "2c0cd5fd0d2b5e2aa90d6af84fd6e2026f70e47f7431b03ab68d4b26bc665cac",
+      "after_sha256": "c9ea01d592936ee66aa965def18c3a768827751e1beec347e16353eab3b7afab"
+    },
+    {
+      "file": "390x844-motion-revive-16.png",
+      "before_sha256": "63fa972900dfd8554eeec5d5171562a73c7efcc90f54d541604c4755b07ac099",
+      "after_sha256": "26e9319f18c2cb50db14404af035a98d2c8feab0298b60c11513fe7d30b424a9"
+    },
+    {
+      "file": "390x844-motion-revive-18.png",
+      "before_sha256": "9509cd5068d585ec0d65a5152d3d1c233e308875464cf0eb288b6a37d6e6cb91",
+      "after_sha256": "097ba4438a1b32a449c00464eb27f01ce7a94763774b7f2f84f9cd14cbfce095"
+    },
+    {
+      "file": "390x844-motion-revive-20.png",
+      "before_sha256": "39cef58ab4c545ae812f761f70e8fc22aa04c1f81f978dcb9cc7cdf278617a36",
+      "after_sha256": "55b2b80ad38feac09058f73aa71a27bfc11c133e119d097a77b5721c6fbf4b80"
+    },
+    {
+      "file": "390x844-motion-revive-22.png",
+      "before_sha256": "7153b9e6335ed5c291ef6c92440db1e181e0c221a195c1b07af258cd543da9d1",
+      "after_sha256": "7ac8e6dfd74e5d1a871f82458c1e1f9eb983293220faadf5f9416906a95a45c0"
+    },
+    {
+      "file": "390x844-motion-revive-24.png",
+      "before_sha256": "eeffaf08db32c63b299c21624d1f32343b118570a03a13c5d5636f9ac2ce755d",
+      "after_sha256": "c1f25585b8b1cae8bec4607333c13db4cc8e6b131ba851474978f9aded206f2b"
+    },
+    {
+      "file": "390x844-motion-revive-26.png",
+      "before_sha256": "98e91c265c2eda8693c31bb963ff927f2a90e127f98a806ac35773ad9ce57605",
+      "after_sha256": "91ed3b4a3da5524141001657899c64ee3e14a777283e41f4a1f44819b7b9a0b3"
+    },
+    {
+      "file": "390x844-motion-revive-28.png",
+      "before_sha256": "cfb4388fbb665307795951ab0f9111a57105e5be3a78b23110044128bb2cce4a",
+      "after_sha256": "9b0eac5d600a5612037ef44b57cedcd6fa2f0398257676c96826f83f4fbde022"
+    },
+    {
+      "file": "390x844-motion-revive-30.png",
+      "before_sha256": "3e6bc53aa88c34b390f69a3d856849d4242062d187cb6eddab1276bdcb6f229b",
+      "after_sha256": "ad8937f19e28209364c71874850a14b59bb44e052970343c724e7de84971f9de"
+    },
+    {
+      "file": "390x844-motion-revive-32.png",
+      "before_sha256": "2888fb297c226a7f0b1f7863dfa7214d51b60396bd3419d99b147c57e6cc183a",
+      "after_sha256": "2ddcdc8268cdf825caec6ad0ab57882b088b8f59855750d66d2d5a036a020eea"
+    },
+    {
+      "file": "390x844-scroll-countdown.png",
+      "before_sha256": "276b8f6e50c85e9e03f56fe48f5e564e1200b0057ea0083f30584dd1e1a378bc",
+      "after_sha256": "52a51df3d1194922e7af4f2cbe39443ea0de71c29cd7b31340c0c948bea64afa"
+    },
+    {
+      "file": "390x844-scroll-ink.png",
+      "before_sha256": "433f88ae1f58da3f67c7ff76be7a5ec51a7091b55d47899ea5559b27afb6969a",
+      "after_sha256": "98e27bdc460e4f1fe04566c4bde959a924652e8d3efaf82c49efe112e11e30fe"
+    },
+    {
+      "file": "390x844-scroll-merlin.png",
+      "before_sha256": "ae00f9c4e4054bbb8b8792e06c2952269061a02b4728b839034b5ea164307383",
+      "after_sha256": "1483ddfbdc9cf3d5acfb102ed8a2ce24274f699358a2c04b4910e103269cf30d"
+    },
+    {
+      "file": "390x844-scroll-page.png",
+      "before_sha256": "f154e69523f2dceff581d7d46d15716887ff66d4c44010fe6cc867f91758678b",
+      "after_sha256": "996bba282bbd2e2f4430fb5965383edd5f22b6d3ee89c9b427bc868d689037f6"
+    },
+    {
+      "file": "390x844-scroll-pause.png",
+      "before_sha256": "eae185c386ac29b130e9ee4a6f5a17dc659b9e2ad9c91d0bd0bae8068d2b4575",
+      "after_sha256": "7f35f1165fbb2b75ae3b9fe33b6a1538e131cb98d551e177d337c3990e582e73"
+    },
+    {
+      "file": "390x844-scroll-result.png",
+      "before_sha256": "b5a8e3473ebb6a28f8a23e32b0af287cbda74e5907155e63d343ca3dc8ec59cf",
+      "after_sha256": "73f41a23527e4443c486ba3f921faecb78e73113f19d24254a1c8a00eb7c01aa"
+    },
+    {
+      "file": "390x844-scroll-stop.png",
+      "before_sha256": "fd64ba86a6b52333c0ea8bf486c0935c01053c8a395d038729c3866ea6e2d08f",
+      "after_sha256": "9588004d3250a9809f15535e4dc37d3c97232e3e524a4140e8de330b8bc67a90"
+    },
+    {
+      "file": "390x844-scroll-wrap.png",
+      "before_sha256": "a0f3b4f2a47c0536ea71dca6e39488132a77eb37b43aee87c9fb90c6e385ad16",
+      "after_sha256": "4f2029780ab1d63432274a9ed17527b7243f86a01793656f06df1ec2cea5d8f3"
+    },
+    {
+      "file": "390x844-title-english-return.png",
+      "before_sha256": "ad845f4aea79124f389dd4b0fba67ea95e56c66377b2d8d4a78f21abe161a3ad",
+      "after_sha256": "272606c70c934cd718fc29bc2f55cc19f0ce56404b0c083ce7f7b15faa32ef63"
+    },
+    {
+      "file": "390x844-title-english-settings.png",
+      "before_sha256": "6da13af29b08ef53532538fd5eff2ac1a838551ec20df515263e4c8b35102b7e",
+      "after_sha256": "5d78b4a19b6d8f339e5f027634562d4f41f7f5dc1b2ea62b80e72d1582b6394a"
+    },
+    {
+      "file": "390x844-wake-approach.png",
+      "before_sha256": "d3191ca2d7da22a5959a8a7fe7489e787fe912410415e5e9578de265f72063bc",
+      "after_sha256": "79255be2233d3c5be261ec920b06a4dede857ade2f274159b8fd577c94882e35"
+    },
+    {
+      "file": "390x844-wake-awake.png",
+      "before_sha256": "0cad616d0f93861892313583341c9ead3f7ed42474a83dbf89a15e3bbe0b9152",
+      "after_sha256": "eb7eb3d872aa918feb182057f6b8b3a1a2e69028893cecf294c22a82dbc992a9"
+    },
+    {
+      "file": "390x844-wake-hall.png",
+      "before_sha256": "ce7fabbe0f28e7bf78aa1be51a621b9658eb2d2ad4425f34a0c3da7e6c1dd1a1",
+      "after_sha256": "9f4d89804add3c0cea50f4fc0d92b22cf1ad459b0316c5d262044564f7a95478"
+    },
+    {
+      "file": "390x844-wake-result.png",
+      "before_sha256": "18cbdcba4fa1ce55a07d4a80311e4d8c4a1b863b954c615e51f4e4fa49c10cd6",
+      "after_sha256": "651f49797e7850302ab4cd29db4da10527819266ac3e74470d68e032748d8b68"
+    },
+    {
+      "file": "390x844-wake-stir.png",
+      "before_sha256": "3b0ea95e4c4a9c6eeba53445060e97df5a6413e8d503f20660580f3e9fbbd67d",
+      "after_sha256": "6dfc84dfa8e798de39ad0d95536b64934b004181f555b3f08d69a4bc2c614739"
+    }
+  ],
+  "permanent_previews": {
+    "battle-motion.webp": "8787e5a4a9c15d6932199ca5433c0d8a3b32cd592de3fa2a9a7eb3ebcafd0b4f",
+    "battle-recovery.webp": "567d4a61d0f49142fe8b5a10a0634f2c864f2f6606e5b299ec92d55a4c797850",
+    "camp-comparison.webp": "a87b8fdcd874741e96d3c73f97d315bef9a4e180880328433e23fa9fd4a15701",
+    "fish.webp": "bcd19f0b6e470c2efd4adfed0041e8d3d814686b44e788e379523f77db6b31e7",
+    "roster-recovery.webp": "b98db0755ddf44e1ed294074aed0a93ce252763ec5c04641878a32f022c462c1",
+    "scroll.webp": "b061447339a2fd9468121d4b27435c5b38bfbd63e50ae7034790975e8bb0f956",
+    "wake.webp": "96960b82ccd5d734ed510898b0af778324840bb5c32421335c88319d2413ee6a"
+  },
+  "full_suite_shutdown": {
+    "base": {
+      "tests_passed": 1228,
+      "resource_paths": [
+        "res://assets/music/title.ogg",
+        "res://assets/music/title.ogg::OggPacketSequence_6sff0",
+        "res://assets/sfx/enemy_down.wav",
+        "res://assets/sfx/fail.wav",
+        "res://assets/sfx/hurt.wav",
+        "res://assets/sfx/level_up.wav",
+        "res://assets/sprites/foxfire/foxfire.png",
+        "res://assets/sprites/foxfire/foxfire_frames.tres",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_attack_0",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_attack_1",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_attack_2",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_burst_0",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_burst_1",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_burst_2",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_burst_3",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_hurt_0",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_hurt_1",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_idle_0",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_idle_1",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_idle_2",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_idle_3",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_run_0",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_run_1",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_run_2",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_run_3",
+        "res://game/actors/enemies/enemy_base.gd",
+        "res://game/actors/enemies/foxfire.gd"
+      ]
+    },
+    "candidate": {
+      "tests_passed": 1238,
+      "resource_paths": [
+        "res://assets/music/title.ogg",
+        "res://assets/music/title.ogg::OggPacketSequence_6sff0",
+        "res://assets/sfx/enemy_down.wav",
+        "res://assets/sfx/fail.wav",
+        "res://assets/sfx/hurt.wav",
+        "res://assets/sfx/level_up.wav",
+        "res://assets/sprites/foxfire/foxfire.png",
+        "res://assets/sprites/foxfire/foxfire_frames.tres",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_attack_0",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_attack_1",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_attack_2",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_burst_0",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_burst_1",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_burst_2",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_burst_3",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_hurt_0",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_hurt_1",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_idle_0",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_idle_1",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_idle_2",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_idle_3",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_run_0",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_run_1",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_run_2",
+        "res://assets/sprites/foxfire/foxfire_frames.tres::AtlasTexture_run_3",
+        "res://game/actors/enemies/enemy_base.gd",
+        "res://game/actors/enemies/foxfire.gd"
+      ]
+    }
+  }
+}
