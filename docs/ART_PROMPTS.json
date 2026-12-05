@@ -388,6 +388,284 @@
         ],
         "suggested_copy_color": "#17292B"
       }
+    },
+    {
+      "key": "art02_part2_royal_coronation",
+      "transparent": false,
+      "prompt": "Original The Golden Knight gouache and umber-ink illustration on warm paper. Use the attached project model paintings as a continuity guide, not a collage or layout to copy. Goldie is an adult honey-gold golden retriever knight with the rounded long muzzle, dark nose, feathered DROP ears, soft expressive brown eyes and swept forelock of the approved app icon. Keep him unmistakably the same individual in a new pose. Broad masses of light and a few deliberate sharp ink accents must hold at small phone size; tactile drybrush in the lit cloth. All paint reaches the edges. No words, writing, logos, lettering, numbers, user interface, mock-up or border. Paint ONE 2:1 landscape action-fashion plate for the Royal Coronation outfit, final reduced to 512 by 256. Low viewpoint at the carved steps of Camelot's great hall. Goldie is caught midway through a measured step up onto the sunlit dais, his head turning towards the light on the right, bright attentive and quietly delighted. A narrow hand-wrought LAUREL wreath of individually legible old-gold leaves around his forehead, uncovered floppy ears; a sumptuous ivory-white ceremonial mantle swept diagonally open by the step with a broad gilt hem embroidered in medieval oak leaves and a small cobalt fleur-de-lis throat clasp. A warm steel shoulder beneath the cloth and a simple sword at his hip. Show a convincing garment with weight and folds. Compose a commanding three-quarter thigh-up figure in the left-center; head around 39% across, 36% down, tall enough to read at thumbnail size. Leave a little calm air above the wreath and avoid top or bottom trimming of it. On the right, one great amber Gothic arch, cool distant stone and a few broad blue heraldic textiles staged in depth; no crowd or secondary faces. A beam of early gold hitting white brocade creates one luminous silhouette against warm, deep shadow. A lived-in coronation scene, not a standing mannequin. Arms and canine paws anatomically clear, sword resting.",
+      "date": "2026-12-06",
+      "source_file": "exec-70d557d7-8d9e-4a59-a352-1fce49c0e8a3.png",
+      "source_sha256": "744503731aa5b2eeaa1994e689eb0e6010ff97b8379dd2254661d73bbb2b560b",
+      "source_size_px": [
+        1774,
+        887
+      ],
+      "reference_assets": [
+        "assets/app_icon/icon_1024.png",
+        "assets/app_icon/feature_graphic_1024x500.png",
+        "assets/illustrated/class_codex/knight.webp"
+      ],
+      "outputs": [
+        "assets/illustrated/skins/royal_coronation.webp"
+      ],
+      "packaging": {
+        "size_px": [
+          512,
+          256
+        ],
+        "mode": "RGB",
+        "webp_quality": 90,
+        "webp_method": 6,
+        "godot_import": {
+          "compress/mode": 1,
+          "compress/lossy_quality": 0.9
+        },
+        "framing": "全幅等比縮放，Lanczos。",
+        "portrait_manifest": "assets/illustrated/skins/skins_art.json"
+      }
+    },
+    {
+      "key": "art02_part2_sakura_samurai",
+      "transparent": false,
+      "prompt": "Original The Golden Knight gouache and umber-ink illustration on warm paper. Use the attached project model paintings as a continuity guide, not a collage or layout to copy. Goldie is an adult honey-gold golden retriever knight with the rounded long muzzle, dark nose, feathered DROP ears, soft expressive brown eyes and swept forelock of the approved app icon. Keep him unmistakably the same individual in a new pose. Broad masses of light and a few deliberate sharp ink accents must hold at small phone size; tactile drybrush in the lit cloth. All paint reaches the edges. No words, writing, logos, lettering, numbers, user interface, mock-up or border. Paint ONE wide 2:1 narrative fashion illustration of the Sakura Ronin costume, final 512 by 256. Goldie is walking across a dark red wooden footbridge in a spring garden at warm dusk; he pauses as a single cherry petal lands on his open, raised canine paw. His eyes follow it with a small smile. The far paw rests naturally near a SHEATHED curved sword tucked into an indigo woven obi, warm and peaceful. Distinctly Japanese open vermilion-and-crimson haori with ivory lining and a few bold hand-embroidered five-petal sakura at its hem, over an ivory crossed kosode; indigo ties, worn gold tsuba, one garment edge lifted by the breeze. No bulky Western plate and no helmet, no human hands or samurai beard. Three-quarter half-to-thigh figure, golden face centered near 40% width, 36% height: expressive muzzle and both ear shapes visible; outfit legible in a 76x38 miniature. Frame scenery with deep plum-red trees at far left, one quiet bridge rail leading to misty water and sunset on the right, just a handful of coral-pink windblown petals. Keep the environment Japan-inspired with natural timber and seasonal cherry branches, no pagoda collage or decorative icons. Ink and opaque gouache brushwork, muted warm paper with a cooler shadow in cloth to separate it from red bridge.",
+      "date": "2026-12-06",
+      "source_file": "exec-2d0df7b7-1eda-4ba4-b75f-8b485b87741e.png",
+      "source_sha256": "37156dec952435e913ba3884092d2a7938b5fa0a838758002b727b53ef7c3969",
+      "source_size_px": [
+        1774,
+        887
+      ],
+      "reference_assets": [
+        "assets/app_icon/icon_1024.png",
+        "assets/app_icon/feature_graphic_1024x500.png",
+        "assets/illustrated/class_codex/knight.webp"
+      ],
+      "outputs": [
+        "assets/illustrated/skins/sakura_samurai.webp"
+      ],
+      "packaging": {
+        "size_px": [
+          512,
+          256
+        ],
+        "mode": "RGB",
+        "webp_quality": 90,
+        "webp_method": 6,
+        "godot_import": {
+          "compress/mode": 1,
+          "compress/lossy_quality": 0.9
+        },
+        "framing": "全幅等比縮放，Lanczos。",
+        "portrait_manifest": "assets/illustrated/skins/skins_art.json"
+      }
+    },
+    {
+      "key": "art02_part2_starlight_astral",
+      "transparent": false,
+      "prompt": "Original The Golden Knight gouache and umber-ink illustration on warm paper. Use the attached project model paintings as a continuity guide, not a collage or layout to copy. Goldie is an adult honey-gold golden retriever knight with the rounded long muzzle, dark nose, feathered DROP ears, soft expressive brown eyes and swept forelock of the approved app icon. Keep him unmistakably the same individual in a new pose. Broad masses of light and a few deliberate sharp ink accents must hold at small phone size; tactile drybrush in the lit cloth. All paint reaches the edges. No words, writing, logos, lettering, numbers, user interface, mock-up or border. Paint ONE 2:1 landscape scene for the prestige Starlight Astral outfit, final 512 by 256. On a weathered stone observatory terrace above misty Avalon, Goldie steps into a gust at blue hour and looks upwards towards a single bright star off to the right. His midnight-indigo travel mantle opens like a star chart, sewn with a few purposeful GOLD constellation lines and discrete luminous stars; pale steel shoulder, warm brass fittings and deep ultramarine lining. Above the brow a delicate floating-looking but coherent circlet of linked brass points of starlight, three clear points catching ivory light, distinct from a leaf wreath. No wizard hat, human face, human hand or extra limbs. Three-quarter waist/thigh figure facing right, fully visible crown and golden head around 40% across, 36% down; broad cloak sweeps to lower right. Big hierarchy: warm face and narrow starlit crown first, mantle embroidery second, quiet silhouette of the valley and one observatory ring far right last. Keep sky inky, leave deep shadow and breathing space. Three or four sharply picked stars; restrained blue-green rim lighting, mustard-gold gouache and dry-brushed cobalt; never sci-fi neon or a glitter wallpaper. This is one continuous scene at heroic phone-banner scale.",
+      "date": "2026-12-06",
+      "source_file": "exec-7de6625d-f38b-4fb1-b24b-5953b5ab6949.png",
+      "source_sha256": "bca13152fd00310ebec851065c87752e348c574f56f7eba60f0e42da3dc95d2e",
+      "source_size_px": [
+        1774,
+        887
+      ],
+      "reference_assets": [
+        "assets/app_icon/icon_1024.png",
+        "assets/app_icon/feature_graphic_1024x500.png",
+        "assets/illustrated/class_codex/knight.webp"
+      ],
+      "outputs": [
+        "assets/illustrated/skins/starlight_astral.webp"
+      ],
+      "packaging": {
+        "size_px": [
+          512,
+          256
+        ],
+        "mode": "RGB",
+        "webp_quality": 90,
+        "webp_method": 6,
+        "godot_import": {
+          "compress/mode": 1,
+          "compress/lossy_quality": 0.9
+        },
+        "framing": "全幅等比縮放，Lanczos。",
+        "portrait_manifest": "assets/illustrated/skins/skins_art.json"
+      }
+    },
+    {
+      "key": "art02_part2_knights_pass_banner",
+      "transparent": false,
+      "prompt": "Create one original 8:3 panoramic painted banner for Season 1 Camelot Dawn of the Golden Knight, to finish as a 512x192 strip. Attached reference 1 gives this game's shop courts, gouache, patinated brass, reserve of color; reference 2 gives its Camelot/cobalt heraldry only. Do not reproduce either layout or character. A low old oak round table in a castle loggia at dawn. One squat, inviting blue-and-walnut treasure coffer slightly ajar with a warm amber light inside; its outward-facing latch is a large sculpted golden ROYAL CROWN CREST with three broad crown points and a small sapphire. Place crest and upper mouth of chest at the horizontal center and along mid-height where they remain visible when clipped to an even shallower mobile strip. One or two fluttering cobalt-and-ivory swallowtail Camelot pennants flank it at left and right, in clean shapes against a warm horizon; tiny distant battlements. Broad tactile velvet, worn brass hinges, hand-painted blue shadow and a controlled edge of rising sunlight, elegant storybook gouache with warm engraved brown contours. Chest, crown and moving cloth should read at tiny size. No coins sprayed everywhere, no characters, no gems floating, no UI panel, no overlay text, prices, title, letters, glyphs, captions, borders or watermarks. Paint full bleed, extra breathing room above and below the crown.",
+      "date": "2026-12-06",
+      "source_file": "exec-25d2febb-f97f-42e6-a903-245711ed4409.png",
+      "source_sha256": "ddd7ba98221f14f9f2172f8da6201321972af00abf3017c54952a6598a10251c",
+      "source_size_px": [
+        2048,
+        768
+      ],
+      "reference_assets": [
+        "assets/illustrated/shop/growth_fund_banner.webp",
+        "assets/illustrated/shop/pack_starter_bundle.webp",
+        "assets/illustrated/shop/royal_outfitter.webp",
+        "assets/app_icon/icon_1024.png",
+        "assets/app_icon/feature_graphic_1024x500.png",
+        "assets/illustrated/class_codex/knight.webp"
+      ],
+      "outputs": [
+        "assets/illustrated/shop/knights_pass_banner.webp"
+      ],
+      "packaging": {
+        "size_px": [
+          512,
+          192
+        ],
+        "mode": "RGB",
+        "webp_quality": 90,
+        "webp_method": 6,
+        "godot_import": {
+          "compress/mode": 1,
+          "compress/lossy_quality": 0.9
+        },
+        "framing": "全幅等比縮放，Lanczos。王冠鎖扣、金飾箱及黎明旌旗供旅程手冊通行證頁展示。"
+      }
+    },
+    {
+      "key": "art02_part2_round_table_ult_cutin",
+      "transparent": false,
+      "prompt": "Revise the composition of the attached ORIGINAL Golden Knight painting for the real phone HUD. Reference 1 is the style/identity edit target: keep all FOUR strong distinct dog faces, costumes, enchanted charge, honey/blue/antique-gold gouache, etched fur, armor, shield, spear, harp and one Excalibur sword. Reference 2 is ONLY an engineering placement guide, exact final 720:320 aspect, dots are the SAME four faces in the desired locations. Do NOT paint the guides, gray stripe, floating cutouts or shapes. Paint a new, seamless single wide 9:4 scene edge-to-edge. The existing heads sit at different heights and too far right to survive a shallow HUD crop. Move the four muzzles to ONE nearly level action rhythm as precisely guided: Bulldog Bedivere x10%, Goldie retriever with blue cape x21%, blue-helmet SHIBA Lancelot x31%, CORGI harp bard Tristan x41%. Dog eyes on y36–39% of the canvas and chins on y46–49%, heads approximately y24–48%. Make the physical arrangement believable in depth: bulldog is lunging up behind his shield, Goldie leans low into forward charge, Shiba crouches while leveling spear, small corgi bounds off a stone clutching his small harp. The canine noses/eyes and jawlines must all fit inside the overlay's shallow horizontal crop, not a diagonal staircase of heads; individual profiles with air between and direction toward the right. Broader duel of warm and cool: forehead rim light and expressive eyes, deep blue silhouettes, one arc of brass-gold energy fused at one point around x63%, a FEW big brush strokes, quiet deep desaturated teal at right for words supplied by the game. Left group in action, not lineup of disembodied portraits. Paint sky, cloak, architecture and stride above and below the faces for full illustration. Exactly four dogs, with the four equipment signatures visible below the eye strip in the full painting. Keep the existing book-jacket quality. No extra animals or faces, frames, type, words or literally-rendered layout guide. Do not bake a HUD into the artwork.",
+      "date": "2026-12-06",
+      "source_file": "exec-129e0532-5a65-484b-96d0-18d342ab6093.png",
+      "source_sha256": "80ad97956b9e26bbfe9347c84e3eb86a0aae58fad1b27f1ba467aeda5b1d791d",
+      "source_size_px": [
+        1881,
+        836
+      ],
+      "reference_assets": [
+        "assets/illustrated/party_sheet.png",
+        "assets/illustrated/camp/fireside_portraits.webp",
+        "assets/app_icon/icon_1024.png",
+        "assets/app_icon/feature_graphic_1024x500.png",
+        "assets/illustrated/class_codex/knight.webp"
+      ],
+      "outputs": [
+        "assets/illustrated/vfx/round_table_ult_cutin.webp"
+      ],
+      "reference_generation": {
+        "prompt": "Create one bespoke 9:4 panoramic storybook action cut-in for The Golden Knight's united Round Table technique; deliverable 720x320. Attached reference 1 is the ACTUAL party model sheet: first sprite row Bedivere the bulldog with blue-gold shield, second Lancelot the Shiba spear knight with blue-plumed helmet, third Tristan the Corgi bard with wooden harp; fourth row Saint Bernard is NOT in this lineup. The portrait at right is Goldie, also seen in reference 2. One continuous advancing charge of precisely FOUR distinct anthropomorphic dogs, no other faces or ghosts. Tight, overlapping ranks in three-quarter action toward the right, individual ears, muzzles and gazes separated so the group can still be counted. Bedivere, stocky fawn-and-white bulldog in aged steel, leads with round cobalt shield on far left (face x11%); golden retriever protagonist slightly taller and just forward at x24%, honey feathered DROP ears, cobalt cape, brass clasp, Excalibur swept DIAGONALLY forward; Lancelot, russet Shiba with triangular muzzle and blue-plumed conical helmet, at x35%, thrusts his long spear through the direction of action; Tristan, small cream-and-tan BIG-EARED Corgi bard with teal feather cap and his little wooden harp held to chest, face at x47%. Let all FOUR eye-lines sit in a thin central horizontal band between y29% and y43%, keep ears within the upper half. Show armor waists below and let the larger tableau continue to the edges. The four motions converge into a single luminous old-gold starburst BEYOND the pack at x62%, with a few broad tapering magical speed strokes and clear cool sage/inky teal and ochre negative space on the far RIGHT for runtime captions. No fifth animal, opponent, panels, separated head portraits, cartoon explosions, white silhouette flash, modern effects, floating writing or UI. Rich illustrated Arthurian book-jacket gouache, expressive fur in amber ink, heroic action but gentle faces, big clean silhouettes at tiny scale. Keep primary faces in the left half; a game HUD will crop vertically and place a title over the right.",
+        "source_file": "exec-ee9c5e63-4df1-4a57-a059-5dd706c8e7ff.png",
+        "source_sha256": "79882bf07ef0cb6e177e34453e71c0b705d7d3c1d0a76d4de260b76c2a2f8625",
+        "source_size_px": [
+          1682,
+          935
+        ],
+        "reference_assets": [
+          "assets/illustrated/party_sheet.png",
+          "assets/illustrated/camp/fireside_portraits.webp",
+          "assets/app_icon/icon_1024.png",
+          "assets/app_icon/feature_graphic_1024x500.png",
+          "assets/illustrated/class_codex/knight.webp"
+        ],
+        "layout_guide_sha256": "6a4acca86b7fe8202458344dc471facde412ba6570dc110eecca5e7a6f97999d",
+        "layout_guide": "以首稿四犬肖像排列構圖，對齊四犬眼線，供第二次 image_gen 繪製。"
+      },
+      "packaging": {
+        "size_px": [
+          720,
+          320
+        ],
+        "mode": "RGB",
+        "webp_quality": 90,
+        "webp_method": 6,
+        "godot_import": {
+          "compress/mode": 1,
+          "compress/lossy_quality": 0.9
+        },
+        "framing": "全幅等比縮放，Lanczos。四犬眼線集中於畫面上半部，配合 HUD 以偏上取樣區顯示的橫條。",
+        "cast": [
+          "Golden Knight",
+          "Bedivere",
+          "Lancelot",
+          "Tristan"
+        ]
+      }
+    },
+    {
+      "key": "art02_part2_promo_frame_portrait",
+      "transparent": true,
+      "prompt": "Create a single 9:16 portrait PRODUCTION OVERLAY, a hand-painted illuminated-book surround for The Golden Knight's store screenshots. Input 1 is solely a precise geometry guide for this asymmetric page (large header and very short foot); its rectangular hole is real transparency. Input 2 is the art direction reference only: old brass, dark emerald gouache, touches of warm parchment grain and careful medieval ink line. Preserve a rigidly straight flat front view and full 9:16 visual canvas, outer rails right to every edge and every corner of the canvas. Outer artwork is a deep forest-emerald leather binding with softly rubbed high points, two slender hand-tooled antique-gold fillets inset into the rails, small climbing oak sprigs only in the SIDE margins. Restrained bookbinder's corner fittings, a tiny gold quatrefoil or curled leaves near the outside corners, subtle craft, no fat rococo ornament. HEADER occupies top 21.25% of total height, understated, dark emerald, very broad quiet unmarked middle reserved for localized title at runtime; no central seal, banner pill or drawn lettering. Straight side rails about 14.17% of width each. Keep the huge INNER RECTANGULAR GAMEPLAY WINDOW EMPTY AND COMPLETELY TRANSPARENT from x14.167% through x85.833% and y21.25% through y92.917% of the whole image. The very bottom foot of the book is only 7.08% of height. Keep footer center dark and quiet for an overlaid line; brass ornament at far sides only. A fine gilt line may run around the straight OUTSIDE of the transparent aperture, no arch, no cast shadow, foliage or objects crossing the opening. Preserve the distinctive offset opening, not centred vertically. No words, text, letters, glyphs, animals, logos, screenshot, scene, imagery behind the hole, chessboard, simulated checkerboard, camera perspective, white margin or background. Genuine alpha-channel transparency through the aperture; four outer corners full bleed with the paint.",
+      "date": "2026-12-06",
+      "source_file": "exec-8d86ff80-d48a-4a58-ba0f-59fdee1966ea.png",
+      "source_sha256": "f4f40ecb475de0583ac3c93c1e54dd9028c2b51455533b03be52cbef3f7775ea",
+      "source_size_px": [
+        941,
+        1672
+      ],
+      "reference_assets": [
+        "assets/illustrated/shop/growth_fund_banner.webp",
+        "assets/illustrated/shop/pack_starter_bundle.webp",
+        "assets/illustrated/shop/royal_outfitter.webp"
+      ],
+      "outputs": [
+        "assets/illustrated/store/promo_frame_portrait.webp"
+      ],
+      "registration_guide_sha256": "bd97133ba0636f87e8890fa46128a681eeea45246643da5cb7252ca82ddd0b36",
+      "packaging": {
+        "size_px": [
+          1080,
+          1920
+        ],
+        "mode": "RGBA",
+        "webp_quality": 90,
+        "webp_method": 6,
+        "godot_import": {
+          "compress/mode": 1,
+          "compress/lossy_quality": 0.9
+        },
+        "alpha_quality": 100,
+        "framing": "九宮格對齊繪本框內緣；頂部依三語標題位置羽化。",
+        "source_edges_x": [
+          0,
+          144,
+          796,
+          941
+        ],
+        "source_edges_y": [
+          0,
+          386,
+          1547,
+          1672
+        ],
+        "target_edges_x": [
+          0,
+          153,
+          927,
+          1080
+        ],
+        "target_edges_y": [
+          0,
+          408,
+          1784,
+          1920
+        ],
+        "transparent_window_xywh": [
+          153,
+          408,
+          774,
+          1376
+        ],
+        "transparent_header_xywh": [
+          48,
+          55,
+          984,
+          284
+        ],
+        "header_feather_xy": [
+          34,
+          42
+        ]
+      }
     }
   ]
 }

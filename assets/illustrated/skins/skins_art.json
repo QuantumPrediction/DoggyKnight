@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "art_order": "ART_ORDER_02",
+  "batch": 2,
+  "date": "2026-12-06",
+  "generator": "OpenAI image_gen",
+  "encoder": {
+    "pillow": "13.0.0",
+    "libwebp": "1.6.0"
+  },
+  "process": "三張獨立原畫等比縮放至 512×256。頭像裁框以成品左上角為原點，依序為 x、y、寬、高，單位是像素。",
+  "prompt_register": "docs/ART_PROMPTS.json",
+  "sources": [
+    {
+      "id": "royal_coronation",
+      "generator": "OpenAI image_gen",
+      "date": "2026-12-06",
+      "source_file": "exec-70d557d7-8d9e-4a59-a352-1fce49c0e8a3.png",
+      "source_size_px": [
+        1774,
+        887
+      ],
+      "source_mode": "RGB",
+      "source_sha256": "744503731aa5b2eeaa1994e689eb0e6010ff97b8379dd2254661d73bbb2b560b",
+      "source_byte_size": 3096048,
+      "transparent_background_requested": false,
+      "prompt_key": "art02_part2_royal_coronation"
+    },
+    {
+      "id": "sakura_samurai",
+      "generator": "OpenAI image_gen",
+      "date": "2026-12-06",
+      "source_file": "exec-2d0df7b7-1eda-4ba4-b75f-8b485b87741e.png",
+      "source_size_px": [
+        1774,
+        887
+      ],
+      "source_mode": "RGB",
+      "source_sha256": "37156dec952435e913ba3884092d2a7938b5fa0a838758002b727b53ef7c3969",
+      "source_byte_size": 3106247,
+      "transparent_background_requested": false,
+      "prompt_key": "art02_part2_sakura_samurai"
+    },
+    {
+      "id": "starlight_astral",
+      "generator": "OpenAI image_gen",
+      "date": "2026-12-06",
+      "source_file": "exec-7de6625d-f38b-4fb1-b24b-5953b5ab6949.png",
+      "source_size_px": [
+        1774,
+        887
+      ],
+      "source_mode": "RGB",
+      "source_sha256": "bca13152fd00310ebec851065c87752e348c574f56f7eba60f0e42da3dc95d2e",
+      "source_byte_size": 2810130,
+      "transparent_background_requested": false,
+      "prompt_key": "art02_part2_starlight_astral"
+    }
+  ],
+  "project_references": [
+    {
+      "file": "assets/app_icon/icon_1024.png",
+      "sha256": "1d7abece3860812f97219dc4b30227bc15d65d9f135c42e6015af6c760238a3e"
+    },
+    {
+      "file": "assets/app_icon/feature_graphic_1024x500.png",
+      "sha256": "61db2bb3c37a3315d1cbb7096c51e18180d34fa502e0d2fc81ee030a3acc251d"
+    },
+    {
+      "file": "assets/illustrated/class_codex/knight.webp",
+      "sha256": "ab391da3dd7c57c2b74d24813139d7c0b9e8666f3a228a6643ad50bd4fdba8f4"
+    }
+  ],
+  "assets": [
+    {
+      "file": "royal_coronation.webp",
+      "size_px": [
+        512,
+        256
+      ],
+      "mode": "RGB",
+      "webp_quality": 90,
+      "webp_method": 6,
+      "alpha_quality": null,
+      "byte_size": 56388,
+      "sha256": "28ca738899364d981e7b0b46a3114375593b72fb8a91611ea2ee2e859f1ca917",
+      "source_id": "royal_coronation",
+      "sheet_crop_xywh": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "portrait_xywh_in_asset": [
+        82,
+        2,
+        244,
+        134
+      ],
+      "repository_path": "assets/illustrated/skins/royal_coronation.webp",
+      "skin_id": "royal_coronation",
+      "character_id": "golden_knight",
+      "depicts": "月桂冠金毛披著繡金白斗篷，踏上加冕殿堂的石階。",
+      "portrait_review": "月桂葉、金毛耳廓、白金領口"
+    },
+    {
+      "file": "sakura_samurai.webp",
+      "size_px": [
+        512,
+        256
+      ],
+      "mode": "RGB",
+      "webp_quality": 90,
+      "webp_method": 6,
+      "alpha_quality": null,
+      "byte_size": 54876,
+      "sha256": "5d24787fbab389589ce76d8a7959194a3e06789cdbe138bc2eb54df0ad2c088e",
+      "source_id": "sakura_samurai",
+      "sheet_crop_xywh": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "portrait_xywh_in_asset": [
+        109,
+        0,
+        244,
+        134
+      ],
+      "repository_path": "assets/illustrated/skins/sakura_samurai.webp",
+      "skin_id": "sakura_samurai",
+      "character_id": "golden_knight",
+      "depicts": "金毛身穿朱紅與象牙白羽織，在春橋上伸掌接住櫻花，腰間長刀留在鞘內。",
+      "portrait_review": "櫻花、金毛側臉、紅色羽織領口"
+    },
+    {
+      "file": "starlight_astral.webp",
+      "size_px": [
+        512,
+        256
+      ],
+      "mode": "RGB",
+      "webp_quality": 90,
+      "webp_method": 6,
+      "alpha_quality": null,
+      "byte_size": 47138,
+      "sha256": "a22bdacb88d338c1c6758f2a7125f886677e9da2670ef6cbe760f3684df72abf",
+      "source_id": "starlight_astral",
+      "sheet_crop_xywh": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "portrait_xywh_in_asset": [
+        55,
+        0,
+        244,
+        134
+      ],
+      "repository_path": "assets/illustrated/skins/starlight_astral.webp",
+      "skin_id": "starlight_astral",
+      "character_id": "golden_knight",
+      "depicts": "金毛戴著星芒冠，在夜色中的觀星臺展開繡有金色星座的靛藍斗篷。",
+      "portrait_review": "星冠、金毛側臉、靛藍斗篷"
+    }
+  ]
+}
