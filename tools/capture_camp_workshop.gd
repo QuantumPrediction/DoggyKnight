@@ -26,6 +26,7 @@ func _run() -> void:
 		await _wake()
 		await _fish()
 		await _combat_recovery()
+		await _combat_film()
 		game.free()
 		game = null
 		await _title_language()
@@ -58,6 +59,9 @@ func _advance(duration: float, use_bot := false) -> void:
 
 func _snap(id: String) -> void:
 	await get_tree().process_frame
+	await _save_drawn_frame(id)
+
+func _save_drawn_frame(id: String) -> void:
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
 		var frame := get_viewport().get_texture().get_image()
@@ -295,6 +299,24 @@ func _combat_advance(actor: GoldiePlayer, duration: float) -> void:
 		actor._physics_process(dt)
 		duration -= dt
 		await get_tree().process_frame
+
+func _combat_film() -> void:
+	var session := await _combat_open(&"golden_knight", true)
+	var actor: GoldiePlayer = session.actor
+	actor.take_damage(100000)
+	await _combat_advance(actor, 0.30)
+	actor.revive()
+	# Capture the live animation every two simulation frames. Saving a frame must
+	# not add a simulation tick; the same clock drives both source versions.
+	for tick in 33:
+		if tick > 0:
+			actor._physics_process(1.0 / 60.0)
+		await get_tree().process_frame
+		if tick % 2 == 0:
+			actor.sprite.get_node("IllustratedActor").call("_update")
+			await _save_drawn_frame("motion-revive-%02d" % tick)
+	_combat_expect(not actor.is_waking(), "revival film must include the first playable standing frames")
+	_combat_restore(session.stage, session.before, session.old_canvas, session.old_visible)
 
 
 func _combat_attack_toward(stage: CombatArena, actor: GoldiePlayer, direction: Vector2) -> bool:

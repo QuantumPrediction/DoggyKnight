@@ -157,6 +157,108 @@
       "simulated_notch": false
     },
     {
+      "file": "360x640-motion-revive-00.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-02.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-04.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-06.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-08.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-10.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-12.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-14.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-16.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-18.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-20.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-22.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-24.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-26.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-28.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-30.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-32.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
       "file": "360x640-scroll-countdown.png",
       "width": 360,
       "height": 640,
@@ -398,6 +500,108 @@
     },
     {
       "file": "390x844-fish-shore-6.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-00.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-02.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-04.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-06.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-08.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-10.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-12.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-14.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-16.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-18.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-20.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-22.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-24.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-26.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-28.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-30.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-32.png",
       "width": 390,
       "height": 844,
       "simulated_notch": true
