@@ -151,16 +151,19 @@ func _ready() -> void:
 	_help_button = _button(tr("UI_ARMORY_RULES"), _help)
 	_help_button.clip_text = true
 	_help_button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_help_button.add_theme_font_size_override("font_size", 7)
 	footer.add_child(_help_button)
 	var shop_btn := _button(tr("UI_SHOP_TITLE"), func() -> void: EventBus.shop_requested.emit())
 	shop_btn.clip_text = true
 	shop_btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	shop_btn.add_theme_font_size_override("font_size", 7)
 	footer.add_child(shop_btn)
 	var back_btn := _button(tr("UI_ARMORY_BACK"), func() -> void:
 		if not back():
 			closed.emit())
 	back_btn.clip_text = true
 	back_btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	back_btn.add_theme_font_size_override("font_size", 7)
 	footer.add_child(back_btn)
 	get_viewport().size_changed.connect(_layout)
 	_layout()

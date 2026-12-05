@@ -86,9 +86,17 @@ func _ready() -> void:
 	var tabs := HBoxContainer.new()
 	tabs.add_theme_constant_override(&"separation", 3)
 	page.add_child(tabs)
-	for id in ["featured", "heroes", "growth", "currency"]:
+	var tab_ids := ["featured", "heroes", "growth", "currency"]
+	var max_tab_len := 0
+	for id in tab_ids:
+		max_tab_len = maxi(max_tab_len, tr("UI_SHOP_TAB_" + id.to_upper()).length())
+	var tab_font_size := 6 if max_tab_len >= 6 else 8
+	for id in tab_ids:
 		var button := _button(tabs, tr("UI_SHOP_TAB_" + id.to_upper()), select_group.bind(id))
 		button.name = "Tab_" + id
+		button.clip_text = true
+		button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		button.add_theme_font_size_override(&"font_size", tab_font_size)
 		_tabs.append(button)
 		button.toggle_mode = true
 		button.set_pressed_no_signal(id == group)

@@ -142,6 +142,26 @@ Integrated all 8 WebP + 4 JSON files delivered by ChatGPT under `ART_ORDER_01_ST
 4. **S5-3 Exhaustive Regression Verification:**
    - **Official `TEST_TIMEOUT=900 bash tools/run_tests.sh`: 1,228 / 1,228 PASS** (`0 failed, 0 broken files`, exit code `0`, 0 script errors).
 
-## Remaining Gates (Honest Disclosure)
-- Remaining `en` camp/story rows + full `ja` copywriting (`docs/collab/I18N_ORDER_01_EN_JA.md`), Korean Hangul font subset rebuild (`fontTools`) + `ko` strings, real Google Play Billing / StoreKit 2 / AdMob live key activation & server receipt verification, and physical iOS/Android device playtesting remain open until store launch sign-off.
+## Sprint 6 Complete (`S6-1` ~ `S6-4`) — Global 100% Trilingual Launch Master (`zh_TW` / `en` / `ja`), Zero-Tofu Fonts, `68.41 MB` PCK & `1,232 / 1,232 PASS`
+
+1. **S6-1 100% Trilingual Localization & Zero-Leak Runtime (`i18n/strings.csv`, `i18n/story.csv`, `project.godot`, `ui/hud/hud.gd`, `game/camp/camp.gd`, `game/equipment/equipment_inventory.gd`, `game/flow/flow_main.gd`, `platform/gem_store.gd`):**
+   - Completed **100% `zh_TW`, `en`, and `ja`** coverage across BOTH `i18n/strings.csv` (**1,080 / 1,080 keys**) and `i18n/story.csv` (**411 / 411 keys**) — **1,491 / 1,491 keys total** with 100% placeholder parity and zero `zh_TW` alteration.
+   - Registered all 6 compiled `.translation` resources and `"ja": "ゴールデンナイト"` in `project.godot`; localized the final remaining player-facing hardcoded Chinese labels (`UI_HUD_RESONANCE`, `UI_CAMP_ARMORY`, `EQUIP_TX_*` + `display_name()`, `UI_GEMSTORE_*`). Closed `docs/collab/I18N_ORDER_01_EN_JA.md` as **COMPLETED**.
+2. **S6-2 Zero-Tofu Noto CJK Font Rebuild (`assets/fonts/StorySans.otf`, `StorySerif.otf`):**
+   - Forensic audit revealed pre-Sprint 6 story fonts lacked 354 Japanese Hiragana/Katakana/Shinjitai glyphs. Rebuilt `StorySans.otf` & `StorySerif.otf` via `tools/rebuild_story_fonts.py` (`2,136` glyphs each, `+0.23 MB` total, keeping estimated mobile PCK at **`68.41 MB`** — `11.59 MB` below the 80 MB ceiling).
+   - Verified **0 missing glyphs** across all 1,710 unique trilingual characters on all 3 bundled fonts (`StorySans.otf`, `StorySerif.otf`, `Cubic_11.ttf`) via both `fontTools` and live Godot `Font.has_char()`.
+3. **S6-3 Live OpenGL Trilingual Visual Polish (34 Frames Audited) & Operator Runbook (`export/LAUNCH_RUNBOOK.md`):**
+   - Live OpenGL inspection caught and resolved 5 cross-locale mobile layout defects:
+     - `ui/characters/character_card.gd`: `clip_text` + ellipsis + responsive `6pt` font eliminating Japanese Katakana hero name bleed across adjacent cards (`frames/class_select_ja_360x640.png`, `frames/class_select_en_360x640.png`).
+     - `ui/shop/shop_panel.gd`: uniform responsive `6pt`/`8pt` 4-tab bar + compact JA tab/title copy (`特集`/`基金`/`初陣パック`) eliminating English `"Featur"/"Heroe"` clipping and JA right-edge overflow (`frames/shop_en_540x960.png`, `frames/shop_ja_540x960.png`, `frames/shop_featured_360x640.png`).
+     - `ui/equipment/equipment_screen.gd`: `7pt` footer buttons so `王室ショップ` renders completely without ellipsis (`frames/armory_ja_360x640.png`).
+     - `game/camp/camp.gd` & `game/camp/camp_waystation.gd`: header title clipping + responsive `9pt`/`8pt` sizing and compact 3-column station labels eliminating English `Ch.1 Sword in the Stone` / `Snacks` collision and `Compani…` / `おやつあ…` clipping (`frames/camp_en_360x640.png`, `frames/camp_ja_360x640.png`, `frames/camp_360x640.png`).
+     - Verified crisp Japanese & English Trick Choice and opaque Story Dialogue (`frames/trick_choice_ja_360x640.png`, `frames/dialogue_ja_360x640.png`, `frames/dialogue_en_360x640.png`).
+   - Upgraded `export/release_audit.py` to enforce 100% EN & JA parity on both CSVs (**AUDIT PASS**) and authored complete Go-Live operator guide `export/LAUNCH_RUNBOOK.md`.
+4. **S6-4 Exhaustive Regression Verification:**
+   - **Official `TEST_TIMEOUT=900 bash tools/run_tests.sh`: 1,232 / 1,232 PASS** (`0 failed, 0 broken files`, exit code `0`, 0 script errors), including `tests/mobile/test_sprint6_global_i18n.gd` (4/4 PASS) and multi-locale `tests/core/test_story_contract.gd`.
+
+## Remaining Gates (Honest Disclosure — Owner-Controlled External Launch Steps)
+- **External Store & Device Gates:** Owner PR merge approval, Google Play Console / App Store Connect SKU & 13+ (Non-Kids) configuration, HTTPS privacy policy hosting, live Google Play Billing / StoreKit 2 / AdMob plugin activation & server receipt verification, native signed Android AAB / iOS TestFlight build, and physical iOS/Android device playtesting (all sequenced in `export/LAUNCH_RUNBOOK.md`).
+- **Optional Post-Launch:** Korean (`ko`) pack (`I18N_ORDER_02` + Noto KR Hangul subset; safely guarded by `LocaleService._has_korean_font_glyphs()` until bundled).
 - Known Godot exit resource warnings (pre-existing ObjectDB/RID/resource cleanup messages in headless exit) remain unchanged from baseline.

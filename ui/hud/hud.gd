@@ -202,7 +202,7 @@ func _build() -> void:
 	resonance_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	resonance_icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	add_child(resonance_icon)
-	resonance_label = UiKit.label("共鳴")
+	resonance_label = UiKit.label(tr("UI_HUD_RESONANCE"))
 	resonance_label.add_theme_font_size_override("font_size", 6)
 	resonance_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(resonance_label)

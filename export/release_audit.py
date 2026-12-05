@@ -101,29 +101,36 @@ def check_no_duplicate_wav_loops() -> list[str]:
 def check_i18n_parity() -> tuple[list[str], dict[str, int]]:
     errors: list[str] = []
     stats: dict[str, int] = {}
-    csv_path = ROOT / "i18n/strings.csv"
-    with csv_path.open(encoding="utf-8", newline="") as f:
-        rows = list(csv.reader(f))
-    header = rows[0]
-    if len(header) < 2 or header[0] != "keys" or header[1] != "zh_TW":
-        return [f"Invalid i18n/strings.csv header: {header}"], {}
-    stats["total_keys"] = len(rows) - 1
-    for col in range(2, len(header)):
-        stats[f"{header[col]}_translated"] = 0
-    for idx, row in enumerate(rows[1:], start=2):
-        if not row:
+    for rel, prefix in (("i18n/strings.csv", "strings"), ("i18n/story.csv", "story")):
+        csv_path = ROOT / rel
+        if not csv_path.is_file():
+            errors.append(f"Missing {rel}")
             continue
-        if len(row) != len(header):
-            errors.append(f"i18n/strings.csv line {idx}: expected {len(header)} cols, got {len(row)}")
+        with csv_path.open(encoding="utf-8", newline="") as f:
+            rows = list(csv.reader(f))
+        header = rows[0]
+        if len(header) < 4 or header[:4] != ["keys", "zh_TW", "en", "ja"]:
+            errors.append(f"Invalid {rel} header (expected keys,zh_TW,en,ja): {header}")
             continue
-        zh_ph = PH_RE.findall(row[1])
+        stats[f"{prefix}_total_keys"] = len(rows) - 1
         for col in range(2, len(header)):
-            val = row[col].strip()
-            if val:
-                stats[f"{header[col]}_translated"] += 1
-                col_ph = PH_RE.findall(val)
+            stats[f"{prefix}_{header[col]}_translated"] = 0
+        for idx, row in enumerate(rows[1:], start=2):
+            if not row:
+                continue
+            if len(row) != len(header):
+                errors.append(f"{rel} line {idx}: expected {len(header)} cols, got {len(row)}")
+                continue
+            zh_ph = PH_RE.findall(row[1].replace("%%", ""))
+            for col in range(2, len(header)):
+                val = row[col].strip()
+                if not val:
+                    errors.append(f"{rel} missing {header[col]} translation for {row[0]}")
+                    continue
+                stats[f"{prefix}_{header[col]}_translated"] += 1
+                col_ph = PH_RE.findall(val.replace("%%", ""))
                 if col_ph != zh_ph:
-                    errors.append(f"Placeholder mismatch {row[0]} ({header[col]}): zh={zh_ph} vs {header[col]}={col_ph}")
+                    errors.append(f"Placeholder mismatch {rel}:{row[0]} ({header[col]}): zh={zh_ph} vs {header[col]}={col_ph}")
     return errors, stats
 
 

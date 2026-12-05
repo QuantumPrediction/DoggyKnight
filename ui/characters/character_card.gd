@@ -27,16 +27,25 @@ func configure(id: StringName, painting: Texture2D) -> void:
 	portrait.offset_bottom = 28
 	caption = UiKit.label(Characters.display_name(id))
 	caption.name = "Caption"
-	caption.add_theme_font_size_override(&"font_size", 8)
+	caption.clip_text = true
+	caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var name_size := 6 if caption.text.length() > 6 else 8
+	caption.add_theme_font_size_override(&"font_size", name_size)
 	add_child(caption)
 	caption.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	caption.offset_left = 2
+	caption.offset_right = -2
 	caption.offset_top = -21
 	caption.offset_bottom = -10
 	state_label = UiKit.label("")
 	state_label.name = "AccessState"
+	state_label.clip_text = true
+	state_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	state_label.add_theme_font_size_override(&"font_size", 7)
 	add_child(state_label)
 	state_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	state_label.offset_left = 2
+	state_label.offset_right = -2
 	state_label.offset_top = -11
 	state_label.offset_bottom = -1
 	refresh(false)

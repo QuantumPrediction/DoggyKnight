@@ -112,35 +112,35 @@ static func element_name(element: String) -> String:
 static func transact(profile: Dictionary, action: String, id: String, hero: String, slot: String = "", currency: String = "coins", unlocked: int = 1) -> Dictionary:
 	var entry := item(id)
 	if entry.is_empty() or not HEROES.has(hero):
-		return {"ok": false, "message": "找不到裝備。"}
+		return {"ok": false, "message": _tr_or("EQUIP_TX_NOT_FOUND", "找不到裝備。")}
 	var level := int(profile.owned.get(id, 0))
 	match action:
 		"buy":
 			if level > 0:
-				return {"ok": false, "message": "已收藏，請使用鍛造升級。"}
+				return {"ok": false, "message": _tr_or("EQUIP_TX_ALREADY_OWNED", "已收藏，請使用鍛造升級。")}
 			if int(entry.chapter) > unlocked:
-				return {"ok": false, "message": "抵達第 %d 章後開放購買。" % int(entry.chapter)}
+				return {"ok": false, "message": _tr_or("EQUIP_TX_CHAPTER_LOCK", "抵達第 %d 章後開放購買。") % int(entry.chapter)}
 			if not ["coins", "gems"].has(currency) or (currency == "gems" and entry.quality != "epic"):
-				return {"ok": false, "message": "此付款方式不可用。"}
+				return {"ok": false, "message": _tr_or("EQUIP_TX_BAD_CURRENCY", "此付款方式不可用。")}
 			var cost := int(entry.get(currency, 0))
 			if cost <= 0 or int(profile[currency]) < cost:
-				return {"ok": false, "message": "餘額不足；可繼續冒險收集。"}
+				return {"ok": false, "message": _tr_or("EQUIP_TX_INSUFFICIENT", "餘額不足；可繼續冒險收集。")}
 			profile[currency] -= cost
 			profile.owned[id] = 1
 			if element_of(profile, id) != "":
 				profile.elements[id] = element_of(profile, id)
 		"upgrade":
 			if level <= 0 or level >= cap(entry):
-				return {"ok": false, "message": "尚未收藏或已達最高等級。"}
+				return {"ok": false, "message": _tr_or("EQUIP_TX_CANT_UPGRADE", "尚未收藏或已達最高等級。")}
 			var cost := upgrade_cost(entry, level)
 			if int(profile.coins) < int(cost.coins) or int(profile.shards) < int(cost.shards):
-				return {"ok": false, "message": "金幣或星鐵不足；升級不會失敗。"}
+				return {"ok": false, "message": _tr_or("EQUIP_TX_FORGE_SHORT", "金幣或星鐵不足；升級不會失敗。")}
 			profile.coins -= int(cost.coins)
 			profile.shards -= int(cost.shards)
 			profile.owned[id] = level + 1
 		"equip":
 			if level <= 0 or not fits(entry, hero, slot):
-				return {"ok": false, "message": "此職業或欄位無法裝備。"}
+				return {"ok": false, "message": _tr_or("EQUIP_TX_CANT_EQUIP", "此職業或欄位無法裝備。")}
 			if not profile.loadouts.has(hero):
 				profile.loadouts[hero] = {}
 			for other in SLOTS:
@@ -151,19 +151,26 @@ static func transact(profile: Dictionary, action: String, id: String, hero: Stri
 			if profile.loadouts.has(hero) and profile.loadouts[hero].get(slot, "") == id:
 				profile.loadouts[hero].erase(slot)
 			else:
-				return {"ok": false, "message": "此欄位未裝備這件物品。"}
+				return {"ok": false, "message": _tr_or("EQUIP_TX_NOT_EQUIPPED", "此欄位未裝備這件物品。")}
 		"attune":
 			# For this action slot is the requested element, never a loadout slot.
 			if level <= 0 or entry.slot not in ["weapon", "armor"] or not ELEMENTS.has(slot) or not fits(entry, hero, entry.slot):
-				return {"ok": false, "message": "只能為已收藏、此職業可用的武器或護甲刻印。"}
+				return {"ok": false, "message": _tr_or("EQUIP_TX_CANT_ATTUNE", "只能為已收藏、此職業可用的武器或護甲刻印。")}
 			if not profile.get("elements", {}) is Dictionary:
-				return {"ok": false, "message": "裝備資料無效，請重新讀檔。"}
+				return {"ok": false, "message": _tr_or("EQUIP_TX_BAD_DATA", "裝備資料無效，請重新讀檔。")}
 			if not profile.has("elements"):
 				profile.elements = {}
 			profile.elements[id] = slot
 		_:
-			return {"ok": false, "message": "無效操作。"}
-	return {"ok": true, "message": "%s：%s" % [entry.name, {"buy": "已收藏", "upgrade": "升級完成", "equip": "配裝已儲存", "unequip": "已卸下", "attune": element_name(slot) + "刻印已儲存"}[action]]}
+			return {"ok": false, "message": _tr_or("EQUIP_TX_INVALID", "無效操作。")}
+	var done_label: String = {
+		"buy": _tr_or("EQUIP_TX_DONE_BUY", "已收藏"),
+		"upgrade": _tr_or("EQUIP_TX_DONE_UPGRADE", "升級完成"),
+		"equip": _tr_or("EQUIP_TX_DONE_EQUIP", "配裝已儲存"),
+		"unequip": _tr_or("EQUIP_TX_DONE_UNEQUIP", "已卸下"),
+		"attune": _tr_or("EQUIP_TX_DONE_ATTUNE", "%s刻印已儲存") % element_name(slot),
+	}[action]
+	return {"ok": true, "message": _tr_or("EQUIP_TX_DONE_FMT", "%s：%s") % [display_name(id), done_label]}
 
 static func upgrade_cost(entry: Dictionary, level: int) -> Dictionary:
 	if level < 1 or level >= cap(entry):

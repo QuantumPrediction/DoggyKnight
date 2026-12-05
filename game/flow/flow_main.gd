@@ -2076,12 +2076,12 @@ func _open_equipment() -> void:
 
 func _equipment_transaction(action: String, id: String, hero: String, slot: String, currency: String) -> Dictionary:
 	if state not in [State.TITLE, State.CAMP]:
-		return {"ok": false, "message": "請在營地或標題配裝。"}
+		return {"ok": false, "message": tr("EQUIP_TX_WRONG_STATE")}
 	var before := GameState.equipment.duplicate(true)
 	var result := EquipmentInventory.transact(GameState.equipment, action, id, hero, slot, currency, max_selectable_chapter())
 	if result.ok and not save_now():
 		GameState.equipment = before
-		return {"ok": false, "message": "未能儲存，交易已取消。"}
+		return {"ok": false, "message": tr("EQUIP_TX_SAVE_FAILED")}
 	return result
 
 

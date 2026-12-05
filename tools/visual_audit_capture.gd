@@ -337,6 +337,92 @@ func _run() -> void:
 	res_vip.queue_free()
 	await get_tree().process_frame
 
+	# 18. Sprint 6: Live Japanese (ja) OpenGL visual verification (Shop, Armory, Hero Select, Trick Choice, Story Dialogue)
+	LocaleService.apply_locale("ja", false)
+	await _set_window(Vector2i(540, 960), false)
+	var shop_ja := ShopPanel.new()
+	shop_ja.service = service
+	add_child(shop_ja)
+	await _snap("shop_ja_540x960.png")
+	shop_ja.queue_free()
+	await get_tree().process_frame
+
+	await _set_window(Vector2i(360, 640), false)
+	var armory_ja := EquipmentScreen.new()
+	add_child(armory_ja)
+	await _snap("armory_ja_360x640.png")
+	armory_ja.queue_free()
+	await get_tree().process_frame
+
+	var picker_ja := HeroClassSelect.new()
+	picker_ja.mock_allowed = true
+	add_child(picker_ja)
+	picker_ja.select(&"shield_warden")
+	await _snap("class_select_ja_360x640.png")
+	picker_ja.queue_free()
+	await get_tree().process_frame
+
+	var trick_ja := preload("res://ui/trick_choice/trick_choice.tscn").instantiate() as TrickChoiceMenu
+	add_child(trick_ja)
+	trick_ja.show_options([
+		TrickDeck.load_trick(&"meteor_pounce"),
+		TrickDeck.load_trick(&"tornado_tail"),
+	])
+	await get_tree().create_timer(0.1).timeout
+	await _snap("trick_choice_ja_360x640.png")
+	trick_ja.queue_free()
+	await get_tree().process_frame
+
+	# Story Dialogue Box in Japanese & English (verify zero Tofu / clean wrapping on sword_stone scene)
+	var story_bg := (load("res://assets/backgrounds/sword_stone.tscn") as PackedScene).instantiate()
+	add_child(story_bg)
+	var dlg := preload("res://ui/dialogue/dialogue_box.tscn").instantiate()
+	add_child(dlg)
+	var script := DialogueScript.new()
+	script.id = &"audit_ja"
+	var l1 := DialogueLine.new()
+	l1.speaker = &"merlin"
+	l1.expression = &"surprised"
+	l1.text_key = "STORY_L1_BEFORE_03"
+	script.lines.append(l1)
+	dlg.call("play", script)
+	await get_tree().create_timer(0.35).timeout
+	dlg.call("advance") # reveal full line immediately without skipping
+	await _snap("dialogue_ja_360x640.png")
+	dlg.queue_free()
+	await get_tree().process_frame
+
+	LocaleService.apply_locale("en", false)
+	var dlg_en := preload("res://ui/dialogue/dialogue_box.tscn").instantiate()
+	add_child(dlg_en)
+	var script_en := DialogueScript.new()
+	script_en.id = &"audit_en"
+	script_en.lines.append(l1)
+	dlg_en.call("play", script_en)
+	await get_tree().create_timer(0.35).timeout
+	dlg_en.call("advance")
+	await _snap("dialogue_en_360x640.png")
+	dlg_en.queue_free()
+	story_bg.queue_free()
+	await get_tree().process_frame
+
+	LocaleService.apply_locale("ja", false)
+	var camp_ja := preload("res://game/camp/camp.tscn").instantiate()
+	add_child(camp_ja)
+	await get_tree().process_frame
+	await _snap("camp_ja_360x640.png")
+	camp_ja.queue_free()
+	await get_tree().process_frame
+
+	LocaleService.apply_locale("en", false)
+	var camp_en := preload("res://game/camp/camp.tscn").instantiate()
+	add_child(camp_en)
+	await get_tree().process_frame
+	await _snap("camp_en_360x640.png")
+	camp_en.queue_free()
+	await get_tree().process_frame
+
+	LocaleService.apply_locale("zh_TW", false)
 	store.delete()
 	SaveStore.new(CommerceMockSaveStore.ACCOUNT_PATH).delete()
 	SafeArea.simulate_notch = false
