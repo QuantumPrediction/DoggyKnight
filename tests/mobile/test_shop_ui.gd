@@ -66,6 +66,12 @@ func test_restore_buttons_exist_in_shop_and_settings_and_explain_empty_restore()
 	assert_true(settings.restore_button.is_visible_in_tree())
 	await settings._restore()
 	assert_eq(settings._feedback.text, tr("UI_SHOP_NOTHING_RESTORE"))
+	var current := LocaleService.current_locale()
+	var prior_message := settings._feedback.text
+	settings.language_button.pressed.emit()
+	assert_ne(settings._feedback.text, prior_message)
+	assert_eq(settings._feedback.text, tr("UI_SHOP_NOTHING_RESTORE"))
+	LocaleService.apply_locale(current, true)
 
 func test_all_groups_and_product_details_fit_phone_safe_areas() -> void:
 	var window := get_window()

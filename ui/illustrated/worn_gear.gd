@@ -72,32 +72,38 @@ func set_hero_level(level: int) -> bool:
 	rank = new_rank
 	return true
 
-func draw_hero(canvas: CanvasItem, painting: Texture2D, bounds: Rect2) -> void:
+func draw_hero(canvas: CanvasItem, painting: Texture2D, bounds: Rect2,
+		tint := Color.WHITE, paint_transform := Transform2D.IDENTITY) -> void:
+	# A recovery crossfade treats the fitted equipment and its underlying body as one pose.
+	canvas.draw_set_transform_matrix(paint_transform)
 	if Characters.IDS.find(character_id) >= 3:
-		canvas.draw_texture_rect(painting, bounds, false)
+		canvas.draw_texture_rect(painting, bounds, false, tint)
+		canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 		return
 	if armor_grade == 0 and weapon_grade == 0 and rank == 0:
-		canvas.draw_texture_rect(painting, bounds, false)
+		canvas.draw_texture_rect(painting, bounds, false, tint)
+		canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 		return
 	var pose := SOCKETS.locate(hero, painting)
 	if pose.is_empty():
-		canvas.draw_texture_rect(painting, bounds, false)
+		canvas.draw_texture_rect(painting, bounds, false, tint)
+		canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 		return
-	var to_canvas := Transform2D(0.0, bounds.size / StoryArt.HERO_TILE, 0.0, bounds.position)
+	var to_canvas := paint_transform * Transform2D(0.0, bounds.size / StoryArt.HERO_TILE, 0.0, bounds.position)
 	var shoulder := Vector2(pose[0], pose[1])
 	if armor_grade == 5:
 		canvas.draw_set_transform_matrix(to_canvas)
-		_draw_cape(canvas, painting as AtlasTexture, shoulder)
-		canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
-	canvas.draw_texture_rect(painting, bounds, false)
+		_draw_cape(canvas, painting as AtlasTexture, shoulder, tint)
+		canvas.draw_set_transform_matrix(paint_transform)
+	canvas.draw_texture_rect(painting, bounds, false, tint)
 	canvas.draw_set_transform_matrix(to_canvas)
 	if armor_grade > 0:
-		_draw_shoulder(canvas, shoulder)
+		_draw_shoulder(canvas, shoulder, tint)
 	if rank > 0:
 		var ribbon := Vector2.ONE * (26.0 if rank == 1 else 34.0)
 		var clasp := shoulder + Vector2(-14.0, 4.0)
 		canvas.draw_texture_rect_region(_insignia, Rect2(clasp - ribbon * Vector2(0.5, 0.11), ribbon),
-			Rect2((rank - 1) * 96, 0, 96, 96))
+			Rect2((rank - 1) * 96, 0, 96, 96), tint)
 	if weapon_grade > 0:
 		var socket := Vector2(pose[2], pose[3])
 		var angle := deg_to_rad(pose[4])
@@ -110,18 +116,18 @@ func draw_hero(canvas: CanvasItem, painting: Texture2D, bounds: Rect2) -> void:
 				var width: float = [0.0, 8.5, 11.0, 14.0, 17.0, 20.0][weapon_grade]
 				width = minf(width, axis.length() * 0.35)
 				canvas.draw_texture_rect_region(_blades, Rect2(-width * 0.5, -axis.length(), width, axis.length()),
-					BLADE_REGIONS[_column(weapon_grade)])
+					BLADE_REGIONS[_column(weapon_grade)], tint)
 			elif hero == "archer" and weapon_grade >= 3:
 				# The other nock only appears on drawings where the lower bow limb is exposed.
 				canvas.draw_set_transform_matrix(to_canvas * Transform2D(Vector2.UP.angle_to(axis), tip))
 				var length: float = WEAPON_SPAN[hero][weapon_grade] * 0.50
 				canvas.draw_texture_rect_region(_fittings, Rect2(-0.5 * length, -0.88 * length, length, length),
-					_cell(5, _column(weapon_grade)))
+					_cell(5, _column(weapon_grade)), tint)
 		canvas.draw_set_transform_matrix(to_canvas * Transform2D(angle, socket))
-		_draw_fitting(canvas, socket.y)
+		_draw_fitting(canvas, socket.y, tint)
 	canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 
-func _draw_cape(canvas: CanvasItem, painting: AtlasTexture, shoulder: Vector2) -> void:
+func _draw_cape(canvas: CanvasItem, painting: AtlasTexture, shoulder: Vector2, tint := Color.WHITE) -> void:
 	var sheet := painting.atlas.resource_path.get_file().get_basename()
 	var straight := sheet.begins_with("vertical_") or sheet.begins_with("settle_")
 	var pin := shoulder + Vector2(0, -3)
@@ -135,21 +141,25 @@ func _draw_cape(canvas: CanvasItem, painting: AtlasTexture, shoulder: Vector2) -
 	elif sheet == "reactions" and painting.region.position.x == 2 * StoryArt.HERO_TILE.x:
 		# The sleeping hero folds the train behind its body, above the ground line.
 		size = Vector2(66, 34)
+	elif sheet.begins_with("revive_"):
+		# The same worn train unfolds with the three authored recovery silhouettes.
+		var stage := int(painting.region.position.x / StoryArt.HERO_TILE.x)
+		size = [Vector2(66, 34), Vector2(84, 52), Vector2(104, 76)][stage]
 	var cell := Rect2(armor_row * 144, int(straight) * 144, 144, 144)
-	canvas.draw_texture_rect_region(_capes, Rect2(pin - size * pivot, size), cell)
+	canvas.draw_texture_rect_region(_capes, Rect2(pin - size * pivot, size), cell, tint)
 
-func _draw_shoulder(canvas: CanvasItem, shoulder: Vector2) -> void:
+func _draw_shoulder(canvas: CanvasItem, shoulder: Vector2, tint := Color.WHITE) -> void:
 	var span: float = ARMOR_SPAN[armor_grade]
 	var pivot := Vector2(0.73, 0.36)
 	if armor_grade >= 4:
 		# A second overlapping quilt/leaf/lappet is secured beneath the outer shoulder.
 		var inner := Vector2.ONE * span * 0.72
 		var attachment := shoulder + Vector2(-span * 0.12, span * 0.22)
-		canvas.draw_texture_rect_region(_fittings, Rect2(attachment - inner * pivot, inner), _cell(armor_row, 1))
+		canvas.draw_texture_rect_region(_fittings, Rect2(attachment - inner * pivot, inner), _cell(armor_row, 1), tint)
 	var size := Vector2.ONE * span
-	canvas.draw_texture_rect_region(_fittings, Rect2(shoulder - size * pivot, size), _cell(armor_row, _column(armor_grade)))
+	canvas.draw_texture_rect_region(_fittings, Rect2(shoulder - size * pivot, size), _cell(armor_row, _column(armor_grade)), tint)
 
-func _draw_fitting(canvas: CanvasItem, height: float) -> void:
+func _draw_fitting(canvas: CanvasItem, height: float, tint := Color.WHITE) -> void:
 	var row: int = WEAPON_ROWS[hero]
 	var span: float = WEAPON_SPAN[hero][weapon_grade]
 	var pivot := Vector2(0.5, 0.5)
@@ -172,9 +182,9 @@ func _draw_fitting(canvas: CanvasItem, height: float) -> void:
 			collar_size = Vector2(0.33, 0.22) * span
 			offset = span * 0.02
 		collar.position += _cell(row, 1).position
-		canvas.draw_texture_rect_region(_fittings, Rect2(Vector2(-collar_size.x * 0.5, offset), collar_size), collar)
+		canvas.draw_texture_rect_region(_fittings, Rect2(Vector2(-collar_size.x * 0.5, offset), collar_size), collar, tint)
 	var size := Vector2.ONE * span
-	canvas.draw_texture_rect_region(_fittings, Rect2(-size * pivot, size), _cell(row, _column(weapon_grade)))
+	canvas.draw_texture_rect_region(_fittings, Rect2(-size * pivot, size), _cell(row, _column(weapon_grade)), tint)
 
 static func _column(grade: int) -> int:
 	return 3 if grade == 5 else mini(grade - 1, 2)

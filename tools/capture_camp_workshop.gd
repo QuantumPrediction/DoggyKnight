@@ -150,6 +150,7 @@ func _title_language() -> void:
 	settings.grab_focus(true)
 	settings.pressed.emit()
 	var panel := flow._commerce_panel as PurchaseSettings
+	await panel._restore()
 	var switcher := panel.find_child("LanguageToggle", true, false) as Button
 	switcher.pressed.emit()
 	for i in 3:
@@ -165,35 +166,13 @@ func _title_language() -> void:
 
 
 func _combat_recovery() -> void:
-	var before: Dictionary = {}
-	for key: String in ["hero_class", "character_id", "chapter", "run_equipment", "player_stats", "vigor",
-			"active_tricks", "hero_level", "level_index", "satisfaction", "next_level_bonus", "run_route", "guard_lesson_skipped"]:
-		var value: Variant = GameState.get(key)
-		before[key] = value.duplicate(true) if value is Array or value is Dictionary else value
-	var old_canvas := get_viewport().canvas_transform
-	var old_visible := game.visible if is_instance_valid(game) else false
-	if is_instance_valid(game):
-		game.hide()
-	GameState.select_character(&"golden_knight")
-	GameState.chapter = 1
-	GameState.reset_run()
-	var scene := load("res://game/combat/arena.tscn") as PackedScene
-	var stage := scene.instantiate() as CombatArena
-	stage.spawn_telegraph_time = 0.0
-	add_child(stage)
-	# Freeze only the inspection camera's shake; actor and FX code remain the real code.
-	stage.set_process(false)
-	var actor := stage.get_player() as GoldiePlayer
-	actor.set_physics_process(false)
-	actor.set_move_override(Vector2.ZERO)
-	actor.global_position = SafeArea.GAME_CENTER
-	actor.joystick.hide()
-	stage.camera.position = actor.global_position
-	stage.camera.zoom = Vector2(2.0, 2.0)
-	stage.camera.offset = Vector2.ZERO
-	stage.camera.force_update_scroll()
-	for tick in 3:
-		await get_tree().process_frame
+	var session := await _combat_open(&"golden_knight", true)
+	var stage: CombatArena = session.stage
+	var actor: GoldiePlayer = session.actor
+	var before: Dictionary = session.before
+	var old_canvas: Transform2D = session.old_canvas
+	var old_visible: bool = session.old_visible
+	await _combat_frame(actor, "combat-before-down")
 
 	# Go through the live damage -> downed -> revive path, not a painted pose override.
 	actor.take_damage(100000)
@@ -201,6 +180,7 @@ func _combat_recovery() -> void:
 		_combat_restore(stage, before, old_canvas, old_visible)
 		return
 	await _combat_advance(actor, 0.30)
+	await _combat_frame(actor, "combat-downed")
 	actor.revive()
 	if not _combat_expect(actor.is_waking() and not actor.is_downed(), "revive must enter its existing wake lock"):
 		_combat_restore(stage, before, old_canvas, old_visible)
@@ -209,9 +189,8 @@ func _combat_recovery() -> void:
 	var duration := actor.tuning.revive_wake_time
 	var elapsed := 0.0
 	var ids := ["combat-revive-sleep", "combat-revive-stir", "combat-revive-rise", "combat-revive-standing"]
-	# 0/.15/.28/.42 seconds with the shipping .5-second revive: inside each pose,
-	# rather than on a boundary that might round differently on another CPU.
-	var fractions: Array[float] = [0.0, 0.30, 0.56, 0.84]
+	# 0/.11/.22/.33 seconds: actual downed art followed by the three equipped rise drawings.
+	var fractions: Array[float] = [0.0, 0.22, 0.44, 0.66]
 	for index in fractions.size():
 		var target := duration * fractions[index]
 		await _combat_advance(actor, target - elapsed)
@@ -220,7 +199,11 @@ func _combat_recovery() -> void:
 		_combat_expect(actor.global_position.is_equal_approx(origin), "revive must keep the same world position")
 		await _combat_frame(actor, ids[index])
 
-	# Let the original protection, sparkle, hop and blink expire before inspecting rest.
+	await _combat_advance(actor, duration + 0.03 - elapsed)
+	_combat_expect(not actor.is_waking() and actor.sprite.visible, "the .53s frame must show the released standing actor")
+	await _combat_frame(actor, "combat-revive-complete")
+
+	# Let the original protection and blink expire before inspecting later actions.
 	await _combat_advance(actor, actor.invuln_left + 0.25)
 	_combat_expect(not actor.is_waking() and actor.sprite.visible, "revive must release without a residual hidden actor")
 	if not await _combat_attack_toward(stage, actor, Vector2.UP):
@@ -241,6 +224,67 @@ func _combat_recovery() -> void:
 		return
 	await _combat_frame(actor, "combat-diagonal-attack-recovery")
 	_combat_restore(stage, before, old_canvas, old_visible)
+	for id: StringName in Characters.IDS.slice(1):
+		await _combat_identity(id)
+
+
+func _combat_open(id: StringName, fitted := false) -> Dictionary:
+	var before: Dictionary = {}
+	for key: String in ["hero_class", "character_id", "chapter", "run_equipment", "player_stats", "vigor",
+			"active_tricks", "hero_level", "level_index", "satisfaction", "next_level_bonus", "run_route", "guard_lesson_skipped"]:
+		var value: Variant = GameState.get(key)
+		before[key] = value.duplicate(true) if value is Array or value is Dictionary else value
+	var old_canvas := get_viewport().canvas_transform
+	var old_visible := game.visible if is_instance_valid(game) else false
+	if is_instance_valid(game):
+		game.hide()
+	GameState.select_character(id)
+	GameState.chapter = 1
+	GameState.reset_run()
+	if fitted:
+		# A legitimate staged run snapshot proves fittings remain attached during the rise.
+		var gear := EquipmentInventory.defaults()
+		gear.owned["mistcloak"] = 6
+		gear.owned["sunblade"] = 6
+		gear.loadouts["knight"] = {"armor": "mistcloak", "weapon": "sunblade"}
+		GameState.run_equipment = EquipmentInventory.loadout(gear, "knight")
+	var scene := load("res://game/combat/arena.tscn") as PackedScene
+	var stage := scene.instantiate() as CombatArena
+	stage.spawn_telegraph_time = 0.0
+	add_child(stage)
+	# Freeze only the inspection camera's shake; actor and FX code remain the real code.
+	stage.set_process(false)
+	var actor := stage.get_player() as GoldiePlayer
+	actor.set_physics_process(false)
+	actor.set_move_override(Vector2.ZERO)
+	actor.global_position = SafeArea.GAME_CENTER
+	actor.joystick.hide()
+	stage.camera.position = actor.global_position
+	stage.camera.zoom = Vector2(2.0, 2.0)
+	stage.camera.offset = Vector2.ZERO
+	stage.camera.force_update_scroll()
+	for tick in 3:
+		await get_tree().process_frame
+
+	return {"stage": stage, "actor": actor, "before": before, "old_canvas": old_canvas, "old_visible": old_visible}
+
+
+func _combat_identity(id: StringName) -> void:
+	var session := await _combat_open(id)
+	var actor: GoldiePlayer = session.actor
+	actor.take_damage(100000)
+	if not _combat_expect(actor.is_downed(), "identity capture must follow an actual down"):
+		_combat_restore(session.stage, session.before, session.old_canvas, session.old_visible)
+		return
+	await _combat_advance(actor, 0.30)
+	actor.revive()
+	await _combat_advance(actor, actor.tuning.revive_wake_time * 0.44)
+	_combat_expect(actor.is_waking(), "identity middle frame must stay inside the real revive")
+	await _combat_frame(actor, "combat-revive-" + String(id) + "-rise")
+	await _combat_advance(actor, actor.tuning.revive_wake_time * 0.56 + 0.03)
+	_combat_expect(not actor.is_waking() and actor.sprite.visible, "identity end must show the unlocked standing actor")
+	await _combat_frame(actor, "combat-revive-" + String(id) + "-complete")
+	_combat_restore(session.stage, session.before, session.old_canvas, session.old_visible)
 
 
 func _combat_advance(actor: GoldiePlayer, duration: float) -> void:
@@ -276,9 +320,14 @@ func _combat_frame(actor: GoldiePlayer, id: String) -> void:
 	var skin := actor.sprite.get_node("IllustratedActor")
 	skin.call("_update")
 	var texture := skin.get("_tex") as AtlasTexture
+	var worn: WornGear = skin.get("_worn")
+	var bounds: Rect2 = skin.get("_rect")
 	# The receipt is observational: old and new paint are both valid comparison inputs.
 	print("COMBAT_CAPTURE_STATE ", JSON.stringify({
 		"file": prefix + id + ".png", "animation": String(actor.sprite.animation),
+		"character": String(GameState.current_character()), "armor_grade": worn.armor_grade, "weapon_grade": worn.weapon_grade,
+		"body_rect": [bounds.position.x, bounds.position.y, bounds.size.x, bounds.size.y],
+		"sprite_scale": [actor.sprite.scale.x, actor.sprite.scale.y], "sprite_offset": [actor.sprite.position.x, actor.sprite.position.y],
 		"wake_left": actor.get("_wake_left"), "facing": [actor.facing.x, actor.facing.y],
 		"stride": [actor.stride_direction.x, actor.stride_direction.y],
 		"paint": texture.atlas.resource_path if texture != null else "",

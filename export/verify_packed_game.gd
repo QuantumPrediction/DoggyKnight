@@ -131,6 +131,10 @@ func _check_mobile_roster() -> bool:
 	if access.resolve(profile).unlocked_characters != ["golden_knight"]:
 		return false
 	for id in characters.IDS:
+		var sequence := load("res://assets/illustrated/motion/revive_%s.webp" % id) as Texture2D
+		if sequence == null or sequence.get_size() != Vector2(768, 192):
+			push_error("Missing equipped revival poses in release: " + id)
+			return false
 		var data = characters.get_data(id)
 		if data == null or data.id != id or tr(data.name_key) == data.name_key:
 			return false
@@ -163,7 +167,7 @@ func _check_mobile_roster() -> bool:
 	var after := FileAccess.get_sha256("user://save.json") if FileAccess.file_exists("user://save.json") else ""
 	if not valid or before != after:
 		return false
-	print("MOBILE_ROSTER_OK six characters, nine artworks, v13 disk roundtrip, earned unlock and isolated preview")
+	print("MOBILE_ROSTER_OK six characters, nine premium artworks and six equipped revival sheets, v13 disk roundtrip, earned unlock and isolated preview")
 	return true
 
 

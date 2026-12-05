@@ -1,7 +1,19 @@
 {
   "frames": [
     {
+      "file": "360x640-combat-before-down.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
       "file": "360x640-combat-diagonal-attack-recovery.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-downed.png",
       "width": 360,
       "height": 640,
       "simulated_notch": false
@@ -19,7 +31,61 @@
       "simulated_notch": false
     },
     {
+      "file": "360x640-combat-revive-complete.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-dawn_knight-complete.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-dawn_knight-rise.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-forest_ranger-complete.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-forest_ranger-rise.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-moon_sage-complete.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-moon_sage-rise.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
       "file": "360x640-combat-revive-rise.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-shield_warden-complete.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-shield_warden-rise.png",
       "width": 360,
       "height": 640,
       "simulated_notch": false
@@ -38,6 +104,18 @@
     },
     {
       "file": "360x640-combat-revive-stir.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-storm_weaver-complete.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-storm_weaver-rise.png",
       "width": 360,
       "height": 640,
       "simulated_notch": false
@@ -169,7 +247,19 @@
       "simulated_notch": false
     },
     {
+      "file": "390x844-combat-before-down.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
       "file": "390x844-combat-diagonal-attack-recovery.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-downed.png",
       "width": 390,
       "height": 844,
       "simulated_notch": true
@@ -187,7 +277,61 @@
       "simulated_notch": true
     },
     {
+      "file": "390x844-combat-revive-complete.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-dawn_knight-complete.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-dawn_knight-rise.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-forest_ranger-complete.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-forest_ranger-rise.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-moon_sage-complete.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-moon_sage-rise.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
       "file": "390x844-combat-revive-rise.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-shield_warden-complete.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-shield_warden-rise.png",
       "width": 390,
       "height": 844,
       "simulated_notch": true
@@ -206,6 +350,18 @@
     },
     {
       "file": "390x844-combat-revive-stir.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-storm_weaver-complete.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-storm_weaver-rise.png",
       "width": 390,
       "height": 844,
       "simulated_notch": true

@@ -109,6 +109,7 @@ var _menu_captions: Dictionary[Button, StringName] = {}
 var _version: Label
 var _time: float = 0.0
 var _logo_rest: Vector2 = Vector2.ZERO
+var _single_language_wordmark := false
 var _intro_done: bool = false
 var _next_sparkle: float = 2.0
 
@@ -260,7 +261,8 @@ func _menu_button(key: StringName, style: StringName = &"", minimum := UiKit.BUT
 func _set_window_caption() -> void:
 	var title := tr("GAME_TITLE")
 	var english := tr("UI_GAME_TITLE_EN")
-	get_window().title = title if title == english else "%s · %s" % [title, english]
+	_single_language_wordmark = title == english
+	get_window().title = title if _single_language_wordmark else "%s · %s" % [title, english]
 
 
 func _notification(what: int) -> void:
@@ -692,6 +694,8 @@ func _layout() -> void:
 	if _equipment_button != null:
 		_equipment_button.position = Vector2(safe.end.x - 78, safe.position.y + 8)
 	var cx := safe.get_center().x
+	_logo.size.x = minf(150.0, safe.size.x * 0.8) if _single_language_wordmark else _logo.custom_minimum_size.x
+	_logo.pivot_offset = _logo.size * 0.5
 	_logo_rest = Vector2(floorf(cx - _logo.size.x * 0.5), floorf(safe.position.y + 44.0))
 	_logo.position.x = _logo_rest.x
 	if not _intro_done:

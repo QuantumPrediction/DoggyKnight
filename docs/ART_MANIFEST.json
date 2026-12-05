@@ -317,6 +317,125 @@
       "height": 256,
       "bytes": 37042,
       "sha256": "f88fe595af6ed63d6f70adb9ff1388fc8c5db502657c66522ccc2edbe045db11"
+    },
+    {
+      "file": "assets/illustrated/camp/workshop/tools.webp",
+      "width": 896,
+      "height": 672,
+      "bytes": 179484,
+      "sha256": "7f56a64924ff1e3be088f5078f0c5748162a2f9bf095b0167192108c9618f35c"
+    },
+    {
+      "file": "assets/illustrated/camp/workshop/knights.webp",
+      "width": 672,
+      "height": 672,
+      "bytes": 180784,
+      "sha256": "83d985d7137f77d7abc9dca1aa52b6d82dba6f60dabfc44a87da167c004e1560"
+    },
+    {
+      "file": "assets/illustrated/camp/workshop/coast.webp",
+      "width": 476,
+      "height": 960,
+      "bytes": 185906,
+      "sha256": "c70f0142e31f8ab3f1de6961a026ddb4c5ee69d7a1b2a455366e2c95bcd0f1ba"
+    },
+    {
+      "file": "assets/illustrated/camp/workshop/winter.webp",
+      "width": 476,
+      "height": 960,
+      "bytes": 160420,
+      "sha256": "2bebf7793d096592bf69fae473602629ffe1f1cb88bb6636578431cbb4eb7154"
+    },
+    {
+      "file": "assets/illustrated/camp/workshop/autumn.webp",
+      "width": 476,
+      "height": 960,
+      "bytes": 200548,
+      "sha256": "8bd44b7579e54f55d72bf0d860c82d6bcd4bf773c79dd0ee5900e872a15cfa91"
+    },
+    {
+      "file": "assets/illustrated/camp/workshop/scriptorium.webp",
+      "width": 477,
+      "height": 960,
+      "bytes": 119880,
+      "sha256": "accf33a9ffbf9046d7cda89666ffa1832eea985eec328d09fec3360c05513eae"
+    },
+    {
+      "file": "assets/illustrated/camp/workshop/hall.webp",
+      "width": 477,
+      "height": 960,
+      "bytes": 93524,
+      "sha256": "6a2013f09cac9f7b6c0628f4a3452ccd942cb0ff13efc2feea1e01d214d13a44"
+    },
+    {
+      "file": "assets/illustrated/camp/workshop/vellum.webp",
+      "width": 256,
+      "height": 256,
+      "bytes": 10826,
+      "sha256": "70043455a51797fe7d400bade60ab7c7c73edd5cf6abec4f1b603057bcc5e605"
+    },
+    {
+      "file": "assets/illustrated/camp/workshop/cloth.webp",
+      "width": 256,
+      "height": 256,
+      "bytes": 11110,
+      "sha256": "2c60096933d7caa5693d9006c9414233194da6faf90975ffbfa7013173f9e33d"
+    },
+    {
+      "file": "assets/illustrated/camp/workshop/medal.webp",
+      "width": 256,
+      "height": 256,
+      "bytes": 20146,
+      "sha256": "cb82fb603aba24d009484068d2da4c65da6b2b33dac19bac6c22d81c0ae27dff"
+    },
+    {
+      "file": "assets/illustrated/camp/workshop/pause_page.webp",
+      "width": 256,
+      "height": 256,
+      "bytes": 8456,
+      "sha256": "9e85e3ff51657dee730e1978e56e41b859f5473f388ea8aa475645f514df2c8a"
+    },
+    {
+      "file": "assets/illustrated/motion/revive_golden_knight.webp",
+      "width": 768,
+      "height": 192,
+      "bytes": 30974,
+      "sha256": "fbbd3fc083e98e16595ff192b34820e932990bc9718b518645cb8e0a61004d4f"
+    },
+    {
+      "file": "assets/illustrated/motion/revive_moon_sage.webp",
+      "width": 768,
+      "height": 192,
+      "bytes": 31544,
+      "sha256": "14f9ee8cbf62b61ae06e0cfab4bc0c07b27d2721f57733abe462a5aed0a10331"
+    },
+    {
+      "file": "assets/illustrated/motion/revive_forest_ranger.webp",
+      "width": 768,
+      "height": 192,
+      "bytes": 30652,
+      "sha256": "686d16a7d5e542cda8c09d73afe30557cc46dde1280e9dd62b713cb1c5056834"
+    },
+    {
+      "file": "assets/illustrated/motion/revive_shield_warden.webp",
+      "width": 768,
+      "height": 192,
+      "bytes": 32004,
+      "sha256": "b719595099ac0b095aeba2a3051bdf198bd37eb19f1c4746db0334cb4521b72e"
+    },
+    {
+      "file": "assets/illustrated/motion/revive_storm_weaver.webp",
+      "width": 768,
+      "height": 192,
+      "bytes": 33686,
+      "sha256": "64a39ddc006d8e75ad63b3981f09f86902dde3f50ed6dd977b7a568ee3851e24"
+    },
+    {
+      "file": "assets/illustrated/motion/revive_dawn_knight.webp",
+      "width": 768,
+      "height": 192,
+      "bytes": 33484,
+      "sha256": "fb86b5f48550821ea9f55cd96a51b5ed9b187ac88488e16782f29c75f9de3a7c"
     }
   ]
 }

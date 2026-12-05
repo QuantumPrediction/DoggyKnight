@@ -116,6 +116,12 @@ func test_switching_language_updates_the_same_title_and_keeps_the_players_place(
 	assert_eq(title.new_game_button.text, "Start Adventure")
 	assert_eq(settings.text, "Settings")
 	assert_eq(title.get_window().title, "The Golden Knight")
+	var logo := title.get_node("Logo") as TextureRect
+	var imprint := preload("res://ui/illustrated/texture_surface.gd")
+	var copy := tr("GAME_TITLE")
+	var points := imprint.wordmark_font_size(copy, logo.size.x)
+	assert_true(imprint.TITLE_FONT.get_string_size(copy, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x + 4.0 <= logo.size.x)
+	assert_true(UiKit.safe_rect().encloses(logo.get_global_rect()))
 	panel.back()
 	await wait_frames(2)
 	assert_null(flow._commerce_panel)

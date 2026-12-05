@@ -14,6 +14,10 @@ var _bulldog: BulldogCompanion
 var _walker: CharacterBody2D
 var _wake_next: Texture2D
 var _wake_blend := 0.0
+var _revive_next: Texture2D
+var _revive_next_rect := Rect2()
+var _revive_next_mirror := false
+var _revive_blend := 0.0
 enum RunView { SIDE, FRONT, REAR, FRONT_DIAGONAL, REAR_DIAGONAL }
 var _run_view := RunView.SIDE
 
@@ -34,7 +38,7 @@ func _ready() -> void:
 			EventBus.leveled_up.connect(_hero_leveled_up)
 			StoryArt.texture("motion/vertical_" + String(role))
 			StoryArt.texture("motion/settle_" + String(role))
-			StoryArt.texture("motion/wake_" + String(GameState.current_character()))
+			StoryArt.texture("motion/revive_" + String(GameState.current_character()))
 	elif actor_code == "camp_goldie":
 		_camp = sprite.get_parent().get_parent() as CampGoldie
 		StoryArt.texture("motion/wake_" + String(GameState.current_character()))
@@ -85,8 +89,12 @@ func _update() -> void:
 	var texture: Texture2D
 	var premium_pose := -1
 	var previous_blend := _wake_blend
+	var previous_revive_blend := _revive_blend
+	var revive_phase := -1.0
 	_wake_blend = 0.0
 	_wake_next = null
+	_revive_blend = 0.0
+	_revive_next = null
 	if _player != null:
 		var id := GameState.current_character()
 		var role := HeroClasses.valid_id(GameState.hero_class)
@@ -98,11 +106,8 @@ func _update() -> void:
 		var diagonal := _run_view in [RunView.FRONT_DIAGONAL, RunView.REAR_DIAGONAL]
 		var moving := _player.stride_moving if travel else sprite.animation == &"run"
 		var cycle := _player.stride_cycle if travel else (sprite.frame + sprite.frame_progress) / count
-		var revive_phase := _player.illustrated_revive_phase()
-		if revive_phase >= 0.0:
-			# All four poses fit inside the existing revive; the last quarter holds the stand.
-			texture = _wake_drawing(id, minf(revive_phase * 4.0, 3.0))
-		elif diagonal:
+		revive_phase = _player.illustrated_revive_phase()
+		if diagonal:
 			var step: int = [0, 1, 2, 1][clampi(floori(cycle * 4.0), 0, 3)] if moving else 1
 			var column := step + (3 if _run_view == RunView.REAR_DIAGONAL else 0)
 			texture = StoryArt.cell("motion/diagonal_" + String(id), column, 0, 6, 1)
@@ -161,27 +166,65 @@ func _update() -> void:
 	var size := original.get_size()
 	var at := sprite.offset - (size * 0.5 if sprite.centered else Vector2.ZERO)
 	size.y -= float(sprite.sprite_frames.get_meta(&"foot_lift", 0))
-	var rect := Rect2(at, size)
-	if premium_pose >= 0:
-		var soles := Characters.get_data(GameState.current_character()).motion_soles
-		var baseline := soles[premium_pose] if soles.size() == 16 else 0.88
-		var span := size.y * 1.25
-		rect = Rect2(at.x + size.x * 0.5 - span * 0.5, at.y + size.y * StoryArt.HERO_SOLE_Y / StoryArt.HERO_TILE.y - span * baseline, span, span)
-	if (actor_code == "goldie" or walker_stride) and texture != null and texture.get_size() == StoryArt.HERO_TILE:
-		var units_per_pixel := size.y / StoryArt.HERO_TILE.y
-		rect.position.x += size.x * 0.5 - StoryArt.HERO_HIP_X * units_per_pixel
-		rect.size.x = StoryArt.HERO_TILE.x * units_per_pixel
+	var rect := _paint_rect(texture, at, size, premium_pose, actor_code == "goldie" or walker_stride)
+	if revive_phase >= 0.0:
+		# Keep both production endpoints, including premium registration and equipment sockets.
+		var standing := {"texture": texture, "rect": rect, "flip": flip}
+		var phase := minf(revive_phase * 5.0, 4.0)
+		var index := clampi(floori(phase), 0, 4)
+		var first := _revive_pose(index, at, size, standing)
+		var second := _revive_pose(mini(index + 1, 4), at, size, standing)
+		texture = first.texture
+		rect = first.rect
+		flip = first.flip
+		_revive_next = second.texture
+		_revive_next_rect = second.rect
+		_revive_next_mirror = bool(second.flip) != flip
+		_revive_blend = smoothstep(0.45, 1.0, phase - index)
 	var breath := 1.0
-	if actor_code == "goldie" and sprite.animation in [&"idle", &"sleep"]:
+	if actor_code == "goldie" and revive_phase < 0.0 and sprite.animation in [&"idle", &"sleep"]:
 		breath += 0.012 * sin(TAU * (sprite.frame + sprite.frame_progress) / count)
 	scale = Vector2(-1.0 if flip else 1.0, -breath if sprite.flip_v else breath)
 	# Anchor the idle breath at the painted soles rather than bobbing the entire body.
 	position.y = (at.y + size.y * StoryArt.HERO_SOLE_Y / StoryArt.HERO_TILE.y) * (1.0 - breath) * (-1.0 if sprite.flip_v else 1.0)
 	sprite.self_modulate.a = 0.0 if texture != null else 1.0
-	if texture != _tex or rect != _rect or previous_blend != _wake_blend:
+	if texture != _tex or rect != _rect or previous_blend != _wake_blend or previous_revive_blend != _revive_blend:
 		_tex = texture
 		_rect = rect
 		queue_redraw()
+
+
+func _paint_rect(texture: Texture2D, at: Vector2, size: Vector2, premium_pose: int, registered: bool) -> Rect2:
+	var rect := Rect2(at, size)
+	if premium_pose >= 0:
+		var soles := Characters.get_data(GameState.current_character()).motion_soles
+		var baseline := soles[premium_pose] if soles.size() == 16 else 0.88
+		var span := size.y * 1.25
+		rect = Rect2(at.x + size.x * 0.5 - span * 0.5,
+			at.y + size.y * StoryArt.HERO_SOLE_Y / StoryArt.HERO_TILE.y - span * baseline, span, span)
+	if registered and texture != null and texture.get_size() == StoryArt.HERO_TILE:
+		var units_per_pixel := size.y / StoryArt.HERO_TILE.y
+		rect.position.x += size.x * 0.5 - StoryArt.HERO_HIP_X * units_per_pixel
+		rect.size.x = StoryArt.HERO_TILE.x * units_per_pixel
+	return rect
+
+
+func _revive_pose(index: int, at: Vector2, size: Vector2, standing: Dictionary) -> Dictionary:
+	if index >= 4:
+		return standing
+	var id := GameState.current_character()
+	var role := HeroClasses.valid_id(GameState.hero_class)
+	var pose := -1
+	var texture: Texture2D
+	if index == 0:
+		if Characters.IDS.find(id) >= 3:
+			pose = 11
+			texture = StoryArt.character_pose(id, pose)
+		else:
+			texture = StoryArt.cell("motion/reactions", 2, HeroClasses.IDS.find(role), 3, 3)
+	else:
+		texture = StoryArt.cell("motion/revive_" + String(id), index - 1, 0, 3, 1)
+	return {"texture": texture, "rect": _paint_rect(texture, at, size, pose, true), "flip": sprite.flip_h if pose < 0 else false}
 
 
 func _wake_drawing(id: StringName, phase: float) -> Texture2D:
@@ -217,10 +260,25 @@ func _drawing(count: int) -> Texture2D:
 
 func _draw() -> void:
 	if _tex != null:
-		if _wake_blend > 0.0 and _wake_next != null:
+		if _revive_next != null:
+			_draw_combat_paint(_tex, _rect, 1.0 - _revive_blend, false)
+			if _revive_blend > 0.0:
+				_draw_combat_paint(_revive_next, _revive_next_rect, _revive_blend, _revive_next_mirror)
+		elif _wake_blend > 0.0 and _wake_next != null:
 			draw_texture_rect(_tex, _rect, false, Color(1, 1, 1, 1.0 - _wake_blend))
 			draw_texture_rect(_wake_next, _rect, false, Color(1, 1, 1, _wake_blend))
 		elif _worn != null:
 			_worn.draw_hero(self, _tex, _rect)
 		else:
 			draw_texture_rect(_tex, _rect, false)
+
+
+func _draw_combat_paint(texture: Texture2D, rect: Rect2, opacity: float, mirrored: bool) -> void:
+	var tint := Color(1, 1, 1, opacity)
+	var basis := Transform2D(Vector2(-1, 0), Vector2(0, 1), Vector2.ZERO) if mirrored else Transform2D.IDENTITY
+	if _worn != null:
+		_worn.draw_hero(self, texture, rect, tint, basis)
+	else:
+		draw_set_transform_matrix(basis)
+		draw_texture_rect(texture, rect, false, tint)
+		draw_set_transform_matrix(Transform2D.IDENTITY)
