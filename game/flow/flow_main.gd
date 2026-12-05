@@ -163,6 +163,7 @@ var _campaign_credits: bool = false
 var _equipment_rng := RandomNumberGenerator.new()
 var _equipment_screen: Control
 var purchases: PurchaseService
+var analytics: PlatformAnalytics
 var _commerce_panel: Control
 var _commerce_focus: WeakRef
 var _commerce_screen_mode: int = Node.PROCESS_MODE_INHERIT
@@ -284,6 +285,10 @@ func _ready() -> void:
 		save_store = SaveStore.new(save_path)
 	_load_save()
 	purchases = PurchaseService.new(save_store, _save_snapshot, _adopt_purchase_save)
+	analytics = PlatformAnalytics.new()
+	analytics.name = "Analytics"
+	add_child(analytics)
+	analytics.log_event(&"session_start", {"chapters_cleared": GameState.chapters_cleared})
 	var purchase_boot := purchases.init()
 	if not purchase_boot.get("ok", false) and purchase_boot.get("reason") != "unavailable":
 		PlatformLog.note("purchase", "Pending mock delivery: " + str(purchase_boot.get("reason", "failed")))
@@ -299,6 +304,8 @@ func _ready() -> void:
 	EventBus.quit_to_title_requested.connect(_on_quit_to_title_requested)
 	EventBus.camp_left.connect(_on_camp_left)
 	EventBus.snacks_changed.connect(_on_snacks_changed)
+	EventBus.enemy_died.connect(_on_quest_enemy_died)
+	EventBus.minigame_finished.connect(_on_quest_minigame_finished)
 	show_title()
 
 
@@ -316,6 +323,8 @@ func _exit_tree() -> void:
 		[EventBus.quit_to_title_requested, _on_quit_to_title_requested],
 		[EventBus.camp_left, _on_camp_left],
 		[EventBus.snacks_changed, _on_snacks_changed],
+		[EventBus.enemy_died, _on_quest_enemy_died],
+		[EventBus.minigame_finished, _on_quest_minigame_finished],
 	]:
 		var sig: Signal = pair[0]
 		if sig.is_connected(pair[1]):
@@ -552,6 +561,27 @@ func _character_transaction(action: String, id: StringName, currency: String = "
 	if state != State.TITLE or _switching:
 		return {"ok": false, "reason": "unavailable"}
 	var service := SaveService.new(save_store)
+	if action == "skin_equip":
+		var parts := String(id).split(":")
+		if parts.size() != 2:
+			return {"ok": false, "reason": "invalid"}
+		var w_path := currency if not currency.is_empty() else WardrobeService.STATE_PATH
+		var eq_res := WardrobeService.equip_skin(StringName(parts[0]), parts[1], w_path)
+		if eq_res.get("ok", false) and analytics != null:
+			analytics.log_event(&"skin_equip", {"hero": parts[0], "skin_id": parts[1]})
+		return eq_res
+	if action == "skin_unlock":
+		var w_path := currency if not currency.is_empty() else WardrobeService.STATE_PATH
+		var skin_res := service.commit(_save_snapshot(), func(candidate: Dictionary) -> Dictionary:
+			return WardrobeService.prepare_unlock(candidate, String(id), w_path))
+		if skin_res.get("ok", false):
+			GameState.profile = skin_res.saved.profile
+			GameState.equipment = skin_res.saved.equipment
+			skin_res.erase("saved")
+			WardrobeService.commit_unlock(skin_res, w_path)
+			if analytics != null:
+				analytics.log_event(&"skin_unlock", {"skin_id": String(id), "cost_gems": int(skin_res.cost_gems)})
+		return skin_res
 	var result := service.commit(_save_snapshot(), func(candidate: Dictionary) -> Dictionary:
 		var profile: Dictionary = candidate.profile
 		match action:
@@ -579,11 +609,18 @@ func _retention_transaction(action: String, state_path: String = RetentionReward
 		return {"ok": false, "reason": "unavailable"}
 	var service := SaveService.new(save_store)
 	var result := service.commit(_save_snapshot(), func(candidate: Dictionary) -> Dictionary:
-		match action:
-			"checkin":
-				return RetentionRewards.prepare_checkin(candidate, state_path, day_override)
-			"patrol":
-				return RetentionRewards.prepare_patrol(candidate, GameState.chapters_cleared, state_path, now_unix)
+		if action == "checkin":
+			return RetentionRewards.prepare_checkin(candidate, state_path, day_override)
+		if action == "patrol":
+			return RetentionRewards.prepare_patrol(candidate, GameState.chapters_cleared, state_path, now_unix)
+		if action.begins_with("quest:"):
+			return KnightPass.prepare_claim_quest(candidate, action.substr(6), state_path, day_override, "", now_unix)
+		if action == "pass_golden":
+			return KnightPass.prepare_unlock_golden(candidate, state_path, day_override, "", now_unix)
+		if action.begins_with("pass_tier:"):
+			var parts := action.split(":")
+			if parts.size() == 3:
+				return KnightPass.prepare_claim_tier(candidate, int(parts[2]), parts[1], state_path, day_override, "", now_unix)
 		return {"ok": false, "reason": "invalid"})
 	if result.get("ok", false):
 		GameState.profile = result.saved.profile
@@ -591,9 +628,43 @@ func _retention_transaction(action: String, state_path: String = RetentionReward
 		result.erase("saved")
 		if action == "checkin":
 			RetentionRewards.commit_checkin(int(result.day), str(result.today), state_path)
+			if analytics != null:
+				analytics.log_event(&"retention_claim", {"kind": "checkin", "day": int(result.day)})
 		elif action == "patrol":
 			RetentionRewards.commit_patrol(int(result.claimed_unix), state_path)
+			if analytics != null:
+				analytics.log_event(&"retention_claim", {"kind": "patrol"})
+		elif action.begins_with("quest:"):
+			KnightPass.commit_claim_quest(result, state_path)
+			if analytics != null:
+				analytics.log_event(&"quest_claim", {"quest_id": str(result.quest_id), "xp": int(result.xp)})
+		elif action == "pass_golden":
+			KnightPass.commit_unlock_golden(result, state_path)
+			if analytics != null:
+				analytics.log_event(&"pass_golden_unlock", {"cost_gems": int(result.cost_gems)})
+		elif action.begins_with("pass_tier:"):
+			KnightPass.commit_claim_tier(result, state_path)
+			if analytics != null:
+				analytics.log_event(&"pass_tier_claim", {"tier": int(result.tier), "track": str(result.track)})
 	return result
+
+
+var _pending_quest_kills: int = 0
+
+
+func _on_quest_enemy_died(_enemy_id: StringName, _pos: Vector2, _exp_val: int) -> void:
+	if state == State.LEVEL:
+		_pending_quest_kills += 1
+
+
+func _flush_quest_kills() -> void:
+	if _pending_quest_kills > 0:
+		KnightPass.record_event(&"enemy_defeat", _pending_quest_kills)
+		_pending_quest_kills = 0
+
+
+func _on_quest_minigame_finished(_id: StringName, _score: int, _grade: int) -> void:
+	KnightPass.record_event(&"camp_minigame", 1)
 
 
 func _begin_profile_run(mode: String, number: int) -> bool:
@@ -923,6 +994,11 @@ func _on_level_cleared() -> void:
 	if chapter.is_last(_level_index):
 		GameState.chapter_cleared = true    # 打完一章(第一章:解鎖困難模式與無盡試煉;立即存檔)
 		GameState.chapters_cleared = maxi(GameState.chapters_cleared, _run_chapter)   # 解鎖下一章
+		KnightPass.record_event(&"boss_defeat", 1)
+	_flush_quest_kills()
+	KnightPass.record_event(&"stage_clear", 1)
+	if analytics != null:
+		analytics.log_event(&"stage_complete", {"chapter": _run_chapter, "level": _level_index + 1, "hero": String(GameState.current_character())})
 	_clear_record = _record_stars(level)
 	GameState.profile.commerce.completed_play_seconds = mini(CommerceCatalog.RULES.starter_offer_min_seconds, GameState.profile.commerce.completed_play_seconds + int(_session.time_sec if _session != null else 0))
 	var bonus := economy.clear_reward(_clear_record["stars"], _run_difficulty == HARD)
@@ -2082,6 +2158,8 @@ func _equipment_transaction(action: String, id: String, hero: String, slot: Stri
 	if result.ok and not save_now():
 		GameState.equipment = before
 		return {"ok": false, "message": tr("EQUIP_TX_SAVE_FAILED")}
+	if result.ok and action in ["buy", "upgrade"]:
+		KnightPass.record_event(&"forge_action", 1)
 	return result
 
 

@@ -1133,3 +1133,46 @@ CAMP_WORK_VOW_1,守護同伴,Guard friends,仲間を守る
 CAMP_WORK_VOW_2,遵守承諾,Keep vows,誓いを守る
 CAMP_WORK_VOW_3,分享糧食,Share food,食事を分ける
 CAMP_WORK_VOW_4,輕步護林,Tread lightly,森をいたわる
+UI_JOURNEY_TAB_REWARDS,報酬,Rewards,報酬
+UI_JOURNEY_TAB_QUESTS,任務,Quests,任務
+UI_JOURNEY_TAB_PASS,通行證,Pass,パス
+UI_QUEST_DAILY_TITLE,每日騎士任務（UTC 重置）,Daily Knight Quests (UTC),デイリー任務（UTC更新）
+UI_QUEST_WEEKLY_TITLE,每週遠征任務,Weekly Expedition Quests,ウィークリー任務
+UI_QUEST_DAILY_CLEAR_2,通關任意 2 個關卡,Clear 2 Stages,ステージを2回クリア
+UI_QUEST_DAILY_DEFEAT_30,擊退 30 名敵人,Defeat 30 Foes,敵を30体しりぞける
+UI_QUEST_DAILY_CAMP_1,完成 1 次營地小遊戲,Play 1 Camp Game,キャンプ遊技を1回遊ぶ
+UI_QUEST_WEEKLY_CLEAR_10,本週通關 10 個關卡,Clear 10 Stages This Week,今週ステージを10回クリア
+UI_QUEST_WEEKLY_BOSS_3,擊退 3 位章節頭目,Defeat 3 Chapter Bosses,章ボスを3回倒す
+UI_QUEST_WEEKLY_FORGE_3,鍛造或開啟寶箱 3 次,Forge or Open Chests 3x,鍛造・宝箱を3回行う
+UI_QUEST_CLAIM,領取 +%d 經驗,Claim +%d XP,受取 +%d XP
+UI_QUEST_CLAIMED,已領取,Claimed,受取済
+UI_QUEST_PROGRESS,進度 %d/%d,Progress %d/%d,進行 %d/%d
+UI_QUEST_CLAIMED_MSG,任務完成！+%d 經驗 · %s,Quest complete! +%d XP · %s,任務達成！+%d XP · %s
+UI_PASS_TITLE,圓桌騎士通行證 · 第 1 季,Knight's Pass · Season 1,円卓騎士パス・シーズン1
+UI_PASS_LEVEL,等級 %d/%d · 經驗 %d/%d,Tier %d/%d · XP %d/%d,ランク %d/%d・XP %d/%d
+UI_PASS_UNLOCK_GOLDEN,啟用黃金通行證（%d 寶石）,Unlock Golden Pass (%d Gems),ゴールドパス解放（%d ジェム）
+UI_PASS_GOLDEN_ACTIVE,黃金通行證已啟用 · 3 倍獎勵,Golden Pass Active · 3x Value,ゴールドパス有効・3倍報酬
+UI_PASS_GOLDEN_UNLOCKED_MSG,已啟用黃金通行證！可領取全部黃金階獎勵。,Golden Pass unlocked! Claim all Golden rewards.,ゴールドパス解放！全ゴールド報酬を受取可能。
+UI_PASS_TRACK_FREE,免費,Free,無料
+UI_PASS_TRACK_GOLDEN,黃金,Golden,金枠
+UI_PASS_TIER_LABEL,第 %d 階,Tier %d,第%d階
+UI_PASS_CLAIM,領取,Claim,受取
+UI_PASS_LOCKED,未達,Locked,未達成
+UI_PASS_CLAIMED_MSG,已領取第 %d 階獎勵：%s,Claimed Tier %d reward: %s,第%d階の報酬を受取：%s
+UI_PASS_REWARD_SKIN,外觀：%s,Outfit: %s,衣装：%s
+UI_WARDROBE_TITLE,騎士外觀,Knight Outfits,騎士の衣装
+UI_SKIN_DEFAULT,皇家藍袍,Royal Blue,王室ブルー
+UI_SKIN_DEFAULT_DESC,卡美洛騎士團的經典藍色披風。,Classic Camelot blue knight's mantle.,キャメロット騎士団の伝統マント。
+UI_SKIN_CORONATION,加冕金袍,Coronation,戴冠ゴールド
+UI_SKIN_CORONATION_DESC,金絲刺繡加冕盛裝，通行證免費 15 階亦可解鎖。,Gilded coronation regalia; also free at Pass Tier 15.,金糸刺繍の戴冠礼装。パス無料15階でも獲得可。
+UI_SKIN_SAKURA,櫻花武士,Sakura,桜侍マント
+UI_SKIN_SAKURA_DESC,緋櫻紋章織錦披風，微風中泛起櫻色光澤。,Crimson sakura crest mantle with blossom sheen.,緋桜紋の錦マント。華やかな桜色の輝き。
+UI_SKIN_ASTRAL,星辰王冠,Astral,星屑の王冠
+UI_SKIN_ASTRAL_DESC,阿瓦隆星穹聖袍，黃金通行證 30 階終極榮耀。,Avalon celestial mantle; Golden Pass Tier 30 prize.,アヴァロン星穹の聖衣。金パス30階の大賞。
+UI_SKIN_HINT_PASS_FREE,通行證免費 15 階可免費解鎖,Free at Pass Tier 15,パス無料15階で獲得可
+UI_SKIN_HINT_PASS_GOLD,黃金通行證 30 階專屬解鎖,Golden Pass Tier 30,金パス30階で獲得可
+UI_SKIN_EQUIPPED,穿戴中,Equipped,装備中
+UI_SKIN_EQUIP,換上,Equip,着替え
+UI_SKIN_UNLOCK_GEMS,%d 寶石解鎖,Unlock (%d Gems),%d ジェム解放
+UI_SKIN_UNLOCKED_MSG,已解鎖並穿戴外觀：%s,Unlocked & equipped outfit: %s,衣装を解放・装備しました：%s
+UI_SKIN_EQUIPPED_MSG,已換上外觀：%s,Equipped outfit: %s,衣装を変更しました：%s

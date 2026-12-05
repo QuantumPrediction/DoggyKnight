@@ -690,7 +690,10 @@ func _draw_rules(paper: Rect2, screen: Vector2) -> void:
 			continue
 		_draw_paper_text(font, tr(_cfg.rule_label_key) % number, Vector2(paper.position.x + 6.0, top + 8.0), paper.size.x - 12.0, Color("965342"), true, 8)
 		var vow := tr(VOW_KEYS[(number - 1) % VOW_KEYS.size()])
-		draw_multiline_string(font, Vector2(paper.position.x + 6.0, top + 21.0), vow, HORIZONTAL_ALIGNMENT_CENTER, paper.size.x - 12.0, 9, 3, Color("65472f"), TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_GRAPHEME_BOUND)
+		var vow_size := 9
+		while vow_size > 6 and font.get_string_size(vow, HORIZONTAL_ALIGNMENT_LEFT, -1.0, vow_size).x > paper.size.x - 12.0:
+			vow_size -= 1
+		draw_multiline_string(font, Vector2(paper.position.x + 6.0, top + 21.0), vow, HORIZONTAL_ALIGNMENT_CENTER, paper.size.x - 12.0, vow_size, 3, Color("65472f"), TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_GRAPHEME_BOUND)
 		CampWorkshopArt.fit(self, CampWorkshopArt.prop(3), Rect2(paper.end.x - 13.0, top + span - 13.0, 8.0, 10.0), Color(0.88, 0.75, 0.63, 0.7))
 
 

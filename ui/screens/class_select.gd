@@ -37,6 +37,11 @@ var _range: Label
 var _ultimate: Label
 var _fact_paper := StyleBoxFlat.new()
 var _compact_paper := StyleBoxEmpty.new()
+var wardrobe_state_path: String = WardrobeService.STATE_PATH
+var _wardrobe_box: VBoxContainer
+var _wardrobe_row: HBoxContainer
+var _wardrobe_note: Label
+var _wardrobe_buttons: Array[Button] = []
 
 const PAD_ACTIONS := {
 	JOY_BUTTON_A: &"ui_accept", JOY_BUTTON_DPAD_LEFT: &"ui_left", JOY_BUTTON_DPAD_RIGHT: &"ui_right",
@@ -91,8 +96,20 @@ func _ready() -> void:
 		scroll.get_v_scroll_bar().add_theme_stylebox_override(state, thumb)
 	var notes := VBoxContainer.new()
 	notes.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	notes.add_theme_constant_override(&"separation", 1)
+	notes.add_theme_constant_override(&"separation", 2)
 	scroll.add_child(notes)
+	_wardrobe_box = VBoxContainer.new()
+	_wardrobe_box.name = "WardrobeSection"
+	_wardrobe_box.add_theme_constant_override(&"separation", 1)
+	notes.add_child(_wardrobe_box)
+	_wardrobe_row = HBoxContainer.new()
+	_wardrobe_row.name = "WardrobeChips"
+	_wardrobe_row.add_theme_constant_override(&"separation", 2)
+	_wardrobe_box.add_child(_wardrobe_row)
+	_wardrobe_note = UiKit.wrapped_label("", 0, &"LabelSoft")
+	_wardrobe_note.name = "WardrobeNote"
+	_wardrobe_note.add_theme_font_size_override(&"font_size", 7)
+	_wardrobe_box.add_child(_wardrobe_note)
 	_description = UiKit.wrapped_label("", 0)
 	_description.add_theme_font_size_override(&"font_size", 10)
 	notes.add_child(_description)
@@ -282,13 +299,17 @@ func select(id: StringName) -> void:
 	var character := Characters.get_data(selected)
 	var data := HeroClasses.get_data(character.archetype)
 	var banner := _codex_banner(selected)
-	_portrait.texture = banner if banner != null else StoryArt.texture("characters/%s_portrait" % selected)
+	var eq_skin := WardrobeService.equipped_skin(selected, wardrobe_state_path)
+	var custom_tex := WardrobeService.custom_art_texture(eq_skin)
+	_portrait.texture = custom_tex if custom_tex != null else (banner if banner != null else StoryArt.texture("characters/%s_portrait" % selected))
+	_portrait.modulate = Color.WHITE if custom_tex != null else WardrobeService.visual_tint(selected, wardrobe_state_path)
 	_description.text = tr(character.description_key if character.description_key != "" else data.description)
 	_tactic.text = Characters.tactic(selected) if character.tactic_key != "" else tr(data.tactic)
 	_vigor.text = str(data.stats.max_vigor)
 	_range.text = str(int(data.stats.attack_range))
 	_ultimate.text = tr(character.ultimate_key if character.ultimate_key != "" else data.ultimate_name)
 	_goal.text = JourneyProgression.next_goal(GameState.profile)
+	_refresh_wardrobe()
 	access_panel.present(character.id)
 	var owned := EntitlementResolver.owns(GameState.profile, character.id)
 	confirm_button.disabled = not RunAccess.can_start(GameState.profile, character.id)
@@ -298,6 +319,67 @@ func select(id: StringName) -> void:
 	for i in choices.size():
 		(choices[i] as CharacterCard).refresh(SELECTION_IDS[i] == selected)
 	_bind_focus()
+
+
+func _refresh_wardrobe() -> void:
+	if _wardrobe_row == null:
+		return
+	for child in _wardrobe_row.get_children():
+		_wardrobe_row.remove_child(child)
+		child.queue_free()
+	_wardrobe_buttons.clear()
+	var equipped := WardrobeService.equipped_skin(selected, wardrobe_state_path)
+	for entry in WardrobeService.SKINS:
+		var sid := str(entry.id)
+		var is_owned := WardrobeService.owns(sid, wardrobe_state_path)
+		var is_equipped := sid == equipped
+		var caption := tr(str(entry.name_key))
+		if is_equipped:
+			caption = "✓ " + caption
+		elif not is_owned and int(entry.gems) > 0:
+			caption = "%s %d" % [caption, int(entry.gems)]
+		var btn := UiKit.button(caption, &"" if is_equipped else &"ButtonAlt", Vector2(0, 20))
+		btn.name = "Skin_" + sid
+		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		btn.clip_text = true
+		btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		btn.add_theme_font_size_override(&"font_size", 6)
+		btn.pressed.connect(_on_skin_pressed.bind(sid))
+		_wardrobe_row.add_child(btn)
+		_wardrobe_buttons.append(btn)
+	var cur := WardrobeService.skin_data(equipped)
+	_wardrobe_note.text = tr(str(cur.desc_key))
+
+
+func _on_skin_pressed(skin_id: String) -> void:
+	var sdata := WardrobeService.skin_data(skin_id)
+	var sname := tr(str(sdata.name_key))
+	if WardrobeService.owns(skin_id, wardrobe_state_path):
+		var eq_res: Dictionary
+		if transact.is_valid():
+			eq_res = transact.call("skin_equip", StringName("%s:%s" % [selected, skin_id]), wardrobe_state_path)
+		else:
+			eq_res = WardrobeService.equip_skin(selected, skin_id, wardrobe_state_path)
+		if eq_res.get("ok", false):
+			UiKit.play_sfx(&"clear")
+			select(selected)
+			_wardrobe_note.text = tr("UI_SKIN_EQUIPPED_MSG") % sname
+		return
+	var unlock_res: Dictionary
+	if transact.is_valid():
+		unlock_res = transact.call("skin_unlock", StringName(skin_id), wardrobe_state_path)
+	else:
+		var snap := {"profile": GameState.profile, "equipment": GameState.equipment}
+		unlock_res = WardrobeService.unlock_skin(snap, skin_id, wardrobe_state_path)
+	if unlock_res.get("ok", false):
+		WardrobeService.equip_skin(selected, skin_id, wardrobe_state_path)
+		UiKit.play_sfx(&"evolve")
+		select(selected)
+		_wardrobe_note.text = tr("UI_SKIN_UNLOCKED_MSG") % sname
+	else:
+		var hint_key := str(sdata.pass_hint_key)
+		var base_msg := ShopPanel.message(unlock_res)
+		_wardrobe_note.text = "%s · %s" % [base_msg, tr(hint_key)] if not hint_key.is_empty() else base_msg
 
 
 func _layout() -> void:

@@ -805,7 +805,7 @@ func show_access_error(message: String) -> void:
 func _refresh_journey_badge() -> void:
 	if _journey_button == null:
 		return
-	var ready := RetentionRewards.has_any_claimable(GameState.chapters_cleared)
+	var ready := RetentionRewards.has_any_claimable(GameState.chapters_cleared) or KnightPass.has_any_claimable()
 	_journey_button.theme_type_variation = &"" if ready else &"ButtonAlt"
 
 

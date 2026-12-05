@@ -422,6 +422,69 @@ func _run() -> void:
 	camp_en.queue_free()
 	await get_tree().process_frame
 
+	# 19. Sprint 7: Live OpenGL verification of Quests tab, 30-Tier Knight's Pass (en/ja), and Hero Wardrobe
+	var s7_pass_path := "user://audit_s7_pass.cfg"
+	var s7_wardrobe_path := "user://audit_s7_wardrobe.cfg"
+	KnightPass.record_event(&"stage_clear", 2, s7_pass_path, "2026-12-05", "W2970")
+	KnightPass.record_event(&"enemy_defeat", 18, s7_pass_path, "2026-12-05", "W2970")
+	KnightPass.record_event(&"camp_minigame", 1, s7_pass_path, "2026-12-05", "W2970")
+	KnightPass.grant_xp(340, s7_pass_path, "2026-12-05", "W2970")
+	WardrobeService.grant_skin("sakura_samurai", s7_wardrobe_path)
+	WardrobeService.equip_skin(&"knight", "sakura_samurai", s7_wardrobe_path)
+
+	LocaleService.apply_locale("zh_TW", false)
+	await _set_window(Vector2i(360, 640), false)
+	var j_quests := JourneyPanel.new()
+	j_quests.pass_state_path = s7_pass_path
+	j_quests.wardrobe_state_path = s7_wardrobe_path
+	j_quests.day_override = "2026-12-05"
+	j_quests.week_override = "W2970"
+	add_child(j_quests)
+	j_quests.select_tab("quests")
+	await _snap("journey_quests_zh_360x640.png")
+	j_quests.queue_free()
+	await get_tree().process_frame
+
+	LocaleService.apply_locale("en", false)
+	await _set_window(Vector2i(540, 960), false)
+	var j_pass_en := JourneyPanel.new()
+	j_pass_en.pass_state_path = s7_pass_path
+	j_pass_en.wardrobe_state_path = s7_wardrobe_path
+	j_pass_en.day_override = "2026-12-05"
+	j_pass_en.week_override = "W2970"
+	add_child(j_pass_en)
+	j_pass_en.select_tab("pass")
+	await _snap("journey_pass_en_540x960.png")
+	j_pass_en.queue_free()
+	await get_tree().process_frame
+
+	LocaleService.apply_locale("ja", false)
+	await _set_window(Vector2i(360, 640), false)
+	var j_pass_ja := JourneyPanel.new()
+	j_pass_ja.pass_state_path = s7_pass_path
+	j_pass_ja.wardrobe_state_path = s7_wardrobe_path
+	j_pass_ja.day_override = "2026-12-05"
+	j_pass_ja.week_override = "W2970"
+	add_child(j_pass_ja)
+	j_pass_ja.select_tab("pass")
+	await _snap("journey_pass_ja_360x640.png")
+	j_pass_ja.queue_free()
+	await get_tree().process_frame
+
+	LocaleService.apply_locale("zh_TW", false)
+	var picker_skin := HeroClassSelect.new()
+	picker_skin.wardrobe_state_path = s7_wardrobe_path
+	picker_skin.mock_allowed = true
+	add_child(picker_skin)
+	picker_skin.select(&"knight")
+	await _snap("class_select_wardrobe_sakura_360x640.png")
+	picker_skin.queue_free()
+	await get_tree().process_frame
+
+	for tmp_p in [s7_pass_path, s7_wardrobe_path]:
+		if FileAccess.file_exists(tmp_p):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp_p))
+
 	LocaleService.apply_locale("zh_TW", false)
 	store.delete()
 	SaveStore.new(CommerceMockSaveStore.ACCOUNT_PATH).delete()

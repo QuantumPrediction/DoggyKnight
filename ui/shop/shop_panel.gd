@@ -497,6 +497,7 @@ func _redeem_forge(offer_id: String) -> void:
 	else:
 		result = ForgeExchange.transact(current, offer_id)
 	if result.get("ok", false):
+		KnightPass.record_event(&"forge_action", 1)
 		UiKit.play_sfx(&"evolve")
 		var parts: Array[String] = []
 		if int(result.get("shards", 0)) > 0:

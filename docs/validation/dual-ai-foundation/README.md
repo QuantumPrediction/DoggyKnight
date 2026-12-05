@@ -161,7 +161,25 @@ Integrated all 8 WebP + 4 JSON files delivered by ChatGPT under `ART_ORDER_01_ST
 4. **S6-4 Exhaustive Regression Verification:**
    - **Official `TEST_TIMEOUT=900 bash tools/run_tests.sh`: 1,232 / 1,232 PASS** (`0 failed, 0 broken files`, exit code `0`, 0 script errors), including `tests/mobile/test_sprint6_global_i18n.gd` (4/4 PASS) and multi-locale `tests/core/test_story_contract.gd`.
 
-## Remaining Gates (Honest Disclosure — Owner-Controlled External Launch Steps)
-- **External Store & Device Gates:** Owner PR merge approval, Google Play Console / App Store Connect SKU & 13+ (Non-Kids) configuration, HTTPS privacy policy hosting, live Google Play Billing / StoreKit 2 / AdMob plugin activation & server receipt verification, native signed Android AAB / iOS TestFlight build, and physical iOS/Android device playtesting (all sequenced in `export/LAUNCH_RUNBOOK.md`).
+## Sprint 7 Complete (`S7-1` ~ `S7-5`) — PR #59 Unified, Store Icon Overhaul, 30-Tier Knight's Pass, Quests, Wardrobe, Funnel Telemetry & `1,248 / 1,248 PASS`
+
+1. **S7-1 PR #59 (`codex/camp-games-workshop`, v33) Integration, Compression & Store App Icon Overhaul:**
+   - Cleanly unified PR #59 (`3a6f9e7`, 66 painted camp minigame, 6-hero battle revival, and live trilingual title upgrades) with zero conflicts; compressed PR #59's 7 large lossless workshop `.webp.import` backgrounds to Lossy WebP q=0.90 (`73.24 → 71.34 MB`, `8.66 MB` below the 80 MB ceiling).
+   - Added responsive single-line vow font scaling in `game/minigames/scroll/scroll_minigame.gd` eliminating Japanese Hiragana orphan wraps while preserving PR #59's exact strings and tests. Bumped `project.godot` `config/version` to `0.9.6`.
+   - Replaced legacy 32×32 pixel dog launcher icons in `assets/app_icon/*` (`icon_1024.png`, `play_icon_512.png`, `icon.png`, Android Adaptive safe-circle foreground/background/monochrome, `feature_graphic_1024x500.png`, `splash.png`) with Apple `ITMS-90717`-compliant opaque storybook medallion & Camelot art (`test_art_line_c` 9/9 PASS).
+2. **S7-2 Daily & Weekly Quests + 30-Tier 《Knight's Pass》 (`game/progression/knight_pass.gd`, `ui/characters/journey_panel.gd`, `ui/screens/title.gd`, `game/flow/flow_main.gd`):**
+   - Added 3 UTC-daily + 3 UTC-weekly quests driven by live gameplay (batched combat kill buffer flushed on stage clear for zero 60fps disk I/O) and a 30-tier Free + Golden Pass (`280 Gems` atomic unlock via `SaveService`, Tier 15 Free `Royal Coronation` & Tier 30 Golden `Astral Crown` skin auto-grants), persisted cleanly in `user://knight_pass.cfg` with zero v13 save mutation.
+   - Upgraded `JourneyPanel` into a 3-tab Royal Hub (`Rewards / Quests / Pass`) with styled emerald/royal-gold progress bars & baseline-aligned dual-track buttons (`frames/journey_quests_zh_360x640.png`, `frames/journey_pass_en_540x960.png`, `frames/journey_pass_ja_360x640.png`).
+3. **S7-3 Hero Cosmetic Wardrobe (`game/progression/wardrobe_service.gd`, `ui/screens/class_select.gd`, `game/actors/player/player.gd`):**
+   - Added 4 launch cosmetic outfits (`Royal Blue`, `Coronation`, `Sakura`, `Astral`) persisted in `user://wardrobe.cfg`, surfaced via an above-the-fold Wardrobe chip strip in `HeroClassSelect` (`frames/class_select_wardrobe_sakura_360x640.png`) with live combat/portrait tint preview and auto-wire hooks for GPT `ART_ORDER_02` painted skin banners (`assets/illustrated/skins/<id>.webp`).
+4. **S7-4 Commercial Funnel Telemetry, Cloud Save Contract & GPT Art Order 02 (`platform/analytics.gd`, `platform/cloud_save_bridge.gd`, `docs/collab/ART_ORDER_02_HIT_GAME_LAUNCH.md`):**
+   - Upgraded `PlatformAnalytics` (`ENABLED = false`) to a consent-gated PII-free funnel ring buffer with GDPR/ATT purge and pluggable Firebase/GameAnalytics provider hook; added SHA-256 verified monotonic `CloudSaveBridge` (`LIVE_CLOUD_ENABLED = false`); published `ART_ORDER_02_HIT_GAME_LAUNCH.md`.
+5. **S7-5 Exhaustive Verification:**
+   - Added 43 trilingual strings (`1,129` strings + `411` story = **`1,540 / 1,540` keys**, rebuilt Noto CJK fonts to `2,162` code points, **0 missing glyphs** across all 3 bundled fonts).
+   - **Official `TEST_TIMEOUT=900 bash tools/run_tests.sh`: 1,248 / 1,248 PASS** (`0 failed, 0 broken files`, exit code `0`, 0 script errors), `python3 export/release_audit.py` **AUDIT PASS (`71.34 MB`)**, **38 live OpenGL Xvfb frames** audited.
+
+## Remaining Gates (Honest Disclosure — Owner-Controlled External Launch Steps & Art Order 02)
+- **GPT Art Order 02 (`docs/collab/ART_ORDER_02_HIT_GAME_LAUNCH.md`)**: Bespoke wide Feature Graphic, 3 painted Hero Skin banners (already auto-wired in `WardrobeService`), Knight's Pass banner, and 4-Dog Round Table Ultimate Cut-In.
+- **External Store & Device Gates (`export/LAUNCH_RUNBOOK.md`)**: Owner PR merge approval, Google Play Console / App Store Connect SKU & 13+ (Non-Kids) configuration, HTTPS privacy policy hosting, live Google Play Billing / StoreKit 2 / AdMob / Firebase Analytics plugin activation, signed Android AAB (16 KB) & iOS TestFlight build, and physical iOS/Android device playtesting.
 - **Optional Post-Launch:** Korean (`ko`) pack (`I18N_ORDER_02` + Noto KR Hangul subset; safely guarded by `LocaleService._has_korean_font_glyphs()` until bundled).
 - Known Godot exit resource warnings (pre-existing ObjectDB/RID/resource cleanup messages in headless exit) remain unchanged from baseline.
