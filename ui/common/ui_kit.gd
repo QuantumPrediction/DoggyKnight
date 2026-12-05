@@ -142,6 +142,15 @@ static func play_sfx(id: StringName) -> void:
 		sfx.call(&"play", id)
 
 
+## 播放多層慶祝音效(鍛造開箱、通行證解鎖、必殺技切入、戰績分享)。
+static func play_fanfare(celebration: StringName = &"epic") -> void:
+	var sfx := _autoload(&"Sfx")
+	if sfx != null and sfx.has_method(&"play_fanfare"):
+		sfx.call(&"play_fanfare", celebration)
+	else:
+		play_sfx(&"evolve")
+
+
 ## 遊戲區在畫面上的位置(邏輯像素);介面依安全區排列,但不超出這個寬度太多。
 static func safe_rect() -> Rect2:
 	return SafeArea.get_safe_rect()

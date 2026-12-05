@@ -33,3 +33,8 @@ static func tactic(value: Variant) -> String:
 	var data := get_data(value)
 	var copy := TranslationServer.translate(data.tactic_key)
 	return copy.format(data.tuning)
+
+static func ultimate_name(value: Variant) -> String:
+	var data := get_data(value)
+	var key := data.ultimate_key if data.ultimate_key != "" else HeroClasses.get_data(data.archetype).ultimate_name
+	return TranslationServer.translate(key)

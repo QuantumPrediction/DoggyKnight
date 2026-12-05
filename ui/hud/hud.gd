@@ -552,7 +552,8 @@ func _on_ultimate_pressed() -> void:
 
 func _on_ultimate_used() -> void:
 	_hide_ultimate()
-	cut_in.play(CONFIG.cut_in_time, [boss_bar, boss_tactic, guard_coach, companion_guard,
+	cut_in.play(CONFIG.cut_in_time, [_plate, level_badge, pause_button, character_label,
+			boss_bar, boss_tactic, guard_coach, companion_guard,
 			combat_readout, ultimate_button, ultimate_label, banner, resonance_icon, resonance_label])
 
 

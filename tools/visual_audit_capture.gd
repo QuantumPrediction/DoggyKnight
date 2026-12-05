@@ -224,7 +224,7 @@ func _run() -> void:
 	var picker_en := HeroClassSelect.new()
 	picker_en.mock_allowed = true
 	add_child(picker_en)
-	picker_en.select(&"shield_warden")
+	picker_en.select(&"golden_knight")
 	await _snap("class_select_en_360x640.png")
 	picker_en.queue_free()
 	await get_tree().process_frame
@@ -484,6 +484,89 @@ func _run() -> void:
 	for tmp_p in [s7_pass_path, s7_wardrobe_path]:
 		if FileAccess.file_exists(tmp_p):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp_p))
+
+	# 20. Sprint 8: Viral Climax Cut-In (zh_TW & ja), Royal Forge Unboxing Reveal, & Results Share (en)
+	LocaleService.apply_locale("zh_TW", false)
+	await _set_window(Vector2i(360, 640), false)
+	GameState.select_character(&"dawn_knight")
+	GameState.reset_run()
+	var s8_arena := preload("res://game/combat/arena.tscn").instantiate() as CombatArena
+	add_child(s8_arena)
+	s8_arena.set_background(load("res://assets/backgrounds/meadow.tscn") as PackedScene)
+	s8_arena.setup_stage_props(1, 0)
+	var s8_hud := preload("res://ui/hud/hud.tscn").instantiate() as Control
+	add_child(s8_hud)
+	(s8_hud.get("combat_readout") as Control).visible = false
+	EventBus.vigor_changed.emit(92, 100)
+	EventBus.exp_changed.emit(8, 10)
+	EventBus.snacks_changed.emit(55)
+	await get_tree().process_frame
+	var s8_cut: CutIn = s8_hud.get("cut_in")
+	var s8_prot: Array[Control] = [
+		s8_hud.get("_plate"), s8_hud.get("level_badge"), s8_hud.get("pause_button"),
+		s8_hud.get("character_label"), s8_hud.get("boss_bar"), s8_hud.get("guard_coach"),
+	]
+	s8_cut.play(2.0, s8_prot, true)
+	s8_cut.freeze_at(0.45)
+	await _snap("cutin_round_table_360x640.png")
+
+	LocaleService.apply_locale("ja", false)
+	GameState.select_character(&"storm_weaver")
+	(s8_hud.get("character_label") as Label).text = Characters.display_name(&"storm_weaver")
+	(s8_hud.get("combat_readout") as Control).visible = false
+	s8_cut.play(2.0, s8_prot, true)
+	s8_cut.freeze_at(0.45)
+	await _snap("cutin_round_table_ja_360x640.png")
+	s8_hud.queue_free()
+	s8_arena.queue_free()
+	await get_tree().process_frame
+
+	# Royal Shop ForgeLootReveal unboxing showcase card (pinned at top of Currency tab!)
+	LocaleService.apply_locale("zh_TW", false)
+	GameState.equipment.gems = 620
+	GameState.equipment.reward_serial = 9 # Next pull guarantees Epic Pity!
+	var shop_reveal := ShopPanel.new()
+	shop_reveal.service = service
+	add_child(shop_reveal)
+	shop_reveal.select_group("currency")
+	shop_reveal._redeem_forge("forge_chest_1")
+	await _snap("shop_forge_reveal_360x640.png")
+	shop_reveal.queue_free()
+	await get_tree().process_frame
+
+	# Results Victory Screen in English with 1-tap Share Run button (after full star/counter reveal)
+	LocaleService.apply_locale("en", false)
+	GameState.select_character(&"golden_knight")
+	var res_share := preload("res://ui/screens/results.tscn").instantiate() as Control
+	add_child(res_share)
+	res_share.call("setup", {
+		"level_id": &"1-5",
+		"level_name": "LEVEL_1_5",
+		"chapter": 1,
+		"victory": true,
+		"time_sec": 41.8,
+		"kills": 27,
+		"hero_level": 5,
+		"snacks": 84,
+		"snacks_earned": 24,
+		"snack_bonus": 10,
+		"equipment_reward": {"coins": 90, "shards": 3, "gems": 0},
+		"tricks": [&"tornado_tail"],
+		"stars": 3,
+		"star_goals": [
+			{"key": "STAR_CLEAR", "met": true},
+			{"key": "UI_STAR_TIME", "met": true, "value": 60, "text": "Clear within 60s"},
+			{"key": "UI_STAR_DAMAGE", "met": true, "value": 25, "text": "Take <= 25 damage"},
+		],
+		"level_index": 4,
+		"level_count": 6,
+		"is_final": false,
+	})
+	await get_tree().create_timer(1.25).timeout
+	res_share._scroll.scroll_vertical = 999
+	await _snap("results_share_en_360x640.png")
+	res_share.queue_free()
+	await get_tree().process_frame
 
 	LocaleService.apply_locale("zh_TW", false)
 	store.delete()

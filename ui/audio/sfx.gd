@@ -40,6 +40,7 @@ var _cache: Dictionary = {}
 var _last_played: Dictionary = {}
 var _next: int = 0
 var _rng := RandomNumberGenerator.new()
+var last_fanfare: StringName = &""
 
 
 func _ready() -> void:
@@ -105,6 +106,29 @@ func play(id: StringName, volume_db: float = 0.0, pitch: float = 1.0) -> void:
 	var jitter: float = PITCH_JITTER.get(id, 0.0)
 	player.pitch_scale = maxf(0.25, pitch) * (1.0 + _rng.randf_range(-jitter, jitter))
 	player.play()
+
+
+## Layered celebratory chime for forge epic drops, Golden Pass unlocks, climax cut-ins, and shares.
+func play_fanfare(celebration: StringName = &"epic") -> void:
+	if not GameState.sound_on:
+		return
+	last_fanfare = celebration
+	match celebration:
+		&"epic":
+			play(&"chest_open", 0.0, 1.0)
+			play(&"star", -3.0, 1.18)
+			play(&"evolve", -4.0, 1.06)
+		&"forge":
+			play(&"chest_open", -2.0, 1.04)
+			play(&"pickup", -4.0, 1.12)
+		&"victory":
+			play(&"star", -2.0, 1.15)
+			play(&"perfect", -3.0, 1.05)
+		&"ultimate":
+			play(&"whoosh", 0.0, 1.0)
+			play(&"crit", -5.0, 1.15)
+		_:
+			play(&"evolve", -2.0, 1.04)
 
 
 ## 立刻停止所有音效(例如關掉音效開關時)。

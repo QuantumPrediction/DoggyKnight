@@ -2,8 +2,12 @@ class_name CutIn
 extends Control
 ## The folio opens over unused HUD space. The arena and interactive controls stay clear.
 const TITLE: Font = preload("res://assets/fonts/StoryDisplay.tres")
-const SIZES: Array[Vector2] = [Vector2(128, 28), Vector2(101, 23), Vector2(82, 18), Vector2(67, 15)]
+const ROUND_TABLE_ART_PATH := "res://assets/illustrated/vfx/round_table_ult_cutin.webp"
+const SIZES: Array[Vector2] = [Vector2(128, 28), Vector2(101, 23), Vector2(144, 20), Vector2(128, 19), Vector2(82, 18), Vector2(67, 15)]
 var _role: StringName
+var active_character: StringName = &"golden_knight"
+var active_label: String = ""
+var is_round_table: bool = false
 var _painting: Texture2D
 var _name_text: String
 var _clock: Tween
@@ -14,18 +18,28 @@ var _safe := Rect2()
 var _game := Rect2()
 var _slot := Rect2()
 
+static func round_table_texture() -> Texture2D:
+	if ResourceLoader.exists(ROUND_TABLE_ART_PATH):
+		return load(ROUND_TABLE_ART_PATH) as Texture2D
+	return null
+
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	hide()
 
-func play(total: float = 0.6, protected_controls: Array[Control] = []) -> void:
+func play(total: float = 0.6, protected_controls: Array[Control] = [], round_table: bool = false) -> void:
 	if _clock != null:
 		_clock.kill()
-	_role = HeroClasses.valid_id(GameState.hero_class)
-	_painting = UltimateArt.folio(_role)
-	_name_text = tr(HeroClasses.get_data(_role).ultimate_name)
+	active_character = GameState.current_character()
+	_role = Characters.archetype(active_character)
+	var rt_tex := round_table_texture()
+	is_round_table = round_table or rt_tex != null
+	_painting = rt_tex if (is_round_table and rt_tex != null) else UltimateArt.folio(active_character)
+	var base_name := Characters.ultimate_name(active_character)
+	_name_text = tr("UI_CUTIN_ROUND_TABLE") % base_name if is_round_table else base_name
+	active_label = _name_text
 	_reserved = protected_controls
 	_phase = 0.0
 	_safe = Rect2()
@@ -34,7 +48,14 @@ func play(total: float = 0.6, protected_controls: Array[Control] = []) -> void:
 	_clock = create_tween().set_ignore_time_scale(true)
 	_clock.tween_method(_advance, 0.0, 1.0, total)
 	_clock.tween_callback(hide)
-	UiKit.play_sfx(&"whoosh")
+	UiKit.play_fanfare(&"ultimate")
+
+## Hold a specific normalized reveal phase (for deterministic visual audits).
+func freeze_at(phase: float) -> void:
+	if _clock != null:
+		_clock.kill()
+		_clock = null
+	_advance(clampf(phase, 0.0, 1.0))
 
 func is_playing() -> bool:
 	return visible and _clock != null and _clock.is_running()
@@ -89,16 +110,32 @@ func _draw() -> void:
 	var stage := Rect2(r.position, Vector2(r.size.x * reveal, r.size.y))
 	source.size.x *= reveal
 	draw_texture_rect_region(_painting, stage, source, Color(Color.WHITE, opacity))
-	var foil := UltimateArt.FOIL[UltimateArt.index(_role)]
-	draw_rect(stage, Color(foil, opacity * 0.86), false, -1.0)
+	var foil := Color("ffe59c") if is_round_table else UltimateArt.FOIL[UltimateArt.index(_role)]
+	# Subtle dark scrim on the right caption zone keeps multilingual skill names razor-sharp.
+	if reveal >= 0.45:
+		var scrim_x := r.position.x + r.size.x * 0.36
+		var scrim_w := maxf(0.0, stage.end.x - scrim_x)
+		if scrim_w > 1.0:
+			draw_rect(Rect2(scrim_x, stage.position.y, scrim_w, stage.size.y), Color(0.08, 0.10, 0.13, opacity * 0.56), true)
+	# Sweeping gilded highlight strictly clipped inside stage.
+	var sheen_t := smoothstep(0.08, 0.72, _phase)
+	if sheen_t > 0.01 and sheen_t < 0.99 and stage.size.x > 6.0:
+		var band_w := clampf(stage.size.x * 0.16, 4.0, 16.0)
+		var sx := lerpf(stage.position.x, stage.end.x - band_w, sheen_t)
+		var glint := Rect2(sx, stage.position.y + 1.0, band_w, maxf(1.0, stage.size.y - 2.0))
+		draw_rect(glint, Color(Color("fff6d6"), opacity * 0.24 * sin(sheen_t * PI)), true)
+	# Gilded double-bezel frame strictly inside stage.
+	draw_rect(stage, Color(foil, opacity * 0.92), false, -1.0)
+	if stage.size.x > 4.0 and stage.size.y > 4.0:
+		draw_rect(stage.grow(-1.5), Color(Color("fff3cf"), opacity * 0.36), false, -1.0)
 	var name_alpha := smoothstep(0.10, 0.20, _phase) * opacity
 	if name_alpha <= 0.0 or reveal < 0.90:
 		return
-	var available := r.size.x * 0.50
-	var points := maxi(7, roundi(r.size.y * 0.53))
-	while points > 6 and TITLE.get_string_size(_name_text, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x > available - 2:
+	var available := r.size.x * 0.62
+	var points := maxi(7, roundi(r.size.y * 0.48))
+	while points > 4 and TITLE.get_string_size(_name_text, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x > available - 2:
 		points -= 1
-	var label_x := r.position.x + r.size.x * 0.49
+	var label_x := r.position.x + r.size.x * 0.37
 	var baseline := r.get_center().y + (TITLE.get_ascent(points) - TITLE.get_descent(points)) * 0.5
 	var pen := Vector2(label_x, baseline).round()
 	draw_string_outline(TITLE, pen, _name_text, HORIZONTAL_ALIGNMENT_CENTER, available, points, 1, Color(Color("241f23"), name_alpha))

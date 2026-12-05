@@ -23,7 +23,14 @@ var _cards: Array[Button] = []
 
 const GEMS_SHEET_PATH := "res://assets/illustrated/shop/gems_tiers_sheet.webp"
 const BADGES_SHEET_PATH := "res://assets/illustrated/shop/commerce_badges_sheet.webp"
+const PASS_BANNER_PATH := "res://assets/illustrated/shop/knights_pass_banner.webp"
 const TAB_IDS: Array[String] = ["rewards", "quests", "pass"]
+
+
+static func pass_banner_texture() -> Texture2D:
+	if ResourceLoader.exists(PASS_BANNER_PATH):
+		return load(PASS_BANNER_PATH) as Texture2D
+	return null
 
 
 func _ready() -> void:
@@ -219,6 +226,18 @@ func _render_pass_tab() -> void:
 	var hcol := VBoxContainer.new()
 	hcol.add_theme_constant_override(&"separation", 3)
 	header_box.add_child(hcol)
+
+	var pass_banner := pass_banner_texture()
+	if pass_banner != null:
+		var banner_rect := TextureRect.new()
+		banner_rect.name = "PassSeasonBanner"
+		banner_rect.texture = pass_banner
+		banner_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		banner_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		banner_rect.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		banner_rect.custom_minimum_size = Vector2(0, 44)
+		banner_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hcol.add_child(banner_rect)
 
 	var title_lbl := UiKit.wrapped_label(tr("UI_PASS_TITLE"), 0, &"LabelLight")
 	title_lbl.add_theme_font_size_override(&"font_size", 10)
@@ -542,7 +561,7 @@ func _claim_quest(quest_id: String) -> void:
 func _unlock_golden_pass() -> void:
 	var result := _execute_retention("pass_golden")
 	if result.get("ok", false):
-		UiKit.play_sfx(&"evolve")
+		UiKit.play_fanfare(&"epic")
 		_feedback.text = tr("UI_PASS_GOLDEN_UNLOCKED_MSG")
 		_feedback.visible = true
 		_render_body()
@@ -554,7 +573,11 @@ func _unlock_golden_pass() -> void:
 func _claim_pass_tier(tier: int, track: String) -> void:
 	var result := _execute_retention("pass_tier:%s:%d" % [track, tier])
 	if result.get("ok", false):
-		UiKit.play_sfx(&"evolve")
+		var has_skin := not str(result.get("reward", {}).get("skin", "")).is_empty()
+		if has_skin:
+			UiKit.play_fanfare(&"epic")
+		else:
+			UiKit.play_sfx(&"evolve")
 		_feedback.text = tr("UI_PASS_CLAIMED_MSG") % [int(result.tier), _pass_reward_text(result.reward)]
 		_feedback.visible = true
 		_render_body()

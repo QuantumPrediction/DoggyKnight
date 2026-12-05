@@ -9,6 +9,7 @@ var group: String = "featured"
 var selected_id := ""
 var confirming := false
 var _busy := false
+var _last_forge_reveal: Dictionary = {}
 var _panel: VBoxContainer
 var _heading: Control
 var _body: VBoxContainer
@@ -369,6 +370,8 @@ func _card_button(parent: Node, card_name: String, title_text: String, subtitle_
 func select_group(id: String) -> void:
 	if _busy:
 		return
+	if id != "currency":
+		_last_forge_reveal = {}
 	group = id
 	selected_id = ""
 	confirming = false
@@ -402,6 +405,8 @@ func render() -> void:
 	if selected_id != "":
 		_details(CommerceCatalog.product(selected_id))
 	else:
+		if group == "currency" and not _last_forge_reveal.is_empty():
+			_build_forge_reveal_card(_last_forge_reveal)
 		if group == "growth" and ResourceLoader.exists(GROWTH_BANNER_PATH):
 			var banner := TextureRect.new()
 			banner.texture = load(GROWTH_BANNER_PATH) as Texture2D
@@ -459,6 +464,65 @@ func _forge_exchange_section() -> void:
 		card.modulate = Color.WHITE if affordable else Color(0.82, 0.86, 0.86, 0.92)
 
 
+func _build_forge_reveal_card(reveal: Dictionary) -> void:
+	var epic_hits := int(reveal.get("epic_hits", 0))
+	var items: Array = reveal.get("items", [])
+	var box := PanelContainer.new()
+	box.name = "ForgeLootReveal"
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color("233b32") if epic_hits > 0 else Color("173436")
+	st.border_color = Color("f6ce6e") if epic_hits > 0 else Color("85c5a3")
+	st.set_border_width_all(1)
+	st.set_corner_radius_all(4)
+	st.set_content_margin_all(5)
+	box.add_theme_stylebox_override(&"panel", st)
+	_body.add_child(box)
+
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 3)
+	box.add_child(col)
+
+	var top_row := HBoxContainer.new()
+	top_row.add_theme_constant_override(&"separation", 4)
+	col.add_child(top_row)
+
+	var chest_icon := _sheet_cell(BADGES_SHEET_PATH, 3, 2, 2)
+	if chest_icon != null:
+		var ico := TextureRect.new()
+		ico.texture = chest_icon
+		ico.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ico.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ico.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		ico.custom_minimum_size = Vector2(20, 20)
+		top_row.add_child(ico)
+
+	var title_col := VBoxContainer.new()
+	title_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title_col.add_theme_constant_override(&"separation", 1)
+	top_row.add_child(title_col)
+
+	var title_lbl := _note(title_col, tr("UI_FORGE_REVEAL_TITLE"), 9)
+	title_lbl.add_theme_color_override(&"font_color", Color("ffe7a2"))
+	if epic_hits > 0:
+		var pity_lbl := _note(title_col, tr("UI_FORGE_REVEAL_PITY"), 7)
+		pity_lbl.add_theme_color_override(&"font_color", Color("ffb86c"))
+
+	var parts: Array[String] = []
+	if int(reveal.get("shards", 0)) > 0:
+		parts.append(tr("UI_SHOP_REWARD_SHARDS") % int(reveal.shards))
+	if int(reveal.get("coins", 0)) > 0:
+		parts.append(tr("UI_SHOP_REWARD_COINS") % int(reveal.coins))
+	if not parts.is_empty():
+		var mat_lbl := _note(col, " · ".join(parts), 8)
+		mat_lbl.add_theme_color_override(&"font_color", Color("a7e8be"))
+	if not items.is_empty():
+		var names: Array[String] = []
+		for item_id in items:
+			names.append(EquipmentInventory.display_name(str(item_id)))
+		var gear_lbl := _note(col, tr("UI_FORGE_NEW_GEAR") % " · ".join(names), 8)
+		gear_lbl.add_theme_color_override(&"font_color", Color("fff0c4"))
+
+
 func _claim_daily_supply() -> void:
 	if _busy:
 		return
@@ -498,19 +562,22 @@ func _redeem_forge(offer_id: String) -> void:
 		result = ForgeExchange.transact(current, offer_id)
 	if result.get("ok", false):
 		KnightPass.record_event(&"forge_action", 1)
-		UiKit.play_sfx(&"evolve")
+		_last_forge_reveal = result.duplicate(true)
+		var items: Array = result.get("items", [])
+		var fanfare_kind := &"epic" if (int(result.get("epic_hits", 0)) > 0 or not items.is_empty()) else &"forge"
+		UiKit.play_fanfare(fanfare_kind)
 		var parts: Array[String] = []
 		if int(result.get("shards", 0)) > 0:
 			parts.append(tr("UI_SHOP_REWARD_SHARDS") % int(result.shards))
 		if int(result.get("coins", 0)) > 0:
 			parts.append(tr("UI_SHOP_REWARD_COINS") % int(result.coins))
 		_feedback.text = tr("UI_FORGE_SUCCESS") % " · ".join(parts)
-		var items: Array = result.get("items", [])
 		if not items.is_empty():
 			var names: Array[String] = []
 			for item_id in items:
 				names.append(EquipmentInventory.display_name(str(item_id)))
 			_feedback.text += "\n" + tr("UI_FORGE_NEW_GEAR") % "、".join(names)
+		_scroll.scroll_vertical = 0
 		render()
 	else:
 		_feedback.text = message(result)

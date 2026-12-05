@@ -33,6 +33,7 @@ const COUNT_TIME: float = 0.6
 var reward_receipt: FieldRewardReceipt
 var double_victory_action: Callable
 var double_coins_button: Button
+var share_button: Button
 var continue_button: Button
 var title_label: Label
 var level_label: Label
@@ -64,6 +65,7 @@ var _anim_tween: Tween
 var _star_tween: Tween
 var _shown_stars: int = 0
 var _double_claimed: bool = false
+var _shared: bool = false
 
 
 func _ready() -> void:
@@ -161,6 +163,15 @@ func _ready() -> void:
 
 	footer_label = UiKit.wrapped_label("", 0, &"", HORIZONTAL_ALIGNMENT_CENTER)
 	box.add_child(footer_label)
+
+	share_button = UiKit.button(tr("UI_RESULTS_SHARE"), &"ButtonAlt", Vector2(0, 22))
+	share_button.name = "ShareButton"
+	share_button.add_theme_font_size_override(&"font_size", 8)
+	share_button.clip_text = true
+	share_button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	share_button.visible = false
+	share_button.pressed.connect(_on_share_pressed)
+	box.add_child(share_button)
 
 	double_coins_button = UiKit.button("", &"ButtonAlt", Vector2(0, 22))
 	double_coins_button.name = "DoubleCoinsButton"
@@ -347,10 +358,53 @@ func _apply() -> void:
 	if _result.get("victory", false):
 		continue_button.grab_focus(true)
 	_double_claimed = false
+	_shared = false
 	_refresh_double_coins()
+	_refresh_share_button()
 	_present_journey()
 	_layout()
 	_start_show.call_deferred()
+
+
+static func build_share_text(result: Dictionary, hero_id: StringName = &"", skin_id: String = "") -> String:
+	var hero := Characters.valid_id(hero_id) if hero_id != &"" else GameState.current_character()
+	var resolved_skin := skin_id if not skin_id.is_empty() else WardrobeService.equipped_skin(hero)
+	var skin_data := WardrobeService.skin_data(resolved_skin)
+	var skin_name := String(TranslationServer.translate(str(skin_data.get("name_key", "UI_SKIN_DEFAULT"))))
+	var level_key := String(result.get("level_name", ""))
+	var stage_label := String(TranslationServer.translate(level_key)) if not level_key.is_empty() else String(result.get("level_id", "1-1"))
+	var star_count := clampi(int(result.get("stars", 3)), 0, 3)
+	var star_badge := "★".repeat(maxi(1, star_count))
+	var elapsed := UiKit.format_time(float(result.get("time_sec", 0.0)))
+	var kills := int(result.get("kills", 0))
+	return String(TranslationServer.translate("UI_RESULTS_SHARE_FMT")) % [
+		stage_label,
+		star_badge,
+		Characters.display_name(hero),
+		skin_name,
+		elapsed,
+		kills,
+	]
+
+
+func _refresh_share_button() -> void:
+	if share_button == null:
+		return
+	var show_share := bool(_result.get("victory", false))
+	share_button.visible = show_share
+	share_button.disabled = _shared
+	share_button.text = tr("UI_RESULTS_SHARED") if _shared else tr("UI_RESULTS_SHARE")
+
+
+func _on_share_pressed() -> void:
+	if _shared or share_button == null or not share_button.visible:
+		return
+	_shared = true
+	var summary := build_share_text(_result)
+	DisplayServer.clipboard_set(summary)
+	share_button.text = tr("UI_RESULTS_SHARED")
+	share_button.disabled = true
+	UiKit.play_fanfare(&"victory")
 
 
 func _victory_coins() -> int:

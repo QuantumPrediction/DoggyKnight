@@ -1176,3 +1176,9 @@ UI_SKIN_EQUIP,換上,Equip,着替え
 UI_SKIN_UNLOCK_GEMS,%d 寶石解鎖,Unlock (%d Gems),%d ジェム解放
 UI_SKIN_UNLOCKED_MSG,已解鎖並穿戴外觀：%s,Unlocked & equipped outfit: %s,衣装を解放・装備しました：%s
 UI_SKIN_EQUIPPED_MSG,已換上外觀：%s,Equipped outfit: %s,衣装を変更しました：%s
+UI_FORGE_REVEAL_TITLE,★ 王室鍛造開箱收穫！,★ Royal Forge Spoils!,★ 王室鍛造の収穫！
+UI_FORGE_REVEAL_PITY,史詩保底觸發！,Epic Pity Triggered!,エピック天井発動！
+UI_RESULTS_SHARE,分享戰績卡,Share Run,戦績シェア
+UI_RESULTS_SHARED,已複製戰績卡！,Run card copied!,戦績をコピー済！
+UI_RESULTS_SHARE_FMT,★《黃金騎士》%s %s｜%s（%s）｜%s 通關・擊退 %d 敵人！#黃金騎士 #DoggyKnight,★ The Golden Knight · %s %s | %s (%s) | %s · %d Foes! #TheGoldenKnight #DoggyKnight,★『ゴールデンナイト』%s %s｜%s（%s）｜%s クリア・%d体撃退！#ゴールデンナイト #DoggyKnight
+UI_CUTIN_ROUND_TABLE,圓桌合擊！%s,ROUND TABLE! %s,円卓合撃！%s

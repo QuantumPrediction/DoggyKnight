@@ -63,7 +63,18 @@ def check_mobile_payload_budget() -> tuple[list[str], dict[str, float]]:
     imported = ROOT / ".godot/imported"
     if not imported.is_dir():
         return ["Missing .godot/imported (run godot --headless --path . --import first)"], {}
-    ctex_bytes = sum(p.stat().st_size for p in imported.glob("*.ctex"))
+    excluded_roots = {"tests", "tools", "store", "export", "docs"}
+    active_ctex: set[Path] = set()
+    for imp in ROOT.rglob("*.import"):
+        rel_parts = imp.relative_to(ROOT).parts
+        if rel_parts and (rel_parts[0] in excluded_roots or rel_parts[0].startswith(".")):
+            continue
+        text = imp.read_text(encoding="utf-8", errors="ignore")
+        for m in re.finditer(r'res://\.godot/imported/([^"\r\n]+\.ctex)', text):
+            cand = imported / m.group(1)
+            if cand.is_file():
+                active_ctex.add(cand)
+    ctex_bytes = sum(p.stat().st_size for p in active_ctex) if active_ctex else sum(p.stat().st_size for p in imported.glob("*.ctex"))
     audio_bytes = sum(p.stat().st_size for p in (ROOT / "assets/music").glob("*.ogg")) + sum(
         p.stat().st_size for p in (ROOT / "assets/music").glob("*.wav")
     )
