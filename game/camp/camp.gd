@@ -457,17 +457,22 @@ func story_path() -> String:
 
 
 ## 按下「拉扯王室卷軸」。測試與沙盒也可以直接呼叫。
-func open_minigame() -> void:
+func open_minigame(visit_activity: StringName = &"") -> void:
 	if has_left or not _menu.visible or _minigame != null or _story_playing or _training != null:
 		return
 	Sfx.play(&"ui_tap")
 	if config.minigame_plays_per_visit > 0 and minigame_plays >= config.minigame_plays_per_visit:
 		_show_toast(tr("CAMP_MINIGAME_DONE"))
 		return
-	if _minigame_scene == null:
+	var selected := _minigame_scene
+	if visit_activity != &"":
+		var index := config.minigame_rotation_keys.find(visit_activity)
+		if index >= 0 and index < config.minigame_rotation.size():
+			selected = config.minigame_rotation[index]
+	if selected == null:
 		_show_toast(tr("UI_COMING_SOON"))
 		return
-	_minigame = _minigame_scene.instantiate() as MinigameBase
+	_minigame = selected.instantiate() as MinigameBase
 	if _minigame == null:
 		push_error("CampConfig.minigame_scene 的根節點必須繼承 MinigameBase")
 		return

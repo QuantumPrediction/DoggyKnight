@@ -100,6 +100,19 @@ test('each camp game starts an isolated visit with a fixed activity argument', a
   assert.equal(unsupported.destination, 'camp/#pastimes');
 });
 
+test('seasonal fishing opens the requested shore and ignores invalid chapter values', async () => {
+  for (const chapter of ['4', '5', '6']) {
+    const visitGame = await visit({ search: '?visit=pastime&game=fish&chapter=' + chapter });
+    assert.deepEqual(visitGame.args, ['res://game/camp/pastime_visit.tscn', '--', 'fish', chapter]);
+  }
+  for (const chapter of ['1', '7', 'autumn']) {
+    const visitGame = await visit({ search: '?visit=pastime&game=fish&chapter=' + chapter });
+    assert.deepEqual(visitGame.args, ['res://game/camp/pastime_visit.tscn', '--', 'fish']);
+  }
+  const other = await visit({ search: '?visit=pastime&game=scroll&chapter=6' });
+  assert.deepEqual(other.args, ['res://game/camp/pastime_visit.tscn', '--', 'scroll']);
+});
+
 test('training opens its own visit and offers the matching illustrated fallback', async () => {
   const training = await visit({ search: '?visit=training' });
   assert.deepEqual(training.args, ['res://game/camp/pastime_visit.tscn', '--', 'training']);

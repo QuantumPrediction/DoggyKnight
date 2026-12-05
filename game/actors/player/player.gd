@@ -287,8 +287,10 @@ func revive() -> void:
 	_flop_left = -1.0
 	velocity = Vector2.ZERO
 	_was_moving = false
-	# 伸懶腰:身體先壓扁,演出結束時跳起來。
-	sprite.scale = Vector2(1.25, 0.75)
+	# The equipped recovery drawings provide the rise; keep their shared foot line still.
+	sprite.scale = Vector2.ONE
+	sprite.position = Vector2.ZERO
+	_hop_left = 0.0
 	_play(&"idle")
 	var head := global_position + Vector2(0, -_frame_size.y * 0.55)
 	CombatFx.particles(self, &"star_burst", head, false, true)
@@ -891,17 +893,17 @@ func _tick_flop_and_wake(delta: float) -> void:
 			_push_enemies(ability_tuning.play_dead_push_radius, ability_tuning.play_dead_push_speed, 0.0)
 		return
 	_wake_left -= delta
-	var t := 1.0 - clampf(_wake_left / maxf(tuning.revive_wake_time, 0.001), 0.0, 1.0)
-	# 伸懶腰:先壓扁再慢慢伸直,最後跳起來。
-	sprite.scale = Vector2(lerpf(1.25, 1.0, t), lerpf(0.75, 1.0, t))
+	sprite.scale = Vector2.ONE
+	sprite.position = Vector2.ZERO
 	if _wake_left < 0.0:
 		_finish_wake()
 
 
 func _finish_wake() -> void:
 	_wake_left = -1.0
-	_hop_left = HOP_TIME * 1.6
-	sprite.scale = Vector2(0.85, 1.2)
+	_hop_left = 0.0
+	sprite.scale = Vector2.ONE
+	sprite.position = Vector2.ZERO
 	_blink_left = maxf(0.0, invuln_left)
 	CombatFx.particles(self, &"sparkle", global_position + Vector2(0, -_frame_size.y * 0.4), false, true)
 
@@ -909,6 +911,14 @@ func _finish_wake() -> void:
 ## 正在裝死倒下,或正在醒來(不能動)。
 func is_waking() -> bool:
 	return _wake_left >= 0.0 or _flop_left >= 0.0
+
+
+## Read-only paint clock: -1 outside the real revive, 0 asleep, 1 ready to stand.
+## The renderer must never advance or prolong the existing movement/invulnerability clocks.
+func illustrated_revive_phase() -> float:
+	if _wake_left < 0.0:
+		return -1.0
+	return 1.0 - clampf(_wake_left / maxf(tuning.revive_wake_time, 0.001), 0.0, 1.0)
 
 
 ## 把 radius 內的敵人往外推(stun > 0 時也暈眩幾秒)。

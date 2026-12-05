@@ -3,13 +3,16 @@ extends TestCase
 const ARENA := preload("res://game/combat/arena.tscn")
 var arena: Node
 var role_before: StringName
+var character_before: StringName
 
 func before_each() -> void:
 	role_before = GameState.hero_class
+	character_before = GameState.character_id
 
 func after_each() -> void:
 	if is_instance_valid(arena):
 		arena.free()
+	GameState.character_id = character_before
 	GameState.hero_class = role_before
 	GameState.reset_run()
 
@@ -84,7 +87,7 @@ func test_turn_margin_and_animation_transition() -> void:
 	player.sprite.play(&"idle")
 	var skin := player.sprite.get_node("IllustratedActor")
 	skin.call("_update")
-	assert_eq(skin.get("_tex"), StoryArt.motion_pose(&"knight", 0))
+	assert_eq(skin.get("_tex"), StoryArt.cell("motion/settle_knight", 1, 0, 2, 2), "idle keeps the last facing after the run clock resets")
 	assert_eq(paint(player, Vector2.ONE, 0.0), diagonal)
 
 func test_normal_input_moves_the_actor_in_the_painted_direction() -> void:
@@ -150,3 +153,67 @@ func test_all_six_identities_keep_their_paint_in_diagonal_run_and_rest() -> void
 		arena.free()
 		arena = null
 	GameState.select_character(prior)
+
+
+func _assert_settled_facing(player: GoldiePlayer, id: StringName, direction: Vector2) -> void:
+	var skin := player.sprite.get_node("IllustratedActor") as Node2D
+	skin.call("_update")
+	var tex := skin.get("_tex") as AtlasTexture
+	assert_eq(player.sprite.animation, &"idle")
+	assert_eq(player.stride_direction, Vector2.ZERO, "an action must still clear the travelled direction")
+	assert_false(player.stride_moving)
+	assert_true(player.facing.is_equal_approx(direction.normalized()))
+	if not is_zero_approx(direction.x):
+		assert_eq(tex.atlas.resource_path, "res://assets/illustrated/motion/diagonal_%s.webp" % id)
+		assert_eq(tex.region.position.x, (1 if direction.y > 0.0 else 4) * StoryArt.HERO_TILE.x)
+		assert_eq(skin.scale.x < 0.0, direction.x < 0.0)
+	elif Characters.IDS.find(id) >= 3:
+		assert_eq(tex, StoryArt.character_pose(id, 8 if direction.y > 0.0 else 12))
+		assert_true(skin.scale.x > 0.0, "front/rear paint keeps its authored handedness")
+	else:
+		assert_eq(tex, StoryArt.cell("motion/settle_" + String(Characters.archetype(id)), 1, 0 if direction.y > 0.0 else 1, 2, 2))
+		assert_true(skin.scale.x > 0.0)
+		assert_false(WornGear.SOCKETS.locate(String(Characters.archetype(id)), tex).is_empty())
+	var worn: WornGear = skin.get("_worn")
+	assert_eq(worn.character_id, id, "facing never substitutes an equipment identity")
+
+
+func test_all_six_attack_and_hurt_recoveries_return_to_the_last_valid_facing() -> void:
+	for id in Characters.IDS:
+		GameState.select_character(id)
+		var player := await start_role(Characters.archetype(id))
+		player.set_physics_process(false)
+		player.global_position = Vector2(90, 180)
+		arena.set("spawn_telegraph_time", 0.0)
+		var skin := player.sprite.get_node("IllustratedActor")
+		for direction: Vector2 in [Vector2.UP, Vector2.DOWN, Vector2(1, 1), Vector2(-1, -1)]:
+			var enemy := arena.call("spawn_enemy", &"scarecrow_elite", player.global_position + direction.normalized() * 18.0) as EnemyBase
+			enemy.set_physics_process(false)
+			# A real target chooses facing during windup; it differs from the previous stride.
+			player.stride_direction = Vector2.RIGHT
+			player.stride_moving = true
+			player._start_windup()
+			player._update_visuals(0.0, Vector2.ZERO)
+			skin.call("_update")
+			assert_eq(player.sprite.animation, &"attack")
+			assert_eq(player.stride_direction, Vector2.ZERO)
+			var action: AtlasTexture = skin.get("_tex")
+			assert_false(action.atlas.resource_path.contains("diagonal_") or action.atlas.resource_path.contains("settle_"), "facing cannot replace the attack painting")
+			player._update_attack(maxf(player.tuning.attack_windup, player.loadout.windup) + 0.001, false)
+			player._update_visuals(player.tuning.attack_anim_time + 0.001, Vector2.ZERO)
+			_assert_settled_facing(player, id, direction)
+			enemy.free()
+			# Damage also resets the stride. Its reaction must finish before directional idle returns.
+			player.stride_direction = Vector2.LEFT
+			player.invuln_left = 0.0
+			player.take_damage(1)
+			player._update_visuals(0.0, Vector2.ZERO)
+			skin.call("_update")
+			assert_eq(player.sprite.animation, &"hurt")
+			assert_eq(player.stride_direction, Vector2.ZERO)
+			var reaction: AtlasTexture = skin.get("_tex")
+			assert_false(reaction.atlas.resource_path.contains("diagonal_") or reaction.atlas.resource_path.contains("settle_"), "facing cannot replace the hurt painting")
+			player._update_visuals(player.tuning.hurt_anim_time + 0.001, Vector2.ZERO)
+			_assert_settled_facing(player, id, direction)
+		arena.free()
+		arena = null

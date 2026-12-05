@@ -1,3 +1,10 @@
+# 營地遊藝與戰鬥復起 · v33 試玩版
+
+2026-12-05（香港）。分支 `codex/camp-games-workshop` 已合入 Sprint 6 三語基線 `c83fcbe93`，完成 66 項本輪升級。逐幀驗證的程式版本為 `cb147095d`，兩尺寸共 244 張原生 OpenGL 比較畫面，完整回歸 1,242 項通過。保留正式手機驗收與 Antigravity 整合簽核。
+
+[66 項改動、ASGA 裁決及實圖](validation/camp-workshop-v33/README.md) · [試玩入口](https://doggy-knight-playtest.quantumprediction.chatgpt.site/camp/#pastimes) · [渲染任務](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/47474495227)
+
+<!-- previous-checkpoint -->
 # 《黃金騎士》目前進度
 
 Updated: 2026-12-04 (Hong Kong). Version: **0.9.5 / 1.0 Global Trilingual Release Candidate (Sprints 1–6 + PR #55/#56/#57/#58)**.

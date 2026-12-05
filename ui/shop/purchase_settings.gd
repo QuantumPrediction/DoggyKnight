@@ -6,9 +6,11 @@ var service: PurchaseService
 var _panel: PanelContainer
 var _page: VBoxContainer
 var _feedback: Label
+var _restore_result: Dictionary = {}
 var restore_button: Button
 var language_button: Button
 var _busy := false
+const MOCK_OUTCOMES := ["verified", "cancelled", "failed", "pending"]
 
 
 func _ready() -> void:
@@ -27,7 +29,6 @@ func _ready() -> void:
 
 
 func _rebuild_contents() -> void:
-	var feedback_text := _feedback.text if _feedback != null else ""
 	for child in _page.get_children():
 		_page.remove_child(child)
 		child.queue_free()
@@ -60,11 +61,12 @@ func _rebuild_contents() -> void:
 		mode.name = "MockOutcome"
 		mode.custom_minimum_size.y = 24
 		mode.add_theme_font_size_override(&"font_size", 8)
-		for key in ["verified", "cancelled", "failed", "pending"]:
+		for key in MOCK_OUTCOMES:
 			mode.add_item(tr("UI_SHOP_MOCK_" + key.to_upper()))
-		mode.item_selected.connect(func(index: int) -> void: service.backend.next_outcome = ["verified", "cancelled", "failed", "pending"][index])
+		mode.select(maxi(0, MOCK_OUTCOMES.find(service.backend.next_outcome)))
+		mode.item_selected.connect(func(index: int) -> void: service.backend.next_outcome = MOCK_OUTCOMES[index])
 		_page.add_child(mode)
-	_feedback = UiKit.wrapped_label(feedback_text, 150, &"LabelSoft")
+	_feedback = UiKit.wrapped_label(_restore_message(), 150, &"LabelSoft")
 	_feedback.name = "RestoreFeedback"
 	_feedback.add_theme_font_size_override(&"font_size", 8)
 	_page.add_child(_feedback)
@@ -84,6 +86,7 @@ func _cycle_language() -> void:
 	var next_code := LocaleService.cycle_locale(true)
 	locale_changed.emit(next_code)
 	_rebuild_contents()
+	language_button.grab_focus(true)
 
 
 func _button(copy: String, action: Callable) -> Button:
@@ -103,10 +106,18 @@ func _restore() -> void:
 	var result := await service.restorePurchases()
 	if not is_inside_tree():
 		return
-	_feedback.text = tr("UI_SHOP_RESTORED" if result.get("restored", false) else "UI_SHOP_NOTHING_RESTORE") if result.get("ok", false) else ShopPanel.message(result)
+	_restore_result = result
+	_feedback.text = _restore_message()
 	_busy = false
 	restore_button.disabled = false
 	_layout()
+
+func _restore_message() -> String:
+	if _restore_result.is_empty():
+		return ""
+	if not _restore_result.get("ok", false):
+		return ShopPanel.message(_restore_result)
+	return tr("UI_SHOP_RESTORED" if _restore_result.get("restored", false) else "UI_SHOP_NOTHING_RESTORE")
 
 
 func _layout() -> void:

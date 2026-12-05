@@ -61,13 +61,13 @@ UI_NO,否,No,いいえ
 UI_THE_END,第一章 完,Ch.1 Complete,第1章 完
 UI_THANKS,感謝試玩!,Thanks for playing!,遊んでくれてありがとう！
 UI_CAMP,營地,Camp,キャンプ
-UI_CAMP_MINIGAME,拉扯王室卷軸,Royal Scroll Pull,王室ルール巻物引き
+UI_CAMP_MINIGAME,拉扯王室卷軸,Royal Scroll,王室ルール巻物引き
 UI_CAMP_COMPANION,同伴,Allies,仲間
 UI_CAMP_CONTINUE,繼續冒險,Continue Quest,冒険へ戻る
 UI_COMING_SOON,即將開放,Coming Soon,準備中
-UI_GRADE_0,再加油!,Keep Trying!,もうひと息！
-UI_GRADE_1,不錯!,Nice!,いいね！
-UI_GRADE_2,很棒!,Great!,すごい！
+UI_GRADE_0,再加油!,Keep trying!,もうひと息！
+UI_GRADE_1,不錯!,Nice work!,いいね！
+UI_GRADE_2,很棒!,Splendid!,すごい！
 UI_GRADE_3,完美!,Perfect!,パーフェクト！
 CAMP_VIGOR,活力,Vigor,元気
 CAMP_SATISFACTION,滿意度,Mood,ごきげん
@@ -77,17 +77,17 @@ CAMP_SANDBOX_TITLE,D 線測試,Line D Sandbox,Dライン検証
 CAMP_SANDBOX_CAMP,進入營地,Enter Camp,キャンプに入る
 CAMP_SANDBOX_STRESS,壓力測試(40 隻敵人),Stress Test (40 Foes),負荷テスト（敵40体）
 MINIGAME_SCROLL_LENGTH,%d 公分,%d cm,%d cm
-MINIGAME_TAP_TO_CONTINUE,點一下繼續,Tap to Continue,タップでつづく
+MINIGAME_TAP_TO_CONTINUE,點一下繼續,Tap to continue,タップでつづく
 MINIGAME_REWARD_VIGOR,活力 +%d,Vigor +%d,元気 +%d
-MINIGAME_REWARD_SATISFACTION,滿意度 +%d,Mood +%d,ごきげん +%d
-MINIGAME_REWARD_BONUS,下一關攻擊 +%d%%,Next Stage ATK +%d%%,次のステージ攻撃 +%d%%
+MINIGAME_REWARD_SATISFACTION,滿意度 +%d,Contentment +%d,ごきげん +%d
+MINIGAME_REWARD_BONUS,下一關攻擊 +%d%%,Next stage ATK +%d%%,次のステージ攻撃 +%d%%
 CAMP_SANDBOX_NOTCH,模擬瀏海,Simulate Notch,ノッチ模擬
 CAMP_SANDBOX_CAMP2,第二次營地(有鬥牛犬),Camp 2 (w/ Bedivere),2回目のキャンプ（ベディヴィア）
 CAMP_BULLDOG_BARK,汪!,Woof!,ワン！
 MINIGAME_GO,拉!,Pull!,引け！
 MINIGAME_PERFECT,完美!,Perfect!,パーフェクト！
 MINIGAME_GOOD,好!,Good!,グッド！
-MINIGAME_PERFECT_COUNT,完美停住 ×%d(+%d 公分),Perfect Stops ×%d (+%d cm),完璧ストップ ×%d（+%d cm）
+MINIGAME_PERFECT_COUNT,完美停住 ×%d(+%d 公分),Perfect ×%d (+%d cm),完璧ストップ ×%d（+%d cm）
 CAMP_MERLIN_01,老夫年輕時，一個咒語就能點亮整座城！,"In my youth, a single spell could light the whole castle!",わしが若い頃は、呪文ひとつで城中を照らせたものじゃ！
 CAMP_MERLIN_02,咦，老夫的眼鏡呢？……原來戴在臉上。,"Eh, where are my glasses? …Oh, right on my nose.",おや、眼鏡はどこじゃ？……なんだ、顔にかけておったわ。
 CAMP_MERLIN_03,好騎士也要好好休息，多讓人摸摸頭吧。,Even brave knights need rest—enjoy plenty of head pats.,立派な騎士も休むのが仕事じゃ。頭をなでてもらうがよい。
@@ -96,7 +96,7 @@ CAMP_MERLIN_05,別看老夫這樣，老夫可是會飛的……大概。,Don't u
 CAMP_MERLIN_06,《王室守則》第一條：國王要早點睡覺。,Royal Code Rule 1: A king must go to bed early.,『王室ルール』第一条：王は早寝すべし。
 MINIGAME_SCROLL_TITLE,王室守則,Royal Code,王室ルール
 MINIGAME_SCROLL_RULE,第%d條,Rule %d,第%d条
-MINIGAME_MERLIN_ASK,讀完了嗎？,Finished reading?,読み終わったかの？
+MINIGAME_MERLIN_ASK,讀完了嗎？,Read it all?,読み終わったかの？
 UI_BOSS_ANGRY,黑騎士認真起來了!,The Black Knight gets serious!,黒騎士が本気になった！
 UI_NEXT_CAMP,下一站:營地,Next Stop: Camp,次の目的地：キャンプ
 UI_NONE,(沒有),(None),（なし）
@@ -136,8 +136,8 @@ UI_SKIP,略過,Skip,スキップ
 UI_DIFFICULTY,選擇難度,Difficulty,難易度を選ぶ
 UI_DIFFICULTY_NORMAL,一般,Normal,ふつう
 UI_DIFFICULTY_HARD,困難,Hard,むずかしい
-UI_DIFFICULTY_NORMAL_DESC,剛剛好的冒險,"A cozy, balanced adventure",ちょうどよい冒険
-UI_DIFFICULTY_HARD_DESC,敵人更硬、更痛、出手更快！,"Tougher, faster, harder-hitting foes!",敵がより強く、素早く、手ごわい！
+UI_DIFFICULTY_NORMAL_DESC,剛剛好的冒險,A steady adventure,ちょうどよい冒険
+UI_DIFFICULTY_HARD_DESC,敵人更硬、更痛、出手更快！,Faster and tougher foes,敵がより強く、素早く、手ごわい！
 UI_BACK,返回,Back,戻る
 UI_HARD_BADGE,困難,Hard,むずかしい
 UI_MERLIN_TIP,梅林的小提示,Merlin's Tip,マーリンの助言
@@ -233,7 +233,7 @@ ENDLESS_BEST,最佳：第 %d 波,Best: Wave %d,ベスト：第 %d 波
 ENDLESS_NEW_BEST,新紀錄！,New Record!,新記録！
 ENDLESS_SNACKS,得到零食 %d 個,Earned %d Snacks,おやつ %d個を獲得
 ENDLESS_OVER,試煉結束,Trial Complete,試練終了
-MINIGAME_REWARD_SNACKS,零食 +%d,Snacks +%d,おやつ +%d
+MINIGAME_REWARD_SNACKS,零食 +%d,Treats +%d,おやつ +%d
 CAMP_TRAINING,訓練,Training,修行
 TRAINING_TITLE,訓練手記,Training Manual,修行の手帳
 TRAINING_WALLET,零食,Snacks,おやつ
@@ -262,7 +262,7 @@ UI_EVENT_TITLE,命運的岔路,Fork of Fate,運命の分かれ道
 UI_EVENT_HINT,選一張卡片，想清楚喔！,Choose one card carefully!,カードを1枚選ぼう！
 UI_EVENT_MERLIN,梅林的祝福,Merlin's Blessing,マーリンの祝福
 UI_EVENT_MORGANA,摩根娜的誘惑,Morgana's Bargain,モルガナの誘惑
-UI_ENDLESS,無盡試煉,Endless Trial,エンドレス試練
+UI_ENDLESS,無盡試煉,Endless,エンドレス試練
 UI_TRAINING,訓練,Training,修行
 UI_ENDLESS_WAVE,第 %d 波,Wave %d,第 %d 波
 UI_ENDLESS_BEST,最佳 %d,Best %d,ベスト %d
@@ -306,12 +306,12 @@ CAMP_LADY_01,湖水記得很多往事，也會記得你的笑聲。,The lake rem
 CAMP_LADY_02,小水珠喜歡你呢，牠們在你頭上跳舞。,The little droplets adore you—look at them dance.,しずくたちがあなたを気に入って、頭の上で踊っていますよ。
 CAMP_LADY_03,梅林小時候在這裡玩水，還跌進湖裡呢。,Young Merlin splashed here once and tumbled right in.,マーリンも昔ここで遊んで、湖に落ちたのですよ。
 CAMP_LADY_04,薩摩耶的毛不怕水……只是很難吹乾。,Samoyed fur shrugs off water… drying takes forever.,サモエドの毛は水に強いのですが、乾かすのが大変で。
-UI_CAMP_MINIGAME_WAKE,叫醒打瞌睡的騎士,Wake the Sleepy Knights,ねぼすけ騎士を起こせ
-MINIGAME_WAKE_GO,起床！,Wake Up!,起きて！
-MINIGAME_WAKE_HINT,圈圈縮到騎士頭上時，點他！,Tap when the ring closes over a knight!,輪が騎士の頭に重なったらタップ！
+UI_CAMP_MINIGAME_WAKE,叫醒打瞌睡的騎士,Wake the Knights,ねぼすけ騎士を起こせ
+MINIGAME_WAKE_GO,起床！,Wake up!,起きて！
+MINIGAME_WAKE_HINT,光圈貼近騎士時敲鈴。,Ring as the halo meets the knight.,輪が騎士の頭に重なったらタップ！
 MINIGAME_WAKE_SCORE,%d 分,%d pts,%d 点
-MINIGAME_WAKE_RESULT,完美 ×%d，最高連擊 ×%d,"Perfect ×%d, Best Combo ×%d",パーフェクト ×%d、最大コンボ ×%d
-MINIGAME_WAKE_COMBO,連擊 ×%d,Combo ×%d,コンボ ×%d
+MINIGAME_WAKE_RESULT,完美 ×%d，最高連擊 ×%d,Perfect ×%d · Best streak ×%d,パーフェクト ×%d、最大コンボ ×%d
+MINIGAME_WAKE_COMBO,連擊 ×%d,Streak ×%d,コンボ ×%d
 MINIGAME_WAKE_SNORE,呼嚕……,Zzz…,ぐうぐう…
 MINIGAME_WAKE_CHEER,汪！,Woof!,ワン！
 CAMP_SANDBOX_C2,第二章營地(蘭斯洛特),Ch.2 Camp (Lancelot),第2章キャンプ（ランスロット）
@@ -327,7 +327,7 @@ UI_CHAPTER_PROGRESS_N,%s %d/%d,%s %d/%d,%s %d/%d
 UI_CHAPTER_END,%s 完,%s Complete,%s 完
 UI_GAME_END,全劇終,The End,物語 完
 UI_CHAPTER_CLEARED_N,%s 完成！,%s Cleared!,%s クリア！
-UI_ALL_CHAPTERS_CLEARED,全部章節完成！,All Chapters Cleared!,全章クリア！
+UI_ALL_CHAPTERS_CLEARED,全部章節完成！,All chapters cleared!,全章クリア！
 UI_EVENT_LADY,湖中仙女的祝福,Lady's Blessing,湖の乙女の祝福
 CHAPTER_4,第四章 沉沒之國,Ch.4 The Sunken Realm,第4章 沈んだ王国
 CHAPTER_5,第五章 紅龍與白龍,Ch.5 Red & White Dragons,第5章 赤竜と白竜
@@ -379,13 +379,13 @@ CAMP_GAWAIN_01,白天的我力氣最大喔！晚上嘛……先睡一下。,I'm 
 CAMP_GAWAIN_02,我脖子上的小木桶？是熱可可，要喝嗎？,My neck barrel? Hot cocoa—want a sip?,首の小樽？あったかいココアだよ、飲む？
 CAMP_GAWAIN_03,有沒有誰迷路了呢？救援騎士來救你！,Anyone lost? Rescue Knight to the rescue!,迷子はいないかな？レスキュー騎士がお助けするよ！
 CAMP_GAWAIN_04,我的大鐵鎚很重很重，抱抱卻很溫柔喔。,"My hammer is heavy, but my hugs are super gentle!",ハンマーは重いけど、ハグはとっても優しいんだ。
-UI_CAMP_MINIGAME_FISH,接住跳跳魚,Catch the Leaping Fish,とび魚キャッチ
+UI_CAMP_MINIGAME_FISH,接住跳跳魚,Leaping Fish,とび魚キャッチ
 MINIGAME_FISH_GO,接住！,Catch!,キャッチ！
-MINIGAME_FISH_HINT,左右拖曳，用碗接住魚！,Drag left/right to catch fish in your bowl!,左右に動かしてボウルで魚をキャッチ！
+MINIGAME_FISH_HINT,拖曳狗碗對準落點，避開舊靴。,Follow the shadow. Dodge boots!,左右に動かしてボウルで魚をキャッチ！
 MINIGAME_FISH_SCORE,%d 分,%d pts,%d 点
 MINIGAME_FISH_COMBO,連續 ×%d,Streak ×%d,連続 ×%d
-MINIGAME_FISH_RESULT,接住 %d 條，金魚 ×%d,"Caught %d fish, Golden ×%d",%d匹キャッチ、金魚 ×%d
-MINIGAME_FISH_BOOT,呸！,Yuck!,ぺっ！
+MINIGAME_FISH_RESULT,接住 %d 條，金魚 ×%d,Caught %d · Gold ×%d,%d匹キャッチ、金魚 ×%d
+MINIGAME_FISH_BOOT,呸！,Bleh!,ぺっ！
 MINIGAME_FISH_MISS,噗通！,Splash!,ぽちゃん！
 MINIGAME_FISH_CHEER,汪！,Woof!,ワン！
 CAMP_SANDBOX_ROW_CAMP1,各章的第一次營地,Chapter Camp 1s,各章の1回目キャンプ
@@ -583,20 +583,20 @@ UI_CAMP_VISIT_GAWAIN,看他揮鎚,Watch Hammer,大槌を見る
 UI_CAMP_VISIT_LADY_LAKE,聽她說話,Listen to Her,お話を聴く
 UI_CAMP_VISIT_MORGANA,看她施法,Watch Her Cast,魔法を見る
 UI_CAMP_MORGANA_GESTURE,摩根娜舉起新月法杖，杖尖閃了一下。,Morgana lifts her crescent staff with a subtle flash.,モルガナが三日月の杖を掲げ、先端がきらりと光った。
-UI_JOURNAL_OPEN,旅途圖鑑,Travel Journal,旅の図鑑
+UI_JOURNAL_OPEN,旅途圖鑑,Field Guide,旅の図鑑
 UI_JOURNAL_PREVIOUS,上一章,Prev Ch.,前の章
 UI_JOURNAL_NEXT,下一章,Next Ch.,次の章
 UI_JOURNAL_FIRST_WAVE,一般首波,Opening Wave,最初の敵
 UI_MORGANA_MIRROR_SIGN,鏡像・一擊打散,Mirror · 1 Hit Breaks,鏡像・一撃で消去
 UI_MORGANA_BEAM_SIGN,月光・避開扇面,Moonbeam · Clear Arc,月光・扇形を回避
-CAMP_RESULT_TITLE,營地評價,Camp Result,キャンプ評価
+CAMP_RESULT_TITLE,營地評價,Camp rewards,キャンプ評価
 CAMP_RESULT_SCROLL,王室卷軸,Royal Scroll,王室巻物
-CAMP_RESULT_WAKE,叫醒騎士,Wake Knights,騎士起こし
+CAMP_RESULT_WAKE,叫醒騎士,Wake the Knights,騎士起こし
 CAMP_RESULT_FISH,跳跳魚,Leaping Fish,とび魚
-CAMP_RESULT_RETURN,返回營地,Back to Camp,キャンプへ戻る
-CAMP_RESULT_VIGOR_FULL,活力已滿,Vigor Full,元気まんたん
-CAMP_RESULT_SATISFACTION_FULL,滿意度已滿,Mood Full,ごきげん最大
-CAMP_RESULT_BOTH_FULL,活力與滿意度已滿,Vigor & Mood Full,元気もごきげんも最大
+CAMP_RESULT_RETURN,返回營地,Back to camp,キャンプへ戻る
+CAMP_RESULT_VIGOR_FULL,活力已滿,Vigor full,元気まんたん
+CAMP_RESULT_SATISFACTION_FULL,滿意度已滿,Contentment full,ごきげん最大
+CAMP_RESULT_BOTH_FULL,活力與滿意度已滿,Vigor and contentment full,元気もごきげんも最大
 CAMP_STOP_COUNT,營地 %d / %d,Camp %d / %d,キャンプ %d / %d
 CAMP_ACTIVITY_LEFT,可玩 %d 次,%d left,残り %d 回
 CAMP_ACTIVITY_UNLIMITED,不限次數,Unlimited,回数制限なし
@@ -660,15 +660,15 @@ UI_DESK_BOW,弓手 · 拉弓,Archer · Bowstring,弓兵 · 弓引き
 UI_DESK_MUTED,靜音中 · 可翻看兩種招式,Muted · Inspect both visual cues,消音中 · 2種の合図を確認できます
 UI_DESK_LISTENING,正在試聽,Playing cue…,試聴中…
 UI_DESK_BACK_PAUSE,回到暫停,Back to Pause,一時停止へ戻る
-UI_DESK_BACK_DEPARTURE,回到出征選單,Back to Embark,出撃メニューへ
-UI_DESK_CHAPTER_STARS,本章已得 %d / %d 星,Chapter Stars: %d / %d,この章の星 %d / %d
+UI_DESK_BACK_DEPARTURE,回到出征選單,Back to departure,出撃メニューへ
+UI_DESK_CHAPTER_STARS,本章已得 %d / %d 星,Chapter stars %d / %d,この章の星 %d / %d
 UI_DESK_HARD_TERMS,"小怪活力 ×%s · 頭目 ×%s
-傷害 ×%s · 預警時長 %d%%","Foe Vigor ×%s · Boss ×%s
-Damage ×%s · Telegraph %d%%","雑魚元気 ×%s · ボス ×%s
+傷害 ×%s · 預警時長 %d%%","Enemy HP ×%s · Boss ×%s
+Damage ×%s · Warning %d%%","雑魚元気 ×%s · ボス ×%s
 被ダメ ×%s · 予兆時間 %d%%"
 UI_DESK_CLEAR_TERMS,"過關獎勵
-金幣 ×%s · 零食 ×%s","Clear Bonus
-Coins ×%s · Snacks ×%s","クリア報酬
+金幣 ×%s · 零食 ×%s","Clear rewards
+Gold ×%s · Treats ×%s","クリア報酬
 コイン ×%s · おやつ ×%s"
 UI_DESK_HOMECOMING,歸途 · 阿瓦隆,Homeward · Avalon,帰路 · アヴァロン
 UI_DESK_HOMECOMING_ALT,藍披風金毛與持盾同伴望向湖畔城堡,Goldie in a blue cape and shield ally gazing at the lakeside castle,青いマントのゴールデンと盾の仲間が湖畔の城を見つめる
@@ -682,20 +682,20 @@ UI_JOURNAL_ARCHER_CAPTION,"稻草人
 弓兵","Scarecrow
 Archer","かかし
 弓兵"
-CAMP_PLAY_PAUSE,暫停活動,Pause Activity,一時停止
-CAMP_PLAY_RESUME,繼續活動,Resume Activity,再開する
-CAMP_PLAY_SECONDS,%d 秒,%ds,%d 秒
-CAMP_PLAY_ALL_STARS,三星目標已達成,3-Star Goal Reached!,星3目標達成！
+CAMP_PLAY_PAUSE,暫停活動,Pause activity,一時停止
+CAMP_PLAY_RESUME,繼續活動,Resume,再開する
+CAMP_PLAY_SECONDS,%d 秒,%d s,%d 秒
+CAMP_PLAY_ALL_STARS,三星目標已達成,All three stars earned,星3目標達成！
 CAMP_PLAY_NEXT_STAR,第 %d 星 · 還差 %d,Star %d · %d to go,星%d まであと %d
-CAMP_PLAY_WAKE_KEYS,J / K / L · 對應左中右,J / K / L · Left / Mid / Right,J / K / L · 左／中／右
-CAMP_PLAY_WAKE_PAD,方向鍵 左 / 下 / 右 · 敲鈴,D-Pad Left / Down / Right · Bell,十字キー 左／下／右 · ベル
-CAMP_PLAY_FISH_KEYS,A / D 或左右鍵 · 接魚避靴,A / D or Arrows · Catch fish,A / D または左右キー · 魚キャッチ
-CAMP_PLAY_FISH_PAD,左搖桿 / 左右鍵 · 接魚避靴,Stick / D-Pad · Catch fish,スティック／左右 · 魚キャッチ
-CAMP_PLAY_SCROLL_KEYS,按住空白鍵拉 · 遇墨放開,Hold Space to pull · Release on ink,Space長押しで引く · インクで離す
-CAMP_PLAY_SCROLL_PAD,按住 A 拉 · 遇墨放開,Hold A to pull · Release on ink,A長押しで引く · インクで離す
-CAMP_PLAY_SCROLL_TOUCH,向下拉卷軸 · 遇墨停手,Drag scroll down · Pause on ink,下に引いて伸ばす · インクで止める
-CAMP_PLAY_INK_WAIT,放開 · 等墨跡通過,Release · Wait for ink to pass,離して！インク通過待ち
-CAMP_PLAY_INK_CLEAR,墨跡通過 · 可以再拉,Ink cleared · Safe to pull!,通過完了 · 引いてOK！
+CAMP_PLAY_WAKE_KEYS,J / K / L · 對應左中右,J / K / L · left to right,J / K / L · 左／中／右
+CAMP_PLAY_WAKE_PAD,方向鍵 左 / 下 / 右 · 敲鈴,D-pad left / down / right,十字キー 左／下／右 · ベル
+CAMP_PLAY_FISH_KEYS,A / D 或左右鍵 · 接魚避靴,A / D or arrows · dodge boots,A / D または左右キー · 魚キャッチ
+CAMP_PLAY_FISH_PAD,左搖桿 / 左右鍵 · 接魚避靴,Stick or D-pad · dodge boots,スティック／左右 · 魚キャッチ
+CAMP_PLAY_SCROLL_KEYS,按住空白鍵拉 · 遇墨放開,Hold Space · release at ink,Space長押しで引く · インクで離す
+CAMP_PLAY_SCROLL_PAD,按住 A 拉 · 遇墨放開,Hold A · release at ink,A長押しで引く · インクで離す
+CAMP_PLAY_SCROLL_TOUCH,向下拉卷軸 · 遇墨停手,Pull down · let go at ink,下に引いて伸ばす · インクで止める
+CAMP_PLAY_INK_WAIT,放開 · 等墨跡通過,Let the ink pass,離して！インク通過待ち
+CAMP_PLAY_INK_CLEAR,墨跡通過 · 可以再拉,Ink cleared · pull again,通過完了 · 引いてOK！
 UI_CHAR_GOLDEN_KNIGHT,金毛騎士,Golden Knight,ゴールデンナイト
 UI_CHAR_MOON_SAGE,月光賢者,Moon Sage,ムーンセージ
 UI_CHAR_FOREST_RANGER,森林遊俠,Forest Ranger,フォレストレンジャー
@@ -1127,3 +1127,9 @@ EQUIP_TX_WRONG_STATE,請在營地或標題配裝。,Change equipment at camp or 
 EQUIP_TX_SAVE_FAILED,未能儲存，交易已取消。,Could not save; transaction canceled.,セーブできなかったため、取引を中止しました。
 UI_GEMSTORE_UNAVAILABLE,真實付款尚未開放。,Real payments are not enabled yet.,実際の課金はまだ有効になっていません。
 UI_GEMSTORE_NO_PRICE,未能取得平台商品與價格。,Could not load store products and prices.,ストアの商品と価格を取得できませんでした。
+CAMP_WORK_EARLY,稍早,Early,少しはやい
+CAMP_WORK_LATE,稍遲,Late,少しおそい
+CAMP_WORK_VOW_1,守護同伴,Guard friends,仲間を守る
+CAMP_WORK_VOW_2,遵守承諾,Keep vows,誓いを守る
+CAMP_WORK_VOW_3,分享糧食,Share food,食事を分ける
+CAMP_WORK_VOW_4,輕步護林,Tread lightly,森をいたわる

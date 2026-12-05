@@ -105,15 +105,17 @@ var _equipment_button: Button
 var _gallery_button: Button
 var _journal: ChapterJournal
 var _chapter_seal: TextureRect
+var _menu_captions: Dictionary[Button, StringName] = {}
 var _version: Label
 var _time: float = 0.0
 var _logo_rest: Vector2 = Vector2.ZERO
+var _single_language_wordmark := false
 var _intro_done: bool = false
 var _next_sparkle: float = 2.0
 
 
 func _ready() -> void:
-	get_window().title = "%s · %s" % [tr("GAME_TITLE"), tr("UI_GAME_TITLE_EN")]
+	_set_window_caption()
 	UiKit.setup_root(self)
 	backdrop_chapter = unlocked_chapters()
 	selected_chapter = backdrop_chapter
@@ -176,7 +178,7 @@ func _ready() -> void:
 	_buttons = VBoxContainer.new()
 	_buttons.add_theme_constant_override(&"separation", int(UiKit.GAP))
 	add_child(_buttons)
-	continue_button = UiKit.button(tr("UI_CONTINUE"))
+	continue_button = _menu_button("UI_CONTINUE")
 	continue_button.name = "ContinueButton"
 	continue_button.pressed.connect(func() -> void:
 		GameState.mode = &"story"
@@ -187,12 +189,12 @@ func _ready() -> void:
 	mid.name = "PlayButtons"
 	mid.add_theme_constant_override(&"separation", int(UiKit.GAP))
 	_buttons.add_child(mid)
-	new_game_button = UiKit.button(tr("UI_NEW_GAME"), &"", SMALL_BUTTON)
+	new_game_button = _menu_button("UI_NEW_GAME", &"", SMALL_BUTTON)
 	new_game_button.name = "NewGameButton"
 	new_game_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	new_game_button.pressed.connect(_on_new_game)
 	mid.add_child(new_game_button)
-	endless_button = UiKit.button(tr("UI_ENDLESS"), &"ButtonViolet", SMALL_BUTTON)
+	endless_button = _menu_button("UI_ENDLESS", &"ButtonViolet", SMALL_BUTTON)
 	endless_button.name = "EndlessButton"
 	endless_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	endless_button.pressed.connect(_on_endless)
@@ -202,12 +204,12 @@ func _ready() -> void:
 	row.add_theme_constant_override(&"separation", int(UiKit.GAP))
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	_buttons.add_child(row)
-	training_button = UiKit.button(tr("UI_TRAINING"), &"ButtonAlt", SMALL_BUTTON)
+	training_button = _menu_button("UI_TRAINING", &"ButtonAlt", SMALL_BUTTON)
 	training_button.name = "TrainingButton"
 	training_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	training_button.pressed.connect(func() -> void: training_pressed.emit())
 	row.add_child(training_button)
-	_journey_button = UiKit.button(tr("UI_JOURNEY_TITLE"), &"ButtonAlt", SMALL_BUTTON)
+	_journey_button = _menu_button("UI_JOURNEY_TITLE", &"ButtonAlt", SMALL_BUTTON)
 	_journey_button.name = "JourneyButton"
 	_journey_button.add_theme_font_size_override(&"font_size", 10)
 	_journey_button.pressed.connect(_open_journey)
@@ -216,7 +218,7 @@ func _ready() -> void:
 	commerce_row.add_theme_constant_override(&"separation", int(UiKit.GAP))
 	_buttons.add_child(commerce_row)
 	for id in ["SHOP", "SETTINGS"]:
-		var button := UiKit.button(tr("UI_SHOP_TITLE" if id == "SHOP" else "UI_SHOP_SETTINGS"), &"ButtonAlt", SMALL_BUTTON)
+		var button := _menu_button("UI_SHOP_TITLE" if id == "SHOP" else "UI_SHOP_SETTINGS", &"ButtonAlt", SMALL_BUTTON)
 		button.name = "ShopButton" if id == "SHOP" else "SettingsButton"
 		button.add_theme_font_size_override(&"font_size", 10)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -232,12 +234,12 @@ func _ready() -> void:
 	add_child(_version)
 	_version.add_theme_font_size_override(&"font_size", 7)
 
-	_gallery_button = UiKit.button(tr("UI_JOURNAL_OPEN"), &"ButtonAlt", Vector2(58, 24))
+	_gallery_button = _menu_button("UI_JOURNAL_OPEN", &"ButtonAlt", Vector2(58, 24))
 	_gallery_button.name = "ArtGalleryButton"
 	_gallery_button.add_theme_font_size_override(&"font_size", 9)
 	_gallery_button.pressed.connect(_open_journal)
 	add_child(_gallery_button)
-	_equipment_button = UiKit.button(tr("UI_SHOP_ARMORY"), &"ButtonAlt", Vector2(70, 24))
+	_equipment_button = _menu_button("UI_SHOP_ARMORY", &"ButtonAlt", Vector2(70, 24))
 	_equipment_button.add_theme_font_size_override("font_size", 9)
 	_equipment_button.pressed.connect(func() -> void: EventBus.equipment_requested.emit())
 	add_child(_equipment_button)
@@ -248,6 +250,34 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 	_play_intro()
+
+
+func _menu_button(key: StringName, style: StringName = &"", minimum := UiKit.BUTTON_SIZE, fixed := false) -> Button:
+	var button := UiKit.button(tr(key), style, minimum, fixed)
+	_menu_captions[button] = key
+	return button
+
+
+func _set_window_caption() -> void:
+	var title := tr("GAME_TITLE")
+	var english := tr("UI_GAME_TITLE_EN")
+	_single_language_wordmark = title == english
+	get_window().title = title if _single_language_wordmark else "%s · %s" % [title, english]
+
+
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_TRANSLATION_CHANGED or not is_node_ready():
+		return
+	for button in _menu_captions:
+		button.text = tr(_menu_captions[button])
+	_set_window_caption()
+	_logo.accessibility_name = tr("GAME_TITLE")
+	_version.text = tr("UI_VERSION") % ProjectSettings.get_setting("application/config/version", "0.1.0")
+	_cleared_label.text = _cleared_text()
+	_departure.heading.text = tr("UI_DIFFICULTY")
+	select_chapter(selected_chapter)
+	if difficulty_panel.visible:
+		_update_brief()
 
 
 func _open_journal() -> void:
@@ -414,19 +444,19 @@ func _build_difficulty_panel() -> void:
 	difficulty_panel.add_child(box)
 	_departure = TravelHeading.new(tr("UI_DIFFICULTY"), "DepartureContext")
 	box.add_child(_departure)
-	normal_button = UiKit.button(tr("UI_DIFFICULTY_NORMAL"), &"", Vector2(138, 26), true)
+	normal_button = _menu_button("UI_DIFFICULTY_NORMAL", &"", Vector2(138, 26), true)
 	normal_button.name = "NormalButton"
 	normal_button.pressed.connect(func() -> void: _start(&"normal"))
 	box.add_child(normal_button)
 	_stars_normal = _brief_line(box, "StarsNormal")
-	hard_button = UiKit.button(tr("UI_DIFFICULTY_HARD"), &"ButtonAlt", Vector2(138, 26), true)
+	hard_button = _menu_button("UI_DIFFICULTY_HARD", &"ButtonAlt", Vector2(138, 26), true)
 	hard_button.name = "HardButton"
 	hard_button.pressed.connect(func() -> void: _start(&"hard"))
 	box.add_child(hard_button)
 	_stars_hard = _brief_line(box, "StarsHard")
 	_threat_terms = _brief_line(box, "ThreatTerms")
 	_reward_terms = _brief_line(box, "RewardTerms")
-	back_button = UiKit.button(tr("UI_DESK_BACK_DEPARTURE"), &"ButtonAlt", Vector2(0, 24), true)
+	back_button = _menu_button("UI_DESK_BACK_DEPARTURE", &"ButtonAlt", Vector2(0, 24), true)
 	back_button.name = "BackButton"
 	back_button.pressed.connect(close_difficulty)
 	box.add_child(back_button)
@@ -664,6 +694,8 @@ func _layout() -> void:
 	if _equipment_button != null:
 		_equipment_button.position = Vector2(safe.end.x - 78, safe.position.y + 8)
 	var cx := safe.get_center().x
+	_logo.size.x = minf(150.0, safe.size.x * 0.8) if _single_language_wordmark else _logo.custom_minimum_size.x
+	_logo.pivot_offset = _logo.size * 0.5
 	_logo_rest = Vector2(floorf(cx - _logo.size.x * 0.5), floorf(safe.position.y + 44.0))
 	_logo.position.x = _logo_rest.x
 	if not _intro_done:

@@ -49,7 +49,7 @@ func test_treasures_legacy_and_empty_slots_leave_the_hero_drawing_alone() -> voi
 		assert_eq(look.armor_grade, 0)
 		assert_eq(look.weapon_grade, 0)
 
-func test_all_84_drawings_register_both_sockets_on_the_original_silhouette() -> void:
+func test_all_93_drawings_register_both_sockets_on_the_original_silhouette() -> void:
 	var sheets := {}
 	for role: StringName in HeroClasses.IDS:
 		var frames: Array[Texture2D] = []
@@ -62,7 +62,8 @@ func test_all_84_drawings_register_both_sockets_on_the_original_silhouette() -> 
 			frames.append(StoryArt.motion_pose(role, phase))
 		for phase in 3:
 			frames.append(StoryArt.cell("motion/reactions", phase, HeroClasses.IDS.find(role), 3, 3))
-		assert_eq(frames.size(), 28)
+			frames.append(StoryArt.cell("motion/revive_" + String(Characters.valid_id(role)), phase, 0, 3, 1))
+		assert_eq(frames.size(), 31)
 		for texture in frames:
 			var key := WornGear.SOCKETS.locate(String(role), texture)
 			assert_true(key.size() in [5, 7], String(role))

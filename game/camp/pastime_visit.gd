@@ -14,6 +14,8 @@ func _ready() -> void:
 	if not args.is_empty() and CHAPTER.has(args[0]):
 		activity = args[0]
 	var chapter: int = CHAPTER.get(activity, 1)
+	if activity == "fish" and args.size() > 1 and args[1] in ["4", "5", "6"]:
+		chapter = args[1].to_int()
 	var store := VisitStore.new()
 	store.write_data({
 		"chapter": chapter, "chapters_cleared": chapter - 1, "level_index": 2,
@@ -32,5 +34,7 @@ func _ready() -> void:
 	camp.finish_intro()
 	if activity == "training":
 		camp.open_training()
+	elif activity == "fish":
+		camp.open_minigame(&"UI_CAMP_MINIGAME_FISH")
 	else:
 		camp.open_minigame()

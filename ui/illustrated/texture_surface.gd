@@ -19,6 +19,10 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	_update()
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and _kind == "logo":
+		queue_redraw()
+
 func _update() -> void:
 	if _source == null:
 		return
@@ -126,24 +130,39 @@ func _draw() -> void:
 
 
 func _draw_wordmark(rect: Rect2) -> void:
-	# Both logo resources use this cover imprint. Work in the larger logo's coordinates.
-	draw_set_transform(rect.position, 0.0, rect.size / Vector2(106, 29))
+	# A wider title keeps the lettering proportional, including on the smaller seal.
+	var factor := rect.size.y / 29.0
+	if factor <= 0.0:
+		return
+	var width := rect.size.x / factor
+	draw_set_transform(rect.position, 0.0, Vector2.ONE * factor)
 	var ink := Color("213b35")
 	var foil := Color("ffe9a6")
 	var title := tr("GAME_TITLE")
-	var title_width := TITLE_FONT.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 23).x
-	var baseline := Vector2(0.5 * (106.0 - title_width), 18.2)
-	draw_string_outline(TITLE_FONT, baseline + Vector2(0, 0.8), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 23, 2, ink)
-	draw_string(TITLE_FONT, baseline + Vector2(0, 0.7), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 23, Color("b77a39"))
-	draw_string(TITLE_FONT, baseline, title, HORIZONTAL_ALIGNMENT_LEFT, -1, 23, foil)
-
+	var caption := tr("UI_GAME_TITLE_EN")
+	var points := wordmark_font_size(title, width)
+	var title_width := TITLE_FONT.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x
+	var baseline := Vector2(0.5 * (width - title_width), 20.5 if title == caption else 18.2)
+	draw_string_outline(TITLE_FONT, baseline + Vector2(0, 0.8), title, HORIZONTAL_ALIGNMENT_LEFT, -1, points, 2, ink)
+	draw_string(TITLE_FONT, baseline + Vector2(0, 0.7), title, HORIZONTAL_ALIGNMENT_LEFT, -1, points, Color("b77a39"))
+	draw_string(TITLE_FONT, baseline, title, HORIZONTAL_ALIGNMENT_LEFT, -1, points, foil)
+	if title == caption:
+		draw_line(Vector2(width * 0.29, 25), Vector2(width * 0.71, 25), Color("c4a16c"), 0.8, true)
+		return
+	draw_set_transform(rect.position + Vector2((width - 106.0) * factor * 0.5, 0), 0.0, Vector2.ONE * factor)
 	var ribbon := PackedVector2Array([Vector2(5, 20), Vector2(101, 20), Vector2(97, 24.5),
 			Vector2(101, 29), Vector2(5, 29), Vector2(9, 24.5)])
 	draw_colored_polygon(ribbon, ink)
 	draw_line(Vector2(10, 24.5), Vector2(13, 24.5), Color("bfa06d"), 0.65, true)
 	draw_line(Vector2(93, 24.5), Vector2(96, 24.5), Color("bfa06d"), 0.65, true)
-	draw_string(CAPTION_FONT, Vector2(0, 26.8), tr("UI_GAME_TITLE_EN"),
+	draw_string(CAPTION_FONT, Vector2(0, 26.8), caption,
 			HORIZONTAL_ALIGNMENT_CENTER, 106, 8, Color("fff2ca"))
+
+static func wordmark_font_size(copy: String, width: float) -> int:
+	var points := 23
+	while points > 8 and TITLE_FONT.get_string_size(copy, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x > width - 5:
+		points -= 1
+	return points
 
 
 static func _box(fill: Color, border: Color) -> StyleBoxFlat:

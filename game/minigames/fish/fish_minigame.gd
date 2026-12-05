@@ -56,14 +56,15 @@ var _finger: int = -1
 var _popups: Array[Dictionary] = []
 ## 水花:{"pos", "age"}
 var _splashes: Array[Dictionary] = []
-var _pile: int = 0
+var _bowl_kinds: Array[int] = []
+var _arrival := Vector2.ZERO
+var _arrival_age := 1.0
 var _shake: float = 0.0
 var _catch_pop: float = 0.0
 var _score_bump: float = 0.0
 var _cheer: bool = false
 var _face_left: bool = false
 var _decor: int = 0
-var _palette: Dictionary = {}
 # 版面(畫面邏輯像素)
 var _sea_top: float = 26.0
 var _shore_y: float = 110.0
@@ -87,7 +88,6 @@ func _on_build() -> void:
 		_cfg = _cfg.duplicate() as FishMinigameConfig
 		_cfg.goldie_frames = load(GOLDIE_FRAMES_PATH) as SpriteFrames
 		config = _cfg
-	_palette = _cfg.chapter_palettes.get(GameState.chapter, _cfg.chapter_palettes.get(4, {}))
 	_decor = int(_cfg.chapter_decor.get(GameState.chapter, 0))
 	_goldie = AnimatedSprite2D.new()
 	_goldie.name = "Goldie"
@@ -138,7 +138,8 @@ func _on_layout() -> void:
 	_combo_label.size = Vector2(80, 12)
 	_combo_label.position = Vector2(safe.position.x + 4.0, safe.position.y + 46.0)
 	_hint_label.size = Vector2(safe.size.x - 8.0, 14.0)
-	_hint_label.position = Vector2(safe.position.x + 4.0, _shore_y + 10.0)
+	# Reserve the footer below the touch area, clear of every fish arc and the bowl.
+	_hint_label.position = Vector2(safe.position.x + 4.0, safe.end.y - _hint_label.size.y - 3.0)
 	_place_goldie()
 
 
@@ -154,7 +155,10 @@ func _on_reset() -> void:
 	boots = 0
 	combo = 0
 	best_combo = 0
-	_pile = 0
+	_bowl_kinds.clear()
+	_arrival_age = 1.0
+	_catch_pop = 0.0
+	_score_bump = 0.0
 	_shake = 0.0
 	_cheer = false
 	_finger = -1
@@ -296,8 +300,8 @@ func bowl_center() -> Vector2:
 	var offset := _cfg.bowl_offset
 	if _face_left:
 		offset.x = -offset.x
-	var shake := roundf(sin(_shake * 40.0) * 2.0) if _shake > 0.0 else 0.0
-	return Vector2(roundf(goldie_x) + offset.x + shake, _goldie_y + offset.y + _bob())
+	var shake := sin(_shake * 36.0) * 4.0 * _shake
+	return Vector2(goldie_x + offset.x + shake, _goldie_y + offset.y + _bob())
 
 
 ## 碗接東西的高度(畫面邏輯像素)。
@@ -343,6 +347,12 @@ func item_position(item: Dictionary) -> Vector2:
 func _on_play_input(event: InputEvent) -> bool:
 	var touch := event as InputEventScreenTouch
 	if touch != null:
+		if touch.canceled:
+			if _finger != touch.index:
+				return false
+			_finger = -1
+			target_x = goldie_x
+			return true
 		if touch.pressed:
 			if _finger != -1 or not _zone.has_point(touch.position):
 				return false
@@ -387,7 +397,9 @@ func _on_play_process(delta: float) -> void:
 	# 落到碗的高度:判定
 	for i in items.size():
 		if int(items[i]["result"]) == Hit.NONE and play_elapsed >= float(items[i]["land"]):
-			_judge(i)
+			var until_landing := clampf(float(items[i]["land"]) - (play_elapsed - delta), 0.0, delta)
+			var at_landing := move_toward(before, target_x, _cfg.goldie_speed * until_landing)
+			_judge(i, at_landing)
 	_tick(delta)
 
 
@@ -418,10 +430,10 @@ func _on_play_ended(_final_score: int, final_grade: int) -> void:
 		_spawn_fx(_cfg.catch_fx, bowl_center() + Vector2(0, -8))
 
 
-func _judge(index: int) -> void:
+func _judge(index: int, at_landing: float) -> void:
 	var item := items[index]
-	item["judged_at"] = play_elapsed
-	var dx := absf(goldie_x - item_x(item))
+	item["judged_at"] = float(item["land"])
+	var dx := absf(at_landing - item_x(item))
 	var kind := int(item["kind"])
 	if kind == Kind.BOOT:
 		if dx <= _cfg.catch_half_width:
@@ -448,7 +460,12 @@ func _judge(index: int) -> void:
 	caught += 1
 	combo += 1
 	best_combo = maxi(best_combo, combo)
-	_pile += 1
+	if _cfg.bowl_pile_max > 0:
+		_bowl_kinds.append(kind)
+		if _bowl_kinds.size() > _cfg.bowl_pile_max:
+			_bowl_kinds.pop_front()
+		_arrival = Vector2(item_x(item), catch_y())
+		_arrival_age = 0.0
 	_catch_pop = 0.25
 	_score_bump = 0.3
 	var golden := kind == Kind.GOLDEN
@@ -491,6 +508,7 @@ func _countdown_center() -> Vector2:
 
 
 func _tick(delta: float) -> void:
+	_arrival_age = minf(1.0, _arrival_age + delta)
 	_anim_time += delta
 	_shake = maxf(0.0, _shake - delta)
 	_catch_pop = maxf(0.0, _catch_pop - delta)
@@ -511,16 +529,16 @@ func _tick(delta: float) -> void:
 func _place_goldie() -> void:
 	if _goldie == null:
 		return
-	_goldie.position = Vector2(roundf(goldie_x), _goldie_y + _bob())
+	_goldie.position = Vector2(goldie_x, _goldie_y + _bob())
 	_goldie.scale = Vector2(-_cfg.goldie_scale if _face_left else _cfg.goldie_scale, _cfg.goldie_scale)
 
 
 ## 金毛跳一下:接到魚時、歡呼時。
 func _bob() -> float:
 	if _cheer:
-		return -absf(roundf(sin(_anim_time * 8.0) * 3.0))
+		return -3.0 * pow(absf(sin(_anim_time * 5.0)), 1.5)
 	if _catch_pop > 0.0:
-		return -roundf(sin(_catch_pop / 0.25 * PI) * 2.0)
+		return -sin(_catch_pop / 0.25 * PI) * 2.0
 	return 0.0
 
 
@@ -564,13 +582,6 @@ func _launch_y(item: Dictionary) -> float:
 	return roundf(lerpf(_sea_top + 14.0, _shore_y - 6.0, 0.3 + 0.6 * depth))
 
 
-func _pc(key: String, fallback: Color) -> Color:
-	var value: Variant = _palette.get(key, fallback)
-	return value if value is Color else fallback
-
-
-# --- 繪圖 ---
-
 func _draw() -> void:
 	if _cfg == null:
 		return
@@ -582,88 +593,34 @@ func _draw() -> void:
 ## 背景:天空、海(浪、閃光、岸邊的泡沫)、沙灘(依章:海邊、雪、秋天)。
 func _draw_backdrop(screen: Vector2) -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	var panel := 1 if GameState.chapter == 5 else 0
-	draw_texture_rect(StoryArt.cell("minigame_worlds", panel, 1, 2, 2), Rect2(Vector2.ZERO, screen), false)
-	draw_rect(Rect2(0, 0, screen.x, 23), Color(0.04, 0.09, 0.08, 0.72))
-	# Readable physical waterline; gameplay jump and catch timing stay unchanged.
-	draw_line(Vector2(0, _shore_y), Vector2(screen.x, _shore_y), Color(0.85, 0.96, 0.92, 0.38), 0.5, true)
+	CampWorkshopArt.background(self, ["coast", "winter", "autumn"][clampi(_decor, 0, 2)], Rect2(Vector2.ZERO, screen))
 
 
-func _draw_beach_decor(screen: Vector2) -> void:
-	# 左邊的椰子樹、右邊的沙堡與貝殼
-	var base := Vector2(6, _shore_y + 22.0)
-	for k in 10:
-		var t := k / 9.0
-		draw_rect(Rect2(base + Vector2(sin(t * 1.3) * 6.0 - 1.0, -t * 46.0), Vector2(3, 6)), Color("a8784a") if k % 2 == 0 else Color("8a5a32"))
-	var crown := base + Vector2(sin(1.3) * 6.0, -46.0)
-	var sway := sin(_anim_time * 1.3) * 1.5
-	for dir: Vector2 in [Vector2(1, 0.4), Vector2(0.8, -0.3), Vector2(-0.6, 0.5), Vector2(0.2, -0.9)]:
-		for k in 8:
-			var t := k / 7.0
-			draw_rect(Rect2((crown + Vector2(dir.x * t * 15.0, dir.y * t * 9.0 + t * t * 7.0 + sway * t)).round(), Vector2(2, 2)), Color("3a9a4a"))
-	draw_circle(crown + Vector2(1, 3), 2.0, Color("6a4a2a"))
-	var castle := Vector2(screen.x - 12.0, _feet_y - 6.0)
-	draw_rect(Rect2(castle + Vector2(-8, -6), Vector2(16, 8)), Color("e0bc78"))
-	draw_rect(Rect2(castle + Vector2(-6, -12), Vector2(5, 6)), Color("e0bc78"))
-	draw_rect(Rect2(castle + Vector2(1, -14), Vector2(5, 8)), Color("e0bc78"))
-	draw_rect(Rect2(castle + Vector2(3, -19), Vector2(1, 5)), Color("8a5a32"))
-	draw_rect(Rect2(castle + Vector2(4, -19), Vector2(3, 2)), Color("e8434f"))
-	draw_rect(Rect2(castle + Vector2(-2, -3), Vector2(3, 5)), Color("b8945a"))
-
-
-func _draw_snow_decor(screen: Vector2) -> void:
-	# 海上的浮冰、岸邊的雪堆、飄雪(慢、小,不會和魚搞混)
-	for i in 3:
-		var x := fmod(i * 59.0 + 20.0 + _anim_time * 2.0, screen.x + 30.0) - 15.0
-		var y := roundf(lerpf(_sea_top + 8.0, _shore_y - 8.0, (i + 0.5) / 3.0))
-		draw_rect(Rect2(roundf(x) - 6, y, 12, 3), Color("eef6ff"))
-		draw_rect(Rect2(roundf(x) - 6, y + 3, 12, 1), Color("a8c8e0"))
-	for d: Vector3 in [Vector3(8, 14, 12), Vector3(screen.x - 10.0, 30, 14)]:
-		var c := Vector2(d.x, _shore_y + d.y)
-		draw_circle(c, d.z * 0.5, Color.WHITE)
-		draw_rect(Rect2(c + Vector2(-d.z * 0.5, 0), Vector2(d.z, d.z * 0.3)), Color.WHITE)
-	for i in 18:
-		var y := fmod(i * 41.0 + _anim_time * (8.0 + (i % 3) * 3.0), screen.y)
-		var x := fmod(i * 29.0 + sin(_anim_time * 0.8 + i) * 5.0, screen.x)
-		draw_rect(Rect2(Vector2(x, y).round(), Vector2.ONE), Color(1, 1, 1, 0.75))
-
-
-func _draw_autumn_decor(screen: Vector2) -> void:
-	# 左上角的楓樹枝、岸邊的落葉、飄落的葉子
-	var leaf_colors: Array[Color] = [Color("d8562e"), Color("f0a032"), Color("a8302a")]
-	for k in 6:
-		draw_circle(Vector2(4 + k * 5.0, _sea_top + 6.0 + (k % 2) * 4.0), 5.0, leaf_colors[k % 3])
-	draw_line(Vector2(0, _sea_top + 2.0), Vector2(30, _sea_top + 10.0), Color("4a3028"), 2.0)
-	for i in 20:
-		var p := Vector2(fmod(i * 37.0 + 5.0, screen.x), _shore_y + 6.0 + fmod(i * 23.0, maxf(screen.y - _shore_y - 8.0, 8.0)))
-		draw_rect(Rect2(p.round(), Vector2(2, 1)), leaf_colors[i % 3])
-	for i in 8:
-		var y := fmod(i * 53.0 + _anim_time * (10.0 + (i % 3) * 3.0), screen.y)
-		var x := fmod(i * 41.0 + sin(_anim_time * 1.3 + i) * 8.0, screen.x)
-		draw_rect(Rect2(Vector2(x, y).round(), Vector2(2, 1)), Color(leaf_colors[i % 3], 0.8))
-
-
-## 魚要落下的地方:沙灘上的影子,越接近越大越深。
 func _draw_shadows() -> void:
 	var now := _now()
 	for item in items:
-		if int(item["result"]) != Hit.NONE:
+		var flight := float(item["flight"])
+		var u := (now - float(item["land"]) + flight) / maxf(flight, 0.05)
+		if int(item["result"]) != Hit.NONE or u < 0.0:
 			continue
-		var launch := float(item["land"]) - float(item["flight"])
-		if now < launch:
-			continue
-		var u := clampf((now - launch) / maxf(float(item["flight"]), 0.05), 0.0, 1.0)
-		var x := item_x(item)
-		var size := lerpf(3.0, 9.0, u)
-		var boot := int(item["kind"]) == Kind.BOOT
-		var color := Color(0.25, 0.15, 0.1, 0.18 + 0.27 * u) if not boot else Color(0.35, 0.2, 0.15, 0.12 + 0.18 * u)
-		var half := roundf(size)
-		draw_rect(Rect2(x - half, _feet_y, half * 2.0 + 1.0, 2), color)
-		draw_rect(Rect2(x - roundf(half * 0.6), _feet_y - 1.0, roundf(half * 1.2) + 1.0, 4), color)
-		if u > 0.5 and not boot:
-			# 快落下了:影子的中心閃一下
-			var blink := 0.5 + 0.5 * sin(_anim_time * 18.0)
-			draw_rect(Rect2(x - 1, _feet_y, 3, 1), Color(1, 1, 1, 0.35 * blink * u))
+		var kind := int(item["kind"])
+		var radius := lerpf(4.0, _cfg.catch_half_width, smoothstep(0.0, 1.0, u))
+		var ink := Color("f5cc70") if kind == Kind.GOLDEN else Color("ffe6bf")
+		var center := Vector2(item_x(item), _feet_y)
+		draw_set_transform(center, 0.0, Vector2(1, 0.38))
+		draw_circle(Vector2.ZERO, radius, Color(0.13, 0.16, 0.15, 0.22 + u * 0.25), true, -1.0, true)
+		draw_arc(Vector2.ZERO, radius, -PI, PI, 32, Color(ink, 0.36 + u * 0.52), 1.0, true)
+		if kind == Kind.GOLDEN:
+			draw_arc(Vector2.ZERO, maxf(2.0, radius - 2.6), -PI, PI, 28, ink, 1.0, true)
+		draw_set_transform_matrix(Transform2D.IDENTITY)
+		if kind == Kind.BOOT:
+			for dy: float in [-1.0, 1.0]:
+				draw_line(center - Vector2(3, 2 * dy), center + Vector2(3, 2 * dy), Color("f4b593"), 1.1, true)
+	# Touch selection persists until the running dog reaches it.
+	if state == State.PLAYING and controls.mode == "touch" and absf(target_x - goldie_x) > 3.0:
+		draw_set_transform(Vector2(target_x, _feet_y + 4.0), 0, Vector2(1, 0.4))
+		draw_arc(Vector2.ZERO, 5, -PI, PI, 24, Color("c7e7d0be"), 1.1, true)
+		draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
 func _draw_front() -> void:
@@ -678,30 +635,37 @@ func _draw_front() -> void:
 
 
 func _draw_splashes() -> void:
-	for s: Dictionary in _splashes:
-		var t := float(s["age"]) / 0.5
-		var p := s["pos"] as Vector2
-		for k in 5:
-			var a := PI * (1.1 + k * 0.2)
-			var d := Vector2(cos(a), sin(a)) * (2.0 + t * 7.0) + Vector2(0, t * t * 6.0)
-			_front.draw_rect(Rect2((p + d).round(), Vector2.ONE), Color(1, 1, 1, 1.0 - t))
-		_front.draw_rect(Rect2(p + Vector2(-3 - t * 3.0, 0), Vector2(6 + t * 6.0, 1)).abs(), Color(1, 1, 1, 0.6 * (1.0 - t)))
+	for splash in _splashes:
+		var t := clampf(float(splash["age"]) / 0.5, 0, 1)
+		var center: Vector2 = splash["pos"]
+		var foam := Color(0.89, 0.96, 0.9, 0.78 * (1.0 - t))
+		_front.draw_set_transform(center, 0, Vector2(1, 0.32))
+		_front.draw_arc(Vector2.ZERO, 3.0 + 12.0 * t, -PI, PI, 32, foam, 1.0, true)
+		_front.draw_set_transform_matrix(Transform2D.IDENTITY)
+		for i in 5:
+			var velocity := Vector2((i - 2) * 8.0, -24.0 + absf(i - 2) * 3.1)
+			var at := center + velocity * t + Vector2(0, 23.0 * t * t)
+			_front.draw_circle(at, lerpf(1.2, 0.45, t), foam, true, -1.0, true)
 
 
-## 黃金狗碗(頂在金毛頭上)與碗裡越堆越高的魚。
+## Each fish in the painted bowl comes from a successful catch in this run.
 func _draw_bowl() -> void:
 	var c := bowl_center()
 	_front.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	for i in mini(_pile, _cfg.bowl_pile_max):
-		var at := c + Vector2(-7 + (i * 5) % 14, -4 - floorf(i / 3.0) * 3)
-		_front.draw_texture_rect(CampPropArt.prop(1 if i % 4 == 3 else 0), Rect2(at - Vector2(5, 5), Vector2(10, 10)), false)
-	_front.draw_texture_rect(CampPropArt.prop(3), Rect2(c - Vector2(18, 10), Vector2(36, 20)), false)
+	for i in _bowl_kinds.size():
+		var resting := c + Vector2(-6.5 + (i * 5) % 14, -6.5 - floorf(i / 3.0) * 3.2)
+		var t := smoothstep(0.0, 0.15, _arrival_age) if i == _bowl_kinds.size() - 1 else 1.0
+		var at := _arrival.lerp(resting, t) - Vector2(0, sin(t * PI) * 3.0)
+		var extent := Vector2(25, 20).lerp(Vector2(13, 10), t)
+		CampWorkshopArt.fit(_front, CampPropArt.prop(_bowl_kinds[i]), Rect2(at - extent * 0.5, extent))
+	CampWorkshopArt.fit(_front, CampPropArt.prop(3), Rect2(c - Vector2(18, 10), Vector2(36, 20)))
 	if state == State.PLAYING:
-		var width := _cfg.catch_half_width
-		var y := catch_y()
-		_front.draw_line(Vector2(goldie_x - width, y), Vector2(goldie_x + width, y), Color("eee0b8cc"), 0.7, true)
-		for side in [-1, 1]:
-			_front.draw_line(Vector2(goldie_x + width * side, y - 2), Vector2(goldie_x + width * side, y + 2), Color("eee0b8cc"), 0.7, true)
+		var y := catch_y() - 1
+		for side: float in [-1.0, 1.0]:
+			var edge := Vector2(goldie_x + side * _cfg.catch_half_width, y)
+			_front.draw_line(edge + Vector2(0, -2), edge + Vector2(0, 1), Color("f4dfbbdb"), 0.8, true)
+		var perfect := Vector2(_cfg.perfect_half_width, 0)
+		_front.draw_line(Vector2(goldie_x, y) - perfect, Vector2(goldie_x, y) + perfect, Color("ffe190"), 1.2, true)
 
 
 func _draw_items() -> void:
@@ -729,24 +693,19 @@ func _draw_items() -> void:
 				# 被碗彈飛、轉著飛出去
 				if since > 0.7:
 					continue
-				var side := -1.0 if item_x(item) > 90.0 else 1.0
+				var side := -1.0 if item_x(item) > (_x_min + _x_max) * 0.5 else 1.0
 				var q := Vector2(item_x(item) + side * since * 90.0, catch_y() - since * 60.0 + since * since * 160.0)
 				_draw_item(kind, q, since * 12.0, clampf((0.7 - since) / 0.2, 0.0, 1.0))
 			_:
 				var launch := float(item["land"]) - float(item["flight"])
 				var u := clampf((now - launch) / maxf(float(item["flight"]), 0.05), 0.0, 1.0)
-				if kind == Kind.BOOT:
-					# 靴子翻著筋斗落下(每次轉 90 度,像素保持方正)
-					_draw_item(kind, p, floorf(now * 5.0) * PI * 0.5, 1.0)
-					continue
-				# 頭朝著左右前進的方向,往上跳時頭朝上、落下時頭朝下(最多斜 50 度,看起來還是一條魚)
-				var drop := maxf(catch_y() - _launch_y(item), 1.0)
-				var dy := lerpf(-1.0, 1.0, u) * 4.0 * _cfg.arc_height / drop + 1.0
-				var dx := (item_x(item) - lerpf(_x_min, _x_max, float(item["launch_u"]))) / drop
+				var dx := item_x(item) - lerpf(_x_min, _x_max, float(item["launch_u"]))
 				var dir := -1.0 if dx < 0.0 else 1.0
-				# 只用三個角度(頭朝上 45 度、平的、頭朝下 45 度):斜線是整齊的像素階梯
-				var tilt := snappedf(clampf(atan2(dy, absf(dx)), -PI * 0.25, PI * 0.25), PI * 0.25)
-				_draw_item(kind, p, tilt * dir, 1.0, dir)
+				if kind == Kind.BOOT:
+					_draw_item(kind, p, (now - launch) * 5.3 * dir, 1.0)
+				else:
+					var dy := catch_y() - _launch_y(item) - 4.0 * _cfg.arc_height * (1.0 - 2.0 * u)
+					_draw_item(kind, p, clampf(atan2(dy, maxf(2, absf(dx))), -1.05, 1.05) * dir, 1.0, dir)
 
 
 ## 畫一條魚、一條金魚或一隻舊靴子(中心在 at,轉 angle;dir = -1 時左右翻過來,魚頭朝左)。
@@ -780,21 +739,17 @@ func _draw_popups() -> void:
 
 ## 倒數時的提示:手指左右拖,一條示範的魚落進碗裡。
 func _draw_hint() -> void:
-	var cycle := 1.6
-	var t := fmod(_anim_time, cycle) / cycle
-	var hand_x := roundf((_x_min + _x_max) * 0.5 + sin(t * TAU) * 28.0)
-	MinigameUi.draw_hand(_front, Vector2(hand_x + 2.0, _feet_y + 10.0), absf(sin(t * TAU)) < 0.3)
-	# 左右箭頭
-	var y := _feet_y + 4.0
-	for side: float in [-1.0, 1.0]:
-		var tip := Vector2((_x_min + _x_max) * 0.5 + side * 44.0, y)
-		_front.draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(-side * 5.0, -4), tip + Vector2(-side * 5.0, 4)]), Color(1, 1, 1, 0.8))
-	# 示範的魚:從海裡跳出來,落進碗裡
+	var t := fposmod(_anim_time, 1.75) / 1.75
 	var c := bowl_center()
-	var from := Vector2(c.x + 30.0, _shore_y - 10.0)
-	var p := from.lerp(c + Vector2(0, -2), t)
-	p.y -= 4.0 * 24.0 * t * (1.0 - t)
+	var from := Vector2(clampf(c.x + 30.0, _x_min, _x_max), _shore_y - 10)
+	var u := smoothstep(0.04, 0.86, t)
+	var p := from.lerp(c - Vector2(0, 3), u) - Vector2(0, 4.0 * 24.0 * u * (1.0 - u))
+	var dy := c.y - 3.0 - from.y - 96.0 * (1.0 - 2.0 * u)
 	if t < 0.92:
-		var tilt := snappedf(clampf(atan2(lerpf(-1.0, 1.0, t) * 3.0 + 1.0, 0.3), -PI * 0.25, PI * 0.25), PI * 0.25)
-		_draw_item(Kind.FISH, p, -tilt, 0.85, -1.0)
-
+		_draw_item(Kind.FISH, p, -clampf(atan2(dy, maxf(1.0, from.x - c.x)), -1.05, 1.05), 1.0 - smoothstep(0.82, 0.92, t), -1)
+	if controls.mode == "touch":
+		var start := Vector2(_x_min + 12, _feet_y + 9)
+		var end := Vector2(_x_max - 12, _feet_y + 9)
+		var track := start.lerp(end, 0.5 - 0.5 * cos(t * TAU))
+		_front.draw_line(start, end, Color("f3e7c38a"), 0.65, true)
+		MinigameUi.draw_hand(_front, track, true, 0.93, 1.45)

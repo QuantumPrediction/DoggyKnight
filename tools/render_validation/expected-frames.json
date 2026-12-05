@@ -1,0 +1,736 @@
+{
+  "frames": [
+    {
+      "file": "360x640-combat-before-down.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-diagonal-attack-recovery.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-downed.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-north-attack-recovery.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-north-hurt-recovery.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-complete.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-dawn_knight-complete.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-dawn_knight-rise.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-forest_ranger-complete.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-forest_ranger-rise.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-moon_sage-complete.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-moon_sage-rise.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-rise.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-shield_warden-complete.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-shield_warden-rise.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-sleep.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-standing.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-stir.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-storm_weaver-complete.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-combat-revive-storm_weaver-rise.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-fish-bowl.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-fish-pause.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-fish-result.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-fish-shore-4.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-fish-shore-5.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-fish-shore-6.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-00.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-02.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-04.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-06.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-08.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-10.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-12.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-14.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-16.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-18.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-20.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-22.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-24.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-26.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-28.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-30.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-motion-revive-32.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-scroll-countdown.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-scroll-ink.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-scroll-japanese.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-scroll-merlin.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-scroll-page.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-scroll-pause.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-scroll-result.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-scroll-stop.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-scroll-wrap.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-title-english-return.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-title-english-settings.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-title-japanese-return.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-title-japanese-settings.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-wake-approach.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-wake-awake.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-wake-hall.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-wake-result.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "360x640-wake-stir.png",
+      "width": 360,
+      "height": 640,
+      "simulated_notch": false
+    },
+    {
+      "file": "390x844-combat-before-down.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-diagonal-attack-recovery.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-downed.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-north-attack-recovery.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-north-hurt-recovery.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-complete.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-dawn_knight-complete.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-dawn_knight-rise.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-forest_ranger-complete.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-forest_ranger-rise.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-moon_sage-complete.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-moon_sage-rise.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-rise.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-shield_warden-complete.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-shield_warden-rise.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-sleep.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-standing.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-stir.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-storm_weaver-complete.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-combat-revive-storm_weaver-rise.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-fish-bowl.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-fish-pause.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-fish-result.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-fish-shore-4.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-fish-shore-5.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-fish-shore-6.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-00.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-02.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-04.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-06.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-08.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-10.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-12.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-14.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-16.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-18.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-20.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-22.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-24.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-26.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-28.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-30.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-motion-revive-32.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-scroll-countdown.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-scroll-ink.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-scroll-japanese.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-scroll-merlin.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-scroll-page.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-scroll-pause.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-scroll-result.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-scroll-stop.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-scroll-wrap.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-title-english-return.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-title-english-settings.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-title-japanese-return.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-title-japanese-settings.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-wake-approach.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-wake-awake.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-wake-hall.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-wake-result.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    },
+    {
+      "file": "390x844-wake-stir.png",
+      "width": 390,
+      "height": 844,
+      "simulated_notch": true
+    }
+  ]
+}

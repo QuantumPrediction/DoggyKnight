@@ -1,0 +1,340 @@
+{
+  "creator": "OpenAI image_gen",
+  "style": "Arthurian canine storybook in gouache and ink",
+  "tools_order": [
+    "table",
+    "candle",
+    "inkblot",
+    "wax_seal",
+    "point",
+    "stop",
+    "ribbon_roll",
+    "loose_vellum",
+    "red_bell",
+    "silver_bells",
+    "green_bell",
+    "hourglass"
+  ],
+  "portraits": {
+    "rows": [
+      "bulldog",
+      "lancelot",
+      "tristan"
+    ],
+    "columns": [
+      "sleep",
+      "stir",
+      "awake"
+    ],
+    "footline_px": 216
+  },
+  "files": {
+    "tools": {
+      "size": [
+        896,
+        672
+      ],
+      "bytes": 179484,
+      "sha256": "7f56a64924ff1e3be088f5078f0c5748162a2f9bf095b0167192108c9618f35c",
+      "grid": [
+        4,
+        3
+      ],
+      "source_bounds": [
+        [
+          9,
+          105,
+          479,
+          281
+        ],
+        [
+          515,
+          12,
+          754,
+          324
+        ],
+        [
+          790,
+          28,
+          1135,
+          282
+        ],
+        [
+          1223,
+          12,
+          1474,
+          337
+        ],
+        [
+          21,
+          353,
+          298,
+          654
+        ],
+        [
+          423,
+          350,
+          683,
+          653
+        ],
+        [
+          752,
+          426,
+          1123,
+          609
+        ],
+        [
+          1144,
+          389,
+          1526,
+          618
+        ],
+        [
+          78,
+          668,
+          299,
+          1007
+        ],
+        [
+          401,
+          679,
+          732,
+          994
+        ],
+        [
+          809,
+          668,
+          1095,
+          1004
+        ],
+        [
+          1227,
+          669,
+          1452,
+          999
+        ]
+      ],
+      "atlas_regions": [
+        [
+          6,
+          71,
+          211,
+          81
+        ],
+        [
+          254,
+          6,
+          163,
+          211
+        ],
+        [
+          454,
+          34,
+          211,
+          156
+        ],
+        [
+          702,
+          6,
+          164,
+          211
+        ],
+        [
+          14,
+          230,
+          195,
+          211
+        ],
+        [
+          245,
+          230,
+          182,
+          211
+        ],
+        [
+          454,
+          283,
+          211,
+          106
+        ],
+        [
+          678,
+          272,
+          211,
+          128
+        ],
+        [
+          42,
+          454,
+          139,
+          211
+        ],
+        [
+          230,
+          459,
+          211,
+          201
+        ],
+        [
+          470,
+          454,
+          180,
+          211
+        ],
+        [
+          711,
+          454,
+          145,
+          211
+        ]
+      ]
+    },
+    "knights": {
+      "size": [
+        672,
+        672
+      ],
+      "bytes": 180784,
+      "sha256": "83d985d7137f77d7abc9dca1aa52b6d82dba6f60dabfc44a87da167c004e1560",
+      "grid": [
+        3,
+        3
+      ],
+      "source_bounds": [
+        [
+          9,
+          98,
+          403,
+          366
+        ],
+        [
+          433,
+          49,
+          822,
+          374
+        ],
+        [
+          851,
+          10,
+          1244,
+          374
+        ],
+        [
+          15,
+          492,
+          410,
+          805
+        ],
+        [
+          435,
+          449,
+          822,
+          812
+        ],
+        [
+          857,
+          424,
+          1239,
+          812
+        ],
+        [
+          7,
+          915,
+          415,
+          1227
+        ],
+        [
+          432,
+          866,
+          814,
+          1237
+        ],
+        [
+          850,
+          838,
+          1244,
+          1239
+        ]
+      ]
+    },
+    "coast": {
+      "size": [
+        476,
+        960
+      ],
+      "bytes": 185906,
+      "sha256": "c70f0142e31f8ab3f1de6961a026ddb4c5ee69d7a1b2a455366e2c95bcd0f1ba"
+    },
+    "winter": {
+      "size": [
+        476,
+        960
+      ],
+      "bytes": 160420,
+      "sha256": "2bebf7793d096592bf69fae473602629ffe1f1cb88bb6636578431cbb4eb7154"
+    },
+    "autumn": {
+      "size": [
+        476,
+        960
+      ],
+      "bytes": 200548,
+      "sha256": "8bd44b7579e54f55d72bf0d860c82d6bcd4bf773c79dd0ee5900e872a15cfa91"
+    },
+    "scriptorium": {
+      "size": [
+        477,
+        960
+      ],
+      "bytes": 119880,
+      "sha256": "accf33a9ffbf9046d7cda89666ffa1832eea985eec328d09fec3360c05513eae"
+    },
+    "hall": {
+      "size": [
+        477,
+        960
+      ],
+      "bytes": 93524,
+      "sha256": "6a2013f09cac9f7b6c0628f4a3452ccd942cb0ff13efc2feea1e01d214d13a44"
+    },
+    "vellum": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 10826,
+      "sha256": "70043455a51797fe7d400bade60ab7c7c73edd5cf6abec4f1b603057bcc5e605"
+    },
+    "cloth": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 11110,
+      "sha256": "2c60096933d7caa5693d9006c9414233194da6faf90975ffbfa7013173f9e33d"
+    },
+    "medal": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 20146,
+      "sha256": "cb82fb603aba24d009484068d2da4c65da6b2b33dac19bac6c22d81c0ae27dff"
+    },
+    "pause_page": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 8456,
+      "sha256": "9e85e3ff51657dee730e1978e56e41b859f5473f388ea8aa475645f514df2c8a"
+    }
+  },
+  "source_prompts": {
+    "shores": "Original production game scenery atlas for The Golden Knight, an intimate classic canine Arthurian gouache storybook. ONE image 1536x1024 landscape divided into THREE borderless equally wide vertical portrait paintings edge to edge. Each panel fills its exact third, no separation bars, letters, objects over seams, characters, nets, fish or UI. All share camera and layout with a horizon near the upper quarter, a broad bank of lateral water in the middle, gently curving shore at about 45% height, clear quiet playable foreground beneath. Left 512-column: Cornwall summer tidal cove, turquoise sea and shell-strewn warm sand, two far sailboats, sea thrift, sunlight. Middle: winter slate-blue alpine fishing inlet, ice shelf and silver spruce, warm distant smoke, quiet snowy bank. Right: autumn Avalon river, copper willows, drifting leaves, dark jade water and ochre gravel, misty stone bridge in distance. Painted gesso and fine ink, atmospheric perspective, hand-painted organic contours, foreground edge botanicals, large uncluttered centre, beautiful independent illustrated book plates, rich midtone separation for tiny fish. No digital gradients or typography.",
+    "rooms": "Original Golden Knight production background sheet, square 1024x1024, exactly TWO separate equal vertical portrait paintings, columns 512 by 1024 each with no border and no extension between columns. Antique Arthurian canine-knights illustrated storybook, gouache, earth pigments, walnut ink contours and light aged paper grain; polished painterly mobile RPG. LEFT: Merlin's royal scriptorium as seen from a small golden retriever's eye level, quiet dark olive writing desk and wood floor at center, candle and extinguished wick in a brass holder to left edge, walnut cupboards to far sides, dawn through a stone lancet. Vertical golden parchment gameplay will overlay the centre; do not paint a scroll or any character. RIGHT: tranquil oak-beamed moonlit round-table hall for sleepy knights, indigo banners, quiet window with crescent, embers on the far right, clean middle and floor with generous negative space; do NOT paint a table or characters, these are live sprites. Both fill complete panel including top and bottom. Mood inviting and storybook-specific. No UI, no labels, no letters, no frames.",
+    "knights": "One original finished native game character animation atlas for The Golden Knight, true transparent background. Square page, exactly 3 columns by 3 rows of nine self-contained bust sprites of friendly canine knights seated behind a table. Each row shows a different character; columns show the very SAME character with identical outfit & camera & scale in three hand-painted consecutive poses: left deeply asleep resting cheeks on folded forepaws, middle eyelids half open and lifting chin off forepaws, right alert and smiling with ears perked, shoulders and one paw rising. ROW ONE stout tan-and-white English bulldog, blue-enamel quilted armor, rounded pauldrons and teal scarf. ROW TWO gentle white-and-chestnut long-eared spaniel Lancelot in silver plate, burgundy tabard and small wine-red plume. ROW THREE rangy honey-brown hound Tristan in forest-green brigandine and a little green feather. Face in three quarter front view, all looking just to viewer right. Show upper body and BOTH front paws, same baseline and centered in each cell with wide transparent margins. Large readable noses/ears. Original Arthurian children's book gouache and ink, natural fur and brushed metal, ochre rim light, beautiful subtle expression. Never include table, chairs, glow, shared ground, frames or lettering. Nine isolated sprites, not a mockup.",
+    "tools": "A professional transparent production atlas for the canine Arthurian storybook game The Golden Knight, 1536x1024 landscape; 4 columns by 3 rows = 12 isolated objects, each fully within its equal cell with clear transparent margins, dark walnut ink edges and rich original gouache, front or slightly three-quarter. No letters or numerals. Row 1 left to right: long horizontal medieval oak refectory table with carved scalloped apron and two short legs (viewed from front, width 3x height), a solitary ivory candle in a bronze holder with small gold flame, an elliptical spreading navy-black ink blot with sharp lobes and a couple of close specks, a deep-red wax seal with a raised golden paw mark and folded ribbon tails. Row 2: a golden retriever paw in a little leather cuff with one claw pointing down (instruction cursor), open underside of dog paw like stop signal with visible paw pads (distinct upright flat silhouette), horizontal ivory parchment scroll fully rolled shut tied with a crimson ribbon, unfurling short strip of broad warm parchment curved like a loose S with both ends visible. Row 3: small bronze handbell with a red enamel roundel and tall handle, a differently shaped silver double bell with a blue diamond-shaped badge, a squat bell of patinated green bronze with a gold triangular cap, a brass minute hourglass with amber sand. Strong silhouettes for small sizes; no icons enclosed in boxes no printed labels, no shadows outside each sprite, conventional equal spacing, genuine transparent background.",
+    "manuscript": "One high-quality production texture atlas for The Golden Knight. Square 1024x1024, 2 columns by 2 rows, each cell fills a full square with NO inter-panel borders. Top left: straight-on pale buff medieval vellum with delicate natural fibers, tiny gold/olive leaf ornaments on extreme side edges and broad unmarked central 80%, vertically seamless open top and bottom for scrolling linear texture. Top right: deep dark peacock-green bookcloth with very subtle embossed leaf weave and faded gold stitched border ONLY along lower edge, mostly even for laying readable interface text on top. Bottom left: narrow horizontal arched gold-foil edge highlights on cloudy indigo leather forming a blank circular embossed timing medal with centre calm (disc centered, no glyph whatsoever). Bottom right: soft warm parchment with subtle faded pen florets in far corners, empty centre for a pause note. Flat overhead surfaces, fine natural ink and gouache texture, English Arthurian illustrated folio. No words, no letters, no interface, no text, no watermark."
+  }
+}

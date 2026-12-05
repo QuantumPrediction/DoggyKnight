@@ -1,6 +1,7 @@
 extends Control
 ## A crop of the actual room entrance keeps the notebook linked to its place.
 var caption: Label
+var heading: Label
 var _painting: TextureRect
 
 func _init(title: String, caption_id: String) -> void:
@@ -26,7 +27,7 @@ func _init(title: String, caption_id: String) -> void:
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(shade)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var heading := UiKit.label(title, &"LabelHeading", HORIZONTAL_ALIGNMENT_LEFT)
+	heading = UiKit.label(title, &"LabelHeading", HORIZONTAL_ALIGNMENT_LEFT)
 	heading.add_theme_color_override(&"font_color", Color("fff3d6"))
 	heading.add_theme_font_size_override(&"font_size", 15)
 	add_child(heading)

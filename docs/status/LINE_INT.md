@@ -1,3 +1,10 @@
+# 營地遊藝與戰鬥復起 · v33 試玩版
+
+2026-12-05（香港）。分支 `codex/camp-games-workshop` 已合入 Sprint 6 三語基線 `c83fcbe93`，完成 66 項本輪升級。逐幀驗證的程式版本為 `cb147095d`，兩尺寸共 244 張原生 OpenGL 比較畫面，完整回歸 1,242 項通過。保留正式手機驗收與 Antigravity 整合簽核。
+
+[66 項改動、ASGA 裁決及實圖](../validation/camp-workshop-v33/README.md) · [試玩入口](https://doggy-knight-playtest.quantumprediction.chatgpt.site/camp/#pastimes) · [渲染任務](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/47474495227)
+
+<!-- previous-checkpoint -->
 # Integration checkpoint — Dual-AI Global Trilingual Release Candidate (Sprints 1–6 + PR #55/#56/#57/#58)
 
 2026-12-04 (Hong Kong). Branch `antigravity/dual-ai-commercial-foundation` ([Draft #54](https://github.com/QuantumPrediction/DoggyKnight/pull/54)) unifies `codex/mobile-phase2` (#53), Antigravity Sprints 1–6, and ChatGPT PRs #55 (`art/order-01-store-ui`), #56 (`codex/portrait-playfeel`, v30), #57 (`codex/storybook-fieldcraft`, v31), and #58 (`codex/illuminated-bestiary`, v32). [Protocol](../collab/DUAL_AI_PROTOCOL.md) · [ASGA Playbook](../collab/ASGA_PLAYBOOK.md) · [ART_ORDER_01_STORE_AND_UI](../collab/ART_ORDER_01_STORE_AND_UI.md) · [I18N_ORDER_01_EN_JA (Completed)](../collab/I18N_ORDER_01_EN_JA.md) · [Launch Runbook](../../export/LAUNCH_RUNBOOK.md) · [OpenGL Audit](../validation/dual-ai-foundation/README.md).

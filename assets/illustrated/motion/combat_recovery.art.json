@@ -1,0 +1,200 @@
+{
+  "creator": "OpenAI image_gen",
+  "purpose": "Three outfit-matched in-between drawings for a combat revival; both endpoints reuse the same production silhouette and gear pipeline as the actor.",
+  "layout": {
+    "columns": [
+      "head_and_elbow",
+      "one_knee",
+      "standing_crouch"
+    ],
+    "cell": [
+      256,
+      192
+    ],
+    "hip_x": 120,
+    "sole_y": 176
+  },
+  "frames": {
+    "golden_knight": {
+      "size": [
+        768,
+        192
+      ],
+      "bytes": 30974,
+      "sha256": "fbbd3fc083e98e16595ff192b34820e932990bc9718b518645cb8e0a61004d4f",
+      "registered_regions": [
+        [
+          49,
+          81,
+          144,
+          97
+        ],
+        [
+          56,
+          54,
+          131,
+          124
+        ],
+        [
+          57,
+          30,
+          129,
+          148
+        ]
+      ],
+      "reference_first": "motion/reactions",
+      "reference_last": "motion/knight#0"
+    },
+    "moon_sage": {
+      "size": [
+        768,
+        192
+      ],
+      "bytes": 31544,
+      "sha256": "14f9ee8cbf62b61ae06e0cfab4bc0c07b27d2721f57733abe462a5aed0a10331",
+      "registered_regions": [
+        [
+          44,
+          81,
+          158,
+          97
+        ],
+        [
+          50,
+          52,
+          152,
+          126
+        ],
+        [
+          61,
+          30,
+          136,
+          148
+        ]
+      ],
+      "reference_first": "motion/reactions",
+      "reference_last": "motion/mage#0"
+    },
+    "forest_ranger": {
+      "size": [
+        768,
+        192
+      ],
+      "bytes": 30652,
+      "sha256": "686d16a7d5e542cda8c09d73afe30557cc46dde1280e9dd62b713cb1c5056834",
+      "registered_regions": [
+        [
+          51,
+          83,
+          139,
+          95
+        ],
+        [
+          56,
+          57,
+          129,
+          121
+        ],
+        [
+          66,
+          30,
+          109,
+          148
+        ]
+      ],
+      "reference_first": "motion/reactions",
+      "reference_last": "motion/archer#0"
+    },
+    "shield_warden": {
+      "size": [
+        768,
+        192
+      ],
+      "bytes": 32004,
+      "sha256": "b719595099ac0b095aeba2a3051bdf198bd37eb19f1c4746db0334cb4521b72e",
+      "registered_regions": [
+        [
+          45,
+          90,
+          150,
+          89
+        ],
+        [
+          51,
+          51,
+          138,
+          128
+        ],
+        [
+          55,
+          28,
+          132,
+          151
+        ]
+      ],
+      "reference_first": "characters/shield_warden_motion#11",
+      "reference_last": "characters/shield_warden_motion#0"
+    },
+    "storm_weaver": {
+      "size": [
+        768,
+        192
+      ],
+      "bytes": 33686,
+      "sha256": "64a39ddc006d8e75ad63b3981f09f86902dde3f50ed6dd977b7a568ee3851e24",
+      "registered_regions": [
+        [
+          40,
+          83,
+          161,
+          96
+        ],
+        [
+          60,
+          51,
+          134,
+          128
+        ],
+        [
+          70,
+          28,
+          125,
+          151
+        ]
+      ],
+      "reference_first": "characters/storm_weaver_motion#11",
+      "reference_last": "characters/storm_weaver_motion#0"
+    },
+    "dawn_knight": {
+      "size": [
+        768,
+        192
+      ],
+      "bytes": 33484,
+      "sha256": "fb86b5f48550821ea9f55cd96a51b5ed9b187ac88488e16782f29c75f9de3a7c",
+      "registered_regions": [
+        [
+          37,
+          77,
+          159,
+          102
+        ],
+        [
+          50,
+          36,
+          134,
+          143
+        ],
+        [
+          57,
+          17,
+          122,
+          162
+        ]
+      ],
+      "reference_first": "characters/dawn_knight_motion#11",
+      "reference_last": "characters/dawn_knight_motion#0"
+    }
+  },
+  "source_direction": "Use each hero’s actual downed and standing sprites as paired references. Show the fully equipped hero facing right and rising onto both boots; maintain the original weapon, coat, palette and fur. Draw three isolated in-between poses in gouache and warm ink on transparency."
+}
