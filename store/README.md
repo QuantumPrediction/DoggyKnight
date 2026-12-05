@@ -14,8 +14,8 @@
 | `app_privacy_answers.md` | Apple「App 隱私」標籤建議答案（含 StoreKit 2 / ATT 商用 1.0 清單） |
 | `content_rating_answers.md` | Google Play(IARC)與 Apple 年齡分級建議答案（含鍛造寶箱機率揭露） |
 | `screenshots/capture.gd` | 自動截圖腳本,輸出商店要求的原始遊戲畫面 |
-| `screenshots/generate_store_pack.py` | 商用三語（`zh_TW`/`en`/`ja`）`1080×1920` RGB 商店宣傳卡自動產生器（自動載入 `ART_ORDER_02` 繪本框，零缺字檢查） |
-| `screenshots/generated/{zh_TW,en,ja}/` | 已產出之 15 張可直接上傳 App Store / Google Play 的 `1080×1920` 宣傳截圖卡（含 `.gdignore`，不進手機 PCK） |
+| `screenshots/generate_store_pack.py` | 商用三語（`zh_TW`/`en`/`ja`）`1080×1920` 宣傳卡與 `1024×500` Google Play 橫幅自動產生器（自動載入 `ART_ORDER_02` 主圖與繪本框，零缺字檢查） |
+| `screenshots/generated/{zh_TW,en,ja}/` | 已產出之 **18 張**可直接上傳 App Store / Google Play 的宣傳圖（每語系 5 張 `1080×1920` 宣傳卡＋1 張 `1024×500` 拔劍橫幅，含 `.gdignore`，不進手機 PCK） |
 
 送審前請在專案根目錄執行 `python3 export/release_audit.py` 一鍵檢核體積（< 80 MB）、排除清單、多語系佔位符與商店檔案完整性；重新產出三語 `1080×1920` 宣傳卡請執行 `/usr/bin/python3 store/screenshots/generate_store_pack.py`。
 原型答案只在關閉金流／廣告時成立；商用 1.0 啟用真實金流或激勵廣告前，請依各檔底部的「商用 v1.0 上架更新清單」逐項填寫。

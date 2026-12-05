@@ -351,8 +351,85 @@ def render_card(locale: str, card: Dict[str, str], out_dir: Path, custom_frame: 
     return out_path
 
 
+FEATURE_GRAPHIC_SRC = ROOT / "assets/app_icon/feature_graphic_1024x500.png"
+FEATURE_COPY: Dict[str, Dict[str, str]] = {
+    "zh_TW": {
+        "title_lines": ["黃金騎士"],
+        "sub": "單手繪本動作 RPG",
+        "pill": "六章 36 關 · 六大犬英雄",
+    },
+    "en": {
+        "title_lines": ["THE GOLDEN", "KNIGHT"],
+        "sub": "One-Hand Storybook ARPG",
+        "pill": "6 Chapters · 6 Dog Heroes",
+    },
+    "ja": {
+        "title_lines": ["ゴールデン", "ナイト"],
+        "sub": "片手絵本アクションRPG",
+        "pill": "全6章36ステージ・6人の犬騎士",
+    },
+}
+
+
+def render_feature_graphic(locale: str, out_dir: Path) -> Path | None:
+    if not FEATURE_GRAPHIC_SRC.exists():
+        return None
+    spec = FEATURE_COPY[locale]
+    base = Image.open(FEATURE_GRAPHIC_SRC).convert("RGBA")
+    if base.size != (1024, 500):
+        base = base.resize((1024, 500), Image.Resampling.LANCZOS)
+    draw = ImageDraw.Draw(base)
+
+    # Right 35% safe sky/meadow zone verified by ART_ORDER_02: center_x=834, width<=310
+    center_x = 834
+    max_w = 304
+    title_font_path, title_idx = resolve_font(locale, serif=True, bold=True)
+    sub_font_path, sub_idx = resolve_font(locale, serif=False, bold=True)
+
+    y = 64 if len(spec["title_lines"]) == 2 else 82
+    ink = (23, 41, 43)       # #17292B verified >= 5.12:1 contrast against bright sky
+    halo = (250, 243, 224)   # warm parchment sunlight rim
+    for line in spec["title_lines"]:
+        t_font = load_fitted_font(title_font_path, title_idx, line, max_px=max_w, start_size=64 if len(spec["title_lines"]) == 1 else 52, min_size=30)
+        tb = draw.textbbox((0, 0), line, font=t_font, stroke_width=4)
+        tw = tb[2] - tb[0]
+        draw.text((center_x - tw // 2, y - tb[1]), line, font=t_font, fill=ink, stroke_width=4, stroke_fill=halo)
+        y += (tb[3] - tb[1]) + 12
+
+    # Subtle antique gold divider line
+    y += 4
+    draw.rounded_rectangle((center_x - 86, y, center_x + 86, y + 4), radius=2, fill=(178, 132, 48, 255))
+    y += 16
+
+    sub_font = load_fitted_font(sub_font_path, sub_idx, spec["sub"], max_px=max_w, start_size=26, min_size=16)
+    sb = draw.textbbox((0, 0), spec["sub"], font=sub_font, stroke_width=3)
+    draw.text((center_x - (sb[2] - sb[0]) // 2, y - sb[1]), spec["sub"], font=sub_font, fill=ink, stroke_width=3, stroke_fill=halo)
+    y += (sb[3] - sb[1]) + 18
+
+    # Compact dark-emerald + gold badge pill at base of sky zone
+    pill_font = load_fitted_font(sub_font_path, sub_idx, spec["pill"], max_px=max_w - 28, start_size=19, min_size=13)
+    pb = draw.textbbox((0, 0), spec["pill"], font=pill_font)
+    pw = (pb[2] - pb[0]) + 32
+    ph = (pb[3] - pb[1]) + 16
+    draw.rounded_rectangle(
+        (center_x - pw // 2, y, center_x + pw // 2, y + ph),
+        radius=ph // 2,
+        fill=(21, 45, 47, 232),
+        outline=(232, 190, 102, 255),
+        width=2,
+    )
+    draw.text((center_x - (pb[2] - pb[0]) // 2, y + 7 - pb[1]), spec["pill"], font=pill_font, fill=(255, 240, 198))
+
+    out_rgb = Image.new("RGB", (1024, 500), (23, 41, 43))
+    out_rgb.paste(base, (0, 0), base)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / "feature_graphic_1024x500.png"
+    out_rgb.save(out_path, format="PNG", optimize=True)
+    return out_path
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate 1080x1920 trilingual storefront promo cards.")
+    parser = argparse.ArgumentParser(description="Generate 1080x1920 trilingual storefront promo cards & 1024x500 feature graphics.")
     parser.add_argument("--out", type=Path, default=OUT_ROOT, help="Output root directory")
     args = parser.parse_args()
 
@@ -369,6 +446,7 @@ def main() -> int:
         gdignore.write_text("# Generated store-listing promo PNGs excluded from Godot imports.\n", encoding="utf-8")
 
     generated: List[Path] = []
+    feature_count = 0
     for locale, cards in CARDS.items():
         loc_dir = args.out / locale
         for card in cards:
@@ -377,7 +455,13 @@ def main() -> int:
                 assert check.size == (CANVAS_W, CANVAS_H), f"Wrong size {check.size} for {out_path}"
                 assert check.mode == "RGB", f"Must be opaque RGB, got {check.mode} for {out_path}"
             generated.append(out_path)
-    print(f"GENERATED {len(generated)} store-ready 1080x1920 RGB promo cards under {args.out}")
+        fg = render_feature_graphic(locale, loc_dir)
+        if fg is not None:
+            with Image.open(fg) as check:
+                assert check.size == (1024, 500), f"Wrong feature size {check.size} for {fg}"
+                assert check.mode == "RGB", f"Feature must be opaque RGB, got {check.mode} for {fg}"
+            feature_count += 1
+    print(f"GENERATED {len(generated)} portrait 1080x1920 cards + {feature_count} localized 1024x500 feature graphics under {args.out}")
     return 0
 
 
