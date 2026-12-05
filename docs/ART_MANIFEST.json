@@ -471,6 +471,48 @@
       "height": 500,
       "bytes": 1015638,
       "sha256": "61db2bb3c37a3315d1cbb7096c51e18180d34fa502e0d2fc81ee030a3acc251d"
+    },
+    {
+      "file": "assets/illustrated/skins/royal_coronation.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 56388,
+      "sha256": "28ca738899364d981e7b0b46a3114375593b72fb8a91611ea2ee2e859f1ca917"
+    },
+    {
+      "file": "assets/illustrated/skins/sakura_samurai.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 54876,
+      "sha256": "5d24787fbab389589ce76d8a7959194a3e06789cdbe138bc2eb54df0ad2c088e"
+    },
+    {
+      "file": "assets/illustrated/skins/starlight_astral.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 47138,
+      "sha256": "a22bdacb88d338c1c6758f2a7125f886677e9da2670ef6cbe760f3684df72abf"
+    },
+    {
+      "file": "assets/illustrated/shop/knights_pass_banner.webp",
+      "width": 512,
+      "height": 192,
+      "bytes": 42008,
+      "sha256": "9ec991a6200e0f6759bbbe168551702d48eb1f9680c5a6e8afc92dd13392d598"
+    },
+    {
+      "file": "assets/illustrated/vfx/round_table_ult_cutin.webp",
+      "width": 720,
+      "height": 320,
+      "bytes": 91150,
+      "sha256": "5d23e6703feda7cc332e9e3a7194a22d6a2089f644d16ddafb857893129fe029"
+    },
+    {
+      "file": "assets/illustrated/store/promo_frame_portrait.webp",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 202048,
+      "sha256": "081f181159e46e48bb9c56503b5c49e623a4afb516cb2f0151f896856eed47f9"
     }
   ]
 }
