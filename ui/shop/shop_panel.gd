@@ -10,6 +10,7 @@ var selected_id := ""
 var confirming := false
 var _busy := false
 var _last_forge_reveal: Dictionary = {}
+var _show_forge_odds := false
 var _panel: VBoxContainer
 var _heading: Control
 var _body: VBoxContainer
@@ -372,6 +373,7 @@ func select_group(id: String) -> void:
 		return
 	if id != "currency":
 		_last_forge_reveal = {}
+		_show_forge_odds = false
 	group = id
 	selected_id = ""
 	confirming = false
@@ -450,8 +452,22 @@ func _forge_exchange_section() -> void:
 		var supply_icon := _sheet_cell(GEMS_SHEET_PATH, 0, 2, 2)
 		var supply_card := _card_button(_body, "DailyGemSupply", tr("UI_AD_DAILY_SUPPLY"), tr(detail_key) % [left, cap], pill_text, tr("UI_SHOP_TAG_RECOMMENDED") if left > 0 else "", supply_icon if supply_icon != null else StoryArt.ui_icon("icon_exp"), left > 0, left <= 0, _claim_daily_supply)
 		supply_card.disabled = left <= 0
-	var heading := _note(_body, tr("UI_FORGE_SECTION"), 9)
+	var heading_row := HBoxContainer.new()
+	heading_row.add_theme_constant_override(&"separation", 4)
+	_body.add_child(heading_row)
+	var heading := _note(heading_row, tr("UI_FORGE_SECTION"), 9)
+	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	heading.add_theme_color_override(&"font_color", Color("ffe09e"))
+	var odds_btn := UiKit.button(tr("UI_FORGE_ODDS_BTN"), &"" if _show_forge_odds else &"ButtonAlt", Vector2(0, 18))
+	odds_btn.name = "ForgeOddsButton"
+	odds_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	odds_btn.add_theme_font_size_override(&"font_size", 6)
+	odds_btn.pressed.connect(_toggle_forge_odds)
+	heading_row.add_child(odds_btn)
+
+	if _show_forge_odds:
+		_build_forge_odds_card()
+
 	var pity := _note(_body, tr("UI_FORGE_PITY_HINT") % ForgeExchange.pulls_to_pity(GameState.equipment), 7)
 	pity.add_theme_color_override(&"font_color", Color("b8d9c8"))
 	var snap := {"profile": GameState.profile, "equipment": GameState.equipment}
@@ -462,6 +478,35 @@ func _forge_exchange_section() -> void:
 		var affordable := ForgeExchange.can_afford(snap, entry.id)
 		var card := _card_button(_body, "Forge_" + entry.id, tr(entry.title), tr(entry.detail), price_text, tag, _product_icon(entry), entry.id == "forge_chest_10", false, _redeem_forge.bind(entry.id))
 		card.modulate = Color.WHITE if affordable else Color(0.82, 0.86, 0.86, 0.92)
+
+
+func _toggle_forge_odds() -> void:
+	if _busy:
+		return
+	_show_forge_odds = not _show_forge_odds
+	UiKit.tap_sound()
+	render()
+
+
+func _build_forge_odds_card() -> void:
+	var box := PanelContainer.new()
+	box.name = "ForgeOddsCard"
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color("132d31")
+	st.border_color = Color("d8ae62")
+	st.set_border_width_all(1)
+	st.set_corner_radius_all(4)
+	st.set_content_margin_all(4)
+	box.add_theme_stylebox_override(&"panel", st)
+	_body.add_child(box)
+
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 2)
+	box.add_child(col)
+	var title_lbl := _note(col, tr("UI_FORGE_ODDS_TITLE"), 8)
+	title_lbl.add_theme_color_override(&"font_color", Color("ffe7a2"))
+	var body_lbl := _note(col, tr("UI_FORGE_ODDS_BODY") % ForgeExchange.pulls_to_pity(GameState.equipment), 7)
+	body_lbl.add_theme_color_override(&"font_color", Color("cde3d7"))
 
 
 func _build_forge_reveal_card(reveal: Dictionary) -> void:

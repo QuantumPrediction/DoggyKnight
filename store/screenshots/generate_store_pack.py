@@ -201,7 +201,7 @@ def load_fitted_font(
     return ImageFont.truetype(str(font_path), size=min_size, index=face_index)
 
 
-def draw_storybook_background() -> Image.Image:
+def draw_storybook_background(draw_border: bool = True) -> Image.Image:
     """Rich dark-emerald & antique-gold medieval storybook portrait backdrop (1080x1920)."""
     base = Image.new("RGB", (CANVAS_W, CANVAS_H), (13, 35, 37))
     draw = ImageDraw.Draw(base)
@@ -220,15 +220,14 @@ def draw_storybook_background() -> Image.Image:
     hd.ellipse((120, 1520, CANVAS_W - 120, 2100), fill=(214, 168, 86, 28))
     halo = halo.filter(ImageFilter.GaussianBlur(radius=90))
     base = Image.alpha_composite(base.convert("RGBA"), halo).convert("RGB")
-    draw = ImageDraw.Draw(base)
-
-    # Outer double gilded storybook border
-    draw.rounded_rectangle((22, 22, CANVAS_W - 22, CANVAS_H - 22), radius=34, outline=(228, 186, 102), width=5)
-    draw.rounded_rectangle((36, 36, CANVAS_W - 36, CANVAS_H - 36), radius=26, outline=(136, 118, 76), width=2)
-
-    # Corner gold rivets
-    for cx, cy in [(56, 56), (CANVAS_W - 56, 56), (56, CANVAS_H - 56), (CANVAS_W - 56, CANVAS_H - 56)]:
-        draw.ellipse((cx - 10, cy - 10, cx + 10, cy + 10), fill=(240, 200, 112), outline=(88, 64, 28), width=2)
+    if draw_border:
+        draw = ImageDraw.Draw(base)
+        # Outer double gilded storybook border (fallback when custom art frame is absent)
+        draw.rounded_rectangle((22, 22, CANVAS_W - 22, CANVAS_H - 22), radius=34, outline=(228, 186, 102), width=5)
+        draw.rounded_rectangle((36, 36, CANVAS_W - 36, CANVAS_H - 36), radius=26, outline=(136, 118, 76), width=2)
+        # Corner gold rivets
+        for cx, cy in [(56, 56), (CANVAS_W - 56, 56), (56, CANVAS_H - 56), (CANVAS_W - 56, CANVAS_H - 56)]:
+            draw.ellipse((cx - 10, cy - 10, cx + 10, cy + 10), fill=(240, 200, 112), outline=(88, 64, 28), width=2)
     return base
 
 
@@ -257,7 +256,7 @@ def render_card(locale: str, card: Dict[str, str], out_dir: Path, custom_frame: 
     if not src_path.exists():
         raise FileNotFoundError(f"Missing screenshot source: {card['src']} / {card['fallback']}")
 
-    canvas = draw_storybook_background().convert("RGBA")
+    canvas = draw_storybook_background(draw_border=(custom_frame is None)).convert("RGBA")
     draw = ImageDraw.Draw(canvas)
 
     # Top header zone (y = 66 .. 390)

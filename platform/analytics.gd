@@ -10,7 +10,9 @@ extends Node
 
 const ENABLED: bool = false
 const QUEUE_PATH := "user://telemetry_queue.jsonl"
+const CONSENT_PATH := "user://privacy.cfg"
 const MAX_BUFFERED_EVENTS: int = 256
+static var active_instance: PlatformAnalytics = null
 
 const FUNNEL_EVENTS: Array[StringName] = [
 	&"session_start",
@@ -31,14 +33,41 @@ const FUNNEL_EVENTS: Array[StringName] = [
 	&"retention_claim",
 ]
 
+var consent_path: String = CONSENT_PATH
 var _consent: bool = false
 var _provider: Object = null
 var _buffer: Array[Dictionary] = []
 var _session_id: String = ""
 
 
+static func load_saved_consent(path: String = CONSENT_PATH) -> bool:
+	var cfg := ConfigFile.new()
+	if cfg.load(path) != OK:
+		return false
+	return bool(cfg.get_value("privacy", "analytics_consent", false))
+
+
+static func apply_consent(granted: bool, path: String = CONSENT_PATH) -> void:
+	if active_instance != null and is_instance_valid(active_instance) and active_instance.consent_path == path:
+		active_instance.set_consent(granted)
+		return
+	var cfg := ConfigFile.new()
+	cfg.load(path)
+	cfg.set_value("privacy", "analytics_consent", granted)
+	cfg.save(path)
+	if not granted and FileAccess.file_exists(QUEUE_PATH):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(QUEUE_PATH))
+
+
 func _ready() -> void:
 	_session_id = "s_%d" % int(Time.get_unix_time_from_system())
+	_consent = load_saved_consent(consent_path)
+	active_instance = self
+
+
+func _exit_tree() -> void:
+	if active_instance == self:
+		active_instance = null
 
 
 func is_available() -> bool:
@@ -58,6 +87,10 @@ func register_provider(provider: Object) -> void:
 ## 玩家是否同意分析(接真實服務時,未同意前不得送出任何事件;撤回同意時清空暫存)。
 func set_consent(granted: bool) -> void:
 	_consent = granted
+	var cfg := ConfigFile.new()
+	cfg.load(consent_path)
+	cfg.set_value("privacy", "analytics_consent", granted)
+	cfg.save(consent_path)
 	if not _consent:
 		_buffer.clear()
 		if FileAccess.file_exists(QUEUE_PATH):
@@ -76,7 +109,7 @@ func log_event(event_name: StringName, params: Dictionary = {}) -> void:
 		"ts_utc": int(Time.get_unix_time_from_system()),
 		"session": _session_id,
 		"locale": LocaleService.current_locale(),
-		"version": str(ProjectSettings.get_setting("application/config/version", "0.9.6")),
+		"version": str(ProjectSettings.get_setting("application/config/version", "1.0.0")),
 		"params": sanitized,
 	}
 	if _consent:

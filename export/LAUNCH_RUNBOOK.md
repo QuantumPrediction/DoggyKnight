@@ -1,9 +1,11 @@
 # The Golden Knight (`DoggyKnight`) — Commercial v1.0 Go-Live Runbook
 
-> **Scope**: Exact operator checklist to take the verified Unified Release Candidate (`antigravity/dual-ai-commercial-foundation` / Draft PR #54) from **fail-closed staging** to **Google Play (Android AAB) + App Store (iOS Xcode)** soft launch.  
+> **Scope**: Exact operator checklist to take the verified Unified Release Candidate (`v1.0.0-rc1`, `antigravity/dual-ai-commercial-foundation` / Draft PR #54) from **fail-closed staging** to **Google Play (Android AAB) + App Store (iOS Xcode)** global launch.  
 > **Current Code Guardrails (DO NOT flip until Step 3 below)**:
 > - `platform/native_store_bridge.gd`: `LIVE_BILLING_ENABLED = false`
 > - `platform/ads.gd`: `PlatformAds.ENABLED = false`
+> - `platform/analytics.gd`: `PlatformAnalytics.ENABLED = false`
+> - `platform/cloud_save_bridge.gd`: `LIVE_CLOUD_ENABLED = false`
 > - `export_presets.cfg`: keystores & Apple Team ID intentionally blank (no secrets in git).
 
 ---
@@ -12,12 +14,12 @@
 
 ```bash
 godot --headless --path . --import
-python3 export/release_audit.py
+python3 export/preflight_mobile.py
 TEST_TIMEOUT=900 bash tools/run_tests.sh
 ```
 
 Required green thresholds before signing any store build:
-- `export/release_audit.py`: **AUDIT PASS** (`estimated_pck_mb < 80.0 MB`, 100% `zh_TW` / `en` / `ja` parity across `strings.csv` + `story.csv`, `docs/*` excluded on all mobile presets, zero secret keys in `export_presets.cfg`, zero duplicate `.wav` loops).
+- `export/preflight_mobile.py` (includes `export/release_audit.py`): **PREFLIGHT PASS** (`estimated_pck_mb < 80.0 MB`, all 6 `ART_ORDER_02` icons/skins/banners/frames verified, Android Adaptive safe circle `<= 138px`, 18 trilingual store promo assets present, 100% `zh_TW` / `en` / `ja` parity across `strings.csv` + `story.csv`, `docs/*` excluded on all mobile presets, zero secret keys in `export_presets.cfg`, zero duplicate `.wav` loops, all 4 live SDK flags verified fail-closed before Step 3).
 - `tools/run_tests.sh`: **0 failed, 0 broken files, 0 script errors**.
 
 ---
@@ -27,11 +29,12 @@ Required green thresholds before signing any store build:
 1. **Age Rating / Audience Red Line (CRITICAL FOR REVENUE)**:
    - **Target Audience**: **13+ / General Audience** (DO **NOT** select Google Play *Designed for Families* or Apple *Kids Category* — doing so slashes rewarded video eCPM and fill rates by 70–85%).
    - Reference pre-filled answers in [`store/content_rating_answers.md`](../store/content_rating_answers.md), [`store/data_safety_answers.md`](../store/data_safety_answers.md), and [`store/app_privacy_answers.md`](../store/app_privacy_answers.md).
+   - In-app compliance verified: Royal Forge Drop Rates & Pity disclosure (`Shop -> Gems -> Drop Rates & Pity`, Apple Guideline 3.1.1 / Google Play) and opt-in Gameplay Analytics consent toggle + Privacy & Safety summary (`Settings -> Privacy & Safety`, default OFF).
 2. **Host Privacy Policies (HTTPS)**:
    - Publish [`store/privacy_policy_zh-Hant.md`](../store/privacy_policy_zh-Hant.md) and [`store/privacy_policy_en.md`](../store/privacy_policy_en.md) to stable public HTTPS URLs and enter them in Google Play Console & App Store Connect.
-3. **Storefront Metadata (`zh-Hant` / `en-US` / `ja-JP`)**:
+3. **Storefront Metadata & Pre-Built Visual Pack (`zh-Hant` / `en-US` / `ja-JP`)**:
    - Copy approved ASO titles, subtitles, keywords, and descriptions from [`store/listing_zh-Hant.md`](../store/listing_zh-Hant.md), [`store/listing_en.md`](../store/listing_en.md), and [`store/listing_ja.md`](../store/listing_ja.md).
-   - Generate store-resolution portrait promo screenshots (`1080×1920`, `1290×2796`, `1320×2868`) via [`store/screenshots/capture.gd`](../store/screenshots/capture.gd).
+   - Upload the **18 pre-generated, zero-Tofu opaque RGB store assets** under `store/screenshots/generated/{zh_TW,en,ja}/` (15 `1080×1920` portrait cards framed with `promo_frame_portrait.webp` + 3 localized `1024×500` Excalibur Feature Graphics) along with `assets/app_icon/icon_1024.png` (App Store) and `assets/app_icon/play_icon_512.png` (Google Play). Regenerate anytime via `python3 store/screenshots/generate_store_pack.py`.
 4. **Create Canonical 12 In-App Product SKUs** (matching `NativeStoreBridge.SKU_MAP` 1-to-1):
 
 | Internal ID | Store SKU (`com.quantumprediction.doggyknight.*`) | Type | Ref USD |
@@ -53,9 +56,9 @@ Required green thresholds before signing any store build:
 
 ## Step 3 — Activate Native SDKs (Authorized Release Branch Only)
 
-1. Install official Godot 4.7.2 Android `GodotGooglePlayBilling` plugin & iOS `InAppStore` (StoreKit 2) plugin + AdMob / AppLovin MAX rewarded-video plugin (no forced interstitials or banners).
+1. Install official Godot 4.7.2 Android `GodotGooglePlayBilling` plugin & iOS `InAppStore` (StoreKit 2) plugin + AdMob / AppLovin MAX rewarded-video plugin (no forced interstitials or banners) + optional Firebase Analytics / Cloud Save plugins.
 2. Configure server receipt validation endpoint & live Rewarded Ad Unit IDs (placements: `revive`, `double_victory`, `daily_supply`).
-3. Flip `NativeStoreBridge.LIVE_BILLING_ENABLED = true` and `PlatformAds.ENABLED = true` on the signed release branch only.
+3. Flip `NativeStoreBridge.LIVE_BILLING_ENABLED = true`, `PlatformAds.ENABLED = true`, and (when ready) `PlatformAnalytics.ENABLED = true` / `CloudSaveBridge.LIVE_CLOUD_ENABLED = true` on the signed release branch only.
 
 ---
 

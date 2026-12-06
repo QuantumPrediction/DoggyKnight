@@ -1182,3 +1182,29 @@ UI_RESULTS_SHARE,分享戰績卡,Share Run,戦績シェア
 UI_RESULTS_SHARED,已複製戰績卡！,Run card copied!,戦績をコピー済！
 UI_RESULTS_SHARE_FMT,★《黃金騎士》%s %s｜%s（%s）｜%s 通關・擊退 %d 敵人！#黃金騎士 #DoggyKnight,★ The Golden Knight · %s %s | %s (%s) | %s · %d Foes! #TheGoldenKnight #DoggyKnight,★『ゴールデンナイト』%s %s｜%s（%s）｜%s クリア・%d体撃退！#ゴールデンナイト #DoggyKnight
 UI_CUTIN_ROUND_TABLE,圓桌合擊！%s,ROUND TABLE! %s,円卓合撃！%s
+UI_FORGE_ODDS_BTN,機率與保底說明,Drop Rates & Pity,提供割合・天井
+UI_FORGE_ODDS_TITLE,王室鍛造機率與保底公開,Royal Forge Drop Rates,王室鍛造の提供割合
+UI_FORGE_ODDS_BODY,"史詩裝備基礎機率：20%%／抽
+10 抽保底必出史詩（尚餘 %d 抽）
+重複史詩自動轉換：25 星鐵＋180 金幣
+非史詩獎勵：10–16 星鐵＋180–300 金幣","Epic gear base rate: 20%% per pull
+Guaranteed Epic every 10 pulls (%d left)
+Duplicate Epic converts to 25 Star Iron + 180 Coins
+Non-Epic: 10-16 Star Iron + 180-300 Coins","エピック装備基礎確率：20%%／回
+10回天井でエピック確定（残り%d回）
+重複エピック変換：星鉄25＋コイン180
+通常報酬：星鉄10–16＋コイン180–300"
+UI_PRIVACY_ANALYTICS_ON,匿名分析：開,Analytics: On,匿名分析：オン
+UI_PRIVACY_ANALYTICS_OFF,匿名分析：關,Analytics: Off,匿名分析：オフ
+UI_PRIVACY_POLICY_BTN,隱私與合規,Privacy Info,プライバシー
+UI_PRIVACY_POLICY_BODY,"分級：13+ 一般大眾（不向兒童蒐集資料）
+隱私：匿名分析預設關閉，隨時可關閉並清除本機紀錄
+存檔：%s","Rating: 13+ General Audience (no child data)
+Privacy: Anonymous analytics off by default; revoking clears local logs
+Save: %s","対象：13歳以上一般向け（児童データ非収集）
+規約：匿名分析は初期オフ、解除で端末内履歴を即時削除
+保存：%s"
+UI_PRIVACY_CLOUD_OFFLINE,本機離線存檔（雲端待機中）,Local Save (Cloud Standby),端末保存（クラウド待機中）
+UI_PRIVACY_CLOUD_LIVE,雲端存檔已連線,Cloud Save Active,クラウド保存有効
+UI_PRIVACY_CONSENT_SAVED_ON,已開啟匿名分析（離線模式僅記於本機）。,Analytics enabled (local buffer only while offline).,匿名分析をオンにしました（オフライン時は端末内のみ）。
+UI_PRIVACY_CONSENT_SAVED_OFF,已關閉匿名分析並清除本機紀錄。,Analytics disabled and local buffer cleared.,匿名分析をオフにし、端末内履歴を削除しました。

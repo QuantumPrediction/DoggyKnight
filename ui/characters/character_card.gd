@@ -58,3 +58,9 @@ func refresh(chosen: bool) -> void:
 	caption.add_theme_color_override(&"font_color", get_theme_color(&"font_color"))
 	state_label.add_theme_color_override(&"font_color", get_theme_color(&"font_color"))
 	accessibility_name = Characters.display_name(character_id) + " · " + state_label.text
+
+
+func set_portrait(painting: Texture2D) -> void:
+	var p := get_node_or_null("Portrait") as TextureRect
+	if p != null and painting != null:
+		p.texture = painting

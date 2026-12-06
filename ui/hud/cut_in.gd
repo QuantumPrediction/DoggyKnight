@@ -8,8 +8,10 @@ var _role: StringName
 var active_character: StringName = &"golden_knight"
 var active_label: String = ""
 var is_round_table: bool = false
+var rendered_font_size: int = 0
 var _painting: Texture2D
-var _name_text: String
+var _base_name: String = ""
+var _name_text: String = ""
 var _clock: Tween
 var _phase := 0.0
 var _reserved: Array[Control] = []
@@ -35,11 +37,12 @@ func play(total: float = 0.6, protected_controls: Array[Control] = [], round_tab
 	active_character = GameState.current_character()
 	_role = Characters.archetype(active_character)
 	var rt_tex := round_table_texture()
-	is_round_table = round_table or rt_tex != null
+	is_round_table = round_table
 	_painting = rt_tex if (is_round_table and rt_tex != null) else UltimateArt.folio(active_character)
-	var base_name := Characters.ultimate_name(active_character)
-	_name_text = tr("UI_CUTIN_ROUND_TABLE") % base_name if is_round_table else base_name
+	_base_name = Characters.ultimate_name(active_character)
+	_name_text = tr("UI_CUTIN_ROUND_TABLE") % _base_name if is_round_table else _base_name
 	active_label = _name_text
+	rendered_font_size = 0
 	_reserved = protected_controls
 	_phase = 0.0
 	_safe = Rect2()
@@ -96,6 +99,12 @@ static func available_rect(safe: Rect2, game: Rect2, occupied: Array[Rect2]) -> 
 					return candidate
 	return Rect2()
 
+func _fit_caption_points(text: String, max_width: float, start_points: int, min_points: int) -> int:
+	var pts := start_points
+	while pts > min_points and TITLE.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, pts).x > max_width:
+		pts -= 1
+	return pts
+
 func _draw() -> void:
 	if not visible or not folio_rect.has_area() or _painting == null:
 		return
@@ -132,11 +141,18 @@ func _draw() -> void:
 	if name_alpha <= 0.0 or reveal < 0.90:
 		return
 	var available := r.size.x * 0.62
-	var points := maxi(7, roundi(r.size.y * 0.48))
-	while points > 4 and TITLE.get_string_size(_name_text, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x > available - 2:
-		points -= 1
+	var start_pts := maxi(7, roundi(r.size.y * 0.48))
+	var caption := _name_text
+	var points := _fit_caption_points(caption, available - 2.0, start_pts, 4)
+	# On narrow notched slots, drop long Round Table prefix rather than shrinking below crisp 6pt.
+	if is_round_table and points < 6 and not _base_name.is_empty():
+		var compact_pts := _fit_caption_points(_base_name, available - 2.0, start_pts, 5)
+		if compact_pts > points:
+			caption = _base_name
+			points = compact_pts
+	rendered_font_size = points
 	var label_x := r.position.x + r.size.x * 0.37
 	var baseline := r.get_center().y + (TITLE.get_ascent(points) - TITLE.get_descent(points)) * 0.5
 	var pen := Vector2(label_x, baseline).round()
-	draw_string_outline(TITLE, pen, _name_text, HORIZONTAL_ALIGNMENT_CENTER, available, points, 1, Color(Color("241f23"), name_alpha))
-	draw_string(TITLE, pen, _name_text, HORIZONTAL_ALIGNMENT_CENTER, available, points, Color(foil, name_alpha))
+	draw_string_outline(TITLE, pen, caption, HORIZONTAL_ALIGNMENT_CENTER, available, points, 1, Color(Color("241f23"), name_alpha))
+	draw_string(TITLE, pen, caption, HORIZONTAL_ALIGNMENT_CENTER, available, points, Color(foil, name_alpha))

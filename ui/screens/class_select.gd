@@ -317,7 +317,21 @@ func select(id: StringName) -> void:
 	if reinforced_button != null:
 		reinforced_button.disabled = confirm_button.disabled
 	for i in choices.size():
-		(choices[i] as CharacterCard).refresh(SELECTION_IDS[i] == selected)
+		var card := choices[i] as CharacterCard
+		var tab_id := SELECTION_IDS[i]
+		var tab_skin := WardrobeService.equipped_skin(tab_id, wardrobe_state_path)
+		var skin_portrait := WardrobeService.portrait_texture(tab_skin)
+		if skin_portrait != null:
+			card.set_portrait(skin_portrait)
+		else:
+			var tab_banner := _codex_banner(tab_id)
+			if tab_banner != null:
+				var atlas := AtlasTexture.new()
+				atlas.atlas = tab_banner
+				atlas.region = _portrait_crop(tab_id)
+				atlas.filter_clip = true
+				card.set_portrait(atlas)
+		card.refresh(tab_id == selected)
 	_bind_focus()
 
 

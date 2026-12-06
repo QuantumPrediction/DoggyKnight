@@ -494,8 +494,11 @@ func _run() -> void:
 	add_child(s8_arena)
 	s8_arena.set_background(load("res://assets/backgrounds/meadow.tscn") as PackedScene)
 	s8_arena.setup_stage_props(1, 0)
+	var s8_layer := CanvasLayer.new()
+	s8_layer.layer = 10
+	add_child(s8_layer)
 	var s8_hud := preload("res://ui/hud/hud.tscn").instantiate() as Control
-	add_child(s8_hud)
+	s8_layer.add_child(s8_hud)
 	(s8_hud.get("combat_readout") as Control).visible = false
 	EventBus.vigor_changed.emit(92, 100)
 	EventBus.exp_changed.emit(8, 10)
@@ -517,7 +520,7 @@ func _run() -> void:
 	s8_cut.play(2.0, s8_prot, true)
 	s8_cut.freeze_at(0.45)
 	await _snap("cutin_round_table_ja_360x640.png")
-	s8_hud.queue_free()
+	s8_layer.queue_free()
 	s8_arena.queue_free()
 	await get_tree().process_frame
 
@@ -567,6 +570,100 @@ func _run() -> void:
 	await _snap("results_share_en_360x640.png")
 	res_share.queue_free()
 	await get_tree().process_frame
+
+	# 21. Sprint 9: PR #61 Royal Coronation & Astral Crown skins, 390x844 Notched Solo CutIn Fix,
+	# Apple 3.1.1 Forge Odds Disclosure, and ATT/GDPR Privacy Settings
+	var s9_wardrobe := "user://audit_s9_wardrobe.cfg"
+	WardrobeService.grant_skin("royal_coronation", s9_wardrobe)
+	WardrobeService.grant_skin("starlight_astral", s9_wardrobe)
+	LocaleService.apply_locale("zh_TW", false)
+	await _set_window(Vector2i(360, 640), false)
+	WardrobeService.equip_skin(&"knight", "royal_coronation", s9_wardrobe)
+	var picker_cor := HeroClassSelect.new()
+	picker_cor.wardrobe_state_path = s9_wardrobe
+	picker_cor.mock_allowed = true
+	add_child(picker_cor)
+	picker_cor.select(&"knight")
+	await _snap("class_select_wardrobe_coronation_360x640.png")
+	picker_cor.queue_free()
+	await get_tree().process_frame
+
+	WardrobeService.equip_skin(&"knight", "starlight_astral", s9_wardrobe)
+	var picker_ast := HeroClassSelect.new()
+	picker_ast.wardrobe_state_path = s9_wardrobe
+	picker_ast.mock_allowed = true
+	add_child(picker_ast)
+	picker_ast.select(&"knight")
+	await _snap("class_select_wardrobe_astral_360x640.png")
+	picker_ast.queue_free()
+	await get_tree().process_frame
+	if FileAccess.file_exists(s9_wardrobe):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(s9_wardrobe))
+
+	# 390x844 Notched English Solo Dawn Knight CutIn (mounted in CanvasLayer 10 like FlowMain._hud_layer)
+	LocaleService.apply_locale("en", false)
+	await _set_window(Vector2i(390, 844), true)
+	GameState.select_character(&"dawn_knight")
+	GameState.reset_run()
+	var s9_arena := preload("res://game/combat/arena.tscn").instantiate() as CombatArena
+	add_child(s9_arena)
+	s9_arena.set_background(load("res://assets/backgrounds/meadow.tscn") as PackedScene)
+	s9_arena.setup_stage_props(1, 0)
+	var s9_layer := CanvasLayer.new()
+	s9_layer.layer = 10
+	add_child(s9_layer)
+	var s9_hud := preload("res://ui/hud/hud.tscn").instantiate() as Control
+	s9_layer.add_child(s9_hud)
+	(s9_hud.get("combat_readout") as Control).visible = false
+	EventBus.vigor_changed.emit(95, 100)
+	EventBus.snacks_changed.emit(42)
+	await get_tree().process_frame
+	var s9_cut: CutIn = s9_hud.get("cut_in")
+	var s9_prot: Array[Control] = [
+		s9_hud.get("_plate"), s9_hud.get("level_badge"), s9_hud.get("pause_button"),
+		s9_hud.get("character_label"), s9_hud.get("boss_bar"), s9_hud.get("guard_coach"),
+	]
+	s9_cut.play(2.0, s9_prot, false)
+	s9_cut.freeze_at(0.45)
+	await _snap("cutin_solo_notch_en_390x844.png")
+	print("S9_CUTIN_NOTCH: label='%s' rt=%s pts=%d rect=%s" % [s9_cut.active_label, str(s9_cut.is_round_table), s9_cut.rendered_font_size, str(s9_cut.folio_rect)])
+	s9_layer.queue_free()
+	s9_arena.queue_free()
+	await get_tree().process_frame
+
+	# Apple 3.1.1 / Google Play Forge Odds & Pity Disclosure Card
+	LocaleService.apply_locale("zh_TW", false)
+	await _set_window(Vector2i(360, 640), false)
+	var shop_odds := ShopPanel.new()
+	shop_odds.service = service
+	add_child(shop_odds)
+	shop_odds.select_group("currency")
+	shop_odds._toggle_forge_odds()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var odds_btn := shop_odds.find_child("ForgeOddsButton", true, false) as Control
+	var odds_card := shop_odds.find_child("ForgeOddsCard", true, false) as Control
+	if odds_btn != null and odds_btn.get_parent() is Control:
+		shop_odds._scroll.scroll_vertical = maxi(0, int((odds_btn.get_parent() as Control).position.y) - 2)
+	elif odds_card != null:
+		shop_odds._scroll.scroll_vertical = maxi(0, int(odds_card.position.y) - 28)
+	await _snap("shop_forge_odds_360x640.png")
+	shop_odds.queue_free()
+	await get_tree().process_frame
+
+	# ATT/GDPR Analytics Consent + Privacy & Safety Info Card
+	LocaleService.apply_locale("en", false)
+	var s9_priv_cfg := "user://audit_s9_privacy.cfg"
+	var settings_priv := PurchaseSettings.new()
+	settings_priv.service = service
+	settings_priv.consent_path = s9_priv_cfg
+	add_child(settings_priv)
+	settings_priv._toggle_privacy_info()
+	await _snap("settings_privacy_en_360x640.png")
+	settings_priv.queue_free()
+	await get_tree().process_frame
+	if FileAccess.file_exists(s9_priv_cfg):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(s9_priv_cfg))
 
 	LocaleService.apply_locale("zh_TW", false)
 	store.delete()

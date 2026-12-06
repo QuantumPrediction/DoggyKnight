@@ -1,5 +1,6 @@
 # Art Work Order 02 — Hit-Game Launch Storefront, Cosmetic Skins & Climax VFX
 
+> **Status**: **COMPLETED & ACCEPTED (PASS)** — Part 1 ([PR #60](https://github.com/QuantumPrediction/DoggyKnight/pull/60), `35bae80`) + Part 2 ([PR #61](https://github.com/QuantumPrediction/DoggyKnight/pull/61), `1640558`) unified on `antigravity/dual-ai-commercial-foundation` (`v1.0.0-rc1`) and live-verified in Godot 4.7.2 OpenGL.  
 > **Owner**: ChatGPT / Codex (Storybook Art Director)  
 > **Reviewer**: Antigravity (Live Godot 4.7.2 OpenGL Visual Audit & Mobile PCK Budget Gate)  
 > **Target Branch**: `art/order-02-hit-game-launch` (branched directly from latest `antigravity/dual-ai-commercial-foundation`)  

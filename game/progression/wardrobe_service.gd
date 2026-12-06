@@ -160,8 +160,38 @@ static func accent_color(skin_id: String) -> Color:
 	return skin_data(skin_id).accent as Color
 
 
+const SKINS_MANIFEST_PATH := "res://assets/illustrated/skins/skins_art.json"
+static var _skin_portraits: Dictionary = {}
+static var _skin_portraits_loaded: bool = false
+
+
 static func custom_art_texture(skin_id: String) -> Texture2D:
 	if skin_id == "default":
 		return null
 	var full_path := "%s/%s.webp" % [SKIN_ART_DIR, skin_id]
 	return load(full_path) as Texture2D if ResourceLoader.exists(full_path) else null
+
+
+static func portrait_region(skin_id: String) -> Rect2:
+	if not _skin_portraits_loaded:
+		_skin_portraits_loaded = true
+		if FileAccess.file_exists(SKINS_MANIFEST_PATH):
+			var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SKINS_MANIFEST_PATH))
+			if parsed is Dictionary:
+				for item: Variant in parsed.get("assets", []):
+					if item is Dictionary and item.has("skin_id") and item.has("portrait_xywh_in_asset"):
+						var arr: Array = item.portrait_xywh_in_asset
+						if arr.size() == 4:
+							_skin_portraits[str(item.skin_id)] = Rect2(float(arr[0]), float(arr[1]), float(arr[2]), float(arr[3]))
+	return _skin_portraits.get(skin_id, Rect2(80, 0, 244, 134)) as Rect2
+
+
+static func portrait_texture(skin_id: String) -> Texture2D:
+	var sheet := custom_art_texture(skin_id)
+	if sheet == null:
+		return null
+	var atlas := AtlasTexture.new()
+	atlas.atlas = sheet
+	atlas.region = portrait_region(skin_id)
+	atlas.filter_clip = true
+	return atlas

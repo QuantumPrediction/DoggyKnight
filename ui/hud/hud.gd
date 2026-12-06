@@ -552,9 +552,10 @@ func _on_ultimate_pressed() -> void:
 
 func _on_ultimate_used() -> void:
 	_hide_ultimate()
+	var boss_climax := _boss_level or (boss_bar != null and boss_bar.visible)
 	cut_in.play(CONFIG.cut_in_time, [_plate, level_badge, pause_button, character_label,
 			boss_bar, boss_tactic, guard_coach, companion_guard,
-			combat_readout, ultimate_button, ultimate_label, banner, resonance_icon, resonance_label])
+			combat_readout, ultimate_button, ultimate_label, banner, resonance_icon, resonance_label], boss_climax)
 
 
 func _on_pause_pressed() -> void:
