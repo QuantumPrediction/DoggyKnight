@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "art_order": "ART_ORDER_03",
+  "batch": 2,
+  "date": "2026-12-06",
+  "source": "OpenAI image_gen 分別繪製兩名英雄，依既有圖鑑的橫幅與卡面裁切格式編排成雙列母圖。",
+  "source_size_px": [
+    1536,
+    1536
+  ],
+  "source_sha256": "5fc2fc0209fc5225d7617e2dc51ff578a48c1b2bbdc482c92cb9974bb4d908d6",
+  "project_references": [
+    {
+      "file": "assets/illustrated/party_sheet.png",
+      "sha256": "7f1600b7367bd412cffaa5e28adc729772237eed3270dc9f94a3c9576c439ba2"
+    },
+    {
+      "file": "assets/illustrated/foes_meadow.png",
+      "sha256": "ed13f34020c9187b09febb3e9cdcb3c9cf30c906f36f65b4579e915e3fdb0078"
+    },
+    {
+      "file": "assets/illustrated/foes_elements.png",
+      "sha256": "ada13f710820d18baf41ebf7731c67fe28a0ce53105990e93c67974d676aadbb"
+    },
+    {
+      "file": "assets/illustrated/class_codex/shield_warden.webp",
+      "sha256": "e5170adfeda4a5e7252d16f5620201a896c3f57e4431ce27ebda028053dd9df8"
+    }
+  ],
+  "process": "兩張 1774×887 RGB 原稿，蘭斯洛特以局部重繪修正盔羽。各幅等比縮為 1536×768，排列於 1536×1536 母圖。分列以 Lanczos 縮為 512×256，輸出 Lossy WebP Q90、method 6。portrait_xywh_in_asset 採成品左上角為原點。",
+  "encoder": {
+    "pillow": "13.0.0",
+    "libwebp": "1.6.0"
+  },
+  "generation": {
+    "id": "round_table_heroes",
+    "generator": "OpenAI image_gen",
+    "date": "2026-12-06",
+    "source_file": "round-table-codex-master.png",
+    "source_size_px": [
+      1536,
+      1536
+    ],
+    "source_mode": "RGB",
+    "source_sha256": "5fc2fc0209fc5225d7617e2dc51ff578a48c1b2bbdc482c92cb9974bb4d908d6",
+    "source_byte_size": 5182881,
+    "transparent_background_requested": false,
+    "generation_prompt": "兩幅獨立原畫的完整指令分別見 docs/ART_PROMPTS.json 的 art03_lancelot_shiba 與 art03_tristan_corgi。",
+    "referenced_image_paths": [
+      "assets/illustrated/party_sheet.png",
+      "assets/illustrated/foes_meadow.png",
+      "assets/illustrated/foes_elements.png",
+      "assets/illustrated/class_codex/shield_warden.webp"
+    ],
+    "parent_generations": [
+      {
+        "id": "lancelot_shiba",
+        "source_file": "exec-0524545c-db3f-4463-aa30-a70848c602e0.png",
+        "source_size_px": [
+          1774,
+          887
+        ],
+        "source_byte_size": 3685637,
+        "source_sha256": "65290a980a9ecc3ac3bbfc602f2f4854dd4f80ac1de5c1286177bb9b981908a8",
+        "prompt_key": "art03_lancelot_shiba",
+        "silver_plume_refinement": {
+          "source_file": "exec-d6dc1319-fc04-4f3c-b3cf-311171775302.png",
+          "source_size_px": [
+            1604,
+            981
+          ],
+          "source_byte_size": 2909156,
+          "source_sha256": "7d7ab01aa0b50bee7cd4d62f453871267926a8a5d04c91afd9a7389b3a81fc6c",
+          "composited_sha256": "28b8a37012158c1a9a3b61fc7b1c648008e4b3bde2d6d78b273c7b95ade6a8ff",
+          "prompt_key": "art03_lancelot_shiba"
+        }
+      },
+      {
+        "id": "tristan_corgi",
+        "source_file": "exec-b4e56988-09fd-458a-ab12-cc29da8e0403.png",
+        "source_size_px": [
+          1774,
+          887
+        ],
+        "source_byte_size": 3766397,
+        "source_sha256": "5f80b8a8188a372de4d3483b902bf0fa28dfd57f61583d65e925a48cc8168176",
+        "prompt_key": "art03_tristan_corgi"
+      }
+    ],
+    "raw_png_policy": "保存來源摘要，遊戲匯出僅使用兩幅 WebP 橫幅。"
+  },
+  "assets": [
+    {
+      "file": "lancelot_shiba.webp",
+      "size_px": [
+        512,
+        256
+      ],
+      "mode": "RGB",
+      "webp_quality": 90,
+      "webp_method": 6,
+      "alpha_quality": null,
+      "byte_size": 79074,
+      "sha256": "c9d6ff351c3647c756dfa59a9e231f83e3f8cc0a71672186900bd742b8487f99",
+      "source_id": "round_table_heroes",
+      "sheet_crop_xywh": [
+        0,
+        0,
+        1536,
+        768
+      ],
+      "portrait_xywh_in_asset": [
+        88,
+        26,
+        240,
+        132
+      ],
+      "repository_path": "assets/illustrated/class_codex/lancelot_shiba.webp",
+      "character_id": "lancelot_shiba",
+      "depicts": "銀羽盔的柴犬蘭斯洛特披寶藍斗篷，在卡美洛庭院壓低身子，以一柄銀槍刺穿兩名稻草兵。",
+      "portrait_review": "60×33 頭像裁圖保留銀羽、柴犬側臉、前爪及長槍。"
+    },
+    {
+      "file": "tristan_corgi.webp",
+      "size_px": [
+        512,
+        256
+      ],
+      "mode": "RGB",
+      "webp_quality": 90,
+      "webp_method": 6,
+      "alpha_quality": null,
+      "byte_size": 78650,
+      "sha256": "e08e39464c85039b8a1d8cbc17334d051757b980a811b49d7e1e8a0d74da46e9",
+      "source_id": "round_table_heroes",
+      "sheet_crop_xywh": [
+        0,
+        768,
+        1536,
+        768
+      ],
+      "portrait_xywh_in_asset": [
+        31,
+        3,
+        240,
+        132
+      ],
+      "repository_path": "assets/illustrated/class_codex/tristan_corgi.webp",
+      "character_id": "tristan_corgi",
+      "depicts": "柯基崔斯坦在海崖躍起撥響金色豎琴，青藍音符越過海風向兩名海盜蟹飛去。",
+      "portrait_review": "60×33 頭像裁圖保留雙耳、柯基面部、撥弦前爪及金色豎琴。"
+    }
+  ],
+  "integration_status": "供 RoundTableHeroes 現有載入器讀取橫幅與卡面裁框。可操控角色名單由 Antigravity 於實機驗收後整合。"
+}

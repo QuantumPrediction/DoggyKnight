@@ -133,43 +133,43 @@
       "file": "assets/illustrated/story_1.png",
       "width": 1774,
       "height": 887,
-      "bytes": 3908374,
-      "sha256": "29b5a8513e8279a13181b389a8294548f2477093049ddf05047a7c38cedf8fd1"
+      "bytes": 3349742,
+      "sha256": "ab326bcd56c5241736b26fc858284450e1c0d51675269e73044b4cf32de07bc0"
     },
     {
       "file": "assets/illustrated/story_2.png",
       "width": 1774,
       "height": 887,
-      "bytes": 3897070,
-      "sha256": "bdfe46ad7738c550f08e81b5dcb12dd20b5eaf5bf5af054ed3638b216bd8501c"
+      "bytes": 3286437,
+      "sha256": "84f6409e7a63539b53f7455ad2241a7bc71f2187096a25a9babd70771ef3b8f8"
     },
     {
       "file": "assets/illustrated/story_3.png",
       "width": 1774,
       "height": 887,
-      "bytes": 3825798,
-      "sha256": "8830f14a0ca93cf1b5d5271885112f793ba34c60b42cef6a61ec87f014770b56"
+      "bytes": 3296557,
+      "sha256": "52ff54ff5385431f994d3a29044ffb953ee93e896957f528f7d04d8f97f74440"
     },
     {
       "file": "assets/illustrated/story_4.png",
       "width": 1774,
       "height": 887,
-      "bytes": 3894355,
-      "sha256": "e12872f7498c73120cfd6f94ffe616d7a5c572cb44011eb6398edd0fd3002bac"
+      "bytes": 3422906,
+      "sha256": "350fc8c2f28e956049ba69e4a4e4f16a4d5fde0854495b8fb43c85fc4a188263"
     },
     {
       "file": "assets/illustrated/story_5.png",
       "width": 1774,
       "height": 887,
-      "bytes": 3969817,
-      "sha256": "885c15e5ffe686d9c523099d57ab13f4052a5353cd354cbd348ad06ced9dbb29"
+      "bytes": 3342628,
+      "sha256": "af3fbf5f4df81d4f9a68ad4edc9c7c09966d6b514006b707bdf8a1fdcfbf1bdd"
     },
     {
       "file": "assets/illustrated/story_6.png",
       "width": 1774,
       "height": 887,
-      "bytes": 4055874,
-      "sha256": "285c2f4e84d7a06c430e8af3b0b14e11e2d286ad4aafc5091db5a3ff9cecc2b0"
+      "bytes": 3576132,
+      "sha256": "e10303a0fd3a437b055c2c722b91c1387de7de90b7dab64744905ec992909fa5"
     },
     {
       "file": "assets/illustrated/story_cast.png",
@@ -513,6 +513,20 @@
       "height": 1920,
       "bytes": 202048,
       "sha256": "081f181159e46e48bb9c56503b5c49e623a4afb516cb2f0151f896856eed47f9"
+    },
+    {
+      "file": "assets/illustrated/class_codex/lancelot_shiba.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 79074,
+      "sha256": "c9d6ff351c3647c756dfa59a9e231f83e3f8cc0a71672186900bd742b8487f99"
+    },
+    {
+      "file": "assets/illustrated/class_codex/tristan_corgi.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 78650,
+      "sha256": "e08e39464c85039b8a1d8cbc17334d051757b980a811b49d7e1e8a0d74da46e9"
     }
   ]
 }
