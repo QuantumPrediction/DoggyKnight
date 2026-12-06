@@ -69,6 +69,12 @@ func _ready() -> void:
 	progress_note.name = "JourneyProgressKept"
 	progress_note.add_theme_font_size_override(&"font_size", 9)
 	_notes.add_child(progress_note)
+	var growth_nudge := UiKit.wrapped_label("", 0, &"LabelLight")
+	growth_nudge.name = "GrowthNudge"
+	growth_nudge.add_theme_font_size_override(&"font_size", 8)
+	growth_nudge.add_theme_color_override(&"font_color", Color("ffe09e"))
+	growth_nudge.visible = false
+	_notes.add_child(growth_nudge)
 	var bottom_pad := Control.new()
 	bottom_pad.custom_minimum_size = Vector2(0, 4)
 	_notes.add_child(bottom_pad)
@@ -369,6 +375,19 @@ func _apply() -> void:
 			points -= 1
 		retry_button.add_theme_font_size_override(&"font_size", points)
 	_tip.visible = not any_revive
+	var nudge := _notes.get_node_or_null("GrowthNudge") as Label
+	if nudge != null:
+		var has_gift := RetentionRewards.has_any_claimable(GameState.chapters_cleared) or KnightPass.has_any_claimable() or MonthlyBlessing.has_claimable()
+		var can_forge := int(GameState.equipment.get("coins", 0)) >= 100 or int(GameState.equipment.get("shards", 0)) >= 6
+		if has_gift:
+			nudge.text = tr("UI_FAILURE_GROWTH_GIFT")
+			nudge.visible = true
+		elif can_forge:
+			nudge.text = tr("UI_FAILURE_GROWTH_ARMORY")
+			nudge.visible = true
+		else:
+			nudge.text = ""
+			nudge.visible = false
 	_confirm = null
 	_scroll.scroll_vertical = 0
 	_layout()

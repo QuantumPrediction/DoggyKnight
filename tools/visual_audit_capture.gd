@@ -651,19 +651,89 @@ func _run() -> void:
 	shop_odds.queue_free()
 	await get_tree().process_frame
 
-	# ATT/GDPR Analytics Consent + Privacy & Safety Info Card
+	# ATT/GDPR Analytics Consent + Privacy & Safety + One-Hand Controls Settings
 	LocaleService.apply_locale("en", false)
 	var s9_priv_cfg := "user://audit_s9_privacy.cfg"
+	var s10_ctrl_cfg := "user://audit_s10_controls.cfg"
+	ControlsConfig.set_left_handed(true, s10_ctrl_cfg)
+	ControlsConfig.set_double_tap_ult(true, s10_ctrl_cfg)
 	var settings_priv := PurchaseSettings.new()
 	settings_priv.service = service
 	settings_priv.consent_path = s9_priv_cfg
+	settings_priv.controls_path = s10_ctrl_cfg
 	add_child(settings_priv)
 	settings_priv._toggle_privacy_info()
 	await _snap("settings_privacy_en_360x640.png")
 	settings_priv.queue_free()
 	await get_tree().process_frame
-	if FileAccess.file_exists(s9_priv_cfg):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(s9_priv_cfg))
+	for tmp_cfg in [s9_priv_cfg, s10_ctrl_cfg]:
+		if FileAccess.file_exists(tmp_cfg):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp_cfg))
+
+	# 22. Sprint 10 (v1.0.0-rc2): Left-Handed HUD + Sakura Samurai Combat Aura & Range Ring + Monthly Blessing Card
+	var s10_wardrobe := "user://audit_s10_wardrobe.cfg"
+	var s10_monthly := "user://audit_s10_monthly.cfg"
+	WardrobeService.grant_skin("sakura_samurai", s10_wardrobe)
+	WardrobeService.equip_skin(&"knight", "sakura_samurai", s10_wardrobe)
+	LocaleService.apply_locale("zh_TW", false)
+	await _set_window(Vector2i(360, 640), false)
+	ControlsConfig.set_left_handed(true)
+	GameState.select_character(&"golden_knight")
+	GameState.reset_run()
+	var s10_arena := preload("res://game/combat/arena.tscn").instantiate() as CombatArena
+	add_child(s10_arena)
+	s10_arena.set_background(load("res://assets/backgrounds/meadow.tscn") as PackedScene)
+	s10_arena.setup_stage_props(1, 0)
+	var s10_player := s10_arena.get_node_or_null("Player") as GoldiePlayer
+	if s10_player != null:
+		s10_player.wardrobe_path = s10_wardrobe
+		s10_player._equipped_skin_id = "sakura_samurai"
+		s10_player.sprite.modulate = WardrobeService.visual_tint(&"golden_knight", s10_wardrobe)
+		s10_player.global_position = Vector2(90, 178)
+		s10_player._skin_fx_time = 1.25
+		s10_player.set_physics_process(false)
+		s10_player.queue_redraw()
+	var s10_foe := preload("res://game/actors/enemies/scarecrow.tscn").instantiate() as EnemyBase
+	s10_foe.setup(load("res://data/enemies/scarecrow.tres") as EnemyData)
+	s10_arena.add_child(s10_foe)
+	s10_foe.global_position = Vector2(114, 166)
+	s10_foe.set_physics_process(false)
+	var s10_layer := CanvasLayer.new()
+	s10_layer.layer = 10
+	add_child(s10_layer)
+	var s10_hud := preload("res://ui/hud/hud.tscn").instantiate() as Control
+	s10_layer.add_child(s10_hud)
+	EventBus.vigor_changed.emit(96, 100)
+	EventBus.loyalty_changed.emit(100.0, 100.0)
+	EventBus.snacks_changed.emit(64)
+	await get_tree().process_frame
+	if s10_player != null:
+		s10_player.queue_redraw()
+	await _snap("hud_left_handed_sakura_360x640.png")
+	s10_layer.queue_free()
+	s10_arena.queue_free()
+	ControlsConfig.set_left_handed(false)
+	await get_tree().process_frame
+
+	# Royal Monthly Blessing card in Shop Growth tab
+	GameState.equipment.gems = 360
+	var shop_monthly := ShopPanel.new()
+	shop_monthly.service = service
+	shop_monthly.monthly_path = s10_monthly
+	shop_monthly.monthly_day_override = "2026-12-06"
+	add_child(shop_monthly)
+	shop_monthly.select_group("growth")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var m_card := shop_monthly.find_child("MonthlyBlessingCard", true, false) as Control
+	if m_card != null:
+		shop_monthly._scroll.scroll_vertical = maxi(0, int(m_card.position.y) - 6)
+	await _snap("shop_monthly_blessing_360x640.png")
+	shop_monthly.queue_free()
+	await get_tree().process_frame
+	for tmp_s10 in [s10_wardrobe, s10_monthly]:
+		if FileAccess.file_exists(tmp_s10):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp_s10))
 
 	LocaleService.apply_locale("zh_TW", false)
 	store.delete()

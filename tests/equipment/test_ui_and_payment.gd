@@ -30,7 +30,7 @@ func test_disabled_payment_does_not_grant_currency() -> void:
 	assert_eq(GemStore.request(&"gems_120", provider).status, "unavailable")
 	assert_eq(GemStore.request(&"fake", provider).status, "invalid_product")
 	assert_eq(GameState.equipment, before)
-	assert_eq(GemStore.packs().size(), 3)
+	assert_eq(GemStore.packs().size(), 4)
 	provider.queue_free()
 
 func test_engraving_preview_cancel_confirmation_and_shared_class_notice() -> void:

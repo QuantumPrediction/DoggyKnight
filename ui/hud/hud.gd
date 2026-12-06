@@ -359,7 +359,7 @@ func _make_bar(bar_name: String, fill: Color, light: Color, dark: Color, icon: T
 # --------------------------------------------------------------------------
 
 func _layout_key() -> String:
-	return "%s|%s" % [SafeArea.get_safe_rect(), SafeArea.get_screen_size()]
+	return "%s|%s|%s" % [SafeArea.get_safe_rect(), SafeArea.get_screen_size(), ControlsConfig.is_left_handed()]
 
 
 func relayout() -> void:
@@ -417,13 +417,21 @@ func apply_layout(safe: Rect2, game: Rect2) -> void:
 	if guard_coach.visible:
 		pos.y = minf(pos.y, safe.end.y - GuardCoach.HEIGHT - 51.0)
 	guard_coach.layout(safe)
-	ultimate_button.position = pos.floor()
-	companion_guard.position = Vector2(maxf(safe.position.x + MARGIN + CombatReadout.WIDTH + 4.0, pos.x - 45.0), minf(pos.y, safe.end.y - 49.0)).floor()
 	var readout_y := safe.end.y - GuardCoach.HEIGHT - CombatReadout.HEIGHT - 7.0 if guard_coach.visible else safe.end.y - CombatReadout.HEIGHT - MARGIN
-	combat_readout.position = Vector2(safe.position.x + MARGIN, minf(pos.y + 4.0, readout_y)).floor()
+	var left_handed := ControlsConfig.is_left_handed()
+	if left_handed:
+		var left_ult_x := maxf(safe.position.x + MARGIN, arena.position.x + ULTIMATE_INSET.x)
+		ultimate_button.position = Vector2(left_ult_x, pos.y).floor()
+		var right_readout_x := safe.end.x - MARGIN - CombatReadout.WIDTH
+		combat_readout.position = Vector2(right_readout_x, minf(pos.y + 4.0, readout_y)).floor()
+		companion_guard.position = Vector2(minf(right_readout_x - 36.0, left_ult_x + ultimate_button.size.x + 11.0), minf(pos.y, safe.end.y - 49.0)).floor()
+	else:
+		ultimate_button.position = pos.floor()
+		companion_guard.position = Vector2(maxf(safe.position.x + MARGIN + CombatReadout.WIDTH + 4.0, pos.x - 45.0), minf(pos.y, safe.end.y - 49.0)).floor()
+		combat_readout.position = Vector2(safe.position.x + MARGIN, minf(pos.y + 4.0, readout_y)).floor()
 	ultimate_label.size = ultimate_label.get_minimum_size()
 	ultimate_label.position = Vector2(
-		floorf(minf(ultimate_button.position.x + 16.0 - ultimate_label.size.x * 0.5, safe.end.x - MARGIN - ultimate_label.size.x)),
+		floorf(clampf(ultimate_button.position.x + 16.0 - ultimate_label.size.x * 0.5, safe.position.x + MARGIN, safe.end.x - MARGIN - ultimate_label.size.x)),
 		ultimate_button.position.y - ultimate_label.size.y)
 	_layout_celebration(safe)
 

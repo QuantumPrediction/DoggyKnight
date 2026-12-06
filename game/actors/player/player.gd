@@ -110,13 +110,18 @@ var rng := RandomNumberGenerator.new()   ## 暴擊用(測試可以設定種子)
 var crit_count: int = 0                  ## 嗅嗅暴擊次數(測試與除錯用)
 var play_dead_count: int = 0             ## 裝死救回的次數
 var revive_count: int = 0
+var wardrobe_path: String = WardrobeService.STATE_PATH
+var _equipped_skin_id: String = "default"
+var _skin_fx_time: float = 0.0
+var companion_ult_bursts: int = 0
 
 
 func _ready() -> void:
 	loadout = HeroClasses.get_data(GameState.hero_class)
 	character_behavior = CharacterBehavior.create(self, GameState.current_character())
 	sprite = $Sprite as AnimatedSprite2D
-	var skin_tint := WardrobeService.visual_tint(GameState.current_character())
+	_equipped_skin_id = WardrobeService.equipped_skin(GameState.current_character(), wardrobe_path)
+	var skin_tint := WardrobeService.visual_tint(GameState.current_character(), wardrobe_path)
 	if skin_tint != Color.WHITE:
 		sprite.modulate = skin_tint
 	var frames := sprite.sprite_frames
@@ -214,7 +219,9 @@ func _physics_process(delta: float) -> void:
 	abilities.update(delta)
 	_update_visuals(delta, global_position - step_start)
 	_publish_tactics()
-	if abilities.is_zooming() or abilities.roll.is_rolling():
+	_skin_fx_time += delta
+	var show_melee_ring := loadout != null and loadout.id == &"knight" and not celebrating and velocity.length() < 6.0 and _has_enemies()
+	if abilities.is_zooming() or abilities.roll.is_rolling() or _equipped_skin_id != "default" or show_melee_ring:
 		queue_redraw()
 
 
@@ -360,7 +367,11 @@ func _update_attack(delta: float, moving: bool) -> void:
 	_attack_cooldown = maxf(0.0, _attack_cooldown - delta)
 	if moving:
 		if _windup_left >= 0.0:
-			_cancel_windup()
+			# Final 35ms commit window prevents mobile thumb micro-wiggle from dropping nearly finished melee slashes.
+			if loadout != null and loadout.id == &"knight" and _windup_left <= 0.035 and _is_valid_target(_attack_target):
+				_swing()
+			else:
+				_cancel_windup()
 		return
 	if _windup_left >= 0.0:
 		_windup_left -= delta
@@ -485,7 +496,10 @@ func _spawn_trail(attack_range: float, power: bool) -> void:
 	trail.outer_radius = attack_range * (1.05 if power else 0.92)
 	# 畫面上「由上往下」:朝右時角度增加(順時針),朝左時鏡像。
 	trail.clockwise = _swing_down == (facing.x >= 0.0)
-	trail.color = POWER_TINT if power else TRAIL_TINT
+	var base_trail := TRAIL_TINT
+	if _equipped_skin_id != "default":
+		base_trail = Color(WardrobeService.accent_color(_equipped_skin_id), 0.92).lerp(Color.WHITE, 0.25)
+	trail.color = POWER_TINT if power else base_trail
 	trail.sweep_time = feel.trail_time
 	trail.fade_time = feel.trail_fade_time
 	CombatFx.layer_for(self).add_child(trail)
@@ -573,10 +587,25 @@ func use_ultimate() -> bool:
 	_ult_left = windup
 	_emit_loyalty()
 	EventBus.ultimate_used.emit()
+	_trigger_round_table_companion_rally()
 	heal(roundi(GameState.player_stats.max_vigor * minf(0.15, float(equipment_combat.effects.get("ult_heal", 0.0)))))
 	if windup <= 0.0:
 		_ultimate_strike()
 	return true
+
+
+func _trigger_round_table_companion_rally() -> void:
+	if not is_inside_tree():
+		return
+	for node in get_tree().get_nodes_in_group(&"companion"):
+		var ally := node as Node2D
+		if ally == null or not is_instance_valid(ally):
+			continue
+		companion_ult_bursts += 1
+		CombatFx.ring(self, ally.global_position, 4.0, 26.0, 0.42, Color("ffe59c"), 1.6, true)
+		var bubble := ally.get_node_or_null("SpeechBubble")
+		if bubble != null and bubble.has_method(&"show_text"):
+			bubble.call(&"show_text", "★")
 
 
 ## 必殺技還在蓄力(舉劍)中。
@@ -1246,11 +1275,20 @@ func _emit_loyalty() -> void:
 func _draw() -> void:
 	# 腳下的影子,讓位置一眼看得清楚。
 	var w := _frame_size.x * 0.32
-	draw_set_transform(Vector2(0, _frame_size.y * 0.42), 0.0, Vector2(1.0, 0.4))
+	var foot := Vector2(0, _frame_size.y * 0.42)
+	# Subtle melee reach ring while stationary with enemies present so players instantly read strike range.
+	if loadout != null and loadout.id == &"knight" and not _downed and not celebrating and velocity.length() < 6.0 and is_inside_tree() and _has_enemies():
+		var reach := character_behavior.reach(GameState.player_stats.attack_range) if character_behavior != null else GameState.player_stats.attack_range
+		var in_reach := _nearest_enemy(reach) != null
+		var ring_col := Color("ffe39b", 0.34 if in_reach else 0.16)
+		draw_arc(foot, reach, 0.0, TAU, 32, ring_col, 1.0 if in_reach else 0.75, true)
+	draw_set_transform(foot, 0.0, Vector2(1.0, 0.4))
 	draw_circle(Vector2.ZERO, w, Color(0, 0, 0, 0.25))
 	draw_set_transform(Vector2.ZERO)
+	if not _downed and _equipped_skin_id != "default":
+		_draw_wardrobe_aura(foot)
 	if loadout != null and loadout.id == &"archer" and not _downed and not celebrating and focus_fraction() > 0.02:
-		draw_arc(Vector2(0, _frame_size.y * 0.42), 7.0, -PI * 0.5, -PI * 0.5 + TAU * focus_fraction(), 24, loadout.accent, 1.2, true)
+		draw_arc(foot, 7.0, -PI * 0.5, -PI * 0.5 + TAU * focus_fraction(), 24, loadout.accent, 1.2, true)
 	# 暴衝與打滾:身後的速度線。
 	if abilities != null and (abilities.is_zooming() or abilities.roll.is_rolling()) and velocity.length() > 4.0:
 		var back := -velocity.normalized()
@@ -1259,6 +1297,41 @@ func _draw() -> void:
 		for k: int in [-1, 1]:
 			var start := (back * 7.0 + side * 3.0 * float(k)).round()
 			draw_line(start, start + (back * 5.0).round(), c, 1.0)
+
+
+func _draw_wardrobe_aura(foot: Vector2) -> void:
+	var accent := WardrobeService.accent_color(_equipped_skin_id)
+	var t := _skin_fx_time
+	draw_set_transform(foot, 0.0, Vector2(1.0, 0.45))
+	draw_arc(Vector2.ZERO, _frame_size.x * 0.46, 0.0, TAU, 24, Color(accent, 0.52 + 0.14 * sin(t * 3.2)), 1.2, true)
+	draw_set_transform(Vector2.ZERO)
+	if _equipped_skin_id == "sakura_samurai":
+		for i in 5:
+			var phase := fposmod(t * 0.55 + float(i) * 0.2, 1.0)
+			var ang := t * 1.4 + float(i) * (TAU / 5.0)
+			var px := cos(ang) * (8.0 + phase * 6.0)
+			var py := foot.y - 2.0 - (1.0 - phase) * 14.0 + sin(t * 2.5 + float(i)) * 1.5
+			var alpha := sin(phase * PI) * 0.88
+			var p := Vector2(px, py)
+			draw_circle(p, 1.35, Color(1.0, 0.72, 0.84, alpha))
+			draw_circle(p + Vector2(0.8, -0.5), 0.95, Color(1.0, 0.90, 0.95, alpha * 0.9))
+	elif _equipped_skin_id == "royal_coronation":
+		for i in 4:
+			var ang := t * 1.6 + float(i) * (TAU * 0.25)
+			var px := cos(ang) * 9.5
+			var py := foot.y - 6.0 - sin(ang * 0.5) * 5.0 - float(i % 2) * 3.0
+			var alpha := 0.55 + 0.35 * sin(t * 4.0 + float(i) * 1.7)
+			draw_circle(Vector2(px, py), 1.3, Color(1.0, 0.88, 0.44, alpha))
+	elif _equipped_skin_id == "starlight_astral":
+		for i in 5:
+			var ang := t * 1.25 + float(i) * (TAU / 5.0)
+			var px := cos(ang) * 10.5
+			var py := foot.y - 7.0 + sin(ang * 2.0) * 4.5
+			var pulse := 0.45 + 0.45 * sin(t * 4.5 + float(i) * 1.3)
+			var c := Color(0.66, 0.88, 1.0, pulse)
+			var p := Vector2(px, py)
+			draw_line(p + Vector2(-2.0, 0.0), p + Vector2(2.0, 0.0), c, 0.9)
+			draw_line(p + Vector2(0.0, -2.0), p + Vector2(0.0, 2.0), c, 0.9)
 
 
 func _fire_projectile() -> void:

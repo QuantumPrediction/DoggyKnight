@@ -11,6 +11,8 @@ var confirming := false
 var _busy := false
 var _last_forge_reveal: Dictionary = {}
 var _show_forge_odds := false
+var monthly_path: String = MonthlyBlessing.STATE_PATH
+var monthly_day_override: String = ""
 var _panel: VBoxContainer
 var _heading: Control
 var _body: VBoxContainer
@@ -418,6 +420,8 @@ func render() -> void:
 			banner.custom_minimum_size = Vector2(0, 44)
 			banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			_body.add_child(banner)
+		if group == "featured" and MonthlyBlessing.has_claimable(monthly_path, monthly_day_override):
+			_build_monthly_blessing_card()
 		for entry in CommerceCatalog.RULES.products:
 			if entry.group != group:
 				continue
@@ -431,6 +435,7 @@ func render() -> void:
 			var highlighted := not tag.is_empty() and not is_owned
 			_card_button(_body, "Product_" + entry.id, CommerceCatalog.title(entry), summary, badge, tag, _product_icon(entry), highlighted, is_owned, show_product.bind(entry.id))
 		if group == "growth":
+			_build_monthly_blessing_card()
 			_milestones()
 		if group == "currency":
 			_forge_exchange_section()
@@ -440,6 +445,74 @@ func render() -> void:
 		_note(_body, tr("UI_SHOP_PENDING_DELIVERY"))
 		_button(_body, tr("UI_SHOP_RETRY_DELIVERY"), _recover)
 	_sync_focus.call_deferred()
+
+
+func _build_monthly_blessing_card() -> void:
+	var st := MonthlyBlessing.status(monthly_path, monthly_day_override)
+	var active := bool(st.active)
+	var claimable := bool(st.claimable)
+	var title_txt := tr("UI_MONTHLY_TITLE")
+	var detail_txt: String
+	var pill_txt: String
+	var tag_txt: String
+	if not active:
+		detail_txt = tr("UI_MONTHLY_DESC")
+		pill_txt = tr("UI_FORGE_COST_GEMS") % MonthlyBlessing.COST_GEMS
+		tag_txt = tr("UI_MONTHLY_TAG_5X")
+	elif claimable:
+		detail_txt = tr("UI_MONTHLY_ACTIVE_CLAIM") % int(st.days_left)
+		pill_txt = tr("UI_MONTHLY_CLAIM_BTN")
+		tag_txt = tr("UI_SHOP_TAG_RECOMMENDED")
+	else:
+		detail_txt = tr("UI_MONTHLY_ACTIVE_DONE") % int(st.days_left)
+		pill_txt = tr("UI_AD_CLAIMED_TODAY")
+		tag_txt = ""
+	var icon := _sheet_cell(BADGES_SHEET_PATH, int(BADGES_SHEET_SLOTS["monthly_pass"]), 2, 2)
+	var card := _card_button(_body, "MonthlyBlessingCard", title_txt, detail_txt, pill_txt, tag_txt, icon if icon != null else StoryArt.ui_icon("icon_exp"), not active or claimable, active and not claimable, _action_monthly_blessing)
+	card.disabled = active and not claimable
+
+
+func _action_monthly_blessing() -> void:
+	if _busy:
+		return
+	var st := MonthlyBlessing.status(monthly_path, monthly_day_override)
+	var current: Dictionary = service.snapshot.call() if service != null and service.snapshot.is_valid() else {"profile": GameState.profile, "equipment": GameState.equipment}
+	var result: Dictionary
+	if not bool(st.active):
+		if int(current.equipment.get("gems", 0)) < MonthlyBlessing.COST_GEMS:
+			_feedback.text = tr("UI_MONTHLY_INSUFFICIENT") % MonthlyBlessing.COST_GEMS
+			return
+		if service != null and service.store != null and service.snapshot.is_valid() and service.adopt.is_valid():
+			result = SaveService.new(service.store).commit(current, func(candidate: Dictionary) -> Dictionary:
+				return MonthlyBlessing.prepare_activate(candidate, monthly_path))
+			if result.get("ok", false):
+				MonthlyBlessing.commit_activate(result, monthly_path)
+				service.adopt.call(result.saved)
+				result.erase("saved")
+		else:
+			result = MonthlyBlessing.activate(current, monthly_path)
+		if result.get("ok", false):
+			UiKit.play_fanfare(&"epic")
+			_feedback.text = tr("UI_MONTHLY_ACTIVATED")
+			render()
+		else:
+			_feedback.text = message(result)
+	elif bool(st.claimable):
+		if service != null and service.store != null and service.snapshot.is_valid() and service.adopt.is_valid():
+			result = SaveService.new(service.store).commit(current, func(candidate: Dictionary) -> Dictionary:
+				return MonthlyBlessing.prepare_claim_daily(candidate, monthly_path, monthly_day_override))
+			if result.get("ok", false):
+				MonthlyBlessing.commit_claim_daily(result, monthly_path)
+				service.adopt.call(result.saved)
+				result.erase("saved")
+		else:
+			result = MonthlyBlessing.claim_daily(current, monthly_path, monthly_day_override)
+		if result.get("ok", false):
+			UiKit.play_fanfare(&"forge")
+			_feedback.text = tr("UI_MONTHLY_CLAIMED") % [int(result.gems), int(result.coins)]
+			render()
+		else:
+			_feedback.text = message(result)
 
 
 func _forge_exchange_section() -> void:

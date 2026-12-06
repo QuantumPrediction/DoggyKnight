@@ -749,7 +749,7 @@ UI_CHAR_TRIAL_AVAILABLE,今日還有一局試玩名額。,1 free trial available
 UI_CHAR_RESET_IN,下一次更新：%02d 小時 %02d 分鐘,Resets in %02dh %02dm,次の更新まで：%02d時間 %02d分
 UI_CHAR_START_TRIAL,開始一局試玩,Start Trial Run,お試し出撃する
 UI_CHAR_TRIAL_COMPLETE,這一章試玩已完成。可選擇已擁有的角色繼續旅途。,Chapter trial complete. Pick an owned hero to continue.,この章のお試しは完了しました。所持騎士で続けられます。
-UI_CHAR_BUNDLE_ACCESS,包含於成長基金或全角色包；商店稍後開放。,Included in Growth Fund or All-Heroes Bundle.,成長ファンドまたは全騎士パックに含まれます。
+UI_CHAR_BUNDLE_ACCESS,包含於成長基金或全角色包，可於王室商店解鎖。,Included in Growth Fund or All-Heroes Bundle in the Royal Shop.,成長ファンドまたは全騎士パック（王室ショップ）で解放可能。
 UI_CHAR_VISIT_NOTICE,六角獨立試玩 · 不影響冒險存檔,Roster Preview · Normal save untouched,6騎士独立プレビュー · 通常セーブに影響しません
 UI_CHAR_COUNTER_READY,反擊已就緒,Counter Ready,反撃準備OK
 UI_CHAR_GUARD_ACTIVE,正面格擋中,Guarding,正面ガード中
@@ -873,9 +873,9 @@ UI_SHOP_TAG_BEST_VALUE,最高回饋,Best Value,最大還元
 UI_FORGE_SECTION,王室鍛造補給 · 消耗寶石與多餘碎片,Royal Forge · Spend Gems & Extra Shards,王室鍛造補給 · ジェム＆余剰かけら交換
 UI_FORGE_PITY_HINT,保底進度：再抽 %d 次必出史詩裝備或星鐵大禮,Epic Pity: %d pulls to guaranteed Epic gear or Star-Iron,天井まであと %d 回でエピック装備または星鉄確定
 UI_FORGE_CHEST_1,鍛造寶箱 ×1,Forge Chest x1,鍛造宝箱 ×1
-UI_FORGE_CHEST_1_DETAIL,60 寶石 · 必得星鐵與金幣，20% 機率出史詩（10 抽保底）,"60 Gems · Guaranteed Star-Iron & Coins, 20% Epic (10-pull pity)",60ジェム · 星鉄＆コイン確定、20%でエピック（10回天井）
+UI_FORGE_CHEST_1_DETAIL,40 寶石 · 必得大量星鐵與金幣，20% 機率出史詩（10 抽保底）,"40 Gems · Rich Star-Iron & Coins, 20% Epic rate (10-pull pity)",40ジェム · 星鉄＆コイン大量確定、20%でエピック（10回天井）
 UI_FORGE_CHEST_10,鍛造十連箱,Forge Chest x10,鍛造10連宝箱
-UI_FORGE_CHEST_10_DETAIL,540 寶石（9 折）· 必含至少 1 次史詩裝備或 25 星鐵大獎,540 Gems (10% off) · Guaranteed Epic gear or 25 Star-Iron,540ジェム（10%割引）· エピック装備または星鉄25確定
+UI_FORGE_CHEST_10_DETAIL,360 寶石（9 折）· 必含史詩神裝或 35 星鐵＋豐富鍛造資源,360 Gems (10% off) · Guaranteed Epic gear or 35 Star-Iron + rich loot,360ジェム（10%割引）· エピック装備または星鉄35＋豪華資源確定
 UI_FORGE_SHARD_CRATE,星鐵鍛造匣,Star-Iron Crate,星鉄鍛造箱
 UI_FORGE_SHARD_CRATE_DETAIL,50 寶石 → 直接兌換 18 星鐵（鍛造升階專用）,50 Gems -> 18 Star-Iron for gear upgrades,50ジェム → 星鉄18個に直接交換（装備強化用）
 UI_FORGE_COIN_POUCH,皇家金幣袋,Royal Coin Pouch,王室コイン袋
@@ -1186,14 +1186,14 @@ UI_FORGE_ODDS_BTN,機率與保底說明,Drop Rates & Pity,提供割合・天井
 UI_FORGE_ODDS_TITLE,王室鍛造機率與保底公開,Royal Forge Drop Rates,王室鍛造の提供割合
 UI_FORGE_ODDS_BODY,"史詩裝備基礎機率：20%%／抽
 10 抽保底必出史詩（尚餘 %d 抽）
-重複史詩自動轉換：25 星鐵＋180 金幣
-非史詩獎勵：10–16 星鐵＋180–300 金幣","Epic gear base rate: 20%% per pull
+重複史詩自動轉換：35 星鐵＋250 金幣
+非史詩獎勵：16–24 星鐵＋240–360 金幣","Epic gear base rate: 20%% per pull
 Guaranteed Epic every 10 pulls (%d left)
-Duplicate Epic converts to 25 Star Iron + 180 Coins
-Non-Epic: 10-16 Star Iron + 180-300 Coins","エピック装備基礎確率：20%%／回
+Duplicate Epic converts to 35 Star Iron + 250 Coins
+Non-Epic: 16-24 Star Iron + 240-360 Coins","エピック装備基礎確率：20%%／回
 10回天井でエピック確定（残り%d回）
-重複エピック変換：星鉄25＋コイン180
-通常報酬：星鉄10–16＋コイン180–300"
+重複エピック変換：星鉄35＋コイン250
+通常報酬：星鉄16–24＋コイン240–360"
 UI_PRIVACY_ANALYTICS_ON,匿名分析：開,Analytics: On,匿名分析：オン
 UI_PRIVACY_ANALYTICS_OFF,匿名分析：關,Analytics: Off,匿名分析：オフ
 UI_PRIVACY_POLICY_BTN,隱私與合規,Privacy Info,プライバシー
@@ -1208,3 +1208,18 @@ UI_PRIVACY_CLOUD_OFFLINE,本機離線存檔（雲端待機中）,Local Save (Clo
 UI_PRIVACY_CLOUD_LIVE,雲端存檔已連線,Cloud Save Active,クラウド保存有効
 UI_PRIVACY_CONSENT_SAVED_ON,已開啟匿名分析（離線模式僅記於本機）。,Analytics enabled (local buffer only while offline).,匿名分析をオンにしました（オフライン時は端末内のみ）。
 UI_PRIVACY_CONSENT_SAVED_OFF,已關閉匿名分析並清除本機紀錄。,Analytics disabled and local buffer cleared.,匿名分析をオフにし、端末内履歴を削除しました。
+UI_MONTHLY_TITLE,王室月卡祝福,Royal Blessing,王室マンスリー
+UI_MONTHLY_DESC,日領 50 寶石＋120 金幣 · 巡邏+10%,50 Gems + 120 Coins/day · +10% Patrol,毎日50ジェム＋120コイン・巡回+10%
+UI_MONTHLY_TAG_5X,5 倍超值,5× Value,5倍お得
+UI_MONTHLY_ACTIVE_CLAIM,剩餘 %d 天 · 可領 50 寶石＋120 金幣,%d days left · Claim 50 Gems + 120 Coins,残り%d日 · 50ジェム＋120コイン受取可
+UI_MONTHLY_ACTIVE_DONE,剩餘 %d 天 · 巡邏金幣 +10% 生效中,%d days left · +10% Patrol Coins active,残り%d日 · 巡回コイン+10%適用中
+UI_MONTHLY_CLAIM_BTN,領取今日,Claim,受取
+UI_MONTHLY_INSUFFICIENT,寶石不足，啟動 30 日月卡祝福需 %d 寶石。,Need %d Gems to activate 30-Day Royal Blessing.,ジェム不足です。30日祝福の解放には%dジェム必要です。
+UI_MONTHLY_ACTIVATED,30 日王室祝福已啟動！立即領取今日份 50 寶石吧！,30-Day Royal Blessing activated! Claim today's 50 Gems now!,30日王室祝福を開始しました！本日の50ジェムを受け取ろう！
+UI_MONTHLY_CLAIMED,已領取月卡祝福：%d 寶石 · %d 金幣！,Monthly Blessing claimed: %d Gems · %d Coins!,マンスリー祝福を受取：%dジェム・%dコイン！
+UI_CTRL_HAND_RIGHT,慣用手：右手,Hand: Right,操作：右手
+UI_CTRL_HAND_LEFT,慣用手：左手,Hand: Left,操作：左手
+UI_CTRL_DTAP_OFF,雙擊必殺：關,2×Tap Ult: Off,2回必殺：オフ
+UI_CTRL_DTAP_ON,雙擊必殺：開,2×Tap Ult: On,2回必殺：オン
+UI_FAILURE_GROWTH_GIFT,★ 旅途日誌／王室商店有免費好禮可領，先領取再戰更輕鬆！,★ Free rewards await in Journey Log / Royal Shop—claim to power up!,★ 旅の日誌・ショップに無料報酬あり！受け取って強化しよう！
+UI_FAILURE_GROWTH_ARMORY,★ 軍械工坊有足夠資源強化裝備，強化後再挑戰吧！,★ You have enough Coins/Star Iron to upgrade gear in the Armory!,★ 武器工房で装備を強化できます！鍛えて再挑戦しよう！

@@ -37,20 +37,20 @@ Required green thresholds before signing any store build:
    - Upload the **18 pre-generated, zero-Tofu opaque RGB store assets** under `store/screenshots/generated/{zh_TW,en,ja}/` (15 `1080×1920` portrait cards framed with `promo_frame_portrait.webp` + 3 localized `1024×500` Excalibur Feature Graphics) along with `assets/app_icon/icon_1024.png` (App Store) and `assets/app_icon/play_icon_512.png` (Google Play). Regenerate anytime via `python3 store/screenshots/generate_store_pack.py`.
 4. **Create Canonical 12 In-App Product SKUs** (matching `NativeStoreBridge.SKU_MAP` 1-to-1):
 
-| Internal ID | Store SKU (`com.quantumprediction.doggyknight.*`) | Type | Ref USD |
+| Internal ID | Store SKU (`com.quantumprediction.doggyknight.*`) | Type | Ref USD (SSOT `catalog.tres`) |
 | :--- | :--- | :--- | :--- |
 | `starter_pack` | `com.quantumprediction.doggyknight.starter_pack` | Non-Consumable | $1.99 |
 | `remove_ads` | `com.quantumprediction.doggyknight.remove_ads` | Non-Consumable | $4.99 |
-| `hero_moon_sage` | `com.quantumprediction.doggyknight.hero_moon_sage` | Non-Consumable | $2.99 |
+| `hero_moon_sage` | `com.quantumprediction.doggyknight.hero_moon_sage` | Non-Consumable | $1.99 |
 | `hero_forest_ranger` | `com.quantumprediction.doggyknight.hero_forest_ranger` | Non-Consumable | $2.99 |
 | `hero_shield_warden` | `com.quantumprediction.doggyknight.hero_shield_warden` | Non-Consumable | $3.99 |
 | `hero_storm_weaver` | `com.quantumprediction.doggyknight.hero_storm_weaver` | Non-Consumable | $3.99 |
-| `all_heroes` | `com.quantumprediction.doggyknight.all_heroes` | Non-Consumable | $9.99 |
-| `growth_fund` | `com.quantumprediction.doggyknight.growth_fund` | Non-Consumable | $7.99 |
-| `gems_120` | `com.quantumprediction.doggyknight.gems_120` | Consumable | $0.99 |
-| `gems_360` | `com.quantumprediction.doggyknight.gems_360` | Consumable | $2.99 |
-| `gems_800` | `com.quantumprediction.doggyknight.gems_800` | Consumable | $5.99 |
-| `gems_1800` | `com.quantumprediction.doggyknight.gems_1800` | Consumable | $11.99 |
+| `all_heroes` | `com.quantumprediction.doggyknight.all_heroes` | Non-Consumable | $11.99 |
+| `growth_fund` | `com.quantumprediction.doggyknight.growth_fund` | Non-Consumable | $8.99 |
+| `gems_120` | `com.quantumprediction.doggyknight.gems_120` | Consumable | $1.99 |
+| `gems_360` | `com.quantumprediction.doggyknight.gems_360` | Consumable | $4.99 |
+| `gems_800` | `com.quantumprediction.doggyknight.gems_800` | Consumable | $9.99 |
+| `gems_1800` | `com.quantumprediction.doggyknight.gems_1800` | Consumable | $19.99 |
 
 ---
 

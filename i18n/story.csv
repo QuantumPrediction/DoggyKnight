@@ -6,7 +6,7 @@ SPEAKER_BLACK_KNIGHT,黑騎士,Black Knight,黒騎士
 SPEAKER_MORGANA,神秘的聲音,Mysterious Voice,なぞの声
 SPEAKER_SCARECROW_CAPTAIN,稻草人隊長,Scarecrow Captain,かかし隊長
 SPEAKER_CROW,烏鴉,Crow,カラス
-STORY_PROLOGUE_01,很久很久以前，狗狗的王國「卡美洛」失去了國王。,"Long, long ago, the dog kingdom of Camelot lost its king.",むかしむかし、犬たちの王国「キャメロット」は王さまを失いました。
+STORY_PROLOGUE_01,很久很久以前，老犬王遠行前往阿瓦隆安息，狗狗王國「卡美洛」失去了國王。,"Long, long ago, the kindly old Dog King sailed to Avalon, and the dog kingdom of Camelot lost its king.",むかしむかし、優しき老犬王がアヴァロンへ旅立ち、犬たちの王国「キャメロット」は王さまを失いました。
 STORY_PROLOGUE_02,城外的山丘上，出現了一塊插著寶劍的大石頭。,On a hill outside the castle stood a great stone holding a shining sword.,城外の丘に、宝剣が突き刺さった大きな岩が現れました。
 STORY_PROLOGUE_03,石上刻著：「拔出此劍者，即為卡美洛之王。」,"Carved into the stone: ""Whoso pulleth out this sword is King of Camelot.""",岩にはこう刻まれていました。「この剣を抜きし者こそ、キャメロットの王なり」
 STORY_PROLOGUE_04,驕傲的騎士們一個接一個地試，寶劍卻一動也不動。,"Proud knights tried one after another, yet the sword never budged.",誇り高い騎士たちが次々と挑みましたが、剣はびくともしません。
@@ -18,9 +18,9 @@ STORY_L1_BEFORE_03,咳咳。老夫是魔法師梅林。小狗，寶劍選中了�
 STORY_L1_BEFORE_04,……那可以丟給我撿嗎？,…So can you throw it for me to fetch?,……じゃあ、投げてとってこいしてくれる？
 STORY_L1_BEFORE_05,當然不行！咦？那些稻草人怎麼自己動起來了？,Certainly not! Wait—why are those scarecrows moving on their own?!,できるわけなかろう！おや、あのかかしたちが勝手に動き出したぞ？！
 STORY_L1_BEFORE_06,按住畫面就能走動，停下來就會揮劍。去吧，黃金騎士！,"Hold the screen to move, and stop to swing your sword. Go, Golden Knight!",画面を押して移動、止まると剣を振るよ。ゆけ、ゴールデンナイト！
-STORY_L1_AFTER_01,做得好！這些稻草人被人施了魔法。,Splendid! Someone cast a spell on those scarecrows.,見事じゃ！あのかかしたちは誰かの魔法で操られておったな。
+STORY_L1_AFTER_01,做得好！這些稻草人被誰施了魔法。,Splendid! Someone cast a spell on those scarecrows.,見事じゃ！あのかかしたちは誰かの魔法で操られておったな。
 STORY_L1_AFTER_02,梅林爺爺，我們要去哪裡？,"Grandpa Merlin, where are we going?",マーリンじいちゃん、ぼくたちどこへ行くの？
-STORY_L1_AFTER_03,卡美洛城！只要守城的人認同你，你就是新的國王。,"To Camelot Castle! Once its guardians accept you, you'll be the new king.",キャメロット城じゃ！城の守り手たちに認められれば、おぬしが新しい王じゃよ。
+STORY_L1_AFTER_03,卡美洛城！只要守城騎士認同你，你就是新的國王。,"To Camelot Castle! Once its guardian knights accept you, you'll be the new king.",キャメロット城じゃ！城の守り騎士たちに認められれば、おぬしが新しい王じゃよ。
 STORY_L1_AFTER_04,國王可以每天玩撿樹枝嗎？,Does the king get to play fetch every single day?,王さまになったら、毎日とってこいできるの？
 STORY_L1_AFTER_05,……路上再說吧。,…Let's talk about that on the way.,……それは道すがら話すとしよう。
 STORY_L2_BEFORE_01,好香的麥田！,"Ooh, the wheatfield smells so good!",わあ、麦畑のいいにおい！
@@ -63,7 +63,7 @@ STORY_L6_BEFORE_02,想進卡美洛城，先勝過我的劍。,"To enter Camelot,
 STORY_L6_BEFORE_03,金毛，我掩護你！,"Goldie, I've got your back!",ゴールデン、援護するぞ！
 STORY_L6_BEFORE_04,汪！,Woof!,ワン！
 STORY_L6_AFTER_01,黑騎士的盔甲散落一地——裡面空空如也。,The Black Knight's armor clattered apart—completely empty inside.,黒騎士の鎧が崩れ落ちました――中身は空っぽでした。
-STORY_L6_AFTER_02,果然……盔甲裡沒有人，只有魔法。,"Just as I thought… no one inside, only magic.",やはりな……中には誰もおらず、魔法だけじゃった。
+STORY_L6_AFTER_02,果然……盔甲裡誰也沒有，只有魔法。,"Just as I thought… nobody inside, only magic.",やはりな……中には誰もおらず、魔法だけじゃった。
 STORY_L6_AFTER_03,呵呵……被寶劍選中的小狗嗎？真有意思。,Hehe… a puppy chosen by the sword? How amusing.,ふふ……剣に選ばれた子犬ですって？面白いわ。
 STORY_L6_AFTER_04,卡美洛遲早是我的。我們後會有期。,Camelot will be mine sooner or later. Until we meet again.,キャメロットはいずれ私のもの。また会いましょうね。
 STORY_L6_AFTER_05,城門緩緩打開，狗狗們歡呼著迎接新的騎士。,The castle gates swung open as dogs cheered their new knight.,城門がゆっくりと開き、犬たちが新しい騎士を歓声で迎えました。
@@ -133,7 +133,7 @@ STORY_C2L5_BEFORE_02,稻草人又來了！還有魔法書！,More scarecrows! An
 STORY_C2L5_BEFORE_03,這是最後一道防線。衝過去！,This is the last defense line. Break through!,ここが最後の防衛線だ。突破するぞ！
 STORY_C2L5_AFTER_01,好大的……綠色騎士？,"Whoa, a giant… green knight?",うわあ、おおきな……みどりの騎士？
 STORY_C2L5_AFTER_02,是綠騎士！花園的守護者，連他也中咒了。,The Green Knight! Even the garden's guardian is cursed.,緑の騎士じゃ！庭園の守り手まで呪われておる。
-STORY_C2L6_BEFORE_01,哈哈哈！來者何人？,Hahaha! Who approaches?,ははは！何者だ！
+STORY_C2L6_BEFORE_01,哈哈哈！來者是誰？,Hahaha! Who approaches?,ははは！何者だ！
 STORY_C2L6_BEFORE_02,金毛！來叫醒大家的！,Goldie! Here to wake everyone up!,ゴールデン！みんなを起こしに来たよ！
 STORY_C2L6_BEFORE_03,好！來玩「葉子帽遊戲」吧！,"Splendid! Let's play the ""Leaf-Hat Game""!",よし！「葉っぱ帽子ゲーム」で勝負だ！
 STORY_C2L6_BEFORE_04,打掉我頭上的葉子帽，就算你贏！,"Knock the leaf hat off my head, and you win!",わしの頭の葉っぱ帽子を落としたら、おまえの勝ちだ！
@@ -149,7 +149,7 @@ STORY_C2L6_AFTER_07,老魔法師，借你一用。呵呵呵……,"Old wizard, I
 STORY_C2_TEASER_01,第三章「湖中仙女」已經開啟！,"Chapter 3 ""Lady of the Lake"" is now unlocked!",第3章「湖の乙女」が開放されました！
 STORY_C3_PROLOGUE_01,梅林被抓走了，加冕禮只好延期。,"With Merlin abducted, the coronation had to wait.",マーリンが連れ去られ、戴冠式は延期になりました。
 STORY_C3_PROLOGUE_02,摩根娜的高塔，在迷霧湖中央的小島上。,Morgana's tower stood on an isle in the misty lake.,モルガナの塔は、霧の湖の真ん中にある小島にそびえていました。
-STORY_C3_PROLOGUE_03,湖邊，一位白色的仙女從水中升起。,"At the shore, a radiant white lady rose from the water.",湖畔で、真っ白な乙女が水面から現れました。
+STORY_C3_PROLOGUE_03,湖邊，一位毛色如雪的白犬仙女從水中升起。,"At the shore, a snow-white Samoyed spirit rose gracefully from the water.",湖畔で、雪のように白い犬の乙女が水面から現れました。
 STORY_C3_PROLOGUE_04,被石中劍選中的孩子，我等你很久了。,"Child chosen by Excalibur, I have waited long for you.",岩の剣に選ばれし子よ、ずっとお待ちしておりました。
 STORY_C3L1_BEFORE_01,我是湖中仙女。湖上的霧，是摩根娜的魔法。,I am the Lady of the Lake. Morgana's magic shrouds these waters.,私は湖の乙女。湖の霧はモルガナの魔法です。
 STORY_C3L1_BEFORE_02,我要救梅林爺爺！,I have to rescue Grandpa Merlin!,マーリンじいちゃんを助けなきゃ！
@@ -167,7 +167,7 @@ STORY_C3_CAMP1_01,金毛，你知道摩根娜為甚麼想要王國嗎？,"Goldie
 STORY_C3_CAMP1_02,因為她很貪心？,Because she's greedy?,欲張りだから？
 STORY_C3_CAMP1_03,很久以前，圓桌從來沒有邀請過她。,"Long ago, the Round Table never invited her.",ずっと昔、円卓は一度も彼女を招かなかったのです。
 STORY_C3_CAMP1_04,……就因為她是狐狸？,…Just because she's a fox?,……きつねだからってだけで？
-STORY_C3_CAMP1_05,大家都怕她的魔法。所以她一直是一個人。,Everyone feared her magic. So she was always alone.,みんな彼女の魔法を恐れて。だからずっと一人ぼっちでした。
+STORY_C3_CAMP1_05,大家都怕她的魔法。所以她總是孤零零的。,Everyone feared her magic. So she was always all alone.,みんな彼女の魔法を恐れて。だからずっとひとりぼっちでした。
 STORY_C3L3_BEFORE_01,月光石陣，是古老魔法的通道。,The Moonstone Circle is an ancient magical crossing.,月光の石陣は、いにしえの魔法の道しるべです。
 STORY_C3L3_BEFORE_02,嘎！摩根娜大人說，你們會迷路到天亮！,Caw! Lady Morgana says you'll stay lost till dawn!,カァ！モルガナさま曰く、朝まで迷子になるそうだ！
 STORY_C3L3_BEFORE_03,我的鼻子很靈，才不會迷路！,My nose is super sharp—I never get lost!,ぼくの鼻はいいんだから、迷子になんかならないよ！
@@ -182,14 +182,14 @@ STORY_C3L4_AFTER_01,……小狗。去吧。她在等你。,…Little pup. Go on
 STORY_C3L4_AFTER_02,嗯。謝謝你，黑騎士。,"Okay. Thank you, Black Knight.",うん。ありがとう、黒騎士さん。
 STORY_C3L4_AFTER_03,今晚在洞口休息。明天，就是高塔了。,"Rest at the cave mouth tonight. Tomorrow, the tower.",今夜は洞窟の入り口で休みましょう。明日はいよいよ塔です。
 STORY_C3_CAMP2_01,金毛，打完這一仗，你就是國王了。,"Goldie, after this battle, you will be king.",ゴールデン、この戦いが終わればあなたは王さまです。
-STORY_C3_CAMP2_02,嗯……當了國王，我想先邀請一個人。,"Yeah… once I'm king, there's someone I want to invite first.",うん……王さまになったら、最初に招待したい人がいるんだ。
+STORY_C3_CAMP2_02,嗯……當了國王，我想先邀請一位特別的夥伴。,"Yeah… once I'm king, there's a special friend I want to invite first.",うん……王さまになったら、最初に招待したい特別な仲間がいるんだ。
 STORY_C3_CAMP2_03,誰？,Who?,どなたですか？
 STORY_C3_CAMP2_04,秘密！,It's a secret!,ひみつ！
-STORY_C3_CAMP2_05,……石中劍選對人了。,…Excalibur chose wisely.,……岩の剣は、本当によい方を選びましたね。
+STORY_C3_CAMP2_05,……石中劍選對主人了。,…Excalibur chose its true master wisely.,……岩の剣は、本当によい主を選びましたね。
 STORY_C3L5_BEFORE_01,呵呵，竟然來到這裡了。,"Hehe, you actually made it this far.",ふふ、本当にここまで来るなんてね。
 STORY_C3L5_BEFORE_02,狐火、影狼、石像鬼，全部送給你們！,"Foxfires, Shadow Wolves, Gargoyles—all yours!",きつね火も影オオカミもガーゴイルも、全部あげるわ！
 STORY_C3L5_BEFORE_03,金毛，一路衝上塔頂吧！,"Charge straight to the summit, Goldie!",ゴールデン、このまま塔の頂上まで駆け上がれ！
-STORY_C3L5_AFTER_01,金、金毛？是你嗎？,G-Goldie? Is that you?!,ご、ゴールデン？おぬしか？！
+STORY_C3L5_AFTER_01,金、金毛？其實摩根娜天天泡熱茶給我，她只是太孤單了！,"G-Goldie?! Honestly, Morgana brewed me warm tea every day—she's just lonely!",ご、ゴールデン？！実はモルガナは毎日温かいお茶を淹れてくれてな、ただ寂しいだけなのじゃ！
 STORY_C3L5_AFTER_02,梅林爺爺！我來救你了！,Grandpa Merlin! I came to save you!,マーリンじいちゃん！助けに来たよ！
 STORY_C3L6_BEFORE_01,終於見面了，被寶劍選中的小狗。,"We meet at last, little pup chosen by the blade.",やっと会えたわね、剣に選ばれた子犬ちゃん。
 STORY_C3L6_BEFORE_02,卡美洛從不歡迎我。所以，我要它變成我的！,Camelot never welcomed me. So I'll make it mine!,キャメロットは私を歓迎してくれなかった。だから奪うの！
@@ -199,9 +199,9 @@ STORY_C3L6_BEFORE_05,她瞬間移動前，地上會亮起月光圈！,A moonlit 
 STORY_C3L6_AFTER_01,摩根娜的法杖落在地上，紫色的霧散了。,"Morgana's staff clattered down, and the violet mist faded.",モルガナの杖が落ち、紫の霧がすっと消えました。
 STORY_C3L6_AFTER_02,……為甚麼不趕我走？,…Why aren't you chasing me away?,……どうして私を追い出さないの？
 STORY_C3L6_AFTER_03,要不要一起玩撿樹枝？,Wanna play fetch together?,一緒にとってこい、やらない？
-STORY_C3L6_AFTER_04,……從來沒有人邀請過我。,…Nobody has ever invited me before.,……誰かに誘われたことなんて、一度もなかった。
+STORY_C3L6_AFTER_04,……從來沒有誰邀請過我。,…Nobody has ever invited me before.,……誰かに誘われたことなんて、一度もなかった。
 STORY_C3L6_AFTER_05,圓桌，一直都留著妳的位子。,The Round Table has always kept a seat for you.,円卓には、ずっとあなたの席が空いていたのじゃよ。
-STORY_C3L6_AFTER_06,三天後，金毛在圓桌前戴上了王冠。,"Three days later, Goldie received the crown before the Round Table.",三日後、ゴールデンは円卓の前で王冠を授かりました。
+STORY_C3L6_AFTER_06,三天後，金毛戴上王冠；湖中仙女贈與阿瓦隆湖水所鑄的「守護劍鞘」，約定天下太平時一同歸還於湖。,"Three days later, Goldie received the crown; the Lady of the Lake bestowed Avalon's lake-forged scabbard to guard Camelot until peace returns to the lake.",三日後、ゴールデンは王冠を授かり、湖の乙女からアヴァロンの水で鍛えた「守護の鞘」を託されました。平和が満ちた日に湖へ還す約束とともに。
 STORY_C3L6_AFTER_07,國王的第一道命令：每天都是撿樹枝日！,First royal decree: Every day is Fetch Day!,王さまの最初の命令：毎日が「とってこいの日」！
 STORY_C3L6_AFTER_08,……真是個傻國王。呵呵。,…What a silly little king. Hehe.,……ほんとにおバカな王さまね。ふふっ。
 STORY_C3L6_AFTER_09,從此，卡美洛的每一天都充滿了笑聲。,"From then on, laughter filled Camelot every single day.",それからというもの、キャメロットは毎日笑い声であふれました。
@@ -258,7 +258,7 @@ STORY_C4L4_AFTER_01,將軍的殼上，刻著一個黑色的狼頭。,A black wol
 STORY_C4L4_AFTER_02,黑狼頭……那是莫德雷德的紋章。,A black wolf… that's Mordred's emblem.,黒い狼……モードレッドの紋章じゃな。
 STORY_C4L4_AFTER_03,莫德雷德是誰？,Who's Mordred?,モードレッドって誰？
 STORY_C4L4_AFTER_04,一個拔不出石中劍的騎士。今晚再說吧。,A knight who couldn't pull Excalibur. More tonight.,岩の剣を抜けなかった騎士じゃ。続きは今夜話そう。
-STORY_C4_CAMP2_01,莫德雷德是很有才華的騎士。,Mordred was a truly gifted knight.,モードレッドはとても才能ある騎士じゃった。
+STORY_C4_CAMP2_01,莫德雷德原本是王城最嚴厲的杜賓犬騎士，離開後以「黑狼」為徽。,"Mordred was once Camelot's fiercest Doberman knight; after leaving, he took the lone black wolf as his crest.",モードレッドはかつて城で最も厳格なドーベルマン騎士じゃった。去った後、孤高の黒狼を紋章にしたのじゃ。
 STORY_C4_CAMP2_02,寶劍沒有選他，他就離開了卡美洛。,"When the sword didn't choose him, he left Camelot.",剣に選ばれなかったとき、キャメロットを去ったのじゃ。
 STORY_C4_CAMP2_03,他一定很難過吧。,He must have felt really sad.,きっと、すごく悲しかったんだろうな。
 STORY_C4_CAMP2_04,難過也不能偷大家的香腸！,Feeling sad is no excuse to steal everyone's sausages!,悲しくてもみんなのソーセージを盗んじゃダメだぞ！
@@ -318,8 +318,8 @@ STORY_C5L4_AFTER_02,又是莫德雷德。他到底想做甚麼？,Mordred again.
 STORY_C5L4_AFTER_03,是他吵醒了兩條龍，想讓卡美洛大亂。,He woke the twin dragons to throw Camelot into chaos.,二頭の竜を起こして、キャメロットを混乱させる気じゃな。
 STORY_C5_CAMP2_01,金毛，聽得見嗎？我用水晶球跟你說話。,"Goldie, can you hear me? I'm speaking via crystal ball.",ゴールデン、聞こえる？水晶玉で話しているの。
 STORY_C5_CAMP2_02,摩根娜！,Morgana!,モルガナ！
-STORY_C5_CAMP2_03,莫德雷德偷走了石中劍的劍鞘。,Mordred stole Excalibur's scabbard.,モードレッドがエクスカリバーの鞘を盗んだわ。
-STORY_C5_CAMP2_04,劍鞘？那是保護持劍者的魔法啊！,The scabbard?! That's the magic protecting the wielder!,鞘じゃと？！持ち主を守る魔法の品じゃぞ！
+STORY_C5_CAMP2_03,莫德雷德偷走了湖中仙女賜給你的阿瓦隆劍鞘。,Mordred stole the Avalon scabbard the Lady of the Lake gave you.,モードレッドが、湖の乙女から授かったアヴァロンの鞘を盗んだわ。
+STORY_C5_CAMP2_04,阿瓦隆劍鞘？！那裡面封存著護身與喚影的古老魔法啊！,The Avalon scabbard?! It seals ancient guardian and shadow-binding magic!,アヴァロンの鞘じゃと？！あれには守護と影を呼ぶ古の魔法が封じられておるのじゃ！
 STORY_C5_CAMP2_05,有了劍鞘，他很難被打倒……要小心。,"With it, he's nearly untouchable… please be careful.",あれがあると倒すのがとても難しいわ……気をつけてね。
 STORY_C5L5_BEFORE_01,好熱！剛才明明還在下雪！,So hot! It was literally snowing a minute ago!,あっつい！さっきまで雪が降ってたのに！
 STORY_C5L5_BEFORE_02,這裡是紅龍的地盤，火蜥蜴特別多！,This is the Red Dragon's turf—salamanders everywhere!,ここは赤竜の縄張りだ、火トカゲだらけだよ！
@@ -337,7 +337,7 @@ STORY_C5L6_AFTER_02,我用樹枝量過了，你們的尾巴一樣長！,I measur
 STORY_C5L6_AFTER_03,……一樣長？,…The exact same length?,……同じ長さ？
 STORY_C5L6_AFTER_04,那我們吵了一千年……是為了甚麼？,Then what did we argue for a thousand years about?!,じゃあ千年間、俺たちは何のためにケンカしてたんだ……？
 STORY_C5L6_AFTER_05,兩條龍哈哈大笑。山上的雪停了，火也熄了。,Both dragons burst out laughing. Snow and fire calmed at once.,二頭の竜は大笑い。山の雪は止み、炎も静かに消えました。
-STORY_C5L6_AFTER_06,小狗，莫德雷德往卡美洛去了。快回去！,"Pup, Mordred marched toward Camelot. Hurry back!",子犬よ、モードレッドがキャメロットへ向かったぞ。急いで戻れ！
+STORY_C5L6_AFTER_06,小狗，快騎上我們的背！莫德雷德往卡美洛去了，我們送你飛回去！,"Pup, hop on our backs! Mordred marched on Camelot—we'll fly you straight home!",子犬よ、背中へ乗れ！モードレッドがキャメロットへ向かったぞ、空から送ってやる！
 STORY_C5L6_AFTER_07,這時，卡美洛的城牆上，升起了黑狼的旗子。,"Just then, black wolf banners rose over Camelot's walls.",そのころ、キャメロットの城壁に黒狼の旗が掲げられました。
 STORY_C5_TEASER_01,最終章「卡姆蘭之戰」已經開啟！,"Final Chapter ""Battle of Camlann"" is now unlocked!",最終章「カムランの戦い」が開放されました！
 STORY_C6_PROLOGUE_01,金毛不在的時候，莫德雷德佔領了卡美洛。,"While Goldie was away, Mordred seized Camelot.",ゴールデンの留守に、モードレッドがキャメロットを占領しました。
@@ -354,7 +354,7 @@ STORY_C6L2_BEFORE_01,看！提燈的小鬼火在幫影子回復力氣！,Look! T
 STORY_C6L2_BEFORE_02,那就先打提燈的！,Then knock out the lantern ones first!,じゃあ提灯のやつから先に倒そう！
 STORY_C6L2_BEFORE_03,聰明！我掩護你！,Smart! I'll cover you!,賢いな！援護するぞ！
 STORY_C6L2_AFTER_01,營地清空了！下一站就是城下町！,Camp cleared! Next stop: Castle Town!,野営地は片付いた！次は城下町だ！
-STORY_C6L2_AFTER_02,大家……都被關在城裡了。,Everyone… is locked inside the city.,みんな……街の中に閉じ込められてるんだ。
+STORY_C6L2_AFTER_02,大家被莫德雷德關在屋裡——他其實怕失控的影子傷到居民。,Mordred locked everyone indoors—he was actually keeping them safe from the runaway shadows.,みんなモードレッドに家の中へ閉じ込められてる――暴走した影から住民を守るためだったんだ。
 STORY_C6_CAMP1_01,莫德雷德……為甚麼這麼想當國王？,Why does Mordred want to be king so badly?,モードレッドは……どうしてあんなに王さまになりたいの？
 STORY_C6_CAMP1_02,他從小就是最努力的騎士。,"Since childhood, he trained harder than any other knight.",子どものころから、誰よりも努力する騎士じゃった。
 STORY_C6_CAMP1_03,可是不管多努力，寶劍都沒有選他。,"Yet no matter how hard he tried, the sword never chose him.",けれどどれだけ頑張っても、剣は彼を選ばなかったのじゃ。
@@ -394,7 +394,7 @@ STORY_C6L6_AFTER_03,我也不知道。我只是追著樹枝跑而已。,I don't 
 STORY_C6L6_AFTER_04,可是你練劍的樣子很帥喔。一起當騎士吧？,But you look super cool swinging a sword. Wanna be knights together?,でもきみの剣さばき、すごくカッコよかったよ。一緒に騎士やろうよ？
 STORY_C6L6_AFTER_05,……你這隻傻狗。,…You goofy little dog.,……ほんとにお人好しな犬だ。
 STORY_C6L6_AFTER_06,戰爭結束了。金毛來到阿瓦隆的湖邊。,"The battle ended, and Goldie walked to Avalon's lakeside.",戦いが終わり、ゴールデンはアヴァロンの湖畔へやって来ました。
-STORY_C6L6_AFTER_07,金毛，石中劍要還給湖了嗎？,"Goldie, are you returning Excalibur to the lake?",ゴールデン、エクスカリバーを湖へお返しになるのですか？
+STORY_C6L6_AFTER_07,金毛，要照約定把石中劍和劍鞘一起交還給阿瓦隆之湖了嗎？,"Goldie, are you ready to return both Excalibur and the scabbard to Avalon's lake as promised?",ゴールデン、約束どおりエクスカリバーと鞘をアヴァロンの湖へお返しになるのですね？
 STORY_C6L6_AFTER_08,嗯！我找到了比寶劍更重要的東西。,Yep! I found something way more important than a sword.,うん！宝剣よりもっと大切なものを見つけたから。
 STORY_C6L6_AFTER_09,……是甚麼呢？,…And what might that be?,……それは何ですか？
 STORY_C6L6_AFTER_10,是大家！,All of you!,みんなだよ！

@@ -4,12 +4,16 @@ signal closed()
 signal locale_changed(locale: String)
 var service: PurchaseService
 var consent_path: String = PlatformAnalytics.CONSENT_PATH
+var controls_path: String = ControlsConfig.CONFIG_PATH
 var _panel: PanelContainer
+var _scroll: ScrollContainer
 var _page: VBoxContainer
 var _feedback: Label
 var _restore_result: Dictionary = {}
 var restore_button: Button
 var language_button: Button
+var handedness_button: Button
+var double_tap_button: Button
 var analytics_button: Button
 var privacy_button: Button
 var _show_privacy := false
@@ -23,10 +27,17 @@ func _ready() -> void:
 	add_child(UiKit.dim())
 	_panel = PanelContainer.new()
 	add_child(_panel)
-	_panel.minimum_size_changed.connect(func() -> void: _layout.call_deferred())
+	_scroll = ScrollContainer.new()
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.follow_focus = true
+	_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_panel.add_child(_scroll)
 	_page = VBoxContainer.new()
-	_page.add_theme_constant_override(&"separation", 3)
-	_panel.add_child(_page)
+	_page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_page.add_theme_constant_override(&"separation", 2)
+	_page.minimum_size_changed.connect(func() -> void: _layout.call_deferred())
+	_scroll.add_child(_page)
 	_rebuild_contents()
 	get_viewport().size_changed.connect(_layout)
 	_layout()
@@ -58,12 +69,36 @@ func _rebuild_contents() -> void:
 	language_button = _button(tr("UI_SETTING_LANGUAGE") % LocaleService.current_label(), _cycle_language, 22)
 	language_button.name = "LanguageToggle"
 
+	var controls_row := HBoxContainer.new()
+	controls_row.name = "ControlsRow"
+	controls_row.add_theme_constant_override(&"separation", 3)
+	_page.add_child(controls_row)
+	var left_on := ControlsConfig.is_left_handed(controls_path)
+	handedness_button = UiKit.button(tr("UI_CTRL_HAND_LEFT" if left_on else "UI_CTRL_HAND_RIGHT"), &"" if left_on else &"ButtonAlt", Vector2(0, 20))
+	handedness_button.name = "HandednessToggle"
+	handedness_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	handedness_button.clip_text = true
+	handedness_button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	handedness_button.add_theme_font_size_override(&"font_size", 7)
+	handedness_button.pressed.connect(_toggle_handedness)
+	controls_row.add_child(handedness_button)
+
+	var dt_on := ControlsConfig.is_double_tap_ult(controls_path)
+	double_tap_button = UiKit.button(tr("UI_CTRL_DTAP_ON" if dt_on else "UI_CTRL_DTAP_OFF"), &"" if dt_on else &"ButtonAlt", Vector2(0, 20))
+	double_tap_button.name = "DoubleTapUltToggle"
+	double_tap_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	double_tap_button.clip_text = true
+	double_tap_button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	double_tap_button.add_theme_font_size_override(&"font_size", 7)
+	double_tap_button.pressed.connect(_toggle_double_tap_ult)
+	controls_row.add_child(double_tap_button)
+
 	var privacy_row := HBoxContainer.new()
 	privacy_row.name = "PrivacyRow"
 	privacy_row.add_theme_constant_override(&"separation", 3)
 	_page.add_child(privacy_row)
 	var consent_on := PlatformAnalytics.load_saved_consent(consent_path)
-	analytics_button = UiKit.button(tr("UI_PRIVACY_ANALYTICS_ON" if consent_on else "UI_PRIVACY_ANALYTICS_OFF"), &"" if consent_on else &"ButtonAlt", Vector2(0, 22))
+	analytics_button = UiKit.button(tr("UI_PRIVACY_ANALYTICS_ON" if consent_on else "UI_PRIVACY_ANALYTICS_OFF"), &"" if consent_on else &"ButtonAlt", Vector2(0, 20))
 	analytics_button.name = "AnalyticsConsentToggle"
 	analytics_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	analytics_button.clip_text = true
@@ -72,7 +107,7 @@ func _rebuild_contents() -> void:
 	analytics_button.pressed.connect(_toggle_analytics_consent)
 	privacy_row.add_child(analytics_button)
 
-	privacy_button = UiKit.button(tr("UI_PRIVACY_POLICY_BTN"), &"" if _show_privacy else &"ButtonAlt", Vector2(0, 22))
+	privacy_button = UiKit.button(tr("UI_PRIVACY_POLICY_BTN"), &"" if _show_privacy else &"ButtonAlt", Vector2(0, 20))
 	privacy_button.name = "PrivacyPolicyButton"
 	privacy_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	privacy_button.clip_text = true
@@ -98,12 +133,12 @@ func _rebuild_contents() -> void:
 		pcard.add_child(plbl)
 		_page.add_child(pcard)
 
-	restore_button = _button(tr("UI_SHOP_RESTORE"), _restore, 22)
+	restore_button = _button(tr("UI_SHOP_RESTORE"), _restore, 20)
 	restore_button.name = "RestorePurchases"
 	if service.is_mock():
 		var mode := OptionButton.new()
 		mode.name = "MockOutcome"
-		mode.custom_minimum_size.y = 22
+		mode.custom_minimum_size.y = 20
 		mode.add_theme_font_size_override(&"font_size", 8)
 		for key in MOCK_OUTCOMES:
 			mode.add_item(tr("UI_SHOP_MOCK_" + key.to_upper()))
@@ -115,7 +150,7 @@ func _rebuild_contents() -> void:
 	_feedback.add_theme_font_size_override(&"font_size", 7)
 	_feedback.visible = not _feedback.text.is_empty()
 	_page.add_child(_feedback)
-	var back_button := _button(tr("UI_BACK"), back, 24)
+	var back_button := _button(tr("UI_BACK"), back, 22)
 	var buttons: Array[Button] = []
 	for node in _page.find_children("*", "Button", true, false):
 		if node is Button and not (node is OptionButton):
@@ -123,6 +158,26 @@ func _rebuild_contents() -> void:
 	UiKit.focus_ring(buttons)
 	back_button.grab_focus()
 	_layout()
+
+
+func _toggle_handedness() -> void:
+	if _busy:
+		return
+	var next_left := not ControlsConfig.is_left_handed(controls_path)
+	ControlsConfig.set_left_handed(next_left, controls_path)
+	UiKit.tap_sound()
+	_rebuild_contents()
+	handedness_button.grab_focus(true)
+
+
+func _toggle_double_tap_ult() -> void:
+	if _busy:
+		return
+	var next_dt := not ControlsConfig.is_double_tap_ult(controls_path)
+	ControlsConfig.set_double_tap_ult(next_dt, controls_path)
+	UiKit.tap_sound()
+	_rebuild_contents()
+	double_tap_button.grab_focus(true)
 
 
 func _toggle_analytics_consent() -> void:
@@ -192,8 +247,13 @@ func _restore_message() -> String:
 func _layout() -> void:
 	size = SafeArea.get_screen_size()
 	var safe := UiKit.safe_rect().grow(-5)
-	_panel.size = Vector2(minf(166, safe.size.x), 0)
-	_panel.size.y = minf(safe.size.y, _panel.get_combined_minimum_size().y)
+	var panel_w := minf(166.0, safe.size.x)
+	var sb := _panel.get_theme_stylebox(&"panel")
+	var pad_h := sb.get_minimum_size().y if sb != null else 12.0
+	var max_scroll_h := maxf(40.0, safe.size.y - pad_h)
+	var content_h := _page.get_combined_minimum_size().y if _page != null else max_scroll_h
+	_scroll.custom_minimum_size = Vector2(0.0, minf(content_h, max_scroll_h))
+	_panel.size = Vector2(panel_w, minf(safe.size.y, content_h + pad_h))
 	_panel.position = UiKit.center_in(safe, _panel.size)
 
 

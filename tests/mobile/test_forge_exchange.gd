@@ -33,15 +33,15 @@ func test_ten_pull_forge_chest_breaks_1500_gem_ceiling_with_pity_and_persists() 
 	var snap := {"profile": GameState.profile, "equipment": GameState.equipment}
 	var first := ForgeExchange.transact(snap, "forge_chest_10")
 	assert_true(first.ok)
-	assert_eq(int(snap.equipment.gems), 1860)
+	assert_eq(int(snap.equipment.gems), 2040)
 	assert_true(int(first.epic_hits) >= 1, "ten-pull always hits at least one epic/pity reward")
 	assert_true(int(first.shards) > 0 and int(first.coins) > 0)
 	assert_eq(ForgeExchange.pulls_to_pity(snap.equipment), ForgeExchange.PITY_INTERVAL)
-	# Spend well past the old 1,500-gem ceiling cleanly (total spent: 2,160 gems).
-	for _i in 3:
+	# Spend well past the old 1,500-gem ceiling cleanly (total spent: 1,800 gems across 5 ten-pulls).
+	for _i in 4:
 		var more := ForgeExchange.transact(snap, "forge_chest_10")
 		assert_true(more.ok)
-	assert_eq(int(snap.equipment.gems), 240)
+	assert_eq(int(snap.equipment.gems), 600)
 	assert_true(int(snap.equipment.shards) > 100)
 
 
@@ -70,7 +70,7 @@ func test_direct_gem_and_hero_shard_conversions_and_insufficient_balance_guards(
 
 
 func test_shop_currency_tab_executes_forge_exchange_and_updates_wallet() -> void:
-	GameState.equipment.gems = 600
+	GameState.equipment.gems = 420
 	GameState.profile.hero_shards = 20
 	shop = ShopPanel.new()
 	shop.service = service

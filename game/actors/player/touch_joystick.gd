@@ -24,9 +24,14 @@ var enabled: bool = true:
 		if not value:
 			release()
 
+const DOUBLE_TAP_MAX_MSEC: int = 280
+const DOUBLE_TAP_MAX_DIST: float = 24.0
 var _index: int = -1
 var _origin: Vector2 = Vector2.ZERO
 var _current: Vector2 = Vector2.ZERO
+var _last_tap_msec: int = 0
+var _last_tap_pos: Vector2 = Vector2.ZERO
+var _press_dragged: bool = false
 
 
 func _ready() -> void:
@@ -104,14 +109,26 @@ func handle_input(event: InputEvent) -> void:
 			_index = touch.index
 			_origin = touch.position
 			_current = touch.position
+			_press_dragged = false
 			queue_redraw()
 		elif touch.index == _index:
+			var was_tap := not touch.canceled and not _press_dragged and _current.distance_to(_origin) <= deadzone * 2.0
 			release(not touch.canceled)
+			if was_tap and ControlsConfig.is_double_tap_ult():
+				var now_ms := Time.get_ticks_msec()
+				if _last_tap_msec > 0 and (now_ms - _last_tap_msec) <= DOUBLE_TAP_MAX_MSEC and touch.position.distance_to(_last_tap_pos) <= DOUBLE_TAP_MAX_DIST:
+					_last_tap_msec = 0
+					EventBus.ultimate_requested.emit()
+				else:
+					_last_tap_msec = now_ms
+					_last_tap_pos = touch.position
 		return
 	var drag := event as InputEventScreenDrag
 	if drag != null and drag.index == _index:
 		_current = drag.position
 		var offset := _current - _origin
+		if offset.length() > deadzone * 1.5:
+			_press_dragged = true
 		if follow and offset.length() > radius:
 			_origin = _current - offset.normalized() * radius
 		queue_redraw()

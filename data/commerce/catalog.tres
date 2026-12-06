@@ -5,7 +5,7 @@ script = ExtResource("1")
 starter_offer_min_seconds = 60
 starter_offer_delay_seconds = 1.2
 products = Array[Dictionary]([
-{"id":"starter_pack", "kind":"starter", "group":"featured", "title":"UI_SHOP_STARTER", "description":"UI_SHOP_STARTER_DETAIL", "usd_cents":199, "coins":400, "gems":40, "item":"leaf_compass"},
+{"id":"starter_pack", "kind":"starter", "group":"featured", "title":"UI_SHOP_STARTER", "description":"UI_SHOP_STARTER_DETAIL", "usd_cents":199, "coins":400, "gems":120, "item":"leaf_compass"},
 {"id":"remove_ads", "kind":"ad_free", "group":"featured", "title":"UI_SHOP_AD_FREE", "description":"UI_SHOP_AD_FREE_DETAIL", "usd_cents":499},
 {"id":"hero_moon_sage", "kind":"hero", "group":"heroes", "title":"UI_CHAR_MOON_SAGE", "description":"UI_SHOP_HERO_EARNED", "usd_cents":199, "character":"moon_sage"},
 {"id":"hero_forest_ranger", "kind":"hero", "group":"heroes", "title":"UI_CHAR_FOREST_RANGER", "description":"UI_SHOP_HERO_EARNED", "usd_cents":299, "character":"forest_ranger"},

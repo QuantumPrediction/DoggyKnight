@@ -70,7 +70,8 @@ static func checkin_status(path: String = STATE_PATH, day_override: String = "")
 	}
 
 
-static func patrol_status(chapters_cleared: int, path: String = STATE_PATH, now_unix: int = 0) -> Dictionary:
+static func patrol_status(chapters_cleared: int, path: String = STATE_PATH, now_unix: int = 0,
+		monthly_path: String = MonthlyBlessing.STATE_PATH) -> Dictionary:
 	var now := _now(now_unix)
 	var cfg := _load_cfg(path)
 	var started := int(cfg.get_value("patrol", "started_unix", 0))
@@ -85,6 +86,9 @@ static func patrol_status(chapters_cleared: int, path: String = STATE_PATH, now_
 	var shards := int(floor(float(elapsed) * float(shards_per_hour) / 3600.0))
 	if elapsed >= MIN_PATROL_SECONDS:
 		coins = maxi(coins, 10)
+	var bonus_pct := MonthlyBlessing.PATROL_BONUS_PCT if MonthlyBlessing.is_active(monthly_path) else 0
+	if bonus_pct > 0 and coins > 0:
+		coins = roundi(float(coins) * (1.0 + float(bonus_pct) / 100.0))
 	return {
 		"started_unix": started,
 		"elapsed_sec": elapsed,
@@ -92,6 +96,7 @@ static func patrol_status(chapters_cleared: int, path: String = STATE_PATH, now_
 		"tier": tier,
 		"coins": coins,
 		"shards": shards,
+		"patrol_bonus_pct": bonus_pct,
 		"claimable": elapsed >= MIN_PATROL_SECONDS and (coins > 0 or shards > 0),
 	}
 
@@ -181,9 +186,10 @@ static func claim_checkin(snapshot: Dictionary, path: String = STATE_PATH, day_o
 	return res
 
 
-static func prepare_patrol(snapshot: Dictionary, chapters_cleared: int, path: String = STATE_PATH, now_unix: int = 0) -> Dictionary:
+static func prepare_patrol(snapshot: Dictionary, chapters_cleared: int, path: String = STATE_PATH, now_unix: int = 0,
+		monthly_path: String = MonthlyBlessing.STATE_PATH) -> Dictionary:
 	var now := _now(now_unix)
-	var status := patrol_status(chapters_cleared, path, now)
+	var status := patrol_status(chapters_cleared, path, now, monthly_path)
 	if not status.claimable:
 		return {"ok": false, "reason": "not_ready"}
 	var reward := {"coins": int(status.coins), "gems": 0, "shards": int(status.shards), "hero_shards": 0}
@@ -204,8 +210,9 @@ static func commit_patrol(claimed_unix: int, path: String = STATE_PATH) -> void:
 	cfg.save(path)
 
 
-static func claim_patrol(snapshot: Dictionary, chapters_cleared: int, path: String = STATE_PATH, now_unix: int = 0) -> Dictionary:
-	var res := prepare_patrol(snapshot, chapters_cleared, path, now_unix)
+static func claim_patrol(snapshot: Dictionary, chapters_cleared: int, path: String = STATE_PATH, now_unix: int = 0,
+		monthly_path: String = MonthlyBlessing.STATE_PATH) -> Dictionary:
+	var res := prepare_patrol(snapshot, chapters_cleared, path, now_unix, monthly_path)
 	if res.get("ok", false):
 		commit_patrol(int(res.claimed_unix), path)
 	return res

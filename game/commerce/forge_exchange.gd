@@ -4,8 +4,8 @@ extends RefCounted
 ## Breaks the 1,500-gem ceiling and dead hero-shard surplus using existing v13 save fields.
 
 const PITY_INTERVAL: int = 10
-const DUPLICATE_EPIC_SHARDS: int = 25
-const DUPLICATE_EPIC_COINS: int = 180
+const DUPLICATE_EPIC_SHARDS: int = 35
+const DUPLICATE_EPIC_COINS: int = 250
 
 const OFFERS: Array[Dictionary] = [
 	{
@@ -13,7 +13,7 @@ const OFFERS: Array[Dictionary] = [
 		"kind": "chest",
 		"pulls": 1,
 		"currency": "gems",
-		"cost": 60,
+		"cost": 40,
 		"title": "UI_FORGE_CHEST_1",
 		"detail": "UI_FORGE_CHEST_1_DETAIL",
 		"badge": "UI_FORGE_BADGE_PITY",
@@ -23,7 +23,7 @@ const OFFERS: Array[Dictionary] = [
 		"kind": "chest",
 		"pulls": 10,
 		"currency": "gems",
-		"cost": 540,
+		"cost": 360,
 		"title": "UI_FORGE_CHEST_10",
 		"detail": "UI_FORGE_CHEST_10_DETAIL",
 		"badge": "UI_FORGE_BADGE_TEN",
@@ -166,14 +166,14 @@ static func _apply_chest(equipment: Dictionary, entry: Dictionary) -> Dictionary
 			if not owned_copy.has(chosen.id):
 				owned_copy[chosen.id] = 1
 				new_items.append(str(chosen.id))
-				total_shards += 8
-				total_coins += 120
+				total_shards += 12
+				total_coins += 180
 			else:
 				total_shards += DUPLICATE_EPIC_SHARDS
 				total_coins += DUPLICATE_EPIC_COINS
 		else:
-			total_shards += 10 + rng.randi_range(0, 6)
-			total_coins += 180 + rng.randi_range(0, 120)
+			total_shards += 16 + rng.randi_range(0, 8)
+			total_coins += 240 + rng.randi_range(0, 120)
 	if int(equipment.shards) + total_shards > EquipmentInventory.LIMIT or int(equipment.coins) + total_coins > EquipmentInventory.LIMIT:
 		return {"ok": false, "reason": "wallet_full"}
 	equipment.gems = int(equipment.gems) - int(entry.cost)
