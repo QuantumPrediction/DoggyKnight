@@ -159,6 +159,69 @@ func _render_rewards_tab() -> void:
 		button.pressed.connect(func() -> void: character_requested.emit(id))
 		_notes.add_child(button)
 		_cards.append(button)
+	_build_round_table_showcase_card()
+
+
+func _build_round_table_showcase_card() -> void:
+	var heroes := RoundTableHeroes.available_heroes()
+	if heroes.is_empty():
+		return
+	var box := PanelContainer.new()
+	box.name = "RoundTableShowcaseCard"
+	box.add_theme_stylebox_override(&"panel", _card_style(Color("142b33"), Color("e8bd55"), 1, 6))
+	_notes.add_child(box)
+
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 4)
+	box.add_child(col)
+
+	var heading := UiKit.wrapped_label(tr("UI_RT_SHOWCASE_TITLE"), 0, &"LabelLight")
+	heading.add_theme_font_size_override(&"font_size", 10)
+	heading.add_theme_color_override(&"font_color", Color("ffe7ad"))
+	col.add_child(heading)
+
+	var sub := UiKit.wrapped_label(tr("UI_RT_SHOWCASE_SUB"), 0, &"LabelLight")
+	sub.add_theme_font_size_override(&"font_size", 7)
+	sub.add_theme_color_override(&"font_color", Color("bad4c8"))
+	col.add_child(sub)
+
+	var meta_keys := {
+		&"lancelot_shiba": ["UI_RT_LANCELOT_NAME", "UI_RT_LANCELOT_DESC"],
+		&"tristan_corgi": ["UI_RT_TRISTAN_NAME", "UI_RT_TRISTAN_DESC"],
+	}
+	for hid in heroes:
+		var item := PanelContainer.new()
+		item.name = "RoundTableHero_" + String(hid)
+		item.add_theme_stylebox_override(&"panel", _card_style(Color("1c3a40"), Color("9d7e46"), 1, 4))
+		col.add_child(item)
+
+		var icol := VBoxContainer.new()
+		icol.add_theme_constant_override(&"separation", 2)
+		item.add_child(icol)
+
+		var tex := RoundTableHeroes.banner_texture(hid)
+		if tex != null:
+			var pic := TextureRect.new()
+			pic.name = "RtBanner_" + String(hid)
+			pic.texture = tex
+			pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			pic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+			pic.custom_minimum_size = Vector2(0, 62)
+			pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			icol.add_child(pic)
+
+		var keys: Array = meta_keys.get(hid, [String(hid), ""])
+		var title_lbl := UiKit.wrapped_label(tr(str(keys[0])), 0, &"LabelLight")
+		title_lbl.add_theme_font_size_override(&"font_size", 9)
+		title_lbl.add_theme_color_override(&"font_color", Color("ffeaad"))
+		icol.add_child(title_lbl)
+
+		if not str(keys[1]).is_empty():
+			var desc_lbl := UiKit.wrapped_label(tr(str(keys[1])), 0, &"LabelLight")
+			desc_lbl.add_theme_font_size_override(&"font_size", 7)
+			desc_lbl.add_theme_color_override(&"font_color", Color("cde3d7"))
+			icol.add_child(desc_lbl)
 
 
 func _render_quests_tab() -> void:

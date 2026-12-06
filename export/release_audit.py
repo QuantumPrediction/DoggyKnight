@@ -58,40 +58,78 @@ def check_export_presets() -> list[str]:
     return errors
 
 
+def _android_aab_exclude_patterns() -> list[str]:
+    cfg_path = ROOT / "export_presets.cfg"
+    if not cfg_path.is_file():
+        return ["tests/*", "tools/*", "store/*", "export/*", "docs/*"]
+    text = cfg_path.read_text(encoding="utf-8")
+    sections = re.split(r"(?m)^\[([^\]]+)\]\s*$", text)
+    for i in range(1, len(sections), 2):
+        body = sections[i + 1]
+        if 'name="Android AAB"' in body:
+            m = re.search(r'^exclude_filter="([^"]*)"', body, re.M)
+            if m:
+                return [p.strip() for p in m.group(1).split(",") if p.strip()]
+    return ["tests/*", "tools/*", "store/*", "export/*", "docs/*"]
+
+
+def _is_excluded(rel_posix: str, patterns: list[str]) -> bool:
+    import fnmatch
+    if rel_posix.startswith("."):
+        return True
+    for pat in patterns:
+        if fnmatch.fnmatch(rel_posix, pat):
+            return True
+    return False
+
+
 def check_mobile_payload_budget() -> tuple[list[str], dict[str, float]]:
     errors: list[str] = []
     imported = ROOT / ".godot/imported"
     if not imported.is_dir():
         return ["Missing .godot/imported (run godot --headless --path . --import first)"], {}
-    excluded_roots = {"tests", "tools", "store", "export", "docs"}
+    patterns = _android_aab_exclude_patterns()
     active_ctex: set[Path] = set()
+    active_other_imported: set[Path] = set()
     for imp in ROOT.rglob("*.import"):
-        rel_parts = imp.relative_to(ROOT).parts
-        if rel_parts and (rel_parts[0] in excluded_roots or rel_parts[0].startswith(".")):
+        src_rel = imp.relative_to(ROOT).as_posix()[:-len(".import")]
+        if _is_excluded(src_rel, patterns):
             continue
         text = imp.read_text(encoding="utf-8", errors="ignore")
-        for m in re.finditer(r'res://\.godot/imported/([^"\r\n]+\.ctex)', text):
+        for m in re.finditer(r'res://\.godot/imported/([^"\r\n]+)', text):
             cand = imported / m.group(1)
             if cand.is_file():
-                active_ctex.add(cand)
-    ctex_bytes = sum(p.stat().st_size for p in active_ctex) if active_ctex else sum(p.stat().st_size for p in imported.glob("*.ctex"))
-    audio_bytes = sum(p.stat().st_size for p in (ROOT / "assets/music").glob("*.ogg")) + sum(
-        p.stat().st_size for p in (ROOT / "assets/music").glob("*.wav")
-    )
-    sfx_bytes = sum(p.stat().st_size for p in (ROOT / "assets/sfx").rglob("*") if p.is_file() and p.suffix != ".import")
-    fonts_bytes = sum(p.stat().st_size for p in (ROOT / "assets/fonts").rglob("*") if p.is_file() and p.suffix in (".otf", ".ttf"))
+                if cand.suffix == ".ctex":
+                    active_ctex.add(cand)
+                else:
+                    active_other_imported.add(cand)
+    ctex_bytes = sum(p.stat().st_size for p in active_ctex)
+    other_imported_bytes = sum(p.stat().st_size for p in active_other_imported)
+
+    # Godot packs raw PNGs referenced directly by config/icon and boot_splash/image, plus ~4.58 MiB icudt_godot.dat.
+    raw_boot_bytes = 0
+    proj = ROOT / "project.godot"
+    if proj.is_file():
+        ptxt = proj.read_text(encoding="utf-8", errors="ignore")
+        for key in ("config/icon", "boot_splash/image"):
+            m = re.search(rf'^{re.escape(key)}="res://([^"]+)"', ptxt, re.M)
+            if m:
+                p = ROOT / m.group(1)
+                if p.is_file():
+                    raw_boot_bytes += p.stat().st_size
+    icu_and_exported_overhead_bytes = int(5.6 * 1024 * 1024)
     code_bytes = sum(
         p.stat().st_size
         for folder in ("core", "game", "ui", "data", "platform", "i18n")
         for p in (ROOT / folder).rglob("*")
         if p.is_file() and p.suffix not in (".import", ".uid")
     )
-    total_mb = (ctex_bytes + audio_bytes + sfx_bytes + fonts_bytes + code_bytes) / (1024 * 1024)
+    total_mb = (ctex_bytes + other_imported_bytes + raw_boot_bytes + icu_and_exported_overhead_bytes + code_bytes) / (1024 * 1024)
     breakdown = {
         "ctex_mb": round(ctex_bytes / (1024 * 1024), 2),
-        "music_mb": round(audio_bytes / (1024 * 1024), 2),
-        "sfx_mb": round(sfx_bytes / (1024 * 1024), 2),
-        "fonts_mb": round(fonts_bytes / (1024 * 1024), 2),
+        "audio_fonts_imported_mb": round(other_imported_bytes / (1024 * 1024), 2),
+        "raw_icon_splash_mb": round(raw_boot_bytes / (1024 * 1024), 2),
+        "icu_and_meta_mb": round(icu_and_exported_overhead_bytes / (1024 * 1024), 2),
         "code_data_mb": round(code_bytes / (1024 * 1024), 2),
         "estimated_pck_mb": round(total_mb, 2),
     }

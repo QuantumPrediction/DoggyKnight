@@ -479,7 +479,7 @@ static func export_share_card_png(result: Dictionary, out_path: String = "",
 	card.fill_rect(plaque, Color("163438"))
 	_draw_frame_rect(card, plaque, 2, Color("e2b968"))
 	_draw_frame_rect(card, plaque.grow(-6), 1, Color("6c8a84"))
-	var crest_tex := load("res://assets/illustrated/app_icon.png") as Texture2D
+	var crest_tex := load("res://assets/app_icon/icon.png") as Texture2D
 	if crest_tex != null:
 		var crest := crest_tex.get_image()
 		if crest != null and not crest.is_empty():
@@ -637,7 +637,7 @@ static func export_share_card_live(host: Node, result: Dictionary, out_path: Str
 	plaque.add_theme_stylebox_override(&"panel", pq_style)
 	root.add_child(plaque)
 
-	var seal_tex := load("res://assets/illustrated/app_icon.png") as Texture2D
+	var seal_tex := load("res://assets/app_icon/icon.png") as Texture2D
 	if seal_tex != null:
 		var seal_frame := Panel.new()
 		seal_frame.position = Vector2(38, 348)

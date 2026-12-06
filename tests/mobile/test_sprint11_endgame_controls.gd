@@ -216,9 +216,31 @@ func test_victory_share_card_png_and_round_table_heroes_loader() -> void:
 	assert_eq(loaded.get_size(), Vector2i(360, 480))
 	assert_eq(loaded.get_format(), Image.FORMAT_RGB8, "Share card exports opaque RGB8 PNG")
 
-	# RoundTableHeroes returns empty until ART_ORDER_03 Batch 2 lands, and auto-wires cleanly once present.
-	assert_eq(Characters.IDS.size(), 6, "Characters.IDS invariant stays 6 before PR #62")
-	assert_false(RoundTableHeroes.has_art(&"lancelot_shiba", TEST_RT_MANIFEST))
+	# ART_ORDER_03 Batch 2 (PR #62) has landed: verify live lancelot_shiba & tristan_corgi banners + portraits.
+	RoundTableHeroes.clear_cache()
+	assert_eq(Characters.IDS.size(), 6, "Characters.IDS launch roster invariant stays 6 while v1.1 breeds preview cleanly")
+	assert_eq(RoundTableHeroes.available_heroes(), [&"lancelot_shiba", &"tristan_corgi"], "Both Round Table breeds load cleanly from art_round_table_heroes.json")
+	for hid in [&"lancelot_shiba", &"tristan_corgi"]:
+		assert_true(RoundTableHeroes.has_art(hid), "ART_ORDER_03 hero art exists: %s" % hid)
+		var banner := RoundTableHeroes.banner_texture(hid)
+		assert_not_null(banner, "Banner loads for %s" % hid)
+		assert_eq(banner.get_size(), Vector2(512, 256), "Banner is 512x256 for %s" % hid)
+		var live_portrait := RoundTableHeroes.portrait_texture(hid) as AtlasTexture
+		assert_not_null(live_portrait, "Atlas portrait loads for %s" % hid)
+		assert_eq(live_portrait.region.size, Vector2(240, 132), "Portrait region matches manifest crop for %s" % hid)
+
+	# Verify JourneyPanel surfaces RoundTableShowcaseCard with both painted banners.
+	var rt_panel := JourneyPanel.new()
+	add_child(rt_panel)
+	await wait_frames(2)
+	assert_not_null(rt_panel.find_child("RoundTableShowcaseCard", true, false), "JourneyPanel renders RoundTableShowcaseCard")
+	assert_not_null(rt_panel.find_child("RtBanner_lancelot_shiba", true, false), "JourneyPanel renders Lancelot banner")
+	assert_not_null(rt_panel.find_child("RtBanner_tristan_corgi", true, false), "JourneyPanel renders Tristan banner")
+	remove_child(rt_panel)
+	rt_panel.queue_free()
+	await wait_frames(1)
+
+	# Custom manifest override path still resolves isolated user:// assets cleanly.
 	var dummy := Image.create(512, 256, false, Image.FORMAT_RGB8)
 	dummy.fill(Color("225566"))
 	dummy.save_png(ProjectSettings.globalize_path(TEST_RT_PNG))
@@ -234,4 +256,4 @@ func test_victory_share_card_png_and_round_table_heroes_loader() -> void:
 	assert_true(RoundTableHeroes.has_art(&"lancelot_shiba", TEST_RT_MANIFEST))
 	assert_eq(RoundTableHeroes.portrait_region(&"lancelot_shiba", TEST_RT_MANIFEST), Rect2(80, 10, 200, 120))
 	var portrait := RoundTableHeroes.portrait_texture(&"lancelot_shiba", TEST_RT_MANIFEST)
-	assert_not_null(portrait, "RoundTableHeroes auto-wires AtlasTexture portrait from manifest")
+	assert_not_null(portrait, "RoundTableHeroes auto-wires AtlasTexture portrait from custom manifest")

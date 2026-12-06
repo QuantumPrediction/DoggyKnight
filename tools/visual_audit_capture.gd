@@ -809,6 +809,52 @@ func _run() -> void:
 		&"golden_knight",
 		"royal_coronation"
 	)
+	# =========================================================================
+	# 24. SPRINT 12 / ART_ORDER_03 (PR #62) LIVE OPENGL ACCEPTANCE CAPTURES
+	# =========================================================================
+	await _set_window(Vector2i(360, 640), false)
+	# 24a. JourneyPanel scrolled to RoundTableShowcaseCard (Lancelot Shiba + Tristan Corgi banners)
+	var s12_journey := JourneyPanel.new()
+	s12_journey.state_path = audit_ret
+	s12_journey.endless_state_path = s11_endless_cfg
+	s12_journey.week_override = "W3001"
+	add_child(s12_journey)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var rt_card := s12_journey.find_child("RoundTableShowcaseCard", true, false) as Control
+	if rt_card != null:
+		s12_journey._scroll.scroll_vertical = maxi(0, int(rt_card.position.y) - 4)
+	await _snap("journey_round_table_heroes_360x640.png")
+	s12_journey.queue_free()
+	await get_tree().process_frame
+
+	# 24b. Live DialogueBox Cutscenes showcasing ART_ORDER_03 repainted panels (zero spoilers, fluffy Samoyed paws!)
+	var art03_dbox_scene := preload("res://ui/dialogue/dialogue_box.tscn")
+	var art03_samples: Array = [
+		["story_prologue4_bandana_pup_360x640.png", "res://data/story/prologue.tres", 4],
+		["story_c3_samoyed_paws_360x640.png", "res://data/story/c3_prologue.tres", 2],
+		["story_c5_bedivere_farewell_360x640.png", "res://data/story/c5_prologue.tres", 0],
+		["story_c6_samoyed_excalibur_360x640.png", "res://data/story/c6l6_after.tres", 5],
+	]
+	for art03_sample: Array in art03_samples:
+		var art03_dlg := art03_dbox_scene.instantiate() as CanvasLayer
+		add_child(art03_dlg)
+		var art03_src := load(str(art03_sample[1])) as DialogueScript
+		var art03_line_idx: int = int(art03_sample[2])
+		if art03_src != null and art03_line_idx < art03_src.lines.size():
+			var art03_one := DialogueScript.new()
+			art03_one.id = StringName("audit_art03_%d" % art03_line_idx)
+			art03_one.lines.append(art03_src.lines[art03_line_idx])
+			art03_dlg.call("play", art03_one)
+			await get_tree().process_frame
+			await get_tree().process_frame
+			var art03_lbl := art03_dlg.get("_text") as Label
+			if art03_lbl != null:
+				art03_lbl.visible_characters = -1
+			await _snap(str(art03_sample[0]))
+		art03_dlg.queue_free()
+		await get_tree().process_frame
+
 	if FileAccess.file_exists(s11_endless_cfg):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(s11_endless_cfg))
 

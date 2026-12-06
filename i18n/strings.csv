@@ -1240,3 +1240,9 @@ UI_ENDLESS_MILESTONE_CLAIM,領取第 %d 波寶箱,Claim Wave %d Chest,第%d波�
 UI_ENDLESS_MILESTONE_NEXT,下個寶箱：突破第 %d 波,Next Chest: Clear Wave %d,次の宝箱：第%d波突破
 UI_ENDLESS_MILESTONE_ALL_DONE,本週里程碑寶箱全數領完！,All weekly chests claimed!,今週の宝箱を全受取済！
 UI_ENDLESS_MILESTONE_CLAIMED,已領取第 %d 波試煉寶箱：%s,Claimed Wave %d Chest: %s,第%d波宝箱を受取：%s
+UI_RT_SHOWCASE_TITLE,圓桌盟友圖鑑 · v1.1 預告,Round Table Vanguard · v1.1 Preview,円卓の仲間図鑑・v1.1予告
+UI_RT_SHOWCASE_SUB,現已作為圓桌夥伴並肩作戰，將於 v1.1 開放親自操作！,Fighting beside you now — playable multi-breed heroes arrive in v1.1!,今は仲間として共闘中、v1.1で操作可能ヒーローとして登場予定！
+UI_RT_LANCELOT_NAME,蘭斯洛特 · 柴犬銀槍騎士,Sir Lancelot · Shiba Lancer,ランスロット・柴犬の銀槍騎士
+UI_RT_LANCELOT_DESC,銀槍直線穿透突刺，按集結可即時發動雙重貫穿衝鋒。,Piercing silver-lance thrust; tap Rally for an instant double-skewer charge.,銀槍の直線貫通突き。合図で即座に貫通突撃を繰り出す。
+UI_RT_TRISTAN_NAME,崔斯坦 · 柯基豎琴吟遊騎士,Sir Tristan · Corgi Bard Knight,トリスタン・コーギーの吟遊騎士
+UI_RT_TRISTAN_DESC,金色豎琴奏出追蹤青藍音符，按集結即時奏響療癒和弦。,Gilded harp sends homing azure notes; tap Rally for a healing harmony chord.,金の竪琴で追尾音符を放ち、合図で癒しの和音を奏でる。

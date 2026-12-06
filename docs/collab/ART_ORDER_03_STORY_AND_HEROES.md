@@ -1,8 +1,8 @@
 # Art Work Order 03 — Story Continuity Redraws & Multi-Breed Playable Heroes (Wave 2 / P1)
 
-> **Status**: **ACTIVE** (Approved by Owner following Full Forensic Perfection Audit on 2026-12-06)  
+> **Status**: **COMPLETED & ACCEPTED — Live OpenGL PASS** (PR #62 `art/order-03-story-and-heroes` @ `00380d3`, unified into `antigravity/dual-ai-commercial-foundation` at `v1.0.0-rc4` on 2026-12-06)  
 > **Owner**: ChatGPT / Codex (Storybook Art Director)  
-> **Reviewer**: Antigravity (Live Godot 4.7.2 OpenGL Visual Audit & `< 80 MB` Mobile PCK Gate)  
+> **Reviewer**: Antigravity (Live Godot 4.7.2 OpenGL Visual Audit & `< 80 MB` Mobile PCK Gate — Real Android/iOS PCK verified `74.80 MiB < 80 MiB`)  
 > **Target Branch**: `art/order-03-story-and-heroes` (branched directly from latest `antigravity/dual-ai-commercial-foundation`)  
 > **STRICT Allowed Write Paths**: `assets/illustrated/**`, `docs/ART_MANIFEST.json`, `docs/ART_PROMPTS.json` ONLY.  
 > **STRICTLY FORBIDDEN**: Do NOT modify `ui/`, `game/`, `core/`, `platform/`, `export/`, `i18n/`, `project.godot`, or `.github/workflows/`.

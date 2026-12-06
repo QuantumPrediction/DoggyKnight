@@ -131,6 +131,50 @@ def check_store_pack() -> list[str]:
     return errors
 
 
+def check_art_order_03() -> list[str]:
+    import hashlib
+    errors: list[str] = []
+    for idx in range(1, 7):
+        rel = f"assets/illustrated/story_{idx}.png"
+        p = ROOT / rel
+        if not p.is_file():
+            errors.append(f"Missing story sheet: {rel}")
+            continue
+        with Image.open(p) as im:
+            if im.size != (1774, 887) or im.mode != "RGB":
+                errors.append(f"{rel} invalid dimensions/mode: {im.size} {im.mode} (expected (1774, 887) RGB)")
+        imp = ROOT / (rel + ".import")
+        if not imp.is_file() or "compress/mode=1" not in imp.read_text(encoding="utf-8"):
+            errors.append(f"{rel}.import must use Lossy WebP (compress/mode=1)")
+
+    manifest = ROOT / "assets/illustrated/class_codex/art_round_table_heroes.json"
+    if not manifest.is_file():
+        errors.append("Missing assets/illustrated/class_codex/art_round_table_heroes.json")
+        return errors
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    by_id = {a.get("character_id"): a for a in data.get("assets", [])}
+    for cid in ("lancelot_shiba", "tristan_corgi"):
+        entry = by_id.get(cid)
+        if not entry:
+            errors.append(f"art_round_table_heroes.json missing character_id '{cid}'")
+            continue
+        rel = entry.get("repository_path", f"assets/illustrated/class_codex/{cid}.webp")
+        p = ROOT / rel
+        if not p.is_file():
+            errors.append(f"Missing ART_ORDER_03 hero art: {rel}")
+            continue
+        with Image.open(p) as im:
+            if im.size != (512, 256) or im.mode != "RGB":
+                errors.append(f"{rel} invalid: {im.size} {im.mode} (expected (512, 256) RGB)")
+        digest = hashlib.sha256(p.read_bytes()).hexdigest()
+        if entry.get("sha256") and entry["sha256"] != digest:
+            errors.append(f"{rel} SHA-256 mismatch: manifest={entry['sha256']} actual={digest}")
+        imp = ROOT / (rel + ".import")
+        if not imp.is_file() or "compress/mode=1" not in imp.read_text(encoding="utf-8"):
+            errors.append(f"{rel}.import must use Lossy WebP (compress/mode=1)")
+    return errors
+
+
 def check_safety_flags() -> list[str]:
     errors: list[str] = []
     checks = [
@@ -152,6 +196,7 @@ def main() -> int:
     for name, fn in (
         ("Store Icons & Adaptive Safe Circle", check_icons),
         ("ART_ORDER_02 Part 2 Deliverables", check_art_order_02),
+        ("ART_ORDER_03 Story Continuity & Round Table Heroes", check_art_order_03),
         ("18 Trilingual Storefront Promo Assets", check_store_pack),
         ("Pre-Launch Fail-Closed SDK Flags", check_safety_flags),
     ):
