@@ -8,6 +8,7 @@ var state_path: String = RetentionRewards.STATE_PATH
 var pass_state_path: String = KnightPass.STATE_PATH
 var wardrobe_state_path: String = WardrobeService.STATE_PATH
 var endless_state_path: String = EndlessSeason.STATE_PATH
+var rt_state_path: String = RoundTableHeroes.STATE_PATH
 var day_override: String = ""
 var week_override: String = ""
 var now_unix_override: int = 0
@@ -166,6 +167,7 @@ func _build_round_table_showcase_card() -> void:
 	var heroes := RoundTableHeroes.available_heroes()
 	if heroes.is_empty():
 		return
+	var active_rt := RoundTableHeroes.active_hero(rt_state_path)
 	var box := PanelContainer.new()
 	box.name = "RoundTableShowcaseCard"
 	box.add_theme_stylebox_override(&"panel", _card_style(Color("142b33"), Color("e8bd55"), 1, 6))
@@ -185,18 +187,19 @@ func _build_round_table_showcase_card() -> void:
 	sub.add_theme_color_override(&"font_color", Color("bad4c8"))
 	col.add_child(sub)
 
-	var meta_keys := {
-		&"lancelot_shiba": ["UI_RT_LANCELOT_NAME", "UI_RT_LANCELOT_DESC"],
-		&"tristan_corgi": ["UI_RT_TRISTAN_NAME", "UI_RT_TRISTAN_DESC"],
-	}
 	for hid in heroes:
+		var sp := RoundTableHeroes.spec(hid)
+		var unlocked := RoundTableHeroes.is_unlocked(hid, GameState.chapters_cleared, rt_state_path)
+		var is_active := active_rt == hid
 		var item := PanelContainer.new()
 		item.name = "RoundTableHero_" + String(hid)
-		item.add_theme_stylebox_override(&"panel", _card_style(Color("1c3a40"), Color("9d7e46"), 1, 4))
+		item.add_theme_stylebox_override(&"panel", _card_style(
+			Color("22464b") if is_active else Color("1c3a40"),
+			Color("ffdf85") if is_active else Color("9d7e46"), 1, 4))
 		col.add_child(item)
 
 		var icol := VBoxContainer.new()
-		icol.add_theme_constant_override(&"separation", 2)
+		icol.add_theme_constant_override(&"separation", 3)
 		item.add_child(icol)
 
 		var tex := RoundTableHeroes.banner_texture(hid)
@@ -211,17 +214,26 @@ func _build_round_table_showcase_card() -> void:
 			pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			icol.add_child(pic)
 
-		var keys: Array = meta_keys.get(hid, [String(hid), ""])
-		var title_lbl := UiKit.wrapped_label(tr(str(keys[0])), 0, &"LabelLight")
+		var title_lbl := UiKit.wrapped_label(tr(str(sp.get("name_key", ""))), 0, &"LabelLight")
 		title_lbl.add_theme_font_size_override(&"font_size", 9)
 		title_lbl.add_theme_color_override(&"font_color", Color("ffeaad"))
 		icol.add_child(title_lbl)
 
-		if not str(keys[1]).is_empty():
-			var desc_lbl := UiKit.wrapped_label(tr(str(keys[1])), 0, &"LabelLight")
-			desc_lbl.add_theme_font_size_override(&"font_size", 7)
-			desc_lbl.add_theme_color_override(&"font_color", Color("cde3d7"))
-			icol.add_child(desc_lbl)
+		var desc_lbl := UiKit.wrapped_label(tr(str(sp.get("desc_key", ""))), 0, &"LabelLight")
+		desc_lbl.add_theme_font_size_override(&"font_size", 7)
+		desc_lbl.add_theme_color_override(&"font_color", Color("cde3d7"))
+		icol.add_child(desc_lbl)
+
+		var cta := tr("UI_RT_ACTIVE_BTN") if is_active else (
+			tr("UI_RT_EQUIP_BTN") if unlocked else tr("UI_RT_UNLOCK_BTN") % [int(sp.get("unlock_chapter", 2)), int(sp.get("early_gems", 180))])
+		var btn := UiKit.button(cta, &"" if (is_active or unlocked) else &"ButtonAlt", Vector2(0, 22))
+		btn.name = "RtAction_" + String(hid)
+		btn.add_theme_font_size_override(&"font_size", 8)
+		btn.clip_text = true
+		btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		btn.pressed.connect(_on_rt_hero_action.bind(hid))
+		icol.add_child(btn)
+		_cards.append(btn)
 
 
 func _render_quests_tab() -> void:
@@ -631,8 +643,9 @@ func _build_endless_season_card() -> void:
 
 
 func _execute_retention(action: String) -> Dictionary:
-	var target_path := endless_state_path if action.begins_with("endless_milestone:") else (
-		pass_state_path if (action.begins_with("quest:") or action.begins_with("pass_")) else state_path)
+	var target_path := rt_state_path if action.begins_with("rt_unlock:") else (
+		endless_state_path if action.begins_with("endless_milestone:") else (
+		pass_state_path if (action.begins_with("quest:") or action.begins_with("pass_")) else state_path))
 	if retention_action.is_valid():
 		return retention_action.call(action, target_path, day_override, now_unix_override)
 	var snap := {"profile": GameState.profile, "equipment": GameState.equipment}
@@ -651,7 +664,36 @@ func _execute_retention(action: String) -> Dictionary:
 	if action.begins_with("endless_milestone:"):
 		var wave := int(action.substr(18))
 		return EndlessSeason.claim_milestone(snap, wave, endless_state_path, week_override, now_unix_override)
+	if action.begins_with("rt_unlock:"):
+		return RoundTableHeroes.unlock_early(snap, StringName(action.substr(10)), GameState.chapters_cleared, rt_state_path)
 	return {"ok": false, "reason": "invalid"}
+
+
+func _on_rt_hero_action(hid: StringName) -> void:
+	if RoundTableHeroes.active_hero(rt_state_path) == hid:
+		RoundTableHeroes.clear_active(rt_state_path)
+		UiKit.play_sfx(&"ui_tap")
+		_feedback.text = tr("UI_RT_RESTORED_GOLDIE")
+		_feedback.visible = true
+		_render_body()
+		return
+	if RoundTableHeroes.is_unlocked(hid, GameState.chapters_cleared, rt_state_path):
+		RoundTableHeroes.set_active_hero(hid, GameState.chapters_cleared, rt_state_path)
+		UiKit.play_sfx(&"clear")
+		_feedback.text = tr("UI_RT_EQUIPPED_MSG") % RoundTableHeroes.display_name(hid)
+		_feedback.visible = true
+		_render_body()
+		return
+	var result := _execute_retention("rt_unlock:" + String(hid))
+	if result.get("ok", false):
+		RoundTableHeroes.set_active_hero(hid, GameState.chapters_cleared, rt_state_path)
+		UiKit.play_fanfare(&"epic")
+		_feedback.text = tr("UI_RT_UNLOCKED_MSG") % RoundTableHeroes.display_name(hid)
+		_feedback.visible = true
+		_render_body()
+	else:
+		_feedback.text = ShopPanel.message(result)
+		_feedback.visible = true
 
 
 func _claim_endless_milestone(wave: int) -> void:

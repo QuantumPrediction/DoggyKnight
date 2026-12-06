@@ -76,7 +76,7 @@ func draw_hero(canvas: CanvasItem, painting: Texture2D, bounds: Rect2,
 		tint := Color.WHITE, paint_transform := Transform2D.IDENTITY) -> void:
 	# A recovery crossfade treats the fitted equipment and its underlying body as one pose.
 	canvas.draw_set_transform_matrix(paint_transform)
-	if Characters.IDS.find(character_id) >= 3:
+	if Characters.IDS.find(character_id) >= 3 or RoundTableHeroes.active_hero() != &"":
 		canvas.draw_texture_rect(painting, bounds, false, tint)
 		canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 		return

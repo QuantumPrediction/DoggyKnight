@@ -231,7 +231,9 @@ func _build() -> void:
 	ultimate_button.pressed.connect(_on_ultimate_pressed)
 	ultimate_button.visible = false
 	add_child(ultimate_button)
-	ultimate_label = UiKit.label(tr(HeroClasses.get_data(GameState.hero_class).ultimate_name), &"LabelLight")
+	var active_rt := RoundTableHeroes.active_hero()
+	var ult_caption := RoundTableHeroes.ultimate_name(active_rt) if active_rt != &"" else tr(HeroClasses.get_data(GameState.hero_class).ultimate_name)
+	ultimate_label = UiKit.label(ult_caption, &"LabelLight")
 	ultimate_label.name = "UltimateLabel"
 	ultimate_label.visible = false
 	add_child(ultimate_label)
@@ -241,10 +243,11 @@ func _build() -> void:
 	dash_control = DashControl.new()
 	dash_control.name = "DashControl"
 	add_child(dash_control)
-	character_label = UiKit.label(Characters.display_name(GameState.current_character()), &"LabelLight")
+	var hero_caption := RoundTableHeroes.short_name(active_rt) if active_rt != &"" else Characters.display_name(GameState.current_character())
+	character_label = UiKit.label(hero_caption, &"LabelLight")
 	character_label.name = "CharacterIdentity"
 	var run: Dictionary = GameState.profile.active_run
-	if not run.is_empty() and run.get("trial", false) and run.get("character_id") == String(GameState.current_character()):
+	if active_rt == &"" and not run.is_empty() and run.get("trial", false) and run.get("character_id") == String(GameState.current_character()):
 		character_label.text += " · " + tr("UI_CHAR_TRIAL_BADGE")
 	character_label.add_theme_font_size_override("font_size", 6)
 	character_label.add_theme_color_override("font_color", Color("f4e6c4d9"))

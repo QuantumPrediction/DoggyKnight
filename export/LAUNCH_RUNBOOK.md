@@ -1,6 +1,6 @@
 # The Golden Knight (`DoggyKnight`) — Commercial v1.0 Go-Live Runbook
 
-> **Scope**: Exact operator checklist to take the verified Unified Release Candidate (`v1.0.0-rc4`, `antigravity/dual-ai-commercial-foundation` / Draft PR #54) from **fail-closed staging** to **Google Play (Android AAB) + App Store (iOS Xcode)** global launch.  
+> **Scope**: Exact operator checklist to take the verified Unified Release Candidate (`v1.0.0-rc5`, `antigravity/dual-ai-commercial-foundation` / Draft PR #54) from **fail-closed staging** to **Google Play (Android AAB) + App Store (iOS Xcode)** global launch.  
 > **Current Code Guardrails (DO NOT flip until Step 3 below)**:
 > - `platform/native_store_bridge.gd`: `LIVE_BILLING_ENABLED = false`
 > - `platform/ads.gd`: `PlatformAds.ENABLED = false`
@@ -19,7 +19,7 @@ TEST_TIMEOUT=900 bash tools/run_tests.sh
 ```
 
 Required green thresholds before signing any store build:
-- `export/preflight_mobile.py` (includes `export/release_audit.py`): **PREFLIGHT PASS** (`estimated_pck_mb < 80.0 MB` + real Android/iOS PCK verified `74.80 MiB < 80.0 MiB`, all `ART_ORDER_02` icons/skins/banners/frames and `ART_ORDER_03` story sheets + Round Table heroes verified with SHA-256 parity, Android Adaptive safe circle `<= 138px`, 18 trilingual store promo assets present, 100% `zh_TW` / `en` / `ja` parity across `strings.csv` + `story.csv`, `docs/*` and offline store assets excluded on all mobile presets, zero secret keys in `export_presets.cfg`, zero duplicate `.wav` loops, all 4 live SDK flags verified fail-closed before Step 3).
+- `export/preflight_mobile.py` (includes `export/release_audit.py`): **PREFLIGHT PASS** (`estimated_pck_mb < 80.0 MB` + real Android/iOS PCK verified `74.83 MiB < 80.0 MiB`, all `ART_ORDER_02` icons/skins/banners/frames and `ART_ORDER_03` story sheets + playable Round Table heroes verified with SHA-256 parity, Android Adaptive safe circle `<= 138px`, 18 trilingual store promo assets present, 100% `zh_TW` / `en` / `ja` parity across `strings.csv` + `story.csv`, `docs/*` and offline store assets excluded on all mobile presets, zero secret keys in `export_presets.cfg`, zero duplicate `.wav` loops, all 4 live SDK flags verified fail-closed before Step 3).
 - `tools/run_tests.sh`: **0 failed, 0 broken files, 0 script errors**.
 
 ---

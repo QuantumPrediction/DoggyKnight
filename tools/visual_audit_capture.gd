@@ -855,8 +855,91 @@ func _run() -> void:
 		art03_dlg.queue_free()
 		await get_tree().process_frame
 
+	# =========================================================================
+	# 25. SPRINT 13 (v1.0.0-rc5) PLAYABLE ROUND TABLE HEROES & EXCALIBUR PULL
+	# =========================================================================
+	await _set_window(Vector2i(360, 640), false)
+	# 25a. Title Screen with direct PassShortcutButton in 3-button commerce row
+	var s13_title := preload("res://ui/screens/title.tscn").instantiate()
+	add_child(s13_title)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await get_tree().create_timer(0.65).timeout
+	await _snap("title_pass_shortcut_360x640.png")
+	s13_title.queue_free()
+	await get_tree().process_frame
+
+	# 25b. HeroClassSelect with Sir Lancelot (Shiba Inu Lancer) active
+	GameState.chapters_cleared = 4
+	RoundTableHeroes.set_active_hero(&"lancelot_shiba", 4)
+	var s13_picker := HeroClassSelect.new()
+	add_child(s13_picker)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await _snap("class_select_lancelot_shiba_360x640.png")
+	s13_picker.queue_free()
+	await get_tree().process_frame
+
+	# 25c. Live In-Battle Playable Sir Lancelot (Shiba Inu) + HUD
+	GameState.select_character(&"golden_knight")
+	var s13_arena_l := preload("res://game/combat/arena.tscn").instantiate() as CombatArena
+	add_child(s13_arena_l)
+	s13_arena_l.set_background(load("res://assets/backgrounds/castle_courtyard.tscn") as PackedScene)
+	s13_arena_l.setup_stage_props(2, 1)
+	var s13_hud_l := preload("res://ui/hud/hud.tscn").instantiate() as Control
+	add_child(s13_hud_l)
+	var s13_foe := preload("res://game/actors/enemies/scarecrow.tscn").instantiate()
+	s13_foe.global_position = Vector2(118, 175)
+	s13_arena_l.add_child(s13_foe)
+	s13_arena_l.player.global_position = Vector2(80, 175)
+	s13_arena_l.player.facing = Vector2.RIGHT
+	s13_arena_l.player.sprite.play(&"attack")
+	EventBus.vigor_changed.emit(95, 100)
+	EventBus.loyalty_changed.emit(100.0, 100.0)
+	await _snap("combat_lancelot_shiba_360x640.png")
+	await results_cls.export_share_card_live(
+		self,
+		{"level_id": "2-6", "level_name": "LEVEL_2_6", "stars": 3, "time_sec": 62.0, "kills": 29},
+		OUT_DIR + "/victory_share_card_lancelot_360x480.png"
+	)
+	s13_hud_l.queue_free()
+	s13_arena_l.queue_free()
+	await get_tree().process_frame
+
+	# 25d. Live In-Battle Playable Sir Tristan (Corgi Bard Knight) + HUD
+	RoundTableHeroes.set_active_hero(&"tristan_corgi", 4)
+	GameState.select_character(&"moon_sage")
+	var s13_arena_t := preload("res://game/combat/arena.tscn").instantiate() as CombatArena
+	add_child(s13_arena_t)
+	s13_arena_t.set_background(load("res://assets/backgrounds/sea_cliffs.tscn") as PackedScene)
+	s13_arena_t.setup_stage_props(4, 1)
+	var s13_hud_t := preload("res://ui/hud/hud.tscn").instantiate() as Control
+	add_child(s13_hud_t)
+	s13_arena_t.player.global_position = Vector2(82, 178)
+	s13_arena_t.player.facing = Vector2.RIGHT
+	s13_arena_t.player.sprite.play(&"attack")
+	EventBus.vigor_changed.emit(88, 100)
+	EventBus.loyalty_changed.emit(100.0, 100.0)
+	await _snap("combat_tristan_corgi_360x640.png")
+	s13_hud_t.queue_free()
+	s13_arena_t.queue_free()
+	await get_tree().process_frame
+
+	# 25e. Interactive ExcaliburPullOverlay mid-pull at 65%
+	RoundTableHeroes.clear_active()
+	var s13_pull := ExcaliburPullOverlay.new()
+	add_child(s13_pull)
+	await get_tree().process_frame
+	s13_pull.set_preview_progress(0.65)
+	await _snap("excalibur_pull_65pct_360x640.png")
+	s13_pull.queue_free()
+	await get_tree().process_frame
+
 	if FileAccess.file_exists(s11_endless_cfg):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(s11_endless_cfg))
+	if FileAccess.file_exists(RoundTableHeroes.STATE_PATH):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(RoundTableHeroes.STATE_PATH))
+	RoundTableHeroes.clear_cache()
 
 	LocaleService.apply_locale("zh_TW", false)
 	store.delete()

@@ -130,6 +130,13 @@ var _dash_dir: Vector2 = Vector2.RIGHT
 var _perfect_dodge_triggered: bool = false
 var _perfect_dodge_flash: float = 0.0
 var _dash_bubble: SpeechBubble
+var lance_pierce_hits: int = 0
+var ballad_ult_heals: int = 0
+
+
+func _rt_spec() -> Dictionary:
+	var rt := RoundTableHeroes.active_hero()
+	return RoundTableHeroes.spec(rt) if rt != &"" else {}
 
 
 func _enter_tree() -> void:
@@ -211,7 +218,7 @@ func _physics_process(delta: float) -> void:
 	var stats := GameState.player_stats
 	if _dash_left > 0.0:
 		_dash_left = maxf(0.0, _dash_left - delta)
-		var dash_speed := stats.move_speed * abilities.speed_mult() * DASH_SPEED_MULT
+		var dash_speed := stats.move_speed * abilities.speed_mult() * float(_rt_spec().get("move_speed_mult", 1.0)) * DASH_SPEED_MULT
 		velocity = _dash_dir * dash_speed
 		var real_dash_v := velocity
 		var dash_start := CombatMath.clamp_to_bounds(global_position, _arena_margin)
@@ -245,7 +252,7 @@ func _physics_process(delta: float) -> void:
 	if moving and not _was_moving and abilities.roll.try_roll():
 		_begin_roll(direction)
 	_was_moving = moving
-	var speed := stats.move_speed * abilities.speed_mult()
+	var speed := stats.move_speed * abilities.speed_mult() * float(_rt_spec().get("move_speed_mult", 1.0))
 	var target_velocity := input * speed
 	var ramp_time := tuning.accel_time if moving else tuning.decel_time
 	var rate := speed / maxf(ramp_time, 0.001)
@@ -509,9 +516,11 @@ func _update_attack(delta: float, moving: bool) -> void:
 
 func _start_windup() -> void:
 	var stats := GameState.player_stats
+	var rt := _rt_spec()
+	var reach_mult := float(rt.get("range_mult", 1.0))
 	# Commit only when a target is actually within reach (including its body radius).
 	# Searching farther made melee spend cooldown on empty space before enemies arrived.
-	_attack_target = _nearest_enemy(character_behavior.reach(stats.attack_range))
+	_attack_target = _nearest_enemy(character_behavior.reach(stats.attack_range * reach_mult))
 	if _attack_target == null:
 		return
 	if _attack_target != null:
@@ -542,11 +551,28 @@ func _swing() -> void:
 		return
 	_windup_left = -1.0
 	var stats := GameState.player_stats
+	var rt := _rt_spec()
+	var reach_mult := float(rt.get("range_mult", 1.0))
+	var eff_range := stats.attack_range * reach_mult
 	if _is_valid_target(_attack_target):
 		_face_toward(_attack_target.global_position)
 	_attack_target = null
 	var half_angle := deg_to_rad(tuning.attack_arc_degrees) * 0.5
-	var hits := _enemies_in_sector(stats.attack_range, half_angle)
+	var hits := _enemies_in_sector(eff_range, half_angle)
+	# Sir Lancelot (Shiba Lancer): silver lance pierces aligned foes behind the primary arc.
+	if bool(rt.get("pierce_line", false)):
+		var dir := facing.normalized()
+		var lance_len := eff_range * 1.2
+		for node in get_tree().get_nodes_in_group(ENEMY_GROUP):
+			var foe := node as Node2D
+			if not _is_valid_target(foe) or hits.has(foe):
+				continue
+			var rel := foe.global_position - global_position
+			var along := rel.dot(dir)
+			var perp := absf(rel.cross(dir))
+			if along > 0.0 and along <= lance_len + _radius_of(foe) and perp <= 14.0 + _radius_of(foe):
+				hits.append(foe)
+				lance_pierce_hits += 1
 	var mult := abilities.on_swing_landed() if not hits.is_empty() else 1.0
 	if not hits.is_empty() and rng.randf() < crit_chance():
 		mult *= ability_tuning.crit_multiplier
@@ -559,7 +585,7 @@ func _swing() -> void:
 	swing_count += 1
 	last_swing_hits = hits.size()
 	last_swing_damage = damage if not hits.is_empty() else 0
-	_attack_cooldown = maxf(0.0, stats.attack_interval - tuning.attack_windup)
+	_attack_cooldown = maxf(0.0, stats.attack_interval * float(rt.get("attack_cd_mult", 1.0)) - tuning.attack_windup)
 
 	# 揮劍:身體拉長、往前衝一點,弧光朝目標;上下交替揮,有拖尾;鏡頭輕推向攻擊方向。
 	sprite.scale = Vector2(0.9, 1.1)
@@ -568,12 +594,13 @@ func _swing() -> void:
 	_attack_anim_left = tuning.attack_anim_time
 	var power := mult > 1.0
 	_swing_down = not _swing_down
+	var slash_tint: Color = rt.get("accent", POWER_TINT if power else Color.WHITE) if not rt.is_empty() else (POWER_TINT if power else Color.WHITE)
 	var slash := CombatFx.spawn(self, &"slash", global_position + facing.normalized() * 10.0, facing.angle(),
-			Vector2.ONE * (1.35 if power else 1.0), POWER_TINT if power else Color.WHITE)
+			Vector2.ONE * (1.35 if power else 1.0), slash_tint)
 	if slash != null:
 		# 預設圖是一個方向的弧光(朝左時鏡像);每一下反過來一次,看起來是上下交替揮。
 		slash.flip_v = (facing.x < 0.0) != _swing_down
-	_spawn_trail(stats.attack_range, power)
+	_spawn_trail(eff_range, power)
 	CombatFx.nudge(self, facing, feel.swing_nudge * (1.6 if power else 1.0))
 	if power:
 		CombatFx.sfx(&"whoosh", &"swing")
@@ -752,6 +779,12 @@ func _ultimate_strike() -> void:
 	var ult_mult := tuning.ultimate_damage_mult
 	if GameState.mode == &"endless":
 		ult_mult *= float(EndlessSeason.active_mutator().get("ult_damage_mult", 1.0))
+	var rt := _rt_spec()
+	var rt_ult_heal := int(rt.get("ult_heal", 0))
+	if rt_ult_heal > 0:
+		heal(rt_ult_heal)
+		ballad_ult_heals += 1
+		CombatFx.ring(self, global_position, 5.0, 42.0, 0.45, Color("7ad9ff"), 1.6, true)
 	var damage := CombatMath.player_damage(GameState.player_stats, GameState.next_level_bonus, ult_mult)
 	var targets := _enemies_in_radius(tuning.ultimate_radius)
 	var burst_at := global_position
@@ -1479,7 +1512,7 @@ func _fire_projectile() -> void:
 	swing_count += 1
 	last_swing_hits = 0
 	last_swing_damage = 0
-	_attack_cooldown = maxf(0.0, GameState.player_stats.attack_interval - loadout.windup)
+	_attack_cooldown = maxf(0.0, GameState.player_stats.attack_interval * float(_rt_spec().get("attack_cd_mult", 1.0)) - loadout.windup)
 	_attack_anim_left = tuning.attack_anim_time
 	sprite.play(&"attack")
 	sprite.scale = Vector2(0.96, 1.04)

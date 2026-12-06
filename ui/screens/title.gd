@@ -69,6 +69,7 @@ var retention_action: Callable
 var character_mock_allowed: bool = false
 var _journey: JourneyPanel
 var _journey_button: Button
+var _pass_button: Button
 
 var continue_button: Button
 var new_game_button: Button
@@ -215,19 +216,27 @@ func _ready() -> void:
 	_journey_button.pressed.connect(_open_journey)
 	row.add_child(_journey_button)
 	var commerce_row := HBoxContainer.new()
+	commerce_row.name = "CommerceRow"
 	commerce_row.add_theme_constant_override(&"separation", int(UiKit.GAP))
 	_buttons.add_child(commerce_row)
-	for id in ["SHOP", "SETTINGS"]:
-		var button := _menu_button("UI_SHOP_TITLE" if id == "SHOP" else "UI_SHOP_SETTINGS", &"ButtonAlt", SMALL_BUTTON)
-		button.name = "ShopButton" if id == "SHOP" else "SettingsButton"
-		button.add_theme_font_size_override(&"font_size", 10)
+	for id in ["SHOP", "PASS", "SETTINGS"]:
+		var key: StringName = &"UI_SHOP_TITLE" if id == "SHOP" else (&"UI_JOURNEY_TAB_PASS" if id == "PASS" else &"UI_SHOP_SETTINGS")
+		var button := _menu_button(key, &"ButtonAlt", Vector2(44, 26))
+		button.name = "ShopButton" if id == "SHOP" else ("PassShortcutButton" if id == "PASS" else "SettingsButton")
+		button.add_theme_font_size_override(&"font_size", 7)
+		button.clip_text = true
+		button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.pressed.connect(func() -> void:
 			if id == "SHOP":
 				shop_pressed.emit()
+			elif id == "PASS":
+				_open_journey("pass")
 			else:
 				settings_pressed.emit())
 		commerce_row.add_child(button)
+		if id == "PASS":
+			_pass_button = button
 
 	_version = UiKit.label(tr("UI_VERSION") % ProjectSettings.get_setting("application/config/version", "0.1.0"),
 			&"LabelLight", HORIZONTAL_ALIGNMENT_RIGHT)
@@ -759,8 +768,13 @@ func _open_class_select(endless: bool) -> void:
 func _confirm_class(id: StringName, reinforced: bool = false) -> void:
 	if not is_instance_valid(_class_select):
 		return
-	_departing_character = Characters.valid_id(id)
-	_departing_class = Characters.archetype(id)
+	var active_rt := RoundTableHeroes.active_hero()
+	if active_rt != &"":
+		_departing_class = RoundTableHeroes.archetype(active_rt)
+		_departing_character = Characters.valid_id(_departing_class)
+	else:
+		_departing_character = Characters.valid_id(id)
+		_departing_class = Characters.archetype(id)
 	close_class_select()
 	if _class_endless:
 		GameState.select_character(_departing_character if _departing_character != &"" else _departing_class)
@@ -803,21 +817,23 @@ func show_access_error(message: String) -> void:
 
 
 func _refresh_journey_badge() -> void:
-	if _journey_button == null:
-		return
-	var ready := RetentionRewards.has_any_claimable(GameState.chapters_cleared) or KnightPass.has_any_claimable() or EndlessSeason.has_claimable()
-	_journey_button.theme_type_variation = &"" if ready else &"ButtonAlt"
+	if _journey_button != null:
+		var ready := RetentionRewards.has_any_claimable(GameState.chapters_cleared) or KnightPass.has_any_claimable() or EndlessSeason.has_claimable()
+		_journey_button.theme_type_variation = &"" if ready else &"ButtonAlt"
+	if _pass_button != null:
+		_pass_button.theme_type_variation = &"" if KnightPass.has_any_claimable() else &"ButtonAlt"
 
 
-func _open_journey() -> void:
+func _open_journey(initial_tab: String = "rewards") -> void:
 	if is_instance_valid(_journey):
 		return
 	_journey = JourneyPanel.new()
+	_journey.active_tab = initial_tab
 	_journey.retention_action = retention_action
 	_journey.closed.connect(func() -> void:
 		_journey = null
 		_refresh_journey_badge()
-		_journey_button.grab_focus())
+		(_pass_button if initial_tab == "pass" and _pass_button != null else _journey_button).grab_focus())
 	_journey.character_requested.connect(func(id: StringName) -> void:
 		_journey.close()
 		_open_class_select(false)

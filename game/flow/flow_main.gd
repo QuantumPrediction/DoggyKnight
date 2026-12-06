@@ -624,6 +624,10 @@ func _retention_transaction(action: String, state_path: String = RetentionReward
 		if action.begins_with("endless_milestone:"):
 			var wave := int(action.substr(18))
 			return EndlessSeason.prepare_claim_milestone(candidate, wave, state_path, "", now_unix)
+		if action.begins_with("rt_unlock:"):
+			var rt_id := StringName(action.substr(10))
+			var rt_path := state_path if state_path != RetentionRewards.STATE_PATH else RoundTableHeroes.STATE_PATH
+			return RoundTableHeroes.prepare_unlock(candidate, rt_id, GameState.chapters_cleared, rt_path)
 		return {"ok": false, "reason": "invalid"})
 	if result.get("ok", false):
 		GameState.profile = result.saved.profile
@@ -653,6 +657,11 @@ func _retention_transaction(action: String, state_path: String = RetentionReward
 			EndlessSeason.commit_claim_milestone(result, state_path)
 			if analytics != null:
 				analytics.log_event(&"endless_milestone_claim", {"wave": int(result.wave)})
+		elif action.begins_with("rt_unlock:"):
+			var rt_path := state_path if state_path != RetentionRewards.STATE_PATH else RoundTableHeroes.STATE_PATH
+			RoundTableHeroes.commit_unlock(result, rt_path)
+			if analytics != null:
+				analytics.log_event(&"rt_hero_unlock", {"hero_id": str(result.hero_id), "cost_gems": int(result.cost_gems)})
 	return result
 
 
@@ -1514,6 +1523,21 @@ func _play_page_story() -> void:
 	if script == null or state != State.STORY:
 		return
 	if not await _play_story(script) or state != State.STORY:
+		return
+	if script.id == &"prologue" and DisplayServer.get_name() != "headless" and not GameState.story_seen.get(&"excalibur_pull", false):
+		var pull := ExcaliburPullOverlay.new()
+		pull.name = "ExcaliburPullOverlay"
+		_overlay_layer.add_child(pull)
+		var done := false
+		var finish_pull := func() -> void:
+			if done:
+				return
+			done = true
+			GameState.story_seen[&"excalibur_pull"] = true
+			if state == State.STORY and then.is_valid():
+				then.call()
+		pull.pulled.connect(finish_pull)
+		pull.skipped.connect(finish_pull)
 		return
 	if then.is_valid():
 		then.call()

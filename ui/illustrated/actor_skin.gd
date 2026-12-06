@@ -95,7 +95,14 @@ func _update() -> void:
 	_wake_next = null
 	_revive_blend = 0.0
 	_revive_next = null
-	if _player != null:
+	var active_rt := RoundTableHeroes.active_hero() if _player != null else &""
+	if _player != null and active_rt != &"":
+		var heading := _player.stride_direction if (sprite.animation in [&"run", &"idle"] and _player.stride_direction != Vector2.ZERO) else _player.facing
+		var rt_code := RoundTableHeroes.actor_code(active_rt)
+		var pose_idx := StoryArt.pose(rt_code, sprite.animation, sprite.frame)
+		texture = StoryArt.actor(rt_code, pose_idx)
+		flip = heading.x < 0.0
+	elif _player != null:
 		var id := GameState.current_character()
 		var role := HeroClasses.valid_id(GameState.hero_class)
 		var travel := sprite.animation in [&"run", &"idle"] and _player.stride_direction != Vector2.ZERO
@@ -166,8 +173,11 @@ func _update() -> void:
 	var size := original.get_size()
 	var at := sprite.offset - (size * 0.5 if sprite.centered else Vector2.ZERO)
 	size.y -= float(sprite.sprite_frames.get_meta(&"foot_lift", 0))
-	var rect := _paint_rect(texture, at, size, premium_pose, actor_code == "goldie" or walker_stride)
-	if revive_phase >= 0.0:
+	var rect := _paint_rect(texture, at, size, premium_pose, (actor_code == "goldie" and active_rt == &"") or walker_stride)
+	if active_rt != &"":
+		var rt_span := size.y * 1.18
+		rect = Rect2(at.x + size.x * 0.5 - rt_span * 0.5, at.y + size.y - rt_span, rt_span, rt_span)
+	if revive_phase >= 0.0 and active_rt == &"":
 		# Keep both production endpoints, including premium registration and equipment sockets.
 		var standing := {"texture": texture, "rect": rect, "flip": flip}
 		var phase := minf(revive_phase * 5.0, 4.0)

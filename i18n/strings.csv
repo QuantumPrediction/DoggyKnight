@@ -1240,9 +1240,26 @@ UI_ENDLESS_MILESTONE_CLAIM,領取第 %d 波寶箱,Claim Wave %d Chest,第%d波�
 UI_ENDLESS_MILESTONE_NEXT,下個寶箱：突破第 %d 波,Next Chest: Clear Wave %d,次の宝箱：第%d波突破
 UI_ENDLESS_MILESTONE_ALL_DONE,本週里程碑寶箱全數領完！,All weekly chests claimed!,今週の宝箱を全受取済！
 UI_ENDLESS_MILESTONE_CLAIMED,已領取第 %d 波試煉寶箱：%s,Claimed Wave %d Chest: %s,第%d波宝箱を受取：%s
-UI_RT_SHOWCASE_TITLE,圓桌盟友圖鑑 · v1.1 預告,Round Table Vanguard · v1.1 Preview,円卓の仲間図鑑・v1.1予告
-UI_RT_SHOWCASE_SUB,現已作為圓桌夥伴並肩作戰，將於 v1.1 開放親自操作！,Fighting beside you now — playable multi-breed heroes arrive in v1.1!,今は仲間として共闘中、v1.1で操作可能ヒーローとして登場予定！
+UI_RT_SHOWCASE_TITLE,圓桌盟友 · 跨犬種出戰,Round Table Vanguard · Multi-Breed,円卓の仲間・多犬種出撃
+UI_RT_SHOWCASE_SUB,通關指定章節免費解鎖，直接切換不同犬種上陣戰鬥！,Clear story chapters to unlock free — battle directly as iconic breeds!,指定章クリアで無料解放、個性豊かな犬種でそのまま出撃！
 UI_RT_LANCELOT_NAME,蘭斯洛特 · 柴犬銀槍騎士,Sir Lancelot · Shiba Lancer,ランスロット・柴犬の銀槍騎士
 UI_RT_LANCELOT_DESC,銀槍直線穿透突刺，按集結可即時發動雙重貫穿衝鋒。,Piercing silver-lance thrust; tap Rally for an instant double-skewer charge.,銀槍の直線貫通突き。合図で即座に貫通突撃を繰り出す。
 UI_RT_TRISTAN_NAME,崔斯坦 · 柯基豎琴吟遊騎士,Sir Tristan · Corgi Bard Knight,トリスタン・コーギーの吟遊騎士
 UI_RT_TRISTAN_DESC,金色豎琴奏出追蹤青藍音符，按集結即時奏響療癒和弦。,Gilded harp sends homing azure notes; tap Rally for a healing harmony chord.,金の竪琴で追尾音符を放ち、合図で癒しの和音を奏でる。
+UI_RT_LANCELOT_SHORT,蘭斯洛特,Lancelot,ランスロット
+UI_RT_LANCELOT_TACTIC,移速 +12% · 銀槍射程 +28% 並穿透後方敵人,+12% Move Speed · +28% Silver Lance reach piercing foes behind,移動+12%・銀槍射程+28%で後方まで貫通
+UI_RT_LANCELOT_ULT,銀槍貫穿,Silver Lance,銀槍貫通
+UI_RT_TRISTAN_SHORT,崔斯坦,Tristan,トリスタン
+UI_RT_TRISTAN_TACTIC,攻速 +10% · 必殺海風協奏曲額外回復 10 點活力,+10% Cast Tempo · Sea-Breeze Ballad restores +10 Vigor on cast,攻撃速度+10%・必殺「海風の協奏曲」で元気+10回復
+UI_RT_TRISTAN_ULT,海風協奏曲,Sea Ballad,海風の協奏曲
+UI_RT_ACTIVE_BTN,★ 出戰中（點此切回金毛）,★ Active (Tap for Goldie),★ 出撃中（タップで金毛へ）
+UI_RT_EQUIP_BTN,切換此英雄出戰！,Deploy This Hero!,この英雄で出撃！
+UI_RT_UNLOCK_BTN,第 %d 章解鎖 · %d 寶石提前解鎖,Ch.%d Free · %d Gems Early,第%d章で解放・%dジェム即解放
+UI_RT_UNLOCK_HINT,通關第 %d 章免費解鎖，或備妥 %d 寶石提前上陣！,"Clear Ch.%d to unlock free, or spend %d Gems to deploy early!",第%d章クリアで無料解放、または%dジェムで即出撃！
+UI_RT_UNLOCKED_MSG,已提前解鎖並切換出戰：%s！,Unlocked & deployed early: %s!,先行解放＆出撃切替：%s！
+UI_RT_EQUIPPED_MSG,已切換出戰英雄：%s！,Active hero switched to %s!,出撃ヒーローを%sに切替！
+UI_RT_RESTORED_GOLDIE,已切回金毛騎士團職業出戰。,Switched back to Golden Knight classes.,金毛騎士団のクラス出撃に戻しました。
+UI_EXCALIBUR_PULL_TITLE,拔出石中劍！,Draw Excalibur!,石中剣を引き抜け！
+UI_EXCALIBUR_PULL_HINT,長按或連點下方按鈕，將王者之劍拔出青苔巨石！,Hold or tap repeatedly to draw Excalibur free from the mossy stone!,下のボタンを長押し・連打して王者之剣を引き抜こう！
+UI_EXCALIBUR_PULL_BTN,用力拔劍！,PULL EXCALIBUR!,剣を引き抜く！
+UI_EXCALIBUR_PULL_DONE,★ 王者之劍回應了你！ ★,★ Excalibur Answers You! ★,★ 王者之剣が応えた！ ★

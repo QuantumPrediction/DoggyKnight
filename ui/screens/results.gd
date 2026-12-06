@@ -393,7 +393,10 @@ var last_share_card_path: String = ""
 
 
 static func _hero_banner_image(hero: StringName, skin_id: String) -> Image:
-	var tex: Texture2D = WardrobeService.custom_art_texture(skin_id)
+	var active_rt := RoundTableHeroes.active_hero()
+	var tex: Texture2D = RoundTableHeroes.banner_texture(active_rt) if active_rt != &"" else null
+	if tex == null:
+		tex = WardrobeService.custom_art_texture(skin_id)
 	if tex == null:
 		var art_key := String(hero) if Characters.IDS.find(hero) >= 3 else String(Characters.archetype(hero))
 		var path := "res://assets/illustrated/class_codex/%s.webp" % art_key
@@ -599,7 +602,10 @@ static func export_share_card_live(host: Node, result: Dictionary, out_path: Str
 	art_frame.add_theme_stylebox_override(&"panel", af_style)
 	root.add_child(art_frame)
 
-	var art_tex: Texture2D = WardrobeService.custom_art_texture(resolved_skin)
+	var active_rt := RoundTableHeroes.active_hero()
+	var art_tex: Texture2D = RoundTableHeroes.banner_texture(active_rt) if active_rt != &"" else null
+	if art_tex == null:
+		art_tex = WardrobeService.custom_art_texture(resolved_skin)
 	if art_tex == null:
 		var art_key := String(hero) if Characters.IDS.find(hero) >= 3 else String(Characters.archetype(hero))
 		var path := "res://assets/illustrated/class_codex/%s.webp" % art_key
@@ -663,7 +669,7 @@ static func export_share_card_live(host: Node, result: Dictionary, out_path: Str
 	root.add_child(stats_box)
 
 	var hero_lbl := Label.new()
-	hero_lbl.text = "%s · %s" % [Characters.display_name(hero), skin_name]
+	hero_lbl.text = RoundTableHeroes.display_name(active_rt) if active_rt != &"" else "%s · %s" % [Characters.display_name(hero), skin_name]
 	hero_lbl.clip_text = true
 	if body_font != null:
 		hero_lbl.add_theme_font_override(&"font", body_font)

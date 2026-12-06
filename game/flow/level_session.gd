@@ -120,7 +120,10 @@ func build() -> void:
 	if level.background != null:
 		FlowParts.call_if_present(arena, &"set_background", [level.background])
 	FlowParts.call_if_present(arena, &"setup_stage_props", [GameState.chapter, GameState.level_index])
+	var active_rt_companion := RoundTableHeroes.companion_id(RoundTableHeroes.active_hero())
 	for companion_id in level.companions:
+		if companion_id == active_rt_companion:
+			continue
 		if not arriving.has(companion_id):
 			FlowParts.call_if_present(arena, &"spawn_companion", [companion_id])
 
@@ -141,7 +144,10 @@ func begin(progression: RunProgression) -> void:
 	build()
 	if state != State.READY or arena == null:
 		return
+	var active_rt_companion := RoundTableHeroes.companion_id(RoundTableHeroes.active_hero())
 	for companion_id in arriving:
+		if companion_id == active_rt_companion:
+			continue
 		if level.companions.has(companion_id):
 			FlowParts.call_if_present(arena, &"spawn_companion", [companion_id])
 	state = State.PLAYING

@@ -36,10 +36,16 @@ func play(total: float = 0.6, protected_controls: Array[Control] = [], round_tab
 		_clock.kill()
 	active_character = GameState.current_character()
 	_role = Characters.archetype(active_character)
+	var active_rt := RoundTableHeroes.active_hero()
 	var rt_tex := round_table_texture()
 	is_round_table = round_table
-	_painting = rt_tex if (is_round_table and rt_tex != null) else UltimateArt.folio(active_character)
-	_base_name = Characters.ultimate_name(active_character)
+	if is_round_table and rt_tex != null:
+		_painting = rt_tex
+	elif active_rt != &"" and RoundTableHeroes.banner_texture(active_rt) != null:
+		_painting = RoundTableHeroes.banner_texture(active_rt)
+	else:
+		_painting = UltimateArt.folio(active_character)
+	_base_name = RoundTableHeroes.ultimate_name(active_rt) if active_rt != &"" else Characters.ultimate_name(active_character)
 	_name_text = tr("UI_CUTIN_ROUND_TABLE") % _base_name if is_round_table else _base_name
 	active_label = _name_text
 	rendered_font_size = 0
