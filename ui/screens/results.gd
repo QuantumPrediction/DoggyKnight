@@ -387,6 +387,333 @@ static func build_share_text(result: Dictionary, hero_id: StringName = &"", skin
 	]
 
 
+const SHARE_CARD_SIZE := Vector2i(360, 480)
+const SHARE_ART_RECT := Rect2i(26, 70, 308, 176)
+var last_share_card_path: String = ""
+
+
+static func _hero_banner_image(hero: StringName, skin_id: String) -> Image:
+	var tex: Texture2D = WardrobeService.custom_art_texture(skin_id)
+	if tex == null:
+		var art_key := String(hero) if Characters.IDS.find(hero) >= 3 else String(Characters.archetype(hero))
+		var path := "res://assets/illustrated/class_codex/%s.webp" % art_key
+		if ResourceLoader.exists(path):
+			tex = load(path) as Texture2D
+	if tex == null:
+		return null
+	var img := tex.get_image()
+	if img == null or img.is_empty():
+		return null
+	if img.is_compressed():
+		img.decompress()
+	img.convert(Image.FORMAT_RGBA8)
+	return img
+
+
+static func _draw_frame_rect(img: Image, rect: Rect2i, border: int, color: Color) -> void:
+	img.fill_rect(Rect2i(rect.position.x, rect.position.y, rect.size.x, border), color)
+	img.fill_rect(Rect2i(rect.position.x, rect.end.y - border, rect.size.x, border), color)
+	img.fill_rect(Rect2i(rect.position.x, rect.position.y, border, rect.size.y), color)
+	img.fill_rect(Rect2i(rect.end.x - border, rect.position.y, border, rect.size.y), color)
+
+
+static func export_share_card_png(result: Dictionary, out_path: String = "",
+		hero_id: StringName = &"", skin_id: String = "") -> Dictionary:
+	var hero := Characters.valid_id(hero_id) if hero_id != &"" else GameState.current_character()
+	var resolved_skin := skin_id if not skin_id.is_empty() else WardrobeService.equipped_skin(hero)
+	var accent := WardrobeService.accent_color(resolved_skin)
+	var star_count := clampi(int(result.get("stars", 3)), 0, 3)
+	var stage_slug := String(result.get("level_id", "victory")).replace("/", "_").replace(":", "_")
+	var target := out_path if not out_path.is_empty() else "user://shares/victory_%s.png" % stage_slug
+	var abs_target := ProjectSettings.globalize_path(target)
+	DirAccess.make_dir_recursive_absolute(abs_target.get_base_dir())
+
+	var card := Image.create(SHARE_CARD_SIZE.x, SHARE_CARD_SIZE.y, false, Image.FORMAT_RGBA8)
+	card.fill(Color("102427"))
+	# Double brass border + warm royal parchment interior folio.
+	_draw_frame_rect(card, Rect2i(6, 6, SHARE_CARD_SIZE.x - 12, SHARE_CARD_SIZE.y - 12), 3, Color("e2b968"))
+	_draw_frame_rect(card, Rect2i(12, 12, SHARE_CARD_SIZE.x - 24, SHARE_CARD_SIZE.y - 24), 2, Color("8a6a38"))
+	card.fill_rect(Rect2i(16, 16, SHARE_CARD_SIZE.x - 32, SHARE_CARD_SIZE.y - 32), Color("f2e4c4"))
+	# Top royal emerald heraldry ribbon.
+	card.fill_rect(Rect2i(16, 16, SHARE_CARD_SIZE.x - 32, 42), Color("173a3e"))
+	card.fill_rect(Rect2i(16, 56, SHARE_CARD_SIZE.x - 32, 3), Color("e2b968"))
+	card.fill_rect(Rect2i(132, 26, 96, 6), Color("f5d27a"))
+	card.fill_rect(Rect2i(96, 38, 168, 4), accent.lightened(0.25))
+
+	# Framed painted hero/skin illustration window.
+	card.fill_rect(SHARE_ART_RECT.grow(4), Color("7a5b2e"))
+	card.fill_rect(SHARE_ART_RECT.grow(2), Color("e5be6d"))
+	var hero_img := _hero_banner_image(hero, resolved_skin)
+	if hero_img != null:
+		var scale_f := maxf(float(SHARE_ART_RECT.size.x) / float(hero_img.get_width()),
+				float(SHARE_ART_RECT.size.y) / float(hero_img.get_height()))
+		var rw := maxi(SHARE_ART_RECT.size.x, int(ceil(float(hero_img.get_width()) * scale_f)))
+		var rh := maxi(SHARE_ART_RECT.size.y, int(ceil(float(hero_img.get_height()) * scale_f)))
+		hero_img.resize(rw, rh, Image.INTERPOLATE_LANCZOS)
+		var crop := Rect2i((rw - SHARE_ART_RECT.size.x) / 2, (rh - SHARE_ART_RECT.size.y) / 2,
+				SHARE_ART_RECT.size.x, SHARE_ART_RECT.size.y)
+		card.blit_rect(hero_img, crop, SHARE_ART_RECT.position)
+	else:
+		card.fill_rect(SHARE_ART_RECT, Color("1d4547"))
+
+	# Three royal star emblems.
+	var star_full := STAR_FULL.get_image()
+	var star_empty := STAR_EMPTY.get_image()
+	if star_full != null and star_empty != null:
+		if star_full.is_compressed():
+			star_full.decompress()
+		if star_empty.is_compressed():
+			star_empty.decompress()
+		star_full.convert(Image.FORMAT_RGBA8)
+		star_empty.convert(Image.FORMAT_RGBA8)
+		star_full.resize(44, 44, Image.INTERPOLATE_NEAREST)
+		star_empty.resize(44, 44, Image.INTERPOLATE_NEAREST)
+		for i in 3:
+			var s_img := star_full if i < star_count else star_empty
+			var sx := 86 + i * 72
+			var sy := 262 if i != 1 else 254
+			card.blend_rect(s_img, Rect2i(Vector2i.ZERO, s_img.get_size()), Vector2i(sx, sy))
+
+	# Bottom Camelot royal crest seal (heraldic fallback for headless mode).
+	var plaque := Rect2i(26, 326, 308, 118)
+	card.fill_rect(plaque, Color("163438"))
+	_draw_frame_rect(card, plaque, 2, Color("e2b968"))
+	_draw_frame_rect(card, plaque.grow(-6), 1, Color("6c8a84"))
+	var crest_tex := load("res://assets/illustrated/app_icon.png") as Texture2D
+	if crest_tex != null:
+		var crest := crest_tex.get_image()
+		if crest != null and not crest.is_empty():
+			if crest.is_compressed():
+				crest.decompress()
+			crest.convert(Image.FORMAT_RGBA8)
+			crest.resize(82, 82, Image.INTERPOLATE_LANCZOS)
+			card.fill_rect(Rect2i(137, 342, 86, 86), Color("e2b968"))
+			card.blit_rect(crest, Rect2i(Vector2i.ZERO, crest.get_size()), Vector2i(139, 344))
+	card.convert(Image.FORMAT_RGB8)
+
+	var err := card.save_png(abs_target)
+	if err != OK:
+		return {"ok": false, "reason": "save_failed", "err": err, "path": abs_target}
+	var bytes := 0
+	var f := FileAccess.open(abs_target, FileAccess.READ)
+	if f != null:
+		bytes = f.get_length()
+		f.close()
+	return {"ok": true, "path": abs_target, "user_path": target, "size": SHARE_CARD_SIZE, "bytes": bytes}
+
+
+## Renders a print-grade 360x480 Victory Share Card PNG with real trilingual StoryDisplay/StorySans
+## typography on GPU devices (OpenGL/Vulkan/Metal), falling back cleanly to export_share_card_png in headless mode.
+static func export_share_card_live(host: Node, result: Dictionary, out_path: String = "",
+		hero_id: StringName = &"", skin_id: String = "") -> Dictionary:
+	if host == null or not host.is_inside_tree() or DisplayServer.get_name() == "headless":
+		return export_share_card_png(result, out_path, hero_id, skin_id)
+	var hero := Characters.valid_id(hero_id) if hero_id != &"" else GameState.current_character()
+	var resolved_skin := skin_id if not skin_id.is_empty() else WardrobeService.equipped_skin(hero)
+	var skin_data := WardrobeService.skin_data(resolved_skin)
+	var skin_name := String(TranslationServer.translate(str(skin_data.get("name_key", "UI_SKIN_DEFAULT"))))
+	var level_key := String(result.get("level_name", ""))
+	var stage_label := String(TranslationServer.translate(level_key)) if not level_key.is_empty() else String(result.get("level_id", "1-1"))
+	var star_count := clampi(int(result.get("stars", 3)), 0, 3)
+	var elapsed := UiKit.format_time(float(result.get("time_sec", 0.0)))
+	var kills := int(result.get("kills", 0))
+	var stage_slug := String(result.get("level_id", "victory")).replace("/", "_").replace(":", "_")
+	var target := out_path if not out_path.is_empty() else "user://shares/victory_%s.png" % stage_slug
+	var abs_target := ProjectSettings.globalize_path(target)
+	DirAccess.make_dir_recursive_absolute(abs_target.get_base_dir())
+
+	var display_font := load("res://assets/fonts/StoryDisplay.tres") as Font
+	var body_font := load("res://assets/fonts/StorySans.otf") as Font
+	var vp := SubViewport.new()
+	vp.size = SHARE_CARD_SIZE
+	vp.transparent_bg = false
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	vp.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR
+	host.add_child(vp)
+
+	var root := Control.new()
+	root.size = Vector2(SHARE_CARD_SIZE)
+	vp.add_child(root)
+
+	var outer := Panel.new()
+	outer.size = Vector2(SHARE_CARD_SIZE)
+	var outer_style := StyleBoxFlat.new()
+	outer_style.bg_color = Color("102427")
+	outer_style.border_color = Color("e2b968")
+	outer_style.set_border_width_all(4)
+	outer.add_theme_stylebox_override(&"panel", outer_style)
+	root.add_child(outer)
+
+	var folio := Panel.new()
+	folio.position = Vector2(12, 12)
+	folio.size = Vector2(SHARE_CARD_SIZE.x - 24, SHARE_CARD_SIZE.y - 24)
+	var folio_style := StyleBoxFlat.new()
+	folio_style.bg_color = Color("f2e4c4")
+	folio_style.border_color = Color("8a6a38")
+	folio_style.set_border_width_all(2)
+	folio_style.set_corner_radius_all(4)
+	folio.add_theme_stylebox_override(&"panel", folio_style)
+	root.add_child(folio)
+
+	# Header band with game title & stage name
+	var header := Panel.new()
+	header.position = Vector2(14, 14)
+	header.size = Vector2(SHARE_CARD_SIZE.x - 28, 56)
+	var hdr_style := StyleBoxFlat.new()
+	hdr_style.bg_color = Color("173a3e")
+	hdr_style.border_color = Color("e2b968")
+	hdr_style.border_width_bottom = 3
+	header.add_theme_stylebox_override(&"panel", hdr_style)
+	root.add_child(header)
+
+	var title_lbl := Label.new()
+	title_lbl.text = TranslationServer.translate("GAME_TITLE")
+	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title_lbl.position = Vector2(14, 18)
+	title_lbl.size = Vector2(SHARE_CARD_SIZE.x - 28, 28)
+	if display_font != null:
+		title_lbl.add_theme_font_override(&"font", display_font)
+	title_lbl.add_theme_font_size_override(&"font_size", 20)
+	title_lbl.add_theme_color_override(&"font_color", Color("ffeaad"))
+	root.add_child(title_lbl)
+
+	var stage_lbl := Label.new()
+	stage_lbl.text = stage_label
+	stage_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	stage_lbl.position = Vector2(14, 46)
+	stage_lbl.size = Vector2(SHARE_CARD_SIZE.x - 28, 20)
+	if body_font != null:
+		stage_lbl.add_theme_font_override(&"font", body_font)
+	stage_lbl.add_theme_font_size_override(&"font_size", 12)
+	stage_lbl.add_theme_color_override(&"font_color", Color("cfe8dc"))
+	root.add_child(stage_lbl)
+
+	# Painted Hero / Skin Illustration Window
+	var art_frame := Panel.new()
+	art_frame.position = Vector2(24, 80)
+	art_frame.size = Vector2(312, 182)
+	var af_style := StyleBoxFlat.new()
+	af_style.bg_color = Color("1d4547")
+	af_style.border_color = Color("e2b968")
+	af_style.set_border_width_all(3)
+	art_frame.add_theme_stylebox_override(&"panel", af_style)
+	root.add_child(art_frame)
+
+	var art_tex: Texture2D = WardrobeService.custom_art_texture(resolved_skin)
+	if art_tex == null:
+		var art_key := String(hero) if Characters.IDS.find(hero) >= 3 else String(Characters.archetype(hero))
+		var path := "res://assets/illustrated/class_codex/%s.webp" % art_key
+		if ResourceLoader.exists(path):
+			art_tex = load(path) as Texture2D
+	if art_tex != null:
+		var art_rect := TextureRect.new()
+		art_rect.texture = art_tex
+		art_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		art_rect.position = Vector2(27, 83)
+		art_rect.size = Vector2(306, 176)
+		root.add_child(art_rect)
+
+	# Three Royal Star Emblems
+	for i in 3:
+		var star := TextureRect.new()
+		star.texture = STAR_FULL if i < star_count else STAR_EMPTY
+		star.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		star.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		star.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		star.position = Vector2(88 + i * 70, 274 if i != 1 else 266)
+		star.size = Vector2(44, 44)
+		root.add_child(star)
+
+	# Bottom Royal Plaque with Crest Seal + Crisp Trilingual Run Stats
+	var plaque := Panel.new()
+	plaque.position = Vector2(24, 330)
+	plaque.size = Vector2(312, 122)
+	var pq_style := StyleBoxFlat.new()
+	pq_style.bg_color = Color("163438")
+	pq_style.border_color = Color("e2b968")
+	pq_style.set_border_width_all(2)
+	pq_style.set_corner_radius_all(4)
+	plaque.add_theme_stylebox_override(&"panel", pq_style)
+	root.add_child(plaque)
+
+	var seal_tex := load("res://assets/illustrated/app_icon.png") as Texture2D
+	if seal_tex != null:
+		var seal_frame := Panel.new()
+		seal_frame.position = Vector2(38, 348)
+		seal_frame.size = Vector2(78, 78)
+		var sf_style := StyleBoxFlat.new()
+		sf_style.bg_color = Color("102427")
+		sf_style.border_color = Color("e2b968")
+		sf_style.set_border_width_all(2)
+		seal_frame.add_theme_stylebox_override(&"panel", sf_style)
+		root.add_child(seal_frame)
+		var seal := TextureRect.new()
+		seal.texture = seal_tex
+		seal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		seal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		seal.position = Vector2(40, 350)
+		seal.size = Vector2(74, 74)
+		root.add_child(seal)
+
+	var stats_box := VBoxContainer.new()
+	stats_box.position = Vector2(128, 342)
+	stats_box.size = Vector2(198, 98)
+	stats_box.add_theme_constant_override(&"separation", 4)
+	root.add_child(stats_box)
+
+	var hero_lbl := Label.new()
+	hero_lbl.text = "%s · %s" % [Characters.display_name(hero), skin_name]
+	hero_lbl.clip_text = true
+	if body_font != null:
+		hero_lbl.add_theme_font_override(&"font", body_font)
+	hero_lbl.add_theme_font_size_override(&"font_size", 14)
+	hero_lbl.add_theme_color_override(&"font_color", Color("ffeaad"))
+	stats_box.add_child(hero_lbl)
+
+	var time_lbl := Label.new()
+	time_lbl.text = "%s  %s" % [TranslationServer.translate("UI_TIME"), elapsed]
+	if body_font != null:
+		time_lbl.add_theme_font_override(&"font", body_font)
+	time_lbl.add_theme_font_size_override(&"font_size", 13)
+	time_lbl.add_theme_color_override(&"font_color", Color("e4f2eb"))
+	stats_box.add_child(time_lbl)
+
+	var kills_lbl := Label.new()
+	kills_lbl.text = "%s  %d" % [TranslationServer.translate("UI_KILLS"), kills]
+	if body_font != null:
+		kills_lbl.add_theme_font_override(&"font", body_font)
+	kills_lbl.add_theme_font_size_override(&"font_size", 13)
+	kills_lbl.add_theme_color_override(&"font_color", Color("9be4b7"))
+	stats_box.add_child(kills_lbl)
+
+	var tag_lbl := Label.new()
+	tag_lbl.text = "#DoggyKnight"
+	if body_font != null:
+		tag_lbl.add_theme_font_override(&"font", body_font)
+	tag_lbl.add_theme_font_size_override(&"font_size", 11)
+	tag_lbl.add_theme_color_override(&"font_color", Color("d8c493"))
+	stats_box.add_child(tag_lbl)
+
+	await host.get_tree().process_frame
+	await host.get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var img := vp.get_texture().get_image()
+	vp.queue_free()
+	if img == null or img.is_empty():
+		return export_share_card_png(result, out_path, hero_id, skin_id)
+	img.convert(Image.FORMAT_RGB8)
+	var err := img.save_png(abs_target)
+	if err != OK:
+		return {"ok": false, "reason": "save_failed", "err": err, "path": abs_target}
+	var bytes := 0
+	var f := FileAccess.open(abs_target, FileAccess.READ)
+	if f != null:
+		bytes = f.get_length()
+		f.close()
+	return {"ok": true, "path": abs_target, "user_path": target, "size": SHARE_CARD_SIZE, "bytes": bytes}
+
+
 func _refresh_share_button() -> void:
 	if share_button == null:
 		return
@@ -405,6 +732,13 @@ func _on_share_pressed() -> void:
 	share_button.text = tr("UI_RESULTS_SHARED")
 	share_button.disabled = true
 	UiKit.play_fanfare(&"victory")
+	_export_share_async()
+
+
+func _export_share_async() -> void:
+	var card_res := await export_share_card_live(self, _result)
+	if bool(card_res.get("ok", false)):
+		last_share_card_path = str(card_res.get("path", ""))
 
 
 func _victory_coins() -> int:

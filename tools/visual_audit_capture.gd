@@ -735,6 +735,83 @@ func _run() -> void:
 		if FileAccess.file_exists(tmp_s10):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp_s10))
 
+	# 23. Sprint 11 (v1.0.0-rc3): DashControl HUD, EndlessSeason Record & Journey Card, Victory Share Card PNG
+	LocaleService.apply_locale("zh_TW", false)
+	await _set_window(Vector2i(360, 640), false)
+	ControlsConfig.set_left_handed(false)
+	var s11_bg := TextureRect.new()
+	s11_bg.texture = StoryArt.world(1, 3)
+	s11_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	s11_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	s11_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(s11_bg)
+	var s11_hud := preload("res://ui/hud/hud.tscn").instantiate() as Control
+	add_child(s11_hud)
+	EventBus.vigor_changed.emit(92, 100)
+	EventBus.exp_changed.emit(7, 10)
+	EventBus.loyalty_changed.emit(100.0, 100.0)
+	EventBus.snacks_changed.emit(55)
+	EventBus.companion_guard_state.emit(&"ready", 0.0, 0.0)
+	EventBus.player_tactics_changed.emit({
+		"hero": &"knight", "phase": &"ready", "attack_left": 0.0, "attack_total": 0.5,
+		"roll": &"absent", "roll_left": 0.0, "roll_active_left": 0.0,
+		"dash_left": 0.0, "dash_total": 2.2, "dash_active": false,
+		"focus": 0.0, "focus_bonus": 1.0, "warning_count": 0, "locked_warning_count": 0,
+	})
+	await _snap("hud_dash_right_handed_360x640.png")
+	s11_hud.queue_free()
+	s11_bg.queue_free()
+	await get_tree().process_frame
+
+	# EndlessSeason Failure Folio with Weekly Mutator
+	var s11_endless_cfg := "user://audit_s11_endless.cfg"
+	EndlessSeason.record_wave(12, s11_endless_cfg, "W3001")
+	var s11_fail := preload("res://ui/screens/failure.tscn").instantiate() as Control
+	add_child(s11_fail)
+	s11_fail.call("setup", {
+		"mode": &"endless",
+		"endless_wave": 12,
+		"endless_previous_best": 8,
+		"endless_best": 12,
+		"endless_new_best": true,
+		"endless_week": "W3001",
+		"time_sec": 192.0,
+		"kills": 68,
+		"snacks": 45,
+		"can_revive": false,
+		"revive_used": true,
+	})
+	await _snap("endless_season_record_360x640.png")
+	s11_fail.queue_free()
+	await get_tree().process_frame
+
+	# JourneyPanel EndlessSeason Weekly Milestones Card
+	var s11_journey := JourneyPanel.new()
+	s11_journey.state_path = audit_ret
+	s11_journey.endless_state_path = s11_endless_cfg
+	s11_journey.week_override = "W3001"
+	add_child(s11_journey)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var es_card := s11_journey.find_child("EndlessSeasonCard", true, false) as Control
+	if es_card != null:
+		s11_journey._scroll.scroll_vertical = maxi(0, int(es_card.position.y) - 6)
+	await _snap("journey_endless_season_360x640.png")
+	s11_journey.queue_free()
+	await get_tree().process_frame
+
+	# Export real visual Victory Share Card PNG (live GPU SubViewport with real trilingual typography)
+	var results_cls := preload("res://ui/screens/results.gd")
+	await results_cls.export_share_card_live(
+		self,
+		{"level_id": "1-6", "level_name": "LEVEL_1_6", "stars": 3, "time_sec": 74.0, "kills": 34},
+		OUT_DIR + "/victory_share_card_360x480.png",
+		&"golden_knight",
+		"royal_coronation"
+	)
+	if FileAccess.file_exists(s11_endless_cfg):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(s11_endless_cfg))
+
 	LocaleService.apply_locale("zh_TW", false)
 	store.delete()
 	SaveStore.new(CommerceMockSaveStore.ACCOUNT_PATH).delete()

@@ -59,6 +59,7 @@ var resonance_label: Label
 var active_element: String = ""
 var guard_coach: GuardCoach
 var companion_guard: CompanionGuardControl
+var dash_control: DashControl
 var boss_tactic: Label
 var combat_readout: CombatReadout
 var character_label: Label
@@ -237,6 +238,9 @@ func _build() -> void:
 	companion_guard = CompanionGuardControl.new()
 	companion_guard.name = "CompanionGuard"
 	add_child(companion_guard)
+	dash_control = DashControl.new()
+	dash_control.name = "DashControl"
+	add_child(dash_control)
 	character_label = UiKit.label(Characters.display_name(GameState.current_character()), &"LabelLight")
 	character_label.name = "CharacterIdentity"
 	var run: Dictionary = GameState.profile.active_run
@@ -433,6 +437,10 @@ func apply_layout(safe: Rect2, game: Rect2) -> void:
 	ultimate_label.position = Vector2(
 		floorf(clampf(ultimate_button.position.x + 16.0 - ultimate_label.size.x * 0.5, safe.position.x + MARGIN, safe.end.x - MARGIN - ultimate_label.size.x)),
 		ultimate_button.position.y - ultimate_label.size.y)
+	if dash_control != null:
+		var dash_y := maxf(safe.position.y + MARGIN + 48.0, ultimate_label.position.y - dash_control.size.y - 4.0)
+		var dash_x := clampf(ultimate_button.position.x + 1.0, safe.position.x + MARGIN, safe.end.x - MARGIN - dash_control.size.x)
+		dash_control.position = Vector2(dash_x, dash_y).floor()
 	_layout_celebration(safe)
 
 
@@ -562,7 +570,7 @@ func _on_ultimate_used() -> void:
 	_hide_ultimate()
 	var boss_climax := _boss_level or (boss_bar != null and boss_bar.visible)
 	cut_in.play(CONFIG.cut_in_time, [_plate, level_badge, pause_button, character_label,
-			boss_bar, boss_tactic, guard_coach, companion_guard,
+			boss_bar, boss_tactic, guard_coach, companion_guard, dash_control,
 			combat_readout, ultimate_button, ultimate_label, banner, resonance_icon, resonance_label], boss_climax)
 
 
@@ -898,6 +906,8 @@ func resume_after_revive() -> void:
 	boss_bar.spell_sign.suspend(false)
 	combat_readout.resume_after_revive()
 	companion_guard.resume_after_revive()
+	if dash_control != null:
+		dash_control.resume_after_revive()
 
 
 func show_guard_lesson() -> void:

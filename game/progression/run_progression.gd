@@ -168,6 +168,10 @@ func rebuild_stats() -> void:
 			TrickDeck.apply_modifiers(stats, base, trick.stat_modifiers, difficulty.min_damage_taken_mult)
 	for mods in run_modifiers:
 		TrickDeck.apply_modifiers(stats, base, mods, difficulty.min_damage_taken_mult)
+	if GameState.mode == &"endless":
+		var season_mods := EndlessSeason.active_stat_modifiers()
+		if not season_mods.is_empty():
+			TrickDeck.apply_modifiers(stats, base, season_mods, difficulty.min_damage_taken_mult)
 	if GameState.player_stats == null:
 		GameState.player_stats = stats
 	else:

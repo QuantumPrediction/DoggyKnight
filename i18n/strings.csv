@@ -1223,3 +1223,20 @@ UI_CTRL_DTAP_OFF,雙擊必殺：關,2×Tap Ult: Off,2回必殺：オフ
 UI_CTRL_DTAP_ON,雙擊必殺：開,2×Tap Ult: On,2回必殺：オン
 UI_FAILURE_GROWTH_GIFT,★ 旅途日誌／王室商店有免費好禮可領，先領取再戰更輕鬆！,★ Free rewards await in Journey Log / Royal Shop—claim to power up!,★ 旅の日誌・ショップに無料報酬あり！受け取って強化しよう！
 UI_FAILURE_GROWTH_ARMORY,★ 軍械工坊有足夠資源強化裝備，強化後再挑戰吧！,★ You have enough Coins/Star Iron to upgrade gear in the Armory!,★ 武器工房で装備を強化できます！鍛えて再挑戦しよう！
+UI_DASH_READY,閃避,Dash,回避
+UI_DASH_ACTIVE,瞬移!,Dash!,回避!
+UI_PERFECT_DODGE,極限閃避!,Perfect!,見切り!
+UI_MUTATOR_SOLAR_FURY_NAME,烈日狂怒,Solar Fury,烈日の猛威
+UI_MUTATOR_SOLAR_FURY_DESC,忠誠獲得 +20% · 暴擊 +10%,+20% Loyalty · +10% Crit,忠誠+20%・会心+10%
+UI_MUTATOR_GALE_TEMPO_NAME,疾風節奏,Gale Tempo,疾風のリズム
+UI_MUTATOR_GALE_TEMPO_DESC,移速 +14% · 攻擊間隔 -12%,+14% Speed · -12% Atk CD,移動+14%・攻撃間隔-12%
+UI_MUTATOR_AVALON_AEGIS_NAME,阿瓦隆庇護,Avalon Aegis,アヴァロンの護り
+UI_MUTATOR_AVALON_AEGIS_DESC,活力上限 +20% · 閃避冷卻 -25%,+20% Max Vigor · -25% Dash CD,最大元気+20%・回避CD-25%
+UI_MUTATOR_ARCANE_SURGE_NAME,星辰湧動,Arcane Surge,星辰の奔流
+UI_MUTATOR_ARCANE_SURGE_DESC,必殺傷害 +25% · 經驗 +15%,+25% Ultimate Dmg · +15% EXP,必殺威力+25%・経験+15%
+UI_ENDLESS_SEASON_TITLE,每週無盡試煉,Weekly Endless,週間エンドレス
+UI_ENDLESS_WEEK_BEST,本週最高：第 %d 波,Week Best: Wave %d,今週最高：第%d波
+UI_ENDLESS_MILESTONE_CLAIM,領取第 %d 波寶箱,Claim Wave %d Chest,第%d波宝箱を受取
+UI_ENDLESS_MILESTONE_NEXT,下個寶箱：突破第 %d 波,Next Chest: Clear Wave %d,次の宝箱：第%d波突破
+UI_ENDLESS_MILESTONE_ALL_DONE,本週里程碑寶箱全數領完！,All weekly chests claimed!,今週の宝箱を全受取済！
+UI_ENDLESS_MILESTONE_CLAIMED,已領取第 %d 波試煉寶箱：%s,Claimed Wave %d Chest: %s,第%d波宝箱を受取：%s

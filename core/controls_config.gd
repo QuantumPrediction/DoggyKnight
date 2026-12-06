@@ -9,6 +9,27 @@ const SECTION := "controls"
 static var _cache_loaded := false
 static var _left_handed := false
 static var _double_tap_ult := false
+static var _dash_listeners: Array[Callable] = []
+
+
+static func connect_dash(cb: Callable) -> void:
+	if not cb.is_valid():
+		return
+	if not _dash_listeners.has(cb):
+		_dash_listeners.append(cb)
+
+
+static func disconnect_dash(cb: Callable) -> void:
+	_dash_listeners.erase(cb)
+
+
+static func emit_dash_requested() -> void:
+	for i in range(_dash_listeners.size() - 1, -1, -1):
+		var cb: Callable = _dash_listeners[i]
+		if not cb.is_valid():
+			_dash_listeners.remove_at(i)
+			continue
+		cb.call()
 
 
 static func _load(path: String = CONFIG_PATH) -> Dictionary:
@@ -69,3 +90,4 @@ static func reset_cache() -> void:
 	_cache_loaded = false
 	_left_handed = false
 	_double_tap_ult = false
+	_dash_listeners.clear()

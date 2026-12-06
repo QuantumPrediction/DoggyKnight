@@ -38,6 +38,13 @@ const CHEER_HOP_TIME := 0.38
 const POWER_TINT := Color(1.0, 0.85, 0.4)
 const TRAIL_TINT := Color(1.0, 0.97, 0.85, 0.9)
 const ULT_Z := 9                          ## 必殺技時金毛升到暗幕(8)之上
+const DASH_COOLDOWN := 2.2
+const DASH_DURATION := 0.22
+const DASH_INVULN := 0.26
+const DASH_SPEED_MULT := 2.25
+const DASH_ROLL_CD_REDUCTION := 0.35
+const PERFECT_DODGE_LOYALTY := 12.0
+const PERFECT_DODGE_COUNTER_BONUS := 0.50
 
 @export var tuning: PlayerTuning = DEFAULT_TUNING
 @export var ability_tuning: AbilityTuning = DEFAULT_ABILITY_TUNING
@@ -114,6 +121,23 @@ var wardrobe_path: String = WardrobeService.STATE_PATH
 var _equipped_skin_id: String = "default"
 var _skin_fx_time: float = 0.0
 var companion_ult_bursts: int = 0
+var dash_count: int = 0
+var perfect_dodge_count: int = 0
+var _dash_left: float = 0.0
+var _dash_invuln_left: float = 0.0
+var _dash_cooldown: float = 0.0
+var _dash_dir: Vector2 = Vector2.RIGHT
+var _perfect_dodge_triggered: bool = false
+var _perfect_dodge_flash: float = 0.0
+var _dash_bubble: SpeechBubble
+
+
+func _enter_tree() -> void:
+	ControlsConfig.connect_dash(_on_dash_requested)
+
+
+func _exit_tree() -> void:
+	ControlsConfig.disconnect_dash(_on_dash_requested)
 
 
 func _ready() -> void:
@@ -181,7 +205,29 @@ func _physics_process(delta: float) -> void:
 			sprite.speed_scale = ts
 		return
 	sprite.speed_scale = ts
+	_dash_cooldown = maxf(0.0, _dash_cooldown - delta)
+	_dash_invuln_left = maxf(0.0, _dash_invuln_left - delta)
+	_perfect_dodge_flash = maxf(0.0, _perfect_dodge_flash - delta)
 	var stats := GameState.player_stats
+	if _dash_left > 0.0:
+		_dash_left = maxf(0.0, _dash_left - delta)
+		var dash_speed := stats.move_speed * abilities.speed_mult() * DASH_SPEED_MULT
+		velocity = _dash_dir * dash_speed
+		var real_dash_v := velocity
+		var dash_start := CombatMath.clamp_to_bounds(global_position, _arena_margin)
+		velocity *= ts
+		move_and_slide()
+		velocity = real_dash_v
+		global_position = CombatMath.clamp_to_bounds(global_position, _arena_margin)
+		facing = _dash_dir
+		equipment_combat.tick(delta, true)
+		character_behavior.tick(delta, global_position.distance_to(dash_start) > 0.001)
+		abilities.update(delta)
+		_update_visuals(delta, global_position - dash_start)
+		_publish_tactics()
+		_skin_fx_time += delta
+		queue_redraw()
+		return
 	var input := get_move_input()
 	var moving := input != Vector2.ZERO
 	var direction := input if input.is_normalized() else input.normalized()
@@ -221,14 +267,19 @@ func _physics_process(delta: float) -> void:
 	_publish_tactics()
 	_skin_fx_time += delta
 	var show_melee_ring := loadout != null and loadout.id == &"knight" and not celebrating and velocity.length() < 6.0 and _has_enemies()
-	if abilities.is_zooming() or abilities.roll.is_rolling() or _equipped_skin_id != "default" or show_melee_ring:
+	if abilities.is_zooming() or abilities.roll.is_rolling() or _equipped_skin_id != "default" or show_melee_ring or _perfect_dodge_flash > 0.0:
 		queue_redraw()
 
 
 # --- 合約方法 ------------------------------------------------------------------
 
 func take_damage(amount: int, origin: Vector2 = Vector2.INF) -> void:
-	if _downed or amount <= 0 or invuln_left > 0.0 or abilities.is_invulnerable():
+	if _downed or amount <= 0:
+		return
+	if _dash_invuln_left > 0.0:
+		_trigger_perfect_dodge()
+		return
+	if invuln_left > 0.0 or abilities.is_invulnerable():
 		return
 	var final := CombatMath.damage_taken(amount, GameState.player_stats)
 	var guard := abilities.damage_taken_mult()
@@ -264,6 +315,71 @@ func take_damage(amount: int, origin: Vector2 = Vector2.INF) -> void:
 	_cancel_windup()
 
 
+func dash_cooldown_total() -> float:
+	var stacks := GameState.active_tricks.count(&"roll")
+	var cd := maxf(1.0, DASH_COOLDOWN - DASH_ROLL_CD_REDUCTION * float(stacks))
+	if GameState.mode == &"endless":
+		cd *= float(EndlessSeason.active_mutator().get("dash_cd_mult", 1.0))
+	return cd
+
+
+func is_dashing() -> bool:
+	return _dash_left > 0.0
+
+
+func request_dash() -> bool:
+	if not is_inside_tree() or is_queued_for_deletion() or get_tree().paused:
+		return false
+	if _downed or celebrating or _ult_left >= 0.0 or _flop_left >= 0.0 or _wake_left >= 0.0:
+		return false
+	if _dash_left > 0.0 or _dash_cooldown > 0.0:
+		return false
+	_cancel_windup()
+	_cancel_pounce()
+	var move_in := get_move_input()
+	_dash_dir = move_in.normalized() if move_in.length() > 0.1 else (facing.normalized() if facing.length() > 0.1 else Vector2.RIGHT)
+	facing = _dash_dir
+	_dash_left = DASH_DURATION
+	_dash_invuln_left = DASH_INVULN
+	_dash_cooldown = dash_cooldown_total()
+	_perfect_dodge_triggered = false
+	dash_count += 1
+	sprite.scale = Vector2(1.18, 0.86)
+	CombatFx.ring(self, global_position, 3.0, 15.0, 0.22, Color(0.76, 0.96, 1.0, 0.88), 1.4, true)
+	CombatFx.sfx(&"whoosh", &"swing", -3.0)
+	_publish_tactics()
+	queue_redraw()
+	return true
+
+
+func _on_dash_requested() -> void:
+	request_dash()
+
+
+func _trigger_perfect_dodge() -> void:
+	if _perfect_dodge_triggered:
+		return
+	_perfect_dodge_triggered = true
+	perfect_dodge_count += 1
+	_perfect_dodge_flash = 0.28
+	add_loyalty(PERFECT_DODGE_LOYALTY)
+	equipment_combat.charge(PERFECT_DODGE_COUNTER_BONUS)
+	_publish_combat_readiness()
+	CombatFx.ring(self, global_position, 4.0, 26.0, 0.34, Color("ffe38a"), 2.0, true)
+	CombatFx.ring(self, global_position, 2.0, 16.0, 0.24, Color("99f3ff"), 1.2, true)
+	CombatFx.sfx(&"evolve", &"crit")
+	CombatFx.haptic(&"medium")
+	if is_inside_tree():
+		if _dash_bubble != null and is_instance_valid(_dash_bubble):
+			_dash_bubble.queue_free()
+		_dash_bubble = SpeechBubble.new()
+		_dash_bubble.text = tr("UI_PERFECT_DODGE")
+		_dash_bubble.lifetime = 0.85
+		_dash_bubble.position = Vector2(0, -_frame_size.y * 0.55)
+		add_child(_dash_bubble)
+	queue_redraw()
+
+
 func heal(amount: int) -> void:
 	if amount <= 0 or _downed:
 		return
@@ -295,6 +411,8 @@ func revive() -> void:
 	_blink_left = 0.0
 	_wake_left = maxf(0.0, tuning.revive_wake_time)
 	_flop_left = -1.0
+	_dash_left = 0.0
+	_dash_invuln_left = 0.0
 	velocity = Vector2.ZERO
 	_was_moving = false
 	# The equipped recovery drawings provide the rise; keep their shared foot line still.
@@ -340,6 +458,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if not get_tree().paused and event.is_action_pressed(&"ultimate") and not event.is_echo():
 		get_viewport().set_input_as_handled()
 		EventBus.ultimate_requested.emit()
+	var key := event as InputEventKey
+	if not get_tree().paused and key != null and key.pressed and not key.echo and (key.physical_keycode == KEY_SHIFT or key.physical_keycode == KEY_E):
+		if request_dash():
+			get_viewport().set_input_as_handled()
 
 
 func _notification(what: int) -> void:
@@ -542,7 +664,8 @@ func add_loyalty(amount: float) -> void:
 func loyalty_gain_mult() -> float:
 	var upgrades := GameState.meta_upgrades
 	var level: int = int(upgrades.get(&"loyalty", upgrades.get("loyalty", 0)))
-	return 1.0 + tuning.loyalty_meta_bonus_per_level * float(maxi(0, level)) + float(equipment_combat.effects.get("loyalty", 0.0))
+	var season_bonus := float(EndlessSeason.active_mutator().get("loyalty_bonus", 0.0)) if GameState.mode == &"endless" else 0.0
+	return 1.0 + tuning.loyalty_meta_bonus_per_level * float(maxi(0, level)) + float(equipment_combat.effects.get("loyalty", 0.0)) + season_bonus
 
 
 func can_use_ultimate() -> bool:
@@ -626,8 +749,10 @@ func _tick_ultimate(delta: float) -> void:
 func _ultimate_strike() -> void:
 	_ult_left = -1.0
 	character_behavior.on_ultimate()
-	var damage := CombatMath.player_damage(GameState.player_stats, GameState.next_level_bonus,
-			tuning.ultimate_damage_mult)
+	var ult_mult := tuning.ultimate_damage_mult
+	if GameState.mode == &"endless":
+		ult_mult *= float(EndlessSeason.active_mutator().get("ult_damage_mult", 1.0))
+	var damage := CombatMath.player_damage(GameState.player_stats, GameState.next_level_bonus, ult_mult)
 	var targets := _enemies_in_radius(tuning.ultimate_radius)
 	var burst_at := global_position
 	if loadout.id != &"knight":
@@ -745,7 +870,8 @@ func ability_projectile(kind: StringName, damage: int) -> void:
 
 ## 嗅嗅(sniff)的暴擊率:每層 sniff_crit_chance(數 GameState.active_tricks)。
 func crit_chance() -> float:
-	return ability_tuning.sniff_crit_chance * float(GameState.active_tricks.count(&"sniff"))
+	var season_crit := float(EndlessSeason.active_mutator().get("crit_bonus", 0.0)) if GameState.mode == &"endless" else 0.0
+	return ability_tuning.sniff_crit_chance * float(GameState.active_tricks.count(&"sniff")) + season_crit
 
 
 func _on_trick_chosen(trick_id: StringName) -> void:
@@ -1223,6 +1349,8 @@ func _go_down() -> void:
 	_resolve_companion_counter(&"cancelled")
 	_publish_combat_readiness()
 	_cancel_pounce()
+	_dash_left = 0.0
+	_dash_invuln_left = 0.0
 	_flop_left = -1.0
 	_wake_left = -1.0
 	invuln_left = 0.0
@@ -1287,16 +1415,19 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO)
 	if not _downed and _equipped_skin_id != "default":
 		_draw_wardrobe_aura(foot)
+	if not _downed and _perfect_dodge_flash > 0.0:
+		var ratio := clampf(_perfect_dodge_flash / 0.28, 0.0, 1.0)
+		draw_arc(Vector2(0, -2), 14.0 + (1.0 - ratio) * 7.0, 0.0, TAU, 28, Color(1.0, 0.90, 0.48, 0.85 * ratio), 1.8, true)
 	if loadout != null and loadout.id == &"archer" and not _downed and not celebrating and focus_fraction() > 0.02:
 		draw_arc(foot, 7.0, -PI * 0.5, -PI * 0.5 + TAU * focus_fraction(), 24, loadout.accent, 1.2, true)
-	# 暴衝與打滾:身後的速度線。
-	if abilities != null and (abilities.is_zooming() or abilities.roll.is_rolling()) and velocity.length() > 4.0:
+	# 暴衝、打滾與主動閃避:身後的速度線。
+	if (abilities != null and (abilities.is_zooming() or abilities.roll.is_rolling()) or _dash_left > 0.0) and velocity.length() > 4.0:
 		var back := -velocity.normalized()
 		var side := Vector2(-back.y, back.x)
-		var c := Color(0.75, 0.95, 1.0, 0.75) if abilities.is_zooming() else Color(1, 1, 1, 0.6)
+		var c := Color(0.84, 0.98, 1.0, 0.9) if _dash_left > 0.0 else (Color(0.75, 0.95, 1.0, 0.75) if abilities != null and abilities.is_zooming() else Color(1, 1, 1, 0.6))
 		for k: int in [-1, 1]:
 			var start := (back * 7.0 + side * 3.0 * float(k)).round()
-			draw_line(start, start + (back * 5.0).round(), c, 1.0)
+			draw_line(start, start + (back * (7.0 if _dash_left > 0.0 else 5.0)).round(), c, 1.2 if _dash_left > 0.0 else 1.0)
 
 
 func _draw_wardrobe_aura(foot: Vector2) -> void:
@@ -1368,13 +1499,14 @@ func _class_ultimate() -> Vector2:
 	var target := _nearest_enemy(GameState.player_stats.attack_range)
 	if target != null:
 		_face_toward(target.global_position)
+	var season_ult := float(EndlessSeason.active_mutator().get("ult_damage_mult", 1.0)) if GameState.mode == &"endless" else 1.0
 	if loadout.id == &"archer":
 		for i in loadout.ultimate_projectiles:
 			var angle := (float(i) - float(loadout.ultimate_projectiles - 1) * 0.5) * loadout.ultimate_spread
-			HeroProjectile.launch(self, facing.rotated(angle), loadout.ultimate_mult, true)
+			HeroProjectile.launch(self, facing.rotated(angle), loadout.ultimate_mult * season_ult, true)
 		return global_position
 	var center := target.global_position if target != null else global_position
-	var damage := projectile_impact_damage(loadout.ultimate_mult, true)
+	var damage := projectile_impact_damage(loadout.ultimate_mult * season_ult, true)
 	CombatFx.ring(self, center, 6.0, loadout.ultimate_radius, 0.5, loadout.accent, 1.5, true)
 	UltimateImprint.place(self, GameState.current_character() if Characters.IDS.find(GameState.current_character()) >= 3 else loadout.id, center, loadout.ultimate_radius, facing)
 	for enemy in get_tree().get_nodes_in_group(ENEMY_GROUP):
@@ -1492,6 +1624,7 @@ func tactics_status() -> Dictionary:
 		"focus_bonus": loadout.focus_mult, "focus_seconds": loadout.focus_time,
 		"roll": roll_state, "roll_left": roll.cooldown_left, "roll_total": roll.cooldown(),
 		"roll_active_left": roll.roll_left, "roll_duration": roll.roll_time(),
+		"dash_left": maxf(0.0, _dash_cooldown), "dash_total": dash_cooldown_total(), "dash_active": _dash_left > 0.0,
 		"attack_left": maxf(0.0, _attack_cooldown), "attack_total": maxf(0.001, GameState.player_stats.attack_interval - loadout.windup)}
 
 
@@ -1509,9 +1642,9 @@ func _publish_tactics() -> void:
 	if not is_inside_tree() or is_queued_for_deletion() or abilities == null or loadout == null:
 		return
 	var status := tactics_status()
-	var key := "%s:%s:%d:%s:%d:%d:%d:%s:%d:%d" % [status.hero, status.phase, roundi(float(status.focus) * 20.0),
+	var key := "%s:%s:%d:%s:%d:%d:%d:%s:%d:%d:%d:%s" % [status.hero, status.phase, roundi(float(status.focus) * 20.0),
 		status.roll, ceili(float(status.roll_left) * 10.0), ceili(float(status.roll_active_left) * 10.0), ceili(float(status.attack_left) * 10.0), float(status.focus) >= 1.0,
-		status.warning_count, status.locked_warning_count]
+		status.warning_count, status.locked_warning_count, ceili(float(status.dash_left) * 10.0), bool(status.dash_active)]
 	var character: Dictionary = status.get("character", {})
 	if not character.is_empty():
 		key += ":%s:%d" % [character.key, roundi(float(character.fraction) * 20.0)]

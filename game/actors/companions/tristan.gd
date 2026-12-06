@@ -15,6 +15,8 @@ const ENEMY_GROUP: StringName = &"enemy"
 const PLAYER_GROUP: StringName = &"player"
 const MUSIC_NOTE: ProjectileData = preload("res://data/companions/music_note.tres")
 const NOTE := Color(0.7, 0.9, 1.0)
+const RALLY_COOLDOWN := 6.0
+const RALLY_HEAL := 5
 
 @export_group("移動")
 @export var move_speed: float = 58.0
@@ -56,6 +58,9 @@ var times_dazed: int = 0
 var damage_taken_total: int = 0
 var daze_meter: float = 0.0
 var celebrating: bool = false
+var rally_cooldown_left: float = 0.0
+var rally_commands: int = 0
+var rally_heals: int = 0
 
 var _note_timer: float = 0.0
 var _play_left: float = 0.0
@@ -68,6 +73,7 @@ var _arena_margin: Vector2 = Vector2(6, 6)
 var _age: float = 0.0
 var _shout_ready_at: float = 0.0
 var _bubble: SpeechBubble
+var _rally_status: String = ""
 
 
 func setup(p_data: CompanionData) -> void:
@@ -88,7 +94,17 @@ func _ready() -> void:
 	_arena_margin = CombatMath.sprite_margin(_frame_size, body_radius)
 	_note_timer = note_interval * 0.5
 	EventBus.level_completed.connect(_on_level_completed)
+	EventBus.companion_guard_requested.connect(request_rally)
+	EventBus.companion_guard_status_requested.connect(_refresh_rally_status)
 	_play(&"idle")
+	_publish_rally_state()
+
+
+func _exit_tree() -> void:
+	if EventBus.companion_guard_requested.is_connected(request_rally):
+		EventBus.companion_guard_requested.disconnect(request_rally)
+	if EventBus.companion_guard_status_requested.is_connected(_refresh_rally_status):
+		EventBus.companion_guard_status_requested.disconnect(_refresh_rally_status)
 
 
 ## v2.7 隊形(CompanionSpacing):站在金毛後面(遠離敵人)。
@@ -102,6 +118,7 @@ func _physics_process(delta: float) -> void:
 	sprite.speed_scale = ts
 	_age += delta
 	_hurt_left = maxf(0.0, _hurt_left - delta)
+	rally_cooldown_left = maxf(0.0, rally_cooldown_left - delta)
 	var player := get_tree().get_first_node_in_group(PLAYER_GROUP) as Node2D
 	var desired := Vector2.ZERO
 	match mode:
@@ -125,9 +142,42 @@ func _physics_process(delta: float) -> void:
 	global_position = CombatMath.clamp_to_bounds(global_position, _arena_margin)
 	_update_animation()
 	_update_bounce(delta)
+	_publish_rally_state()
 
 
 # --- 合約與狀態 -------------------------------------------------------------------
+
+func request_rally() -> bool:
+	if not is_inside_tree() or is_queued_for_deletion() or get_tree().paused or celebrating or mode == Mode.DAZED or rally_cooldown_left > 0.0:
+		return false
+	var player := get_tree().get_first_node_in_group(PLAYER_GROUP) as Node2D
+	if player == null or (player.has_method(&"is_downed") and bool(player.call(&"is_downed"))):
+		return false
+	rally_cooldown_left = RALLY_COOLDOWN
+	rally_commands += 1
+	if player.has_method(&"heal"):
+		player.call(&"heal", RALLY_HEAL)
+		rally_heals += 1
+	_note_timer = note_interval
+	CombatFx.ring(self, global_position, 4.0, 24.0, 0.34, Color("84e3ff"), 1.6, true)
+	CombatFx.ring(self, player.global_position, 3.0, 18.0, 0.30, Color("9ef5c6"), 1.3, true)
+	CombatFx.sfx(&"harp", &"magic", -6.0)
+	_say(tr(&"COMPANION_TRISTAN_SHOUT"), shout_time)
+	var enemy := _pick_enemy(player)
+	if enemy != null and mode != Mode.PLAY:
+		_start_play(enemy)
+	_publish_rally_state()
+	return true
+
+
+func _publish_rally_state() -> void:
+	_rally_status = CompanionSpacing.publish_fallback_rally(self, celebrating, mode == Mode.DAZED, rally_cooldown_left, _rally_status)
+
+
+func _refresh_rally_status() -> void:
+	_rally_status = ""
+	_publish_rally_state()
+
 
 func take_damage(amount: int) -> void:
 	if amount <= 0 or mode == Mode.DAZED:

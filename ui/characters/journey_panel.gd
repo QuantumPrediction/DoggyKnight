@@ -7,6 +7,7 @@ var retention_action: Callable
 var state_path: String = RetentionRewards.STATE_PATH
 var pass_state_path: String = KnightPass.STATE_PATH
 var wardrobe_state_path: String = WardrobeService.STATE_PATH
+var endless_state_path: String = EndlessSeason.STATE_PATH
 var day_override: String = ""
 var week_override: String = ""
 var now_unix_override: int = 0
@@ -135,6 +136,7 @@ func _render_body() -> void:
 func _render_rewards_tab() -> void:
 	_build_patrol_card()
 	_build_carnival_card()
+	_build_endless_season_card()
 
 	_note(_notes, JourneyProgression.next_goal(GameState.profile), 10)
 	_note(_notes, tr("UI_JOURNEY_TOTAL") % [GameState.profile.journey.seen_stages.size(), 36, int(GameState.profile.hero_shards)])
@@ -502,8 +504,72 @@ func _build_carnival_card() -> void:
 		_cards.append(claim_btn)
 
 
+func _build_endless_season_card() -> void:
+	var st := EndlessSeason.status(endless_state_path, week_override, now_unix_override)
+	var mut: Dictionary = st.mutator
+	var claimables: Array = st.claimable_waves
+	var has_ready := not claimables.is_empty()
+	var box := PanelContainer.new()
+	box.name = "EndlessSeasonCard"
+	box.add_theme_stylebox_override(&"panel", _card_style(Color("162636"), Color("f3ca70") if has_ready else Color("5e7d8a"), 1, 5))
+	_notes.add_child(box)
+
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override(&"separation", 3)
+	box.add_child(col)
+
+	var head := UiKit.wrapped_label("%s · %s" % [tr("UI_ENDLESS_SEASON_TITLE"), tr(str(mut.name_key))], 0, &"LabelLight")
+	head.add_theme_font_size_override(&"font_size", 9)
+	head.add_theme_color_override(&"font_color", Color("ffe7ad"))
+	col.add_child(head)
+
+	var desc := UiKit.wrapped_label("%s · %s" % [tr(str(mut.desc_key)), tr("UI_ENDLESS_WEEK_BEST") % int(st.best_wave)], 0, &"LabelLight")
+	desc.add_theme_font_size_override(&"font_size", 7)
+	desc.add_theme_color_override(&"font_color", Color("bdd8df"))
+	col.add_child(desc)
+
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 2)
+	col.add_child(row)
+	for entry: Dictionary in st.milestones:
+		var w := int(entry.wave)
+		var is_claimed := bool(entry.claimed)
+		var is_ready := bool(entry.claimable)
+		var bg := Color("1d473a") if is_claimed else (Color("3a351c") if is_ready else Color("101e2a"))
+		var border := Color("62b68b") if is_claimed else (Color("f3ca70") if is_ready else Color("455f6e"))
+		var tile := PanelContainer.new()
+		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tile.add_theme_stylebox_override(&"panel", _card_style(bg, border, 1, 2))
+		row.add_child(tile)
+		var t_col := VBoxContainer.new()
+		t_col.add_theme_constant_override(&"separation", 1)
+		tile.add_child(t_col)
+		var w_lbl := UiKit.label("W%d" % w, &"LabelLight")
+		w_lbl.add_theme_font_size_override(&"font_size", 6)
+		w_lbl.add_theme_color_override(&"font_color", Color("9be4b7") if is_claimed else (Color("ffe7a0") if is_ready else Color("9db7ae")))
+		t_col.add_child(w_lbl)
+		var r_lbl := UiKit.label("✓" if is_claimed else RetentionRewards.short_reward_label(entry.reward), &"LabelLight")
+		r_lbl.add_theme_font_size_override(&"font_size", 6)
+		r_lbl.add_theme_color_override(&"font_color", Color("9be4b7") if is_claimed else Color("fff2d4"))
+		t_col.add_child(r_lbl)
+
+	var target_wave := int(claimables[0]) if has_ready else int(st.next_wave)
+	var cta := tr("UI_ENDLESS_MILESTONE_CLAIM") % target_wave if has_ready else (
+		tr("UI_ENDLESS_MILESTONE_NEXT") % target_wave if target_wave > 0 else tr("UI_ENDLESS_MILESTONE_ALL_DONE"))
+	var btn := UiKit.button(cta, &"" if has_ready else &"ButtonAlt", Vector2(0, 22))
+	btn.name = "ClaimEndlessMilestoneButton"
+	btn.add_theme_font_size_override(&"font_size", 8)
+	btn.disabled = not has_ready
+	if has_ready:
+		btn.pressed.connect(_claim_endless_milestone.bind(target_wave))
+	col.add_child(btn)
+	if not btn.disabled:
+		_cards.append(btn)
+
+
 func _execute_retention(action: String) -> Dictionary:
-	var target_path := pass_state_path if (action.begins_with("quest:") or action.begins_with("pass_")) else state_path
+	var target_path := endless_state_path if action.begins_with("endless_milestone:") else (
+		pass_state_path if (action.begins_with("quest:") or action.begins_with("pass_")) else state_path)
 	if retention_action.is_valid():
 		return retention_action.call(action, target_path, day_override, now_unix_override)
 	var snap := {"profile": GameState.profile, "equipment": GameState.equipment}
@@ -519,7 +585,22 @@ func _execute_retention(action: String) -> Dictionary:
 		var parts := action.split(":")
 		if parts.size() == 3:
 			return KnightPass.claim_tier(snap, int(parts[2]), parts[1], pass_state_path, wardrobe_state_path, day_override, week_override, now_unix_override)
+	if action.begins_with("endless_milestone:"):
+		var wave := int(action.substr(18))
+		return EndlessSeason.claim_milestone(snap, wave, endless_state_path, week_override, now_unix_override)
 	return {"ok": false, "reason": "invalid"}
+
+
+func _claim_endless_milestone(wave: int) -> void:
+	var result := _execute_retention("endless_milestone:%d" % wave)
+	if result.get("ok", false):
+		UiKit.play_sfx(&"evolve")
+		_feedback.text = tr("UI_ENDLESS_MILESTONE_CLAIMED") % [int(result.wave), RetentionRewards.reward_summary(result.reward)]
+		_feedback.visible = true
+		_render_body()
+	else:
+		_feedback.text = ShopPanel.message(result)
+		_feedback.visible = true
 
 
 func _claim_checkin() -> void:

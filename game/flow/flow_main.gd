@@ -621,6 +621,9 @@ func _retention_transaction(action: String, state_path: String = RetentionReward
 			var parts := action.split(":")
 			if parts.size() == 3:
 				return KnightPass.prepare_claim_tier(candidate, int(parts[2]), parts[1], state_path, day_override, "", now_unix)
+		if action.begins_with("endless_milestone:"):
+			var wave := int(action.substr(18))
+			return EndlessSeason.prepare_claim_milestone(candidate, wave, state_path, "", now_unix)
 		return {"ok": false, "reason": "invalid"})
 	if result.get("ok", false):
 		GameState.profile = result.saved.profile
@@ -646,6 +649,10 @@ func _retention_transaction(action: String, state_path: String = RetentionReward
 			KnightPass.commit_claim_tier(result, state_path)
 			if analytics != null:
 				analytics.log_event(&"pass_tier_claim", {"tier": int(result.tier), "track": str(result.track)})
+		elif action.begins_with("endless_milestone:"):
+			EndlessSeason.commit_claim_milestone(result, state_path)
+			if analytics != null:
+				analytics.log_event(&"endless_milestone_claim", {"wave": int(result.wave)})
 	return result
 
 
@@ -1834,6 +1841,7 @@ func _on_endless_wave_done(index: int) -> void:
 	rewards.add_snacks(amount)
 	if endless_data.hard_from_wave > 0 and index + 1 >= endless_data.hard_from_wave:
 		GameState.difficulty = HARD        # 之後出場的敵人用困難模式的倍數(A 線)
+	EndlessSeason.record_wave(index)
 	_capture_endless_checkpoint(index)
 	save_now()                             # 存檔記下這一輪的波數(GameState.endless_best 倒下才更新)
 
@@ -1850,6 +1858,8 @@ func _record_endless() -> void:
 	var waves := _endless_run_waves()
 	if waves > GameState.endless_best:
 		GameState.endless_best = waves
+	if waves > 0:
+		EndlessSeason.record_wave(waves)
 	save_now()
 
 

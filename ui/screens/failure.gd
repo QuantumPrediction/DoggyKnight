@@ -377,9 +377,14 @@ func _apply() -> void:
 	_tip.visible = not any_revive
 	var nudge := _notes.get_node_or_null("GrowthNudge") as Label
 	if nudge != null:
-		var has_gift := RetentionRewards.has_any_claimable(GameState.chapters_cleared) or KnightPass.has_any_claimable() or MonthlyBlessing.has_claimable()
+		var has_gift := RetentionRewards.has_any_claimable(GameState.chapters_cleared) or KnightPass.has_any_claimable() or MonthlyBlessing.has_claimable() or EndlessSeason.has_claimable()
 		var can_forge := int(GameState.equipment.get("coins", 0)) >= 100 or int(GameState.equipment.get("shards", 0)) >= 6
-		if has_gift:
+		if endless:
+			var wk := str(_result.get("endless_week", ""))
+			var mut_note := "%s · %s" % [EndlessSeason.mutator_title(wk), EndlessSeason.mutator_desc(wk)]
+			nudge.text = (mut_note + "\n" + tr("UI_FAILURE_GROWTH_GIFT")) if has_gift else mut_note
+			nudge.visible = true
+		elif has_gift:
 			nudge.text = tr("UI_FAILURE_GROWTH_GIFT")
 			nudge.visible = true
 		elif can_forge:
