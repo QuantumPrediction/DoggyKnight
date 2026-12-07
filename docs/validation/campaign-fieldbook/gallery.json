@@ -1,0 +1,50 @@
+{
+  "pck_sha256": "805b89cf7cc4cbcff9a41866fd89a3325b963ef0f93e1ccee3be242ce2079d64",
+  "images": {
+    "victory": {
+      "scene": "1-2 clear, normal story flow, registered enemy defeats accelerated, seed 47",
+      "raw_native_png_sha256": "094b6db06cdacf8c6b57af2e1f766bd0b04f592c75223c2e6439f78e464109dc",
+      "lossless_webp_sha256": "30927b5d10c1edfaa61b7aef2e0854052544de7b337cc0934352a53a54151151",
+      "pixels": [
+        360,
+        640
+      ]
+    },
+    "camp": {
+      "scene": "first chapter, first actual camp, isolated campaign save",
+      "raw_native_png_sha256": "644bb2f3b0abab29bbc036049ed922b3260d1e888a09ff880f8c9c833aabd6f9",
+      "lossless_webp_sha256": "d87b41eefd1191ad1286072d2cc99e31d60d17cab8310ce2d038edae5528f8a6",
+      "pixels": [
+        360,
+        640
+      ]
+    },
+    "trick": {
+      "scene": "fixed real skill offer with an existing rank",
+      "raw_native_png_sha256": "cf56c3770fb4d2a88ca4e527c4b1f6b80b0a6d7e72e29d6c056838536e1e6eb1",
+      "lossless_webp_sha256": "fd9321ebad2d14f6848ca1b30f85eab8afccd1be6e4f277f1ac43f13a7203374",
+      "pixels": [
+        360,
+        640
+      ]
+    },
+    "event": {
+      "scene": "third chapter, real Moon Pool event, fixed player state",
+      "raw_native_png_sha256": "3ebfd364d3b15c402e15311b548702804b54d113a4b8d77dda46b9809111a23e",
+      "lossless_webp_sha256": "281c38c166dca41ec2277db0287309df711b18a9f3c6f57086612f6b2e47fbb5",
+      "pixels": [
+        360,
+        640
+      ]
+    },
+    "recovery": {
+      "scene": "story recovery, fixed shortage after first room",
+      "raw_native_png_sha256": "152350c59ac260e715ea1903b4e190dedc1b29b1aa44b53c77518c857325907f",
+      "lossless_webp_sha256": "70e89628e85f2a5427e95cbd13791b4b665ae8626a87efcfc7ceaec65d4e2902",
+      "pixels": [
+        360,
+        640
+      ]
+    }
+  }
+}

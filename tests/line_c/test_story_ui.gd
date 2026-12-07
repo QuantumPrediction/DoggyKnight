@@ -128,10 +128,18 @@ func test_storybook_keeps_the_picture_and_turns_the_page() -> void:
 	box.call(&"advance")
 	await wait_frames(2)
 	var book := box.get("_book") as Control
-	assert_true(book.scale.x < 1.0, "換插畫時翻頁")
+	var previous := box.get("_old_picture") as TextureRect
+	assert_true(previous.visible, "翻頁期間舊圖仍覆蓋整幅書頁")
+	assert_eq(previous.texture.resource_path, "res://assets/story/ending_1.png")
+	assert_eq(picture.texture.resource_path, "res://assets/story/ending_2.png")
+	assert_true(picture.modulate.a > 0 and picture.modulate.a < 1, "新圖正在疊入")
+	assert_eq(previous.get_rect(), picture.get_rect())
+	assert_eq(book.scale, Vector2.ONE, "翻到中途繪本也保持原比例")
 	await _wait(DialogueConfig.new().page_turn_time + 0.1)
 	assert_eq(picture.texture.resource_path, "res://assets/story/ending_2.png")
 	assert_almost_eq(book.scale.x, 1.0, 0.01, "翻完頁")
+	assert_false(previous.visible)
+	assert_almost_eq(picture.modulate.a, 1.0)
 	box.call(&"skip")
 
 

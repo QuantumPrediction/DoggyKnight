@@ -31,6 +31,9 @@ static func parents_of(evolution_id: StringName) -> Array[StringName]:
 
 ## 把戲圖示(B 線資料檔的 icon 優先,沒有就用 assets/icons/tricks/<id>.png)。
 static func icon_of(trick_id: StringName) -> Texture2D:
+	var trick := TrickDeck.load_trick(trick_id)
+	if trick != null and trick.icon != null:
+		return trick.display_icon()
 	var path := "res://assets/icons/tricks/%s.png" % trick_id
 	if ResourceLoader.exists(path):
 		return load(path) as Texture2D

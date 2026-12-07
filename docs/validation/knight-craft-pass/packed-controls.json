@@ -1,0 +1,126 @@
+{
+  "cases": [
+    {
+      "activity": "scroll",
+      "device": "keyboard",
+      "header": [
+        4.0,
+        4.0,
+        172.0,
+        39.0
+      ],
+      "input_after": 6.6,
+      "input_before": 0.0,
+      "paused_timer": 14.95,
+      "safe": [
+        0.0,
+        0.0,
+        180.0,
+        320.0
+      ],
+      "window_width": 360
+    },
+    {
+      "activity": "wake",
+      "device": "keyboard",
+      "header": [
+        4.0,
+        4.0,
+        172.0,
+        39.0
+      ],
+      "input_after": 10.0,
+      "input_before": 0.0,
+      "paused_timer": 13.3999999761581,
+      "safe": [
+        0.0,
+        0.0,
+        180.0,
+        320.0
+      ],
+      "window_width": 360
+    },
+    {
+      "activity": "fish",
+      "device": "keyboard",
+      "header": [
+        4.0,
+        4.0,
+        172.0,
+        39.0
+      ],
+      "input_after": 103.0,
+      "input_before": 90.0,
+      "paused_timer": 14.95,
+      "safe": [
+        0.0,
+        0.0,
+        180.0,
+        320.0
+      ],
+      "window_width": 360
+    },
+    {
+      "activity": "scroll",
+      "device": "keyboard",
+      "header": [
+        4.0,
+        28.0,
+        187.0,
+        39.0
+      ],
+      "input_after": 6.6,
+      "input_before": 0.0,
+      "paused_timer": 14.95,
+      "safe": [
+        0.0,
+        24.0,
+        195.0,
+        388.0
+      ],
+      "window_width": 390
+    },
+    {
+      "activity": "wake",
+      "device": "keyboard",
+      "header": [
+        4.0,
+        28.0,
+        187.0,
+        39.0
+      ],
+      "input_after": 10.0,
+      "input_before": 0.0,
+      "paused_timer": 13.3999999761581,
+      "safe": [
+        0.0,
+        24.0,
+        195.0,
+        388.0
+      ],
+      "window_width": 390
+    },
+    {
+      "activity": "fish",
+      "device": "keyboard",
+      "header": [
+        4.0,
+        28.0,
+        187.0,
+        39.0
+      ],
+      "input_after": 111.0,
+      "input_before": 98.0,
+      "paused_timer": 14.95,
+      "safe": [
+        0.0,
+        24.0,
+        195.0,
+        388.0
+      ],
+      "window_width": 390
+    }
+  ],
+  "faults": [],
+  "mode": "headless"
+}

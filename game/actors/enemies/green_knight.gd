@@ -244,7 +244,7 @@ func _lash() -> void:
 	var end := global_position + _whip_dir * _whip_len
 	for victim in victims():
 		if EnemyProjectile.segment_distance(global_position, end, victim.global_position) <= whip_width * 0.5 + radius_of(victim):
-			victim.call(&"take_damage", data.contact_damage)
+			CombatMath.deliver_damage(victim, data.contact_damage, global_position)
 	VineLash.lash(self, global_position, _whip_dir, _whip_len, whip_width)
 	CombatFx.trauma(self, 0.25)
 	CombatFx.sfx(&"whip", &"whoosh")

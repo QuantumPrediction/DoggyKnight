@@ -95,6 +95,63 @@ func test_before_companion_arrives_no_lesson_or_replay_button() -> void:
 	EventBus.guard_lesson_requested.emit()
 	assert_false(flow._hud.guard_coach.visible)
 
+func _click_button(button: BaseButton) -> void:
+	var at := button.get_global_transform_with_canvas() * (button.size / 2.0)
+	for down: bool in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.button_mask = MOUSE_BUTTON_MASK_LEFT if down else 0
+		event.pressed = down
+		event.position = at
+		event.global_position = at
+		get_viewport().push_input(event, true)
+
+func test_paid_revive_restores_same_guard_target_and_live_tactics() -> void:
+	await enter_stage(3, true)
+	var hud := flow.get_hud()
+	var guard: CompanionGuardControl = hud.companion_guard
+	var readout: CombatReadout = hud.combat_readout
+	var player: GoldiePlayer = flow.get_arena().get_player()
+	var dog := get_tree().get_first_node_in_group(&"companion") as BulldogCompanion
+	var target := guard.button.get_global_rect()
+	var cost := flow.economy.revive_cost(3)
+	GameState.snacks = cost
+	assert_true(guard.is_visible_in_tree() and readout.is_visible_in_tree())
+	player.take_damage(10000)
+	assert_true(await wait_until(func() -> bool: return flow.state == FlowMain.State.FAILURE))
+	await wait_frames(2)
+	EventBus.player_combat_status_requested.emit()
+	EventBus.companion_guard_status_requested.emit()
+	assert_false(guard.is_visible_in_tree() or readout.is_visible_in_tree())
+	_click_button(flow.get_screen().revive_button)
+	assert_eq(flow.state, FlowMain.State.LEVEL)
+	assert_eq(GameState.snacks, 0)
+	assert_eq(flow.get_hud(), hud)
+	assert_true(guard.is_visible_in_tree(), "same-room revive restores the guard button")
+	assert_true(readout.is_visible_in_tree(), "same-room revive restores the tactics panel")
+	assert_eq(readout.status, player.tactics_status(), "the panel reads the current wake state")
+	assert_eq(guard.button.get_global_rect(), target)
+	_click_button(guard.button)
+	assert_eq(dog.rally_commands, 1, "clicking the restored target sends one real command")
+	assert_true(guard.button.disabled, "the real command starts cooldown")
+	EventBus.level_completed.emit(&"1-4")
+	EventBus.player_combat_status_requested.emit()
+	EventBus.companion_guard_status_requested.emit()
+	assert_false(guard.visible or readout.visible, "victory still closes both controls")
+
+func test_revive_without_a_companion_only_restores_tactics() -> void:
+	await enter_stage(1, true)
+	GameState.snacks = flow.economy.revive_cost(1)
+	var player: GoldiePlayer = flow.get_arena().get_player()
+	player.take_damage(10000)
+	assert_true(await wait_until(func() -> bool: return flow.state == FlowMain.State.FAILURE))
+	await wait_frames(2)
+	_click_button(flow.get_screen().revive_button)
+	assert_eq(flow.state, FlowMain.State.LEVEL)
+	assert_true(flow.get_hud().combat_readout.is_visible_in_tree())
+	assert_false(flow.get_hud().companion_guard.is_visible_in_tree())
+	assert_true(flow.get_hud().companion_guard.button.disabled)
+
 func test_detached_flow_cannot_complete_or_save_an_old_lesson() -> void:
 	await enter_stage(2)
 	var saved_before := FileAccess.get_file_as_string(SAVE_PATH)

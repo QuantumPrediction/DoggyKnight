@@ -1,0 +1,659 @@
+{
+  "engine": "Godot 4.7.2.stable.official",
+  "platform": "Linux X11 GL Compatibility, llvmpipe, fixed 60 Hz, explicit viewport frames",
+  "probe_sha256": "c072c0da05d908184a620ddad11ceba5e5ec1bfa5d919d3b8e3f15ffd2713e18",
+  "entries": {
+    "original": {
+      "pck_sha256": "b4aebac3839c84f52683f34304ab5abf58b922d78757e4da8c9c93586d15cb0f",
+      "cases": {
+        "camp-360": {
+          "native_report_sha256": "69867d76b05e17dd16e2204c8d585891fdc493e46fad12732613428c47d63791",
+          "full_nonvisual_observations_match_headless": true
+        },
+        "camp-390": {
+          "native_report_sha256": "46b330c3c93ba1606f4e8f6480a207f9182261476374e3a8eaad0e17a787e31e",
+          "full_nonvisual_observations_match_headless": true
+        },
+        "title-360": {
+          "native_report_sha256": "4af7f6c6bdf5944ba2840f14452bd3de403490b571c88e2dc715e73cf3f7ee7a",
+          "full_nonvisual_observations_match_headless": true
+        },
+        "title-390": {
+          "native_report_sha256": "fc8ae1e78dcf43a1efebf02bd9af147e925ee9a19c47cfdd4670c5139c8d0b69",
+          "full_nonvisual_observations_match_headless": true
+        }
+      }
+    },
+    "candidate": {
+      "pck_sha256": "bf71e7ac18b9773aff0984b21c9d8a54714ab29cd0a5b47eef2ff7c4ecdd9150",
+      "cases": {
+        "camp-360": {
+          "native_report_sha256": "f7876b4b1a9ab97e685ff72321210a5211ae455f1b5de03782808b42915de366",
+          "full_nonvisual_observations_match_headless": true
+        },
+        "camp-390": {
+          "native_report_sha256": "dc8681242503285243d1c9187add4257b924aba4f4d89696d036bfff93150072",
+          "full_nonvisual_observations_match_headless": true
+        },
+        "title-360": {
+          "native_report_sha256": "c4140dc6585b5c0a1f1758bd877d0b981c21ef6edbc7d17b4110fcbe7ea67512",
+          "full_nonvisual_observations_match_headless": true
+        },
+        "title-390": {
+          "native_report_sha256": "b864012cda52bc3f11af58802c591650e15552bda06dc707c33df9d72d35d1e1",
+          "full_nonvisual_observations_match_headless": true
+        }
+      }
+    }
+  },
+  "normal_economy_pairs": 20,
+  "normal_economy_differences": [],
+  "checks": {
+    "original": {
+      "coverage": {
+        "pass": 68,
+        "total": 68
+      },
+      "modal": {
+        "pass": 72,
+        "total": 160
+      },
+      "capture": {
+        "pass": 180,
+        "total": 180
+      },
+      "geometry": {
+        "pass": 784,
+        "total": 784
+      },
+      "economy": {
+        "pass": 644,
+        "total": 644
+      },
+      "lettering": {
+        "pass": 240,
+        "total": 240
+      },
+      "navigation": {
+        "pass": 0,
+        "total": 128
+      },
+      "activation": {
+        "pass": 0,
+        "total": 12
+      },
+      "persistence": {
+        "pass": 4,
+        "total": 24
+      }
+    },
+    "candidate": {
+      "coverage": {
+        "pass": 68,
+        "total": 68
+      },
+      "modal": {
+        "pass": 160,
+        "total": 160
+      },
+      "capture": {
+        "pass": 180,
+        "total": 180
+      },
+      "geometry": {
+        "pass": 856,
+        "total": 856
+      },
+      "economy": {
+        "pass": 644,
+        "total": 644
+      },
+      "lettering": {
+        "pass": 300,
+        "total": 300
+      },
+      "navigation": {
+        "pass": 128,
+        "total": 128
+      },
+      "activation": {
+        "pass": 36,
+        "total": 36
+      },
+      "persistence": {
+        "pass": 24,
+        "total": 24
+      }
+    }
+  },
+  "image_pairs": {
+    "camp-360-affordable.png": {
+      "pixels_changed": 229188,
+      "pixels_total": 230400,
+      "bounds": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "before_sha256": "0804dd24389179b1dcaa8ae8eee478b4b7847aa5d262980a8848cef92e81479b",
+      "after_sha256": "227ce046e8873e4f9ce99433e578921971846293a4a53f8b000e27ca2c41058e"
+    },
+    "camp-360-empty.png": {
+      "pixels_changed": 229188,
+      "pixels_total": 230400,
+      "bounds": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "before_sha256": "6478657849138409738cf9678bdf08edb47297e0695a9a3f2a94f045edb76555",
+      "after_sha256": "5f0e18ba1c868d56da8fa6f9aae5c030ca90557a41c4aa633e887cf335bfbbe8"
+    },
+    "camp-360-inspect-vitality.png": {
+      "pixels_changed": 229188,
+      "pixels_total": 230400,
+      "bounds": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "before_sha256": "411ccc5287f10d32df5d54e815fc6d87849cc2789dc685cbeb23cc9b5b0a28dd",
+      "after_sha256": "227ce046e8873e4f9ce99433e578921971846293a4a53f8b000e27ca2c41058e"
+    },
+    "camp-360-inspect-strength.png": {
+      "pixels_changed": 229188,
+      "pixels_total": 230400,
+      "bounds": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "before_sha256": "b8baf6db5e8b0277d75379afa9573bfe20630a81248ba8e401cfbb338fb062a3",
+      "after_sha256": "cf0758a1d5afe5d5ba221f6807bbf693bacb195a893237ab0d465c0c7f1898d7"
+    },
+    "camp-360-inspect-agility.png": {
+      "pixels_changed": 229188,
+      "pixels_total": 230400,
+      "bounds": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "before_sha256": "76c48abf499cb75959e17f65bf6dd8ca884ade593b3fec3e0c3ddc2148c09766",
+      "after_sha256": "495fea5a29b5bcebe1d6ca4598348b85fda944b0f8bb14e5ce59c84780309850"
+    },
+    "camp-360-inspect-loyalty.png": {
+      "pixels_changed": 229188,
+      "pixels_total": 230400,
+      "bounds": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "before_sha256": "4cf897058a14112cf3d55f6cde9154c09fbb3423d4f6029d4608596882afd62c",
+      "after_sha256": "b545dc0deeda6811bf5c185f350eae78fdba2b28b54f86181e853e899509614e"
+    },
+    "camp-360-inspect-luck.png": {
+      "pixels_changed": 229188,
+      "pixels_total": 230400,
+      "bounds": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "before_sha256": "1bdd0c6d57d0da514a5be11892acab310a3900f669e218adca161d2a563753e1",
+      "after_sha256": "84bd1af9fd1283e21cecbfa73858666d29fda063d67bacd95a3cef9bc414ceb0"
+    },
+    "camp-360-max.png": {
+      "pixels_changed": 229188,
+      "pixels_total": 230400,
+      "bounds": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "before_sha256": "0b280d194b4c125a97bef6f7a4b28d1ae3296de25eb84fb48039502d2a939a5e",
+      "after_sha256": "e7d9f04ed2d2c549e21a31f8987d116ebcca3186fb588be9394c55cb12b8c9ab"
+    },
+    "camp-360-near_cap.png": {
+      "pixels_changed": 229188,
+      "pixels_total": 230400,
+      "bounds": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "before_sha256": "1c950b1a79ac1272c54bc4165c22d27fe280144b132fd1c3549decbc6f0cbb6c",
+      "after_sha256": "fd706458cc39d820636501dcdb39229736ba7f1ded9acf77cc204d3666c8ab27"
+    },
+    "camp-360-strength-25-before.png": {
+      "pixels_changed": 229188,
+      "pixels_total": 230400,
+      "bounds": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "before_sha256": "1d3a24c5bf17a71a17e7f7a5082bda0cbb11bc0da524f2e94cf76362b342ce54",
+      "after_sha256": "1464f9fde6641d4d14a9374004b8cd21b32e63188956873fafdee1d57aae22d4"
+    },
+    "camp-360-strength-15-after.png": {
+      "pixels_changed": 229188,
+      "pixels_total": 230400,
+      "bounds": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "before_sha256": "7d5888b22f0b88c18bf0c7699ecd8c52cef31eb036a6a9fd4e6039a5dc1673a4",
+      "after_sha256": "1e55c940154f5b8812ddedb108181a61d29c2c9677ab8ca575f15e3fe3f445ab"
+    },
+    "camp-390-affordable.png": {
+      "pixels_changed": 327948,
+      "pixels_total": 329160,
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "before_sha256": "3e3303bf5a8509f14c25feb53389cab3f18dd2a9fd0d0e805ef87236f2ab0308",
+      "after_sha256": "b20756435d305503bd0baa7fc2aec7da59fcef48e6d33079a3c8d2b16a9942e7"
+    },
+    "camp-390-empty.png": {
+      "pixels_changed": 327948,
+      "pixels_total": 329160,
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "before_sha256": "0053fe961eda5a8868fa521ee1c0cece1086f011df2cf474c85b199109de3792",
+      "after_sha256": "6610eeabb502f52d93c520fbd031fe2c978ec549323356905a1611d1f1231e1d"
+    },
+    "camp-390-inspect-vitality.png": {
+      "pixels_changed": 327948,
+      "pixels_total": 329160,
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "before_sha256": "c805b7b5423af7359ab45d79e568528d1acaecc599b0bed9f28632c8890e9739",
+      "after_sha256": "b20756435d305503bd0baa7fc2aec7da59fcef48e6d33079a3c8d2b16a9942e7"
+    },
+    "camp-390-inspect-strength.png": {
+      "pixels_changed": 327948,
+      "pixels_total": 329160,
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "before_sha256": "2b9a4d34ca55c0ff9448a79ddc838f469131a95a7cb0824357b87b6ae43f8301",
+      "after_sha256": "46794f8a7fdb38717743e9ddef2e6c1553bcab12b55c5d5f8b69689d81482439"
+    },
+    "camp-390-inspect-agility.png": {
+      "pixels_changed": 327948,
+      "pixels_total": 329160,
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "before_sha256": "7f5ad69154c6cd4bd84b4def12308cc844bfd29fe534cc028609e662255f1f6e",
+      "after_sha256": "689e7e98a3d0f17d2e62fdcb92c386a90192245b0f351a5c4e3a3c4066884458"
+    },
+    "camp-390-inspect-loyalty.png": {
+      "pixels_changed": 327948,
+      "pixels_total": 329160,
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "before_sha256": "2e52cf5783975c7710bbbb6b19c23ff33e44dd3d63c9d53e312eff309c2d14b5",
+      "after_sha256": "deadd08bcff4bfd115467b22627b077bd2b3f6e88493770d386f71bcc6a5cc62"
+    },
+    "camp-390-inspect-luck.png": {
+      "pixels_changed": 327948,
+      "pixels_total": 329160,
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "before_sha256": "2a8194ebc4d3ca82c062fd1449a6dad86e3b3bc39ddca3662463c86f2ead1838",
+      "after_sha256": "d99b3068ab8b3c53358f9222e50c941fa5ce4fa497d1e17b2d274874483df67d"
+    },
+    "camp-390-max.png": {
+      "pixels_changed": 327948,
+      "pixels_total": 329160,
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "before_sha256": "84aad9107638124922025aefabfe729d1d43c0b56fc1cfd692128a8199aedf71",
+      "after_sha256": "5efeea470b67cac5f8bf0768f3fa8313fa17dbbf49b65d696f03edc6df4edbd4"
+    },
+    "camp-390-near_cap.png": {
+      "pixels_changed": 327948,
+      "pixels_total": 329160,
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "before_sha256": "37f781c51841d8dd63ebb3fdadd7d9f4767b4b2120a81b8f1eb3b129af355760",
+      "after_sha256": "a824158f128f085438e57d831a72e4ec90eb6559fd2934bb660e736dce548431"
+    },
+    "camp-390-strength-25-before.png": {
+      "pixels_changed": 327948,
+      "pixels_total": 329160,
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "before_sha256": "acf6464cdede6e61da4f353996592f0cf357ef4f2545e7bdaddb40a8bf2b057c",
+      "after_sha256": "1e8f16782c0434c4b8f3963d9447e7e07d3ce2d5fd5eec6b3927f10b469ce989"
+    },
+    "camp-390-strength-15-after.png": {
+      "pixels_changed": 327948,
+      "pixels_total": 329160,
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "before_sha256": "6c5a138fcabd6aa48e2eac21988347d54a7ebcd8c400f02038bc45d3d889ff6b",
+      "after_sha256": "0f5e98537feb04f7f48f3062dccf41cd8c73fc7febdb5e6797b1856f2044d31d"
+    },
+    "title-360-affordable.png": {
+      "pixels_changed": 229188,
+      "pixels_total": 230400,
+      "bounds": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "before_sha256": "af54f749604ae80269588b2e48fb8a492bb39b37aad18ac3aa40d87e6293b3ed",
+      "after_sha256": "227ce046e8873e4f9ce99433e578921971846293a4a53f8b000e27ca2c41058e"
+    },
+    "title-360-empty.png": {
+      "pixels_changed": 229188,
+      "pixels_total": 230400,
+      "bounds": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "before_sha256": "8f00e4dcf853b0ec739e494a52e436ff36a1b98e95fdab1b26315f412d34919d",
+      "after_sha256": "5f0e18ba1c868d56da8fa6f9aae5c030ca90557a41c4aa633e887cf335bfbbe8"
+    },
+    "title-360-inspect-vitality.png": {
+      "pixels_changed": 229188,
+      "pixels_total": 230400,
+      "bounds": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "before_sha256": "1d85b0e48c81ca7c478ae44b90b6b3a1bc1a2bce6142b08a98d9b7c60ad019b8",
+      "after_sha256": "227ce046e8873e4f9ce99433e578921971846293a4a53f8b000e27ca2c41058e"
+    },
+    "title-360-inspect-strength.png": {
+      "pixels_changed": 229188,
+      "pixels_total": 230400,
+      "bounds": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "before_sha256": "a2fe2fed37818ab6187f7ce85d2c16c711ddaeb20c893cee502bfc9b3ac8f2e9",
+      "after_sha256": "cf0758a1d5afe5d5ba221f6807bbf693bacb195a893237ab0d465c0c7f1898d7"
+    },
+    "title-360-inspect-agility.png": {
+      "pixels_changed": 229188,
+      "pixels_total": 230400,
+      "bounds": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "before_sha256": "0ea6804054cbe2c0bb8f7c9d6a43bbfe9529d75cbe369b2402488dc1d7c08507",
+      "after_sha256": "495fea5a29b5bcebe1d6ca4598348b85fda944b0f8bb14e5ce59c84780309850"
+    },
+    "title-360-inspect-loyalty.png": {
+      "pixels_changed": 229188,
+      "pixels_total": 230400,
+      "bounds": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "before_sha256": "947a4cc3e13a755059dad1cb3f34804510f8cea2da15f164531ccde0ac03adb5",
+      "after_sha256": "b545dc0deeda6811bf5c185f350eae78fdba2b28b54f86181e853e899509614e"
+    },
+    "title-360-inspect-luck.png": {
+      "pixels_changed": 229188,
+      "pixels_total": 230400,
+      "bounds": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "before_sha256": "cd4ecc99e493dc3517f64a0523a7942bd4a30aa0adb0adeef955118d6d5fb098",
+      "after_sha256": "84bd1af9fd1283e21cecbfa73858666d29fda063d67bacd95a3cef9bc414ceb0"
+    },
+    "title-360-max.png": {
+      "pixels_changed": 229188,
+      "pixels_total": 230400,
+      "bounds": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "before_sha256": "09f29146b9e73a01195570ebed79190d4719a5445c4f5407490be5729cfe6d8d",
+      "after_sha256": "e7d9f04ed2d2c549e21a31f8987d116ebcca3186fb588be9394c55cb12b8c9ab"
+    },
+    "title-360-near_cap.png": {
+      "pixels_changed": 229188,
+      "pixels_total": 230400,
+      "bounds": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "before_sha256": "acbf9dd9126e55c410bc0ce0039d36ebbea25c180d1b31180fbba36954448ccd",
+      "after_sha256": "fd706458cc39d820636501dcdb39229736ba7f1ded9acf77cc204d3666c8ab27"
+    },
+    "title-360-strength-25-before.png": {
+      "pixels_changed": 229188,
+      "pixels_total": 230400,
+      "bounds": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "before_sha256": "98bcec0f3fb731e84859430d5f5716c558df621e287905768ec38c787bc6c487",
+      "after_sha256": "1464f9fde6641d4d14a9374004b8cd21b32e63188956873fafdee1d57aae22d4"
+    },
+    "title-360-strength-15-after.png": {
+      "pixels_changed": 229188,
+      "pixels_total": 230400,
+      "bounds": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "before_sha256": "26b039b650d47683eb11218a3738f6a92c2e223c64f8ae7469e34e7ef04a1e0e",
+      "after_sha256": "1e55c940154f5b8812ddedb108181a61d29c2c9677ab8ca575f15e3fe3f445ab"
+    },
+    "title-390-affordable.png": {
+      "pixels_changed": 327948,
+      "pixels_total": 329160,
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "before_sha256": "44278f7f66a8eef5623ac8111683a43450fec767389a86473f92289ccaa1138d",
+      "after_sha256": "b20756435d305503bd0baa7fc2aec7da59fcef48e6d33079a3c8d2b16a9942e7"
+    },
+    "title-390-empty.png": {
+      "pixels_changed": 327948,
+      "pixels_total": 329160,
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "before_sha256": "50b4eed949a85a58b3017e6d87a12afcefca079ca9c615eeea57e89dfcfef9e0",
+      "after_sha256": "6610eeabb502f52d93c520fbd031fe2c978ec549323356905a1611d1f1231e1d"
+    },
+    "title-390-inspect-vitality.png": {
+      "pixels_changed": 327948,
+      "pixels_total": 329160,
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "before_sha256": "04399c16358b08307486a6ac43c21b6692d0264d0ff841b338ae05b6995eabf9",
+      "after_sha256": "b20756435d305503bd0baa7fc2aec7da59fcef48e6d33079a3c8d2b16a9942e7"
+    },
+    "title-390-inspect-strength.png": {
+      "pixels_changed": 327948,
+      "pixels_total": 329160,
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "before_sha256": "259d880a6d00bf5374ccc96fc8c757719307e7c8cf57e03f8d48599312644567",
+      "after_sha256": "46794f8a7fdb38717743e9ddef2e6c1553bcab12b55c5d5f8b69689d81482439"
+    },
+    "title-390-inspect-agility.png": {
+      "pixels_changed": 327948,
+      "pixels_total": 329160,
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "before_sha256": "5e775d8e3f45cd6ef2ec09d9b3f45025a1f92988d9249d19cbe1d4b470534dd2",
+      "after_sha256": "689e7e98a3d0f17d2e62fdcb92c386a90192245b0f351a5c4e3a3c4066884458"
+    },
+    "title-390-inspect-loyalty.png": {
+      "pixels_changed": 327948,
+      "pixels_total": 329160,
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "before_sha256": "c64e9046b2c1021e36ad413ddd199892e4eae2b5cecc898cff97a99460d539b9",
+      "after_sha256": "deadd08bcff4bfd115467b22627b077bd2b3f6e88493770d386f71bcc6a5cc62"
+    },
+    "title-390-inspect-luck.png": {
+      "pixels_changed": 327948,
+      "pixels_total": 329160,
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "before_sha256": "20ceb7fa9f44e5292789b29292d082b79e252348dc7d83bc51b011a117afee7c",
+      "after_sha256": "d99b3068ab8b3c53358f9222e50c941fa5ce4fa497d1e17b2d274874483df67d"
+    },
+    "title-390-max.png": {
+      "pixels_changed": 327948,
+      "pixels_total": 329160,
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "before_sha256": "3dbd69d8ef189186cf0a0c46bfd775fc5029863baba60aa0dd2b6d8396f5f0aa",
+      "after_sha256": "5efeea470b67cac5f8bf0768f3fa8313fa17dbbf49b65d696f03edc6df4edbd4"
+    },
+    "title-390-near_cap.png": {
+      "pixels_changed": 327948,
+      "pixels_total": 329160,
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "before_sha256": "a8114bd6220522ff0c8d9e7fa2a46acd639e295abe0c2aa2b2d6004b68525632",
+      "after_sha256": "a824158f128f085438e57d831a72e4ec90eb6559fd2934bb660e736dce548431"
+    },
+    "title-390-strength-25-before.png": {
+      "pixels_changed": 327948,
+      "pixels_total": 329160,
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "before_sha256": "1dd4b97c06ccf1841707a7ba401607c6166f23a1db27bf7a2b86517f860b5c4e",
+      "after_sha256": "1e8f16782c0434c4b8f3963d9447e7e07d3ce2d5fd5eec6b3927f10b469ce989"
+    },
+    "title-390-strength-15-after.png": {
+      "pixels_changed": 327948,
+      "pixels_total": 329160,
+      "bounds": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "before_sha256": "382af6c9a2288003e1fdc30b27a01ff6c32cb38cd333a2ea3008864f6f79f103",
+      "after_sha256": "0f5e98537feb04f7f48f3062dccf41cd8c73fc7febdb5e6797b1856f2044d31d"
+    }
+  }
+}

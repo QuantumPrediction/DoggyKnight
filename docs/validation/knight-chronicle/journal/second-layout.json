@@ -1,0 +1,302 @@
+{
+  "pck_sha256": "f7f1b8a6ffde45f93f8f2e35d4f476ee0ff5490007b84037193dc1148edfc1d2",
+  "candidate": {
+    "expected_portraits": 132,
+    "shown_portraits": 132,
+    "all_images": 72,
+    "all_text": 72,
+    "labels_and_images_clear": 52,
+    "one_name_per_image": 54,
+    "all_portraits_named_for_accessibility": 72,
+    "room_navigation": 72,
+    "multi_enemy_pages": 20,
+    "multi_enemy_pages_with_individual_captions": 20,
+    "saves_identical": 2,
+    "back_focused_and_lock_intact": 2
+  },
+  "overlap_examples": [
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "room": "2-4",
+      "overlaps": [
+        {
+          "image": "gargoyle",
+          "caption": "石像鬼",
+          "intersection_px": [
+            64.0,
+            2.0
+          ]
+        },
+        {
+          "image": "scarecrow_archer",
+          "caption": "稻草人弓兵",
+          "intersection_px": [
+            64.0,
+            2.0
+          ]
+        },
+        {
+          "image": "scarecrow",
+          "caption": "稻草人兵",
+          "intersection_px": [
+            64.0,
+            2.0
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "room": "4-3",
+      "overlaps": [
+        {
+          "image": "crab",
+          "caption": "螃蟹海盜",
+          "intersection_px": [
+            64.0,
+            2.0
+          ]
+        },
+        {
+          "image": "scarecrow_archer",
+          "caption": "稻草人弓兵",
+          "intersection_px": [
+            64.0,
+            2.0
+          ]
+        },
+        {
+          "image": "jellyfish",
+          "caption": "電電水母",
+          "intersection_px": [
+            64.0,
+            2.0
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "room": "6-4",
+      "overlaps": [
+        {
+          "image": "shadow_knight",
+          "caption": "影子騎士",
+          "intersection_px": [
+            64.0,
+            2.0
+          ]
+        },
+        {
+          "image": "scarecrow_archer",
+          "caption": "稻草人弓兵",
+          "intersection_px": [
+            64.0,
+            2.0
+          ]
+        },
+        {
+          "image": "lantern_wisp",
+          "caption": "提燈鬼火",
+          "intersection_px": [
+            64.0,
+            2.0
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "room": "2-4",
+      "overlaps": [
+        {
+          "image": "gargoyle",
+          "caption": "石像鬼",
+          "intersection_px": [
+            69.33,
+            2.17
+          ]
+        },
+        {
+          "image": "scarecrow_archer",
+          "caption": "稻草人弓兵",
+          "intersection_px": [
+            69.33,
+            2.17
+          ]
+        },
+        {
+          "image": "scarecrow",
+          "caption": "稻草人兵",
+          "intersection_px": [
+            69.33,
+            2.16
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "room": "4-3",
+      "overlaps": [
+        {
+          "image": "crab",
+          "caption": "螃蟹海盜",
+          "intersection_px": [
+            69.33,
+            2.17
+          ]
+        },
+        {
+          "image": "scarecrow_archer",
+          "caption": "稻草人弓兵",
+          "intersection_px": [
+            69.33,
+            2.17
+          ]
+        },
+        {
+          "image": "jellyfish",
+          "caption": "電電水母",
+          "intersection_px": [
+            69.33,
+            2.16
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "room": "6-4",
+      "overlaps": [
+        {
+          "image": "shadow_knight",
+          "caption": "影子騎士",
+          "intersection_px": [
+            69.33,
+            2.17
+          ]
+        },
+        {
+          "image": "scarecrow_archer",
+          "caption": "稻草人弓兵",
+          "intersection_px": [
+            69.33,
+            2.17
+          ]
+        },
+        {
+          "image": "lantern_wisp",
+          "caption": "提燈鬼火",
+          "intersection_px": [
+            69.33,
+            2.16
+          ]
+        }
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "frame": "360-1-5.png",
+      "size": [
+        360,
+        640
+      ],
+      "changed": 23254,
+      "outside_roster": 13354,
+      "roster_rect": [
+        198,
+        280,
+        352,
+        504
+      ],
+      "control_png": "a862918d93332bd8bbac4e5b7b725b3983878dc484217dc43c615a0d8b1192a6",
+      "candidate_png": "f3a5b258397c79cc36beb4073f98b309f7aff28358b03498cafd38037212ac4d"
+    },
+    {
+      "frame": "360-5-6.png",
+      "changed": 0,
+      "outside_roster": 0,
+      "control_png": "22597c5da881c303c0fe97270c82241dd0c5e67fb09a860019ea21183d885179",
+      "candidate_png": "22597c5da881c303c0fe97270c82241dd0c5e67fb09a860019ea21183d885179"
+    },
+    {
+      "frame": "360-6-5.png",
+      "size": [
+        360,
+        640
+      ],
+      "changed": 24301,
+      "outside_roster": 12858,
+      "roster_rect": [
+        198,
+        280,
+        352,
+        504
+      ],
+      "control_png": "5865fb5842ac940b145119c2a60ef713d38d06999baa0adc342c12614bed91ec",
+      "candidate_png": "d41f8aa160723778fefed1c9b60298d3a896e745e7c3b86da91678e31150ece5"
+    },
+    {
+      "frame": "390-1-5.png",
+      "size": [
+        390,
+        844
+      ],
+      "changed": 28938,
+      "outside_roster": 16329,
+      "roster_rect": [
+        214,
+        392,
+        382,
+        636
+      ],
+      "control_png": "2612378bcc66f1165e1fce91a41f3e1486ea93f5498e95139e0507dfd147dee1",
+      "candidate_png": "6500638623454a581bc600cc3c93e13c283e646300b0f3d8dbd1ebba3013f5f8"
+    },
+    {
+      "frame": "390-5-6.png",
+      "changed": 0,
+      "outside_roster": 0,
+      "control_png": "9ad5fb37c7cc5202c030f2a316b871f9e6556d523d88414456c995e0c7bed8b1",
+      "candidate_png": "9ad5fb37c7cc5202c030f2a316b871f9e6556d523d88414456c995e0c7bed8b1"
+    },
+    {
+      "frame": "390-6-5.png",
+      "size": [
+        390,
+        844
+      ],
+      "changed": 29910,
+      "outside_roster": 15713,
+      "roster_rect": [
+        214,
+        392,
+        382,
+        636
+      ],
+      "control_png": "ae6fbc624fd96c8d5a8b8a3c63d216d0b7b7e7021b7e26b3b200ec4fa94c22a5",
+      "candidate_png": "208d30f14ebd737349d4888f1f65a45458b400fa786f6db807e216860a4730b9"
+    }
+  ],
+  "note": "每名牌起點在其圖框底部以上 1 邏輯像素。三個首列弓兵的兩行名牌垂直延伸至第二列，下面的右格為空。"
+}

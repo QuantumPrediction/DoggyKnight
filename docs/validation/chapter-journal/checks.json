@@ -1,0 +1,170 @@
+{
+  "control_head": "5bfc23adcd7de1d8e23b8bd124c62e4de2eca786",
+  "control_tree": "bca8ec22ea700a093858a3d62e843bfd3418eee2",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "linux_engine_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "render": "Linux X11 / OpenGL Compatibility / Mesa llvmpipe, dummy audio",
+  "full_regression": {
+    "passed": 1072,
+    "failed": 0,
+    "broken_scripts": 0,
+    "log_sha256": "fc865ef72ff0ccce8041d97c794c5deb801a6b8e6d6e3e124beef92f692ce105"
+  },
+  "journal_suite": {
+    "passed": 2,
+    "log_sha256": "e5f252c4764bf42bead7c3dd80bf5ffe7cef22f75dce2b0f0cf2b7e57d1a85b6"
+  },
+  "web_tests": {
+    "passed": 15,
+    "failed": 0,
+    "log_sha256": "82c8117a5a743f8ba8ad9cec9dfd749c2873f6e8521626b50dad80bf05ba24eb"
+  },
+  "warning": "Full regression and packed verification exit with retained resource warnings; no native crash reproduced in this run.",
+  "observations": {
+    "calibration": {
+      "raw_sha256": "2f2b3151df9097ccfa8d0df20e7427d475999a3c1ed5c498f550463f036dc743",
+      "probe_sha256": "d6c03f30005320909ca77a1b43da93567696cdf4ac29e05742906339ffcace64",
+      "source_manifest_sha256": "79cdea6b412a80cfffd65a45e7c6d093c72637bc4f87f2d7e2f04262e8aa1879",
+      "fixture_count": 5,
+      "probe_faults": [
+        "Unlock count: 390-fresh",
+        "Title gate/translated label: 390-fresh 2",
+        "Title gate/translated label: 390-fresh 3",
+        "Title gate/translated label: 390-fresh 4",
+        "Title gate/translated label: 390-fresh 5",
+        "Title gate/translated label: 390-fresh 6"
+      ],
+      "unmet": {
+        "back_android": 5,
+        "gallery_chapter_copy": 180,
+        "gallery_place_copy": 180
+      }
+    },
+    "control-one-profile-per-boot": {
+      "raw_sha256": "0ed1414577a06af8ac912cc86e7aad905270b3e7082f362b2fce1489f26bdce4",
+      "probe_sha256": "8894b2de650c4dc1246a78b45811d68fb65f75ce8df31bb934e53ea4c46bad81",
+      "source_manifest_sha256": "79cdea6b412a80cfffd65a45e7c6d093c72637bc4f87f2d7e2f04262e8aa1879",
+      "fixture_count": 8,
+      "probe_faults": [],
+      "unmet": {
+        "back_android": 8,
+        "gallery_chapter_copy": 288,
+        "gallery_place_copy": 288
+      }
+    },
+    "control-title-counters": {
+      "raw_sha256": "7a1db79a738edb18818efe48f9cb08e0f8ef373878d15517005790bbc27099c6",
+      "probe_sha256": "2adafd6fdd340c64d77d66546a8d066f89b6664d488ae1b435fba5dc46c849bd",
+      "source_manifest_sha256": "79cdea6b412a80cfffd65a45e7c6d093c72637bc4f87f2d7e2f04262e8aa1879",
+      "fixture_count": 8,
+      "probe_faults": [],
+      "unmet": {
+        "back_android": 8,
+        "gallery_chapter_copy": 288,
+        "gallery_place_copy": 288,
+        "title_subtitle_selection": 30,
+        "title_two_chapter_captions": 36
+      }
+    },
+    "headless-control": {
+      "raw_sha256": "653330b11da16970fe08ec764656a33fe70544bc85808c15e5b08e1a33600c52",
+      "probe_sha256": "67670ccaa681cd947ef2f3ac601e1098ed46945853088cfed5785b7f43df600a",
+      "source_manifest_sha256": "79cdea6b412a80cfffd65a45e7c6d093c72637bc4f87f2d7e2f04262e8aa1879",
+      "fixture_count": 8,
+      "probe_faults": [],
+      "unmet": {
+        "back_android": 8,
+        "gallery_chapter_copy": 288,
+        "gallery_place_copy": 288,
+        "title_subtitle_selection": 30,
+        "title_two_chapter_captions": 36
+      }
+    },
+    "headless-candidate": {
+      "raw_sha256": "656f3ec2a77a9b877dce438493a23711df75518e74b8d136c6b786e6005e5d3b",
+      "probe_sha256": "67670ccaa681cd947ef2f3ac601e1098ed46945853088cfed5785b7f43df600a",
+      "source_manifest_sha256": "6bc249fbb0b9fddf4824b35391fe654d798b062f737cf96a5d8bf43536c5832d",
+      "fixture_count": 8,
+      "probe_faults": [],
+      "unmet": {}
+    },
+    "native-control": {
+      "raw_sha256": "bead66b7f962fda683ad0bd7577c6b8b6708a8af0f45deb892a180c38da615e1",
+      "probe_sha256": "67670ccaa681cd947ef2f3ac601e1098ed46945853088cfed5785b7f43df600a",
+      "source_manifest_sha256": "79cdea6b412a80cfffd65a45e7c6d093c72637bc4f87f2d7e2f04262e8aa1879",
+      "fixture_count": 8,
+      "probe_faults": [],
+      "unmet": {
+        "back_android": 8,
+        "gallery_chapter_copy": 288,
+        "gallery_place_copy": 288,
+        "title_subtitle_selection": 30,
+        "title_two_chapter_captions": 36
+      }
+    },
+    "native-candidate": {
+      "raw_sha256": "245e6756f129010ee889cd68f011fd7c54f7ee0af171197a6346614b3f07b716",
+      "probe_sha256": "67670ccaa681cd947ef2f3ac601e1098ed46945853088cfed5785b7f43df600a",
+      "source_manifest_sha256": "6bc249fbb0b9fddf4824b35391fe654d798b062f737cf96a5d8bf43536c5832d",
+      "fixture_count": 8,
+      "probe_faults": [],
+      "unmet": {}
+    },
+    "packed-candidate": {
+      "raw_sha256": "9332672c648651566549ca81356f86f7697254c30c9f42acab6c98129bf71f2a",
+      "probe_sha256": "67670ccaa681cd947ef2f3ac601e1098ed46945853088cfed5785b7f43df600a",
+      "source_manifest_sha256": "69e36d6ba8b5d1c61bf3fd7fbf7b2510cbd6d8d11a70078da8e77f9c2dbb4db1",
+      "fixture_count": 8,
+      "probe_faults": [],
+      "unmet": {}
+    }
+  },
+  "release": {
+    "index.wasm": {
+      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+      "bytes": 39514754,
+      "parts": 7
+    },
+    "index.pck": {
+      "sha256": "32df0bdb71850d80a1f2e94546b6edfeb6fd6cdaf6ce67c07156565d00ca1517",
+      "bytes": 69601424,
+      "parts": 12
+    },
+    "site_bytes": 112511107,
+    "chapter_files": 64,
+    "journal_bytes": 3004472
+  },
+  "packed_rows_sha256": "69d6662778ff747597be11cfab7e11268c339b755003a671ee480c66908e20a5",
+  "manual": {
+    "platform": "Linux X11, exact shipped PCK",
+    "from": "1-1 石中劍之丘",
+    "to": "2-6 綠色禮拜堂",
+    "foe": "綠騎士",
+    "input": "mouse on next chapter, last location, Esc closed standalone scene"
+  },
+  "browser_preview": {
+    "pages_clicked": 36,
+    "labels_matched": 36,
+    "immediate_all_images_complete": 35,
+    "outstanding": "At 1-5, foe-3 and foe-4 completed after the first DOM sample. Both were then 100 pixels wide."
+  },
+  "target_players": 0,
+  "external_quality_validation": false,
+  "quality": "6–6.5/10, provisional",
+  "raw_observations_publication": "Raw compressed observations retained locally. Public material contains readable paired results, individual calibration faults and SHA-256 fingerprints. GitHub automatic approval denied publication of an opaque compressed observation.",
+  "publication": {
+    "site_version": 19,
+    "source_commit": "a01d41259eb2e19196a428c319afb99ffd9c9323",
+    "site_tree": "0a6d7b569c8720dba6a2f54af6263ba1020947cd",
+    "deployment": "succeeded",
+    "public_journal": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/chapters/",
+    "distinct_room_controls_clicked": 36,
+    "public_room_titles_and_selected_page": 36,
+    "all_displayed_images_decoded": 36,
+    "first_fast_sweep_complete": 23,
+    "verified_after_loading": 13,
+    "public_diagnostics": "Engine compiled and all PCK bytes passed SHA-256.",
+    "public_webgl": "Chromium reported missing WebGL2. The read-only fallback button actually opened 1-1. Real GPU browser combat and mobile hardware remain untested.",
+    "source_upload": "The initial 65.3 MiB site-source push exceeded the 64.0 MiB service transfer limit. Two ordinary fast-forward source commits delivered the identical tested tree. Only the final archive was saved and deployed."
+  }
+}

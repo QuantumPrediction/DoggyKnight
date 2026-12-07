@@ -64,7 +64,6 @@ ultimate_windup = 0.32
 ultimate_freeze_after = 0.22
 ultimate_dark_alpha = 0.5
 ultimate_dark_time = 0.85
-ultimate_pillar_width = 14.0
 boss_defeat_time = 0.85
 boss_slowmo_scale = 0.3
 boss_slowmo_time = 1.5

@@ -1,0 +1,475 @@
+{
+  "total_compared_physics_ticks": 2910,
+  "cases": [
+    {
+      "case": "360-staged",
+      "level": "3-6",
+      "ui_selections": [
+        [
+          "sword_glow",
+          0,
+          true
+        ]
+      ],
+      "covered_physics_ticks": 0,
+      "frames": 540,
+      "raw_control_sha256": "6c417e8a0fea010d37b74fc784f3eaf69ad7709f0a318657df7a50448e11faab",
+      "raw_candidate_sha256": "6c417e8a0fea010d37b74fc784f3eaf69ad7709f0a318657df7a50448e11faab",
+      "physics_identical": true,
+      "timing": [
+        {
+          "cue": "鏡像・一擊打散",
+          "cue_visible": 20,
+          "first_formal_mark": 92,
+          "mark_is_damaging": false,
+          "lead_physics_frames": 72,
+          "cue_cleared": 133
+        },
+        {
+          "cue": "月光・避開扇面",
+          "cue_visible": 194,
+          "first_formal_mark": 266,
+          "mark_is_damaging": true,
+          "lead_physics_frames": 72,
+          "cue_cleared": 466
+        }
+      ],
+      "input_hp": [
+        [
+          20,
+          1950,
+          650,
+          650,
+          2,
+          "clone"
+        ],
+        [
+          194,
+          650,
+          320,
+          320,
+          3,
+          "beam"
+        ]
+      ],
+      "visible_frame_counts": {
+        "": 155,
+        "鏡像・一擊打散": 113,
+        "月光・避開扇面": 272
+      },
+      "generic_control": "摩根娜認真起來了！",
+      "damages": [
+        [
+          33,
+          [
+            16,
+            ""
+          ]
+        ],
+        [
+          340,
+          [
+            21,
+            "morgana.gd:_tick_beam"
+          ]
+        ]
+      ],
+      "cue_mismatch_ticks": [],
+      "geometry_mismatch_ticks": []
+    },
+    {
+      "case": "360-direct",
+      "level": "3-6",
+      "ui_selections": [
+        [
+          "sword_glow",
+          0,
+          true
+        ]
+      ],
+      "covered_physics_ticks": 0,
+      "frames": 513,
+      "raw_control_sha256": "283c86087648bd5eb2ba22da1ea3eaef29df999b4ccb64344d3ea08a4dbd3867",
+      "raw_candidate_sha256": "283c86087648bd5eb2ba22da1ea3eaef29df999b4ccb64344d3ea08a4dbd3867",
+      "physics_identical": true,
+      "timing": [],
+      "input_hp": [
+        [
+          20,
+          1950,
+          320,
+          320,
+          3,
+          "beam"
+        ],
+        [
+          92,
+          "stand_on_locked_beam",
+          [
+            103.5,
+            137.682815551758
+          ]
+        ]
+      ],
+      "visible_frame_counts": {
+        "": 212,
+        "月光・避開扇面": 301
+      },
+      "generic_control": "摩根娜認真起來了！",
+      "damages": [
+        [
+          33,
+          [
+            16,
+            ""
+          ]
+        ],
+        [
+          151,
+          [
+            21,
+            "morgana.gd:_tick_beam"
+          ]
+        ]
+      ],
+      "cue_mismatch_ticks": [],
+      "geometry_mismatch_ticks": []
+    },
+    {
+      "case": "360-cancel",
+      "level": "3-6",
+      "ui_selections": [
+        [
+          "sword_glow",
+          0,
+          true
+        ]
+      ],
+      "covered_physics_ticks": 0,
+      "frames": 145,
+      "raw_control_sha256": "549cf66c381247e4d2d33a3f046ade40aee294cd5d474c677e48b60e70345f0b",
+      "raw_candidate_sha256": "549cf66c381247e4d2d33a3f046ade40aee294cd5d474c677e48b60e70345f0b",
+      "physics_identical": true,
+      "timing": [],
+      "input_hp": [
+        [
+          20,
+          1950,
+          320,
+          320,
+          3,
+          "beam"
+        ],
+        [
+          120,
+          320,
+          0,
+          0,
+          3,
+          ""
+        ]
+      ],
+      "visible_frame_counts": {
+        "": 45,
+        "月光・避開扇面": 100
+      },
+      "generic_control": "摩根娜認真起來了！",
+      "damages": [
+        [
+          33,
+          [
+            16,
+            ""
+          ]
+        ]
+      ],
+      "cue_mismatch_ticks": [],
+      "geometry_mismatch_ticks": []
+    },
+    {
+      "case": "360-knight",
+      "level": "1-6",
+      "ui_selections": [
+        [
+          "bridge_mist",
+          0,
+          true
+        ]
+      ],
+      "covered_physics_ticks": 0,
+      "frames": 257,
+      "raw_control_sha256": "5f0e2863961280400f47ca548efbe57e0d1e341fc4c75f06ebc08263df0f1536",
+      "raw_candidate_sha256": "5f0e2863961280400f47ca548efbe57e0d1e341fc4c75f06ebc08263df0f1536",
+      "physics_identical": true,
+      "timing": [],
+      "input_hp": [
+        [
+          20,
+          1150,
+          380,
+          380,
+          2,
+          ""
+        ]
+      ],
+      "visible_frame_counts": {
+        "": 257
+      },
+      "generic_control": "黑騎士認真起來了!",
+      "damages": [
+        [
+          -1,
+          [
+            24,
+            "black_knight.gd:_ai"
+          ]
+        ],
+        [
+          177,
+          [
+            24,
+            "black_knight.gd:_slam"
+          ]
+        ]
+      ],
+      "cue_mismatch_ticks": [],
+      "geometry_mismatch_ticks": []
+    },
+    {
+      "case": "390-staged",
+      "level": "3-6",
+      "ui_selections": [
+        [
+          "sword_glow",
+          0,
+          true
+        ]
+      ],
+      "covered_physics_ticks": 0,
+      "frames": 540,
+      "raw_control_sha256": "6c417e8a0fea010d37b74fc784f3eaf69ad7709f0a318657df7a50448e11faab",
+      "raw_candidate_sha256": "6c417e8a0fea010d37b74fc784f3eaf69ad7709f0a318657df7a50448e11faab",
+      "physics_identical": true,
+      "timing": [
+        {
+          "cue": "鏡像・一擊打散",
+          "cue_visible": 20,
+          "first_formal_mark": 92,
+          "mark_is_damaging": false,
+          "lead_physics_frames": 72,
+          "cue_cleared": 133
+        },
+        {
+          "cue": "月光・避開扇面",
+          "cue_visible": 194,
+          "first_formal_mark": 266,
+          "mark_is_damaging": true,
+          "lead_physics_frames": 72,
+          "cue_cleared": 466
+        }
+      ],
+      "input_hp": [
+        [
+          20,
+          1950,
+          650,
+          650,
+          2,
+          "clone"
+        ],
+        [
+          194,
+          650,
+          320,
+          320,
+          3,
+          "beam"
+        ]
+      ],
+      "visible_frame_counts": {
+        "": 155,
+        "鏡像・一擊打散": 113,
+        "月光・避開扇面": 272
+      },
+      "generic_control": "摩根娜認真起來了！",
+      "damages": [
+        [
+          33,
+          [
+            16,
+            ""
+          ]
+        ],
+        [
+          340,
+          [
+            21,
+            "morgana.gd:_tick_beam"
+          ]
+        ]
+      ],
+      "cue_mismatch_ticks": [],
+      "geometry_mismatch_ticks": []
+    },
+    {
+      "case": "390-direct",
+      "level": "3-6",
+      "ui_selections": [
+        [
+          "sword_glow",
+          0,
+          true
+        ]
+      ],
+      "covered_physics_ticks": 0,
+      "frames": 513,
+      "raw_control_sha256": "283c86087648bd5eb2ba22da1ea3eaef29df999b4ccb64344d3ea08a4dbd3867",
+      "raw_candidate_sha256": "283c86087648bd5eb2ba22da1ea3eaef29df999b4ccb64344d3ea08a4dbd3867",
+      "physics_identical": true,
+      "timing": [],
+      "input_hp": [
+        [
+          20,
+          1950,
+          320,
+          320,
+          3,
+          "beam"
+        ],
+        [
+          92,
+          "stand_on_locked_beam",
+          [
+            103.5,
+            137.682815551758
+          ]
+        ]
+      ],
+      "visible_frame_counts": {
+        "": 212,
+        "月光・避開扇面": 301
+      },
+      "generic_control": "摩根娜認真起來了！",
+      "damages": [
+        [
+          33,
+          [
+            16,
+            ""
+          ]
+        ],
+        [
+          151,
+          [
+            21,
+            "morgana.gd:_tick_beam"
+          ]
+        ]
+      ],
+      "cue_mismatch_ticks": [],
+      "geometry_mismatch_ticks": []
+    },
+    {
+      "case": "390-cancel",
+      "level": "3-6",
+      "ui_selections": [
+        [
+          "sword_glow",
+          0,
+          true
+        ]
+      ],
+      "covered_physics_ticks": 0,
+      "frames": 145,
+      "raw_control_sha256": "549cf66c381247e4d2d33a3f046ade40aee294cd5d474c677e48b60e70345f0b",
+      "raw_candidate_sha256": "549cf66c381247e4d2d33a3f046ade40aee294cd5d474c677e48b60e70345f0b",
+      "physics_identical": true,
+      "timing": [],
+      "input_hp": [
+        [
+          20,
+          1950,
+          320,
+          320,
+          3,
+          "beam"
+        ],
+        [
+          120,
+          320,
+          0,
+          0,
+          3,
+          ""
+        ]
+      ],
+      "visible_frame_counts": {
+        "": 45,
+        "月光・避開扇面": 100
+      },
+      "generic_control": "摩根娜認真起來了！",
+      "damages": [
+        [
+          33,
+          [
+            16,
+            ""
+          ]
+        ]
+      ],
+      "cue_mismatch_ticks": [],
+      "geometry_mismatch_ticks": []
+    },
+    {
+      "case": "390-knight",
+      "level": "1-6",
+      "ui_selections": [
+        [
+          "bridge_mist",
+          0,
+          true
+        ]
+      ],
+      "covered_physics_ticks": 0,
+      "frames": 257,
+      "raw_control_sha256": "5f0e2863961280400f47ca548efbe57e0d1e341fc4c75f06ebc08263df0f1536",
+      "raw_candidate_sha256": "5f0e2863961280400f47ca548efbe57e0d1e341fc4c75f06ebc08263df0f1536",
+      "physics_identical": true,
+      "timing": [],
+      "input_hp": [
+        [
+          20,
+          1150,
+          380,
+          380,
+          2,
+          ""
+        ]
+      ],
+      "visible_frame_counts": {
+        "": 257
+      },
+      "generic_control": "黑騎士認真起來了!",
+      "damages": [
+        [
+          -1,
+          [
+            24,
+            "black_knight.gd:_ai"
+          ]
+        ],
+        [
+          177,
+          [
+            24,
+            "black_knight.gd:_slam"
+          ]
+        ]
+      ],
+      "cue_mismatch_ticks": [],
+      "geometry_mismatch_ticks": []
+    }
+  ],
+  "native_clips": {},
+  "failures": []
+}

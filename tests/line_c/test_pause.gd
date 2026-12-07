@@ -46,6 +46,33 @@ func test_buttons_emit_requests() -> void:
 	assert_eq(quit.count, 1)
 
 
+func test_keyboard_can_resume_immediately_and_reopening_returns_to_resume() -> void:
+	if not OS.has_feature("pc"):
+		return
+	EventBus.game_paused.emit(true)
+	await wait_frames(1)
+	assert_eq(get_viewport().gui_get_focus_owner(), ui.resume_button,
+		"Opening pause must offer a safe immediate keyboard action")
+	var resumed := watch_signal(EventBus.resume_requested)
+	var accept := InputEventAction.new()
+	accept.action = &"ui_accept"
+	accept.pressed = true
+	get_viewport().push_input(accept)
+	accept = InputEventAction.new()
+	accept.action = &"ui_accept"
+	accept.pressed = false
+	get_viewport().push_input(accept)
+	await wait_frames(1)
+	assert_eq(resumed.count, 1, "Enter/accept resumes without a mouse click")
+	ui.title_button.grab_focus()
+	EventBus.game_paused.emit(false)
+	assert_null(get_viewport().gui_get_focus_owner(), "Hidden pause controls release keyboard focus")
+	EventBus.game_paused.emit(true)
+	await wait_frames(1)
+	assert_eq(get_viewport().gui_get_focus_owner(), ui.resume_button,
+		"Reopening must not leave the previous back-to-title action focused")
+
+
 func test_sound_toggle_flips_game_state() -> void:
 	GameState.sound_on = true
 	EventBus.game_paused.emit(true)
@@ -72,3 +99,58 @@ func test_buttons_are_touch_friendly() -> void:
 		rects.append(r)
 	for i in range(1, rects.size()):
 		assert_true(rects[i].position.y - rects[i - 1].end.y >= 4.0, "按鈕之間至少 4 像素")
+
+
+func test_practice_replays_original_samples_without_combat_or_menu_tap() -> void:
+	GameState.sound_on = true
+	EventBus.game_paused.emit(true)
+	var heard := watch_signal(Sfx.attack_cue_played)
+	ui._guide_button.pressed.emit()
+	var guide: VBoxContainer = ui._guide
+	assert_true(guide.is_visible_in_tree())
+	for id: StringName in [&"straw_windup", &"bow_lock"]:
+		var button: Button = guide.get_node(String(id))
+		assert_false(button.pressed.is_connected(UiKit.tap_feedback))
+		button.pressed.emit()
+		assert_eq(guide._preview.stream, load("res://assets/sfx/%s.wav" % id))
+		assert_eq(guide._preview.volume_db, Sfx.ATTACK_CUE_GAIN_DB[id])
+		assert_true(guide._preview.playing)
+	assert_eq(heard.count, 0)
+	guide._back.pressed.emit()
+	assert_true(ui._menu.is_visible_in_tree())
+	assert_false(guide._preview.playing)
+	ui._guide_button.pressed.emit()
+	guide.get_node("bow_lock").pressed.emit()
+	EventBus.game_paused.emit(false)
+	assert_false(guide._preview.playing)
+	EventBus.game_paused.emit(true)
+	assert_true(ui._menu.is_visible_in_tree())
+
+
+func test_muted_guide_keeps_instructions_visible_and_examples_silent() -> void:
+	GameState.sound_on = false
+	EventBus.game_paused.emit(true)
+	ui._guide_button.pressed.emit()
+	assert_true(ui._guide._muted.is_visible_in_tree())
+	for button: Button in ui._guide._buttons:
+		assert_false(button.disabled, "靜音時仍可翻閱敵方姿勢")
+		button.pressed.emit()
+		assert_eq(ui._guide._selected, StringName(button.name))
+	assert_false(ui._guide._preview.playing)
+
+
+func test_pause_and_guide_fit_with_guard_review_available() -> void:
+	EventBus.game_paused.emit(true)
+	EventBus.companion_guard_state.emit(&"ready", 0.0, 0.0)
+	await get_tree().create_timer(0.2).timeout
+	var safe := SafeArea.get_safe_rect()
+	assert_true(safe.encloses(ui._panel.get_global_rect()))
+	for button: Button in [ui.lesson_button, ui.resume_button, ui.sound_button, ui.music_button, ui._guide_button, ui.title_button]:
+		assert_true(safe.encloses(button.get_global_rect()), button.name)
+		assert_true(button.size.y >= 24 and button.size.x >= 24, button.name)
+	assert_true(ui.music_button.get_global_rect().position.x - ui.sound_button.get_global_rect().end.x >= 4.0)
+	ui._guide_button.pressed.emit()
+	await wait_frames(3)
+	for child in ui._guide.get_children():
+		if child is Control and child.visible:
+			assert_true(safe.encloses(child.get_global_rect()), child.name)

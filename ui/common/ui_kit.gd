@@ -11,8 +11,13 @@ const GAP: float = 6.0
 const BUTTON_SIZE: Vector2 = Vector2(116, 26)
 
 
+## A desktop browser has the web feature even when its primary input is a keyboard.
+static func uses_keyboard_hints() -> bool:
+	return OS.has_feature("pc") or (OS.has_feature("web") and not DisplayServer.is_touchscreen_available())
+
+
 ## 一般按鈕。variation:&"" 金色主要按鈕、&"ButtonAlt" 藍色次要按鈕。
-static func button(text: String, variation: StringName = &"", min_size: Vector2 = BUTTON_SIZE) -> Button:
+static func button(text: String, variation: StringName = &"", min_size: Vector2 = BUTTON_SIZE, fixed_target: bool = false) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.theme_type_variation = variation
@@ -21,8 +26,35 @@ static func button(text: String, variation: StringName = &"", min_size: Vector2 
 	b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	b.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
 	b.pressed.connect(tap_feedback)
-	add_squash(b)
+	if not fixed_target:
+		add_squash(b)
 	return b
+
+
+## Keep tab, d-pad and reverse navigation inside the visible sheet.
+static func focus_ring(buttons: Array[Button]) -> void:
+	for i in buttons.size():
+		var button := buttons[i]
+		var previous := button.get_path_to(buttons[posmod(i - 1, buttons.size())])
+		var following := button.get_path_to(buttons[(i + 1) % buttons.size()])
+		button.focus_previous = previous
+		button.focus_next = following
+		button.focus_neighbor_top = previous
+		button.focus_neighbor_bottom = following
+		button.focus_neighbor_left = previous
+		button.focus_neighbor_right = following
+
+
+static func forward_menu_pad(pad: InputEventJoypadButton, viewport: Viewport) -> void:
+	var actions := {JOY_BUTTON_A: &"ui_accept", JOY_BUTTON_DPAD_UP: &"ui_up",
+			JOY_BUTTON_DPAD_DOWN: &"ui_down", JOY_BUTTON_DPAD_LEFT: &"ui_left", JOY_BUTTON_DPAD_RIGHT: &"ui_right"}
+	var action: StringName = actions.get(pad.button_index, &"")
+	if action != &"" and not pad.is_action(action):
+		var mapped := InputEventAction.new()
+		mapped.action = action
+		mapped.pressed = pad.pressed
+		viewport.push_input(mapped, true)
+		viewport.set_input_as_handled()
 
 
 ## 按下時擠扁、放開時彈回(CP5)。任何 Control 按鈕都可以用。
@@ -60,8 +92,11 @@ static func label(text: String, variation: StringName = &"", align: HorizontalAl
 static func wrapped_label(text: String, width: float, variation: StringName = &"",
 		align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	var l := label(text, variation, align)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var is_latin := TranslationServer.get_locale().to_lower().begins_with("en")
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if is_latin else TextServer.AUTOWRAP_ARBITRARY
 	l.custom_minimum_size = Vector2(width, 0)
+	if width <= 0.0:
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	return l
 
@@ -105,6 +140,15 @@ static func play_sfx(id: StringName) -> void:
 	var sfx := _autoload(&"Sfx")
 	if sfx != null:
 		sfx.call(&"play", id)
+
+
+## 播放多層慶祝音效(鍛造開箱、通行證解鎖、必殺技切入、戰績分享)。
+static func play_fanfare(celebration: StringName = &"epic") -> void:
+	var sfx := _autoload(&"Sfx")
+	if sfx != null and sfx.has_method(&"play_fanfare"):
+		sfx.call(&"play_fanfare", celebration)
+	else:
+		play_sfx(&"evolve")
 
 
 ## 遊戲區在畫面上的位置(邏輯像素);介面依安全區排列,但不超出這個寬度太多。
@@ -173,7 +217,23 @@ static func place_backdrop(t: TextureRect) -> void:
 	if t.texture == null:
 		return
 	var screen := SafeArea.get_screen_size()
-	t.size = screen if t.texture.resource_path.begins_with("res://assets/ui/title_bg") else t.texture.get_size()
+	var path := t.texture.resource_path
+	if path.begins_with("res://assets/illustrated/"):
+		t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		t.custom_minimum_size = Vector2.ZERO
+		var dim := t.texture.get_size()
+		if dim.x > 0.0 and dim.y > 0.0 and path.contains("/shop/"):
+			var scale_factor := maxf(screen.x / dim.x, screen.y / dim.y)
+			var fitted := dim * scale_factor
+			t.stretch_mode = TextureRect.STRETCH_SCALE
+			t.size = fitted.ceil()
+			t.position = Vector2(floorf((screen.x - fitted.x) * 0.68), 0.0)
+			return
+		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		t.size = screen
+		t.position = Vector2.ZERO
+		return
+	t.size = screen if path.begins_with("res://assets/ui/title_bg") else t.texture.get_size()
 	t.position = ((screen - t.size) * 0.5).floor()
 
 

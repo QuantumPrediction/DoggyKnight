@@ -6,7 +6,7 @@ const STAT_KEYS: Array[String] = ["attack_damage", "attack_interval", "attack_ra
 const CURVE: DifficultyData = preload("res://game/progression/difficulty.tres")
 
 static func stats(profile: Dictionary, hero: String) -> StatBlock:
-	var base := HeroClasses.get_data(StringName(hero)).stats
+	var base := HeroClasses.get_data(Characters.archetype(hero)).stats
 	var result := base.duplicate() as StatBlock
 	var training := MetaUpgradeTable.load_default()
 	if training != null:
@@ -30,9 +30,7 @@ static func compare(profile: Dictionary, hero: String, id: String, slot: String,
 	var level := maxi(1, int(profile.owned.get(id, 0)))
 	var before := candidate(profile, hero, id, slot, level) if upgrade else EquipmentInventory.sanitize(profile)
 	var after := candidate(profile, hero, id, slot, mini(level + 1, EquipmentInventory.cap(entry)) if upgrade else level)
-	return {"before": stats(before, hero), "after": stats(after, hero),
-		"before_bonuses": EquipmentInventory.bonuses(before, hero),
-		"after_bonuses": EquipmentInventory.bonuses(after, hero)}
+	return compare_loadouts(before, after, hero)
 
 static func compare_element(profile: Dictionary, hero: String, id: String, element: String) -> Dictionary:
 	var entry := EquipmentInventory.item(id)
@@ -42,6 +40,9 @@ static func compare_element(profile: Dictionary, hero: String, id: String, eleme
 	var after := before.duplicate(true)
 	if not EquipmentInventory.transact(after, "attune", id, hero, element).ok:
 		return {}
+	return compare_loadouts(before, after, hero)
+
+static func compare_loadouts(before: Dictionary, after: Dictionary, hero: String) -> Dictionary:
 	return {"before": stats(before, hero), "after": stats(after, hero),
 		"before_bonuses": EquipmentInventory.bonuses(before, hero),
 		"after_bonuses": EquipmentInventory.bonuses(after, hero)}

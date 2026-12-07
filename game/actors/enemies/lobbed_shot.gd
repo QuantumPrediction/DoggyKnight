@@ -33,7 +33,7 @@ var hits: int = 0
 var _left: float = 0.0
 var _total: float = 1.0
 var _telegraph: AttackTelegraph
-var _ball: AnimatedSprite2D
+var _ball: Node2D
 var _age: float = 0.0
 
 
@@ -51,8 +51,10 @@ static func lob(host: Node, p_data: ProjectileData, from: Vector2, to: Vector2, 
 	var speed := maxf(10.0, p_data.speed * maxf(0.05, speed_mult))
 	shot.flight_time = maxf(min_flight, from.distance_to(to) / speed)
 	shot.arc_height = p_arc
-	CombatFx.layer_for(host, true).add_child(shot)
-	shot.global_position = CombatMath.clamp_to_arena(to, 2.0)
+	var ground := CombatFx.layer_for(host, true)
+	var landing := CombatMath.clamp_to_arena(to, 2.0)
+	shot.position = (ground as Node2D).to_local(landing) if ground is Node2D else landing
+	ground.add_child(shot)
 	return shot
 
 
@@ -106,9 +108,13 @@ func _physics_process(delta: float) -> void:
 			if _ball != null:
 				var flat := (from_pos - global_position) * (1.0 - t)
 				_ball.position = flat + Vector2(0, -arc_height * 4.0 * t * (1.0 - t))
-				if data.spin_speed != 0.0:
+				if data.id in [&"fireball", &"ink_blob"]:
+					var tangent := global_position - from_pos + Vector2(0, -4.0 * arc_height * (1.0 - 2.0 * t))
+					_ball.rotation = tangent.angle()
+				else:
 					_ball.rotation += data.spin_speed * delta
-				_ball.speed_scale = CombatFx.time_scale
+				if _ball is AnimatedSprite2D:
+					(_ball as AnimatedSprite2D).speed_scale = CombatFx.time_scale
 			if _left <= 0.0:
 				_land()
 	queue_redraw()
@@ -117,16 +123,14 @@ func _physics_process(delta: float) -> void:
 func _launch() -> void:
 	state = State.FLY
 	_left = flight_time
-	var frames := CombatFx.frames(data.fx, self)
-	if frames != null and frames.has_animation(&"default"):
-		_ball = AnimatedSprite2D.new()
-		_ball.sprite_frames = frames
-		_ball.scale = Vector2.ONE * data.visual_scale
+	_ball = BestiaryArt.missile_sprite(data, self)
+	if _ball != null:
 		_ball.z_as_relative = false
 		_ball.z_index = 10
 		_ball.position = from_pos - global_position
+		if data.id in [&"fireball", &"ink_blob"]:
+			_ball.rotation = (global_position - from_pos + Vector2(0, -4.0 * arc_height)).angle()
 		add_child(_ball)
-		_ball.play(&"default")
 
 
 func _land() -> void:
@@ -145,7 +149,7 @@ func _land() -> void:
 			if victim.has_method(&"is_downed") and bool(victim.call(&"is_downed")):
 				continue
 			if global_position.distance_to(victim.global_position) <= radius + hit_margin:
-				victim.call(&"take_damage", damage)
+				CombatMath.deliver_damage(victim, damage, global_position)
 				hits += 1
 	match splash:
 		&"snow":
@@ -169,7 +173,11 @@ func _land() -> void:
 func _draw() -> void:
 	if state == State.DONE:
 		return
-	var t := clampf(_age / _total, 0.0, 1.0)
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.55))
-	draw_circle(Vector2.ZERO, radius * (0.35 + 0.55 * t), Color(0, 0, 0, 0.16 + 0.22 * t))
+	if state != State.FLY:
+		return
+	var t := 1.0 - clampf(_left / maxf(flight_time, 0.001), 0.0, 1.0)
+	var height := 4.0 * t * (1.0 - t)
+	var ground_pos := (from_pos - global_position) * (1.0 - t)
+	draw_set_transform(ground_pos, 0.0, Vector2(1.0, 0.42))
+	draw_circle(Vector2.ZERO, radius * lerpf(0.71, 0.32, height), Color(0.12, 0.10, 0.14, lerpf(0.38, 0.14, height)), true, -1.0, true)
 	draw_set_transform(Vector2.ZERO)

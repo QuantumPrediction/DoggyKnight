@@ -1,0 +1,89 @@
+# The Golden Knight (`DoggyKnight`) — Commercial v1.0 Go-Live Runbook
+
+> **Scope**: Exact operator checklist to take the verified Unified Release Candidate (`v1.0.0-rc5`, `antigravity/dual-ai-commercial-foundation` / Draft PR #54) from **fail-closed staging** to **Google Play (Android AAB) + App Store (iOS Xcode)** global launch.  
+> **Current Code Guardrails (DO NOT flip until Step 3 below)**:
+> - `platform/native_store_bridge.gd`: `LIVE_BILLING_ENABLED = false`
+> - `platform/ads.gd`: `PlatformAds.ENABLED = false`
+> - `platform/analytics.gd`: `PlatformAnalytics.ENABLED = false`
+> - `platform/cloud_save_bridge.gd`: `LIVE_CLOUD_ENABLED = false`
+> - `export_presets.cfg`: keystores & Apple Team ID intentionally blank (no secrets in git).
+
+---
+
+## Step 1 — Pre-Submission Automated Gate (Run Locally / CI)
+
+```bash
+godot --headless --path . --import
+python3 export/preflight_mobile.py
+TEST_TIMEOUT=900 bash tools/run_tests.sh
+```
+
+Required green thresholds before signing any store build:
+- `export/preflight_mobile.py` (includes `export/release_audit.py`): **PREFLIGHT PASS** (`estimated_pck_mb < 80.0 MB` + real Android/iOS PCK verified `74.83 MiB < 80.0 MiB`, all `ART_ORDER_02` icons/skins/banners/frames and `ART_ORDER_03` story sheets + playable Round Table heroes verified with SHA-256 parity, Android Adaptive safe circle `<= 138px`, 18 trilingual store promo assets present, 100% `zh_TW` / `en` / `ja` parity across `strings.csv` + `story.csv`, `docs/*` and offline store assets excluded on all mobile presets, zero secret keys in `export_presets.cfg`, zero duplicate `.wav` loops, all 4 live SDK flags verified fail-closed before Step 3).
+- `tools/run_tests.sh`: **0 failed, 0 broken files, 0 script errors**.
+
+---
+
+## Step 2 — Store Console & Compliance Configuration (Red Lines!)
+
+1. **Age Rating / Audience Red Line (CRITICAL FOR REVENUE)**:
+   - **Target Audience**: **13+ / General Audience** (DO **NOT** select Google Play *Designed for Families* or Apple *Kids Category* — doing so slashes rewarded video eCPM and fill rates by 70–85%).
+   - Reference pre-filled answers in [`store/content_rating_answers.md`](../store/content_rating_answers.md), [`store/data_safety_answers.md`](../store/data_safety_answers.md), and [`store/app_privacy_answers.md`](../store/app_privacy_answers.md).
+   - In-app compliance verified: Royal Forge Drop Rates & Pity disclosure (`Shop -> Gems -> Drop Rates & Pity`, Apple Guideline 3.1.1 / Google Play) and opt-in Gameplay Analytics consent toggle + Privacy & Safety summary (`Settings -> Privacy & Safety`, default OFF).
+2. **Host Privacy Policies (HTTPS)**:
+   - Publish [`store/privacy_policy_zh-Hant.md`](../store/privacy_policy_zh-Hant.md) and [`store/privacy_policy_en.md`](../store/privacy_policy_en.md) to stable public HTTPS URLs and enter them in Google Play Console & App Store Connect.
+3. **Storefront Metadata & Pre-Built Visual Pack (`zh-Hant` / `en-US` / `ja-JP`)**:
+   - Copy approved ASO titles, subtitles, keywords, and descriptions from [`store/listing_zh-Hant.md`](../store/listing_zh-Hant.md), [`store/listing_en.md`](../store/listing_en.md), and [`store/listing_ja.md`](../store/listing_ja.md).
+   - Upload the **18 pre-generated, zero-Tofu opaque RGB store assets** under `store/screenshots/generated/{zh_TW,en,ja}/` (15 `1080×1920` portrait cards framed with `promo_frame_portrait.webp` + 3 localized `1024×500` Excalibur Feature Graphics) along with `assets/app_icon/icon_1024.png` (App Store) and `assets/app_icon/play_icon_512.png` (Google Play). Regenerate anytime via `python3 store/screenshots/generate_store_pack.py`.
+4. **Create Canonical 12 In-App Product SKUs** (matching `NativeStoreBridge.SKU_MAP` 1-to-1):
+
+| Internal ID | Store SKU (`com.quantumprediction.doggyknight.*`) | Type | Ref USD (SSOT `catalog.tres`) |
+| :--- | :--- | :--- | :--- |
+| `starter_pack` | `com.quantumprediction.doggyknight.starter_pack` | Non-Consumable | $1.99 |
+| `remove_ads` | `com.quantumprediction.doggyknight.remove_ads` | Non-Consumable | $4.99 |
+| `hero_moon_sage` | `com.quantumprediction.doggyknight.hero_moon_sage` | Non-Consumable | $1.99 |
+| `hero_forest_ranger` | `com.quantumprediction.doggyknight.hero_forest_ranger` | Non-Consumable | $2.99 |
+| `hero_shield_warden` | `com.quantumprediction.doggyknight.hero_shield_warden` | Non-Consumable | $3.99 |
+| `hero_storm_weaver` | `com.quantumprediction.doggyknight.hero_storm_weaver` | Non-Consumable | $3.99 |
+| `all_heroes` | `com.quantumprediction.doggyknight.all_heroes` | Non-Consumable | $11.99 |
+| `growth_fund` | `com.quantumprediction.doggyknight.growth_fund` | Non-Consumable | $8.99 |
+| `gems_120` | `com.quantumprediction.doggyknight.gems_120` | Consumable | $1.99 |
+| `gems_360` | `com.quantumprediction.doggyknight.gems_360` | Consumable | $4.99 |
+| `gems_800` | `com.quantumprediction.doggyknight.gems_800` | Consumable | $9.99 |
+| `gems_1800` | `com.quantumprediction.doggyknight.gems_1800` | Consumable | $19.99 |
+
+---
+
+## Step 3 — Activate Native SDKs (Authorized Release Branch Only)
+
+1. Install official Godot 4.7.2 Android `GodotGooglePlayBilling` plugin & iOS `InAppStore` (StoreKit 2) plugin + AdMob / AppLovin MAX rewarded-video plugin (no forced interstitials or banners) + optional Firebase Analytics / Cloud Save plugins.
+2. Configure server receipt validation endpoint & live Rewarded Ad Unit IDs (placements: `revive`, `double_victory`, `daily_supply`).
+3. Flip `NativeStoreBridge.LIVE_BILLING_ENABLED = true`, `PlatformAds.ENABLED = true`, and (when ready) `PlatformAnalytics.ENABLED = true` / `CloudSaveBridge.LIVE_CLOUD_ENABLED = true` on the signed release branch only.
+
+---
+
+## Step 4 — Native Build & Verification
+
+### Android AAB (Google Play — API 36 + 16 KB Page Size)
+```bash
+export UPLOAD_KEYSTORE=/secure/path/upload.keystore
+export UPLOAD_KEY_ALIAS=upload
+export UPLOAD_KEY_PASSWORD='***'
+export/build_android.sh aab
+export/build_android.sh verify
+```
+Confirm `zipalign -c -P 16` PASS and `check_16k.py` PASS before uploading `export/build/doggyknight-release.aab` to Play Console Internal Testing.
+
+### iOS Xcode Archive & TestFlight
+1. Copy `export/ci/ios-testflight.yml` to `.github/workflows/ios-testflight.yml` (or run Xcode locally on macOS per [`export/IOS.md`](IOS.md)).
+2. Populate GitHub Actions Secrets: `APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8_BASE64`.
+3. Trigger `workflow_dispatch` to archive and upload directly to TestFlight.
+
+---
+
+## Step 5 — Physical Device QA Sign-Off (Before 100% Rollout)
+- [ ] Cold launch < 3s on mid-range Android & iPhone (no WebView / zero Jetsam OOM).
+- [ ] Language switcher (`繁體中文 ↔ English ↔ 日本語`) persists across relaunch with zero clipped labels or Tofu boxes across Title, Shop, Armory, 6-Hero Select, Camp, Combat, Failure, Results, and Story Dialogue.
+- [ ] Sandbox purchase + Restore Purchases (`remove_ads`, `growth_fund`, `starter_pack`) grants atomically and survives offline relaunch.
+- [ ] Ad-Free VIP instantly claims Daily +15 Gems, Free Revive (0 snacks), and 2× Victory Coins (3/day cap); non-VIP completes opt-in rewarded video without forced ads.
+- [ ] 7-Day Welcome Carnival & 12h Offline Royal Patrol award cleanly across UTC day rollover.

@@ -72,7 +72,7 @@ func _refresh() -> void:
 	# A running ability is disabled for reactivation, but its emblem stays legible.
 	button.add_theme_color_override("icon_disabled_color", Color.WHITE if state == &"guard" else Color(0.65, 0.7, 0.7, 0.8))
 	match state:
-		&"ready": status_label.text = tr("UI_GUARD_READY_PC" if OS.has_feature("pc") else "UI_GUARD_READY")
+		&"ready": status_label.text = tr("UI_GUARD_READY_PC" if UiKit.uses_keyboard_hints() else "UI_GUARD_READY")
 		&"approach": status_label.text = tr("UI_GUARD_APPROACH")
 		&"guard": status_label.text = tr("UI_GUARD_INSIDE" if _protected else "UI_GUARD_OUTSIDE") % (ceilf(_duration * 10.0) / 10.0)
 		&"dazed": status_label.text = tr("UI_GUARD_DAZED")
@@ -86,6 +86,12 @@ func _on_ended(_id: StringName) -> void:
 func _on_downed() -> void:
 	_downed = true
 	_refresh()
+
+func resume_after_revive() -> void:
+	_ended = false
+	_downed = false
+	_on_state(&"unavailable", 0.0, 0.0)
+	EventBus.companion_guard_status_requested.emit()
 
 func _on_vigor(current: int, _maximum: int) -> void:
 	if current > 0 and _downed:

@@ -1,25 +1,26 @@
-extends Control
+class_name TrickChoiceMenu
+extends "res://ui/common/choice_card_menu.gd"
 ## 升級選把戲(C9,DEV_PLAN 4.4、4.9)。B 線把它放在第 20 層 CanvasLayer。
 ##
 ## 聽 EventBus.trick_offered(options: Array[TrickData]),顯示三張卡片(圖示、名稱、一行說明)。
 ## 玩家點一張 → 發 EventBus.trick_chosen(id) 並隱藏。遊戲暫停中也能操作(PROCESS_MODE_ALWAYS)。
 ## 卡片出現後短暫不接受點擊,避免玩家原本按著畫面的手指一放開就誤選。
-## CP5:卡片一張接一張翻進來、閃一下光;右上角標示「NEW」(還沒學過)或「Lv2」(選了會變第幾層,
-## 由 GameState.active_tricks 數)。選中的卡片彈一下,其他卡片淡出。
+## 按鈕從入場起固定不動。圖章旁列出本次升級及合招，數值取自正式技能。
 ## v2.4(CV1):TrickData.is_evolution 的卡片是金色的「進化!」樣式:金色卡片、金色緞帶標記、
 ## 大圖示下面顯示合成它的兩個把戲小圖示(甲 + 乙),卡片會閃金光。
 
+const FIELD_NOTES := preload("res://ui/trick_choice/trick_field_notes.gd")
+const ABILITY_TUNING: AbilityTuning = preload("res://data/player/ability_tuning.tres")
 const INPUT_DELAY: float = 0.35
 const CARD_SIZE: Vector2 = Vector2(168, 54)
 const CARD_GAP: float = 6.0
-const ICON_SCALE: int = 2
 
-var cards: Array[Button] = []
+var progression: RunProgression
 var _ids: Array[StringName] = []
 var _title: PanelContainer
 var _title_label: Label
+var _emblem: TextureRect
 var _box: Control
-var _accept_at: float = 0.0
 
 
 func _ready() -> void:
@@ -36,6 +37,7 @@ func _ready() -> void:
 	_title_label = UiKit.label(tr("UI_LEVEL_UP"), &"LabelLight")
 	_title.add_child(_title_label)
 	_box.add_child(_title)
+	_emblem = _field_heading(_title, _title_label, &"tactics")
 	visible = false
 	EventBus.trick_offered.connect(show_options)
 	get_viewport().size_changed.connect(_layout)
@@ -58,25 +60,15 @@ func show_options(options: Array) -> void:
 		cards.append(card)
 		_ids.append(trick.id)
 	visible = true
-	_accept_at = Time.get_ticks_msec() / 1000.0 + INPUT_DELAY
+	_open_card_input(INPUT_DELAY)
 	_layout()
-	_title.pivot_offset = _title.size * 0.5
-	_title.scale = Vector2(0.3, 0.3)
-	var tt := _title.create_tween()
-	tt.tween_property(_title, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	# The target and its writing never fold or travel under a waiting finger.
 	for i in cards.size():
-		var card := cards[i]
-		card.pivot_offset = CARD_SIZE * 0.5
-		card.scale = Vector2(0.0, 1.0)
-		card.modulate = Color(2.0, 2.0, 2.0, 0.0)
-		var t := card.create_tween()
-		t.tween_interval(0.07 * i)
-		t.tween_property(card, "modulate:a", 1.0, 0.05)
-		t.parallel().tween_property(card, "scale", Vector2(1.06, 1.0), 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		t.tween_property(card, "scale", Vector2.ONE, 0.06)
-		t.parallel().tween_property(card, "modulate", Color.WHITE, 0.25)
-		if i == 0:
-			t.tween_callback(UiKit.play_sfx.bind(&"whoosh"))
+		var icon := cards[i].get_node(^"CardIcon") as TextureRect
+		icon.modulate = Color("b7aa8c")
+		icon.create_tween().tween_property(icon, "modulate", Color.WHITE, 0.18).set_delay(i * 0.04)
+	if not cards.is_empty():
+		UiKit.play_sfx(&"whoosh")
 
 
 ## 選擇第 index 張卡片(點卡片時呼叫;測試也用這個)。
@@ -94,9 +86,14 @@ static func learned_count(id: StringName) -> int:
 
 
 ## 卡片右上角的標記文字(依把戲資料):進化把戲是「進化!」,其他同 badge_text。
-static func badge_text_for(trick: TrickData) -> String:
+static func badge_text_for(trick: TrickData, bonus: int = 0) -> String:
 	if trick != null and trick.is_evolution:
 		return tr_static("UI_TRICK_EVOLVE")
+	if trick != null and bonus > 0:
+		var current := learned_count(trick.id)
+		return tr_static("UI_TRICK_LEVEL") % (current + trick.levels_granted(current, bonus))
+	if trick != null and learned_count(trick.id) == 0 and not AttackTechniques.pair_hints(trick.id, GameState.active_tricks).is_empty():
+		return tr_static("UI_TECH_PAIR")
 	return badge_text(trick.id if trick != null else &"")
 
 
@@ -121,18 +118,19 @@ func _make_card(trick: TrickData) -> Button:
 	var evolution := trick.is_evolution
 	var card := Button.new()
 	card.theme_type_variation = &"CardEvolve" if evolution else &"CardButton"
-	card.focus_mode = Control.FOCUS_NONE
 	card.custom_minimum_size = CARD_SIZE
 	card.size = CARD_SIZE
+	_paper_card(card, Color("f1e1b6") if evolution else Color("e9dec4"), Color("9f7537") if evolution else Color("827157"))
 	card.name = "Card_%s" % trick.id
 	card.pressed.connect(_on_card_pressed.bind(cards.size()))
-	var icon_tex := trick.icon
-	if icon_tex == null:
-		var path := "res://assets/icons/tricks/%s.png" % trick.id
-		if ResourceLoader.exists(path):
-			icon_tex = load(path) as Texture2D
-	var icon := UiKit.texture_rect(icon_tex, ICON_SCALE)
+	var icon_tex := trick.display_icon() if trick.icon != null else EvolutionInfo.icon_of(trick.id)
+	var icon := UiKit.texture_rect(null)
+	icon.name = "CardIcon"
+	icon.texture = icon_tex
 	# 進化卡片的大圖示往上移,下面放「甲 + 乙」兩個原把戲的小圖示
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.custom_minimum_size = Vector2(32, 32)
 	icon.position = Vector2(6, 3.0 if evolution else floorf((CARD_SIZE.y - 32) * 0.5))
 	icon.size = Vector2(32, 32)
 	card.add_child(icon)
@@ -148,15 +146,45 @@ func _make_card(trick: TrickData) -> Button:
 	name_label.position = Vector2(text_x, 4)
 	name_label.size = Vector2(text_w, 14)
 	card.add_child(name_label)
-	var desc := UiKit.wrapped_label(tr(trick.description), text_w, &"LabelSoft")
+	var bonus := progression.bonus_trick_levels if progression != null else 0
+	var current := learned_count(trick.id)
+	var target := current + trick.levels_granted(current, bonus)
+	var description := FIELD_NOTES.description(trick, current, target)
+	if trick.id == &"shake":
+		var interval := ABILITY_TUNING.shake_interval(target)
+		var frequency := tr("UI_SHAKE_FIRST") % interval if current == 0 else tr("UI_SHAKE_RANK") % [ABILITY_TUNING.shake_interval(current), interval]
+		var damage := String.num(ABILITY_TUNING.shake_damage(target), 2).trim_suffix(".00").trim_suffix(".0")
+		description = frequency + "\n" + tr("UI_SHAKE_DAMAGE") % damage
+	var desc := UiKit.wrapped_label(description, text_w, &"LabelSoft")
 	desc.name = "Description"
 	desc.add_theme_font_size_override(&"font_size", 9)
 	desc.add_theme_constant_override(&"line_spacing", 0)
 	desc.position = Vector2(text_x, 21)
 	desc.size = Vector2(text_w, 30)
 	card.add_child(desc)
+	var recipe := FIELD_NOTES.recipe(trick, target, progression.get_deck() if progression != null else null)
+	if not recipe.is_empty():
+		var note := UiKit.wrapped_label(recipe, text_w, &"LabelSoft")
+		note.name = "Recipe"
+		note.add_theme_font_size_override(&"font_size", 8)
+		note.add_theme_color_override(&"font_color", Color("30574b"))
+		card.add_child(note)
+	var rank_text := ""
 	if evolution:
 		_add_evolution_parts(card, trick, text_x, desc)
+	elif trick.max_level > 0:
+		rank_text = tr("UI_FIELD_RANK") % [current, target, trick.max_level]
+		var rank := UiKit.label("%d→%d/%d" % [current, target, trick.max_level])
+		rank.name = "Rank"
+		rank.add_theme_font_size_override(&"font_size", 8)
+		rank.add_theme_color_override(&"font_color", Color("514531"))
+		card.add_child(rank)
+	var words := PackedStringArray([description])
+	for detail in [rank_text, recipe]:
+		if not String(detail).is_empty():
+			words.append(detail)
+	card.accessibility_name = name_label.text
+	card.accessibility_description = "．".join(words)
 	var badge := PanelContainer.new()
 	badge.name = "Badge"
 	if evolution:
@@ -174,7 +202,7 @@ func _make_card(trick: TrickData) -> Button:
 	tag.content_margin_top = 1
 	tag.content_margin_bottom = 1
 	badge.add_theme_stylebox_override(&"panel", tag)
-	var badge_label := UiKit.label(badge_text_for(trick), &"LabelLight")
+	var badge_label := UiKit.label(badge_text_for(trick, bonus), &"LabelLight")
 	badge_label.add_theme_font_size_override(&"font_size", 8)
 	badge_label.name = "Text"
 	badge.add_child(badge_label)
@@ -184,15 +212,10 @@ func _make_card(trick: TrickData) -> Button:
 	# Once attached, the inherited font resolves; shrink the pre-tree fallback size.
 	_fit_badge.call_deferred(badge)
 	if evolution:
-		# 標記一直輕輕跳動,卡片閃金光
-		badge.pivot_offset = badge.size * 0.5
-		var bt := badge.create_tween().set_loops()
-		bt.tween_property(badge, "scale", Vector2(1.12, 1.12), 0.35).set_trans(Tween.TRANS_SINE)
-		bt.tween_property(badge, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_SINE)
-		var gt := card.create_tween().set_loops()
-		gt.tween_interval(0.9)
-		gt.tween_property(card, "self_modulate", Color(1.35, 1.25, 0.9), 0.15)
-		gt.tween_property(card, "self_modulate", Color.WHITE, 0.3)
+		# One warm emboss on arrival; ink and title stay readable while choosing.
+		var reveal := badge.create_tween()
+		badge.modulate = Color("dab77a")
+		reveal.tween_property(badge, "modulate", Color.WHITE, 0.34)
 	return card
 
 func _fit_badge(badge: PanelContainer) -> void:
@@ -200,7 +223,19 @@ func _fit_badge(badge: PanelContainer) -> void:
 		return
 	badge.reset_size()
 	badge.position = Vector2(CARD_SIZE.x - badge.size.x - 3, 3)
-	badge.pivot_offset = badge.size * 0.5
+	var label := badge.get_parent().get_node(^"Name") as Label
+	var available := maxf(12.0, badge.position.x - label.position.x - 3.0)
+	var font := label.get_theme_font(&"font")
+	var points := 11
+	while points > 8 and font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x > available:
+		points -= 1
+	label.add_theme_font_size_override(&"font_size", points)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.size.x = available
+	label.size.y = label.get_minimum_size().y
+	var desc := badge.get_parent().get_node(^"Description") as Label
+	desc.position.y = maxf(21.0, label.position.y + label.size.y + 2.0)
+	_layout()
 
 
 ## 進化卡片:大圖示下面顯示「甲 + 乙」兩個原把戲的小圖示。
@@ -215,7 +250,12 @@ func _add_evolution_parts(card: Button, trick: TrickData, text_x: float, desc: L
 	for i in parents.size():
 		if i > 0:
 			row.add_child(UiKit.label("+", &"LabelSoft"))
-		row.add_child(UiKit.texture_rect(EvolutionInfo.icon_of(parents[i])))
+		var parent_art := UiKit.texture_rect(null)
+		parent_art.texture = EvolutionInfo.icon_of(parents[i])
+		parent_art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		parent_art.custom_minimum_size = Vector2(14, 14)
+		parent_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		row.add_child(parent_art)
 	card.add_child(row)
 	row.size = row.get_combined_minimum_size()
 	row.position = Vector2(floorf(maxf(2.0, (text_x - row.size.x) * 0.5)), 36)
@@ -227,11 +267,32 @@ func _layout() -> void:
 		return
 	var safe := SafeArea.get_safe_rect()
 	_title.size = _title.get_minimum_size()
-	var total_h := _title.size.y + 8.0 + cards.size() * CARD_SIZE.y + maxf(0, cards.size() - 1) * CARD_GAP
+	var total_h := _title.size.y + 8.0 + maxf(0, cards.size() - 1) * CARD_GAP
+	for card in cards:
+		var desc := card.get_node("Description") as Label
+		var body_height := desc.get_minimum_size().y
+		desc.size.y = body_height
+		var bottom := desc.position.y + body_height
+		var note := card.get_node_or_null(^"Recipe") as Label
+		if note != null:
+			note.position = Vector2(desc.position.x, bottom + 1)
+			note.size = note.get_combined_minimum_size()
+			bottom = note.position.y + note.size.y
+		var height := maxf(CARD_SIZE.y, bottom + 4.0)
+		card.size = Vector2(CARD_SIZE.x, height)
+		var icon := card.get_node(^"CardIcon") as TextureRect
+		var rank := card.get_node_or_null(^"Rank") as Label
+		if rank != null:
+			rank.size = Vector2(39, rank.get_combined_minimum_size().y)
+			var art_top := floorf((height - 32 - rank.size.y) * 0.5)
+			icon.position.y = art_top
+			rank.position = Vector2(2, art_top + 32)
+		elif not card.has_node("Parents"):
+			icon.position.y = floorf((height - 32.0) * 0.5)
+		total_h += height
 	var top := floorf(safe.position.y + (safe.size.y - total_h) * 0.45)
-	_title.position = Vector2(floorf(safe.get_center().x - _title.size.x * 0.5), top)
+	_position_heading(_title, _emblem, safe.get_center().x, top)
 	var y := top + _title.size.y + 8.0
 	for card in cards:
-		card.size = CARD_SIZE
 		card.position = Vector2(floorf(safe.get_center().x - CARD_SIZE.x * 0.5), y)
-		y += CARD_SIZE.y + CARD_GAP
+		y += card.size.y + CARD_GAP

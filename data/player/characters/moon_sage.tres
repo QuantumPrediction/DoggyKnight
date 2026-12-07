@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=2 format=3]
+[ext_resource type="Script" path="res://core/data/character_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"moon_sage"
+archetype = &"mage"
+name_key = "UI_CHAR_MOON_SAGE"
+description_key = "UI_CLASS_MAGE_DESC"
+tactic_key = "UI_CLASS_MAGE_TACTIC"
+ultimate_key = "UI_CLASS_MAGE_ULT"
+access = &"earned"
+coins = 300
+shards = 30
+accent = Color(0.65, 0.72, 0.96, 1)

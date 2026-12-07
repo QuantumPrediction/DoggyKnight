@@ -11,12 +11,12 @@ static func make(hero: String, preset: String) -> Dictionary:
 	if preset in ["common1", "common5"]:
 		items = {"knight": ["training_sword", "quilted_vest"],
 			"mage": ["apprentice_staff", "apprentice_robe"],
-			"archer": ["ash_bow", "ranger_jacket"]}[hero]
+			"archer": ["ash_bow", "ranger_jacket"]}[String(Characters.archetype(hero))]
 		level = 1 if preset == "common1" else 5
 	else:
 		items = {"knight": ["sunblade", "oathplate", "pack_bell", "hearth_heart"],
 			"mage": ["moonstaff", "starrobe", "star_hourglass", "avalon_grail"],
-			"archer": ["stormbow", "mistcloak", "leaf_compass", "pack_bell"]}[hero]
+			"archer": ["stormbow", "mistcloak", "leaf_compass", "pack_bell"]}[String(Characters.archetype(hero))]
 		level = int(preset.trim_prefix("epic"))
 	profile.loadouts[hero] = {}
 	for i in items.size():

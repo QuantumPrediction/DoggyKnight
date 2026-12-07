@@ -1,0 +1,125 @@
+{
+  "baseline": {
+    "pr": 42,
+    "head": "507518dbe882a26c7ca6af5123e5b2d363226c81",
+    "tree": "d63b1b00c2b04189a162508ca5c7b4c58afdc8c8"
+  },
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "passes": {
+    "full": 1067,
+    "endless": 8,
+    "result_ui": 22,
+    "ui_translation_contract": 5,
+    "web": 13
+  },
+  "rejected_test_runs": [
+    {
+      "run": "regression1",
+      "totals": "1067 tests, 2 failed, 0 broken files",
+      "failures": [
+        "test_ui_keys_use_the_ui_prefix_or_shared_keys",
+        "test_endless_folio_compares_completed_waves_to_the_start_of_this_run"
+      ]
+    },
+    {
+      "run": "regression-final",
+      "totals": "1067 tests, 2 failed, 0 broken files",
+      "failures": [
+        "test_every_tr_key_used_by_the_ui_exists",
+        "test_endless_folio_leaves_revive_and_both_exit_actions_in_the_safe_area"
+      ]
+    }
+  ],
+  "full_exit_diagnostics": {
+    "CanvasItem_RIDs": 3,
+    "ObjectDB_instances": 27,
+    "resources": 21,
+    "GodotBody2D_RIDs": 1,
+    "DummyTexture_RIDs": 1
+  },
+  "export": {
+    "total_bytes": 107565929,
+    "files": {
+      "index.wasm": {
+        "bytes": 39514754,
+        "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+        "compressed": 10115449,
+        "parts": 7
+      },
+      "index.pck": {
+        "bytes": 68724372,
+        "sha256": "613ec7220c46d21a6c8647e9dc2e221ef153fb82e4dfd2053b8db2dd55b422b0",
+        "compressed": 64547023,
+        "parts": 11
+      }
+    },
+    "official_single_thread_web_release_template_zip_sha256": "d3ee2f08cef0cf3cf6678a6355a92a8db48ccdd35cbd2e8bfd5f0e8a0b4032a0",
+    "packed_content": {
+      "chapters": 6,
+      "levels": 36,
+      "music_layers": 24,
+      "illustrated_textures_checked": 29
+    }
+  },
+  "evidence": {
+    "control_candidate_pairs": 18,
+    "isolated_wave_counters": true,
+    "endless_safe_cases": 16,
+    "story_identical": 2,
+    "recapture_identical_full_frames": 16,
+    "recapture_identical_panels": 18,
+    "target_players": 0,
+    "physical_phones": 0
+  },
+  "local_only_compressed_diagnostics": {
+    "rejected-second/candidate.json.gz": {
+      "sha256": "39eb7ac749b9e6bf39ac4f908057bfb1f2d310589ccc06de03da7c1c136a8fb6",
+      "bytes": 3559
+    },
+    "native/candidate.json.gz": {
+      "sha256": "82fe4e77f8f972350f3448107b31915652239f9883c8d40cde7f6b6854e43252",
+      "bytes": 3566
+    },
+    "native/control.json.gz": {
+      "sha256": "47e06e2c11d1f1393e89079a6afe454dce622c4d2628f72d5a46402ba701dd64",
+      "bytes": 2288
+    },
+    "rejected-first/candidate.json.gz": {
+      "sha256": "da9b17036f8a7d4ddd9c954ab49965089545c0a9f780b095f66e816e144cd5c0",
+      "bytes": 3559
+    },
+    "rejected-first/control-headless-errors.log.gz": {
+      "sha256": "8111fff075a939b968813fdd957c7f49dd98e62858917ef9f6d2786b3b2539f2",
+      "bytes": 660
+    },
+    "rejected-first/candidate-headless-errors.log.gz": {
+      "sha256": "f8df8d65a2c4319645d15d0e0c7f6e6a129086f8b6fede97f8b63508e1de7e76",
+      "bytes": 1326
+    }
+  },
+  "game_source": {
+    "implementation": "e2c8b5c418d9986e69e23d854f30f73ea00ae8fa",
+    "tree": "969da9a6e7cee77686c9946c14305044e6b4982e",
+    "draft_pr": "https://github.com/QuantumPrediction/DoggyKnight/pull/43"
+  },
+  "public_playtest": {
+    "version": 17,
+    "source_sha": "feff3fb4cd68c5fe52f7cc51ffd3c682ec5ae602",
+    "status": "succeeded",
+    "homepage": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/",
+    "gallery": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/trials/",
+    "gallery_images_decoded_at": [
+      360,
+      640
+    ],
+    "decoded_files": [
+      "below.webp",
+      "tie.webp",
+      "first.webp",
+      "record.webp",
+      "before-record.webp"
+    ],
+    "public_file_check": "檔案檢查通過。引擎已編譯，六章遊戲資料完整。",
+    "public_chromium_gameplay": "WebGL 2 unavailable. All result scenes exercised and captured in native Linux."
+  }
+}

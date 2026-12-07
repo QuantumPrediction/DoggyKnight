@@ -108,30 +108,11 @@ static func _box(fill: Color, border: Color, shift: int = 0) -> StyleBoxFlat:
 
 ## 一隻指著下方的手(手指尖在 tip)。pressed:按下時手指稍微壓扁。scale:整數倍放大。
 static func draw_hand(ci: CanvasItem, tip: Vector2, pressed: bool, alpha: float = 1.0, scale: float = 2.0) -> void:
-	var white := Color(WHITE, alpha)
-	var edge := Color(INK, alpha)
-	ci.draw_set_transform(tip.round(), 0.0, Vector2(scale, scale))
-	var finger_h := 4.0 if pressed else 6.0
-	# 食指
-	ci.draw_rect(Rect2(Vector2(-2, -finger_h - 1), Vector2(4, finger_h + 2)), edge)
-	ci.draw_rect(Rect2(Vector2(-1, -finger_h), Vector2(2, finger_h)), white)
-	# 手掌與其他手指(握起來)
-	var palm := Rect2(Vector2(-3, -finger_h - 7), Vector2(8, 7))
-	ci.draw_rect(palm.grow(1), edge)
-	ci.draw_rect(palm, white)
-	for i in 2:
-		ci.draw_rect(Rect2(palm.position + Vector2(3 + i * 2, 6), Vector2(1, 1)), edge)
-	ci.draw_set_transform_matrix(Transform2D.IDENTITY)
+	var extent := Vector2(12.0, 14.0) * scale
+	var at := tip - Vector2(extent.x * 0.54, extent.y * (0.81 if pressed else 0.92))
+	CampWorkshopArt.fit(ci, CampWorkshopArt.prop(4), Rect2(at, extent), Color(1, 1, 1, alpha))
 	if pressed:
-		ci.draw_arc(tip.round() + Vector2(0, 1), 3.0 * scale, 0.0, TAU, 16, Color(WHITE, alpha * 0.8), 1.0)
-
-
-## 向下的箭頭(提示滑動方向)。
-static func draw_down_chevron(ci: CanvasItem, center: Vector2, half_width: float, color: Color) -> void:
-	var c := center.round()
-	for i in int(half_width):
-		ci.draw_rect(Rect2(c + Vector2(-half_width + i, i - half_width * 0.5), Vector2(2, 2)), color)
-		ci.draw_rect(Rect2(c + Vector2(half_width - i - 2, i - half_width * 0.5), Vector2(2, 2)), color)
+		ci.draw_arc(tip, 2.5 * scale, 0.1, PI - 0.1, 16, Color(1, 0.9, 0.7, alpha * 0.65), 0.75, true)
 
 
 ## 五角星。
@@ -148,20 +129,6 @@ static func draw_heart(ci: CanvasItem, center: Vector2, scale: float = 1.0, alph
 	ci.draw_texture_rect(StoryArt.ui_icon("icon_heart"), Rect2(center - extent * 0.5, extent), false, tint)
 
 
-## 暫停圖示(兩條直線)。
-static func draw_pause_icon(ci: CanvasItem, center: Vector2, color: Color) -> void:
-	var c := center.round()
-	ci.draw_rect(Rect2(c + Vector2(-8, -10), Vector2(6, 20)), color)
-	ci.draw_rect(Rect2(c + Vector2(2, -10), Vector2(6, 20)), color)
-
-
-## 「停!」的手掌(張開的手)。
+## An open paw is a distinct silhouette even without the stop colour.
 static func draw_stop_palm(ci: CanvasItem, center: Vector2, color: Color) -> void:
-	var c := center.round()
-	ci.draw_circle(c, 11.0, Color(INK, color.a))
-	ci.draw_circle(c, 10.0, color)
-	var white := Color(WHITE, color.a)
-	ci.draw_rect(Rect2(c + Vector2(-4, -2), Vector2(8, 7)), white)
-	for i in 4:
-		ci.draw_rect(Rect2(c + Vector2(-4 + i * 2, -7 + absi(i - 1) % 2), Vector2(1, 6)), white)
-	ci.draw_rect(Rect2(c + Vector2(4, 0), Vector2(2, 3)), white)
+	CampWorkshopArt.fit(ci, CampWorkshopArt.prop(5), Rect2(center - Vector2(12, 12), Vector2(24, 24)), Color(1, 1, 1, color.a))

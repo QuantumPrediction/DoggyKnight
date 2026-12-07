@@ -14,6 +14,7 @@ const CONTRACT: Dictionary = {
 	"guard_lesson_completed": [],
 	"guard_lesson_dismissed": [],
 	"equipment_requested": [],
+	"shop_requested": [],
 	"companion_blocked": [["at", TYPE_VECTOR2]],
 	"companion_guard_requested": [],
 	"companion_guard_status_requested": [],

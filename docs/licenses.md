@@ -137,3 +137,45 @@ D 線 M3(2026-11-16):營地新增的金毛像素圖(`game/camp/art/`,由 `game/c
 ## 0.8.0 護陣學習圖示（2026-11-20）
 
 `assets/illustrated/combat/guard_lesson_atlas.png` 由內建 GPT Image 為本專案生成：閃避犬掌、護陣盾牌、反擊短劍。原始 RGBA 圖未修改，以 Godot AtlasTexture 裁框顯示於正式提示 UI。提示詞、三個範圍、尺寸與 SHA-256 記錄於同目錄 `GUARD_LESSON_MANIFEST.json`。無第三方遊戲角色或素材。中文字型加入新提示字元，沿用 Noto OFL。
+
+### 三職業戰鬥動作與工坊物件
+
+騎士、法師、弓手動作、眨眼／歡呼／休息、友方劍光／法術／命中和武器／寶物共六張透明原圖，使用 OpenAI GPT Image 為本專案製作。角色沿用專案原有金毛繪本設定。遊戲使用帶透明邊距與共同腳底位置的圖集。原稿、實際提示、來源指紋與遊戲用檔各自列於[素材紀錄](validation/hero-motion/art.json)。
+
+### 戰場寶箱
+
+普通、精英與頭目寶箱的十二幅箱體及開蓋插畫由 GPT Image 為本作繪製。遊戲圖集的母稿、提示與 SHA-256 均隨專案保存。[原稿與製作紀錄](validation/field-chests/art.json)
+
+### 普通稻草人兵的揮擊
+
+GPT Image 以專案原有草場稻草人圖稿為角色參考，為同一角色繪製側面、正面和背面三組各四姿勢。圖集使用既有預警及原角色時鐘。[原稿與提示](validation/scarecrow-swing-art/art.json)
+
+### 稻草人弓兵的拉弓與放手
+
+GPT Image 以專案原有的藍兜帽弓兵為參考，繪製追蹤、鎖定、放手及收弓。側面取自第一稿，正、背面取自重畫的第二稿。[原稿、提示及遊戲圖集指紋](validation/archer-draw-motion/art.json)
+
+### 三職業的正面與背面收步
+
+GPT Image 參照本作三套角色原畫，為各職業繪製正面與背面落腳、站穩的十二幅姿勢。[原稿、提示及遊戲圖集指紋](validation/natural-motion/art/paintings.json)
+
+### 湖畔圓桌終幕
+
+`assets/story/round_table_homecoming.webp` 是本作以 GPT Image 製作的終幕插畫。構圖參考本作既有的第六章夕陽繪本和標題美術。第六章使用 640×480 的遊戲版本，原稿與交付圖的指紋見 [六章驗證](validation/six-episode-campaign/README.md)。
+
+## 職業出招、工坊與戰技（2026-11-27）
+
+本作以 GPT Image 繪製三職業選角插圖、裝備櫥窗與貨幣徽章、戰鬥穿戴配件，以及連雷符、彗星印與迴風刃。遊戲使用原稿裁切後的透明圖集。職業插畫參考本作既有角色造型。原圖尺寸和 SHA-256 見[選角](../assets/illustrated/class_codex/art.json)、[工坊](../assets/illustrated/equipment/ATELIER_DISPLAY_ART.json)、[穿戴](../assets/illustrated/equipment/WORN_GEAR_ART.json)和[戰技](../assets/illustrated/techniques/art.json)。本次增補的繁中字形沿用上列 Noto CJK 授權。
+
+### 六章室樂配樂
+
+六章的新樂譜與編曲為《黃金騎士》原創。編曲使用 Versilian Studios Chamber Orchestra 2 Community Edition 的單音演奏錄音，由 Sam Gossner 與 Simon Dalzell 錄製，Elan Hickler／Soundemote 剪輯。原始 WAV 的授權為 CC0 1.0 Universal。[錄音庫官方說明](https://versilian-studios.com/vsco-community/) · [固定版本的授權原文](https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE)
+
+開發時可在專案根目錄執行 `python3 tools/audio/fetch_performance_samples.py ../score-samples`，重建 16 種音色共 73 個 WAV 的工作檔。清單包含原始檔路徑、SFZ 音高對照、位元組數與逐檔 SHA-256。玩家聽到的混音已隨遊戲提供。[取樣清單](../tools/audio/performance_samples.json) · [原始音高對照](https://github.com/sgossner/VSCO-2-CE/tree/6dd651d55dde97fd4028699be9d4481f26917891)
+
+## 營地活動道具（2026-12-03）
+
+六件營地道具為本作以 GPT Image 製作的原創插畫：銀魚、金魚、舊靴、銅碗、喚醒鈴與蠟封卷軸。保留未修改的透明原稿，於 Godot 內按圖集區域顯示。[原稿指紋與生成說明](../assets/illustrated/camp/pastime_props_art.json)。
+
+## 王室補給商店（2026-12-04）
+
+`assets/illustrated/shop/royal_outfitter.webp` 是本作以 GPT Image 製作的原創森林商店背景。交付版僅轉為 WebP，不裁切、不調色、不加入文字。[提示詞、原稿與交付圖指紋](validation/mobile-phase2/art.md)。

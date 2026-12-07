@@ -6,16 +6,19 @@ extends Node2D
 ## - 整個圖案一直在「呼吸」(脈動),越接近命中脈動越快;
 ## - 圓圈:外框是轉動的虛線,還有一圈圈往中心收的波紋;扇形:波紋由攻擊者往外推;
 ##   直線:箭頭沿著衝鋒方向流動;
-## - 最後一段(FLASH_FROM 之後)整個變亮、外框閃白,告訴玩家「現在要閃」。
+## - 接近命中時邊緣漸亮、暖色加深,告訴玩家「現在要閃」。
 ## 掛在攻擊者身上(z_index -1:畫在角色腳下)。預警永遠是畫面上最顯眼的危險訊號,
 ## 其他特效放在地面層之下或很快消失,不會蓋住它。
+
+const Art = preload("res://ui/illustrated/fieldcraft_art.gd")
+const INK := Color("422623cc")
 
 enum Shape { CIRCLE, SECTOR, LINE }
 
 const DANGER := Color(1.0, 0.2, 0.16)
 const DUST := Color(0.93, 0.85, 0.7)
 const MAGIC := Color(0.72, 0.42, 1.0)
-const FLASH_FROM := 0.82                  ## progress 超過這個值就開始變亮、閃爍
+const FLASH_FROM := 0.82                  ## progress 超過這個值即為即將命中狀態
 const HOT := Color(1.0, 0.85, 0.55)       ## 快命中時混進去的亮色
 
 var shape: Shape = Shape.CIRCLE
@@ -72,6 +75,7 @@ static func make_line(dir: Vector2, line_length: float, w: float) -> AttackTeleg
 
 
 func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	z_index = -1
 	add_to_group(&"combat_fx")
 	if damage_warning:
@@ -148,14 +152,15 @@ func is_visible_damage_warning() -> bool:
 
 
 func _draw() -> void:
-	var p := pulse()
-	var hot := is_hot()
-	var blink := hot and int(_time * 2.0) % 2 == 0
-	var base := color.lerp(HOT, 0.35) if hot else color
-	var area := Color(base, 0.12 + 0.08 * p + (0.08 if hot else 0.0))
-	var fill := Color(base, lerpf(0.28, 0.5, progress) + (0.12 if blink else 0.0))
-	var edge := Color(1, 1, 1, 0.9) if blink else Color(base.lightened(0.35), 0.6 + 0.3 * p)
-	var ripple := Color(base.lightened(0.5), 0.25 + 0.35 * progress)
+	if shape == Shape.CIRCLE and not damage_warning:
+		_draw_arrival()
+		return
+	var heat := smoothstep(0.62, 1.0, progress)
+	var base := color.lerp(Color("ff9653"), heat * 0.43)
+	var area := Color(base, 0.14 + heat * 0.07)
+	var fill := Color(base, 0.23 + progress * 0.17)
+	var edge := Color(base.lerp(Color("ffdb91"), 0.35 + heat * 0.50), 0.96)
+	var ripple := Color(edge, 0.39 + 0.18 * progress)
 	match shape:
 		Shape.CIRCLE:
 			_draw_circle(area, fill, edge, ripple)
@@ -165,8 +170,21 @@ func _draw() -> void:
 			_draw_line(area, fill, edge, ripple)
 
 
+func _draw_arrival() -> void:
+	var r := maxf(1.0, radius)
+	var outer := Color("9ac9bc")
+	draw_circle(Vector2.ZERO, r, Color(outer, 0.12), true, -1, true)
+	draw_arc(Vector2.ZERO, r, 0, TAU, 52, Color("304942"), 1.8, true)
+	draw_arc(Vector2.ZERO, r, 0, TAU, 52, outer, 0.8, true)
+	for i in 4:
+		var a := float(i) * PI * 0.5 + PI * 0.25
+		var point := Vector2.from_angle(a) * (r - 2)
+		draw_circle(point, 1.1, Color("ffdf9f"), true, -1, true)
+	draw_arc(Vector2.ZERO, maxf(1, r * (0.25 + 0.67 * progress)), 0, TAU, 40, Color(outer, 0.7), 0.8, true)
+
 func _draw_circle(area: Color, fill: Color, edge: Color, ripple: Color) -> void:
 	draw_circle(Vector2.ZERO, radius, area)
+	draw_arc(Vector2.ZERO, radius, 0.0, TAU, maxi(24, int(radius * 1.2)), INK, 2.3, true)
 	if progress > 0.0:
 		draw_circle(Vector2.ZERO, radius * progress, fill)
 	# 往中心收的波紋(像在聚力)。
@@ -175,6 +193,8 @@ func _draw_circle(area: Color, fill: Color, edge: Color, ripple: Color) -> void:
 		draw_arc(Vector2.ZERO, radius * wave, 0.0, TAU, maxi(12, int(radius)), Color(ripple, ripple.a * wave), 1.0)
 	# 外框:實線 + 外面一圈轉動的虛線。
 	draw_arc(Vector2.ZERO, radius, 0.0, TAU, maxi(16, int(radius * 1.2)), edge, 1.0)
+	var stamp := minf(radius * 0.76, 14)
+	draw_texture_rect(Art.threat(0), Rect2(-Vector2.ONE * stamp * 0.5, Vector2.ONE * stamp), false)
 	var dashes := clampi(int(radius / 3.0), 6, 18)
 	var spin := _time * 0.35
 	for i in dashes:
@@ -195,26 +215,38 @@ func _draw_sector(area: Color, fill: Color, edge: Color, ripple: Color) -> void:
 			draw_arc(Vector2.ZERO, r, base - half_angle, base + half_angle, 8, Color(ripple, ripple.a * (1.0 - wave)), 1.0)
 	var outline := _sector_points(radius)
 	outline.append(outline[0])
-	draw_polyline(outline, edge, 1.0)
+	draw_polyline(outline, INK, 2.3, true)
+	draw_polyline(outline, edge, 0.9, true)
+	var stamp := minf(radius * sin(half_angle) * 0.75, 13.0)
+	draw_set_transform(direction * radius * 0.6, direction.angle())
+	draw_texture_rect(Art.threat(1), Rect2(-Vector2.ONE * stamp * 0.5, Vector2.ONE * stamp), false)
+	draw_set_transform(Vector2.ZERO)
 
 
 func _draw_line(area: Color, fill: Color, edge: Color, ripple: Color) -> void:
 	draw_set_transform(Vector2.ZERO, direction.angle())
 	var half_w := width * 0.5
-	draw_rect(Rect2(0, -half_w, length, width), area)
+	if length <= 0.0 or width <= 0.0:
+		draw_set_transform(Vector2.ZERO)
+		return
+	var corners := PackedVector2Array([Vector2(0,-half_w), Vector2(length,-half_w), Vector2(length,half_w), Vector2(0,half_w)])
+	draw_polygon(corners, PackedColorArray([area, Color(area, area.a * 0.25), Color(area, area.a * 0.25), area]))
 	if progress > 0.0:
 		draw_rect(Rect2(0, -half_w, length * progress, width), fill)
 	# 沿著衝鋒方向流動的箭頭(>)。
 	var spacing := maxf(8.0, width * 0.9)
 	var shift := fmod(_time * spacing * 0.8, spacing)
 	var arm := minf(half_w - 1.0, 4.0)
-	var x := shift
+	var x := arm + shift
 	while x < length - 2.0:
 		var a := Color(ripple, ripple.a * clampf(1.0 - x / maxf(length, 1.0) * 0.5, 0.3, 1.0))
 		draw_line(Vector2(x - arm, -arm), Vector2(x, 0), a, 1.0)
 		draw_line(Vector2(x - arm, arm), Vector2(x, 0), a, 1.0)
 		x += spacing
-	draw_rect(Rect2(0, -half_w, length, width), edge, false, 1.0)
+	draw_rect(Rect2(0, -half_w, length, width), INK, false, 2.1, true)
+	draw_rect(Rect2(0, -half_w, length, width), edge, false, 0.85, true)
+	var stamp := minf(length * 0.45, width * 1.45)
+	draw_texture_rect(Art.threat(2), Rect2(length - stamp - 0.5, -stamp * 0.5, stamp, stamp), false)
 	if show_aim_lock:
 		var ink := Color("fff0c9")
 		var end := minf(length, 20.0)

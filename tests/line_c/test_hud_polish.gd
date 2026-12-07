@@ -80,11 +80,36 @@ func test_celebration_and_cut_in() -> void:
 	assert_false(cut.visible, "約 0.6 秒後消失")
 	EventBus.level_completed.emit(&"1-1")
 	assert_true(hud.call("is_celebrating"), "過關慶祝橫幅")
-	var confetti := 0
-	for c in hud.get_children():
-		if c is CPUParticles2D:
-			confetti += 1
-	assert_true(confetti >= 2, "左右兩邊噴彩紙")
+	var flag := hud.get("celebration") as TextureRect
+	assert_eq(flag.texture.resource_path, "res://assets/illustrated/campaign/victory_standard.webp")
+	assert_true(SafeArea.get_safe_rect().encloses(flag.get_rect()))
+	assert_true(Rect2(Vector2.ZERO, flag.size).encloses((hud.get("celebration_label") as Label).get_rect()))
+	for child in hud.get_children():
+		assert_false(child is CPUParticles2D, "舞台結算不噴彩紙")
+	EventBus.level_started.emit(&"1-2")
+	assert_false(hud.call("is_celebrating"))
+	EventBus.level_completed.emit(&"1-2")
+	assert_true(hud.call("is_celebrating"), "上一關的淡出不能關掉新旗幟")
+
+
+func test_wallet_keeps_ink_and_pulse_inside_its_frame() -> void:
+	var plate: Control = hud.get("_plate")
+	var label: Label = hud.get("snack_label")
+	var icon: Control = hud.get("snack_icon")
+	for safe: Rect2 in [Rect2(0, 0, 180, 320), Rect2(0, 24, 180, 356)]:
+		for total: int in [1, 99, 112, 9999, 1234567]:
+			hud.call("set_snacks", total - 1, false)
+			hud.call("set_snacks", total, true)
+			hud.call("apply_layout", safe, safe)
+			var pulse := hud.get("_snack_tween") as Tween
+			pulse.pause()
+			pulse.custom_step(0.07)
+			assert_eq(label.text, str(total))
+			assert_eq(label.scale, Vector2.ONE)
+			var inside := plate.get_rect().grow(-2.0)
+			assert_true(inside.encloses(label.get_rect()))
+			assert_true(inside.encloses(icon.get_transform() * Rect2(Vector2.ZERO, icon.size)))
+			assert_true(safe.encloses(plate.get_rect()))
 
 
 func test_level_up_pop_text() -> void:
@@ -131,3 +156,28 @@ func _touch_catchers(node: Node, out: Array[Control]) -> void:
 			if ctl.is_visible_in_tree() and ctl.mouse_filter != Control.MOUSE_FILTER_IGNORE:
 				out.append(ctl)
 		_touch_catchers(c, out)
+
+
+func test_ultimate_folio_stays_put_on_combo_and_does_not_cover_combat() -> void:
+	var cut: CutIn = hud.get("cut_in")
+	EventBus.ultimate_used.emit()
+	await wait_frames(3)
+	var original := cut.folio_rect
+	assert_true(original.has_area())
+	var arena := Rect2(SafeArea.get_game_rect().position + Layout.ARENA_RECT.position, Layout.ARENA_RECT.size)
+	assert_false(original.intersects(arena))
+	EventBus.combo_changed.emit(5)
+	await wait_frames(4)
+	assert_eq(cut.folio_rect, original, "連擊在命中時出現，招式名仍停在原位置")
+	assert_false(original.intersects((hud.get("pause_button") as Control).get_global_rect()))
+	assert_eq(cut.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+
+
+func test_ultimate_folio_respects_boss_and_safe_insets() -> void:
+	var game := Rect2(0, 0, 180, 320)
+	var safe := Rect2(0, 24, 180, 286)
+	var busy: Array[Rect2] = [Rect2(0, 42, 180, 37)]
+	var slot := CutIn.available_rect(safe, game, busy)
+	assert_true(not slot.has_area() or (safe.encloses(slot) and not slot.intersects(Layout.ARENA_RECT)))
+	busy.append(Rect2(0, 288, 180, 32))
+	assert_false(CutIn.available_rect(safe, game, busy).has_area(), "沒有空位時保留頭目意圖與觸控位置")

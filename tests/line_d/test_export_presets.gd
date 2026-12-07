@@ -33,12 +33,18 @@ func test_android_package_and_versions() -> void:
 	for preset_name in ["Android", "Android AAB"]:
 		assert_eq(_cfg.get_value(_section_of(preset_name), "platform"), "Android")
 		assert_eq(_opt(preset_name, "package/unique_name"), PACKAGE, "%s 套件名稱" % preset_name)
-		assert_eq(_opt(preset_name, "package/name"), "金毛騎士")
+		assert_eq(_opt(preset_name, "package/name"), tr("GAME_TITLE"))
 		assert_eq(_opt(preset_name, "version/name"), "0.1.0")
 		assert_true(int(_opt(preset_name, "version/code")) >= 1)
 		assert_eq(_opt(preset_name, "architectures/arm64-v8a"), true, "Google Play 要求 64 位元")
 		assert_eq(_opt(preset_name, "screen/immersive_mode"), true, "全螢幕")
 		assert_eq(_opt(preset_name, "user_data_backup/allow"), false)
+
+
+func test_windows_file_properties_and_sandbox_display_name() -> void:
+	assert_eq(_opt("Windows Desktop", "application/product_name"), tr("UI_GAME_TITLE_EN"))
+	assert_eq(_opt("Windows Desktop", "application/file_description"), tr("UI_GAME_TITLE_EN"))
+	assert_eq(_opt("Android Sandbox", "package/name"), "%s(D線測試)" % tr("GAME_TITLE"))
 
 
 func test_aab_uses_gradle_with_store_sdk_levels() -> void:
@@ -101,7 +107,26 @@ func test_store_builds_exclude_tests() -> void:
 		var exclude: String = _cfg.get_value(_section_of(preset_name), "exclude_filter", "")
 		assert_true(exclude.contains("tests/*") or exclude.contains("tests/line_d/*"), "%s 不打包測試場景" % preset_name)
 		assert_true(exclude.contains("tools/*"))
+		assert_true(exclude.contains("docs/*"), "%s 不打包 docs/ 截圖與文件" % preset_name)
 	var sandbox_exclude: String = _cfg.get_value(_section_of("Android Sandbox"), "exclude_filter", "")
 	assert_false(sandbox_exclude.contains("tests/line_d/*"), "沙盒 APK 要包含 D 線的測試場景")
 	assert_eq(_opt("Android Sandbox", "command_line/extra_args"), "res://tests/line_d/camp_sandbox.tscn")
 	assert_ne(_opt("Android Sandbox", "package/unique_name"), PACKAGE, "沙盒用不同的套件名稱,不會蓋掉正式的除錯版")
+
+
+func test_web_uses_the_production_game_without_thread_headers_or_test_scenes() -> void:
+	var section := _section_of("Web")
+	assert_ne(section, "")
+	assert_eq(_cfg.get_value(section, "platform"), "Web")
+	assert_eq(_opt("Web", "variant/thread_support"), false)
+	assert_eq(_opt("Web", "variant/extensions_support"), false)
+	assert_true(FileAccess.file_exists(_opt("Web", "html/custom_html_shell")))
+	var filters := String(_cfg.get_value(section, "exclude_filter")).split(",")
+	assert_true("tests/*" in filters)
+	for file: String in DirAccess.get_files_at("res://assets/music"):
+		if file.get_extension() != "wav":
+			continue
+		var track := "assets/music/" + file
+		for pattern: String in filters:
+			if track.match(pattern.strip_edges()):
+				assert_true(ResourceLoader.exists("res://" + track.get_basename() + ".ogg"), track)

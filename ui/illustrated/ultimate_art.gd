@@ -1,0 +1,21 @@
+class_name UltimateArt
+extends RefCounted
+## One painted title, seal and field mark for each class, in HeroClasses.IDS order.
+const FOIL: Array[Color] = [Color("ffdf90"), Color("d7daff"), Color("c8f3cf")]
+const ENAMEL: Array[Color] = [Color("48341c"), Color("252943"), Color("163a31")]
+
+static func index(role: StringName) -> int:
+	return HeroClasses.IDS.find(Characters.archetype(role))
+
+static func folio(role: StringName) -> Texture2D:
+	return StoryArt.cell("ultimates/folios", 0, index(role), 1, 3)
+
+static func seal(role: StringName) -> Texture2D:
+	if Characters.IDS.find(Characters.valid_id(role)) >= 3:
+		return StoryArt.texture("characters/%s_ultimate" % role)
+	return StoryArt.cell("ultimates/relics", index(role), 0, 3, 2)
+
+static func stroke(role: StringName) -> Texture2D:
+	if Characters.IDS.find(Characters.valid_id(role)) >= 3:
+		return StoryArt.texture("characters/%s_ultimate" % role)
+	return StoryArt.cell("ultimates/relics", index(role), 1, 3, 2)

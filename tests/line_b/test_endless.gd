@@ -118,6 +118,7 @@ func test_endless_run_goes_on_and_records_best() -> void:
 	assert_eq(result["level_id"], &"endless")
 	assert_true(result["endless_wave"] >= 6)
 	assert_eq(GameState.endless_best, result["endless_wave"], "倒下時更新紀錄")
+	assert_eq(result["endless_previous_best"], 1)
 	assert_eq(result["endless_best"], GameState.endless_best)
 	assert_true(result["endless_new_best"])
 	assert_eq(result["snacks_earned"], flow.rewards.snacks_this_level)
@@ -184,3 +185,74 @@ func test_endless_switches_to_hard_scaling_late() -> void:
 	assert_eq(GameState.difficulty, &"normal", "回標題時還原")
 	assert_eq(GameState.endless_best, data.hard_from_wave - 1, "從暫停選單回標題也記錄")
 
+
+
+func test_run_record_uses_cleared_waves_and_keeps_the_entry_best_through_revival() -> void:
+	make_flow()
+	await wait_frames(1)
+	GameState.snacks = 500
+	assert_true(await _start_endless())
+	await _down_after_clearing(0)
+	var result := flow.get_last_result()
+	assert_eq(result.endless_wave, 0)
+	assert_eq(result.endless_previous_best, 0)
+	assert_eq(result.endless_best, 0)
+	assert_false(result.endless_new_best)
+	assert_true(result.can_revive)
+	var cost := int(result.revive_cost)
+	flow.get_screen().emit_signal(&"revive_pressed")
+	assert_true(await wait_until(in_level))
+	assert_eq(GameState.snacks, 500 - cost)
+	await _down_after_clearing(3)
+	result = flow.get_last_result()
+	assert_eq(result.endless_previous_best, 0)
+	assert_eq(result.endless_best, 3)
+	assert_true(result.endless_new_best)
+	assert_false(result.can_revive)
+	assert_eq(read_save().endless_best, 3)
+
+	# Retry sets a new entry record. A provisional best saved at a downing
+	# must never become the comparison baseline if the same run resumes.
+	flow.get_screen().emit_signal(&"retry_pressed")
+	assert_true(await wait_until(in_level))
+	await _down_after_clearing(5)
+	result = flow.get_last_result()
+	assert_eq(result.endless_previous_best, 3)
+	assert_eq(result.endless_best, 5)
+	assert_true(result.can_revive)
+	assert_eq(read_save().endless_best, 5)
+	flow.get_screen().emit_signal(&"revive_pressed")
+	assert_true(await wait_until(in_level))
+	await _down_after_clearing(6)
+	result = flow.get_last_result()
+	assert_eq(result.endless_previous_best, 3)
+	assert_eq(result.endless_best, 6)
+	assert_true(result.endless_new_best)
+	assert_false(result.can_revive)
+	assert_eq(read_save().endless_best, 6)
+
+
+func test_short_and_tied_runs_retain_the_previous_record_on_disk() -> void:
+	make_flow()
+	await wait_frames(1)
+	GameState.endless_best = 41
+	assert_true(await _start_endless())
+	for cleared: int in [37, 41]:
+		if cleared == 41:
+			flow.get_screen().emit_signal(&"retry_pressed")
+			assert_true(await wait_until(in_level))
+		await _down_after_clearing(cleared)
+		var result := flow.get_last_result()
+		assert_eq(result.endless_wave, cleared)
+		assert_eq(result.endless_previous_best, 41)
+		assert_eq(result.endless_best, 41)
+		assert_false(result.endless_new_best)
+		assert_eq(read_save().endless_best, 41)
+
+
+## Give the finished-wave counter a fixed boundary value and use the
+## normal player-down signal, session transition, result, and save path.
+func _down_after_clearing(cleared: int) -> void:
+	flow.get_session().waves_cleared = cleared
+	flow.get_arena().call(&"debug_down_player")
+	assert_true(await wait_until(func() -> bool: return flow.state == FlowMain.State.FAILURE))

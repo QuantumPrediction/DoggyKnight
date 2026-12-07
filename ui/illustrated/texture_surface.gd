@@ -1,5 +1,6 @@
 extends Control
-const TITLE_FONT: Font = preload("res://assets/fonts/StorySerif.otf")
+const TITLE_FONT: Font = preload("res://assets/fonts/StoryDisplay.tres")
+const CAPTION_FONT: Font = preload("res://assets/fonts/StorySerif.otf")
 ## Re-skins existing controls without changing their layout, signals or hit targets.
 var _source: Control
 var _path: String = ""
@@ -7,6 +8,7 @@ var _kind: String = ""
 var _tex: Texture2D
 var _last_size := Vector2.ZERO
 var _code: String = ""
+var _ultimate_role: StringName
 
 func _ready() -> void:
 	_source = get_parent() as Control
@@ -16,6 +18,10 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	_update()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and _kind == "logo":
+		queue_redraw()
 
 func _update() -> void:
 	if _source == null:
@@ -27,7 +33,8 @@ func _update() -> void:
 	else:
 		original = _source.get("texture") as Texture2D
 	var path := original.resource_path if original != null else ""
-	if path != _path:
+	var role := GameState.hero_class
+	if path != _path or (_kind == "ultimate" and _ultimate_role != role):
 		_path = path
 		_kind = ""
 		_tex = null
@@ -45,7 +52,7 @@ func _update() -> void:
 		elif path.begins_with("res://assets/icons/tricks/"):
 			var index := StoryArt.TRICKS.find(_code)
 			if index >= 0:
-				_tex = StoryArt.cell("trick_icons", index % 4, index / 4)
+				_tex = EvolutionInfo.icon_of(StringName(_code))
 				_kind = "image" if _tex != null else ""
 		elif path.begins_with("res://assets/story/"):
 			_tex = StoryArt.story(_code)
@@ -59,10 +66,11 @@ func _update() -> void:
 				_kind = "image"
 			elif _code.begins_with("ultimate_"):
 				_kind = "ultimate"
-				_tex = StoryArt.ui_icon("ultimate")
+				_ultimate_role = role
+				_tex = UltimateArt.seal(role)
 			elif _code == "cutin_goldie":
-				_kind = "image"
-				_tex = StoryArt.hero(GameState.hero_class, 4)
+				_kind = "cutin"
+				_tex = StoryArt.motion_pose(GameState.hero_class, 5)
 			elif _code in ["logo", "logo_2x"]:
 				_kind = "logo"
 			elif _code in ["dialogue_panel", "panel", "page_frame", "portrait_frame", "name_plate", "hud_plate", "panel_dark", "ribbon", "ribbon_gold"]:
@@ -82,11 +90,21 @@ func _draw() -> void:
 	var rect := Rect2(Vector2.ZERO, _last_size)
 	match _kind:
 		"ultimate":
-			draw_style_box(_box(Color("193b3a"), Color("e2bc70")), rect)
-			draw_texture_rect(_tex, rect.grow(-2), false, Color("d4b888") if _code.ends_with("pressed") else Color.WHITE)
+			var index := UltimateArt.index(_ultimate_role)
+			var pressed := _code.ends_with("pressed")
+			draw_style_box(_box(UltimateArt.ENAMEL[index], UltimateArt.FOIL[index]), rect)
+			var face := rect.grow(-3 if pressed else -1)
+			if pressed:
+				face.position.y += 1
+			draw_texture_rect(_tex, face, false, Color("d4c9b1") if pressed else Color.WHITE)
 		"image":
 			if _tex != null:
 				draw_texture_rect(_tex, rect, false)
+		"cutin":
+			if _tex != null:
+				var source := _tex.get_size()
+				var fitted := source * minf(rect.size.x / source.x, rect.size.y / source.y)
+				draw_texture_rect(_tex, Rect2(rect.get_center() - fitted * 0.5, fitted), false)
 		"cover":
 			if _tex != null:
 				draw_texture_rect(_tex, rect, false)
@@ -108,16 +126,44 @@ func _draw() -> void:
 				line.a = 0.6
 				draw_rect(rect.grow(-2.5), line, false, 0.4)
 		"logo":
-			var font := TITLE_FONT
-			var title := "金毛騎士"
-			var fs := mini(26, int(_last_size.x / 4.5))
-			var width := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-			var pos := Vector2((_last_size.x - width) * 0.5, _last_size.y * 0.62)
-			draw_string_outline(font, pos, title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 1, Color(0.97, 0.92, 0.78, 0.6))
-			draw_string(font, pos, title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("233b36"))
-			var caption := "Golden Knight"
-			var sw := font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 7).x
-			draw_string(font, Vector2((_last_size.x - sw) * 0.5, _last_size.y - 1), caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color("314b42"))
+			_draw_wordmark(rect)
+
+
+func _draw_wordmark(rect: Rect2) -> void:
+	# A wider title keeps the lettering proportional, including on the smaller seal.
+	var factor := rect.size.y / 29.0
+	if factor <= 0.0:
+		return
+	var width := rect.size.x / factor
+	draw_set_transform(rect.position, 0.0, Vector2.ONE * factor)
+	var ink := Color("213b35")
+	var foil := Color("ffe9a6")
+	var title := tr("GAME_TITLE")
+	var caption := tr("UI_GAME_TITLE_EN")
+	var points := wordmark_font_size(title, width)
+	var title_width := TITLE_FONT.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x
+	var baseline := Vector2(0.5 * (width - title_width), 20.5 if title == caption else 18.2)
+	draw_string_outline(TITLE_FONT, baseline + Vector2(0, 0.8), title, HORIZONTAL_ALIGNMENT_LEFT, -1, points, 2, ink)
+	draw_string(TITLE_FONT, baseline + Vector2(0, 0.7), title, HORIZONTAL_ALIGNMENT_LEFT, -1, points, Color("b77a39"))
+	draw_string(TITLE_FONT, baseline, title, HORIZONTAL_ALIGNMENT_LEFT, -1, points, foil)
+	if title == caption:
+		draw_line(Vector2(width * 0.29, 25), Vector2(width * 0.71, 25), Color("c4a16c"), 0.8, true)
+		return
+	draw_set_transform(rect.position + Vector2((width - 106.0) * factor * 0.5, 0), 0.0, Vector2.ONE * factor)
+	var ribbon := PackedVector2Array([Vector2(5, 20), Vector2(101, 20), Vector2(97, 24.5),
+			Vector2(101, 29), Vector2(5, 29), Vector2(9, 24.5)])
+	draw_colored_polygon(ribbon, ink)
+	draw_line(Vector2(10, 24.5), Vector2(13, 24.5), Color("bfa06d"), 0.65, true)
+	draw_line(Vector2(93, 24.5), Vector2(96, 24.5), Color("bfa06d"), 0.65, true)
+	draw_string(CAPTION_FONT, Vector2(0, 26.8), caption,
+			HORIZONTAL_ALIGNMENT_CENTER, 106, 8, Color("fff2ca"))
+
+static func wordmark_font_size(copy: String, width: float) -> int:
+	var points := 23
+	while points > 8 and TITLE_FONT.get_string_size(copy, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x > width - 5:
+		points -= 1
+	return points
+
 
 static func _box(fill: Color, border: Color) -> StyleBoxFlat:
 	var b := StyleBoxFlat.new()

@@ -30,7 +30,7 @@ func test_disabled_payment_does_not_grant_currency() -> void:
 	assert_eq(GemStore.request(&"gems_120", provider).status, "unavailable")
 	assert_eq(GemStore.request(&"fake", provider).status, "invalid_product")
 	assert_eq(GameState.equipment, before)
-	assert_eq(GemStore.packs().size(), 3)
+	assert_eq(GemStore.packs().size(), 4)
 	provider.queue_free()
 
 func test_engraving_preview_cancel_confirmation_and_shared_class_notice() -> void:
@@ -45,7 +45,7 @@ func test_engraving_preview_cancel_confirmation_and_shared_class_notice() -> voi
 	screen._open_elements()
 	screen._choose_element("water")
 	var before := GameState.equipment.duplicate(true)
-	assert_true(screen._shared_element_notice("quilted_vest").contains("法師"))
+	assert_true(screen._shared_element_notice("quilted_vest").contains(Characters.display_name(&"moon_sage")))
 	screen._ask("attune", "water", "coins")
 	assert_eq(GameState.equipment, before)
 	assert_true(screen.back())

@@ -1,0 +1,386 @@
+{
+  "schema_version": 1,
+  "art_order": "ART_ORDER_01_STORE_AND_UI",
+  "date": "2026-12-04",
+  "risk_tier": 3,
+  "branch": "art/order-01-store-ui",
+  "base_branch": "codex/mobile-phase2",
+  "base_commit": "59922b0aa386c8c3dd069c2fe2ef2f3cfd863b34",
+  "scope": "僅新增 assets/illustrated/ 下的 8 張 WebP 及 4 份 JSON；實機整合由 Antigravity 負責。",
+  "input_contracts": [
+    {
+      "file": "ART_ORDER_01_STORE_AND_UI.md",
+      "sha256": "b5851abd70475f9ad4d37e9aff19258c163d830b76d95b8bff3342129db4f83c"
+    },
+    {
+      "file": "ASGA_UNIVERSAL_AI_PLAYBOOK.md",
+      "sha256": "8d41231625b4dba28502a99be582f4f21fa90d3d9f1f28ccbe4a85eb4a7b8ba6"
+    }
+  ],
+  "preflight_record_sha256": "6a1c81235949faa3489a8302d35c2d25c7f202cf7d84bb4ab5a397b090f14e59",
+  "predefined_acceptance": [
+    "8 final WebP assets at order dimensions, RGB Q88 or RGBA Q90",
+    "True alpha, no cross-cell spill; margin >=12 percent",
+    "Props maximum object dimension 72-76 percent of cell, aligned contact baseline",
+    "3 complete head/upper body/weapon portrait crops",
+    "No typography, numbers, price marks, buttons or watermarks",
+    "Existing merchant/UI icon assets unchanged",
+    "Only illustrated asset additions; no engine or UI changes",
+    "4-role ASGA evidence record; Godot rendering NOT_RUN, assigned to Antigravity"
+  ],
+  "protected_existing_assets": [
+    {
+      "file": "assets/illustrated/shop/royal_outfitter.webp",
+      "sha256": "0b440197de4d858292adb7d1c2a9980d052157768a09258d945a6c4a84831bae"
+    },
+    {
+      "file": "assets/illustrated/ui_icons.png",
+      "sha256": "8b947f55435cb7b960519653c4455200805a6a169c9e8651672421b3b8841b4a"
+    }
+  ],
+  "unchanged_references": [
+    {
+      "file": "assets/illustrated/characters/shield_warden_portrait.webp",
+      "sha256": "cf113d3eb7cce75fcfedae50995341b428a1dbc10b71cd1e8c9f74e7c503e9b8"
+    },
+    {
+      "file": "assets/illustrated/characters/storm_weaver_portrait.webp",
+      "sha256": "b29322d1a7478257027b9b7dd0d3c76a9e0774d829ff72b6c1caad1cb6314ba9"
+    },
+    {
+      "file": "assets/illustrated/characters/dawn_knight_portrait.webp",
+      "sha256": "c9905517d6157210396afdc2f7e00d12e37c4a5ae658626800313dab67a63b2c"
+    },
+    {
+      "file": "assets/illustrated/class_codex/knight.webp",
+      "sha256": "ab391da3dd7c57c2b74d24813139d7c0b9e8666f3a228a6643ad50bd4fdba8f4"
+    },
+    {
+      "file": "assets/illustrated/chapter_1.png",
+      "sha256": "60274af31dad017cee7d1078e15ad13d0972aa6d8e095327498ff98a68bc876a"
+    },
+    {
+      "file": "assets/illustrated/equipment/equipment_atlas.png",
+      "sha256": "fcd903fc02e2a73b6cdce25be7cb9aab0289ea9cde73b2cffbcb7be1fd0dd266"
+    },
+    {
+      "file": "docs/ART_PROMPTS.json",
+      "sha256": "1229843ce99b467dba3bfa8730c2c36ec2fe29fcaf22d43c41b44e642428bb16"
+    }
+  ],
+  "manifests": [
+    {
+      "file": "assets/illustrated/class_codex/art_phase1_heroes.json",
+      "sha256": "56205742d6777fa486777fd8536dcbcc4478d9245c3b291a6605e4672f81d9bb"
+    },
+    {
+      "file": "assets/illustrated/shop/catalog_art.json",
+      "sha256": "ee43e67e6c389d3abf75e0a1205e83063d6701d1f83bcab2b7d3a144d1f499c3"
+    },
+    {
+      "file": "assets/illustrated/arena_props_art.json",
+      "sha256": "2253d750a2fdd02748f6bd0f746a93064603b5b23ab994ba9ac94c44d2d9e158"
+    }
+  ],
+  "asset_count": 8,
+  "illustrated_subject_count": 21,
+  "webp_total_bytes": 967634,
+  "encoding": {
+    "pillow": "13.0.0",
+    "libwebp": "1.6.0"
+  },
+  "generation_calls": 6,
+  "preparation_script_sha256": "cf2d9f138e09a29bcf2a1517b450fd6c69c30cabf85b3a0660051c70aed67d52",
+  "governance": {
+    "forensic": {
+      "diagnosis": "既有 class_select 只有三名原英雄 ACTION_ART，新三名使用立繪 fallback；需要同畫風情境橫幅。工單明確指出商人與 UI 圖示原圖應保留；不以重繪代替介面縮放修復。",
+      "evidence": [
+        "ui/screens/class_select.gd:8",
+        "ui/screens/class_select.gd:217",
+        "ui/screens/class_select.gd:254",
+        "ui/common/ui_kit.gd:208"
+      ],
+      "limitation": "上述為來源檔核對；沒有在此宣稱重現或修好 Godot 的商店縮放問題。"
+    },
+    "architect": {
+      "decision": "以既有角色立繪、class_codex/art.json、ART_PROMPTS 與工單為單一規格來源。8張成品、3份分批清單與1份驗收索引；不擴張產品或程式範圍。",
+      "budgets": [
+        "RGB Q88、RGBA Q90",
+        "透明格四邊至少12%",
+        "戰場可見物件最大邊72–78%",
+        "8個物件實體接地線y=220",
+        "不提交原始PNG或額外重複立繪"
+      ]
+    },
+    "poet": {
+      "refinements": [
+        "三英雄延續既有服裝、毛色、武器與繪本筆觸",
+        "成長基金左側及禮包右下留白供程式疊字",
+        "寶石四檔增加物件份量，徽章輪廓各有辨識性",
+        "以同張橫幅裁出頭像，保留完整頭部與法杖水晶",
+        "道具高角度俯視、陰影交由引擎處理"
+      ],
+      "removed_scope": [
+        "商人重繪",
+        "既有UI圖示重繪",
+        "UI/game/core 修改",
+        "支付啟用與遊戲功能改動",
+        "未壓縮PNG匯出"
+      ]
+    },
+    "sentry": {
+      "status": "PASS_ASSET_DELIVERY",
+      "evidence": "164項機械檢查通過；8張WebP、16個透明格、3個頭像框；最小安全邊距及SHA-256見validation。",
+      "scope": "只通過美術素材交付。Godot 4.7.2 OpenGL 540×960／360×640整合驗收仍為NOT_RUN，交Antigravity執行。"
+    }
+  },
+  "visual_review": {
+    "reviewer": "Codex 視覺檢視",
+    "status": "PASS_ASSET_PREVIEW",
+    "reviewed": [
+      "全部8張最終WebP",
+      "三個最終解碼頭像裁框",
+      "三張透明圖集在深綠與奶油底的Alpha合成預覽"
+    ],
+    "findings": [
+      "未見文字、數字、價格、UI按鈕或浮水印",
+      "三英雄身份與服裝辨識一致",
+      "物件完整、圖集順序正確、無白底或棋盤底",
+      "未見大型地面投影，俯視頂面及材質可辨識",
+      "頭像框完整保留頭部；風暴術士擴成260×143保留杖頂水晶"
+    ],
+    "limitations": "靜態素材檢視；未驗證實際UI字型對比、遊戲遮擋、觸控、效能或玩家留存／轉換。"
+  },
+  "correction_history": [
+    {
+      "issue": "首輪戰場排版的水晶光暈底邊僅29px，未達31px最低安全邊距。",
+      "action": "最大裁框由192調至190px，統一實體接地線由222調至220；重新量測8格。"
+    },
+    {
+      "issue": "初始風暴術士230×126頭像框太貼近水晶及雷光右緣。",
+      "action": "改為[140,2,260,143]，對齊既有mage裁框比例並重新檢視。"
+    }
+  ],
+  "validation": {
+    "status": "PASS",
+    "check_count": 164,
+    "checks": [
+      "指定分支正確",
+      "提交前父節點等於核實的 codex/mobile-phase2 基準",
+      "只有規定的8張WebP與4份JSON，共12項新增",
+      "未改動ui/game/core或任何程式與場景檔",
+      "既有遊戲程式差異為零",
+      "既有原圖／規格未變：assets/illustrated/shop/royal_outfitter.webp",
+      "既有原圖／規格未變：assets/illustrated/ui_icons.png",
+      "既有原圖／規格未變：assets/illustrated/characters/shield_warden_portrait.webp",
+      "既有原圖／規格未變：assets/illustrated/characters/storm_weaver_portrait.webp",
+      "既有原圖／規格未變：assets/illustrated/characters/dawn_knight_portrait.webp",
+      "既有原圖／規格未變：assets/illustrated/class_codex/knight.webp",
+      "既有原圖／規格未變：assets/illustrated/chapter_1.png",
+      "既有原圖／規格未變：assets/illustrated/equipment/equipment_atlas.png",
+      "既有原圖／規格未變：docs/ART_PROMPTS.json",
+      "分批清單SHA-256：assets/illustrated/class_codex/art_phase1_heroes.json",
+      "生成原始檔SHA-256：class_banners",
+      "完整生成提示詞：class_banners",
+      "分批清單SHA-256：assets/illustrated/shop/catalog_art.json",
+      "生成原始檔SHA-256：starter_bundle",
+      "完整生成提示詞：starter_bundle",
+      "生成原始檔SHA-256：growth_fund",
+      "完整生成提示詞：growth_fund",
+      "生成原始檔SHA-256：gems_tiers",
+      "完整生成提示詞：gems_tiers",
+      "生成原始檔SHA-256：commerce_badges",
+      "完整生成提示詞：commerce_badges",
+      "分批清單SHA-256：assets/illustrated/arena_props_art.json",
+      "生成原始檔SHA-256：arena_props",
+      "完整生成提示詞：arena_props",
+      "8張最終素材無缺件",
+      "WebP格式／尺寸／模式：class_codex/shield_warden.webp",
+      "編碼設定紀錄／檔案大小：class_codex/shield_warden.webp",
+      "成品SHA-256：class_codex/shield_warden.webp",
+      "清單相對檔名：class_codex/shield_warden.webp",
+      "頭像裁框在圖內：class_codex/shield_warden.webp",
+      "頭像裁框比例：class_codex/shield_warden.webp",
+      "WebP格式／尺寸／模式：class_codex/storm_weaver.webp",
+      "編碼設定紀錄／檔案大小：class_codex/storm_weaver.webp",
+      "成品SHA-256：class_codex/storm_weaver.webp",
+      "清單相對檔名：class_codex/storm_weaver.webp",
+      "頭像裁框在圖內：class_codex/storm_weaver.webp",
+      "頭像裁框比例：class_codex/storm_weaver.webp",
+      "WebP格式／尺寸／模式：class_codex/dawn_knight.webp",
+      "編碼設定紀錄／檔案大小：class_codex/dawn_knight.webp",
+      "成品SHA-256：class_codex/dawn_knight.webp",
+      "清單相對檔名：class_codex/dawn_knight.webp",
+      "頭像裁框在圖內：class_codex/dawn_knight.webp",
+      "頭像裁框比例：class_codex/dawn_knight.webp",
+      "WebP格式／尺寸／模式：shop/pack_starter_bundle.webp",
+      "編碼設定紀錄／檔案大小：shop/pack_starter_bundle.webp",
+      "成品SHA-256：shop/pack_starter_bundle.webp",
+      "清單相對檔名：shop/pack_starter_bundle.webp",
+      "留白區域在圖內：shop/pack_starter_bundle.webp",
+      "WebP格式／尺寸／模式：shop/growth_fund_banner.webp",
+      "編碼設定紀錄／檔案大小：shop/growth_fund_banner.webp",
+      "成品SHA-256：shop/growth_fund_banner.webp",
+      "清單相對檔名：shop/growth_fund_banner.webp",
+      "留白區域在圖內：shop/growth_fund_banner.webp",
+      "WebP格式／尺寸／模式：shop/gems_tiers_sheet.webp",
+      "編碼設定紀錄／檔案大小：shop/gems_tiers_sheet.webp",
+      "成品SHA-256：shop/gems_tiers_sheet.webp",
+      "清單相對檔名：shop/gems_tiers_sheet.webp",
+      "精確圖集網格：shop/gems_tiers_sheet.webp",
+      "原生透明Alpha含半透明抗鋸齒：shop/gems_tiers_sheet.webp",
+      "整張圖集四邊完全透明：shop/gems_tiers_sheet.webp",
+      "格序與取格範圍：shop/gems_tiers_sheet.webp #0",
+      "四邊透明留白至少12%：shop/gems_tiers_sheet.webp #0",
+      "三種Alpha外框紀錄：shop/gems_tiers_sheet.webp #0",
+      "逐格RGBA像素SHA-256：shop/gems_tiers_sheet.webp #0",
+      "格序與取格範圍：shop/gems_tiers_sheet.webp #1",
+      "四邊透明留白至少12%：shop/gems_tiers_sheet.webp #1",
+      "三種Alpha外框紀錄：shop/gems_tiers_sheet.webp #1",
+      "逐格RGBA像素SHA-256：shop/gems_tiers_sheet.webp #1",
+      "格序與取格範圍：shop/gems_tiers_sheet.webp #2",
+      "四邊透明留白至少12%：shop/gems_tiers_sheet.webp #2",
+      "三種Alpha外框紀錄：shop/gems_tiers_sheet.webp #2",
+      "逐格RGBA像素SHA-256：shop/gems_tiers_sheet.webp #2",
+      "格序與取格範圍：shop/gems_tiers_sheet.webp #3",
+      "四邊透明留白至少12%：shop/gems_tiers_sheet.webp #3",
+      "三種Alpha外框紀錄：shop/gems_tiers_sheet.webp #3",
+      "逐格RGBA像素SHA-256：shop/gems_tiers_sheet.webp #3",
+      "WebP格式／尺寸／模式：shop/commerce_badges_sheet.webp",
+      "編碼設定紀錄／檔案大小：shop/commerce_badges_sheet.webp",
+      "成品SHA-256：shop/commerce_badges_sheet.webp",
+      "清單相對檔名：shop/commerce_badges_sheet.webp",
+      "精確圖集網格：shop/commerce_badges_sheet.webp",
+      "原生透明Alpha含半透明抗鋸齒：shop/commerce_badges_sheet.webp",
+      "整張圖集四邊完全透明：shop/commerce_badges_sheet.webp",
+      "格序與取格範圍：shop/commerce_badges_sheet.webp #0",
+      "四邊透明留白至少12%：shop/commerce_badges_sheet.webp #0",
+      "三種Alpha外框紀錄：shop/commerce_badges_sheet.webp #0",
+      "逐格RGBA像素SHA-256：shop/commerce_badges_sheet.webp #0",
+      "格序與取格範圍：shop/commerce_badges_sheet.webp #1",
+      "四邊透明留白至少12%：shop/commerce_badges_sheet.webp #1",
+      "三種Alpha外框紀錄：shop/commerce_badges_sheet.webp #1",
+      "逐格RGBA像素SHA-256：shop/commerce_badges_sheet.webp #1",
+      "格序與取格範圍：shop/commerce_badges_sheet.webp #2",
+      "四邊透明留白至少12%：shop/commerce_badges_sheet.webp #2",
+      "三種Alpha外框紀錄：shop/commerce_badges_sheet.webp #2",
+      "逐格RGBA像素SHA-256：shop/commerce_badges_sheet.webp #2",
+      "格序與取格範圍：shop/commerce_badges_sheet.webp #3",
+      "四邊透明留白至少12%：shop/commerce_badges_sheet.webp #3",
+      "三種Alpha外框紀錄：shop/commerce_badges_sheet.webp #3",
+      "逐格RGBA像素SHA-256：shop/commerce_badges_sheet.webp #3",
+      "WebP格式／尺寸／模式：arena_props_sheet.webp",
+      "編碼設定紀錄／檔案大小：arena_props_sheet.webp",
+      "成品SHA-256：arena_props_sheet.webp",
+      "清單相對檔名：arena_props_sheet.webp",
+      "精確圖集網格：arena_props_sheet.webp",
+      "原生透明Alpha含半透明抗鋸齒：arena_props_sheet.webp",
+      "整張圖集四邊完全透明：arena_props_sheet.webp",
+      "格序與取格範圍：arena_props_sheet.webp #0",
+      "四邊透明留白至少12%：arena_props_sheet.webp #0",
+      "三種Alpha外框紀錄：arena_props_sheet.webp #0",
+      "逐格RGBA像素SHA-256：arena_props_sheet.webp #0",
+      "戰場物件佔格72–78%：#0",
+      "統一接地線y=220：#0",
+      "格序與取格範圍：arena_props_sheet.webp #1",
+      "四邊透明留白至少12%：arena_props_sheet.webp #1",
+      "三種Alpha外框紀錄：arena_props_sheet.webp #1",
+      "逐格RGBA像素SHA-256：arena_props_sheet.webp #1",
+      "戰場物件佔格72–78%：#1",
+      "統一接地線y=220：#1",
+      "格序與取格範圍：arena_props_sheet.webp #2",
+      "四邊透明留白至少12%：arena_props_sheet.webp #2",
+      "三種Alpha外框紀錄：arena_props_sheet.webp #2",
+      "逐格RGBA像素SHA-256：arena_props_sheet.webp #2",
+      "戰場物件佔格72–78%：#2",
+      "統一接地線y=220：#2",
+      "格序與取格範圍：arena_props_sheet.webp #3",
+      "四邊透明留白至少12%：arena_props_sheet.webp #3",
+      "三種Alpha外框紀錄：arena_props_sheet.webp #3",
+      "逐格RGBA像素SHA-256：arena_props_sheet.webp #3",
+      "戰場物件佔格72–78%：#3",
+      "統一接地線y=220：#3",
+      "格序與取格範圍：arena_props_sheet.webp #4",
+      "四邊透明留白至少12%：arena_props_sheet.webp #4",
+      "三種Alpha外框紀錄：arena_props_sheet.webp #4",
+      "逐格RGBA像素SHA-256：arena_props_sheet.webp #4",
+      "戰場物件佔格72–78%：#4",
+      "統一接地線y=220：#4",
+      "格序與取格範圍：arena_props_sheet.webp #5",
+      "四邊透明留白至少12%：arena_props_sheet.webp #5",
+      "三種Alpha外框紀錄：arena_props_sheet.webp #5",
+      "逐格RGBA像素SHA-256：arena_props_sheet.webp #5",
+      "戰場物件佔格72–78%：#5",
+      "統一接地線y=220：#5",
+      "格序與取格範圍：arena_props_sheet.webp #6",
+      "四邊透明留白至少12%：arena_props_sheet.webp #6",
+      "三種Alpha外框紀錄：arena_props_sheet.webp #6",
+      "逐格RGBA像素SHA-256：arena_props_sheet.webp #6",
+      "戰場物件佔格72–78%：#6",
+      "統一接地線y=220：#6",
+      "格序與取格範圍：arena_props_sheet.webp #7",
+      "四邊透明留白至少12%：arena_props_sheet.webp #7",
+      "三種Alpha外框紀錄：arena_props_sheet.webp #7",
+      "逐格RGBA像素SHA-256：arena_props_sheet.webp #7",
+      "戰場物件佔格72–78%：#7",
+      "統一接地線y=220：#7",
+      "共16格透明圖像逐格驗證",
+      "總WebP位元組數正確",
+      "沒有新增原始PNG至匯出目錄",
+      "實機驗收明確標示未執行",
+      "git diff --check 成功"
+    ],
+    "asset_count": 8,
+    "atlas_cell_count": 16,
+    "atlas_metrics": [
+      {
+        "file": "assets/illustrated/shop/gems_tiers_sheet.webp",
+        "cell_count": 4,
+        "minimum_transparent_margin_px": 65,
+        "minimum_margin_fraction": 0.126953
+      },
+      {
+        "file": "assets/illustrated/shop/commerce_badges_sheet.webp",
+        "cell_count": 4,
+        "minimum_transparent_margin_px": 68,
+        "minimum_margin_fraction": 0.132812
+      },
+      {
+        "file": "assets/illustrated/arena_props_sheet.webp",
+        "cell_count": 8,
+        "minimum_transparent_margin_px": 31,
+        "minimum_margin_fraction": 0.121094
+      }
+    ],
+    "webp_total_bytes": 967634,
+    "no_code_changes": true,
+    "protected_assets_unchanged": true,
+    "webp_alpha_roundtrip": "prepare_assets.py 已確認三張RGBA圖集編碼前後Alpha逐像素相等。",
+    "quality_verification_limit": "Q88/Q90來自實際Pillow編碼參數與製程紀錄；未宣稱可由WebP檔頭反推quality參數。",
+    "executed_command": "python /workspace/scratch/96d4a4f6ee5e/art-order-01-work/validate_assets.py",
+    "validator_sha256": "16f11f0efbca88d31e4d8d48dd9e5bc88a60e351c7b01d0cea626f02303ffda4",
+    "scope": "獨立重新開啟成品及JSON，核對工單硬規格；不代替Godot整合或裝置驗收。"
+  },
+  "antigravity_handoff": {
+    "status": "NOT_RUN",
+    "owner": "Antigravity",
+    "engine": "Godot 4.7.2 OpenGL",
+    "viewports_px": [
+      [
+        540,
+        960
+      ],
+      [
+        360,
+        640
+      ]
+    ],
+    "acceptance": [
+      "選角六英雄橫幅與頭像裁框一致",
+      "商店留白區的實際標題、價格及標籤清晰",
+      "透明圖集縮放時無邊框滲色／相鄰格漏入",
+      "各章地面上驗證物件比例、腳點、遮擋及陰影",
+      "逐像素檢視角色與商店的實機整合"
+    ]
+  }
+}

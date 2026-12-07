@@ -1,0 +1,1260 @@
+{
+  "runtime": "4.7.2-stable (official)",
+  "display": "X11",
+  "control": {
+    "expected_portraits": 132,
+    "shown_portraits": 110,
+    "all_images": 52,
+    "all_text": 72,
+    "labels_and_images_clear": 72,
+    "one_name_per_image": 34,
+    "all_portraits_named_for_accessibility": 0,
+    "room_navigation": 72,
+    "multi_enemy_pages": 20,
+    "multi_enemy_pages_with_individual_captions": 0,
+    "saves_identical": 2,
+    "back_focused_and_lock_intact": 2
+  },
+  "candidate": {
+    "expected_portraits": 132,
+    "shown_portraits": 132,
+    "all_images": 72,
+    "all_text": 72,
+    "labels_and_images_clear": 72,
+    "one_name_per_image": 54,
+    "all_portraits_named_for_accessibility": 72,
+    "room_navigation": 72,
+    "multi_enemy_pages": 20,
+    "multi_enemy_pages_with_individual_captions": 20,
+    "saves_identical": 2,
+    "back_focused_and_lock_intact": 2
+  },
+  "sizes": {
+    "360": {
+      "1-1": {
+        "ids": [
+          "scarecrow"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "稻草人兵"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "1-2": {
+        "ids": [
+          "scarecrow"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "稻草人兵"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "1-3": {
+        "ids": [
+          "scarecrow",
+          "scarecrow_archer"
+        ],
+        "images_before": 2,
+        "images_after": 2,
+        "names_after": [
+          "稻草人兵",
+          "稻草人弓兵"
+        ],
+        "individually_captioned": false,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "1-4": {
+        "ids": [
+          "scarecrow",
+          "scarecrow_archer"
+        ],
+        "images_before": 2,
+        "images_after": 2,
+        "names_after": [
+          "稻草人兵",
+          "稻草人弓兵"
+        ],
+        "individually_captioned": false,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "1-5": {
+        "ids": [
+          "armored_husk",
+          "crow",
+          "scarecrow_archer"
+        ],
+        "images_before": 2,
+        "images_after": 3,
+        "names_after": [
+          "空盔甲兵",
+          "烏鴉斥候",
+          "稻草人弓兵"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "1-6": {
+        "ids": [
+          "black_knight"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "黑騎士"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "2-1": {
+        "ids": [
+          "gargoyle"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "石像鬼"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "2-2": {
+        "ids": [
+          "armored_husk",
+          "gargoyle",
+          "scarecrow_archer"
+        ],
+        "images_before": 2,
+        "images_after": 3,
+        "names_after": [
+          "空盔甲兵",
+          "石像鬼",
+          "稻草人弓兵"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "2-3": {
+        "ids": [
+          "spellbook"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "魔法書"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "2-4": {
+        "ids": [
+          "gargoyle",
+          "scarecrow_archer",
+          "scarecrow"
+        ],
+        "images_before": 2,
+        "images_after": 3,
+        "names_after": [
+          "石像鬼",
+          "稻草人弓兵",
+          "稻草人兵"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "2-5": {
+        "ids": [
+          "scarecrow_elite",
+          "spellbook"
+        ],
+        "images_before": 2,
+        "images_after": 2,
+        "names_after": [
+          "精英稻草人兵",
+          "魔法書"
+        ],
+        "individually_captioned": false,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "2-6": {
+        "ids": [
+          "green_knight"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "綠騎士"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "3-1": {
+        "ids": [
+          "foxfire"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "狐火"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "3-2": {
+        "ids": [
+          "shadow_wolf"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "影狼"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "3-3": {
+        "ids": [
+          "gargoyle",
+          "shadow_wolf"
+        ],
+        "images_before": 2,
+        "images_after": 2,
+        "names_after": [
+          "石像鬼",
+          "影狼"
+        ],
+        "individually_captioned": false,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "3-4": {
+        "ids": [
+          "foxfire",
+          "shadow_wolf"
+        ],
+        "images_before": 2,
+        "images_after": 2,
+        "names_after": [
+          "狐火",
+          "影狼"
+        ],
+        "individually_captioned": false,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "3-5": {
+        "ids": [
+          "shadow_wolf",
+          "spellbook",
+          "foxfire"
+        ],
+        "images_before": 2,
+        "images_after": 3,
+        "names_after": [
+          "影狼",
+          "魔法書",
+          "狐火"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "3-6": {
+        "ids": [
+          "morgana"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "摩根娜"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "4-1": {
+        "ids": [
+          "crab"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "螃蟹海盜"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "4-2": {
+        "ids": [
+          "jellyfish"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "電電水母"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "4-3": {
+        "ids": [
+          "crab",
+          "scarecrow_archer",
+          "jellyfish"
+        ],
+        "images_before": 2,
+        "images_after": 3,
+        "names_after": [
+          "螃蟹海盜",
+          "稻草人弓兵",
+          "電電水母"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "4-4": {
+        "ids": [
+          "crab",
+          "jellyfish"
+        ],
+        "images_before": 2,
+        "images_after": 2,
+        "names_after": [
+          "螃蟹海盜",
+          "電電水母"
+        ],
+        "individually_captioned": false,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "4-5": {
+        "ids": [
+          "crab",
+          "jellyfish",
+          "crow"
+        ],
+        "images_before": 2,
+        "images_after": 3,
+        "names_after": [
+          "螃蟹海盜",
+          "電電水母",
+          "烏鴉斥候"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "4-6": {
+        "ids": [
+          "kraken"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "章魚王"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "5-1": {
+        "ids": [
+          "snowman"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "雪人兵"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "5-2": {
+        "ids": [
+          "salamander"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "火蜥蜴"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "5-3": {
+        "ids": [
+          "foxfire",
+          "salamander",
+          "snowman"
+        ],
+        "images_before": 2,
+        "images_after": 3,
+        "names_after": [
+          "狐火",
+          "火蜥蜴",
+          "雪人兵"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "5-4": {
+        "ids": [
+          "snowman",
+          "salamander"
+        ],
+        "images_before": 2,
+        "images_after": 2,
+        "names_after": [
+          "雪人兵",
+          "火蜥蜴"
+        ],
+        "individually_captioned": false,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "5-5": {
+        "ids": [
+          "salamander",
+          "snowman",
+          "foxfire"
+        ],
+        "images_before": 2,
+        "images_after": 3,
+        "names_after": [
+          "火蜥蜴",
+          "雪人兵",
+          "狐火"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "5-6": {
+        "ids": [
+          "red_dragon",
+          "white_dragon"
+        ],
+        "images_before": 2,
+        "images_after": 2,
+        "names_after": [
+          "紅龍",
+          "白龍"
+        ],
+        "individually_captioned": false,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "6-1": {
+        "ids": [
+          "shadow_knight"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "影子騎士"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "6-2": {
+        "ids": [
+          "lantern_wisp"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "提燈鬼火"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "6-3": {
+        "ids": [
+          "crow",
+          "shadow_knight"
+        ],
+        "images_before": 2,
+        "images_after": 2,
+        "names_after": [
+          "烏鴉斥候",
+          "影子騎士"
+        ],
+        "individually_captioned": false,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "6-4": {
+        "ids": [
+          "shadow_knight",
+          "scarecrow_archer",
+          "lantern_wisp"
+        ],
+        "images_before": 2,
+        "images_after": 3,
+        "names_after": [
+          "影子騎士",
+          "稻草人弓兵",
+          "提燈鬼火"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "6-5": {
+        "ids": [
+          "shadow_knight",
+          "lantern_wisp",
+          "shadow_wolf",
+          "foxfire"
+        ],
+        "images_before": 2,
+        "images_after": 4,
+        "names_after": [
+          "影子騎士",
+          "提燈鬼火",
+          "影狼",
+          "狐火"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "6-6": {
+        "ids": [
+          "mordred"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "莫德雷德"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      }
+    },
+    "390": {
+      "1-1": {
+        "ids": [
+          "scarecrow"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "稻草人兵"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "1-2": {
+        "ids": [
+          "scarecrow"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "稻草人兵"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "1-3": {
+        "ids": [
+          "scarecrow",
+          "scarecrow_archer"
+        ],
+        "images_before": 2,
+        "images_after": 2,
+        "names_after": [
+          "稻草人兵",
+          "稻草人弓兵"
+        ],
+        "individually_captioned": false,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "1-4": {
+        "ids": [
+          "scarecrow",
+          "scarecrow_archer"
+        ],
+        "images_before": 2,
+        "images_after": 2,
+        "names_after": [
+          "稻草人兵",
+          "稻草人弓兵"
+        ],
+        "individually_captioned": false,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "1-5": {
+        "ids": [
+          "armored_husk",
+          "crow",
+          "scarecrow_archer"
+        ],
+        "images_before": 2,
+        "images_after": 3,
+        "names_after": [
+          "空盔甲兵",
+          "烏鴉斥候",
+          "稻草人弓兵"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "1-6": {
+        "ids": [
+          "black_knight"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "黑騎士"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "2-1": {
+        "ids": [
+          "gargoyle"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "石像鬼"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "2-2": {
+        "ids": [
+          "armored_husk",
+          "gargoyle",
+          "scarecrow_archer"
+        ],
+        "images_before": 2,
+        "images_after": 3,
+        "names_after": [
+          "空盔甲兵",
+          "石像鬼",
+          "稻草人弓兵"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "2-3": {
+        "ids": [
+          "spellbook"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "魔法書"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "2-4": {
+        "ids": [
+          "gargoyle",
+          "scarecrow_archer",
+          "scarecrow"
+        ],
+        "images_before": 2,
+        "images_after": 3,
+        "names_after": [
+          "石像鬼",
+          "稻草人弓兵",
+          "稻草人兵"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "2-5": {
+        "ids": [
+          "scarecrow_elite",
+          "spellbook"
+        ],
+        "images_before": 2,
+        "images_after": 2,
+        "names_after": [
+          "精英稻草人兵",
+          "魔法書"
+        ],
+        "individually_captioned": false,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "2-6": {
+        "ids": [
+          "green_knight"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "綠騎士"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "3-1": {
+        "ids": [
+          "foxfire"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "狐火"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "3-2": {
+        "ids": [
+          "shadow_wolf"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "影狼"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "3-3": {
+        "ids": [
+          "gargoyle",
+          "shadow_wolf"
+        ],
+        "images_before": 2,
+        "images_after": 2,
+        "names_after": [
+          "石像鬼",
+          "影狼"
+        ],
+        "individually_captioned": false,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "3-4": {
+        "ids": [
+          "foxfire",
+          "shadow_wolf"
+        ],
+        "images_before": 2,
+        "images_after": 2,
+        "names_after": [
+          "狐火",
+          "影狼"
+        ],
+        "individually_captioned": false,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "3-5": {
+        "ids": [
+          "shadow_wolf",
+          "spellbook",
+          "foxfire"
+        ],
+        "images_before": 2,
+        "images_after": 3,
+        "names_after": [
+          "影狼",
+          "魔法書",
+          "狐火"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "3-6": {
+        "ids": [
+          "morgana"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "摩根娜"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "4-1": {
+        "ids": [
+          "crab"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "螃蟹海盜"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "4-2": {
+        "ids": [
+          "jellyfish"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "電電水母"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "4-3": {
+        "ids": [
+          "crab",
+          "scarecrow_archer",
+          "jellyfish"
+        ],
+        "images_before": 2,
+        "images_after": 3,
+        "names_after": [
+          "螃蟹海盜",
+          "稻草人弓兵",
+          "電電水母"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "4-4": {
+        "ids": [
+          "crab",
+          "jellyfish"
+        ],
+        "images_before": 2,
+        "images_after": 2,
+        "names_after": [
+          "螃蟹海盜",
+          "電電水母"
+        ],
+        "individually_captioned": false,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "4-5": {
+        "ids": [
+          "crab",
+          "jellyfish",
+          "crow"
+        ],
+        "images_before": 2,
+        "images_after": 3,
+        "names_after": [
+          "螃蟹海盜",
+          "電電水母",
+          "烏鴉斥候"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "4-6": {
+        "ids": [
+          "kraken"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "章魚王"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "5-1": {
+        "ids": [
+          "snowman"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "雪人兵"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "5-2": {
+        "ids": [
+          "salamander"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "火蜥蜴"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "5-3": {
+        "ids": [
+          "foxfire",
+          "salamander",
+          "snowman"
+        ],
+        "images_before": 2,
+        "images_after": 3,
+        "names_after": [
+          "狐火",
+          "火蜥蜴",
+          "雪人兵"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "5-4": {
+        "ids": [
+          "snowman",
+          "salamander"
+        ],
+        "images_before": 2,
+        "images_after": 2,
+        "names_after": [
+          "雪人兵",
+          "火蜥蜴"
+        ],
+        "individually_captioned": false,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "5-5": {
+        "ids": [
+          "salamander",
+          "snowman",
+          "foxfire"
+        ],
+        "images_before": 2,
+        "images_after": 3,
+        "names_after": [
+          "火蜥蜴",
+          "雪人兵",
+          "狐火"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "5-6": {
+        "ids": [
+          "red_dragon",
+          "white_dragon"
+        ],
+        "images_before": 2,
+        "images_after": 2,
+        "names_after": [
+          "紅龍",
+          "白龍"
+        ],
+        "individually_captioned": false,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "6-1": {
+        "ids": [
+          "shadow_knight"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "影子騎士"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "6-2": {
+        "ids": [
+          "lantern_wisp"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "提燈鬼火"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "6-3": {
+        "ids": [
+          "crow",
+          "shadow_knight"
+        ],
+        "images_before": 2,
+        "images_after": 2,
+        "names_after": [
+          "烏鴉斥候",
+          "影子騎士"
+        ],
+        "individually_captioned": false,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "6-4": {
+        "ids": [
+          "shadow_knight",
+          "scarecrow_archer",
+          "lantern_wisp"
+        ],
+        "images_before": 2,
+        "images_after": 3,
+        "names_after": [
+          "影子騎士",
+          "稻草人弓兵",
+          "提燈鬼火"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "6-5": {
+        "ids": [
+          "shadow_knight",
+          "lantern_wisp",
+          "shadow_wolf",
+          "foxfire"
+        ],
+        "images_before": 2,
+        "images_after": 4,
+        "names_after": [
+          "影子騎士",
+          "提燈鬼火",
+          "影狼",
+          "狐火"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      },
+      "6-6": {
+        "ids": [
+          "mordred"
+        ],
+        "images_before": 1,
+        "images_after": 1,
+        "names_after": [
+          "莫德雷德"
+        ],
+        "individually_captioned": true,
+        "all_accessibility_names": true,
+        "all_images_names_clear": true
+      }
+    }
+  },
+  "frames": [
+    {
+      "frame": "360-1-5.png",
+      "size": [
+        360,
+        640
+      ],
+      "changed": 23414,
+      "outside_roster": 13354,
+      "roster_rect": [
+        198,
+        280,
+        352,
+        504
+      ],
+      "outside_right_page": 0,
+      "right_page_rect": [
+        198,
+        78,
+        352,
+        504
+      ],
+      "control_png": "a862918d93332bd8bbac4e5b7b725b3983878dc484217dc43c615a0d8b1192a6",
+      "candidate_png": "48d9cd759aa1706bc163aa77622a4e2b81d4c14b32e0deb98f7626b0a18105c1"
+    },
+    {
+      "frame": "360-5-6.png",
+      "changed": 0,
+      "outside_roster": 0,
+      "outside_right_page": 0,
+      "control_png": "22597c5da881c303c0fe97270c82241dd0c5e67fb09a860019ea21183d885179",
+      "candidate_png": "22597c5da881c303c0fe97270c82241dd0c5e67fb09a860019ea21183d885179"
+    },
+    {
+      "frame": "360-6-5.png",
+      "size": [
+        360,
+        640
+      ],
+      "changed": 24294,
+      "outside_roster": 12858,
+      "roster_rect": [
+        198,
+        280,
+        352,
+        504
+      ],
+      "outside_right_page": 0,
+      "right_page_rect": [
+        198,
+        78,
+        352,
+        504
+      ],
+      "control_png": "5865fb5842ac940b145119c2a60ef713d38d06999baa0adc342c12614bed91ec",
+      "candidate_png": "9521acb737abe77be4663c4f392a1994f9d885fa4cf471a9b3feab7c7fe37449"
+    },
+    {
+      "frame": "390-1-5.png",
+      "size": [
+        390,
+        844
+      ],
+      "changed": 29090,
+      "outside_roster": 16329,
+      "roster_rect": [
+        214,
+        392,
+        382,
+        636
+      ],
+      "outside_right_page": 0,
+      "right_page_rect": [
+        214,
+        173,
+        382,
+        636
+      ],
+      "control_png": "2612378bcc66f1165e1fce91a41f3e1486ea93f5498e95139e0507dfd147dee1",
+      "candidate_png": "89b38c70d4364dc4bb710de6c9524138a769ae978e900b735a25d4dd1a5322af"
+    },
+    {
+      "frame": "390-5-6.png",
+      "changed": 0,
+      "outside_roster": 0,
+      "outside_right_page": 0,
+      "control_png": "9ad5fb37c7cc5202c030f2a316b871f9e6556d523d88414456c995e0c7bed8b1",
+      "candidate_png": "9ad5fb37c7cc5202c030f2a316b871f9e6556d523d88414456c995e0c7bed8b1"
+    },
+    {
+      "frame": "390-6-5.png",
+      "size": [
+        390,
+        844
+      ],
+      "changed": 29864,
+      "outside_roster": 15713,
+      "roster_rect": [
+        214,
+        392,
+        382,
+        636
+      ],
+      "outside_right_page": 0,
+      "right_page_rect": [
+        214,
+        173,
+        382,
+        636
+      ],
+      "control_png": "ae6fbc624fd96c8d5a8b8a3c63d216d0b7b7e7021b7e26b3b200ec4fa94c22a5",
+      "candidate_png": "0e0db29c56b8ec80294b81774991f0fad91439ee8dac6ef920c3c33f7a732fad"
+    }
+  ],
+  "control_visits": [
+    {
+      "closed": true,
+      "lock_gate_preserved": true,
+      "return_focus": true,
+      "save_after": "9d3eb085449a36f584bf02706defe7c7233f3fc356b2d45ca4310c30c537c95d",
+      "save_before": "9d3eb085449a36f584bf02706defe7c7233f3fc356b2d45ca4310c30c537c95d",
+      "viewport": [
+        360,
+        640
+      ]
+    },
+    {
+      "closed": true,
+      "lock_gate_preserved": true,
+      "return_focus": true,
+      "save_after": "9d3eb085449a36f584bf02706defe7c7233f3fc356b2d45ca4310c30c537c95d",
+      "save_before": "9d3eb085449a36f584bf02706defe7c7233f3fc356b2d45ca4310c30c537c95d",
+      "viewport": [
+        390,
+        844
+      ]
+    }
+  ],
+  "candidate_visits": [
+    {
+      "closed": true,
+      "lock_gate_preserved": true,
+      "return_focus": true,
+      "save_after": "9d3eb085449a36f584bf02706defe7c7233f3fc356b2d45ca4310c30c537c95d",
+      "save_before": "9d3eb085449a36f584bf02706defe7c7233f3fc356b2d45ca4310c30c537c95d",
+      "viewport": [
+        360,
+        640
+      ]
+    },
+    {
+      "closed": true,
+      "lock_gate_preserved": true,
+      "return_focus": true,
+      "save_after": "9d3eb085449a36f584bf02706defe7c7233f3fc356b2d45ca4310c30c537c95d",
+      "save_before": "9d3eb085449a36f584bf02706defe7c7233f3fc356b2d45ca4310c30c537c95d",
+      "viewport": [
+        390,
+        844
+      ]
+    }
+  ],
+  "raw_observations": {
+    "control": "7dc5a31df8f1c932f6e8d3c83c72e20a8af87c16774d245edb50b0700fc6fed6",
+    "candidate": "6ade449af2562772388b6e31097cb07078a87a0d45b8aa37b5375bd6501f1c61"
+  }
+}

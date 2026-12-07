@@ -3,8 +3,8 @@ extends Node2D
 ## 營地裡卸下盔甲、趴在營火旁的金毛(DEV_PLAN 15 DP1)。
 ##
 ## - 平常:呼吸(rest 動畫)、偶爾眨眼、慢慢搖尾巴。
-## - 被摸頭(pet()):瞇眼吐舌(happy 動畫)、耳朵豎起、尾巴搖得飛快、身體開心地彈一下,
-##   一隻手在頭上摸兩下,冒出音符。
+## - 被摸頭(pet()):瞇眼吐舌(happy 動畫)、耳朵豎起、尾巴搖得飛快、前腳撐起身體,
+##   耳旁浮起金色微光。
 ## - 進營地一會兒還沒被摸過時,頭上冒出「想被摸」的愛心泡泡(show_hint)。
 ## 位置是金毛圖的中心(畫面邏輯像素)。圖朝右畫,flip 時朝左。
 
@@ -21,7 +21,9 @@ var _overlay: Node2D
 var _time: float = 0.0
 var _blink_in: float = 3.0
 var _blink_left: float = 0.0
-var _bounce: float = 0.0
+const RISE_SECONDS := 0.48
+const SETTLE_SECONDS := 0.64
+var wake_phase := 0.0
 var _rng := RandomNumberGenerator.new()
 var _frame_size: Vector2 = Vector2(34, 24)
 
@@ -78,6 +80,9 @@ func _process(delta: float) -> void:
 ## 推進動畫(_process 每格呼叫;測試可以直接呼叫)。
 func advance(delta: float) -> void:
 	_time += delta
+	var awake_time := minf(delta, happy_left)
+	wake_phase = move_toward(wake_phase, 1.0, awake_time / RISE_SECONDS)
+	wake_phase = move_toward(wake_phase, 0.0, (delta - awake_time) / SETTLE_SECONDS)
 	if happy_left > 0.0:
 		happy_left = maxf(0.0, happy_left - delta)
 		if happy_left == 0.0:
@@ -94,12 +99,10 @@ func advance(delta: float) -> void:
 			if _has(config.goldie_blink_animation):
 				_blink_left = 0.14
 				_play(config.goldie_blink_animation)
-	# 開心地彈一下:先壓扁再拉長,然後回復
-	_bounce = maxf(0.0, _bounce - delta * 3.2)
-	var squash := sin(_bounce * PI * 2.0) * _bounce * 0.12
-	var sign_x := -1.0 if config.goldie_flip else 1.0
-	_rig.scale = Vector2(sign_x * (1.0 + squash), 1.0 - squash)
-	_rig.position = Vector2(0, roundf(squash * _frame_size.y * 0.5))
+	# Breathing pivots about the ground while the weight transfers onto the forepaws.
+	var breath := sin(_time * 2.8) * lerpf(0.018, 0.007, wake_phase)
+	_rig.scale.y = 1.0 + breath
+	_rig.position.y = -breath * _frame_size.y * 0.42
 	_overlay.queue_redraw()
 
 
@@ -107,7 +110,6 @@ func advance(delta: float) -> void:
 func pet() -> void:
 	happy_left = config.pet_react_sec
 	_blink_left = 0.0
-	_bounce = 1.0
 	show_hint = false
 	_play(config.goldie_happy_animation)
 	_update_tail_speed()
@@ -123,9 +125,9 @@ func current_animation() -> StringName:
 	return _body.animation if _body != null else &""
 
 
-## 頭頂的位置(畫面邏輯像素):愛心、泡泡、摸頭的手都放這裡。
+## 頭頂的位置(畫面邏輯像素):愛心、泡泡與微光的錨點。
 func head_position() -> Vector2:
-	var local := Vector2(_frame_size.x * 0.5 - 10.0, -_frame_size.y * 0.5 + 4.0)
+	var local := Vector2(_frame_size.x * lerpf(0.23, 0.12, wake_phase), _frame_size.y * lerpf(0.08, -0.29, wake_phase))
 	if config.goldie_flip:
 		local.x = -local.x
 	return position + local * scale
@@ -163,51 +165,24 @@ func _play(anim: StringName) -> void:
 		_body.play(pick)
 
 
-# --- 疊在上面的圖(手、音符、泡泡);座標是金毛的本地座標(已乘 scale) ---
+# --- 耳旁微光與提示泡泡 ---
 
 func _draw_overlay() -> void:
 	var inv := 1.0 / maxf(scale.x, 0.01)
 	var head := (head_position() - position) * inv
 	if happy_left > 0.0:
 		var t := 1.0 - happy_left / maxf(config.pet_react_sec, 0.01)
-		# 摸頭的手:在頭上左右揉兩下
-		if t < 0.8:
-			var rub := sin(t / 0.8 * PI * 4.0)
-			var hand_at := head + Vector2(roundf(rub * 1.5), -4.0 + roundf(absf(rub)))
-			_draw_pat_hand(hand_at, 1.0 - maxf(0.0, (t - 0.6) / 0.2))
-		# 音符往上飄
-		var note_t := fmod(t * 1.6, 1.0)
-		var note := head + Vector2(-6.0 * (1.0 if config.goldie_flip else -1.0) * (1.0 + note_t), -8.0 - note_t * 8.0)
-		_draw_note(note, 1.0 - note_t)
+		# A small painted glint sits beyond the ear, leaving the expression visible.
+		var side := -1.0 if config.goldie_flip else 1.0
+		var drift := Vector2(side * (4.0 + 2.0 * t), -2.5 - 3.0 * t)
+		var span := 2.0 + 2.0 * sin(PI * t)
+		var glint := StoryArt.action_effect(2, 1)
+		_overlay.draw_texture_rect(glint, Rect2(head + drift - Vector2.ONE * span * 0.5, Vector2.ONE * span), false, Color(1.0, 0.9, 0.65, sin(PI * t)))
 	elif show_hint:
-		# 「想被摸」:頭上的對話泡泡,裡面一顆會跳的愛心
-		var bob := roundf(sin(_time * 4.0) * 1.0)
-		var bubble := head + Vector2(0, -11.0 + bob)
-		var box := Rect2(bubble - Vector2(6, 5), Vector2(13, 10))
-		_overlay.draw_rect(box.grow(1), MinigameUi.INK)
-		_overlay.draw_rect(box, MinigameUi.WHITE)
-		_overlay.draw_rect(Rect2(bubble + Vector2(-1, 5), Vector2(3, 2)), MinigameUi.INK)
-		_overlay.draw_rect(Rect2(bubble + Vector2(0, 5), Vector2(1, 1)), MinigameUi.WHITE)
-		var beat := 1.0 if fmod(_time, 0.8) < 0.15 else 0.0
-		MinigameUi.draw_heart(_overlay, bubble + Vector2(0.5, -0.5 - beat * 0.5), 1.0)
-
-
-## 張開的手掌(從上面看),9×7 格。
-func _draw_pat_hand(center: Vector2, alpha: float) -> void:
-	const ROWS: Array[String] = [".x.x.x...", "xoxoxox..", "xoooooxx.", "xooooooox", ".xoooooox", "..xoooox.", "...xxxx.."]
-	var fill := Color(MinigameUi.WHITE, alpha)
-	var edge := Color(MinigameUi.INK, alpha)
-	var origin := center - Vector2(4, 4)
-	for y in ROWS.size():
-		for x in ROWS[y].length():
-			var ch := ROWS[y][x]
-			if ch != ".":
-				_overlay.draw_rect(Rect2(origin + Vector2(x, y), Vector2.ONE), edge if ch == "x" else fill)
-
-
-func _draw_note(at: Vector2, alpha: float) -> void:
-	var c := Color(MinigameUi.WHITE, alpha)
-	var p := at.round()
-	_overlay.draw_rect(Rect2(p + Vector2(0, 2), Vector2(2, 2)), c)
-	_overlay.draw_rect(Rect2(p + Vector2(1, -2), Vector2(1, 4)), c)
-	_overlay.draw_rect(Rect2(p + Vector2(2, -2), Vector2(2, 1)), c)
+		# 「想被摸」:頭上溫柔飄浮的發光手繪愛心(無突兀白框)
+		var bob := sin(_time * 3.8) * 1.4
+		var center := head + Vector2(0, -10.0 + bob)
+		var pulse := 0.88 + 0.14 * sin(_time * 6.0)
+		_overlay.draw_circle(center, 5.2 * pulse, Color("ffe7a838"))
+		_overlay.draw_circle(center, 3.6 * pulse, Color("fff3d458"))
+		MinigameUi.draw_heart(_overlay, center + Vector2(0.5, -0.5), pulse)

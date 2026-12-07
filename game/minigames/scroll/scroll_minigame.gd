@@ -7,14 +7,13 @@ extends MinigameBase
 ## 金毛換個地方咬,墨水漬就會滑過去。停手時還在滑,金毛的臉會沾到墨水,並扣時間。
 ## 時間到,金毛被卷軸纏住(可愛的結束動畫),然後顯示評價。
 ##
-## 不需要文字:倒數時有手勢動畫與向下的箭頭;墨水漬靠近時金毛頭上出現「!」,
-## 到達時出現紅色的「停」手掌。
+## 倒數以繪本指爪示範向下拉;墨漬靠近時張開停爪,到達時以同一停爪呈現靜止進度。
 ##
 ## 手感(DEV_PLAN 15 DP2):拉得快時紙上與兩旁有速度線;墨水漬一到就停手(perfect_window_sec 之內、沒有犯錯)
 ## 是「完美!」:perfect 音效、閃光、手機輕震、加 perfect_bonus_score 分;慢一點停手是「好!」。
 ## 時間到時金毛被卷軸包成一捲(只露出頭,綁上紅色蝴蝶結)。
 ##
-## 包裝(DEV_PLAN 16 DS3):卷軸是《王室守則》——開頭有標題,之後一條一條淡淡的「第 N 條」,
+## 包裝(DEV_PLAN 16 DS3):卷軸是《王室守則》——開頭有標題,之後是有封蠟的四條循環誓言,
 ## 拉得越長,出來的條數越多。時間到時梅林從右邊走進來,對話泡泡問「讀完了嗎?」(MINIGAME_MERLIN_ASK)。
 
 enum Ink { NONE, STOP, PASSING }
@@ -26,6 +25,7 @@ const LINE_GAP: float = 8.0
 ## 自動試玩(bot_step):每隔幾秒滑一次、每次滑多遠(和整合試玩機器人一樣)。
 const BOT_SWIPE_SEC: float = 0.22
 const BOT_SWIPE_PX: float = 70.0
+const VOW_KEYS: PackedStringArray = ["CAMP_WORK_VOW_1", "CAMP_WORK_VOW_2", "CAMP_WORK_VOW_3", "CAMP_WORK_VOW_4"]
 
 var pulled_px: float = 0.0
 var ink_state: Ink = Ink.NONE
@@ -72,6 +72,8 @@ var _merlin: AnimatedSprite2D
 var _merlin_bubble: MinigameSpeechBubble
 var _merlin_time: float = -1.0
 var _bot_timer: float = 0.0
+var _held_pull := false
+var _control_hint: Label
 
 # 版面(畫面的邏輯像素),由 _on_layout 計算。
 var _roll_y: float = 30.0
@@ -103,6 +105,7 @@ func _on_build() -> void:
 
 	_front = Control.new()
 	_front.name = "Front"
+	_front.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_front.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_front.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_front.draw.connect(_draw_front)
@@ -123,13 +126,20 @@ func _on_build() -> void:
 	_merlin_bubble = MinigameSpeechBubble.new()
 	_merlin_bubble.name = "MerlinBubble"
 	_merlin_bubble.max_width = 120.0
+	_merlin_bubble.fill_color = Color("f0dfb3")
+	_merlin_bubble.text_color = Color("35291f")
 	add_child(_merlin_bubble)
+	# 演出和泡泡共用 step() 的時鐘,不另靠引擎幀數推進彈出文字。
+	_merlin_bubble.set_process(false)
+	state_changed.connect(_on_scroll_state_changed)
 
 
 func _on_layout() -> void:
 	var safe := SafeArea.get_safe_rect()
 	var cx := roundf(safe.get_center().x)
-	_roll_y = roundf(safe.position.y + 30.0)
+	_roll_y = roundf(safe.position.y + 74.0)
+	if state in [State.ENDING, State.RESULTS]:
+		_roll_y = minf(safe.position.y + 30.0, safe.end.y - CampResultCard.HEIGHT - 3.0 - 60.0 - 14.0 * _cfg.goldie_scale)
 	_bite_y = _roll_y + 58.0
 	var paper_x := cx - roundf(_cfg.paper_width * 0.5) + 12.0
 	var screen := SafeArea.get_screen_size()
@@ -139,13 +149,21 @@ func _on_layout() -> void:
 	_swipe_zone = Rect2(safe.position.x + 4.0, zone_top, safe.size.x - 8.0, maxf(40.0, zone_bottom - zone_top))
 	_goldie_pos = Vector2(paper_x - 12.0 * _cfg.goldie_scale * 0.5 - 4.0, _bite_y + 2.0)
 	_goldie.position = _goldie_pos
-	_score_label.size = Vector2(70, 12)
-	_score_label.position = Vector2(safe.end.x - 74.0, safe.position.y + 14.0)
+	_score_label.size = Vector2(64, 12)
+	_score_label.position = Vector2(safe.position.x + 4.0, safe.position.y + 46.0)
+	if _control_hint == null:
+		_control_hint = MinigameUi.make_label("", 9)
+		_control_hint.name = "PullInstruction"
+		CampPlayRibbon.style_hint(_control_hint)
+		add_child(_control_hint)
+	_control_hint.position = Vector2(safe.position.x + 4, safe.end.y - 24)
+	_control_hint.size = Vector2(safe.size.x - 8, 18)
 	if _merlin != null and _merlin_time >= 0.0:
 		_update_merlin(0.0)
 
 
 func _on_reset() -> void:
+	_held_pull = false
 	pulled_px = 0.0
 	ink_state = Ink.NONE
 	next_blot = 0
@@ -155,6 +173,11 @@ func _on_reset() -> void:
 	_touch_index = -1
 	_swipe_distance = 0.0
 	_idle_time = 0.0
+	_anim_time = 0.0
+	_pull_speed = 0.0
+	_pulled_this_frame = 0.0
+	_still_time = 0.0
+	_stop_elapsed = 0.0
 	_ink_face_time = 0.0
 	_hop_time = 0.0
 	perfects = 0
@@ -180,7 +203,14 @@ func _on_reset() -> void:
 	_update_score_label()
 
 
+func _on_countdown_started() -> void:
+	_relayout()
+	_update_score_label()
+	_front.queue_redraw()
+
+
 func _on_play_started() -> void:
+	_relayout()
 	_idle_time = 0.0
 
 
@@ -190,6 +220,15 @@ func _on_countdown_process(delta: float) -> void:
 
 
 func _on_play_process(delta: float) -> void:
+	var pulling := controls.pulling()
+	if pulling and not _held_pull:
+		_begin_gesture()
+	if pulling:
+		pull(CampPlayControls.PULL_SPEED * delta)
+	elif _held_pull:
+		if _swipe_distance >= 12.0:
+			swipe_count += 1
+	_held_pull = pulling
 	_anim_time += delta
 	_pull_speed = lerpf(_pull_speed, _pulled_this_frame / maxf(delta, 0.001), 0.25)
 	if _pulled_this_frame > 0.0:
@@ -336,6 +375,7 @@ func _format_score(value: int) -> String:
 
 func _on_paused(paused: bool) -> void:
 	_touch_index = -1
+	_held_pull = false
 	if paused:
 		_goldie.pause()
 	else:
@@ -343,15 +383,15 @@ func _on_paused(paused: bool) -> void:
 
 
 func _on_play_ended(_final_score: int, _final_grade: int) -> void:
+	_relayout()
 	_touch_index = -1
 	_popups.clear()
 	ink_state = Ink.NONE
 	_anim_time = 0.0
 	_play_goldie(_cfg.goldie_tangled_animation)
 	_update_score_label()
-	# 梅林從右邊走進來。泡泡移到最上層:評價畫面變暗時,「讀完了嗎?」仍然看得清楚。
+	# 梅林在收卷演出中問話;泡泡保留在結果遮罩之下,進入評價時收起。
 	_merlin_time = 0.0
-	move_child(_merlin_bubble, -1)
 	_merlin.visible = _merlin.sprite_frames != null
 	_play_merlin(&"run")
 	_update_merlin(0.0)
@@ -359,6 +399,7 @@ func _on_play_ended(_final_score: int, _final_grade: int) -> void:
 
 func _on_ending_process(delta: float) -> void:
 	_anim_time += delta
+	_ink_face_time = maxf(0.0, _ink_face_time - delta)
 	_update_merlin(delta)
 	# 被卷軸纏住:左右扭動。
 	_goldie.rotation = sin(_anim_time * 18.0) * 0.12 * maxf(0.0, 1.0 - _anim_time)
@@ -371,10 +412,17 @@ func _on_ending_process(delta: float) -> void:
 
 func _on_results_process(delta: float) -> void:
 	_anim_time += delta
+	_ink_face_time = maxf(0.0, _ink_face_time - delta)
 	_update_merlin(delta)
 	_update_floaters(delta)
 	_goldie.rotation = 0.0
 	_front.queue_redraw()
+
+
+## 在切換狀態的同一幀收回,不等下一次 results process 才留下殘影。
+func _on_scroll_state_changed(new_state: State) -> void:
+	if new_state != State.ENDING:
+		_merlin_bubble.hide_bubble()
 
 
 ## 已經拉出幾條《王室守則》(條目編號經過金毛嘴巴的數目)。
@@ -411,11 +459,19 @@ func _update_merlin(delta: float) -> void:
 	_merlin.position = Vector2(roundf(lerpf(start.x, target.x, ease_t)), target.y + roundf(hop))
 	if t >= 1.0 and _merlin.animation != &"idle":
 		_play_merlin(&"idle")
+	if state != State.ENDING or _merlin_time < _cfg.merlin_ask_delay_sec:
+		_merlin_bubble.hide_bubble()
+		return
 	var anchor := (_merlin.position + Vector2(-2.0, -12.0 * _cfg.merlin_scale - 1.0)).round()
-	if _merlin_time >= _cfg.merlin_ask_delay_sec and not _merlin_bubble.is_showing():
+	if not _merlin_bubble.is_showing():
 		_merlin_bubble.show_text(tr(_cfg.merlin_ask_key), anchor, 0.0)
-	elif _merlin_bubble.is_showing():
+	else:
 		_merlin_bubble.move_to(anchor)
+	# 舊像素泡泡在 POP_SEC 內只畫白框。卷軸改為文字與紙框一起淡入,
+	# 進度直接取自梅林演出時間,因此一般播放、快進及版面重排完全一致。
+	var speech_age := maxf(0.0, _merlin_time - _cfg.merlin_ask_delay_sec)
+	_merlin_bubble.advance(maxf(0.0, MinigameSpeechBubble.POP_SEC + speech_age - _merlin_bubble.age))
+	_merlin_bubble.modulate.a = smoothstep(0.0, MinigameSpeechBubble.POP_SEC, speech_age)
 
 
 func _play_merlin(animation: StringName) -> void:
@@ -544,6 +600,15 @@ func _update_score_label() -> void:
 		var bump := _score_bump / 0.3
 		_score_label.scale = Vector2.ONE * (1.0 + 0.5 * bump * bump)
 		_score_label.add_theme_color_override(&"font_color", MinigameUi.WHITE.lerp(Color("ffe066"), bump))
+		_score_label.visible = state not in [State.ENDING, State.RESULTS]
+	if _control_hint != null:
+		_control_hint.visible = state in [State.COUNTDOWN, State.PLAYING]
+		if ink_state == Ink.STOP:
+			_control_hint.text = tr("CAMP_PLAY_INK_WAIT")
+		elif ink_state == Ink.PASSING:
+			_control_hint.text = tr("CAMP_PLAY_INK_CLEAR")
+		else:
+			_control_hint.text = tr("CAMP_PLAY_SCROLL_KEYS" if controls.mode == "keyboard" else "CAMP_PLAY_SCROLL_PAD" if controls.mode == "pad" else "CAMP_PLAY_SCROLL_TOUCH")
 
 
 func _add_floater(text: String, at: Vector2, color: Color) -> void:
@@ -574,145 +639,95 @@ func _blot_screen_y(blot_at: float) -> float:
 func _draw() -> void:
 	var screen := SafeArea.get_screen_size()
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	draw_texture_rect(StoryArt.cell("minigame_worlds", 0, 0, 2, 2), Rect2(Vector2.ZERO, screen), false)
-	draw_rect(Rect2(0, 0, screen.x, 23), Color(0.04, 0.09, 0.08, 0.72))
+	CampWorkshopArt.background(self, "scriptorium", Rect2(Vector2.ZERO, screen))
+	_draw_paper()
+	_draw_rules(_paper_rect, screen)
 
-	# 滑動範圍(淡淡的框)
-	var zone := _swipe_zone
-	draw_rect(zone, Color(1, 1, 1, 0.04))
-	for x in range(int(zone.position.x), int(zone.end.x), 6):
-		draw_rect(Rect2(x, zone.position.y, 3, 1), Color(1, 1, 1, 0.12))
-		draw_rect(Rect2(x, zone.end.y - 1, 3, 1), Color(1, 1, 1, 0.12))
-
-	# 卷軸紙(會隨 pulled_px 往下移動)
-	var paper := _paper_rect
-	draw_rect(Rect2(paper.position + Vector2(2, 2), paper.size), Color(0, 0, 0, 0.25))
-	draw_rect(paper, _cfg.paper_color)
-	draw_rect(Rect2(paper.position, Vector2(2, paper.size.y)), _cfg.paper_edge_color)
-	draw_rect(Rect2(paper.end.x - 2, paper.position.y, 2, paper.size.y), _cfg.paper_edge_color)
-	_draw_rules(paper, screen)
-
-	# 墨水漬
 	for i in range(next_blot, blots.size()):
 		var y := _blot_screen_y(blots[i])
 		if y < _roll_y + 6.0:
 			break
-		_draw_blot(Vector2(paper.get_center().x, y), i)
+		_draw_blot(Vector2(_paper_rect.get_center().x, y), i)
 	for i in range(maxi(0, next_blot - 4), next_blot):
 		var y := _blot_screen_y(blots[i])
 		if y <= screen.y + 10.0:
-			_draw_blot(Vector2(paper.get_center().x, y), i)
+			_draw_blot(Vector2(_paper_rect.get_center().x, y), i)
 
-	# 卷軸本體(木軸與捲著的紙),紋路隨拉出的長度轉動
-	var roll := Rect2(paper.position.x - 6, _roll_y - 6, paper.size.x + 12, 14)
-	draw_rect(Rect2(roll.position.x - 10, _roll_y - 2, roll.size.x + 20, 5), _cfg.roll_wood_color)
-	draw_rect(Rect2(roll.position.x - 14, _roll_y - 4, 5, 9), _cfg.roll_knob_color)
-	draw_rect(Rect2(roll.end.x + 9, _roll_y - 4, 5, 9), _cfg.roll_knob_color)
-	draw_rect(roll, _cfg.paper_color.darkened(0.08))
-	draw_rect(Rect2(roll.position, Vector2(roll.size.x, 2)), _cfg.paper_color.lightened(0.3))
-	draw_rect(Rect2(roll.position.x, roll.end.y - 2, roll.size.x, 2), _cfg.paper_color.darkened(0.3))
-	var stripe := fmod(pulled_px * 0.5, 6.0)
-	for i in 3:
-		var sy := roll.position.y + 2 + fmod(stripe + i * 4.0, 10.0)
-		draw_rect(Rect2(roll.position.x + 1, sy, roll.size.x - 2, 1), _cfg.paper_line_color)
-	draw_rect(Rect2(roll.position.x, roll.position.y, 2, roll.size.y), _cfg.paper_edge_color)
-	draw_rect(Rect2(roll.end.x - 2, roll.position.y, 2, roll.size.y), _cfg.paper_edge_color)
+	# 同一張原畫的捲曲紙頭蓋住接縫,不再以色塊畫木桿。
+	CampWorkshopArt.fit(self, CampWorkshopArt.prop(7), Rect2(_paper_rect.position.x - 7.0, _roll_y - 21.0, _paper_rect.size.x + 14.0, 36.0))
 
 
-## 《王室守則》(DS3):卷軸上的一行一行(第 k 行在卷軸上的位置是 k × LINE_GAP 像素,畫面上的 y = 咬住處 + 拉出長度 − 位置)。
-## - 第 -1、-2 行:標題「王室守則」(開始時就在金毛嘴巴下面),第 -3 行是雙線;更前面是空白的紙頭。
-## - 第 1 行起,每 rule_rows 行是一條:最上面兩行是淡淡的「第 N 條」,下面是字線。
+## 紙纖維和葉飾與字跡使用同一個 pulled_px;只裁切畫面內的紋理,停手時完全停住。
+func _draw_paper() -> void:
+	var vellum := CampWorkshopArt.texture("vellum")
+	var tile_height := _paper_rect.size.x
+	var tile_y := _roll_y + fposmod(pulled_px, tile_height) - tile_height
+	while tile_y < _paper_rect.end.y:
+		var tile := Rect2(_paper_rect.position.x, tile_y, _paper_rect.size.x, tile_height)
+		var visible_tile := tile.intersection(_paper_rect)
+		if visible_tile.has_area():
+			var source := Rect2(0.0, (visible_tile.position.y - tile_y) / tile_height * vellum.get_height(), vellum.get_width(), visible_tile.size.y / tile_height * vellum.get_height())
+			draw_texture_rect_region(vellum, Rect2(visible_tile.position + Vector2(2.0, 1.0), visible_tile.size), source, Color(0.16, 0.10, 0.08, 0.28))
+			draw_texture_rect_region(vellum, visible_tile, source)
+		tile_y += tile_height
+
+
+## 每條規條仍佔 cfg.rule_rows × LINE_GAP,與 rules_pulled() 的既有里程相同。
 func _draw_rules(paper: Rect2, screen: Vector2) -> void:
-	var first := floori((pulled_px - (screen.y - _bite_y)) / LINE_GAP) - 1
-	var last := ceili((pulled_px + (_bite_y - _roll_y)) / LINE_GAP) + 1
 	var font := _score_label.get_theme_font(&"font")
-	var rows := maxi(3, _cfg.rule_rows)
-	for k in range(maxi(first, -4), last):
-		var y := _bite_y + pulled_px - k * LINE_GAP
-		if y < _roll_y + 8.0 or y > screen.y + 12.0:
+	var title_y := _bite_y + pulled_px + LINE_GAP
+	if title_y < screen.y:
+		_draw_paper_text(font, tr(_cfg.rules_title_key), Vector2(paper.position.x + 5.0, title_y + 10.0), paper.size.x - 10.0, Color("873b32"), true, 10)
+		CampWorkshopArt.fit(self, CampWorkshopArt.prop(3), Rect2(paper.get_center().x - 7.0, title_y + 17.0, 14.0, 18.0))
+
+	var span := maxi(3, _cfg.rule_rows) * LINE_GAP
+	var first := maxi(1, floori((pulled_px + _bite_y - screen.y) / span))
+	var last := ceili((pulled_px + _bite_y - _roll_y) / span)
+	for number in range(first, last + 1):
+		var top := _bite_y + pulled_px - number * span
+		# 文字整行進入紙面後才落墨,避免在紙頭外露出半截字。
+		if top < _roll_y + 7.0 or top > screen.y:
 			continue
-		if k == -1:
-			_draw_paper_text(font, tr(_cfg.rules_title_key), Vector2(paper.position.x, y + 9.0), paper.size.x, _cfg.rules_title_color, true)
-			continue
-		if k == -3:
-			# 標題下的雙線
-			draw_rect(Rect2(paper.position.x + 6, y, paper.size.x - 12, 1), Color(_cfg.rules_title_color, 0.6))
-			draw_rect(Rect2(paper.position.x + 6, y + 2, paper.size.x - 12, 1), Color(_cfg.rules_title_color, 0.4))
-			continue
-		if k <= 0:
-			continue
-		var local := (k - 1) % rows
-		@warning_ignore("integer_division")
-		var number := (k - 1) / rows + 1
-		if local == rows - 1:
-			_draw_paper_text(font, tr(_cfg.rule_label_key) % number, Vector2(paper.position.x + 6.0, y + 9.0), -1.0, _cfg.rule_text_color, false)
-			continue
-		if local == rows - 2:
-			continue
-		# 字線:長短不一,像一行一行的小字
-		var w := 16.0 + float(posmod(k * 7, 5)) * 5.0
-		draw_rect(Rect2(paper.position.x + 7, y, w, 1), _cfg.paper_line_color)
-		var rest := minf(10.0, paper.size.x - 17.0 - w)
-		if posmod(k, 3) != 0 and local != 0 and rest >= 3.0:
-			draw_rect(Rect2(paper.position.x + 10 + w, y, rest, 1), _cfg.paper_line_color)
+		_draw_paper_text(font, tr(_cfg.rule_label_key) % number, Vector2(paper.position.x + 6.0, top + 8.0), paper.size.x - 12.0, Color("965342"), true, 8)
+		var vow := tr(VOW_KEYS[(number - 1) % VOW_KEYS.size()])
+		var vow_size := 9
+		while vow_size > 6 and font.get_string_size(vow, HORIZONTAL_ALIGNMENT_LEFT, -1.0, vow_size).x > paper.size.x - 12.0:
+			vow_size -= 1
+		draw_multiline_string(font, Vector2(paper.position.x + 6.0, top + 21.0), vow, HORIZONTAL_ALIGNMENT_CENTER, paper.size.x - 12.0, vow_size, 3, Color("65472f"), TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_GRAPHEME_BOUND)
+		CampWorkshopArt.fit(self, CampWorkshopArt.prop(3), Rect2(paper.end.x - 13.0, top + span - 13.0, 8.0, 10.0), Color(0.88, 0.75, 0.63, 0.7))
 
 
-## 在卷軸上寫字。width > 0 時置中。
-func _draw_paper_text(font: Font, text: String, baseline: Vector2, width: float, color: Color, centered: bool) -> void:
-	if font == null or text == "":
+func _draw_paper_text(font: Font, text: String, baseline: Vector2, width: float, color: Color, centered: bool, font_size: int = MinigameUi.FONT_S) -> void:
+	if font == null or text.is_empty():
 		return
 	var align := HORIZONTAL_ALIGNMENT_CENTER if centered and width > 0.0 else HORIZONTAL_ALIGNMENT_LEFT
-	draw_string(font, baseline.round(), text, align, width if centered else -1.0, MinigameUi.FONT_S, color)
+	while font_size > 7 and width > 0.0 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, font_size).x > width:
+		font_size -= 1
+	draw_string(font, baseline, text, align, width if centered else -1.0, font_size, color)
 
 
 func _draw_blot(center: Vector2, index: int) -> void:
-	var r := _cfg.ink_size * 0.5
-	var c := center.round()
-	draw_circle(c, r, _cfg.ink_color)
-	var offsets := [Vector2(-r, -2), Vector2(r - 1, 2), Vector2(2, r - 1), Vector2(-3, -r + 1)]
-	for j in offsets.size():
-		if (index + j) % 3 != 0:
-			draw_circle(c + (offsets[j] as Vector2), 2.0, _cfg.ink_color)
-	draw_rect(Rect2(c + Vector2(-2, -3), Vector2(2, 1)), Color(1, 1, 1, 0.35))
+	# 保留判定的墨漬高度;墨的尖瓣和飛濺來自原畫,不同墨漬只翻面及微轉。
+	var size_px := Vector2(_cfg.ink_size * 1.8, _cfg.ink_size + 2.0)
+	draw_set_transform(center, float(posmod(index, 3) - 1) * 0.08, Vector2(-1.0 if index % 2 else 1.0, 1.0))
+	CampWorkshopArt.fit(self, CampWorkshopArt.prop(2), Rect2(-size_px * 0.5, size_px))
+	draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
 func _draw_front() -> void:
-	var bite := Vector2(_paper_rect.position.x, _bite_y)
-	# 咬住的位置:橫跨紙面的一排齒印,墨水漬碰到這條線就要停手
-	var line_color := Color("ff6b5a") if ink_state == Ink.STOP else Color("8a6a4a")
-	for x in range(int(_paper_rect.position.x) + 3, int(_paper_rect.end.x) - 2, 4):
-		_front.draw_rect(Rect2(x, _bite_y - 1, 2, 2), line_color)
-	# 嘴巴咬住紙邊:深色的嘴與兩顆白牙
-	_front.draw_rect(Rect2(bite + Vector2(-4, -3), Vector2(7, 6)), Color("5a2a1a"))
-	_front.draw_rect(Rect2(bite + Vector2(-2, -3), Vector2(2, 2)), MinigameUi.WHITE)
-	_front.draw_rect(Rect2(bite + Vector2(-2, 1), Vector2(2, 2)), MinigameUi.WHITE)
+	# 蠟印書籤標示咬住的高度,金毛原畫本身保留嘴巴和牙齒。
+	for side: float in [-1.0, 1.0]:
+		var at := Vector2(_paper_rect.get_center().x + side * (_paper_rect.size.x * 0.5 + 3.0), _bite_y)
+		CampWorkshopArt.fit(_front, CampWorkshopArt.prop(3), Rect2(at - Vector2(3.0, 4.0), Vector2(6.0, 8.0)), Color(1.0, 0.9, 0.74, 0.85))
 
-	var head := _goldie.position + Vector2(4, -10) * _cfg.goldie_scale * 0.5
 	if state == State.PLAYING:
-		# 墨水漬快到了:金毛頭上的「!」
-		var stop_at := next_ink_stop_at()
-		var close_to_bite := stop_at - pulled_px <= _cfg.ink_warn_px
-		if ink_state == Ink.STOP or (ink_state == Ink.NONE and close_to_bite):
-			var bubble := (head + Vector2(-2, -18)).round()
-			_front.draw_rect(Rect2(bubble + Vector2(-5, -8), Vector2(11, 14)), MinigameUi.INK)
-			_front.draw_rect(Rect2(bubble + Vector2(-4, -7), Vector2(9, 12)), Color("ffd34d") if ink_state == Ink.NONE else Color("ff6b5a"))
-			_front.draw_rect(Rect2(bubble + Vector2(-1, -5), Vector2(2, 5)), MinigameUi.INK)
-			_front.draw_rect(Rect2(bubble + Vector2(-1, 1), Vector2(2, 2)), MinigameUi.INK)
-		if ink_state == Ink.STOP:
-			# 紅色的「停」手掌:蓋在滑動範圍上方,一閃一閃
-			var pulse := 0.75 + 0.25 * sin(_anim_time * 12.0)
-			var palm := Vector2(_paper_rect.get_center().x, _swipe_zone.position.y + 30.0)
-			MinigameUi.draw_stop_palm(_front, palm, Color(0.9, 0.25, 0.25, pulse))
-			# 停手的進度圈
-			var progress := clampf(_still_time / maxf(_cfg.ink_still_sec, 0.001), 0.0, 1.0)
-			_front.draw_arc(palm, 14.0, -PI / 2.0, -PI / 2.0 + TAU * progress, 24, MinigameUi.WHITE, 2.0)
-	if _ink_face_time > 0.0:
-		# 臉上沾到墨水(可愛的墨點,不是受傷)
-		for i in 4:
-			var spot := head + Vector2(-6 + i * 4, -2 + (i % 2) * 4)
-			_front.draw_circle(spot.round(), 1.5 + (i % 2), _cfg.ink_color)
-	if state == State.PLAYING:
+		_draw_ink_cue()
 		_draw_speed_lines()
+	if _ink_face_time > 0.0:
+		var head := _goldie.position + Vector2(4, -10) * _cfg.goldie_scale * 0.5
+		var fade := clampf(_ink_face_time / maxf(_cfg.ink_face_sec * 0.65, 0.001), 0.0, 1.0)
+		var splash_size := Vector2(13.0, 10.0) * _cfg.goldie_scale * 0.5
+		CampWorkshopArt.fit(_front, CampWorkshopArt.prop(2), Rect2(head - splash_size * 0.5, splash_size), Color(1, 1, 1, fade))
 	if state == State.ENDING or state == State.RESULTS:
 		_draw_tangle()
 	if _show_hint():
@@ -720,122 +735,128 @@ func _draw_front() -> void:
 	_draw_popups()
 	for f: Dictionary in _floaters:
 		var alpha := 1.0 - float(f["age"]) / 0.9
-		var font := ThemeDB.fallback_font
+		var font := _score_label.get_theme_font(&"font")
 		var col := f["color"] as Color
 		var text: String = f["text"]
-		var pos := (f["pos"] as Vector2).round()
-		_front.draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color(MinigameUi.INK, alpha))
+		var pos := f["pos"] as Vector2
+		_front.draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 1, Color(MinigameUi.INK, alpha))
 		_front.draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(col, alpha))
 
 
-## 結束:卷軸一圈圈纏住金毛,最後包成一捲,只露出頭,綁上紅色蝴蝶結。
+## 靜止環讀 _still_time;外圈金弧只顯示尚餘的完美反應窗口,不預先宣稱得獎。
+func _draw_ink_cue() -> void:
+	var distance := next_ink_stop_at() - pulled_px
+	if ink_state == Ink.NONE:
+		if distance > _cfg.ink_warn_px:
+			return
+		var near := 1.0 - clampf(distance / maxf(_cfg.ink_warn_px, 0.001), 0.0, 1.0)
+		var size_px := Vector2.ONE * lerpf(13.0, 21.0, near)
+		var cue := Vector2(_paper_rect.end.x + 15.0, _bite_y - 24.0)
+		CampWorkshopArt.fit(_front, CampWorkshopArt.prop(5), Rect2(cue - size_px * 0.5, size_px), Color(1, 1, 1, lerpf(0.4, 1.0, near)))
+		return
+
+	var palm := Vector2(_paper_rect.get_center().x, _swipe_zone.position.y + 32.0)
+	var passing := ink_state == Ink.PASSING
+	var pass_ratio := clampf(_pass_t / maxf(_cfg.ink_pass_sec, 0.001), 0.0, 1.0) if passing else 0.0
+	var alpha := 1.0 - pass_ratio
+	var progress := 1.0 if passing else clampf(_still_time / maxf(_cfg.ink_still_sec, 0.001), 0.0, 1.0)
+	var delay := maxf(0.0, _stop_elapsed - _still_time)
+	var precise := not _stop_mistake and delay <= _cfg.perfect_window_sec
+	# 將皮革原畫裁成圓章,不把素材方形底色蓋在紙上。
+	var rim := PackedVector2Array()
+	var uv := PackedVector2Array()
+	for segment in 48:
+		var direction := Vector2.from_angle(float(segment) / 48.0 * TAU)
+		rim.append(palm + direction * 22.0)
+		uv.append(Vector2.ONE * 0.5 + direction * 0.5)
+	_front.draw_polygon(rim, PackedColorArray([Color(1, 1, 1, alpha)]), uv, CampWorkshopArt.texture("medal"))
+	var ring_color := Color("f5dc8d") if precise else Color("c9d3cb")
+	_front.draw_arc(palm, 19.0, -PI * 0.5, -PI * 0.5 + TAU * progress, 48, Color(ring_color, alpha), 1.6, true)
+	if precise and not passing:
+		var allowance := 1.0 - clampf(delay / maxf(_cfg.perfect_window_sec, 0.001), 0.0, 1.0)
+		_front.draw_arc(palm, 23.0, -PI * 0.5, -PI * 0.5 + TAU * allowance, 48, Color(0.95, 0.74, 0.33, 0.8), 1.0, true)
+	var lift := Vector2(0.0, -pass_ratio * 8.0)
+	CampWorkshopArt.fit(_front, CampWorkshopArt.prop(5), Rect2(palm + lift - Vector2(14, 16), Vector2(28, 32)), Color(1, 1, 1, alpha))
+	if passing:
+		var resume_at := palm + Vector2(0, 14.0 + pass_ratio * 10.0)
+		CampWorkshopArt.fit(_front, CampWorkshopArt.prop(4), Rect2(resume_at - Vector2(9, 10), Vector2(18, 20)), Color(1, 1, 1, pass_ratio))
+
+
+## 四道原畫紙帶逐步收緊;最後一圈交疊後,紅結卷軸彈出,不遮金毛的臉。
 func _draw_tangle() -> void:
-	var t := clampf(_anim_time / 0.6, 0.0, 1.0) if state == State.ENDING else 1.0
+	var t := clampf(_anim_time / 0.8, 0.0, 1.0) if state == State.ENDING else 1.0
 	var center := _goldie.position
 	var s := _cfg.goldie_scale
-	# 卷軸的尾巴從金毛身上垂到紙上
-	_front.draw_line(center + Vector2(9, 6) * s, Vector2(_paper_rect.get_center().x, _bite_y + 20), _cfg.paper_edge_color, 6.0)
-	_front.draw_line(center + Vector2(9, 6) * s, Vector2(_paper_rect.get_center().x, _bite_y + 20), _cfg.paper_color, 4.0)
-	_front.draw_set_transform(center, _goldie.rotation)
-	if t < 1.0:
-		# 一圈一圈纏上去
-		var bands: Array[Vector2] = [Vector2(8, 0.25), Vector2(2, -0.2), Vector2(-3, 0.12), Vector2(5, -0.08)]
-		var count := ceili(t * bands.size())
-		for i in count:
-			var b := bands[i]
-			_front.draw_set_transform(center, _goldie.rotation + b.y)
-			_front.draw_rect(Rect2(Vector2(-11 * s, b.x * s - 3), Vector2(22 * s, 6)), _cfg.paper_color)
-			_front.draw_rect(Rect2(Vector2(-11 * s, b.x * s - 3), Vector2(22 * s, 1)), _cfg.paper_edge_color)
-			_front.draw_rect(Rect2(Vector2(-11 * s, b.x * s + 2), Vector2(22 * s, 1)), _cfg.paper_edge_color)
-		_front.draw_set_transform_matrix(Transform2D.IDENTITY)
-		return
-	# 包好了:一捲紙(圓角),紙上有捲起來的紋路
-	var body := Rect2(Vector2(-11, -1) * s, Vector2(22, 12) * s)
-	var ink := MinigameUi.INK
-	_front.draw_rect(body.grow(1), ink)
-	_front.draw_circle(Vector2(body.position.x, body.get_center().y), body.size.y * 0.5 + 1, ink)
-	_front.draw_circle(Vector2(body.end.x, body.get_center().y), body.size.y * 0.5 + 1, ink)
-	_front.draw_rect(body, _cfg.paper_color)
-	_front.draw_circle(Vector2(body.position.x, body.get_center().y), body.size.y * 0.5, _cfg.paper_color)
-	_front.draw_circle(Vector2(body.end.x, body.get_center().y), body.size.y * 0.5, _cfg.paper_color.darkened(0.06))
-	# 捲軸端面的螺旋
-	var end_c := Vector2(body.end.x, body.get_center().y)
-	_front.draw_arc(end_c, body.size.y * 0.32, 0.0, TAU * 0.8, 16, _cfg.paper_line_color, 2.0)
-	_front.draw_arc(end_c, body.size.y * 0.15, PI, TAU * 1.2, 12, _cfg.paper_line_color, 2.0)
-	for i in 3:
-		var x := body.position.x + 8.0 + i * 10.0
-		_front.draw_rect(Rect2(x, body.position.y + 3, 1, body.size.y - 6), _cfg.paper_line_color)
-	_front.draw_rect(Rect2(body.position + Vector2(-2, 1), Vector2(body.size.x + 4, 2)), _cfg.paper_edge_color)
-	_front.draw_rect(Rect2(Vector2(body.position.x - 2, body.end.y - 3), Vector2(body.size.x + 4, 2)), _cfg.paper_edge_color)
-	# 紅色蝴蝶結(彈出來)
-	var pop := 1.0 + 0.4 * maxf(0.0, 1.0 - (_anim_time - 0.6) / 0.25) if state == State.ENDING else 1.0
-	var knot := Vector2(body.end.x - 12.0, body.position.y + 2)
-	var bow := 5.0 * pop
-	_front.draw_colored_polygon(PackedVector2Array([knot, knot + Vector2(-bow * 1.6, -bow), knot + Vector2(-bow * 1.6, bow)]), Color("e8434f"))
-	_front.draw_colored_polygon(PackedVector2Array([knot, knot + Vector2(bow * 1.6, -bow), knot + Vector2(bow * 1.6, bow)]), Color("e8434f"))
-	_front.draw_rect(Rect2(knot - Vector2(2, 2), Vector2(4, 4)), Color("a8304a"))
-	_front.draw_rect(Rect2(knot + Vector2(-bow * 1.3, -bow * 0.5), Vector2(2, 2)), Color(1, 1, 1, 0.6))
+	var tail_from := center + Vector2(10, 7) * s
+	var tail_to := Vector2(_paper_rect.get_center().x, _bite_y + 20)
+	var tail := tail_to - tail_from
+	_front.draw_set_transform((tail_from + tail_to) * 0.5, tail.angle())
+	_front.draw_texture_rect(CampWorkshopArt.prop(7), Rect2(-tail.length() * 0.5, -5.0, tail.length(), 10.0), false)
+	var settled := clampf((t - 0.72) / 0.28, 0.0, 1.0)
+	var bands: Array[Vector2] = [Vector2(7, 0.24), Vector2(3, -0.18), Vector2(0, 0.11), Vector2(4, -0.06)]
+	for i in bands.size():
+		var winding := clampf(t * 5.0 - i, 0.0, 1.0)
+		if winding <= 0.0:
+			continue
+		var width := lerpf(29.0, 22.0, winding) * s
+		_front.draw_set_transform(center + Vector2(0, bands[i].x * s), _goldie.rotation + bands[i].y * (2.0 - winding))
+		_front.draw_texture_rect(CampWorkshopArt.prop(7), Rect2(-width * 0.5, -5.0 * s, width, 10.0 * s), false, Color(1, 1, 1, winding * (1.0 - settled)))
+	if settled > 0.0:
+		var pop := 1.0 + sin(settled * PI) * 0.12
+		_front.draw_set_transform(center + Vector2(0, 5.0 * s), _goldie.rotation, Vector2.ONE * pop)
+		CampWorkshopArt.fit(_front, CampWorkshopArt.prop(6), Rect2(Vector2(-15, -7) * s, Vector2(30, 15) * s), Color(1, 1, 1, settled))
 	_front.draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
-## 拉得快時:紙上與兩旁往下飛的速度線。
+## 紙邊的弧形氣流跟著實際拉出距離前進,靜止時不自行滑走。
 func _draw_speed_lines() -> void:
 	var span := _cfg.speed_lines_full_speed - _cfg.speed_lines_min_speed
 	var amount := clampf((_pull_speed - _cfg.speed_lines_min_speed) / maxf(span, 1.0), 0.0, 1.0)
 	if amount <= 0.0 or ink_state != Ink.NONE:
 		return
-	var top := _bite_y + 6.0
+	var top := _bite_y + 8.0
 	var height := maxf(40.0, _swipe_zone.end.y - top)
-	for side in 2:
+	for side: float in [-1.0, 1.0]:
 		for i in _cfg.speed_line_count:
-			var k := float(i * 7 + side * 3)
-			var x := _paper_rect.position.x - 8.0 - fmod(k * 5.0, 14.0) if side == 0 else _paper_rect.end.x + 6.0 + fmod(k * 5.0, 14.0)
-			var y := top + fmod(k * 37.0 + _anim_time * (180.0 + 60.0 * amount), height)
-			var length := roundf(6.0 + 14.0 * amount)
-			_front.draw_rect(Rect2(roundf(x), roundf(y), 1, length), Color(1, 1, 1, 0.15 + 0.35 * amount))
-	# 紙上的淡線(像紙在飛快地動)
-	for i in 3:
-		var y := top + fmod(i * 53.0 + _anim_time * 260.0, height)
-		_front.draw_rect(Rect2(_paper_rect.position.x + 4.0, roundf(y), _paper_rect.size.x - 8.0, 1), Color(1, 1, 1, 0.25 * amount))
+			var x := _paper_rect.get_center().x + side * (_paper_rect.size.x * 0.5 + 5.0 + i % 3 * 4.0)
+			var y := top + fposmod(pulled_px + i * 37.0 + side * 13.0, height)
+			var length := minf(6.0 + 13.0 * amount, _swipe_zone.end.y - y)
+			var stroke := PackedVector2Array([Vector2(x + side * 1.5, y), Vector2(x, y + length * 0.5), Vector2(x + side, y + length)])
+			_front.draw_polyline(stroke, Color(1.0, 0.90, 0.68, 0.15 + 0.35 * amount), 0.8, true)
 
 
-## 「完美!」「好!」的大字:彈出來、往上飄、淡出。
+## 已判定的完美／好停手落在原畫紙帶上,封蠟只在真正完美時出現。
 func _draw_popups() -> void:
 	var font := _score_label.get_theme_font(&"font")
 	for p: Dictionary in _popups:
 		var age := float(p["age"])
 		var big: bool = p["big"]
-		var font_size := MinigameUi.FONT_L if big else MinigameUi.FONT_S
 		var pop := clampf(age / 0.12, 0.0, 1.0)
 		var alpha := clampf((0.8 - age) / 0.25, 0.0, 1.0)
 		var text: String = p["text"]
-		var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-		var at := Vector2(_paper_rect.end.x + 4.0, _bite_y + 8.0 - age * 18.0)
-		at.x = minf(at.x, SafeArea.get_safe_rect().end.x - width - 2.0)
-		var color := Color("ffe066") if big else Color("bfe36d")
-		_front.draw_set_transform(at.round() + Vector2(width * 0.5, -font_size * 0.4), 0.0, Vector2.ONE * (0.6 + 0.4 * pop))
-		_front.draw_string_outline(font, Vector2(-width * 0.5, font_size * 0.4), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 6 if big else 4, Color(MinigameUi.INK, alpha))
-		_front.draw_string(font, Vector2(-width * 0.5, font_size * 0.4), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(color, alpha))
+		var size_px := Vector2(76, 36)
+		var at := Vector2(SafeArea.get_safe_rect().get_center().x, _swipe_zone.position.y + 85.0 - age * 12.0)
+		_front.draw_set_transform(at, 0.0, Vector2.ONE * (0.88 + 0.12 * pop))
+		CampWorkshopArt.fit(_front, CampWorkshopArt.prop(7), Rect2(-size_px * 0.5, size_px), Color(1, 1, 1, alpha))
+		if big:
+			CampWorkshopArt.fit(_front, CampWorkshopArt.prop(3), Rect2(-39, -16, 17, 22), Color(1, 1, 1, alpha))
+		var font_size := 13 if big else 11
+		var text_width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+		_front.draw_string(font, Vector2(-text_width * 0.5 + 2.0, 4.0), text, HORIZONTAL_ALIGNMENT_CENTER, text_width, font_size, Color(0.40, 0.20, 0.12, alpha))
 		_front.draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
-## 提示:一隻手在下半部向下滑,下面有閃動的箭頭。
+## 繪本指爪直接示範拉紙的方向;兩次手勢後退場,閒置後依原規則重現。
 func _draw_hint() -> void:
 	var zone := _swipe_zone
-	var x := _paper_rect.get_center().x + 6.0
-	var cycle := 0.9
-	var t := fmod(_anim_time, cycle) / cycle
-	var travel := minf(70.0, zone.size.y - 60.0)
-	var down := t < 0.7
-	var progress := t / 0.7 if down else 1.0 - (t - 0.7) / 0.3
-	var tip := Vector2(x, zone.position.y + 26.0 + travel * progress)
-	var alpha := 1.0 if down else 0.5
+	var x := _paper_rect.get_center().x + 4.0
+	var t := fposmod(_anim_time, 1.15) / 1.15
+	var travel := minf(65.0, zone.size.y - 60.0)
+	var down := t < 0.72
+	var progress := smoothstep(0.0, 0.72, t) if down else 1.0
+	var alpha := 1.0 if down else 1.0 - (t - 0.72) / 0.28
+	var tip := Vector2(x, zone.position.y + 23.0 + travel * progress)
 	if down:
-		# 手指劃過的軌跡
-		_front.draw_line(Vector2(x, zone.position.y + 16.0), tip, Color(1, 1, 1, 0.35), 2.0)
-	MinigameUi.draw_hand(_front, tip, down, alpha)
-	for i in 3:
-		var on := int(_anim_time * 6.0) % 3 == i
-		var cy := zone.position.y + 30.0 + i * 12.0
-		MinigameUi.draw_down_chevron(_front, Vector2(_paper_rect.position.x - 26.0, cy), 5.0, Color(1, 0.95, 0.6, 0.9 if on else 0.3))
-		MinigameUi.draw_down_chevron(_front, Vector2(_paper_rect.end.x + 26.0, cy), 5.0, Color(1, 0.95, 0.6, 0.9 if on else 0.3))
+		var start := Vector2(x, zone.position.y + 15.0)
+		_front.draw_polyline(PackedVector2Array([start, start.lerp(tip, 0.5) + Vector2(-2.0, 0.0), tip]), Color(1.0, 0.92, 0.70, 0.28), 1.5, true)
+	CampWorkshopArt.fit(_front, CampWorkshopArt.prop(4), Rect2(tip - Vector2(13.0, 24.0), Vector2(26.0, 28.0)), Color(1, 1, 1, alpha))

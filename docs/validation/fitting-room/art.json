@@ -1,0 +1,26 @@
+{
+  "generator": "OpenAI GPT Image; 2026-11-30 Hong Kong",
+  "reference": "assets/illustrated/equipment/atelier_cabinets.webp",
+  "reference_sha256": "6a688271ee2dfe5052da3460a9e7e7834752072d5768dbb4bea676bd6e970c6f",
+  "reference_preparation": "The existing cabinet atlas was reduced proportionally to 330x330 for the palette reference.",
+  "original": "docs/validation/fitting-room/source/paired-alcoves.png",
+  "original_receipt": {
+    "sha256": "bd2468c2aa2f04cffe6f2e65117859554a42af77bf1df837a610f752fc943a1b",
+    "bytes": 2304650,
+    "pixels": [
+      1881,
+      836
+    ]
+  },
+  "shipped": "assets/illustrated/equipment/fitting_gallery.webp",
+  "shipped_receipt": {
+    "sha256": "f8c0e24b84325871c3c9147d1471dc5da4dd5a28313e221243613fd581555942",
+    "bytes": 57710,
+    "pixels": [
+      720,
+      320
+    ]
+  },
+  "direction": "Two empty, equally lit walnut bays with carved gold paw heraldry, pine curtains, matched brass footmarks and tools at the outer edges. The live game draws the two figures independently, at a shared scale.",
+  "processing": "ImageMagick Lanczos resize to width 720; strip metadata; WebP quality 88."
+}

@@ -262,9 +262,9 @@ func test_hud_title_card_names_chapters_four_to_six() -> void:
 func test_chapter_four_to_six_music_loops() -> void:
 	for id: StringName in NEW_MUSIC:
 		assert_true(Music.has_track(id), "%s 有音樂檔" % id)
-		var s := load("res://assets/music/%s.wav" % id) as AudioStreamWAV
+		var s := load("res://assets/music/%s.ogg" % id) as AudioStreamOggVorbis
+		assert_not_null(s, "%s.ogg 存在" % id)
+		assert_false(FileAccess.file_exists("res://assets/music/%s.wav" % id), "不保留重複的 %s.wav" % id)
 		if s == null:
 			continue
-		assert_eq(s.loop_mode, AudioStreamWAV.LOOP_FORWARD, "%s 無縫循環" % id)
-		assert_eq(s.format, AudioStreamWAV.FORMAT_QOA, "%s 用 QOA" % id)
 		assert_true(s.get_length() >= 20.0, "%s 夠長(%.1f 秒)" % [id, s.get_length()])

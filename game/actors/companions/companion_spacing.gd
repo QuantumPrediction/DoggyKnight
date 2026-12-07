@@ -103,3 +103,28 @@ static func back_spot(who: Node2D, player: Node2D, distance: float) -> Vector2:
 				best = d
 				away = (player.global_position - enemy.global_position).normalized()
 	return player.global_position + away * distance
+
+
+## SSOT Round Table Rally status publisher for non-Bedivere companions when no BulldogCompanion is present.
+static func publish_fallback_rally(who: Node, celebrating: bool, dazed: bool, cooldown_left: float, last_key: String) -> String:
+	if who == null or not who.is_inside_tree() or who.is_queued_for_deletion():
+		return last_key
+	var first_other: Node = null
+	for node in who.get_tree().get_nodes_in_group(COMPANION_GROUP):
+		if node is BulldogCompanion and not node.is_queued_for_deletion():
+			return last_key
+		if first_other == null and not node.is_queued_for_deletion():
+			first_other = node
+	if first_other != who:
+		return last_key
+	var st: StringName = &"ready"
+	if celebrating:
+		st = &"unavailable"
+	elif dazed:
+		st = &"dazed"
+	elif cooldown_left > 0.0:
+		st = &"cooldown"
+	var key := "%s:%d" % [st, ceili(cooldown_left)]
+	if key != last_key:
+		EventBus.companion_guard_state.emit(st, cooldown_left, 0.0)
+	return key

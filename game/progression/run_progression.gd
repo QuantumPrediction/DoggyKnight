@@ -158,7 +158,7 @@ func rebuild_stats() -> void:
 	var stats := base.duplicate() as StatBlock
 	if meta != null:
 		meta.apply_to(stats, base)
-	TrickDeck.apply_modifiers(stats, base, EquipmentInventory.bonuses(GameState.run_equipment, String(GameState.hero_class)).mods, difficulty.min_damage_taken_mult)
+	TrickDeck.apply_modifiers(stats, base, EquipmentInventory.bonuses(GameState.run_equipment, GameState.equipment_identity()).mods, difficulty.min_damage_taken_mult)
 	var route := BuildRoutes.get_route(GameState.run_route)
 	if route != null and route.hero == GameState.hero_class:
 		TrickDeck.apply_modifiers(stats, base, route.modifiers, difficulty.min_damage_taken_mult)
@@ -168,6 +168,10 @@ func rebuild_stats() -> void:
 			TrickDeck.apply_modifiers(stats, base, trick.stat_modifiers, difficulty.min_damage_taken_mult)
 	for mods in run_modifiers:
 		TrickDeck.apply_modifiers(stats, base, mods, difficulty.min_damage_taken_mult)
+	if GameState.mode == &"endless":
+		var season_mods := EndlessSeason.active_stat_modifiers()
+		if not season_mods.is_empty():
+			TrickDeck.apply_modifiers(stats, base, season_mods, difficulty.min_damage_taken_mult)
 	if GameState.player_stats == null:
 		GameState.player_stats = stats
 	else:
@@ -218,11 +222,9 @@ func apply_trick(trick: TrickData) -> void:
 	if trick.is_evolution:
 		_evolve(trick)
 		return
-	var copies := 1 + maxi(0, bonus_trick_levels)
+	var copies := trick.levels_granted(TrickDeck.count_in(GameState.active_tricks, trick.id), bonus_trick_levels)
 	bonus_trick_levels = 0
 	for i in copies:
-		if i > 0 and trick.max_level > 0 and TrickDeck.count_in(GameState.active_tricks, trick.id) >= trick.max_level:
-			break
 		GameState.active_tricks.append(trick.id)
 		if not trick.stat_modifiers.is_empty():
 			TrickDeck.apply_modifiers(GameState.player_stats, GameState.base_stats(), trick.stat_modifiers,
@@ -290,6 +292,8 @@ func _offer_next() -> void:
 		return
 	_current_offer = _deck.draw(difficulty.trick_offer_count, rng, GameState.active_tricks)
 	_current_offer = BuildRoutes.guide_offer(_current_offer, _deck, GameState.active_tricks, GameState.run_route)
+	_current_offer = AttackTechniques.guide_offer(_current_offer, _deck, GameState.active_tricks,
+			GameState.hero_class, GameState.hero_level, GameState.run_route)
 	if _current_offer.is_empty():
 		push_warning("RunProgression: 沒有可抽的把戲,略過這次選擇")
 		cancel_choices()

@@ -106,7 +106,7 @@ extends Resource
 ## - 第四章起三個輪流:4 章接魚、卷軸;5 章卷軸、叫醒騎士;6 章叫醒騎士、接魚。
 @export var minigame_rotation: Array[PackedScene] = []
 ## 每個輪流小遊戲的按鈕文字(翻譯鍵,和 minigame_rotation 同一次序)。
-@export var minigame_rotation_keys: PackedStringArray = []
+@export var minigame_rotation_keys: Array[StringName] = []
 ## v2.7:第幾章起在前幾個小遊戲之間輪流(章 → 數量;用不大於這一章的最大的章)。
 ## 例如 {2: 2, 4: 3}:第二、三章用前 2 個,第四章起用前 3 個。沒有寫時用全部。
 @export var minigame_rotation_counts: Dictionary[int, int] = {}

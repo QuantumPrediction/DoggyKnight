@@ -1,8 +1,9 @@
 class_name CombatReadout
 extends Control
 ## Combat clocks come exclusively from the current player's EventBus snapshots.
-const WIDTH := 78.0
-const HEIGHT := 42.0
+const WIDTH := 70.0
+const HEIGHT := 32.0
+const METER_Y := 20.0
 var action: Label
 var detail: Label
 var dodge: Label
@@ -17,13 +18,13 @@ var _panel := StyleBoxFlat.new()
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	size = Vector2(WIDTH, HEIGHT)
-	_panel.bg_color = Color("142a2bed")
-	_panel.border_color = Color("8f8066")
+	_panel.bg_color = Color("102627b2")
+	_panel.border_color = Color("a68d62cc")
 	_panel.set_border_width_all(1)
 	_panel.set_corner_radius_all(4)
-	action = _label(Vector2(5, 2))
-	detail = _label(Vector2(5, 14))
-	dodge = _label(Vector2(5, 29), 6)
+	action = _label(Vector2(4, 2), 6, 9)
+	detail = _label(Vector2(4, 11), 6, 8)
+	dodge = _label(Vector2(4, 22), 5, 7)
 	EventBus.player_tactics_changed.connect(_on_status)
 	EventBus.level_completed.connect(_on_ended)
 	EventBus.level_failed.connect(_on_ended)
@@ -31,7 +32,7 @@ func _ready() -> void:
 	hide()
 	EventBus.player_combat_status_requested.emit()
 
-func _label(at: Vector2, font_size: int = 7) -> Label:
+func _label(at: Vector2, font_size: int = 6, row_height: float = 8.0) -> Label:
 	var label := UiKit.label("", &"LabelLight")
 	label.position = at
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -41,7 +42,7 @@ func _label(at: Vector2, font_size: int = 7) -> Label:
 	add_child(label)
 	# Apply the compact row size after its font/theme; the default font minimum
 	# otherwise leaves a taller control even after the font is made smaller.
-	label.size = Vector2(WIDTH - 10, 11)
+	label.size = Vector2(WIDTH - 8, row_height)
 	return label
 
 func _on_status(value: Dictionary) -> void:
@@ -62,9 +63,9 @@ func _on_status(value: Dictionary) -> void:
 		key = "UI_TACTIC_WARNING_OVERLAP"
 	elif warning_active:
 		key = "UI_TACTIC_WARNING_LOCKED" if int(status.get("locked_warning_count", 0)) > 0 else "UI_TACTIC_WARNING_TRACKING"
-	action.size.x = WIDTH - (22.0 if warning_active else 10.0)
+	action.size.x = WIDTH - (18.0 if warning_active else 8.0)
 	action.add_theme_color_override("font_color", Color("ffe0ae") if warning_active else Color("fff0cf"))
-	_panel.border_color = Color("edb779") if warning_active else Color("8f8066")
+	_panel.border_color = Color("edb779") if warning_active else Color("a68d62cc")
 	_panel.set_border_width_all(2 if warning_active else 1)
 	action.text = tr(key)
 	if status.hero == &"archer":
@@ -73,6 +74,10 @@ func _on_status(value: Dictionary) -> void:
 	else:
 		meter = 1.0 - clampf(float(status.attack_left) / float(status.attack_total), 0.0, 1.0)
 		detail.text = tr("UI_TACTIC_ATTACK_WAIT") % (ceilf(float(status.attack_left) * 10.0) / 10.0) if status.phase == &"recovering" else tr("UI_TACTIC_STOP_" + hero.to_upper())
+	var character: Dictionary = status.get("character", {})
+	if not character.is_empty():
+		detail.text = tr(character.key)
+		meter = clampf(float(character.fraction), 0.0, 1.0)
 	match status.roll:
 		&"absent": dodge.text = tr("UI_TACTIC_DODGE")
 		&"rolling": dodge.text = tr("UI_TACTIC_ROLL_ACTIVE") % (ceilf(float(status.roll_active_left) * 10.0) / 10.0)
@@ -89,14 +94,18 @@ func _on_ended(_id: StringName) -> void:
 func _on_downed() -> void:
 	hide()
 
+func resume_after_revive() -> void:
+	_ended = false
+	EventBus.player_combat_status_requested.emit()
+
 func _draw() -> void:
 	draw_style_box(_panel, Rect2(Vector2.ZERO, size))
 	if warning_active:
 		# A steady shape + words, not colour or flashing alone. No extra HUD area.
-		var center := Vector2(WIDTH - 8, 8)
-		var triangle := PackedVector2Array([center + Vector2(0, -4), center + Vector2(4, 4), center + Vector2(-4, 4), center + Vector2(0, -4)])
+		var center := Vector2(WIDTH - 7, 6)
+		var triangle := PackedVector2Array([center + Vector2(0, -3.5), center + Vector2(3.5, 3.5), center + Vector2(-3.5, 3.5), center + Vector2(0, -3.5)])
 		draw_polyline(triangle, Color("ffe0ae"), 1.0, true)
 		draw_line(center + Vector2(0, -1), center + Vector2(0, 1), Color("ffe0ae"), 1.0)
-		draw_circle(center + Vector2(0, 2.5), 0.55, Color("ffe0ae"))
-	draw_rect(Rect2(5, 27, size.x - 10, 1), Color("45615d"))
-	draw_rect(Rect2(5, 27, (size.x - 10) * meter, 1), accent)
+		draw_circle(center + Vector2(0, 2.2), 0.5, Color("ffe0ae"))
+	draw_rect(Rect2(4, METER_Y, size.x - 8, 1.5), Color("45615db8"))
+	draw_rect(Rect2(4, METER_Y, (size.x - 8) * meter, 1.5), accent)

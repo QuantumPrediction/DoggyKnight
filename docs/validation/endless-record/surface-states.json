@@ -1,0 +1,195 @@
+{
+  "camps": [
+    {
+      "button": true,
+      "ch": 1,
+      "friend_dialogue_keys": {},
+      "menu": true,
+      "stop": 1,
+      "toast": "即將開放"
+    },
+    {
+      "button": true,
+      "ch": 1,
+      "friend_dialogue_keys": {},
+      "menu": true,
+      "stop": 2,
+      "toast": "即將開放"
+    },
+    {
+      "button": true,
+      "ch": 2,
+      "friend_dialogue_keys": {},
+      "menu": true,
+      "stop": 1,
+      "toast": "即將開放"
+    },
+    {
+      "button": true,
+      "ch": 2,
+      "friend_dialogue_keys": {},
+      "menu": true,
+      "stop": 2,
+      "toast": "即將開放"
+    },
+    {
+      "button": true,
+      "ch": 3,
+      "friend_dialogue_keys": {},
+      "menu": true,
+      "stop": 1,
+      "toast": "即將開放"
+    },
+    {
+      "button": true,
+      "ch": 3,
+      "friend_dialogue_keys": {},
+      "menu": true,
+      "stop": 2,
+      "toast": "即將開放"
+    },
+    {
+      "button": true,
+      "ch": 4,
+      "friend_dialogue_keys": {
+        "tristan": "CAMP_TRISTAN_04"
+      },
+      "menu": true,
+      "stop": 1,
+      "toast": "即將開放"
+    },
+    {
+      "button": true,
+      "ch": 4,
+      "friend_dialogue_keys": {
+        "tristan": "CAMP_TRISTAN_03"
+      },
+      "menu": true,
+      "stop": 2,
+      "toast": "即將開放"
+    },
+    {
+      "button": true,
+      "ch": 5,
+      "friend_dialogue_keys": {
+        "gawain": "CAMP_GAWAIN_01"
+      },
+      "menu": true,
+      "stop": 1,
+      "toast": "即將開放"
+    },
+    {
+      "button": true,
+      "ch": 5,
+      "friend_dialogue_keys": {
+        "gawain": "CAMP_GAWAIN_03"
+      },
+      "menu": true,
+      "stop": 2,
+      "toast": "即將開放"
+    },
+    {
+      "button": true,
+      "ch": 6,
+      "friend_dialogue_keys": {
+        "gawain": "CAMP_GAWAIN_04",
+        "tristan": "CAMP_TRISTAN_03"
+      },
+      "menu": true,
+      "stop": 1,
+      "toast": "即將開放"
+    },
+    {
+      "button": true,
+      "ch": 6,
+      "friend_dialogue_keys": {
+        "gawain": "CAMP_GAWAIN_04",
+        "lady_lake": "CAMP_LADY_01",
+        "morgana": "",
+        "tristan": "CAMP_TRISTAN_04"
+      },
+      "menu": true,
+      "stop": 2,
+      "toast": "即將開放"
+    }
+  ],
+  "minigames": {
+    "fish": {
+      "before": 5,
+      "enter": 5,
+      "grade": 0,
+      "pad": 5,
+      "reward_label": "滿意度 +0",
+      "rewards": {
+        "bonus": 0.0,
+        "satisfaction": 0,
+        "snacks": 0,
+        "vigor": 0
+      },
+      "score": 31,
+      "touch": 6
+    },
+    "scroll": {
+      "before": 5,
+      "enter": 5,
+      "grade": 0,
+      "pad": 5,
+      "reward_label": "滿意度 +0",
+      "rewards": {
+        "bonus": 0.0,
+        "satisfaction": 0,
+        "snacks": 0,
+        "vigor": 0
+      },
+      "score": 0,
+      "touch": 6
+    },
+    "wake": {
+      "before": 5,
+      "enter": 5,
+      "grade": 0,
+      "pad": 5,
+      "reward_label": "滿意度 +0",
+      "rewards": {
+        "bonus": 0.0,
+        "satisfaction": 0,
+        "snacks": 0,
+        "vigor": 0
+      },
+      "score": 0,
+      "touch": 6
+    }
+  },
+  "purchase": {
+    "balance": 0,
+    "level": 1,
+    "next_effect": "攻擊力 +8%→+16%"
+  },
+  "training": {
+    "agility": {
+      "can_buy": true,
+      "effect": "移動速度 +0%→+5%",
+      "price": "8"
+    },
+    "loyalty": {
+      "can_buy": true,
+      "effect": "忠誠累積 +0%→+10%",
+      "price": "8"
+    },
+    "luck": {
+      "can_buy": false,
+      "effect": "寶箱零食 +0%→+15%",
+      "price": "12"
+    },
+    "strength": {
+      "can_buy": true,
+      "effect": "攻擊力 +0%→+8%",
+      "price": "10"
+    },
+    "vitality": {
+      "can_buy": true,
+      "effect": "活力上限 +0%→+10%",
+      "price": "10"
+    }
+  }
+}

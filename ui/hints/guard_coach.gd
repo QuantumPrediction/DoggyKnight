@@ -3,7 +3,7 @@ extends Control
 ## Optional, non-modal lesson. All observations come from production combat signals.
 const ATLAS: Texture2D = preload("res://assets/illustrated/combat/guard_lesson_atlas.png")
 const CONFIG: HudConfig = preload("res://ui/hud/hud_config.tres")
-const HEIGHT: float = 40.0
+const HEIGHT: float = 32.0
 var icon: TextureRect
 var heading: Label
 var instruction: Label
@@ -45,8 +45,8 @@ func _ready() -> void:
 	var plate := Panel.new()
 	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("102b2ef0")
-	style.border_color = Color("af915d")
+	style.bg_color = Color("102b2ed4")
+	style.border_color = Color("af915dd9")
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(5)
 	plate.add_theme_stylebox_override("panel", style)
@@ -57,27 +57,27 @@ func _ready() -> void:
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	icon.position = Vector2(3, 3)
-	icon.size = Vector2(28, 28)
+	icon.position = Vector2(3, 4)
+	icon.size = Vector2(24, 24)
 	_surface.add_child(icon)
 	heading = UiKit.label("", &"LabelLight")
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	heading.add_theme_font_size_override("font_size", 8)
+	heading.add_theme_font_size_override("font_size", 7)
 	heading.add_theme_color_override("font_color", Color("f6d99a"))
-	heading.position = Vector2(33, 2)
+	heading.position = Vector2(30, 1)
 	heading.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_surface.add_child(heading)
 	instruction = UiKit.label("", &"LabelLight")
 	instruction.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	instruction.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	instruction.add_theme_font_size_override("font_size", 7)
-	instruction.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	instruction.position = Vector2(33, 13)
+	instruction.add_theme_font_size_override("font_size", 6)
+	instruction.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	instruction.position = Vector2(30, 10)
 	instruction.add_theme_constant_override("line_spacing", 0)
 	instruction.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_surface.add_child(instruction)
-	dismiss_button = UiKit.button("×", &"ButtonAlt", Vector2(24, 36))
-	dismiss_button.add_theme_font_size_override("font_size", 10)
+	dismiss_button = UiKit.button("×", &"ButtonAlt", Vector2(24, 28))
+	dismiss_button.add_theme_font_size_override("font_size", 9)
 	dismiss_button.tooltip_text = tr("UI_GUARD_LESSON_SKIP")
 	dismiss_button.focus_mode = Control.FOCUS_NONE
 	dismiss_button.add_to_group(&"ui_touch_blocker")
@@ -218,7 +218,7 @@ func _refresh() -> void:
 		return
 	var step := 0
 	var title_key := "UI_COACH_EVADE"
-	var body_key := "UI_COACH_START_PC" if OS.has_feature("pc") else "UI_COACH_START_TOUCH"
+	var body_key := "UI_COACH_START_PC" if UiKit.uses_keyboard_hints() else "UI_COACH_START_TOUCH"
 	if completed:
 		step = 2
 		title_key = "UI_COACH_DONE"

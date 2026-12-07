@@ -5,7 +5,7 @@ extends Node
 ## 夜裡的圓桌與營火,卸下盔甲的金毛趴在火旁搖尾巴;第 3 關以後鬥牛犬也坐在火旁。三個入口:
 ## - 小遊戲「拉扯王室卷軸」(玩完回到這裡,獎勵已套用到 GameState)
 ## - 訓練(v2.4 DV1):打開 game/camp/training.tscn(用零食買永久升級),關掉後回到選單
-## - 同伴(預留,按下顯示「即將開放」)
+## - 同伴：從火邊實際在場的人中選一位，交談、聽琴或看他施法。
 ## - 繼續冒險:發出 EventBus.camp_left。營地不會自己消失,由 B 線的流程移除。
 ## 點金毛可以摸摸頭:冒愛心、播 pet、手機輕震,滿意度小幅增加(每次營地有上限,見 CampConfig)。
 ##
@@ -33,6 +33,13 @@ extends Node
 ##   (tap_friend(),訊號 friend_spoke)。
 ## - 場景:第四章海灘營火與星空、第五章雪山小屋與溫泉蒸氣、第六章秋天山丘上的野外圓桌(CampChapterScenes)。
 ## - 小遊戲:第四章起三個輪流(加上「接住跳跳魚」FishMinigame,見 CampConfig.minigame_rotation_counts)。
+
+const Company := preload("res://game/camp/camp_company.gd")
+const Waystation := preload("res://game/camp/camp_waystation.gd")
+const FieldArt := preload("res://ui/illustrated/campaign_field_art.gd")
+const TRAINING_DEFAULTS := preload("res://game/camp/training_config.tres")
+const GAUGE_WIDTH := 55.0
+const HEAD_WIDTH := 172.0
 
 const DEFAULT_GOLDIE_FRAMES_PATH: String = "res://game/camp/art/camp_goldie_frames.tres"
 const FALLBACK_GOLDIE_FRAMES_PATH: String = "res://assets/sprites/goldie/goldie_frames.tres"
@@ -63,9 +70,12 @@ signal friend_spoke(id: StringName, key: String)
 ## v2.4:訓練介面打開、關閉;在訓練裡買了一級(B 線想立即套用時可以聽這個)。
 signal training_opened(training: CampTraining)
 signal training_closed()
+signal company_closed()
 signal training_upgraded(id: StringName, new_level: int)
 
 @export var config: CampConfig
+## Active chapter supplied by the campaign before entering.
+var route_chapter: ChapterData
 
 var minigame_plays: int = 0
 var last_grade: int = -1
@@ -96,13 +106,28 @@ var _embers: CPUParticles2D
 var _smoke: CPUParticles2D
 var _front: Control
 var _stats: Control
+var _header: Panel
 var _title: Label
+var _camp_stamp: TextureRect
+var _stop: Label
+var _wallet: Label
+var _wallet_caption: Label
+var _vigor_amount: Label
+var _satisfaction_amount: Label
+var _training_entries: Array[Dictionary]
+var _activity_detail: Label
+var _training_detail: Label
+var _company_detail: Label
+var _equipment_detail: Label
+var _destination: Label
+var _equipment_button: Button
 var _vigor_label: Label
 var _satisfaction_label: Label
 var _bonus_label: Label
 var _menu: VBoxContainer
 var _minigame_button: Button
 var _training_button: Button
+var _company: CampCompany
 var _companion_button: Button
 var _continue_button: Button
 var _toast: Label
@@ -158,18 +183,27 @@ func _ready() -> void:
 	if config == null:
 		config = CampConfig.new()
 	_load_defaults()
+	if route_chapter == null and GameState.chapter in range(1, GameState.CHAPTER_COUNT + 1):
+		var chapter_path := "res://data/levels/chapter_%d.tres" % GameState.chapter
+		if ResourceLoader.exists(chapter_path):
+			route_chapter = load(chapter_path) as ChapterData
+	_training_entries = _read_training_entries()
 	_rng.seed = 2026
 	_line_rng.randomize()
 	_build()
 	_shown_vigor = _vigor_ratio()
 	_shown_satisfaction = _satisfaction_ratio()
 	_refresh_stats()
+	EventBus.snacks_changed.connect(func(_snacks: int) -> void: _refresh_stats())
+	EventBus.vigor_changed.connect(func(_vigor: int, _maximum: int) -> void: _refresh_stats())
 	_layout()
 	_fade_in()
 	if config.music_track != &"":
 		Music.play(config.music_track)
 	EventBus.camp_entered.emit()
 	_start_story()
+	if not _story_playing:
+		_minigame_button.grab_focus(true)
 
 
 func _load_defaults() -> void:
@@ -213,6 +247,48 @@ func _load_defaults() -> void:
 		var snack := load(SNACK_FRAMES_PATH) as SpriteFrames
 		if snack != null and snack.has_animation(&"default") and snack.get_frame_count(&"default") > 0:
 			_snack_texture = snack.get_frame_texture(&"default", 0)
+
+
+func _read_training_entries() -> Array[Dictionary]:
+	if config.training_scene == null:
+		return []
+	var panel := config.training_scene.instantiate()
+	var entries: Array[Dictionary] = []
+	if panel is CampTraining:
+		var settings: TrainingConfig = panel.config if panel.config != null else TRAINING_DEFAULTS
+		entries = TrainingShop.load_entries(settings.upgrade_paths)
+	panel.free()
+	return entries
+
+
+## Keep pad events local to the camp controls that currently own focus.
+func _input(event: InputEvent) -> void:
+	if not event is InputEventJoypadButton or _menu == null:
+		return
+	var owner := get_viewport().gui_get_focus_owner()
+	var controls: Control = _company if _company != null else _menu
+	if owner == null or not controls.is_visible_in_tree() or not controls.is_ancestor_of(owner):
+		return
+	var pad := event as InputEventJoypadButton
+	var action: StringName
+	match pad.button_index:
+		JOY_BUTTON_A: action = &"ui_accept"
+		JOY_BUTTON_B when _company != null:
+			if pad.pressed:
+				_company.back()
+			get_viewport().set_input_as_handled()
+			return
+		JOY_BUTTON_DPAD_LEFT: action = &"ui_left"
+		JOY_BUTTON_DPAD_RIGHT: action = &"ui_right"
+		JOY_BUTTON_DPAD_UP: action = &"ui_up"
+		JOY_BUTTON_DPAD_DOWN: action = &"ui_down"
+		_: return
+	if not pad.is_action(action):
+		var mapped := InputEventAction.new()
+		mapped.action = action
+		mapped.pressed = pad.pressed
+		get_viewport().push_input(mapped, true)
+		get_viewport().set_input_as_handled()
 
 
 func _process(delta: float) -> void:
@@ -381,17 +457,22 @@ func story_path() -> String:
 
 
 ## 按下「拉扯王室卷軸」。測試與沙盒也可以直接呼叫。
-func open_minigame() -> void:
-	if has_left or _minigame != null or _story_playing or _training != null:
+func open_minigame(visit_activity: StringName = &"") -> void:
+	if has_left or not _menu.visible or _minigame != null or _story_playing or _training != null:
 		return
 	Sfx.play(&"ui_tap")
 	if config.minigame_plays_per_visit > 0 and minigame_plays >= config.minigame_plays_per_visit:
 		_show_toast(tr("CAMP_MINIGAME_DONE"))
 		return
-	if _minigame_scene == null:
+	var selected := _minigame_scene
+	if visit_activity != &"":
+		var index := config.minigame_rotation_keys.find(visit_activity)
+		if index >= 0 and index < config.minigame_rotation.size():
+			selected = config.minigame_rotation[index]
+	if selected == null:
 		_show_toast(tr("UI_COMING_SOON"))
 		return
-	_minigame = _minigame_scene.instantiate() as MinigameBase
+	_minigame = selected.instantiate() as MinigameBase
 	if _minigame == null:
 		push_error("CampConfig.minigame_scene 的根節點必須繼承 MinigameBase")
 		return
@@ -408,7 +489,7 @@ func open_minigame() -> void:
 
 ## 按下「訓練」(v2.4 DV1):打開訓練介面,蓋在營地上面;關掉後回到選單。
 func open_training() -> void:
-	if has_left or _minigame != null or _story_playing or _training != null:
+	if has_left or not _menu.visible or _minigame != null or _story_playing or _training != null:
 		return
 	if config.training_scene == null:
 		Sfx.play(&"ui_tap")
@@ -421,29 +502,98 @@ func open_training() -> void:
 	Sfx.play(&"ui_tap")
 	_training.closed.connect(_on_training_closed)
 	_training.upgraded.connect(func(id: StringName, level: int) -> void: training_upgraded.emit(id, level))
-	_toast.visible = false
 	_toast_left = 0.0
-	_merlin_bubble.hide_bubble()
+	_set_camp_visible(false)
 	_root.add_child(_training)
 	_root.move_child(_fade, -1)
 	training_opened.emit(_training)
 
 
-## 按下「同伴」(預留入口)。
+## Only characters whose camp actors are present get a seat. The chapter-five crystal ball is scenery.
+func company_members() -> Array[StringName]:
+	var ids: Array[StringName] = []
+	if is_merlin_visible():
+		ids.append(&"lady_lake" if is_lady_hosting() else &"merlin")
+	if is_bulldog_visible():
+		ids.append(&"bulldog")
+	if is_lancelot_visible():
+		ids.append(&"lancelot")
+	for id in friend_ids():
+		if is_friend_visible(id):
+			ids.append(id)
+	return ids
+
+
 func open_companion() -> void:
-	if has_left or _story_playing or _training != null:
+	if has_left or not _menu.visible or _story_playing or _training != null or _minigame != null or _company != null:
+		return
+	var members := company_members()
+	if members.is_empty():
 		return
 	Sfx.play(&"ui_tap")
-	_show_toast(tr("UI_COMING_SOON"))
+	_menu.hide()
+	_toast.hide()
+	_toast_left = 0.0
+	_merlin_bubble.hide_bubble()
+	_refresh_stats()
+	_company = Company.new()
+	_company.visit_requested.connect(_visit_company)
+	_company.closed.connect(_close_company)
+	_root.add_child(_company)
+	_company.present(members)
+
+
+func _visit_company(id: StringName) -> void:
+	if _company == null or not _company.members.has(id):
+		return
+	var line := ""
+	match id:
+		&"merlin":
+			line = tap_merlin()
+		&"lady_lake" when is_lady_hosting():
+			line = tap_merlin()
+		&"bulldog":
+			if tap_bulldog():
+				line = "CAMP_BULLDOG_BARK"
+		&"lancelot":
+			line = tap_lancelot()
+		_:
+			var before := friend_taps
+			line = tap_friend(id)
+			if id == &"morgana" and friend_taps > before and line.is_empty():
+				line = "UI_CAMP_MORGANA_GESTURE"
+	if not line.is_empty():
+		# Preserve the stage action and give the player time to read its original line.
+		_merlin_bubble.hide_bubble()
+		_company.show_response(id, tr(line))
+
+
+func _close_company() -> void:
+	if _company == null:
+		return
+	_company.hide()
+	_company.queue_free()
+	_company = null
+	_menu.show()
+	_companion_button.grab_focus(true)
+	_refresh_stats()
+	company_closed.emit()
+
+
+func set_armory_open(value: bool) -> void:
+	_menu.visible = not value
+	if not value:
+		_refresh_stats()
+		_equipment_button.grab_focus(true)
 
 
 ## 按下「繼續冒險」。
 func leave_camp() -> void:
-	if has_left or _minigame != null or _story_playing or _training != null:
+	if has_left or not _menu.visible or _minigame != null or _story_playing or _training != null:
 		return
 	has_left = true
 	Sfx.play(&"ui_tap")
-	for button: Button in [_minigame_button, _training_button, _companion_button, _continue_button]:
+	for button: Button in [_minigame_button, _training_button, _companion_button, _equipment_button, _continue_button]:
 		button.disabled = true
 	EventBus.camp_left.emit()
 
@@ -465,23 +615,27 @@ func pet_goldie() -> bool:
 			and GameState.satisfaction < MinigameGrading.SATISFACTION_MAX
 	if rewarded:
 		pet_rewards += 1
+		var before := GameState.satisfaction
 		GameState.satisfaction = clampi(GameState.satisfaction + config.pet_satisfaction_gain,
 				MinigameGrading.SATISFACTION_MIN, MinigameGrading.SATISFACTION_MAX)
-		_flying_hearts.append({"from": _goldie.head_position() + Vector2(0, -10), "age": 0.0})
+		_flying_hearts.append({"from": _goldie.head_position() + Vector2(0, -10), "age": 0.0,
+				"gain": GameState.satisfaction - before})
+		_satisfaction_amount.text = "%d/%d" % [GameState.satisfaction, MinigameGrading.SATISFACTION_MAX]
 	goldie_petted.emit(rewarded)
 	return rewarded
 
 
 ## 點鬥牛犬:「汪!」
-func tap_bulldog() -> void:
+func tap_bulldog() -> bool:
 	if has_left or _minigame != null or not is_bulldog_visible() or _story_playing or _training != null:
-		return
+		return false
 	if _bark_left > config.bulldog_bark_sec * 0.5:
-		return
+		return false
 	_bark_left = config.bulldog_bark_sec
 	_bulldog_hop = 0.3
 	Sfx.play(&"bark")
 	Haptics.play(&"light")
+	return true
 
 
 ## 點梅林:施法、閃光、magic 音效、輕震,對話泡泡說一句 CAMP_MERLIN_XX。
@@ -539,7 +693,7 @@ func tap_friend(id: StringName) -> String:
 	if friend.data.sfx != &"":
 		Sfx.play(friend.data.sfx, 0.0, friend.data.sfx_pitch)
 	Haptics.play(&"light")
-	var key := _next_line(id, friend.data.lines)
+	var key := _next_line(id, PackedStringArray(friend.data.lines))
 	if key != "":
 		_merlin_bubble.show_text(tr(key), friend.speech_anchor(), config.merlin_bubble_sec)
 	friend_spoke.emit(id, key)
@@ -601,6 +755,7 @@ func _end_story() -> void:
 	_intro = 0.0      # 選單從下面滑出來
 	_animate_menu()
 	_refresh_stats()
+	_minigame_button.grab_focus(true)
 	story_finished.emit()
 
 
@@ -680,11 +835,12 @@ func _on_minigame_closed() -> void:
 	_minigame.queue_free()
 	_minigame = null
 	_set_camp_visible(true)
+	_minigame_button.grab_focus(true)
 	_refresh_stats()
 	_layout()
 	_fade_in()
 	_intro = 0.0
-	# 獎勵回到營地時才「入帳」:條慢慢長、冒閃光和數字。
+	# 獎勵已在玩法結束時入帳，此處只呈現實際變化。
 	var sparkle: PackedScene = load(SPARKLE_PATH) if ResourceLoader.exists(SPARKLE_PATH) else null
 	if int(rewards.get("vigor", 0)) > 0:
 		_bar_pulse["vigor"] = 1.0
@@ -708,7 +864,8 @@ func _on_training_closed() -> void:
 		return
 	_training.queue_free()
 	_training = null
-	_refresh_stats()
+	_set_camp_visible(true)
+	_training_button.grab_focus(true)
 	_intro = 0.0      # 選單再滑出來一次
 	_animate_menu()
 	training_closed.emit()
@@ -745,7 +902,7 @@ func _cast_offset(id: String, fallback: Vector2) -> Vector2:
 
 
 func _set_camp_visible(value: bool) -> void:
-	for node: CanvasItem in [_sky, _ground, _glow, _actors, _front, _stats, _title, _vigor_label, _satisfaction_label, _bonus_label, _menu]:
+	for node: CanvasItem in [_sky, _ground, _glow, _actors, _front, _header, _stats, _menu]:
 		node.visible = value
 	_pet_zone.visible = value
 	_bulldog_zone.visible = value and is_bulldog_visible()
@@ -779,14 +936,36 @@ func _vigor_ratio() -> float:
 
 
 func _satisfaction_ratio() -> float:
-	return clampf(GameState.satisfaction / 100.0, 0.0, 1.0)
+	return clampf(float(GameState.satisfaction) / MinigameGrading.SATISFACTION_MAX, 0.0, 1.0)
 
 
 func _refresh_stats() -> void:
 	if _vigor_label == null:
 		return
+	_wallet.text = str(GameState.snacks)
+	var maximum := GameState.player_stats.max_vigor if GameState.player_stats != null else 0
+	_vigor_amount.text = "%d/%d" % [GameState.vigor, maximum]
+	_satisfaction_amount.text = "%d/%d" % [GameState.satisfaction, MinigameGrading.SATISFACTION_MAX]
+	if _menu.visible:
+		_activity_detail.text = _activity_availability()
+		_training_detail.text = Waystation.training_hint(GameState, _training_entries)
+		_company_detail.text = tr("CAMP_GUEST_COUNT") % company_members().size()
+		var hero := String(GameState.hero_class)
+		var gear := EquipmentInventory.loadout(GameState.equipment, hero)
+		_equipment_detail.text = tr("CAMP_LOADOUT_COUNT") % [gear.loadouts[hero].size(), EquipmentInventory.SLOTS.size()]
+		for button: Button in [_minigame_button, _training_button, _companion_button, _equipment_button, _continue_button]:
+			button.accessibility_description = (button.get_node("Detail") as Label).text
 	_bonus_label.visible = _menu.visible and GameState.next_level_bonus > 0.0
 	_bonus_label.text = tr("CAMP_BONUS") % roundi(GameState.next_level_bonus * 100.0)
+
+
+func _activity_availability() -> String:
+	if _minigame_scene == null:
+		return tr("CAMP_ACTIVITY_UNAVAILABLE")
+	if config.minigame_plays_per_visit <= 0:
+		return tr("CAMP_ACTIVITY_UNLIMITED")
+	var remaining := maxi(0, config.minigame_plays_per_visit - minigame_plays)
+	return tr("CAMP_ACTIVITY_LEFT") % remaining if remaining > 0 else tr("CAMP_ACTIVITY_FINISHED")
 
 
 # --- 特效 ---
@@ -805,50 +984,49 @@ func _add_floater(text: String, at: Vector2, color: Color) -> void:
 
 
 func _bar_end(label: Label, ratio: float) -> Vector2:
-	return label.position + Vector2(42.0 + roundf(80.0 * ratio), 5.0)
+	return label.position + Vector2(38.0 + roundf(GAUGE_WIDTH * ratio), 5.0)
 
 
 ## 零食數(右上角)的圖示中心。
 func _snack_spot() -> Vector2:
-	var safe := SafeArea.get_safe_rect()
-	return Vector2(safe.end.x - 40.0, safe.position.y + 10.0)
+	return _header.position + _wallet_caption.position + Vector2(-4, 5)
 
 
 ## 零食數下面放「+N」的地方(文字的基線)。
 func _snack_tag() -> Vector2:
-	return _snack_spot() + Vector2(4.0, 22.0)
+	return _snack_spot() + Vector2(-18.0, 18.0)
 
 
 ## 條右邊放「+N」的地方(文字的基線)。
 func _bar_tag(label: Label) -> Vector2:
-	return label.position + Vector2(126.0, 11.0)
+	return label.position + Vector2(64.0, 11.0)
 
 
 func _update_effects(delta: float) -> void:
 	for f: Dictionary in _floaters:
 		f["age"] = float(f["age"]) + delta
-		f["pos"] = (f["pos"] as Vector2) + Vector2(0, -8.0 * delta if float(f["age"]) < 0.5 else 0.0)
 	_floaters = _floaters.filter(func(f: Dictionary) -> bool: return float(f["age"]) < 1.1)
-	var arrived := 0
 	for h: Dictionary in _flying_hearts:
 		h["age"] = float(h["age"]) + delta
 		if float(h["age"]) >= 0.6 and not h.has("done"):
 			h["done"] = true
-			arrived += 1
+			_bar_pulse["satisfaction"] = 1.0
+			_add_floater("+%d" % int(h["gain"]), _bar_tag(_satisfaction_label), config.satisfaction_bar_color)
 	_flying_hearts = _flying_hearts.filter(func(h: Dictionary) -> bool: return float(h["age"]) < 0.6)
-	for i in arrived:
-		_bar_pulse["satisfaction"] = 1.0
-		_add_floater("+%d" % config.pet_satisfaction_gain, _bar_tag(_satisfaction_label), config.satisfaction_bar_color)
 	# 還沒摸過時,金毛頭上冒「想被摸」的泡泡
 	_goldie.show_hint = pet_count == 0 and _intro >= config.pet_hint_delay_sec and _menu.visible
 
 
+func _settle_menu() -> void:
+	# A pointer can reach the newly exposed menu before the next idle container sort.
+	if _menu.is_visible_in_tree():
+		_menu.notification(Container.NOTIFICATION_SORT_CHILDREN)
+		_menu.get_node("MiddleRow").notification(Container.NOTIFICATION_SORT_CHILDREN)
+
+
 func _animate_menu() -> void:
-	# 選單從下面彈上來、淡入
-	var t := clampf(_intro / 0.45, 0.0, 1.0)
-	var ease_t := 1.0 - pow(1.0 - t, 3.0)
-	_menu.position = _menu_rest + Vector2(0, roundf((1.0 - ease_t) * 24.0))
-	_menu.modulate.a = ease_t
+	var t := clampf(_intro / 0.35, 0.0, 1.0)
+	_menu.modulate.a = lerpf(0.72, 1.0, t)
 
 
 func _fade_in() -> void:
@@ -959,6 +1137,39 @@ func _build() -> void:
 		# x, y(0 至 1 的相對位置)、相位、速度
 		_fireflies.append(Vector4(_rng.randf(), _rng.randf(), _rng.randf() * TAU, _rng.randf_range(0.6, 1.2)))
 
+	_header = Panel.new()
+	_header.name = "Waystation"
+	_header.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_header.add_theme_stylebox_override(&"panel", Waystation.skin(Color("1d3333ef"), Color("a9824d")))
+	_root.add_child(_header)
+	_camp_stamp = TextureRect.new()
+	_camp_stamp.name = "CampStamp"
+	_camp_stamp.texture = FieldArt.icon(&"camp")
+	_camp_stamp.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_camp_stamp.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_camp_stamp.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_camp_stamp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_header.add_child(_camp_stamp)
+	_title = Waystation.caption(&"Title", 12, Waystation.CREAM, HORIZONTAL_ALIGNMENT_LEFT)
+	_title.add_theme_font_override(&"font", Waystation.DISPLAY)
+	_title.text = tr(route_chapter.display_name) if route_chapter != null else tr("UI_CAMP")
+	_title.clip_text = true
+	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	if _title.text.length() > 12:
+		_title.add_theme_font_size_override(&"font_size", 9)
+	_header.add_child(_title)
+	_stop = Waystation.caption(&"CampStop", 9, Waystation.BRASS, HORIZONTAL_ALIGNMENT_LEFT)
+	var number := route_chapter.camp_after.find(GameState.level_index) + 1 if route_chapter != null else 0
+	_stop.text = tr("CAMP_STOP_COUNT") % [number, route_chapter.camp_after.size()] if number > 0 else tr("UI_CAMP")
+	_header.add_child(_stop)
+	_wallet_caption = Waystation.caption(&"SnackCaption", 9, Waystation.BRASS, HORIZONTAL_ALIGNMENT_RIGHT)
+	_wallet_caption.text = tr("TRAINING_WALLET")
+	if _wallet_caption.text.length() > 4:
+		_wallet_caption.add_theme_font_size_override(&"font_size", 8)
+	_header.add_child(_wallet_caption)
+	_wallet = Waystation.caption(&"SnackBalance", 11, Waystation.CREAM, HORIZONTAL_ALIGNMENT_RIGHT)
+	_header.add_child(_wallet)
+
 	_stats = Control.new()
 	_stats.name = "Stats"
 	_stats.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -966,20 +1177,18 @@ func _build() -> void:
 	_stats.draw.connect(_draw_stats)
 	_root.add_child(_stats)
 
-	_title = MinigameUi.make_title(tr("UI_CAMP"))
-	_title.name = "Title"
-	_title.add_theme_color_override(&"font_color", Color("f5dda4"))
-	_title.add_theme_color_override(&"font_outline_color", Color("122623"))
-	_title.add_theme_constant_override(&"outline_size", 1)
-	_root.add_child(_title)
-	_vigor_label = MinigameUi.make_label(tr("CAMP_VIGOR"), config.small_font_size)
-	_vigor_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	_root.add_child(_vigor_label)
-	_satisfaction_label = MinigameUi.make_label(tr("CAMP_SATISFACTION"), config.small_font_size)
-	_satisfaction_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	_root.add_child(_satisfaction_label)
+	_vigor_label = Waystation.caption(&"VigorLabel", 10, Waystation.CREAM, HORIZONTAL_ALIGNMENT_LEFT)
+	_vigor_label.text = tr("CAMP_VIGOR")
+	_stats.add_child(_vigor_label)
+	_satisfaction_label = Waystation.caption(&"SatisfactionLabel", 10, Waystation.CREAM, HORIZONTAL_ALIGNMENT_LEFT)
+	_satisfaction_label.text = tr("CAMP_SATISFACTION")
+	_stats.add_child(_satisfaction_label)
+	_vigor_amount = Waystation.caption(&"VigorValue", 10, Waystation.CREAM, HORIZONTAL_ALIGNMENT_RIGHT)
+	_stats.add_child(_vigor_amount)
+	_satisfaction_amount = Waystation.caption(&"SatisfactionValue", 10, Waystation.CREAM, HORIZONTAL_ALIGNMENT_RIGHT)
+	_stats.add_child(_satisfaction_amount)
 	_bonus_label = MinigameUi.make_label("", config.small_font_size, Color("ffe066"))
-	_root.add_child(_bonus_label)
+	_stats.add_child(_bonus_label)
 
 	_merlin_bubble = MinigameSpeechBubble.new()
 	_merlin_bubble.name = "MerlinBubble"
@@ -1008,13 +1217,24 @@ func _build() -> void:
 	middle.name = "MiddleRow"
 	middle.add_theme_constant_override(&"separation", config.button_gap)
 	_menu.add_child(middle)
-	var half := Vector2(floorf((config.button_size.x - config.button_gap * 2.0) / 3.0), config.button_size.y)
+	var half := Vector2(floorf((config.button_size.x - config.button_gap * 2.0) / 3.0), maxf(30, config.button_size.y))
 	_training_button = _make_menu_button("TrainingButton", tr("CAMP_TRAINING"), Color("3a5a8a"), Color("12243a"), open_training, middle, half)
 	_companion_button = _make_menu_button("CompanionButton", tr("UI_CAMP_COMPANION"), Color("5a5670"), Color("24203a"), open_companion, middle, half)
-	_make_menu_button("EquipmentButton", "軍械", Color("7b6336"), Color("302518"), func() -> void: EventBus.equipment_requested.emit(), middle, half)
+	_companion_button.disabled = company_members().is_empty()
+	_equipment_button = _make_menu_button("EquipmentButton", tr("UI_CAMP_ARMORY"), Color("7b6336"), Color("302518"), func() -> void: EventBus.equipment_requested.emit(), middle, half)
 	if MinigameUi.has_shared_theme():
 		_companion_button.theme_type_variation = &"ButtonAlt"
 	_continue_button = _make_menu_button("ContinueButton", tr("UI_CAMP_CONTINUE"), Color("3a8a5a"), Color("123a24"), leave_camp)
+	_activity_detail = Waystation.station(_minigame_button, true, false)
+	_training_detail = Waystation.station(_training_button, false, false)
+	_company_detail = Waystation.station(_companion_button, false, false)
+	_equipment_detail = Waystation.station(_equipment_button, false, false)
+	_destination = Waystation.station(_continue_button, true, true)
+	var next := route_chapter.get_level(GameState.level_index + 1) if route_chapter != null else null
+	_destination.text = tr(next.display_name) if next != null and number > 0 else ""
+	for button: Button in [_training_button, _companion_button, _equipment_button]:
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_menu.visibility_changed.connect(_settle_menu)
 
 	_toast = MinigameUi.make_label("", config.button_font_size, MinigameUi.WHITE)
 	_toast.name = "Toast"
@@ -1050,19 +1270,11 @@ func _make_menu_button(node_name: String, text: String, fill: Color, border: Col
 		parent: Container = null, min_size: Vector2 = Vector2.ZERO) -> Button:
 	var button := MinigameUi.make_button(text, min_size if min_size != Vector2.ZERO else config.button_size, config.button_font_size, fill, border)
 	button.name = node_name
+	button.focus_mode = Control.FOCUS_ALL
+	button.add_theme_stylebox_override(&"focus", Company.focus_outline())
 	button.pressed.connect(action)
-	# 按下時壓扁一下、放開時彈回來
-	button.button_down.connect(func() -> void: _squash(button, 0.92))
-	button.button_up.connect(func() -> void: _squash(button, 1.0))
 	(parent if parent != null else _menu).add_child(button)
 	return button
-
-
-func _squash(button: Button, to: float) -> void:
-	button.pivot_offset = button.size * 0.5
-	var tween := button.create_tween()
-	tween.tween_property(button, "scale", Vector2(to, to), 0.08 if to < 1.0 else 0.18) \
-			.set_trans(Tween.TRANS_BACK if to >= 1.0 else Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 func _make_touch_zone(node_name: String, action: Callable) -> Control:
@@ -1135,21 +1347,37 @@ func _layout() -> void:
 	var screen := SafeArea.get_screen_size()
 	var cx := roundf(safe.get_center().x)
 
-	_title.size = Vector2(safe.size.x, 28)
-	_title.position = Vector2(safe.position.x, safe.position.y + 2)
-	var stats_y := safe.position.y + 30.0
-	_vigor_label.size = Vector2(40, 12)
-	_vigor_label.position = Vector2(cx - 64, stats_y)
-	_satisfaction_label.size = Vector2(40, 12)
-	_satisfaction_label.position = Vector2(cx - 64, stats_y + 13)
+	var width := minf(HEAD_WIDTH, safe.size.x - 8.0)
+	_header.position = Vector2(cx - roundf(width * 0.5), safe.position.y + 3)
+	_header.size = Vector2(width, 59)
+	_camp_stamp.position = Vector2(4, 2)
+	_camp_stamp.size = Vector2(26, 26)
+	_title.position = Vector2(33, 1)
+	_title.size = Vector2(width - 89, 15)
+	_stop.position = Vector2(34, 17)
+	_stop.size = Vector2(width - 84, 11)
+	_wallet_caption.position = Vector2(width - 36, 2)
+	_wallet_caption.size = Vector2(30, 11)
+	_wallet.position = Vector2(width - 62, 13)
+	_wallet.size = Vector2(56, 15)
+	var stats_y := _header.position.y + 30
+	for i in 2:
+		var label: Label = [_vigor_label, _satisfaction_label][i]
+		var amount: Label = [_vigor_amount, _satisfaction_amount][i]
+		label.position = Vector2(cx - 76, stats_y + i * 13)
+		label.size = Vector2(35, 13)
+		amount.position = Vector2(cx + 21, label.position.y)
+		amount.size = Vector2(54, 13)
 	_bonus_label.size = Vector2(safe.size.x, 12)
-	_bonus_label.position = Vector2(safe.position.x, stats_y + 27)
+	_bonus_label.position = Vector2(safe.position.x, stats_y + 29)
 
-	var menu_size := Vector2(config.button_size.x, config.button_size.y * 3 + config.button_gap * 2)
+	var menu_width := minf(safe.size.x - 12.0, maxf(166.0, config.button_size.x))
+	var menu_size := Vector2(menu_width, config.button_size.y * 2.0 + _training_button.custom_minimum_size.y + config.button_gap * 2.0)
 	var menu_bottom := safe.end.y - config.menu_bottom_margin
 	_menu.size = menu_size
 	_menu_rest = Vector2(cx - roundf(menu_size.x * 0.5), roundf(menu_bottom - menu_size.y))
 	_menu.position = _menu_rest
+	_settle_menu()
 
 	# 場景放在標題與選單之間;長螢幕時置中於遊戲區附近。
 	var scene_top := maxf(stats_y + 40.0, game.position.y + 80.0)
@@ -1287,7 +1515,7 @@ func _draw_front() -> void:
 	var weather := Rect2(0, top, SafeArea.get_screen_size().x, maxf(_menu_rest.y - 4.0 - top, 1.0))
 	CampChapterScenes.draw_front(_front, GameState.chapter, _time, weather, palette)
 	# 鬥牛犬的「汪!」
-	if _bark_left > 0.0 and is_bulldog_visible():
+	if _bark_left > 0.0 and is_bulldog_visible() and _company == null:
 		var at := (_bulldog_spot + Vector2(10, -34)).round()
 		var box := Rect2(at - Vector2(14, 8), Vector2(28, 15))
 		_front.draw_rect(box.grow(1), MinigameUi.INK)
@@ -1302,19 +1530,12 @@ func _draw_stats() -> void:
 	if not _stats.visible:
 		return
 	# 活力與滿意度的條(增加時閃一下、變粗)
-	_draw_bar(_vigor_label.position + Vector2(42, 3), _shown_vigor, config.vigor_bar_color, float(_bar_pulse["vigor"]))
-	_draw_bar(_satisfaction_label.position + Vector2(42, 3), _shown_satisfaction, config.satisfaction_bar_color, float(_bar_pulse["satisfaction"]))
-	MinigameUi.draw_heart(_stats, _satisfaction_label.position + Vector2(130, 6), 1.0)
-	# 零食數(右上角,v2.4):小遊戲給零食時跳一下
+	_draw_bar(_vigor_label.position + Vector2(38, 5), _shown_vigor, config.vigor_bar_color, float(_bar_pulse["vigor"]))
+	_draw_bar(_satisfaction_label.position + Vector2(38, 5), _shown_satisfaction, config.satisfaction_bar_color, float(_bar_pulse["satisfaction"]))
 	if _snack_texture != null:
 		var spot := _snack_spot()
 		var bump := roundf(sin(_snack_pulse * PI) * 2.0)
-		_stats.draw_texture_rect(StoryArt.ui_icon("icon_snack"), Rect2(spot - Vector2(8, 8 + bump), Vector2(16, 16)), false)
-		var font := _title.get_theme_font(&"font")
-		var text := str(GameState.snacks)
-		var at := (spot + Vector2(11, 5 - bump)).round()
-		_stats.draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, MinigameUi.FONT_S, 4, MinigameUi.INK)
-		_stats.draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, MinigameUi.FONT_S, Color("ffe066"))
+		_stats.draw_texture_rect(StoryArt.ui_icon("icon_snack"), Rect2(spot - Vector2(6, 5 + bump), Vector2(11, 11)), false)
 	# 飛向滿意度條的愛心
 	for h: Dictionary in _flying_hearts:
 		var t := clampf(float(h["age"]) / 0.6, 0.0, 1.0)
@@ -1329,18 +1550,18 @@ func _draw_stats() -> void:
 	for f: Dictionary in _floaters:
 		var alpha := clampf(1.0 - (float(f["age"]) - 0.6) / 0.5, 0.0, 1.0)
 		var pos := (f["pos"] as Vector2).round()
-		_stats.draw_string_outline(font_small, pos, f["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, MinigameUi.FONT_S, 4, Color(MinigameUi.INK, alpha))
-		_stats.draw_string(font_small, pos, f["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, MinigameUi.FONT_S, Color(f["color"] as Color, alpha))
+		_stats.draw_string_outline(font_small, pos, f["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, 9, 2, Color(MinigameUi.INK, alpha))
+		_stats.draw_string(font_small, pos, f["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(f["color"] as Color, alpha))
 	# 玩過小遊戲後,在按鈕旁邊顯示拿到的星星
 	if last_grade >= 0 and _menu.visible:
 		var button_rect := Rect2(_menu.position + _minigame_button.position, _minigame_button.size)
 		for i in 3:
-			var star_at := Vector2(button_rect.end.x - 26.0 + i * 10.0, button_rect.position.y - 1.0)
+			var star_at := Vector2(button_rect.end.x - 26.0 + i * 10.0, button_rect.position.y - 5.0)
 			MinigameUi.draw_star(_stats, star_at, 4.0, i < last_grade)
 
 
 func _draw_bar(at: Vector2, ratio: float, color: Color, pulse: float) -> void:
-	var rect := Rect2(at.round(), Vector2(80, 6))
+	var rect := Rect2(at.round(), Vector2(GAUGE_WIDTH, 4))
 	var grow := 1.0 if pulse > 0.0 else 0.0
 	_stats.draw_rect(rect.grow(1 + grow), MinigameUi.INK)
 	_stats.draw_rect(rect.grow(grow), Color("162c2c"))

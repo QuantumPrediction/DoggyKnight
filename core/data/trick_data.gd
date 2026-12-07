@@ -16,3 +16,20 @@ extends Resource
 @export var evolution_partner: StringName     ## 與這個把戲搭配可以進化(空白 = 不會進化)
 @export var evolves_into: StringName          ## 進化後的把戲 id
 @export var is_evolution: bool = false        ## 本身是進化把戲(不會出現在一般三選一)
+
+
+## Preserve the catalog icon for equipment/bots and choose its storybook print on game surfaces.
+func display_icon() -> Texture2D:
+	if icon != null and icon.resource_path.begins_with("res://assets/icons/tricks/"):
+		var print_path := "res://assets/illustrated/bestiary/tricks/%s.webp" % id
+		if ResourceLoader.exists(print_path):
+			return load(print_path) as Texture2D
+	return icon
+
+
+## A regular pick grants one rank. Only the extra ranks of a boon are capped here.
+func levels_granted(owned: int, bonus: int) -> int:
+	var extra := maxi(0, bonus)
+	if max_level > 0:
+		extra = mini(extra, maxi(0, max_level - owned - 1))
+	return 1 + extra

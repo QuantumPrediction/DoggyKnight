@@ -1,0 +1,106 @@
+{
+  "origin": "Original six-object hand-painted fantasy sprite atlas generated with GPT Image for The Golden Knight.",
+  "source_pixels": [
+    1536,
+    1024
+  ],
+  "source_sha256": "2ba9bea5db44561c2a2f67141b60f2f4cd1ec42607efe538cee4af6303babd2a",
+  "path": "assets/illustrated/campaign/field_emblems.webp",
+  "runtime_pixels": [
+    576,
+    384
+  ],
+  "runtime_sha256": "ee1519260d7a155f3defcc1997669692df0ee5b1d64a9b0d09e45b9880df30b8",
+  "cells": [
+    {
+      "id": "victory",
+      "source_rect": [
+        39,
+        21,
+        486,
+        494
+      ],
+      "runtime_xywh": [
+        11,
+        6,
+        170,
+        180
+      ]
+    },
+    {
+      "id": "provisions",
+      "source_rect": [
+        523,
+        58,
+        994,
+        466
+      ],
+      "runtime_xywh": [
+        198,
+        18,
+        180,
+        156
+      ]
+    },
+    {
+      "id": "camp",
+      "source_rect": [
+        1040,
+        16,
+        1515,
+        481
+      ],
+      "runtime_xywh": [
+        390,
+        8,
+        180,
+        176
+      ]
+    },
+    {
+      "id": "recovery",
+      "source_rect": [
+        43,
+        544,
+        481,
+        986
+      ],
+      "runtime_xywh": [
+        7,
+        198,
+        178,
+        180
+      ]
+    },
+    {
+      "id": "tactics",
+      "source_rect": [
+        534,
+        538,
+        980,
+        978
+      ],
+      "runtime_xywh": [
+        198,
+        199,
+        180,
+        178
+      ]
+    },
+    {
+      "id": "crossroads",
+      "source_rect": [
+        1062,
+        531,
+        1512,
+        994
+      ],
+      "runtime_xywh": [
+        392,
+        198,
+        175,
+        180
+      ]
+    }
+  ]
+}

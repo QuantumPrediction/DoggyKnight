@@ -32,7 +32,7 @@ func test_banked_route_survives_actual_save_and_continue() -> void:
 	assert_true(flow.progression.choose_route(&"marksman"))
 	assert_true(await play_until_level_ends())
 	var saved := read_save()
-	assert_eq(saved.version, 11)
+	assert_eq(saved.version, 13)
 	assert_eq(saved.checkpoint.route, "marksman")
 	flow.queue_free()
 	flow = null

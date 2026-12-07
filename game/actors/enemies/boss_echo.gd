@@ -90,7 +90,7 @@ func _ai(delta: float) -> void:
 			for victim in victims():
 				if not _hit.has(victim) and global_position.distance_to(victim.global_position) <= line_width * 0.5 + radius_of(victim):
 					_hit.append(victim)
-					victim.call(&"take_damage", data.contact_damage)
+					CombatMath.deliver_damage(victim, data.contact_damage, global_position)
 			if _traveled >= _length or get_slide_collision_count() > 0:
 				_rest()
 		Phase.REST:
@@ -130,7 +130,7 @@ func _act() -> void:
 	var end := global_position + _dir * _length
 	for victim in victims():
 		if EnemyProjectile.segment_distance(global_position, end, victim.global_position) <= line_width * 0.5 + radius_of(victim):
-			victim.call(&"take_damage", data.contact_damage)
+			CombatMath.deliver_damage(victim, data.contact_damage, global_position)
 	VineLash.lash(self, global_position, _dir, _length, line_width)
 	CombatFx.sfx(&"whip", &"whoosh", -6.0)
 	_rest()

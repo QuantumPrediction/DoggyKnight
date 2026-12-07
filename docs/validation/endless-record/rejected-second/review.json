@@ -1,0 +1,10 @@
+{
+  "failure": "All 16 cards enclosed the layout boxes and displayed the full heraldic frame. The bright status lettering intersected its lower inner rule in both native sizes. The third candidate tightens the type leading.",
+  "failed_cards": 16,
+  "gap_range_physical_px": [
+    -3,
+    -2
+  ],
+  "source_png_sha256": "8e693dda874e9567312a33175079d0bdee1b95a7454e672b1bd36811b1a1bb59",
+  "lossless_webp_sha256": "75b6b8d97240f85d3a0ee5826318edc8ea1116f6b04d2ee31a4b69cc33663e60"
+}

@@ -3,6 +3,14 @@ extends RefCounted
 ## High-resolution presentation resources. Logical combat dimensions remain unchanged.
 
 const ROOT := "res://assets/illustrated/"
+const HERO_TILE := Vector2(256, 192)
+const HERO_HIP_X := 120.0
+const HERO_SOLE_Y := 176.0
+const MOTION_OBJECTS := {
+	"training_sword": 0, "apprentice_staff": 1, "ash_bow": 2,
+	"pack_bell": 3, "hearth_heart": 4, "leaf_compass": 5,
+	"hero_arrow": 6, "fx:exp_orb": 7, "fx:snack": 8,
+}
 const WORLDS: Array = [
 	["sword_stone", "wheat_field", "meadow", "farm_fence", "crow_forest", "bridge"],
 	["castle_town", "castle_courtyard", "royal_library", "castle_wall", "magic_garden", "green_chapel"],
@@ -44,7 +52,9 @@ static var _cells: Dictionary = {}
 
 static func texture(id: String) -> Texture2D:
 	if not _textures.has(id):
-		var path := ROOT + id + ".png"
+		var webp := ROOT + id + ".webp"
+		var png := ROOT + id + ".png"
+		var path := webp if (id.begins_with("characters/") or ResourceLoader.exists(webp)) else png
 		_textures[id] = load(path) if ResourceLoader.exists(path) else null
 	return _textures[id] as Texture2D
 
@@ -58,7 +68,12 @@ static func cell(id: String, column: int, row: int, columns: int = 4, rows: int 
 		var tex := AtlasTexture.new()
 		tex.atlas = sheet
 		# Fractional grid dimensions are intentional: generated PNG sizes need not divide evenly.
-		tex.region = Rect2(Vector2(column, row) * dim + Vector2.ONE, dim - Vector2.ONE * 2)
+		var inset := Vector2.ZERO if id.begins_with("motion/") else Vector2.ONE
+		tex.region = Rect2(Vector2(column, row) * dim + inset, dim - inset * 2)
+		if id == "ui_icons" and column == 2 and row == 1:
+			# Row 0 Col 2 (exp crystal) tip extends 22px past the 25% grid line into star_empty.
+			tex.region.position.y += 24.0
+			tex.region.size.y -= 24.0
 		if id == "bosses_avalon":
 			# This atlas has uneven authored row gutters. Exclude the next character's plume.
 			var cuts: Array[float] = [0.0, 0.235, 0.47, 0.715, 1.0]
@@ -72,6 +87,8 @@ static func actor(code: String, pose: int = 0) -> Texture2D:
 	if code == "camp_goldie" or code == "scarecrow_archer":
 		return cell("extra_cast", clampi(pose, 0, 3), 1 if code == "camp_goldie" else 0, 4, 2)
 	if code.begins_with("fx:"):
+		if MOTION_OBJECTS.has(code):
+			return object_icon(code)
 		var i: int = FX.get(code.trim_prefix("fx:"), 0)
 		return cell("fx_sheet", i % 4, i / 4)
 	if code == "goldie":
@@ -84,8 +101,16 @@ static func actor(code: String, pose: int = 0) -> Texture2D:
 static func world(chapter: int, level: int) -> Texture2D:
 	return cell("chapter_%d" % clampi(chapter, 1, 6), level % 3, level / 3, 3, 2)
 
+const HUD_EMBLEMS: Dictionary = {
+	"icon_heart": 0, "level_shield": 1, "icon_exp": 2, "icon_paw": 3,
+	"icon_snack": 4, "icon_wave": 5, "icon_trophy": 6, "camp_heart_bubble": 7,
+}
+
 static func ui_icon(id: String) -> Texture2D:
 	var normalized := id.replace("star_big_", "star_").replace("star_small_", "star_")
+	if HUD_EMBLEMS.has(normalized) and ResourceLoader.exists(ROOT + "ui/hud_emblems.webp"):
+		var idx: int = HUD_EMBLEMS[normalized]
+		return cell("ui/hud_emblems", idx % 4, idx / 4, 4, 2)
 	if not UI.has(normalized):
 		return null
 	var i: int = UI[normalized]
@@ -150,3 +175,106 @@ static func hero(id: StringName, pose_index: int = 0) -> Texture2D:
 		return actor("goldie", pose_index)
 	var row := (0 if id == &"mage" else 2) + pose_index / 4
 	return cell("hero_classes", pose_index % 4, row, 4, 4)
+
+
+static func motion_pose(id: StringName, index: int) -> Texture2D:
+	return cell("motion/" + String(id), index % 3, index / 3, 3, 3)
+
+
+static func stride_phase(sprite: AnimatedSprite2D, frame_count: int, poses: int) -> int:
+	# The existing movement clock also owns slow motion, hit-stop and pause.
+	var cycle := (sprite.frame + sprite.frame_progress) / frame_count
+	return clampi(floori(poses * cycle), 0, poses - 1)
+
+
+static func hero_stride(id: StringName, phase: int) -> Texture2D:
+	return cell("motion/stride_" + String(id), phase % 4, phase / 4, 4, 2)
+
+
+static func companion_guard_pose(index: int) -> Texture2D:
+	return cell("motion/companion_guard", clampi(index, 0, 3), 0, 4, 1)
+
+
+static func scarecrow_swing(facing: Vector2, beat: int) -> Texture2D:
+	return cell("motion/scarecrow_swing", beat, _facing_row(facing), 4, 3)
+
+
+static func archer_draw_view(facing: Vector2) -> int:
+	# Normalizing a diagonal between two world positions may round only one axis.
+	if is_equal_approx(absf(facing.x), absf(facing.y)):
+		return 0
+	return _facing_row(facing)
+
+
+static func _facing_row(facing: Vector2) -> int:
+	if absf(facing.y) > absf(facing.x):
+		return 1 if facing.y > 0.0 else 2
+	return 0
+
+
+static func field_chest(tier: int, animation: StringName, frame: int) -> Texture2D:
+	var column := 1 + clampi(frame, 0, 2) if animation == &"open" else 0
+	return cell("motion/field_chests", column, clampi(tier, 0, 2), 4, 3)
+
+
+static func prepare_combat_paint(id: StringName) -> void:
+	# Load at actor setup so the first impact or pickup doesn't open a new sheet.
+	texture("motion/" + String(id))
+	texture("motion/stride_" + String(id))
+	texture("motion/reactions")
+	texture("motion/effects")
+	texture("motion/objects")
+
+
+## Rows are prepared as registered drawings with a common baseline in each cell.
+static func hero_motion(id: StringName, sprite: AnimatedSprite2D, frame_count: int) -> Texture2D:
+	var index: int
+	match sprite.animation:
+		&"idle":
+			if sprite.frame == 3:
+				return cell("motion/reactions", 0, HeroClasses.IDS.find(id), 3, 3)
+			index = 0
+		&"run":
+			return hero_stride(id, stride_phase(sprite, frame_count, 8))
+		&"attack":
+			# GoldiePlayer pauses on frame zero during windup and resumes it on the real release.
+			if sprite.frame == 0 and not sprite.is_playing():
+				index = 5
+			else:
+				index = 6 + clampi(sprite.frame - 1, 0, 2)
+		&"hurt", &"victory", &"sleep":
+			var column := [&"hurt", &"victory", &"sleep"].find(sprite.animation)
+			return cell("motion/reactions", column, HeroClasses.IDS.find(id), 3, 3)
+		_:
+			return hero(id, pose("goldie", sprite.animation, sprite.frame))
+	return motion_pose(id, index)
+
+
+static func action_effect(row: int, frame: int) -> Texture2D:
+	return cell("motion/effects", clampi(frame, 0, 3), row, 4, 3)
+
+
+static func object_icon(id: String) -> Texture2D:
+	if not MOTION_OBJECTS.has(id):
+		return null
+	var index: int = MOTION_OBJECTS[id]
+	return cell("motion/objects", index % 3, index / 3, 3, 3)
+
+
+static func character_pose(id: StringName, pose_index: int) -> Texture2D:
+	return cell("characters/%s_motion" % id, pose_index % 4, pose_index / 4, 4, 4)
+
+static func character_motion_pose(sprite: AnimatedSprite2D, facing: Vector2) -> int:
+	var anim := sprite.animation
+	if anim in [&"sleep", &"down", &"rest", &"blink"]:
+		return 11
+	if anim in [&"victory", &"happy", &"celebrate"]:
+		return 7
+	if anim == &"ultimate":
+		return 6
+	if anim == &"attack":
+		return 3 + mini(2, sprite.frame)
+	if absf(facing.y) > absf(facing.x) * 1.4:
+		var row := 8 if facing.y > 0.0 else 12
+		return row + (1 + sprite.frame % 2 if anim == &"run" else 0)
+	return 1 + sprite.frame % 2 if anim == &"run" else 0

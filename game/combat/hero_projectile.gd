@@ -14,6 +14,8 @@ var damage: int = 0
 var hits: int = 0
 var hit_ids: Array[int] = []
 var _tex: Texture2D
+var _flight_frames: Array[Texture2D] = []
+var _paint_distance: float = 0.0
 
 static func launch(host: GoldiePlayer, dir: Vector2, mult: float = 1.0, is_ultimate: bool = false) -> HeroProjectile:
 	var existing := host.get_tree().get_nodes_in_group(&"hero_projectile")
@@ -35,7 +37,21 @@ static func launch(host: GoldiePlayer, dir: Vector2, mult: float = 1.0, is_ultim
 func _ready() -> void:
 	add_to_group(&"hero_projectile")
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	_tex = StoryArt.actor("fx:magic_orb" if loadout.id == &"mage" else "fx:arrow")
+	if loadout.id == &"mage":
+		for frame in 4:
+			_flight_frames.append(StoryArt.action_effect(1, frame))
+		_tex = _flight_frames[0]
+	else:
+		_tex = StoryArt.object_icon("hero_arrow")
+		if ultimate:
+			var trail := Sprite2D.new()
+			trail.name = "WindWake"
+			trail.texture = UltimateArt.stroke(&"archer")
+			trail.scale = Vector2(23, 16) / trail.texture.get_size()
+			trail.position = Vector2(-15, 0)
+			trail.z_as_relative = false
+			trail.z_index = -4
+			add_child(trail)
 	rotation = direction.angle()
 	z_index = 2
 
@@ -62,28 +78,40 @@ func _physics_process(delta: float) -> void:
 		if hits == 0:
 			damage = host.projectile_impact_damage(multiplier, ultimate)
 		var at := enemy.global_position
-		_hit(host, enemy, damage if hits == 0 else maxi(1, roundi(damage * loadout.secondary_mult)))
+		var basic_contact := hits == 0 and not ultimate
+		var primary_id := enemy.get_instance_id()
+		var touch := Geometry2D.get_closest_point_to_segment(at, from, to) if from != to else from
+		var contact := at.move_toward(touch, GoldiePlayer._radius_of(enemy))
+		_hit(host, enemy, damage if hits == 0 else maxi(1, roundi(damage * loadout.secondary_mult)), contact)
 		if loadout.splash_radius > 0.0:
 			CombatFx.ring(host, at, 3.0, loadout.splash_radius, 0.24, loadout.accent, 1.5)
 			for other in get_tree().get_nodes_in_group(&"enemy"):
 				if hit_ids.size() >= MAX_SPLASH_TARGETS:
 					break
 				if host._is_valid_target(other) and not hit_ids.has(other.get_instance_id()) and at.distance_to(other.global_position) <= loadout.splash_radius + GoldiePlayer._radius_of(other):
-					_hit(host, other, maxi(1, roundi(damage * loadout.secondary_mult)))
-			queue_free()
-			return
-		if hits >= loadout.max_hits:
+					_hit(host, other, maxi(1, roundi(damage * loadout.secondary_mult)), other.global_position)
+		if basic_contact:
+			host.abilities.primary_impact(host, at, primary_id, direction)
+			host.character_behavior.on_contact(at, primary_id)
+		if loadout.splash_radius > 0.0 or hits >= loadout.max_hits:
 			queue_free()
 			return
 	global_position = to
 	remaining -= distance
+	if not _flight_frames.is_empty():
+		_paint_distance += distance
+		var drawing := _flight_frames[floori(_paint_distance / 4.0) % _flight_frames.size()]
+		if _tex != drawing:
+			_tex = drawing
+			queue_redraw()
 	if remaining <= 0.0 or not Layout.ARENA_RECT.grow(12).has_point(global_position):
 		queue_free()
 
-func _hit(host: GoldiePlayer, enemy: Node2D, amount: int) -> void:
+func _hit(host: GoldiePlayer, enemy: Node2D, amount: int, contact: Vector2) -> void:
 	hit_ids.append(enemy.get_instance_id())
 	hits += 1
-	host._strike(enemy, amount, host.tuning.knockback_speed * 0.35)
+	var style := DamageNumber.Style.ULTIMATE if ultimate else DamageNumber.Style.NORMAL
+	host._strike(enemy, amount, host.tuning.knockback_speed * 0.35, style, true, contact)
 	host.last_swing_hits += 1
 	host.last_swing_damage = amount
 	if not ultimate:
@@ -93,5 +121,7 @@ func _hit(host: GoldiePlayer, enemy: Node2D, amount: int) -> void:
 func _draw() -> void:
 	if _tex == null:
 		return
-	var dim := Vector2(14, 10) if loadout.id == &"mage" else Vector2(16, 7)
-	draw_texture_rect(_tex, Rect2(-dim * 0.5, dim), false)
+	# Register the spell core and the arrow tip at the position used by swept collision.
+	var dim := Vector2(14, 14) if loadout.id == &"mage" else Vector2(16, 16)
+	var pivot := Vector2(0.74, 0.5) if loadout.id == &"mage" else Vector2(0.96, 0.5)
+	draw_texture_rect(_tex, Rect2(-dim * pivot, dim), false)

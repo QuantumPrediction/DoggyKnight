@@ -174,6 +174,35 @@ func test_results_then_close() -> void:
 	assert_eq(closed.count, 1, "看過評價後點一下關閉")
 
 
+func test_four_real_rewards_fit_above_return() -> void:
+	GameState.vigor = GameState.player_stats.max_vigor - 7
+	GameState.satisfaction = 98
+	_start_playing()
+	_game.pulled_px = 245.0 * (_game.config as ScrollMinigameConfig).px_per_score
+	_game.step(_game.config.duration_sec + 0.01)
+	_game.step(_game.config.results_delay_sec + 0.01)
+	var card := _game.find_child("ResultsBox", true, false) as CampResultCard
+	var lines := _game._results_reward_label
+	assert_eq(lines.text, "活力 +7\n滿意度 +2\n下一關攻擊 +15%\n零食 +10")
+	assert_not_null(card)
+	if card != null:
+		assert_true(lines.get_rect().end.y <= card.return_button.position.y)
+		assert_true(card.return_button.disabled)
+		_game.step(_game.config.results_min_sec + 0.01)
+		assert_false(card.return_button.disabled)
+
+
+func test_capped_rewards_are_described_once() -> void:
+	GameState.vigor = GameState.player_stats.max_vigor
+	GameState.satisfaction = MinigameGrading.SATISFACTION_MAX
+	_start_playing()
+	_game.step(_game.config.duration_sec + 0.01)
+	_game.step(_game.config.results_delay_sec + 0.01)
+	assert_eq(_game._results_reward_label.text, "活力與滿意度已滿")
+	assert_eq(_game.rewards.vigor, 0)
+	assert_eq(_game.rewards.satisfaction, 0)
+
+
 func test_swipe_zone_avoids_bottom_gesture_area() -> void:
 	var cfg := _game.config as ScrollMinigameConfig
 	var safe := SafeArea.get_safe_rect()
@@ -327,8 +356,8 @@ func test_merlin_asks_if_done_reading_at_the_end() -> void:
 	assert_true(SafeArea.get_safe_rect().encloses(_game.get_merlin_bubble().get_box()), "泡泡在安全區內")
 	_game.step(cfg.results_delay_sec)
 	assert_eq(_game.state, MinigameBase.State.RESULTS)
-	assert_true(_game.is_merlin_asking(), "評價畫面時還在問")
-	assert_true(_game.get_merlin_bubble().get_box().end.y <= _game._results_panel_rect().position.y, "泡泡不蓋住評價面板")
+	assert_false(_game.is_merlin_asking(), "結算接手時收起梅林的問話")
+	assert_false(_game.get_merlin_bubble().is_visible_in_tree(), "評價面板上方沒有空白對話框")
 	_game.start()
 	assert_false(_game.get_merlin().visible, "重新開始:梅林離開")
 	assert_false(_game.is_merlin_asking())

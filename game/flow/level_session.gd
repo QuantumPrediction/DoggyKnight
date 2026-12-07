@@ -63,6 +63,8 @@ var kills: int = 0
 var damage_taken: int = 0
 ## v2.4:已清空的波數。
 var waves_cleared: int = 0
+var resume_wave: int = 0
+var resume_time: float = 0.0
 ## v2.4:這一關復活過幾次。
 var revives: int = 0
 
@@ -117,7 +119,11 @@ func build() -> void:
 	add_child(arena)
 	if level.background != null:
 		FlowParts.call_if_present(arena, &"set_background", [level.background])
+	FlowParts.call_if_present(arena, &"setup_stage_props", [GameState.chapter, GameState.level_index])
+	var active_rt_companion := RoundTableHeroes.companion_id(RoundTableHeroes.active_hero())
 	for companion_id in level.companions:
+		if companion_id == active_rt_companion:
+			continue
 		if not arriving.has(companion_id):
 			FlowParts.call_if_present(arena, &"spawn_companion", [companion_id])
 
@@ -138,21 +144,24 @@ func begin(progression: RunProgression) -> void:
 	build()
 	if state != State.READY or arena == null:
 		return
+	var active_rt_companion := RoundTableHeroes.companion_id(RoundTableHeroes.active_hero())
 	for companion_id in arriving:
+		if companion_id == active_rt_companion:
+			continue
 		if level.companions.has(companion_id):
 			FlowParts.call_if_present(arena, &"spawn_companion", [companion_id])
 	state = State.PLAYING
-	time_sec = 0.0
+	time_sec = resume_time
 	kills = 0
 	damage_taken = 0
-	waves_cleared = 0
+	waves_cleared = resume_wave
 	revives = 0
 	_intro_done = false
 	_event_countdown = -1.0
 	EventBus.level_started.emit(level.id)
 	if progression != null:
 		progression.begin_level()
-	spawner.start(maxf(0.0, difficulty.intro_duration) + maxf(0.0, difficulty.first_wave_delay))
+	spawner.start(maxf(0.0, difficulty.intro_duration) + maxf(0.0, difficulty.first_wave_delay), resume_wave)
 
 
 func is_built() -> bool:
@@ -225,7 +234,16 @@ func _process(delta: float) -> void:
 				finished.emit(false)
 
 
+func can_borrow_shield() -> bool:
+	return state == State.PLAYING and level != null and spawner != null and not endless \
+			and difficulty_mode in [FlowMain.NORMAL, FlowMain.REINFORCED] \
+			and level.id == &"1-1" and waves_cleared == 1 and spawner.current_wave() == 1 \
+			and level.waves.size() > 1 and not level.waves[1].shield_echo_spawns.is_empty()
+
+
 func _on_wave_began(index: int) -> void:
+	if index == 2 and spawner != null and spawner.borrow_shield:
+		FlowParts.call_if_present(arena, &"spawn_companion", [&"shield_echo"])
 	if index == 1 and not _intro_done:
 		_intro_done = true
 		intro_finished.emit()

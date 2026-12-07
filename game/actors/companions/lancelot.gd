@@ -16,6 +16,7 @@ const COMPANION_GROUP: StringName = &"companion"
 const ENEMY_GROUP: StringName = &"enemy"
 const PLAYER_GROUP: StringName = &"player"
 const LANCE := Color(0.95, 0.85, 0.55)
+const RALLY_COOLDOWN := 6.0
 
 @export_group("移動")
 @export var move_speed: float = 60.0
@@ -58,6 +59,8 @@ var times_dazed: int = 0
 var damage_taken_total: int = 0
 var daze_meter: float = 0.0
 var celebrating: bool = false
+var rally_cooldown_left: float = 0.0
+var rally_commands: int = 0
 
 var _dash_timer: float = 0.0
 var _dash_target: Node2D
@@ -73,6 +76,7 @@ var _age: float = 0.0
 var _shout_ready_at: float = 0.0
 var _bubble: SpeechBubble
 var _side: float = 1.0
+var _rally_status: String = ""
 
 
 func setup(p_data: CompanionData) -> void:
@@ -93,7 +97,17 @@ func _ready() -> void:
 	_arena_margin = CombatMath.sprite_margin(_frame_size, body_radius)
 	_dash_timer = dash_interval * 0.5
 	EventBus.level_completed.connect(_on_level_completed)
+	EventBus.companion_guard_requested.connect(request_rally)
+	EventBus.companion_guard_status_requested.connect(_refresh_rally_status)
 	_play(&"idle")
+	_publish_rally_state()
+
+
+func _exit_tree() -> void:
+	if EventBus.companion_guard_requested.is_connected(request_rally):
+		EventBus.companion_guard_requested.disconnect(request_rally)
+	if EventBus.companion_guard_status_requested.is_connected(_refresh_rally_status):
+		EventBus.companion_guard_status_requested.disconnect(_refresh_rally_status)
 
 
 func _physics_process(delta: float) -> void:
@@ -102,6 +116,7 @@ func _physics_process(delta: float) -> void:
 	sprite.speed_scale = ts
 	_age += delta
 	_hurt_left = maxf(0.0, _hurt_left - delta)
+	rally_cooldown_left = maxf(0.0, rally_cooldown_left - delta)
 	var player := get_tree().get_first_node_in_group(PLAYER_GROUP) as Node2D
 	var desired := Vector2.ZERO
 	match mode:
@@ -125,9 +140,52 @@ func _physics_process(delta: float) -> void:
 	global_position = CombatMath.clamp_to_bounds(global_position, _arena_margin)
 	_update_animation()
 	_update_bounce(delta)
+	_publish_rally_state()
 
 
 # --- 合約與狀態 -------------------------------------------------------------------
+
+func request_rally() -> bool:
+	if not is_inside_tree() or is_queued_for_deletion() or get_tree().paused or celebrating or mode == Mode.DAZED or rally_cooldown_left > 0.0:
+		return false
+	var player := get_tree().get_first_node_in_group(PLAYER_GROUP) as Node2D
+	if player == null or (player.has_method(&"is_downed") and bool(player.call(&"is_downed"))):
+		return false
+	var enemy := _pick_rally_enemy(player)
+	if enemy == null:
+		return false
+	rally_cooldown_left = RALLY_COOLDOWN
+	rally_commands += 1
+	CombatFx.ring(self, global_position, 4.0, 22.0, 0.3, Color("ffe59c"), 1.6, true)
+	_start_dash(enemy)
+	_publish_rally_state()
+	return true
+
+
+func _pick_rally_enemy(player: Node2D) -> Node2D:
+	var best := _pick_enemy(player)
+	if best != null:
+		return best
+	var best_dist := INF
+	for node in get_tree().get_nodes_in_group(ENEMY_GROUP):
+		var enemy := node as Node2D
+		if not _is_valid_enemy(enemy):
+			continue
+		var d := global_position.distance_to(enemy.global_position)
+		if d <= dash_reach * 1.4 and d < best_dist:
+			best = enemy
+			best_dist = d
+	return best
+
+
+func _publish_rally_state() -> void:
+	_rally_status = CompanionSpacing.publish_fallback_rally(self, celebrating, mode == Mode.DAZED, rally_cooldown_left, _rally_status)
+
+
+func _refresh_rally_status() -> void:
+	_rally_status = ""
+	_publish_rally_state()
+
 
 ## 不會倒下:累積受到 daze_threshold 傷害就暈眩一下。
 func take_damage(amount: int) -> void:

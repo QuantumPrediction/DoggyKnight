@@ -1,0 +1,94 @@
+{
+  "base": "5bfc23adcd7de1d8e23b8bd124c62e4de2eca786",
+  "renderer": "Godot headless",
+  "source_sha256": "334046a2f4df6abbf64588f69e9f502dc095a6f867131b70cc046c8afef45545",
+  "exit_resource_warning": true,
+  "observations": {
+    "settings": {
+      "haptics_button": [
+        [
+          true,
+          [
+            "震動:開",
+            "[P: (642.5, 614.0), S: (318.75, 304.5)]",
+            "res://assets/illustrated/ui_icons.png"
+          ]
+        ],
+        [
+          "震動:關",
+          "[P: (642.5, 614.0), S: (318.75, 304.5)]",
+          "res://assets/illustrated/ui_icons.png"
+        ],
+        [
+          "震動:開",
+          "[P: (642.5, 614.0), S: (318.75, 304.5)]",
+          "res://assets/illustrated/ui_icons.png"
+        ]
+      ],
+      "music_button": [
+        [
+          true,
+          [
+            "音樂:開",
+            "[P: (321.75, 614.0), S: (318.75, 304.5)]",
+            "res://assets/illustrated/ui_icons.png"
+          ]
+        ],
+        [
+          "音樂:關",
+          "[P: (321.75, 614.0), S: (318.75, 304.5)]",
+          "res://assets/illustrated/ui_icons.png"
+        ],
+        [
+          "音樂:開",
+          "[P: (321.75, 614.0), S: (318.75, 304.5)]",
+          "res://assets/illustrated/ui_icons.png"
+        ]
+      ],
+      "sound_button": [
+        [
+          true,
+          [
+            "音效:開",
+            "[P: (1.0, 614.0), S: (318.75, 304.5)]",
+            "res://assets/illustrated/ui_icons.png"
+          ]
+        ],
+        [
+          "音效:關",
+          "[P: (1.0, 614.0), S: (318.75, 304.5)]",
+          "res://assets/illustrated/ui_icons.png"
+        ],
+        [
+          "音效:開",
+          "[P: (1.0, 614.0), S: (318.75, 304.5)]",
+          "res://assets/illustrated/ui_icons.png"
+        ]
+      ]
+    },
+    "boss": [
+      {
+        "alpha": 1.0,
+        "banner": "摩根娜認真起來了！",
+        "bar_color": "(0.9098, 0.2627, 0.3098, 1.0)",
+        "bar_label": "摩根娜",
+        "hp": 650,
+        "max": 1000,
+        "next": "clone",
+        "phase": 2,
+        "visible": true
+      },
+      {
+        "alpha": 1.0,
+        "banner": "摩根娜認真起來了！",
+        "bar_color": "(0.9098, 0.2627, 0.3098, 1.0)",
+        "bar_label": "摩根娜",
+        "hp": 320,
+        "max": 1000,
+        "next": "beam",
+        "phase": 3,
+        "visible": true
+      }
+    ]
+  }
+}

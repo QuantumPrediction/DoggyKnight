@@ -1,18 +1,55 @@
 class_name HeroClassSelect
 extends Control
 signal confirmed(id: StringName)
+signal reinforced_confirmed(id: StringName)
 signal cancelled()
 
+const ACTION_ART := {
+	&"knight": preload("res://assets/illustrated/class_codex/knight.webp"),
+	&"mage": preload("res://assets/illustrated/class_codex/mage.webp"),
+	&"archer": preload("res://assets/illustrated/class_codex/archer.webp"),
+}
+# The selection tabs use close-ups of the same paintings as the field guide below.
+const PORTRAIT_CROPS := {
+	&"knight": Rect2(108, 4, 230, 126),
+	&"mage": Rect2(108, 3, 260, 143),
+	&"archer": Rect2(64, 0, 230, 126),
+}
+
+const SELECTION_IDS: Array[StringName] = [&"knight", &"mage", &"archer", &"shield_warden", &"storm_weaver", &"dawn_knight"]
 var selected: StringName = &"knight"
+var transact: Callable
+var mock_allowed: bool = false
+var access_panel: CharacterAccessPanel
+var _goal: Label
 var confirm_button: Button
 var cancel_button: Button
+var offer_reinforcements: bool = false
+var reinforced_button: Button
 var choices: Array[Button] = []
 var _panel: PanelContainer
 var _portrait: TextureRect
 var _description: Label
 var _tactic: Label
-var _stats: Label
+var _facts: HBoxContainer
+var _vigor: Label
+var _range: Label
 var _ultimate: Label
+var _fact_paper := StyleBoxFlat.new()
+var _compact_paper := StyleBoxEmpty.new()
+var wardrobe_state_path: String = WardrobeService.STATE_PATH
+var rt_state_path: String = RoundTableHeroes.STATE_PATH
+var _wardrobe_box: VBoxContainer
+var _wardrobe_row: HBoxContainer
+var _wardrobe_note: Label
+var _wardrobe_buttons: Array[Button] = []
+var _rt_row: HBoxContainer
+var _rt_buttons: Array[Button] = []
+
+const PAD_ACTIONS := {
+	JOY_BUTTON_A: &"ui_accept", JOY_BUTTON_DPAD_LEFT: &"ui_left", JOY_BUTTON_DPAD_RIGHT: &"ui_right",
+	JOY_BUTTON_DPAD_UP: &"ui_up", JOY_BUTTON_DPAD_DOWN: &"ui_down",
+}
 
 func _ready() -> void:
 	UiKit.setup_root(self)
@@ -23,11 +60,34 @@ func _ready() -> void:
 	_panel = PanelContainer.new()
 	_panel.name = "ClassPanel"
 	add_child(_panel)
+	var page := VBoxContainer.new()
+	page.add_theme_constant_override(&"separation", 3)
+	_panel.add_child(page)
+	page.add_child(UiKit.label(tr("UI_CLASS_SELECT"), &"LabelHeading"))
+	var row := GridContainer.new()
+	row.columns = 3
+	row.add_theme_constant_override(&"h_separation", 4)
+	row.add_theme_constant_override(&"v_separation", 3)
+	page.add_child(row)
+	for id in SELECTION_IDS:
+		var button := _class_tab(id)
+		choices.append(button)
+		row.add_child(button)
+	_portrait = TextureRect.new()
+	_portrait.name = "AttackIllustration"
+	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_portrait.custom_minimum_size = Vector2(0, 38)
+	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	page.add_child(_portrait)
+	# Keep every departure reachable on short displays; only the written field notes scroll.
 	var scroll := ScrollContainer.new()
-	scroll.name = "Scroll"
+	scroll.name = "FieldNotes"
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_panel.add_child(scroll)
-	# Quiet, narrow fallback scrollbar for unusual safe-area sizes.
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.follow_focus = true
+	page.add_child(scroll)
 	var track := StyleBoxFlat.new()
 	track.bg_color = Color("decca3")
 	track.content_margin_left = 1.5
@@ -37,66 +97,400 @@ func _ready() -> void:
 	scroll.get_v_scroll_bar().add_theme_stylebox_override(&"scroll", track)
 	for state in [&"grabber", &"grabber_highlight", &"grabber_pressed"]:
 		scroll.get_v_scroll_bar().add_theme_stylebox_override(state, thumb)
-	var column := VBoxContainer.new()
-	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	column.add_theme_constant_override(&"separation", 4)
-	scroll.add_child(column)
-	var heading := UiKit.label(tr("UI_CLASS_SELECT"), &"LabelHeading")
-	column.add_child(heading)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override(&"separation", 4)
-	column.add_child(row)
-	for id in HeroClasses.IDS:
-		var button := UiKit.button(tr(HeroClasses.get_data(id).display_name), &"ButtonAlt", Vector2(40, 26))
-		button.toggle_mode = true
-		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		button.pressed.connect(select.bind(id))
-		choices.append(button)
-		row.add_child(button)
-	_portrait = TextureRect.new()
-	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_portrait.custom_minimum_size = Vector2(0, 60)
-	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	column.add_child(_portrait)
-	_description = UiKit.wrapped_label("", 136)
+	var notes := VBoxContainer.new()
+	notes.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	notes.add_theme_constant_override(&"separation", 2)
+	scroll.add_child(notes)
+	_rt_row = HBoxContainer.new()
+	_rt_row.name = "RoundTableBar"
+	_rt_row.add_theme_constant_override(&"separation", 3)
+	notes.add_child(_rt_row)
+	_wardrobe_box = VBoxContainer.new()
+	_wardrobe_box.name = "WardrobeSection"
+	_wardrobe_box.add_theme_constant_override(&"separation", 1)
+	notes.add_child(_wardrobe_box)
+	_wardrobe_row = HBoxContainer.new()
+	_wardrobe_row.name = "WardrobeChips"
+	_wardrobe_row.add_theme_constant_override(&"separation", 2)
+	_wardrobe_box.add_child(_wardrobe_row)
+	_wardrobe_note = UiKit.wrapped_label("", 0, &"LabelSoft")
+	_wardrobe_note.name = "WardrobeNote"
+	_wardrobe_note.add_theme_font_size_override(&"font_size", 7)
+	_wardrobe_box.add_child(_wardrobe_note)
+	_description = UiKit.wrapped_label("", 0)
 	_description.add_theme_font_size_override(&"font_size", 10)
-	column.add_child(_description)
-	_stats = UiKit.label("", &"LabelSoft")
-	_stats.add_theme_font_size_override(&"font_size", 9)
-	column.add_child(_stats)
-	_tactic = UiKit.wrapped_label("", 136, &"LabelSoft")
+	notes.add_child(_description)
+	_tactic = UiKit.wrapped_label("", 0, &"LabelSoft")
 	_tactic.add_theme_font_size_override(&"font_size", 9)
-	column.add_child(_tactic)
-	_ultimate = UiKit.label("", &"LabelSoft")
-	_ultimate.add_theme_font_size_override(&"font_size", 9)
-	column.add_child(_ultimate)
-	confirm_button = UiKit.button(tr("UI_CLASS_DEPART"), &"", Vector2(0, 28))
-	confirm_button.pressed.connect(func() -> void: confirmed.emit(selected))
-	column.add_child(confirm_button)
+	notes.add_child(_tactic)
+	_facts = HBoxContainer.new()
+	notes.add_child(_facts)
+	_fact_paper.bg_color = Color("f0e2c3")
+	_fact_paper.border_color = Color("b59b6b")
+	_fact_paper.border_width_top = 1
+	_fact_paper.border_width_bottom = 1
+	_fact_paper.content_margin_top = 4
+	_fact_paper.content_margin_bottom = 4
+	_fact_paper.content_margin_left = 2
+	_fact_paper.content_margin_right = 2
+	_vigor = _fact_value(tr("UI_CLASS_VIGOR"))
+	_range = _fact_value(tr("UI_CLASS_RANGE"))
+	_ultimate = _fact_value(tr("UI_CLASS_FINISHER"))
+	_goal = UiKit.wrapped_label("", 0, &"LabelSoft")
+	_goal.name = "JourneyGoal"
+	_goal.add_theme_font_size_override(&"font_size", 9)
+	notes.add_child(_goal)
+	access_panel = CharacterAccessPanel.new()
+	access_panel.transact = transact
+	access_panel.mock_allowed = mock_allowed
+	access_panel.changed.connect(_access_changed)
+	access_panel.focus_changed.connect(_bind_focus)
+	notes.add_child(access_panel)
+	confirm_button = UiKit.button(tr("UI_CLASS_DEPART"), &"", Vector2(0, 26))
+	confirm_button.pressed.connect(func() -> void:
+		var active_rt := RoundTableHeroes.active_hero(rt_state_path)
+		if (active_rt != &"" and RoundTableHeroes.is_unlocked(active_rt, GameState.chapters_cleared, rt_state_path)) or RunAccess.can_start(GameState.profile, Characters.valid_id(selected)):
+			confirmed.emit(selected))
+	if offer_reinforcements:
+		var hint := UiKit.wrapped_label(tr("UI_REINFORCED_HINT"), 132, &"LabelSoft", HORIZONTAL_ALIGNMENT_CENTER)
+		hint.name = "ReinforcementRule"
+		hint.add_theme_font_size_override(&"font_size", 9)
+		page.add_child(hint)
+		var departures := HBoxContainer.new()
+		departures.add_theme_constant_override(&"separation", 4)
+		page.add_child(departures)
+		confirm_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		confirm_button.add_theme_font_size_override(&"font_size", 10)
+		departures.add_child(confirm_button)
+		reinforced_button = UiKit.button(tr("UI_REINFORCED_DEPART"), &"ButtonAlt", Vector2(0, 26))
+		reinforced_button.name = "ReinforcedButton"
+		reinforced_button.tooltip_text = hint.text
+		reinforced_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		reinforced_button.add_theme_font_size_override(&"font_size", 10)
+		reinforced_button.pressed.connect(func() -> void:
+			var active_rt := RoundTableHeroes.active_hero(rt_state_path)
+			if (active_rt != &"" and RoundTableHeroes.is_unlocked(active_rt, GameState.chapters_cleared, rt_state_path)) or RunAccess.can_start(GameState.profile, Characters.valid_id(selected)):
+				reinforced_confirmed.emit(selected))
+		departures.add_child(reinforced_button)
+	else:
+		page.add_child(confirm_button)
 	cancel_button = UiKit.button(tr("UI_BACK"), &"ButtonAlt", Vector2(0, 24))
 	cancel_button.pressed.connect(func() -> void: cancelled.emit())
-	column.add_child(cancel_button)
-	select(HeroClasses.valid_id(GameState.hero_class))
+	page.add_child(cancel_button)
+	_bind_focus()
+	var initial_rt := RoundTableHeroes.active_hero(rt_state_path)
+	select(initial_rt if initial_rt != &"" else StringName(GameState.equipment_identity()))
 	get_viewport().size_changed.connect(_layout)
 	_layout()
-	choices[HeroClasses.IDS.find(selected)].grab_focus()
+	_layout.call_deferred()
+	choices[SELECTION_IDS.find(selected)].grab_focus()
+
+func _bind_focus() -> void:
+	var order: Array[Button] = choices.duplicate()
+	if access_panel != null:
+		for node in access_panel.find_children("*", "Button", true, false):
+			var button := node as Button
+			if button.is_visible_in_tree() and not button.disabled:
+				order.append(button)
+	if not confirm_button.disabled:
+		order.append(confirm_button)
+	if reinforced_button != null and not reinforced_button.disabled:
+		order.append(reinforced_button)
+	order.append(cancel_button)
+	for i in order.size():
+		var button := order[i]
+		button.focus_previous = button.get_path_to(order[posmod(i - 1, order.size())])
+		button.focus_next = button.get_path_to(order[(i + 1) % order.size()])
+		button.focus_neighbor_left = button.focus_previous
+		button.focus_neighbor_right = button.focus_next
+		button.focus_neighbor_top = button.focus_previous
+		button.focus_neighbor_bottom = button.focus_next
+	for i in choices.size():
+		var tab := choices[i]
+		tab.focus_neighbor_top = tab.get_path_to(choices[i - 3] if i >= 3 else cancel_button)
+		tab.focus_neighbor_bottom = tab.get_path_to(choices[i + 3] if i < 3 else order[6])
+	cancel_button.focus_neighbor_bottom = cancel_button.get_path_to(choices[0])
+
+func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree() or is_queued_for_deletion():
+		return
+	var pad := event as InputEventJoypadButton
+	if event.is_action(&"back") or event.is_action(&"ui_cancel") or (pad and pad.button_index == JOY_BUTTON_B):
+		get_viewport().set_input_as_handled()
+		if event.is_released():
+			if access_panel.cancel_confirmation():
+				choices[SELECTION_IDS.find(selected)].grab_focus()
+			else:
+				cancelled.emit()
+		return
+	if pad:
+		var action: StringName = PAD_ACTIONS.get(pad.button_index, &"")
+		if action != &"" and not pad.is_action(action):
+			var mapped := InputEventAction.new()
+			mapped.action = action
+			mapped.pressed = pad.pressed
+			get_viewport().push_input(mapped, true)
+			get_viewport().set_input_as_handled()
+
+static func _codex_banner(id: StringName) -> Texture2D:
+	if ACTION_ART.has(id):
+		return ACTION_ART[id]
+	var path := "res://assets/illustrated/class_codex/%s.webp" % id
+	return load(path) as Texture2D if ResourceLoader.exists(path) else null
+
+
+static var _phase1_crops_loaded: bool = false
+static var _phase1_crops: Dictionary = {}
+
+
+static func _portrait_crop(id: StringName) -> Rect2:
+	if PORTRAIT_CROPS.has(id):
+		return PORTRAIT_CROPS[id]
+	if not _phase1_crops_loaded:
+		_phase1_crops_loaded = true
+		var meta_path := "res://assets/illustrated/class_codex/art_phase1_heroes.json"
+		if FileAccess.file_exists(meta_path):
+			var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(meta_path))
+			if parsed is Dictionary:
+				for entry in parsed.get("assets", []):
+					if entry is Dictionary and entry.has("file") and entry.has("portrait_xywh_in_asset"):
+						var arr: Array = entry.portrait_xywh_in_asset
+						if arr.size() == 4:
+							var key := StringName(str(entry.file).get_basename())
+							_phase1_crops[key] = Rect2(float(arr[0]), float(arr[1]), float(arr[2]), float(arr[3]))
+	return _phase1_crops.get(id, Rect2(80, 4, 240, 132))
+
+
+func _class_tab(id: StringName) -> Button:
+	var painting: Texture2D
+	var banner := _codex_banner(id)
+	if banner != null:
+		var crop := AtlasTexture.new()
+		crop.atlas = banner
+		crop.region = _portrait_crop(id)
+		crop.filter_clip = true
+		painting = crop
+	else:
+		painting = StoryArt.texture("characters/%s_portrait" % id)
+	var button := CharacterCard.new()
+	button.configure(id, painting)
+	button.pressed.connect(select.bind(id))
+	return button
+
+func _access_changed() -> void:
+	select(selected)
+	if not confirm_button.disabled:
+		confirm_button.grab_focus()
+	else:
+		choices[SELECTION_IDS.find(selected)].grab_focus()
+
+
+func _fact_value(title: String) -> Label:
+	var cell := PanelContainer.new()
+	cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_facts.add_child(cell)
+	var contents := BoxContainer.new()
+	contents.alignment = BoxContainer.ALIGNMENT_CENTER
+	cell.add_child(contents)
+	var label := UiKit.label(title, &"LabelSoft")
+	label.add_theme_font_size_override(&"font_size", 9)
+	contents.add_child(label)
+	var value := UiKit.label("")
+	contents.add_child(value)
+	return value
 
 func select(id: StringName) -> void:
-	selected = HeroClasses.valid_id(id)
-	var data := HeroClasses.get_data(selected)
-	_portrait.texture = StoryArt.hero(selected)
-	_description.text = tr(data.description)
-	_tactic.text = tr(data.tactic)
-	_ultimate.text = tr("UI_CLASS_ULTIMATE") % tr(data.ultimate_name)
-	_stats.text = tr("UI_CLASS_STATS") % [data.stats.max_vigor, int(data.stats.attack_range)]
+	if not RoundTableHeroes.known(id):
+		RoundTableHeroes.clear_active(rt_state_path)
+	selected = StringName(Characters.equipment_key(id)) if not RoundTableHeroes.known(id) else StringName(RoundTableHeroes.archetype(id))
+	var active_rt := id if RoundTableHeroes.known(id) else RoundTableHeroes.active_hero(rt_state_path)
+	var current_tab: Button = choices[SELECTION_IDS.find(selected)]
+	confirm_button.focus_neighbor_top = confirm_button.get_path_to(current_tab)
+	if reinforced_button != null:
+		reinforced_button.focus_neighbor_top = reinforced_button.get_path_to(current_tab)
+	var character := Characters.get_data(selected)
+	var data := HeroClasses.get_data(character.archetype)
+	if active_rt != &"" and RoundTableHeroes.has_art(active_rt):
+		var sp := RoundTableHeroes.spec(active_rt)
+		_portrait.texture = RoundTableHeroes.banner_texture(active_rt)
+		_portrait.modulate = Color.WHITE
+		_description.text = "%s\n%s" % [tr(str(sp.get("name_key", ""))), tr(str(sp.get("desc_key", "")))]
+		_tactic.text = tr(str(sp.get("tactic_key", "")))
+		_vigor.text = str(data.stats.max_vigor)
+		_range.text = str(roundi(data.stats.attack_range * float(sp.get("range_mult", 1.0))))
+		_ultimate.text = tr(str(sp.get("ult_key", "")))
+		_goal.text = JourneyProgression.next_goal(GameState.profile)
+		_refresh_rt_bar(active_rt)
+		_wardrobe_box.visible = false
+		access_panel.visible = false
+		var unlocked := RoundTableHeroes.is_unlocked(active_rt, GameState.chapters_cleared, rt_state_path)
+		confirm_button.disabled = not unlocked
+		confirm_button.text = tr("UI_CLASS_DEPART") if unlocked else (tr("UI_RT_UNLOCK_BTN") % [int(sp.get("unlock_chapter", 2)), int(sp.get("early_gems", 180))])
+		if reinforced_button != null:
+			reinforced_button.disabled = confirm_button.disabled
+	else:
+		access_panel.visible = true
+		_wardrobe_box.visible = true
+		var banner := _codex_banner(selected)
+		var eq_skin := WardrobeService.equipped_skin(selected, wardrobe_state_path)
+		var custom_tex := WardrobeService.custom_art_texture(eq_skin)
+		_portrait.texture = custom_tex if custom_tex != null else (banner if banner != null else StoryArt.texture("characters/%s_portrait" % selected))
+		_portrait.modulate = Color.WHITE if custom_tex != null else WardrobeService.visual_tint(selected, wardrobe_state_path)
+		_description.text = tr(character.description_key if character.description_key != "" else data.description)
+		_tactic.text = Characters.tactic(selected) if character.tactic_key != "" else tr(data.tactic)
+		_vigor.text = str(data.stats.max_vigor)
+		_range.text = str(int(data.stats.attack_range))
+		_ultimate.text = tr(character.ultimate_key if character.ultimate_key != "" else data.ultimate_name)
+		_goal.text = JourneyProgression.next_goal(GameState.profile)
+		_refresh_rt_bar(&"")
+		_refresh_wardrobe()
+		access_panel.present(character.id)
+		var owned := EntitlementResolver.owns(GameState.profile, character.id)
+		confirm_button.disabled = not RunAccess.can_start(GameState.profile, character.id)
+		confirm_button.text = tr("UI_CLASS_DEPART") if owned else tr("UI_CHAR_START_TRIAL")
+		if reinforced_button != null:
+			reinforced_button.disabled = confirm_button.disabled
 	for i in choices.size():
-		choices[i].set_pressed_no_signal(HeroClasses.IDS[i] == selected)
-		choices[i].theme_type_variation = &"" if HeroClasses.IDS[i] == selected else &"ButtonAlt"
+		var card := choices[i] as CharacterCard
+		var tab_id := SELECTION_IDS[i]
+		var tab_skin := WardrobeService.equipped_skin(tab_id, wardrobe_state_path)
+		var skin_portrait := WardrobeService.portrait_texture(tab_skin)
+		if skin_portrait != null:
+			card.set_portrait(skin_portrait)
+		else:
+			var tab_banner := _codex_banner(tab_id)
+			if tab_banner != null:
+				var atlas := AtlasTexture.new()
+				atlas.atlas = tab_banner
+				atlas.region = _portrait_crop(tab_id)
+				atlas.filter_clip = true
+				card.set_portrait(atlas)
+		card.refresh(active_rt == &"" and tab_id == selected)
+	_bind_focus()
+
+
+func _refresh_rt_bar(current_rt: StringName) -> void:
+	if _rt_row == null:
+		return
+	for child in _rt_row.get_children():
+		_rt_row.remove_child(child)
+		child.queue_free()
+	_rt_buttons.clear()
+	var available := RoundTableHeroes.available_heroes()
+	_rt_row.visible = not available.is_empty()
+	for hid in available:
+		var unlocked := RoundTableHeroes.is_unlocked(hid, GameState.chapters_cleared, rt_state_path)
+		var is_cur := current_rt == hid
+		var label := ("✓ " if is_cur else ("★ " if unlocked else "🔒 ")) + RoundTableHeroes.short_name(hid)
+		var btn := UiKit.button(label, &"" if is_cur else &"ButtonAlt", Vector2(0, 22))
+		btn.name = "RtPick_" + String(hid)
+		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		btn.clip_text = true
+		btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		btn.add_theme_font_size_override(&"font_size", 7)
+		btn.pressed.connect(_on_rt_pick_pressed.bind(hid))
+		_rt_row.add_child(btn)
+		_rt_buttons.append(btn)
+
+
+func _on_rt_pick_pressed(hid: StringName) -> void:
+	if RoundTableHeroes.active_hero(rt_state_path) == hid:
+		RoundTableHeroes.clear_active(rt_state_path)
+		select(selected)
+		return
+	if RoundTableHeroes.is_unlocked(hid, GameState.chapters_cleared, rt_state_path):
+		RoundTableHeroes.set_active_hero(hid, GameState.chapters_cleared, rt_state_path)
+		UiKit.play_sfx(&"clear")
+		select(hid)
+		return
+	var snap := {"profile": GameState.profile, "equipment": GameState.equipment}
+	var res := RoundTableHeroes.unlock_early(snap, hid, GameState.chapters_cleared, rt_state_path)
+	if bool(res.get("ok", false)):
+		UiKit.play_fanfare(&"epic")
+		RoundTableHeroes.set_active_hero(hid, GameState.chapters_cleared, rt_state_path)
+		select(hid)
+		_tactic.text = tr("UI_RT_UNLOCKED_MSG") % RoundTableHeroes.display_name(hid)
+	else:
+		select(hid)
+		var sp := RoundTableHeroes.spec(hid)
+		_tactic.text = tr("UI_RT_UNLOCK_HINT") % [int(sp.get("unlock_chapter", 2)), int(sp.get("early_gems", 180))]
+
+
+func _refresh_wardrobe() -> void:
+	if _wardrobe_row == null:
+		return
+	for child in _wardrobe_row.get_children():
+		_wardrobe_row.remove_child(child)
+		child.queue_free()
+	_wardrobe_buttons.clear()
+	var equipped := WardrobeService.equipped_skin(selected, wardrobe_state_path)
+	for entry in WardrobeService.SKINS:
+		var sid := str(entry.id)
+		var is_owned := WardrobeService.owns(sid, wardrobe_state_path)
+		var is_equipped := sid == equipped
+		var caption := tr(str(entry.name_key))
+		if is_equipped:
+			caption = "✓ " + caption
+		elif not is_owned and int(entry.gems) > 0:
+			caption = "%s %d" % [caption, int(entry.gems)]
+		var btn := UiKit.button(caption, &"" if is_equipped else &"ButtonAlt", Vector2(0, 20))
+		btn.name = "Skin_" + sid
+		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		btn.clip_text = true
+		btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		btn.add_theme_font_size_override(&"font_size", 6)
+		btn.pressed.connect(_on_skin_pressed.bind(sid))
+		_wardrobe_row.add_child(btn)
+		_wardrobe_buttons.append(btn)
+	var cur := WardrobeService.skin_data(equipped)
+	_wardrobe_note.text = tr(str(cur.desc_key))
+
+
+func _on_skin_pressed(skin_id: String) -> void:
+	var sdata := WardrobeService.skin_data(skin_id)
+	var sname := tr(str(sdata.name_key))
+	if WardrobeService.owns(skin_id, wardrobe_state_path):
+		var eq_res: Dictionary
+		if transact.is_valid():
+			eq_res = transact.call("skin_equip", StringName("%s:%s" % [selected, skin_id]), wardrobe_state_path)
+		else:
+			eq_res = WardrobeService.equip_skin(selected, skin_id, wardrobe_state_path)
+		if eq_res.get("ok", false):
+			UiKit.play_sfx(&"clear")
+			select(selected)
+			_wardrobe_note.text = tr("UI_SKIN_EQUIPPED_MSG") % sname
+		return
+	var unlock_res: Dictionary
+	if transact.is_valid():
+		unlock_res = transact.call("skin_unlock", StringName(skin_id), wardrobe_state_path)
+	else:
+		var snap := {"profile": GameState.profile, "equipment": GameState.equipment}
+		unlock_res = WardrobeService.unlock_skin(snap, skin_id, wardrobe_state_path)
+	if unlock_res.get("ok", false):
+		WardrobeService.equip_skin(selected, skin_id, wardrobe_state_path)
+		UiKit.play_sfx(&"evolve")
+		select(selected)
+		_wardrobe_note.text = tr("UI_SKIN_UNLOCKED_MSG") % sname
+	else:
+		var hint_key := str(sdata.pass_hint_key)
+		var base_msg := ShopPanel.message(unlock_res)
+		_wardrobe_note.text = "%s · %s" % [base_msg, tr(hint_key)] if not hint_key.is_empty() else base_msg
+
 
 func _layout() -> void:
 	size = SafeArea.get_screen_size()
 	var safe := UiKit.safe_rect()
-	var width := minf(164.0, safe.size.x - 12.0)
-	_panel.position = Vector2(safe.get_center().x - width * 0.5, safe.position.y + 8.0)
-	_panel.size = Vector2(width, safe.size.y - 16.0)
+	# On notched screens the same three facts fit on a single line below the tactic.
+	var spacious := safe.size.y >= 310.0
+	_facts.add_theme_constant_override(&"separation", 3 if spacious else 2)
+	for value in [_vigor, _range, _ultimate]:
+		var contents := value.get_parent() as BoxContainer
+		contents.vertical = spacious
+		contents.add_theme_constant_override(&"separation", 1 if spacious else 2)
+		var cell := contents.get_parent() as PanelContainer
+		cell.add_theme_stylebox_override(&"panel", _fact_paper if spacious else _compact_paper)
+		value.add_theme_font_size_override(&"font_size", 12 if spacious else 9)
+	var width := minf(174.0, safe.size.x - 8.0)
+	_panel.position = Vector2(floorf(safe.get_center().x - width * 0.5), safe.position.y + 5.0)
+	_panel.size = Vector2(width, safe.size.y - 10.0)

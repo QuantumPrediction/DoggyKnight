@@ -1,0 +1,121 @@
+{
+  "control": "88bc2b8a75dc13d3be4d4138b2be17917cf31a62",
+  "level_captions_observed": 36,
+  "captions_using_different_chapter_names": 24,
+  "selected_chapters_where_subtitle_shows_chapter_six": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "scenes": [
+    {
+      "alpha": 1.0,
+      "gallery": [
+        "1-1  石中劍",
+        "1-2  石中劍",
+        "1-3  石中劍",
+        "1-4  石中劍",
+        "1-5  石中劍",
+        "1-6  石中劍"
+      ],
+      "locked": false,
+      "n": 1,
+      "selected": "第一章 石中劍",
+      "selected_visible": true,
+      "subtitle": "第六章 卡姆蘭之戰",
+      "subtitle_visible": true
+    },
+    {
+      "alpha": 1.0,
+      "gallery": [
+        "2-1  圓桌騎士",
+        "2-2  圓桌騎士",
+        "2-3  圓桌騎士",
+        "2-4  圓桌騎士",
+        "2-5  圓桌騎士",
+        "2-6  圓桌騎士"
+      ],
+      "locked": false,
+      "n": 2,
+      "previous_result_footer": "第二章 圓桌騎士",
+      "selected": "第二章 圓桌騎士",
+      "selected_visible": true,
+      "subtitle": "第六章 卡姆蘭之戰",
+      "subtitle_visible": true
+    },
+    {
+      "alpha": 1.0,
+      "gallery": [
+        "3-1  迷霧之湖",
+        "3-2  迷霧之湖",
+        "3-3  迷霧之湖",
+        "3-4  迷霧之湖",
+        "3-5  迷霧之湖",
+        "3-6  迷霧之湖"
+      ],
+      "locked": false,
+      "n": 3,
+      "previous_result_footer": "第三章 湖中仙女",
+      "selected": "第三章 湖中仙女",
+      "selected_visible": true,
+      "subtitle": "第六章 卡姆蘭之戰",
+      "subtitle_visible": true
+    },
+    {
+      "alpha": 1.0,
+      "gallery": [
+        "4-1  黃金狗碗",
+        "4-2  黃金狗碗",
+        "4-3  黃金狗碗",
+        "4-4  黃金狗碗",
+        "4-5  黃金狗碗",
+        "4-6  黃金狗碗"
+      ],
+      "locked": false,
+      "n": 4,
+      "previous_result_footer": "第四章 沉沒之國",
+      "selected": "第四章 沉沒之國",
+      "selected_visible": true,
+      "subtitle": "第六章 卡姆蘭之戰",
+      "subtitle_visible": true
+    },
+    {
+      "alpha": 1.0,
+      "gallery": [
+        "5-1  雙龍之山",
+        "5-2  雙龍之山",
+        "5-3  雙龍之山",
+        "5-4  雙龍之山",
+        "5-5  雙龍之山",
+        "5-6  雙龍之山"
+      ],
+      "locked": false,
+      "n": 5,
+      "previous_result_footer": "第五章 紅龍與白龍",
+      "selected": "第五章 紅龍與白龍",
+      "selected_visible": true,
+      "subtitle": "第六章 卡姆蘭之戰",
+      "subtitle_visible": true
+    },
+    {
+      "alpha": 1.0,
+      "gallery": [
+        "6-1  阿瓦隆",
+        "6-2  阿瓦隆",
+        "6-3  阿瓦隆",
+        "6-4  阿瓦隆",
+        "6-5  阿瓦隆",
+        "6-6  阿瓦隆"
+      ],
+      "locked": false,
+      "n": 6,
+      "previous_result_footer": "第六章 卡姆蘭之戰",
+      "selected": "第六章 卡姆蘭之戰",
+      "selected_visible": true,
+      "subtitle": "第六章 卡姆蘭之戰",
+      "subtitle_visible": true
+    }
+  ]
+}

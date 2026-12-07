@@ -14,7 +14,7 @@ extends CanvasLayer
 ## - 底部是羊皮紙對白框(精緻像素框),頭像框在框的上緣:金毛、貝德維爾在左,其他角色在右;
 ##   頭像旁有名牌 tr("SPEAKER_" + 代號大寫)。旁白(narrator)沒有頭像與名牌,文字置中。
 ## - 逐字顯示,每兩個字一聲說話音效(每個角色音高不同,見 dialogue_config.tres);
-##   點一下先顯示整句,再點一下到下一句;整句顯示完時右下角有跳動的小箭頭。
+##   點一下先顯示整句,再點一下到下一句;整句顯示完時右下角有沿紙邊緩移的羽毛筆。
 ## - 繪本頁:一句有插畫(line.illustration)時,畫面上方出現裱框的插畫(160×120)。
 ##   同一段對白裡,沒有插畫的句子沿用上一張插畫(docs/STORY.md「插畫空白 = 不換插畫」);
 ##   換插畫時有翻頁動畫與 page_turn 音效。
@@ -29,7 +29,7 @@ const PANEL_TEX: Texture2D = preload("res://assets/ui/dialogue_panel.png")
 const FRAME_TEX: Texture2D = preload("res://assets/ui/portrait_frame.png")
 const PLATE_TEX: Texture2D = preload("res://assets/ui/name_plate.png")
 const PAGE_FRAME_TEX: Texture2D = preload("res://assets/ui/page_frame.png")
-const ARROW_TEX: Texture2D = preload("res://assets/ui/next_arrow.png")
+const Art = preload("res://ui/illustrated/fieldcraft_art.gd")
 const PUNCTUATION: String = "，。！？…、；：,.!?—「」『』"
 const PANEL_MAX_W: float = 176.0
 const TEXT_LINES: int = 3
@@ -50,11 +50,15 @@ var _since_line: float = 0.0
 var _last_tap_ms: int = -1000
 var _time: float = 0.0
 var _hidden_by_pause: bool = false
+var _page_press: InputEvent
+var _skip_at_press: bool = false
 
 var _root: Control
 var _dim: ColorRect
 var _book: Control
 var _page: NinePatchRect
+var _old_picture: TextureRect
+var _reaction: Tween
 var _picture: TextureRect
 var _panel: NinePatchRect
 var _text: Label
@@ -88,8 +92,10 @@ func play(script: DialogueScript) -> void:
 	if _active:
 		_finish()
 	_script = script
+	_skip.visible = script.skippable
 	_index = 0
 	_active = true
+	_page_press = null
 	_speaker = &""
 	_illustration = null
 	if _out_tween != null and _out_tween.is_valid():
@@ -138,6 +144,10 @@ func is_storybook() -> bool:
 
 func _finish() -> void:
 	_active = false
+	_reset_page()
+	if _reaction != null:
+		_reaction.kill()
+	_page_press = null
 	_text.visible_characters = -1     # 淡出時顯示整句
 	_next.visible = false
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -155,6 +165,7 @@ func _finish() -> void:
 
 
 func _show_line(first: bool) -> void:
+	_page_press = null
 	_line = _script.lines[_index]
 	var previous_picture := _illustration
 	if _line.illustration != null:
@@ -186,7 +197,7 @@ func _show_line(first: bool) -> void:
 	if _illustration != null and previous_picture != null and previous_picture != _illustration and not first:
 		_turn_page(_illustration)
 	else:
-		_picture.texture = _illustration
+		_show_illustration(_illustration)
 		if _illustration != null and (first or previous_picture == null):
 			_settle(_book, 4.0)
 	if first:
@@ -207,8 +218,12 @@ func _settle(node: Control, dy: float) -> void:
 
 ## 頭像依表情動一下:換人時彈出、驚訝時跳起、生氣時抖動、開心時輕彈。
 func _react(expression: StringName, popped: bool) -> void:
+	if _reaction != null:
+		_reaction.kill()
+	_portrait_box.scale = Vector2.ONE
 	var base := _portrait_box.position
-	var t := create_tween()
+	_reaction = create_tween()
+	var t := _reaction
 	if popped:
 		_portrait_box.scale = Vector2(0.9, 1.1)
 		t.tween_property(_portrait_box, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -222,20 +237,35 @@ func _react(expression: StringName, popped: bool) -> void:
 		&"happy", &"proud":
 			t.tween_property(_portrait_box, "position:y", base.y - 2, 0.08)
 			t.tween_property(_portrait_box, "position:y", base.y, 0.1)
+		_:
+			if not popped:
+				t.kill()
+
+
+func _show_illustration(texture: Texture2D) -> void:
+	_picture.texture = texture
+	_picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if texture != null and texture.get_width() > _picture.size.x else CanvasItem.TEXTURE_FILTER_NEAREST
 
 
 func _turn_page(to: Texture2D) -> void:
 	UiKit.play_sfx(&"page_turn")
 	if _page_tween != null and _page_tween.is_valid():
 		_page_tween.kill()
-	_book.pivot_offset = Vector2(0, PAGE_SIZE.y * 0.5)
-	var half := CONFIG.page_turn_time * 0.5
+	_old_picture.texture = _picture.texture
+	_old_picture.texture_filter = _picture.texture_filter
+	_old_picture.show()
+	_show_illustration(to)
+	_picture.modulate.a = 0.0
 	_page_tween = create_tween()
-	_page_tween.tween_property(_book, "scale:x", 0.0, half).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	_page_tween.parallel().tween_property(_book, "modulate", Color(0.7, 0.7, 0.8), half)
-	_page_tween.tween_callback(func() -> void: _picture.texture = to)
-	_page_tween.tween_property(_book, "scale:x", 1.0, half).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	_page_tween.parallel().tween_property(_book, "modulate", Color.WHITE, half)
+	_page_tween.tween_property(_picture, "modulate:a", 1.0, CONFIG.page_turn_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_page_tween.tween_callback(_old_picture.hide)
+
+
+func _reset_page() -> void:
+	if _page_tween != null:
+		_page_tween.kill()
+	_old_picture.hide()
+	_picture.modulate.a = 1.0
 
 
 func _process(delta: float) -> void:
@@ -262,7 +292,7 @@ func _process(delta: float) -> void:
 			_text.visible_characters = -1
 	else:
 		_next.visible = true
-		_next.position.y = _next_rest_y() + roundf(sin(_time * 7.0) * 1.0)
+		_next.position.x = _panel.size.x - 16.0 + sin(_time * 3.2) * 0.9
 
 
 func _blip() -> void:
@@ -280,6 +310,11 @@ func _on_tap() -> void:
 	if now - _last_tap_ms < 90:    # 觸控與模擬滑鼠會各送一次,只算一下
 		return
 	_last_tap_ms = now
+	_page_press = null
+	_turn_or_reveal()
+
+
+func _turn_or_reveal() -> void:
 	if not _active or _since_line < CONFIG.tap_guard:
 		return
 	if is_typing():
@@ -287,6 +322,39 @@ func _on_tap() -> void:
 	else:
 		UiKit.play_sfx(&"ui_tap")
 		advance()
+
+
+func _input(event: InputEvent) -> void:
+	if not _active or not _root.is_visible_in_tree():
+		return
+	var viewport := get_viewport()
+	var pad := event as InputEventJoypadButton
+	if event.is_action(&"ui_focus_next") or event.is_action(&"ui_focus_prev"):
+		viewport.set_input_as_handled()
+		if event.is_pressed() and not event.is_echo():
+			_page_press = null
+			if _skip.is_visible_in_tree() and not _skip.has_focus():
+				_skip.grab_focus(true)
+			elif _skip.has_focus():
+				_skip.release_focus()
+		return
+	if not event.is_action(&"ui_accept") and not (pad and pad.button_index == JOY_BUTTON_A):
+		return
+	viewport.set_input_as_handled()
+	if event.is_echo():
+		return
+	if event.is_pressed():
+		if _page_press == null and (_skip.has_focus() or _since_line >= CONFIG.tap_guard):
+			_page_press = event
+			_skip_at_press = _skip.has_focus()
+	elif _page_press != null and event.device == _page_press.device and event.is_match(_page_press):
+		_page_press = null
+		if _skip_at_press != _skip.has_focus():
+			return
+		if _skip_at_press:
+			skip()
+		else:
+			_turn_or_reveal()
 
 
 func _on_root_input(event: InputEvent) -> void:
@@ -300,6 +368,7 @@ func _on_root_input(event: InputEvent) -> void:
 
 func _on_game_paused(paused: bool) -> void:
 	_hidden_by_pause = paused
+	_page_press = null
 	if _active:
 		_root.visible = not paused
 
@@ -329,6 +398,12 @@ func _build() -> void:
 	_page = _nine(PANEL_TEX, 8)
 	_page.size = PAGE_SIZE
 	_book.add_child(_page)
+	_old_picture = UiKit.texture_rect(null)
+	_old_picture.name = "PreviousIllustration"
+	_old_picture.position = Vector2(8, 8)
+	_old_picture.size = Vector2(160, 120)
+	_old_picture.hide()
+	_book.add_child(_old_picture)
 	_picture = UiKit.texture_rect(null)
 	_picture.name = "Illustration"
 	_picture.position = Vector2(8, 8)
@@ -337,13 +412,19 @@ func _build() -> void:
 	var frame := UiKit.texture_rect(PAGE_FRAME_TEX)
 	frame.position = Vector2(4, 4)
 	_book.add_child(frame)
+	var corner := UiKit.texture_rect(null)
+	corner.texture = Art.mark(Art.CORNER)
+	corner.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	corner.position = Vector2(3, 3)
+	corner.size = Vector2(12, 12)
+	_book.add_child(corner)
 
 	_panel = _nine(PANEL_TEX, 8)
 	_panel.name = "Panel"
 	_root.add_child(_panel)
 	_text = Label.new()
 	_text.name = "Text"
-	_text.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_text.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_text.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
@@ -351,7 +432,10 @@ func _build() -> void:
 	_text.add_theme_color_override(&"font_color", PaletteColors.INK)
 	_text.add_theme_constant_override(&"line_spacing", 2)
 	_panel.add_child(_text)
-	_next = UiKit.texture_rect(ARROW_TEX)
+	_next = UiKit.texture_rect(null)
+	_next.texture = Art.mark(Art.QUILL)
+	_next.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_next.size = Vector2(11, 11)
 	_next.name = "NextArrow"
 	_panel.add_child(_next)
 
@@ -394,7 +478,7 @@ func _nine(tex: Texture2D, margin: int) -> NinePatchRect:
 
 
 func _next_rest_y() -> float:
-	return _panel.size.y - 10.0
+	return _panel.size.y - 13.0
 
 
 func _layout() -> void:
@@ -405,22 +489,27 @@ func _layout() -> void:
 	var bottom := minf(safe.end.y, screen.y)
 	var w := floorf(minf(PANEL_MAX_W, safe.size.x - 4.0))
 	var x := floorf(safe.get_center().x - w * 0.5)
-	var panel_h := 12.0 + LINE_H * TEXT_LINES + 8.0
+	_text.size.x = maxf(1, w - 18)
+	var lines := maxi(TEXT_LINES, _text.get_line_count())
+	var body_h := maxf(LINE_H * TEXT_LINES, _text.get_minimum_size().y)
+	var panel_h := minf(maxf(20.0 + body_h, 20.0 + LINE_H * lines), safe.size.y * 0.42)
 	_panel.size = Vector2(w, panel_h)
 	_panel.position = Vector2(x, floorf(bottom - panel_h - 6.0))
 	var narrator := _line != null and _line.speaker == &"narrator"
 	_text.position = Vector2(9, 9 if narrator else 11)
-	_text.size = Vector2(w - 18, LINE_H * TEXT_LINES + 2)
+	_text.size = Vector2(w - 18, panel_h - 17)
 	_next.position = Vector2(w - 15, _next_rest_y())
 	# 頭像框:站在對白框上緣,左右分邊
 	var left := _line == null or LEFT_SPEAKERS.has(_line.speaker)
 	_portrait_box.position = Vector2(x + 4.0 if left else x + w - 56.0, _panel.position.y - 46.0)
-	_name.size = _name.get_minimum_size()
-	_plate.size = Vector2(maxf(30.0, _name.size.x + 12.0), 16.0)
+	var plate_w := clampf(_name.get_theme_font(&"font").get_string_size(_name.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 12.0, 30.0, maxf(30, w - 60))
+	Art.fit_label(_name, _name.text, plate_w - 8, 11, 7)
+	_plate.size = Vector2(plate_w, 16)
 	_name.position = Vector2(floorf((_plate.size.x - _name.size.x) * 0.5), 1.0)
 	var plate_y := _panel.position.y - 9.0
 	_plate.position = Vector2(_portrait_box.position.x + 54.0, plate_y) if left \
 			else Vector2(_portrait_box.position.x - _plate.size.x - 2.0, plate_y)
+	_plate.position.x = clampf(_plate.position.x, x, x + w - _plate.size.x)
 	# 繪本頁:放在對白框(和頭像)上方的空間置中
 	var top := safe.position.y + 32.0
 	var limit := (_portrait_box.position.y if _portrait_box.visible else _panel.position.y) - 4.0

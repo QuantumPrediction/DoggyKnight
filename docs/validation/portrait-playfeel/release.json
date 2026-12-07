@@ -1,0 +1,108 @@
+{
+  "date_hong_kong": "2026-12-04",
+  "github": {
+    "repository": "QuantumPrediction/DoggyKnight",
+    "pr": 56,
+    "source": "c0f5d99705605772baf2d02dad1abb50e57295ee",
+    "implementation": "91ab89f97922121b6da94cf15dfd85f9fce0c738",
+    "base": "d8bf270b559dea3ec13819efff19c5b2f3e670db"
+  },
+  "site": {
+    "url": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/",
+    "audience": "public",
+    "version": 30,
+    "version_id": "appgprj_6b03ee7aea748191a780539f1025d835~appgver_74a38ff28ff08191acbab5a7d80b7dee",
+    "project_id": "appgprj_6b03ee7aea748191a780539f1025d835",
+    "deployment_id": "appgdep_6b12777d8b548191b8f207850715295d",
+    "deployment_status": "succeeded",
+    "source_commit": "b6d26c0da35b1a0fdf386b3face9932fe16df634",
+    "source_tree": "b36ff49de3dd2540a5142384c9be587f6678bbd5",
+    "previous_version": 29
+  },
+  "export": {
+    "engine": "4.7.2.stable.official.ed1daf0bf",
+    "web_template": "export/recover_web_template.py verified the v29 runtime against the pinned SHA-256 before exporting fresh game data",
+    "files": {
+      "index.wasm": {
+        "bytes": 39514754,
+        "parts": 7,
+        "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
+      },
+      "index.pck": {
+        "bytes": 88725900,
+        "parts": 15,
+        "sha256": "788738676810273fdfb67d6c84940be132255bf88ee31e60cf368bb2b33cb97b"
+      }
+    },
+    "previous_pack_sha256": "0b63b0228c9bd86839bf499c646a6ecbc62d5d5c1ccce607db2e4330572aef86",
+    "game_files_in_archive_compared_with_build": 166,
+    "upload_gzip": {
+      "bytes": 134021324,
+      "sha256": "e257f62b7c255dcd1fd39c03bc1cec19d5ad8ebb70d3da5f820ae2f4a5edecc2"
+    },
+    "hosting_tar": {
+      "bytes": 134533120,
+      "content_hash": "sha256:069071b327653daa03b2d8fb0187cafa85c97973445008a74f5556a0124ff5d7",
+      "file_count_including_manifest": 167
+    }
+  },
+  "verification": {
+    "godot_tests": {
+      "passed": 1197,
+      "failed": 0,
+      "broken_files": 0,
+      "timeout_seconds_on_complete_run": 900,
+      "initial_run_hit_default_300_second_limit": true
+    },
+    "web_tests": {
+      "passed": 21,
+      "failed": 0
+    },
+    "exported_pack": {
+      "chapters": 6,
+      "rooms": 36,
+      "characters": 6,
+      "shop_products": 12,
+      "growth_milestones": 10,
+      "original_new_art_matching_staged_compiled_hashes": 17
+    },
+    "native_opengl_readbacks": {
+      "360x640": 94,
+      "390x844": 19
+    },
+    "camp_touch": {
+      "type": "synthetic InputEventScreenTouch through the input system on Linux OpenGL",
+      "route": "?visit=training",
+      "probe": "verify_camp_touch.gd",
+      "resolutions": [
+        "360x640",
+        "390x844"
+      ],
+      "normalized_wake_phase": {
+        "rising": 0.382,
+        "seated": 1,
+        "settled": 0
+      },
+      "successful_pets_per_visit": 1,
+      "returned_to_same_ground_position": true,
+      "normal_save_unchanged": true
+    },
+    "managed_preview_file_check": true,
+    "public_file_check": {
+      "url": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/?check=1",
+      "result": "檔案檢查通過。引擎已編譯，六章遊戲資料完整。",
+      "engine_compiled": true,
+      "manifest_hashes_checked_by_public_page": true
+    },
+    "cloud_browser_gameplay_rendered": false,
+    "cloud_browser_limit": "WebGL 2 unavailable",
+    "physical_devices_tested": 0,
+    "shutdown_warnings_present": true
+  },
+  "hardware_handoff": {
+    "owner": "Antigravity",
+    "status": "pending",
+    "archer": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=field&role=archer",
+    "camp_training": "https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=training"
+  }
+}

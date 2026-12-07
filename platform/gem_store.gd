@@ -12,11 +12,13 @@ static func request(product_id: StringName, provider: Object) -> Dictionary:
 	if not known:
 		return {"status": "invalid_product"}
 	if provider == null or not provider.has_method("is_available") or not provider.call("is_available"):
-		return {"status": "unavailable", "message": "真實付款尚未開放。"}
+		var msg := String(TranslationServer.translate("UI_GEMSTORE_UNAVAILABLE"))
+		return {"status": "unavailable", "message": msg if msg != "UI_GEMSTORE_UNAVAILABLE" else "真實付款尚未開放。"}
 	# No price is fabricated and no unverified callback may alter GameState.equipment.
 	var offers: Array = provider.call("get_products", [product_id] as Array[StringName])
 	for offer: Dictionary in offers:
 		if str(offer.get("id", "")) == String(product_id) and not str(offer.get("localized_price", "")).is_empty():
 			provider.call("purchase", product_id)
 			return {"status": "pending_platform_confirmation"}
-	return {"status": "unavailable", "message": "未能取得平台商品與價格。"}
+	var no_price := String(TranslationServer.translate("UI_GEMSTORE_NO_PRICE"))
+	return {"status": "unavailable", "message": no_price if no_price != "UI_GEMSTORE_NO_PRICE" else "未能取得平台商品與價格。"}

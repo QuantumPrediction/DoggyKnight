@@ -1,5 +1,5 @@
 extends TestCase
-## D1 營地:進入時發 camp_entered、按「繼續冒險」發 camp_left、小遊戲來回、預留入口。
+## D1 營地:進入時發 camp_entered、按「繼續冒險」發 camp_left、小遊戲來回、同伴入口。
 
 const CAMP_SCENE := preload("res://game/camp/camp.tscn")
 
@@ -51,15 +51,16 @@ func test_continue_button_is_wired() -> void:
 	assert_eq(left.count, 1)
 
 
-func test_companion_entry_shows_coming_soon() -> void:
+func test_companion_entry_opens_the_camp_cast() -> void:
 	_enter()
 	var button := _camp.find_child("CompanionButton", true, false) as Button
 	assert_eq(button.text, tr("UI_CAMP_COMPANION"))
 	button.pressed.emit()
-	var toast := _camp.find_child("Toast", true, false) as Label
-	assert_true(toast.visible, "顯示提示")
-	assert_eq(toast.text, tr("UI_COMING_SOON"))
-	assert_null(_camp.get_minigame(), "沒有開啟任何東西")
+	var book := _camp.find_child("CampCompany", true, false) as CampCompany
+	assert_not_null(book)
+	assert_eq(book.members, _camp.company_members())
+	assert_false(_camp.is_menu_visible())
+	assert_false((_camp.find_child("Toast", true, false) as Label).visible)
 
 
 func test_minigame_round_trip() -> void:
@@ -208,6 +209,29 @@ func test_goldie_reacts_to_petting() -> void:
 	goldie.advance(_camp.config.pet_react_sec + 0.01)
 	assert_false(goldie.is_happy(), "一會兒後回到平常")
 	assert_eq(goldie.current_animation(), _camp.config.goldie_animation)
+
+
+func test_wake_is_grounded_and_can_reverse_from_the_current_pose() -> void:
+	_enter()
+	var dog := _camp.get_goldie()
+	var feet := dog.position
+	dog.pet()
+	assert_eq(dog.wake_phase, 0.0)
+	dog.advance(0.18)
+	assert_true(dog.wake_phase > 0.0 and dog.wake_phase < 1.0)
+	var raised := dog.wake_phase
+	dog.pet()
+	assert_eq(dog.wake_phase, raised)
+	dog.advance(_camp.config.pet_react_sec)
+	assert_eq(dog.wake_phase, 1.0)
+	dog.advance(0.24)
+	var lowering := dog.wake_phase
+	assert_true(lowering > 0.0 and lowering < 1.0)
+	dog.pet()
+	assert_eq(dog.wake_phase, lowering)
+	dog.advance(3.0)
+	assert_eq(dog.wake_phase, 0.0)
+	assert_eq(dog.position, feet)
 
 
 func test_tapping_goldie_on_screen_pets_her() -> void:

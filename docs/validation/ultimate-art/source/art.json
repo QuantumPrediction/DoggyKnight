@@ -1,0 +1,26 @@
+{
+  "folios": {
+    "master_size": [
+      1254,
+      1254
+    ],
+    "master_sha256": "51718b44ca045b5bcddafeaa5d7aff54ca91f52e868839602ed07b645dddd54f",
+    "runtime_size": [
+      480,
+      480
+    ],
+    "runtime_sha256": "bb886dd09b573a8460e2535cfd277f55d7c31cadee5ce596427f95191180c0c1"
+  },
+  "relics": {
+    "master_size": [
+      1536,
+      1024
+    ],
+    "master_sha256": "3b3067a8c5b05e8e8513f6e1b828d7aaea8643e71d5a3eb6f21170c48f48581f",
+    "runtime_size": [
+      384,
+      256
+    ],
+    "runtime_sha256": "fc51bea91c60bf2ebaf020f06158ebdffb794d9df93b10f7875e2ab674306dcd"
+  }
+}

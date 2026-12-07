@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Original deterministic chamber-folk score. No samples or third-party music.
-32-bar A/B/interlude/reprise arrangements with synchronized pressure stems.
-Run: python tools/audio/compose_score.py (numpy + ffmpeg).
+"""Render the original title, camp and story arrangements (NumPy + FFmpeg).
+The episode music is authored in chapter_scores.py and rendered from real
+instruments by render_chapter_scores.py. Each command preserves the other's
+entries in the runtime asset manifest.
 """
 from pathlib import Path
 import json, math, subprocess, tempfile, wave
@@ -10,16 +11,10 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'assets/music'
 SR = 32000
-# root MIDI, tempo, lead, mode; chapter identities follow their environments.
+# Root MIDI, tempo, lead and mode for the three shared scenes.
 PIECES = {
     'title': (62, 92, 'flute', 'major'), 'camp': (60, 76, 'pluck', 'major'),
     'story': (57, 72, 'flute', 'dorian'),
-    'field': (62, 104, 'flute', 'major'), 'boss': (50, 124, 'strings', 'minor'),
-    'field_2': (65, 100, 'pluck', 'major'), 'boss_2': (53, 120, 'strings', 'dorian'),
-    'field_3': (57, 88, 'flute', 'dorian'), 'boss_3': (45, 116, 'flute', 'minor'),
-    'field_4': (60, 108, 'pluck', 'major'), 'boss_4': (48, 128, 'strings', 'minor'),
-    'field_5': (62, 94, 'bell', 'dorian'), 'boss_5': (50, 130, 'strings', 'minor'),
-    'field_6': (59, 102, 'flute', 'dorian'), 'boss_6': (47, 126, 'strings', 'minor'),
 }
 SCALES = {'major':[0,2,4,5,7,9,11], 'minor':[0,2,3,5,7,8,10], 'dorian':[0,2,3,5,7,9,10]}
 # A question and answer, plus a contrasting middle melody. Rests are explicit.
@@ -127,5 +122,7 @@ def compose(name, spec):
 
 if __name__=='__main__':
     OUT.mkdir(exist_ok=True)
-    manifest={name:compose(name,spec) for name,spec in PIECES.items()}
-    (OUT/'score_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    manifest_path = OUT / 'score_manifest.json'
+    manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+    manifest.update({name: compose(name, spec) for name, spec in PIECES.items()})
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')

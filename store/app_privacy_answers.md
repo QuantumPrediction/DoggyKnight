@@ -39,3 +39,11 @@ Apple 的定義:「收集」是指資料**傳送出裝置**,而且保存的時�
 ## 甚麼時候要重填
 
 與 Google Play 相同:加入廣告、分析、當機回報、雲端存檔、帳號、內購或任何網路功能時(見 `platform/README.md`)。
+
+## 商用 v1.0 上架更新清單（開啟 StoreKit 2 與激勵廣告後）
+
+- **年齡分級與專區**：**不勾選**「Made for Kids（兒童專區）」，設定為一般大眾（9+ / 12+ 視問卷結果）。
+- **StoreKit 2 內購**：申報「購買項目（Purchases）— 與使用者無關聯，用於 App 功能與權益恢復」。
+- **自願激勵廣告與 ATT**：若接入 AdMob / AppLovin MAX 並請求個人化廣告，須補上 `NSUserTrackingUsageDescription`、合併廣告 SDK 的 `PrivacyInfo.xcprivacy`，並在 App 隱私標籤揭露第三方廣告資料類型；若僅投放非個人化廣告（NPA），則維持 `NSPrivacyTracking = false`。
+- **隱私權政策網址**：填入公開託管之 `store/privacy_policy_en.md` 網址。
+

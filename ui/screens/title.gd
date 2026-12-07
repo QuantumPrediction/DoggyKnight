@@ -34,6 +34,8 @@ signal continue_pressed
 signal credits_pressed
 signal endless_pressed
 signal training_pressed
+signal shop_pressed
+signal settings_pressed
 
 const SMALL_BUTTON: Vector2 = Vector2(62, 26)
 
@@ -60,10 +62,17 @@ const CHAPTER_LOOKS: Dictionary = {
 
 var _class_select: HeroClassSelect
 var _class_endless: bool = false
+var _departing_class: StringName = &""
+var _departing_character: StringName = &""
+var character_action: Callable
+var retention_action: Callable
+var character_mock_allowed: bool = false
+var _journey: JourneyPanel
+var _journey_button: Button
+var _pass_button: Button
 
 var continue_button: Button
 var new_game_button: Button
-var credits_button: Button
 var endless_button: Button
 var training_button: Button
 var normal_button: Button
@@ -95,14 +104,19 @@ var _petals: CPUParticles2D
 var _buttons: VBoxContainer
 var _equipment_button: Button
 var _gallery_button: Button
+var _journal: ChapterJournal
+var _chapter_seal: TextureRect
+var _menu_captions: Dictionary[Button, StringName] = {}
 var _version: Label
 var _time: float = 0.0
 var _logo_rest: Vector2 = Vector2.ZERO
+var _single_language_wordmark := false
 var _intro_done: bool = false
 var _next_sparkle: float = 2.0
 
 
 func _ready() -> void:
+	_set_window_caption()
 	UiKit.setup_root(self)
 	backdrop_chapter = unlocked_chapters()
 	selected_chapter = backdrop_chapter
@@ -124,6 +138,7 @@ func _ready() -> void:
 	add_child(_petals)
 	_logo = UiKit.texture_rect(preload("res://assets/ui/logo_2x.png"))
 	_logo.name = "Logo"
+	_logo.accessibility_name = tr("GAME_TITLE")
 	add_child(_logo)
 	_caption_bg = Panel.new()
 	_caption_bg.name = "CaptionBacking"
@@ -164,7 +179,7 @@ func _ready() -> void:
 	_buttons = VBoxContainer.new()
 	_buttons.add_theme_constant_override(&"separation", int(UiKit.GAP))
 	add_child(_buttons)
-	continue_button = UiKit.button(tr("UI_CONTINUE"))
+	continue_button = _menu_button("UI_CONTINUE")
 	continue_button.name = "ContinueButton"
 	continue_button.pressed.connect(func() -> void:
 		GameState.mode = &"story"
@@ -175,12 +190,12 @@ func _ready() -> void:
 	mid.name = "PlayButtons"
 	mid.add_theme_constant_override(&"separation", int(UiKit.GAP))
 	_buttons.add_child(mid)
-	new_game_button = UiKit.button(tr("UI_NEW_GAME"), &"", SMALL_BUTTON)
+	new_game_button = _menu_button("UI_NEW_GAME", &"", SMALL_BUTTON)
 	new_game_button.name = "NewGameButton"
 	new_game_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	new_game_button.pressed.connect(_on_new_game)
 	mid.add_child(new_game_button)
-	endless_button = UiKit.button(tr("UI_ENDLESS"), &"ButtonViolet", SMALL_BUTTON)
+	endless_button = _menu_button("UI_ENDLESS", &"ButtonViolet", SMALL_BUTTON)
 	endless_button.name = "EndlessButton"
 	endless_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	endless_button.pressed.connect(_on_endless)
@@ -190,43 +205,106 @@ func _ready() -> void:
 	row.add_theme_constant_override(&"separation", int(UiKit.GAP))
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	_buttons.add_child(row)
-	training_button = UiKit.button(tr("UI_TRAINING"), &"ButtonAlt", SMALL_BUTTON)
+	training_button = _menu_button("UI_TRAINING", &"ButtonAlt", SMALL_BUTTON)
 	training_button.name = "TrainingButton"
 	training_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	training_button.pressed.connect(func() -> void: training_pressed.emit())
 	row.add_child(training_button)
-	credits_button = UiKit.button(tr("UI_CREDITS"), &"ButtonAlt", SMALL_BUTTON)
-	credits_button.name = "CreditsButton"
-	credits_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	credits_button.pressed.connect(func() -> void: credits_pressed.emit())
-	row.add_child(credits_button)
+	_journey_button = _menu_button("UI_JOURNEY_TITLE", &"ButtonAlt", SMALL_BUTTON)
+	_journey_button.name = "JourneyButton"
+	_journey_button.add_theme_font_size_override(&"font_size", 10)
+	_journey_button.pressed.connect(_open_journey)
+	row.add_child(_journey_button)
+	var commerce_row := HBoxContainer.new()
+	commerce_row.name = "CommerceRow"
+	commerce_row.add_theme_constant_override(&"separation", int(UiKit.GAP))
+	_buttons.add_child(commerce_row)
+	for id in ["SHOP", "PASS", "SETTINGS"]:
+		var key: StringName = &"UI_SHOP_TITLE" if id == "SHOP" else (&"UI_JOURNEY_TAB_PASS" if id == "PASS" else &"UI_SHOP_SETTINGS")
+		var button := _menu_button(key, &"ButtonAlt", Vector2(44, 26))
+		button.name = "ShopButton" if id == "SHOP" else ("PassShortcutButton" if id == "PASS" else "SettingsButton")
+		button.add_theme_font_size_override(&"font_size", 7)
+		button.clip_text = true
+		button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.pressed.connect(func() -> void:
+			if id == "SHOP":
+				shop_pressed.emit()
+			elif id == "PASS":
+				_open_journey("pass")
+			else:
+				settings_pressed.emit())
+		commerce_row.add_child(button)
+		if id == "PASS":
+			_pass_button = button
 
 	_version = UiKit.label(tr("UI_VERSION") % ProjectSettings.get_setting("application/config/version", "0.1.0"),
 			&"LabelLight", HORIZONTAL_ALIGNMENT_RIGHT)
 	add_child(_version)
 	_version.add_theme_font_size_override(&"font_size", 7)
 
-	_gallery_button = UiKit.button("美術巡覽", &"ButtonAlt", Vector2(58, 24))
+	_gallery_button = _menu_button("UI_JOURNAL_OPEN", &"ButtonAlt", Vector2(58, 24))
 	_gallery_button.name = "ArtGalleryButton"
 	_gallery_button.add_theme_font_size_override(&"font_size", 9)
-	_gallery_button.pressed.connect(func() -> void:
-		if get_node_or_null("ArtGallery") != null:
-			return
-		var gallery := CanvasLayer.new()
-		gallery.set_script(load("res://ui/illustrated/art_gallery.gd"))
-		gallery.name = "ArtGallery"
-		add_child(gallery))
+	_gallery_button.pressed.connect(_open_journal)
 	add_child(_gallery_button)
-	_equipment_button = UiKit.button("裝備與商店", &"ButtonAlt", Vector2(70, 24))
+	_equipment_button = _menu_button("UI_SHOP_ARMORY", &"ButtonAlt", Vector2(70, 24))
 	_equipment_button.add_theme_font_size_override("font_size", 9)
 	_equipment_button.pressed.connect(func() -> void: EventBus.equipment_requested.emit())
 	add_child(_equipment_button)
 	_build_chapter_select()
 	_build_difficulty_panel()
 	_apply_save_state()
+	_refresh_journey_badge()
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 	_play_intro()
+
+
+func _menu_button(key: StringName, style: StringName = &"", minimum := UiKit.BUTTON_SIZE, fixed := false) -> Button:
+	var button := UiKit.button(tr(key), style, minimum, fixed)
+	_menu_captions[button] = key
+	return button
+
+
+func _set_window_caption() -> void:
+	var title := tr("GAME_TITLE")
+	var english := tr("UI_GAME_TITLE_EN")
+	_single_language_wordmark = title == english
+	get_window().title = title if _single_language_wordmark else "%s · %s" % [title, english]
+
+
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_TRANSLATION_CHANGED or not is_node_ready():
+		return
+	for button in _menu_captions:
+		button.text = tr(_menu_captions[button])
+	_set_window_caption()
+	_logo.accessibility_name = tr("GAME_TITLE")
+	_version.text = tr("UI_VERSION") % ProjectSettings.get_setting("application/config/version", "0.1.0")
+	_cleared_label.text = _cleared_text()
+	_departure.heading.text = tr("UI_DIFFICULTY")
+	select_chapter(selected_chapter)
+	if difficulty_panel.visible:
+		_update_brief()
+
+
+func _open_journal() -> void:
+	if is_instance_valid(_journal):
+		return
+	_journal = preload("res://ui/illustrated/chapter_journal.tscn").instantiate() as ChapterJournal
+	_journal.chapter = chosen_chapter()
+	_journal.closed.connect(func() -> void:
+		_journal = null
+		_gallery_button.grab_focus(true))
+	add_child(_journal)
+
+
+func close_journal() -> bool:
+	if not is_instance_valid(_journal):
+		return false
+	_journal.close()
+	return true
 
 
 ## 章節選擇列(v2.6):◀ [鎖頭] 章名 ▶。
@@ -250,6 +328,14 @@ func _build_chapter_select() -> void:
 	inner.add_theme_constant_override(&"separation", 2)
 	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_child(inner)
+	_chapter_seal = TextureRect.new()
+	_chapter_seal.name = "ChapterSeal"
+	_chapter_seal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_chapter_seal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_chapter_seal.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_chapter_seal.custom_minimum_size = Vector2(16, 16)
+	_chapter_seal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inner.add_child(_chapter_seal)
 	var lock_tex: Texture2D = null
 	if ResourceLoader.exists("res://assets/ui/icon_lock.png"):
 		lock_tex = load("res://assets/ui/icon_lock.png") as Texture2D
@@ -289,7 +375,9 @@ func select_chapter(n: int) -> void:
 	selected_chapter = clampi(n, 1, GameState.CHAPTER_COUNT)
 	var locked := is_chapter_locked(selected_chapter)
 	if chapter_label != null:
-		chapter_label.text = _chapter_name(selected_chapter)
+		_subtitle.text = _chapter_name(selected_chapter)
+		chapter_label.text = _subtitle.text
+		_chapter_seal.texture = ChapterJournal.seal_for(selected_chapter)
 		chapter_label.theme_type_variation = &"LabelSoft" if locked else &""
 		chapter_lock.visible = locked
 		prev_chapter_button.disabled = selected_chapter <= 1
@@ -344,29 +432,73 @@ func _cast_box(code: String, flip: bool) -> Control:
 	return box
 
 
+const CLEAR_ECONOMY: EconomyData = preload("res://data/progression/economy.tres")
+
+const TravelHeading := preload("res://ui/illustrated/travel_heading.gd")
+
+var _departure: TravelHeading
+var _threat_terms: Label
+var _reward_terms: Label
+var _stars_normal: Label
+var _stars_hard: Label
+
+
 func _build_difficulty_panel() -> void:
 	difficulty_panel = PanelContainer.new()
 	difficulty_panel.name = "DifficultyPanel"
-	difficulty_panel.visible = false
+	difficulty_panel.hide()
 	add_child(difficulty_panel)
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override(&"separation", 3)
+	box.add_theme_constant_override(&"separation", 4)
 	difficulty_panel.add_child(box)
-	box.add_child(UiKit.label(tr("UI_DIFFICULTY"), &""))
-	normal_button = UiKit.button(tr("UI_DIFFICULTY_NORMAL"), &"", Vector2(124, 28))
+	_departure = TravelHeading.new(tr("UI_DIFFICULTY"), "DepartureContext")
+	box.add_child(_departure)
+	normal_button = _menu_button("UI_DIFFICULTY_NORMAL", &"", Vector2(138, 26), true)
 	normal_button.name = "NormalButton"
 	normal_button.pressed.connect(func() -> void: _start(&"normal"))
-	box.add_child(_centered(normal_button))
-	box.add_child(UiKit.label(tr("UI_DIFFICULTY_NORMAL_DESC"), &"LabelSoft"))
-	hard_button = UiKit.button(tr("UI_DIFFICULTY_HARD"), &"ButtonAlt", Vector2(124, 28))
+	box.add_child(normal_button)
+	_stars_normal = _brief_line(box, "StarsNormal")
+	hard_button = _menu_button("UI_DIFFICULTY_HARD", &"ButtonAlt", Vector2(138, 26), true)
 	hard_button.name = "HardButton"
 	hard_button.pressed.connect(func() -> void: _start(&"hard"))
-	box.add_child(_centered(hard_button))
-	box.add_child(UiKit.label(tr("UI_DIFFICULTY_HARD_DESC"), &"LabelSoft"))
-	back_button = UiKit.button(tr("UI_BACK"), &"ButtonAlt", Vector2(64, 24))
+	box.add_child(hard_button)
+	_stars_hard = _brief_line(box, "StarsHard")
+	_threat_terms = _brief_line(box, "ThreatTerms")
+	_reward_terms = _brief_line(box, "RewardTerms")
+	back_button = _menu_button("UI_DESK_BACK_DEPARTURE", &"ButtonAlt", Vector2(0, 24), true)
 	back_button.name = "BackButton"
-	back_button.pressed.connect(func() -> void: show_difficulty(false))
-	box.add_child(_centered(back_button))
+	back_button.pressed.connect(close_difficulty)
+	box.add_child(back_button)
+	UiKit.focus_ring([normal_button, hard_button, back_button])
+
+
+func _brief_line(box: Container, id: String) -> Label:
+	var line := UiKit.label("", &"LabelSoft")
+	line.name = id
+	line.add_theme_font_size_override(&"font_size", 9)
+	box.add_child(line)
+	return line
+
+
+func _update_brief() -> void:
+	var chapter := chosen_chapter()
+	var chapter_data := load("res://data/levels/chapter_%d.tres" % chapter) as ChapterData
+	_departure.present("%s · %s" % [tr(chapter_data.display_name), tr(HeroClasses.get_data(_departing_class if _departing_class != &"" else GameState.hero_class).display_name)], chapter, 0)
+	for mode: StringName in [&"normal", &"hard"]:
+		var stars := 0
+		for room in chapter_data.levels:
+			stars += clampi(int(GameState.best_stars.get(StarRating.record_key(room.id, mode), 0)), 0, 3)
+		var label := _stars_hard if mode == &"hard" else _stars_normal
+		label.text = tr("UI_DESK_CHAPTER_STARS") % [stars, chapter_data.level_count() * 3]
+	var hard := DifficultyScaling.get_default().mode(&"hard")
+	var normal := DifficultyScaling.get_default().mode(&"normal")
+	_threat_terms.text = tr("UI_DESK_HARD_TERMS") % [
+			String.num(hard.hp_mult / normal.hp_mult, 2), String.num(hard.boss_hp_mult / normal.boss_hp_mult, 2),
+			String.num(hard.damage_mult / normal.damage_mult, 2), roundi(100.0 * hard.telegraph_mult / normal.telegraph_mult)]
+	_reward_terms.text = tr("UI_DESK_CLEAR_TERMS") % [String.num(EquipmentInventory.RULES.hard_coin_mult, 2),
+			String.num(CLEAR_ECONOMY.hard_snack_mult, 2)]
+	normal_button.accessibility_description = _stars_normal.text
+	hard_button.accessibility_description = "\n".join([_stars_hard.text, _threat_terms.text, _reward_terms.text])
 
 
 func _centered(c: Control) -> CenterContainer:
@@ -385,7 +517,6 @@ func _on_new_game() -> void:
 func _after_class_selected() -> void:
 	if is_chapter_locked(chosen_chapter()):
 		return
-	GameState.chapter = chosen_chapter()
 	if GameState.chapter_cleared:
 		show_difficulty(true)
 	else:
@@ -393,16 +524,40 @@ func _after_class_selected() -> void:
 
 
 func show_difficulty(on: bool) -> void:
+	if on:
+		_update_brief()
 	difficulty_panel.visible = on
 	_buttons.visible = not on
+	_logo.visible = not on
+	_caption_bg.visible = not on
+	_cleared_label.visible = not on and effective_cleared() >= 1
+	_gallery_button.visible = not on
+	_equipment_button.visible = not on
 	if chapter_select != null:
 		chapter_select.visible = _chapter_select_shown() and not on
-	if on:
-		difficulty_panel.pivot_offset = difficulty_panel.size * 0.5
-		difficulty_panel.scale = Vector2(0.9, 0.9)
-		var t := create_tween()
-		t.tween_property(difficulty_panel, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_layout()
+	(normal_button if on else new_game_button).grab_focus()
+
+
+func close_difficulty() -> bool:
+	if not difficulty_panel.visible:
+		return false
+	_departing_class = &""
+	_departing_character = &""
+	show_difficulty(false)
+	return true
+
+
+func _input(event: InputEvent) -> void:
+	if difficulty_panel == null or not difficulty_panel.is_visible_in_tree():
+		return
+	var pad := event as InputEventJoypadButton
+	if event.is_action(&"back") or event.is_action(&"ui_cancel") or (pad and pad.button_index == JOY_BUTTON_B):
+		get_viewport().set_input_as_handled()
+		if event.is_released():
+			close_difficulty()
+	elif pad:
+		UiKit.forward_menu_pad(pad, get_viewport())
 
 
 func is_difficulty_open() -> bool:
@@ -417,6 +572,10 @@ func _on_endless() -> void:
 
 
 func _start(difficulty: StringName) -> void:
+	if _departing_class != &"":
+		GameState.select_character(_departing_character if _departing_character != &"" else _departing_class)
+	_departing_class = &""
+	_departing_character = &""
 	GameState.difficulty = difficulty
 	GameState.mode = &"story"
 	GameState.chapter = chosen_chapter()
@@ -431,10 +590,13 @@ func setup(has_save: bool) -> void:
 	if is_node_ready():
 		_apply_save_state()
 		_layout()
+		if get_viewport().gui_get_focus_owner() == null:
+			(continue_button if _has_save else new_game_button).grab_focus(false)
 
 
 func _apply_save_state() -> void:
 	continue_button.visible = _has_save
+	continue_button.text = tr("UI_CHAR_CONTINUE_ENDLESS") if EndlessCheckpoint.resumable(GameState.profile) else tr("UI_CONTINUE")
 	endless_button.visible = GameState.chapter_cleared
 	_cleared_label.visible = effective_cleared() >= 1
 	_cleared_label.text = _cleared_text()
@@ -510,7 +672,7 @@ func _process(delta: float) -> void:
 		# 標誌輕輕浮動
 		_logo.position.y = _logo_rest.y + roundf(sin(_time * 1.6) * 1.0)
 		_next_sparkle -= delta
-		if _next_sparkle <= 0.0:
+		if _next_sparkle <= 0.0 and _logo.visible:
 			_next_sparkle = 2.4
 			var fx := SPARKLE.instantiate() as Node2D
 			fx.position = _logo.position + Vector2(randf_range(8, _logo.size.x - 8), randf_range(4, _logo.size.y - 4))
@@ -541,10 +703,13 @@ func _layout() -> void:
 	if _equipment_button != null:
 		_equipment_button.position = Vector2(safe.end.x - 78, safe.position.y + 8)
 	var cx := safe.get_center().x
+	_logo.size.x = minf(150.0, safe.size.x * 0.8) if _single_language_wordmark else _logo.custom_minimum_size.x
+	_logo.pivot_offset = _logo.size * 0.5
 	_logo_rest = Vector2(floorf(cx - _logo.size.x * 0.5), floorf(safe.position.y + 44.0))
 	_logo.position.x = _logo_rest.x
 	if not _intro_done:
 		_logo.position.y = _logo_rest.y
+	_subtitle.visible = not chapter_select.visible and not difficulty_panel.visible
 	_subtitle.size = _subtitle.get_minimum_size()
 	_subtitle.position = Vector2(floorf(cx - _subtitle.size.x * 0.5), _logo_rest.y + _logo.size.y + 4.0)
 	for i in _clouds.size():
@@ -567,10 +732,11 @@ func _layout() -> void:
 	_bulldog.position = _goldie.position + Vector2(-44, 24)
 	_merlin.position = _goldie.position + Vector2(62, 22)
 	_cleared_label.size = _cleared_label.get_minimum_size()
-	_cleared_label.position = Vector2(floorf(cx - _cleared_label.size.x * 0.5), _subtitle.position.y + _subtitle.size.y + 1.0)
-	var cap := Rect2(_subtitle.position, _subtitle.size)
-	if _cleared_label.visible:
-		cap = cap.merge(Rect2(_cleared_label.position, _cleared_label.size))
+	var cleared_y := _subtitle.position.y + (_subtitle.size.y + 1.0 if _subtitle.visible else 0.0)
+	_cleared_label.position = Vector2(floorf(cx - _cleared_label.size.x * 0.5), cleared_y)
+	var cap := Rect2(_cleared_label.position, _cleared_label.size) if _cleared_label.visible else Rect2(_subtitle.position, _subtitle.size)
+	if _subtitle.visible and _cleared_label.visible:
+		cap = cap.merge(Rect2(_subtitle.position, _subtitle.size))
 	cap = cap.grow_individual(5, 0, 5, 1)
 	_caption_bg.position = cap.position.floor()
 	_caption_bg.size = cap.size.ceil()
@@ -590,19 +756,33 @@ func _open_class_select(endless: bool) -> void:
 	_class_endless = endless
 	_class_select = HeroClassSelect.new()
 	_class_select.name = "ClassSelect"
+	_class_select.transact = character_action
+	_class_select.mock_allowed = character_mock_allowed
+	_class_select.offer_reinforcements = not endless and chosen_chapter() == 1
+	_class_select.reinforced_confirmed.connect(_confirm_class.bind(true))
 	_class_select.confirmed.connect(_confirm_class)
 	_class_select.cancelled.connect(close_class_select)
 	add_child(_class_select)
 
 
-func _confirm_class(id: StringName) -> void:
+func _confirm_class(id: StringName, reinforced: bool = false) -> void:
 	if not is_instance_valid(_class_select):
 		return
-	GameState.hero_class = HeroClasses.valid_id(id)
+	var active_rt := RoundTableHeroes.active_hero()
+	if active_rt != &"":
+		_departing_class = RoundTableHeroes.archetype(active_rt)
+		_departing_character = Characters.valid_id(_departing_class)
+	else:
+		_departing_character = Characters.valid_id(id)
+		_departing_class = Characters.archetype(id)
 	close_class_select()
 	if _class_endless:
+		GameState.select_character(_departing_character if _departing_character != &"" else _departing_class)
+		_departing_class = &""
 		GameState.mode = &"endless"
 		endless_pressed.emit()
+	elif reinforced and chosen_chapter() == 1:
+		_start(FlowMain.REINFORCED)
 	else:
 		_after_class_selected()
 
@@ -610,11 +790,58 @@ func _confirm_class(id: StringName) -> void:
 func close_class_select() -> bool:
 	if not is_instance_valid(_class_select):
 		return false
+	_class_select.hide()
 	_class_select.queue_free()
 	_class_select = null
-	new_game_button.grab_focus()
+	(endless_button if _class_endless else new_game_button).grab_focus()
 	return true
 
 
 func get_class_select() -> HeroClassSelect:
 	return _class_select
+
+
+func set_character_action(action: Callable) -> void:
+	character_action = action
+
+func set_retention_action(action: Callable) -> void:
+	retention_action = action
+
+func set_character_mock(allowed: bool) -> void:
+	character_mock_allowed = allowed
+
+func show_access_error(message: String) -> void:
+	_cleared_label.text = message
+	_cleared_label.show()
+	_layout.call_deferred()
+
+
+func _refresh_journey_badge() -> void:
+	if _journey_button != null:
+		var ready := RetentionRewards.has_any_claimable(GameState.chapters_cleared) or KnightPass.has_any_claimable() or EndlessSeason.has_claimable()
+		_journey_button.theme_type_variation = &"" if ready else &"ButtonAlt"
+	if _pass_button != null:
+		_pass_button.theme_type_variation = &"" if KnightPass.has_any_claimable() else &"ButtonAlt"
+
+
+func _open_journey(initial_tab: String = "rewards") -> void:
+	if is_instance_valid(_journey):
+		return
+	_journey = JourneyPanel.new()
+	_journey.active_tab = initial_tab
+	_journey.retention_action = retention_action
+	_journey.closed.connect(func() -> void:
+		_journey = null
+		_refresh_journey_badge()
+		(_pass_button if initial_tab == "pass" and _pass_button != null else _journey_button).grab_focus())
+	_journey.character_requested.connect(func(id: StringName) -> void:
+		_journey.close()
+		_open_class_select(false)
+		_class_select.select(id))
+	add_child(_journey)
+
+func close_journey() -> bool:
+	if not is_instance_valid(_journey):
+		return false
+	_journey.close()
+	return true

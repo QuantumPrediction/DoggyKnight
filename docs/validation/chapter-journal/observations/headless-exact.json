@@ -1,0 +1,122 @@
+{
+  "engine": "4.7.2-stable (official)",
+  "renderer": [
+    "headless",
+    "headless"
+  ],
+  "source_manifest_sha256": [
+    "79cdea6b412a80cfffd65a45e7c6d093c72637bc4f87f2d7e2f04262e8aa1879",
+    "6bc249fbb0b9fddf4824b35391fe654d798b062f737cf96a5d8bf43536c5832d"
+  ],
+  "raw_sha256": [
+    "653330b11da16970fe08ec764656a33fe70544bc85808c15e5b08e1a33600c52",
+    "656f3ec2a77a9b877dce438493a23711df75518e74b8d136c6b786e6005e5d3b"
+  ],
+  "pack_sha256": [
+    null,
+    null
+  ],
+  "fixture_count": 8,
+  "matched_title_gate_rows": 48,
+  "matched_visits": 288,
+  "identical_saved_bytes_before_after": 8,
+  "matched_departures": [
+    [
+      "360-complete",
+      "6-1"
+    ],
+    [
+      "360-fresh",
+      "1-1"
+    ],
+    [
+      "360-legacy",
+      "2-1"
+    ],
+    [
+      "360-partial",
+      "3-1"
+    ],
+    [
+      "390-complete",
+      "6-1"
+    ],
+    [
+      "390-fresh",
+      "1-1"
+    ],
+    [
+      "390-legacy",
+      "2-1"
+    ],
+    [
+      "390-partial",
+      "3-1"
+    ]
+  ],
+  "catalog_by_chapter": {
+    "第一章 石中劍": [
+      "1-1 石中劍之丘",
+      "1-2 麥田小徑",
+      "1-3 老朋友",
+      "1-4 稻草人包圍網",
+      "1-5 烏鴉之林",
+      "1-6 黑騎士之橋"
+    ],
+    "第二章 圓桌騎士": [
+      "2-1 城下町",
+      "2-2 城堡中庭",
+      "2-3 王家書庫",
+      "2-4 城牆之上",
+      "2-5 魔法花園",
+      "2-6 綠色禮拜堂"
+    ],
+    "第三章 湖中仙女": [
+      "3-1 迷霧湖畔",
+      "3-2 妖精森林",
+      "3-3 月光石陣",
+      "3-4 水晶洞窟",
+      "3-5 摩根娜之塔",
+      "3-6 塔頂"
+    ],
+    "第四章 沉沒之國": [
+      "4-1 金色沙灘",
+      "4-2 海邊懸崖",
+      "4-3 海盜船",
+      "4-4 海底珊瑚礁",
+      "4-5 沉沒之城",
+      "4-6 海底宮殿"
+    ],
+    "第五章 紅龍與白龍": [
+      "5-1 雪原",
+      "5-2 冰之洞窟",
+      "5-3 溫泉谷",
+      "5-4 雪崩山道",
+      "5-5 火山口",
+      "5-6 雙龍之巢"
+    ],
+    "第六章 卡姆蘭之戰": [
+      "6-1 卡姆蘭平原",
+      "6-2 影之營地",
+      "6-3 被佔領的城下町",
+      "6-4 王座大廳",
+      "6-5 阿瓦隆之門",
+      "6-6 阿瓦隆之丘"
+    ]
+  },
+  "unmet_design": {
+    "control": {
+      "back_android": 8,
+      "gallery_chapter_copy": 288,
+      "gallery_place_copy": 288,
+      "title_subtitle_selection": 30,
+      "title_two_chapter_captions": 36
+    },
+    "candidate": {}
+  },
+  "mismatches": [],
+  "screens": [
+    {},
+    {}
+  ]
+}

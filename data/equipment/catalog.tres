@@ -348,7 +348,7 @@ items = Array[Dictionary]([
   }
 ])
 
-gem_packs = Array[Dictionary]([{ "id": "gems_120", "amount": 120 }, { "id": "gems_600", "amount": 600 }, { "id": "gems_1200", "amount": 1200 }])
+gem_packs = Array[Dictionary]([{ "id": "gems_120", "amount": 120 }, { "id": "gems_360", "amount": 360 }, { "id": "gems_800", "amount": 800 }, { "id": "gems_1800", "amount": 1800 }])
 
 ; Element engraving is additive and independent of item forging level.
 elements = {

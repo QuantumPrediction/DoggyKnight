@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10201d">
+  <meta name="description" content="與黃金騎士走過六章、三十六關。用鍵盤或觸控出發，章末可存檔休息。">
+  <title>黃金騎士 · The Golden Knight</title>
+  <link rel="icon" href="index.icon.png">
+  <style>
+    * { box-sizing: border-box }
+    html, body { margin: 0; width: 100%; height: 100%; }
+    body { display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at center, #274037, #101d1b 72%); color: #fff6e3; font-family: system-ui, sans-serif; }
+    main { width: 100%; height: 100%; height: 100dvh; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); display: grid; place-items: center; container-type: size; }
+    #stage { position: relative; width: min(100cqw, 56.25cqh); aspect-ratio: 9 / 16; overflow: hidden; background: #15231b; box-shadow: 0 0 70px #08141180; }
+    canvas { display: block; width: 100%; height: 100%; outline: 0; touch-action: none; }
+    #cover { position: absolute; inset: 0; display: grid; align-content: end; padding: 7% 8% 9%; isolation: isolate; background: #1e2b1c url("index.png") center / cover no-repeat; }
+    #cover::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 37%, #18291d44 62%, #102019ef 100%); }
+    h1 { font: 700 clamp(2rem, 9cqw, 3.5rem)/1.15 "Noto Serif TC", "Songti TC", serif; margin: 0 0 .65rem; letter-spacing: .07em; text-shadow: 0 2px 8px #12221e; }
+    h1 span { display: block; margin-top: .28em; font-size: .43em; letter-spacing: .045em; }
+    p { font-size: 1rem; line-height: 1.5; margin: 0 0 .7rem; }
+    progress { width: 100%; height: .42rem; border: 0; border-radius: 1rem; overflow: hidden; background: #ffffff44; accent-color: #f1c66c; }
+    progress::-webkit-progress-bar { background: #ffffff33 }
+    progress::-webkit-progress-value { background: #f1c66c }
+    progress::-moz-progress-bar { background: #f1c66c }
+    button { justify-self: start; background: #f1c66c; color: #1d281c; border: 0; border-radius: .35rem; min-height: 44px; padding: .5rem 1.4rem; font: 600 1rem system-ui, sans-serif; cursor: pointer; }
+    .extras { display:flex; gap:.2rem 1rem; flex-wrap:wrap; margin-top:.35rem; }
+    .extras a { display:inline-flex; align-items:center; min-height:44px; color: #ffdf9d; text-underline-offset: .22em; }
+    [hidden] { display: none !important }
+    noscript { position: fixed; inset: auto 1rem 1rem; text-align:center; background:#15231b; padding:1rem }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="stage">
+      <canvas id="canvas" width="360" height="640" tabindex="0" aria-label="黃金騎士遊戲畫面">此瀏覽器需要支援 WebGL 2 才可遊玩。</canvas>
+      <section id="cover" aria-labelledby="title">
+        <h1 id="title">黃金騎士<span lang="en">The Golden Knight</span></h1>
+        <p id="status" role="status">正在載入冒險…</p>
+        <progress id="progress" max="1" aria-label="遊戲載入進度"></progress>
+        <button id="retry" hidden>再開一次</button>
+        <nav class="extras" aria-label="遊戲試看與試聽"><a href="fieldbook/">麥田試行</a><a href="chapters/">旅途圖鑑</a><a href="camp/">營火同伴</a><a href="trials/">無盡戰績</a><a href="armory/">工坊試穿</a><a href="ultimates/">必殺技實錄</a><a id="music-link" href="music/">六章配樂與戰鬥聲音</a></nav>
+      </section>
+    </div>
+  </main>
+  <noscript>請開啟 JavaScript 以開始遊戲。</noscript>
+  <script src="$GODOT_URL"></script>
+  <script>
+    const canvas = document.getElementById('canvas');
+    const cover = document.getElementById('cover');
+    const statusLine = document.getElementById('status');
+    const progress = document.getElementById('progress');
+    const retry = document.getElementById('retry');
+    retry.onclick = () => location.reload();
+
+    function fitCanvas() {
+      const stageWidth = document.getElementById('stage').getBoundingClientRect().width;
+      const scale = Math.max(1, Math.min(4, Math.ceil(stageWidth * devicePixelRatio / 180)));
+      if (canvas.width !== 180 * scale || canvas.height !== 320 * scale) {
+        canvas.width = 180 * scale;
+        canvas.height = 320 * scale;
+      }
+    }
+    fitCanvas();
+    new ResizeObserver(fitCanvas).observe(document.getElementById('stage'));
+
+    function showMessage(message) {
+      statusLine.textContent = message;
+      cover.hidden = false;
+      progress.hidden = true;
+      retry.hidden = false;
+    }
+
+    const retryKey = 'golden-knight:startup-retry:' + location.pathname;
+    let starting = true;
+    let enginePending = false;
+    let reconnecting = false;
+    function loadFailed(error) {
+      if (!starting || reconnecting) return;
+      const detail = error && error.message ? error.message : String(error);
+      console.error(error);
+      if (enginePending && navigator.onLine !== false && detail === 'Failed to fetch') {
+        try {
+          if (!sessionStorage.getItem(retryKey)) {
+            sessionStorage.setItem(retryKey, '1');
+            reconnecting = true;
+            statusLine.textContent = '連線剛中斷，正在重新開啟冒險…';
+            setTimeout(() => { if (starting && enginePending) location.reload(); }, 900);
+            return;
+          }
+        } catch {
+          // With storage disabled, the visible button still works and a reload cannot loop.
+        }
+      }
+      showMessage('載入中斷了。請確認連線後重試。 ' + detail);
+    }
+    window.addEventListener('unhandledrejection', event => loadFailed(event.reason));
+    window.addEventListener('error', event => loadFailed(event.error || event.message));
+
+    async function launch() {
+      if (new URLSearchParams(location.search).get('check') === '1') {
+        await window.checkGameFiles(name => {
+          statusLine.textContent = name.endsWith('.wasm') ? '正在核對遊戲引擎…' : '正在核對六章遊戲資料…';
+        });
+        showMessage('檔案檢查通過。引擎已編譯，六章遊戲資料完整。');
+        retry.textContent = '開啟遊戲';
+        retry.onclick = () => location.assign(location.pathname);
+        starting = false;
+        return;
+      }
+      const query = new URLSearchParams(location.search);
+      const game = query.get('game');
+      const pastime = ['scroll', 'wake', 'fish'].includes(game) ? game : 'scroll';
+      const chapter = query.get('chapter');
+      const pastimeArgs = ['--', pastime];
+      if (pastime === 'fish' && ['4', '5', '6'].includes(chapter)) pastimeArgs.push(chapter);
+      const role = ['knight', 'mage', 'archer'].includes(query.get('role')) ? query.get('role') : 'knight';
+      const visits = new Map([
+        ['shop', { scene: 'res://game/flow/shop_visit.tscn', end: '獨立商店測試已結束。', action: '回到冒險', gallery: './' }],
+        ['roster', { scene: 'res://game/flow/roster_visit.tscn', end: '六角色獨立試玩已結束。', action: '回到冒險', gallery: './' }],
+        ['trial', { scene: 'res://game/flow/field_visit.tscn', args: ['--', role, 'trial'], end: '無盡短訪已結束。', action: '回到無盡試煉', gallery: 'trials/' }],
+        ['field', { scene: 'res://game/flow/field_visit.tscn', args: ['--', role], end: '麥田試行已結束。', action: '翻閱冒險實拍', gallery: 'fieldbook/' }],
+        ['camp', { scene: 'res://game/camp/fireside_visit.tscn', end: '營火探訪已結束。', action: '看營地實拍', gallery: 'camp/' }],
+        ['pastime', { scene: 'res://game/camp/pastime_visit.tscn', args: pastimeArgs, end: '營地小遊戲已結束。', action: '看營地遊戲實拍', gallery: 'camp/#pastimes' }],
+        ['training', { scene: 'res://game/camp/pastime_visit.tscn', args: ['--', 'training'], end: '訓練短訪已結束。', action: '看訓練手記實拍', gallery: 'camp/#training' }],
+        ['journal', { scene: 'res://ui/illustrated/chapter_journal.tscn', end: '已收起旅途圖鑑。', action: '翻閱六章圖鑑', gallery: 'chapters/' }]
+      ]);
+      const visit = visits.get(query.get('visit'));
+      const missing = Engine.getMissingFeatures({ threads: false });
+      if (missing.length) {
+        starting = false;
+        const features = missing.map(item => item.split(' - ')[0]).join('、');
+        showMessage('這個瀏覽器缺少 ' + features + '。請用支援 WebGL 2 的新版瀏覽器開啟連結。');
+        if (visit) {
+          retry.textContent = visit.action;
+          retry.onclick = () => location.assign(visit.gallery);
+        }
+        console.warn('Missing game features: ' + features);
+        return;
+      }
+      const engine = new Engine($GODOT_CONFIG);
+      enginePending = true;
+      await engine.startGame({
+        canvas,
+        locale: 'zh_TW',
+        args: visit ? [visit.scene, ...(visit.args || [])] : [],
+        onProgress(loaded, total) {
+          if (total > 0) {
+            progress.value = loaded / total;
+            if (loaded >= total) statusLine.textContent = '正在打開遊戲…';
+          }
+        },
+        onExit(code) {
+          enginePending = false;
+          starting = false;
+          if (visit && code === 0) {
+            showMessage(visit.end);
+            retry.textContent = '開始冒險';
+            retry.onclick = () => location.assign(location.pathname);
+          } else {
+            showMessage(code === 0 ? '已離開遊戲。' : '遊戲中斷了，可以重新開啟。');
+          }
+        },
+      });
+      if (!enginePending) return;
+      enginePending = false;
+      starting = false;
+      try { sessionStorage.removeItem(retryKey); } catch { /* Storage is optional. */ }
+      cover.hidden = true;
+      canvas.focus({ preventScroll: true });
+    }
+    launch().catch(loadFailed);
+  </script>
+</body>
+</html>

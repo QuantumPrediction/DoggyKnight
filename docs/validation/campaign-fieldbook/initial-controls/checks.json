@@ -1,0 +1,421 @@
+{
+  "control_commit": "01e4bce7909bcb1a639f472a93fd0e9a051856e8",
+  "control_pck_sha256": "bf71e7ac18b9773aff0984b21c9d8a54714ab29cd0a5b47eef2ff7c4ecdd9150",
+  "candidate_pck_sha256": "805b89cf7cc4cbcff9a41866fd89a3325b963ef0f93e1ccee3be242ce2079d64",
+  "probe_sha256": "83d169a527adb2b993a09bf84826c4e0cfa0a48b0c89fb513657fd3e3fcaa722",
+  "control": {
+    "cases": [
+      {
+        "endless_selection": {
+          "cancelled": false,
+          "entry": "無盡試煉",
+          "focus_restored": false,
+          "forward_outside": [],
+          "journal_over_picker": false,
+          "key_choice": "mage",
+          "pad_choice": "mage",
+          "quit_dialog": false,
+          "reverse_outside": 0,
+          "role_facts": [
+            [
+              "knight",
+              "100",
+              "28",
+              "王者之劍",
+              "knight.webp"
+            ],
+            [
+              "mage",
+              "75",
+              "88",
+              "星落術",
+              "mage.webp"
+            ],
+            [
+              "archer",
+              "85",
+              "116",
+              "疾風箭陣",
+              "archer.webp"
+            ]
+          ]
+        },
+        "notch": false,
+        "prologue": {
+          "enter": 0,
+          "focus_skip": false,
+          "frame": "9806f9d68ed7cd47fa6c00377883d97cc00ce29df76f4f4c5883c906abb6e938",
+          "hold": 0,
+          "orphan_release": 0,
+          "pad_a": 0,
+          "page": 0,
+          "pointer": 1,
+          "prologue_completed": false,
+          "reveal": 0,
+          "space": 0,
+          "story": "prologue",
+          "touch": 2,
+          "typing_after_confirm": false,
+          "typing_before_confirm": false
+        },
+        "selection": {
+          "cancelled": true,
+          "entry": "開始冒險",
+          "focus_restored": true,
+          "forward_outside": [
+            6,
+            7,
+            8
+          ],
+          "frame": "bfa4c01a509ca25555a8b857b49eb8ac0b410141ac9c524fdb0921f3740e4b21",
+          "journal_over_picker": true,
+          "key_choice": "mage",
+          "pad_choice": "mage",
+          "quit_dialog": false,
+          "reverse_outside": 6,
+          "role_facts": [
+            [
+              "knight",
+              "100",
+              "28",
+              "王者之劍",
+              "knight.webp"
+            ],
+            [
+              "mage",
+              "75",
+              "88",
+              "星落術",
+              "mage.webp"
+            ],
+            [
+              "archer",
+              "85",
+              "116",
+              "疾風箭陣",
+              "archer.webp"
+            ]
+          ]
+        },
+        "size": [
+          360,
+          640
+        ]
+      },
+      {
+        "endless_selection": {
+          "cancelled": false,
+          "entry": "無盡試煉",
+          "focus_restored": false,
+          "forward_outside": [],
+          "journal_over_picker": false,
+          "key_choice": "mage",
+          "pad_choice": "mage",
+          "quit_dialog": false,
+          "reverse_outside": 0,
+          "role_facts": [
+            [
+              "knight",
+              "100",
+              "28",
+              "王者之劍",
+              "knight.webp"
+            ],
+            [
+              "mage",
+              "75",
+              "88",
+              "星落術",
+              "mage.webp"
+            ],
+            [
+              "archer",
+              "85",
+              "116",
+              "疾風箭陣",
+              "archer.webp"
+            ]
+          ]
+        },
+        "notch": true,
+        "prologue": {
+          "enter": 0,
+          "focus_skip": false,
+          "frame": "cd47d6a22aeaf89096014dd0aca68b7c327c12dd5fb0da159adbcb666ec7f28a",
+          "hold": 0,
+          "orphan_release": 0,
+          "pad_a": 0,
+          "page": 0,
+          "pointer": 1,
+          "prologue_completed": false,
+          "reveal": 0,
+          "space": 0,
+          "story": "prologue",
+          "touch": 2,
+          "typing_after_confirm": false,
+          "typing_before_confirm": false
+        },
+        "selection": {
+          "cancelled": true,
+          "entry": "開始冒險",
+          "focus_restored": true,
+          "forward_outside": [
+            6,
+            7,
+            8
+          ],
+          "frame": "c42a3e360c971320ef7b52487684f2cbda046ddf62b926c59458eec6ac3e1670",
+          "journal_over_picker": true,
+          "key_choice": "mage",
+          "pad_choice": "mage",
+          "quit_dialog": false,
+          "reverse_outside": 6,
+          "role_facts": [
+            [
+              "knight",
+              "100",
+              "28",
+              "王者之劍",
+              "knight.webp"
+            ],
+            [
+              "mage",
+              "75",
+              "88",
+              "星落術",
+              "mage.webp"
+            ],
+            [
+              "archer",
+              "85",
+              "116",
+              "疾風箭陣",
+              "archer.webp"
+            ]
+          ]
+        },
+        "size": [
+          390,
+          844
+        ]
+      }
+    ],
+    "display": "X11",
+    "engine": "4.7.2-stable (official)",
+    "errors": []
+  },
+  "candidate": {
+    "cases": [
+      {
+        "endless_selection": {
+          "cancelled": true,
+          "entry": "無盡試煉",
+          "focus_restored": true,
+          "forward_outside": [],
+          "journal_over_picker": false,
+          "key_choice": "mage",
+          "pad_choice": "archer",
+          "quit_dialog": false,
+          "reverse_outside": 0,
+          "role_facts": [
+            [
+              "knight",
+              "100",
+              "28",
+              "王者之劍",
+              "knight.webp"
+            ],
+            [
+              "mage",
+              "75",
+              "88",
+              "星落術",
+              "mage.webp"
+            ],
+            [
+              "archer",
+              "85",
+              "116",
+              "疾風箭陣",
+              "archer.webp"
+            ]
+          ]
+        },
+        "notch": false,
+        "prologue": {
+          "enter": 1,
+          "focus_skip": true,
+          "frame": "9806f9d68ed7cd47fa6c00377883d97cc00ce29df76f4f4c5883c906abb6e938",
+          "hold": 0,
+          "orphan_release": 0,
+          "pad_a": 3,
+          "page": 0,
+          "pointer": 4,
+          "prologue_completed": true,
+          "reveal": 1,
+          "space": 2,
+          "story": "prologue",
+          "touch": 5,
+          "typing_after_confirm": false,
+          "typing_before_confirm": true
+        },
+        "selection": {
+          "cancelled": true,
+          "entry": "開始冒險",
+          "focus_restored": true,
+          "forward_outside": [],
+          "frame": "d2a08dc56d36f7c59fcbc3decd1d4166df9f83269e4b488ba766daf96e628c1c",
+          "journal_over_picker": false,
+          "key_choice": "mage",
+          "pad_choice": "archer",
+          "quit_dialog": false,
+          "reverse_outside": 0,
+          "role_facts": [
+            [
+              "knight",
+              "100",
+              "28",
+              "王者之劍",
+              "knight.webp"
+            ],
+            [
+              "mage",
+              "75",
+              "88",
+              "星落術",
+              "mage.webp"
+            ],
+            [
+              "archer",
+              "85",
+              "116",
+              "疾風箭陣",
+              "archer.webp"
+            ]
+          ]
+        },
+        "size": [
+          360,
+          640
+        ]
+      },
+      {
+        "endless_selection": {
+          "cancelled": true,
+          "entry": "無盡試煉",
+          "focus_restored": true,
+          "forward_outside": [],
+          "journal_over_picker": false,
+          "key_choice": "mage",
+          "pad_choice": "archer",
+          "quit_dialog": false,
+          "reverse_outside": 0,
+          "role_facts": [
+            [
+              "knight",
+              "100",
+              "28",
+              "王者之劍",
+              "knight.webp"
+            ],
+            [
+              "mage",
+              "75",
+              "88",
+              "星落術",
+              "mage.webp"
+            ],
+            [
+              "archer",
+              "85",
+              "116",
+              "疾風箭陣",
+              "archer.webp"
+            ]
+          ]
+        },
+        "notch": true,
+        "prologue": {
+          "enter": 1,
+          "focus_skip": true,
+          "frame": "cd47d6a22aeaf89096014dd0aca68b7c327c12dd5fb0da159adbcb666ec7f28a",
+          "hold": 0,
+          "orphan_release": 0,
+          "pad_a": 3,
+          "page": 0,
+          "pointer": 4,
+          "prologue_completed": true,
+          "reveal": 1,
+          "space": 2,
+          "story": "prologue",
+          "touch": 5,
+          "typing_after_confirm": false,
+          "typing_before_confirm": true
+        },
+        "selection": {
+          "cancelled": true,
+          "entry": "開始冒險",
+          "focus_restored": true,
+          "forward_outside": [],
+          "frame": "ada3c9d750a7b6936652b8b6816a920b5b0bee9746a25818e91c87a4b7a090a5",
+          "journal_over_picker": false,
+          "key_choice": "mage",
+          "pad_choice": "archer",
+          "quit_dialog": false,
+          "reverse_outside": 0,
+          "role_facts": [
+            [
+              "knight",
+              "100",
+              "28",
+              "王者之劍",
+              "knight.webp"
+            ],
+            [
+              "mage",
+              "75",
+              "88",
+              "星落術",
+              "mage.webp"
+            ],
+            [
+              "archer",
+              "85",
+              "116",
+              "疾風箭陣",
+              "archer.webp"
+            ]
+          ]
+        },
+        "size": [
+          390,
+          844
+        ]
+      }
+    ],
+    "display": "X11",
+    "engine": "4.7.2-stable (official)",
+    "errors": []
+  },
+  "frames": [
+    {
+      "file": "before-journal.webp",
+      "sha256": "eb12d0096ecea662b1502b42a3232fb8fbabf48fdd78043e9f2b98599f8b1319",
+      "png_sha256": "bfa4c01a509ca25555a8b857b49eb8ac0b410141ac9c524fdb0921f3740e4b21"
+    },
+    {
+      "file": "after-picker.webp",
+      "sha256": "7448b993ccce7cf23031eab82aab1a33069916b04bf3a505035bc664f802e00a",
+      "png_sha256": "d2a08dc56d36f7c59fcbc3decd1d4166df9f83269e4b488ba766daf96e628c1c"
+    },
+    {
+      "file": "story.webp",
+      "sha256": "c319d56a205a4ab6de9f41e3245cd0dac5f0996da2d67ea02625501d27693f9c",
+      "png_sha256": "9806f9d68ed7cd47fa6c00377883d97cc00ce29df76f4f4c5883c906abb6e938"
+    }
+  ],
+  "limits": [
+    "X11, software GL and externally driven viewport events; no hardware pad, phone or target player.",
+    "Retained preliminary measurement failures: incorrect gallery node type, inherited cleared-state autoload, and an offscreen label midpoint. Final cases load independent profiles, inspect the actual CanvasLayer and tap visible parchment."
+  ]
+}

@@ -29,7 +29,9 @@ static func event_for(hero: StringName) -> LevelEvent:
 		var option := EventOption.new()
 		option.title = route.title
 		option.desc = route.description
-		option.icon = "res://assets/icons/tricks/%s.png" % route.starter
+		var starter := TrickDeck.load_trick(route.starter)
+		if starter != null and starter.icon != null:
+			option.icon = starter.display_icon().resource_path
 		option.tone = "route"
 		option.effects = {"route": String(route.id)}
 		event.options.append(option)
@@ -43,6 +45,8 @@ static func event_title(id: StringName) -> String:
 		return "UI_ROUTE_TITLE"
 	var table := load("res://data/routes/first_chapter_events.tres") as LevelEventTable
 	var event := table.get_event(id)
+	if event == null:
+		event = LevelEventTable.load_default().get_event(id)
 	return event.title if event != null else "UI_EVENT_TITLE"
 
 ## One route-related option alongside normal draws. Evolution slots win first.

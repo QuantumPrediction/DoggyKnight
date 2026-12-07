@@ -12,7 +12,7 @@ extends Node
 ##   xvfb-run -a godot --path . --rendering-driver opengl3 --audio-driver Dummy \
 ##     res://tests/integration/playthrough_bot.tscn -- --shots=/tmp/playthrough_shots
 ## 其他參數:--speed=4(倍速,預設 4)、--seed=7、--chapter=2(v2.6:玩第幾章,預設 1;會先把前面的章當作已通關)、
-##   --hard(困難模式)
+##   --hard(困難模式)、--reinforced(首兩關迎戰援軍)
 
 const SAVE_PATH: String = "user://playthrough_bot_save.json"
 const TIMEOUT_MS: int = 600000
@@ -83,8 +83,8 @@ func _ready() -> void:
 			guard_policy = arg.trim_prefix("--guard=")
 		elif arg.begins_with("--route="):
 			route_choice = clampi(int(arg.trim_prefix("--route=")), 0, 1)
-		elif arg == "--build=route":
-			build_policy = "route"
+		elif arg in ["--build=route", "--build=techniques"]:
+			build_policy = arg.trim_prefix("--build=")
 		elif arg.begins_with("--report="):
 			report_path = arg.trim_prefix("--report=")
 		elif arg.begins_with("--max-downs="):
@@ -134,8 +134,21 @@ func _run() -> void:
 		for id: String in GameState.equipment.owned:
 			if EquipmentInventory.item(id).slot in ["weapon", "armor"]:
 				EquipmentInventory.transact(GameState.equipment, "attune", id, String(hero_class), equipment_element)
+	# This isolated audit save buys earned test heroes through the real unlock path.
+	var test_character := Characters.valid_id(hero_class)
+	if not EntitlementResolver.owns(GameState.profile, test_character):
+		var shard_cost := Characters.get_data(test_character).shards
+		GameState.profile.hero_shards = maxi(int(GameState.profile.hero_shards), shard_cost)
+		var purchase := HeroUnlocks.purchase(GameState.profile, GameState.equipment, test_character, "hero_shards")
+		if not purchase.get("ok", false):
+			push_error("Playthrough could not unlock %s: %s" % [test_character, purchase.get("reason", "")])
+			get_tree().quit(2)
+			return
+	GameState.select_character(test_character)
 	_starting_equipment = EquipmentInventory.loadout(GameState.equipment, String(hero_class))
 	GameState.difficulty = &"hard" if hard else &"normal"
+	if not hard and OS.get_cmdline_user_args().has("--reinforced"):
+		GameState.difficulty = &"reinforced"
 	print("== 第 %d 章%s / %s ==" % [chapter, "(困難)" if hard else "", hero_class])
 	flow.get_screen().emit_signal(&"new_game_pressed")
 	Engine.time_scale = speed
@@ -229,7 +242,7 @@ func _write_report(finished: bool) -> bool:
 		"finished": finished, "outcome": _outcome, "downs": _downs, "ultimates": _ultimates,
 		"simulation_seconds": _sim_seconds, "attempts": _attempts,
 		"seed_scope": "Global, flow, enemy spawn order, player crit, loot, equipment drops and minigames; cosmetic camp dialogue RNG is not seeded.",
-		"limits": "Staged gear, class-specific bot; first offered trick unless build_policy=route (eligible evolution, then route preference, then first). Automatic dialogue skip and camp bot. Engineering evidence, not human balance or retention."}, "\t") + "\n")
+		"limits": "Staged gear, class-specific bot; first offered trick unless build_policy=route (eligible evolution, then route preference, then first), or techniques (fewest owned technique stacks, then route). Automatic dialogue skip and camp bot. Engineering evidence, not human balance or retention."}, "\t") + "\n")
 	file.close()
 	return true
 
@@ -256,7 +269,18 @@ func _play_level() -> void:
 func _build_choice_index() -> int:
 	if flow.is_event_open():
 		return route_choice if BuildRoutes.is_route_event(flow.level_events.get_open_id()) else 0
-	if build_policy != "route":
+	if build_policy == "techniques":
+		var available := flow.progression.get_current_offer()
+		var best := -1
+		var best_count := 4
+		for i in available.size():
+			var count := TrickDeck.count_in(GameState.active_tricks, available[i].id)
+			if AttackTechniques.IDS.has(available[i].id) and count < best_count:
+				best = i
+				best_count = count
+		if best >= 0:
+			return best
+	if build_policy == "first":
 		return 0
 	var route := BuildRoutes.get_route(GameState.run_route)
 	var offer := flow.progression.get_current_offer()

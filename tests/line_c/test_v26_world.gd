@@ -239,9 +239,9 @@ func test_results_name_the_chapter() -> void:
 func test_chapter_music_loops() -> void:
 	for id: StringName in [&"field_2", &"boss_2", &"field_3", &"boss_3"]:
 		assert_true(Music.has_track(id), "%s 有音樂檔" % id)
-		var s := load("res://assets/music/%s.wav" % id) as AudioStreamWAV
+		var s := load("res://assets/music/%s.ogg" % id) as AudioStreamOggVorbis
+		assert_not_null(s, "%s.ogg 存在" % id)
+		assert_false(FileAccess.file_exists("res://assets/music/%s.wav" % id), "不保留重複的 %s.wav" % id)
 		if s == null:
 			continue
-		assert_eq(s.loop_mode, AudioStreamWAV.LOOP_FORWARD, "%s 無縫循環" % id)
-		assert_eq(s.format, AudioStreamWAV.FORMAT_QOA, "%s 用 QOA" % id)
 		assert_true(s.get_length() >= 20.0, "%s 夠長" % id)

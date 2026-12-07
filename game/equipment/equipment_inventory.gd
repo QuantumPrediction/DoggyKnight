@@ -3,7 +3,7 @@ extends RefCounted
 ## Offline prototype economy. Currency grants from real payments are deliberately absent.
 const RULES: EquipmentRules = preload("res://data/equipment/catalog.tres")
 const SLOTS: Array[String] = ["weapon", "armor", "treasure_a", "treasure_b"]
-const HEROES: Array[String] = ["knight", "mage", "archer"]
+const HEROES: Array[String] = ["knight", "mage", "archer", "shield_warden", "storm_weaver", "dawn_knight"]
 const ELEMENTS: Array[String] = ["earth", "water", "fire", "wind"]
 const LIMIT: int = 9999999
 
@@ -12,6 +12,13 @@ static func item(id: String) -> Dictionary:
 		if entry.id == id:
 			return entry
 	return {}
+
+static func display_name(id: String) -> String:
+	var key := "EQUIP_" + id.to_upper()
+	var translated := String(TranslationServer.translate(key))
+	if translated != key and not translated.is_empty():
+		return translated
+	return str(item(id).get("name", id))
 
 static func cap(entry: Dictionary) -> int:
 	return 5 if entry.get("quality", "common") == "common" else 9
@@ -71,7 +78,7 @@ static func sanitize(raw: Variant) -> Dictionary:
 static func fits(entry: Dictionary, hero: String, slot: String) -> bool:
 	if entry.is_empty() or not HEROES.has(hero) or not SLOTS.has(slot):
 		return false
-	return (entry.hero == "all" or entry.hero == hero) and (entry.slot == slot or (entry.slot == "treasure" and slot.begins_with("treasure_")))
+	return (entry.hero == "all" or entry.hero == String(Characters.archetype(hero))) and (entry.slot == slot or (entry.slot == "treasure" and slot.begins_with("treasure_")))
 
 static func element_of(profile: Dictionary, id: String) -> String:
 	var entry := item(id)
@@ -93,40 +100,47 @@ static func resonance(profile: Dictionary, hero: String) -> String:
 	return weapon if weapon != "" and weapon == armor else ""
 
 static func element_name(element: String) -> String:
-	return str(RULES.elements.get(element, {}).get("name", "無"))
+	if not element.is_empty():
+		var key := "EQUIP_ELEM_" + element.to_upper()
+		var translated := String(TranslationServer.translate(key))
+		if translated != key and not translated.is_empty():
+			return translated
+	var none_tr := String(TranslationServer.translate("EQUIP_ELEM_NONE"))
+	var fallback := none_tr if none_tr != "EQUIP_ELEM_NONE" and not none_tr.is_empty() else "無"
+	return str(RULES.elements.get(element, {}).get("name", fallback))
 
 static func transact(profile: Dictionary, action: String, id: String, hero: String, slot: String = "", currency: String = "coins", unlocked: int = 1) -> Dictionary:
 	var entry := item(id)
 	if entry.is_empty() or not HEROES.has(hero):
-		return {"ok": false, "message": "找不到裝備。"}
+		return {"ok": false, "message": _tr_or("EQUIP_TX_NOT_FOUND", "找不到裝備。")}
 	var level := int(profile.owned.get(id, 0))
 	match action:
 		"buy":
 			if level > 0:
-				return {"ok": false, "message": "已收藏，請使用鍛造升級。"}
+				return {"ok": false, "message": _tr_or("EQUIP_TX_ALREADY_OWNED", "已收藏，請使用鍛造升級。")}
 			if int(entry.chapter) > unlocked:
-				return {"ok": false, "message": "抵達第 %d 章後開放購買。" % int(entry.chapter)}
+				return {"ok": false, "message": _tr_or("EQUIP_TX_CHAPTER_LOCK", "抵達第 %d 章後開放購買。") % int(entry.chapter)}
 			if not ["coins", "gems"].has(currency) or (currency == "gems" and entry.quality != "epic"):
-				return {"ok": false, "message": "此付款方式不可用。"}
+				return {"ok": false, "message": _tr_or("EQUIP_TX_BAD_CURRENCY", "此付款方式不可用。")}
 			var cost := int(entry.get(currency, 0))
 			if cost <= 0 or int(profile[currency]) < cost:
-				return {"ok": false, "message": "餘額不足；可繼續冒險收集。"}
+				return {"ok": false, "message": _tr_or("EQUIP_TX_INSUFFICIENT", "餘額不足；可繼續冒險收集。")}
 			profile[currency] -= cost
 			profile.owned[id] = 1
 			if element_of(profile, id) != "":
 				profile.elements[id] = element_of(profile, id)
 		"upgrade":
 			if level <= 0 or level >= cap(entry):
-				return {"ok": false, "message": "尚未收藏或已達最高等級。"}
+				return {"ok": false, "message": _tr_or("EQUIP_TX_CANT_UPGRADE", "尚未收藏或已達最高等級。")}
 			var cost := upgrade_cost(entry, level)
 			if int(profile.coins) < int(cost.coins) or int(profile.shards) < int(cost.shards):
-				return {"ok": false, "message": "金幣或星鐵不足；升級不會失敗。"}
+				return {"ok": false, "message": _tr_or("EQUIP_TX_FORGE_SHORT", "金幣或星鐵不足；升級不會失敗。")}
 			profile.coins -= int(cost.coins)
 			profile.shards -= int(cost.shards)
 			profile.owned[id] = level + 1
 		"equip":
 			if level <= 0 or not fits(entry, hero, slot):
-				return {"ok": false, "message": "此職業或欄位無法裝備。"}
+				return {"ok": false, "message": _tr_or("EQUIP_TX_CANT_EQUIP", "此職業或欄位無法裝備。")}
 			if not profile.loadouts.has(hero):
 				profile.loadouts[hero] = {}
 			for other in SLOTS:
@@ -137,19 +151,26 @@ static func transact(profile: Dictionary, action: String, id: String, hero: Stri
 			if profile.loadouts.has(hero) and profile.loadouts[hero].get(slot, "") == id:
 				profile.loadouts[hero].erase(slot)
 			else:
-				return {"ok": false, "message": "此欄位未裝備這件物品。"}
+				return {"ok": false, "message": _tr_or("EQUIP_TX_NOT_EQUIPPED", "此欄位未裝備這件物品。")}
 		"attune":
 			# For this action slot is the requested element, never a loadout slot.
 			if level <= 0 or entry.slot not in ["weapon", "armor"] or not ELEMENTS.has(slot) or not fits(entry, hero, entry.slot):
-				return {"ok": false, "message": "只能為已收藏、此職業可用的武器或護甲刻印。"}
+				return {"ok": false, "message": _tr_or("EQUIP_TX_CANT_ATTUNE", "只能為已收藏、此職業可用的武器或護甲刻印。")}
 			if not profile.get("elements", {}) is Dictionary:
-				return {"ok": false, "message": "裝備資料無效，請重新讀檔。"}
+				return {"ok": false, "message": _tr_or("EQUIP_TX_BAD_DATA", "裝備資料無效，請重新讀檔。")}
 			if not profile.has("elements"):
 				profile.elements = {}
 			profile.elements[id] = slot
 		_:
-			return {"ok": false, "message": "無效操作。"}
-	return {"ok": true, "message": "%s：%s" % [entry.name, {"buy": "已收藏", "upgrade": "升級完成", "equip": "配裝已儲存", "unequip": "已卸下", "attune": element_name(slot) + "刻印已儲存"}[action]]}
+			return {"ok": false, "message": _tr_or("EQUIP_TX_INVALID", "無效操作。")}
+	var done_label: String = {
+		"buy": _tr_or("EQUIP_TX_DONE_BUY", "已收藏"),
+		"upgrade": _tr_or("EQUIP_TX_DONE_UPGRADE", "升級完成"),
+		"equip": _tr_or("EQUIP_TX_DONE_EQUIP", "配裝已儲存"),
+		"unequip": _tr_or("EQUIP_TX_DONE_UNEQUIP", "已卸下"),
+		"attune": _tr_or("EQUIP_TX_DONE_ATTUNE", "%s刻印已儲存") % element_name(slot),
+	}[action]
+	return {"ok": true, "message": _tr_or("EQUIP_TX_DONE_FMT", "%s：%s") % [display_name(id), done_label]}
 
 static func upgrade_cost(entry: Dictionary, level: int) -> Dictionary:
 	if level < 1 or level >= cap(entry):
@@ -250,20 +271,31 @@ static func reward_clear(profile: Dictionary, chapter: int, boss: bool, hard: bo
 		else:
 			profile.boss_misses = mini(int(profile.boss_misses) + 1, RULES.boss_pity - 1)
 	for key in ["coins", "gems", "shards"]:
-		profile[key] = mini(LIMIT, int(profile[key]) + int(reward[key]))
+		var current := int(profile[key])
+		profile[key] = mini(LIMIT, current + int(reward[key]))
+		reward[key] = maxi(0, int(profile[key]) - current)
 	profile.reward_serial += 1
 	profile.last_reward = reward.duplicate(true)
 	return reward
 
+static func _tr_or(key: String, fallback: String) -> String:
+	var translated := String(TranslationServer.translate(key))
+	return translated if translated != key and not translated.is_empty() else fallback
+
 static func reward_text(reward: Dictionary) -> String:
-	var message := "金幣 +%d" % int(reward.get("coins", 0))
+	var sep := "　" if TranslationServer.get_locale().begins_with("zh") else " · "
+	var message := _tr_or("EQUIP_REWARD_COINS", "金幣 +%d") % int(reward.get("coins", 0))
 	if int(reward.get("shards", 0)) > 0:
-		message += "　星鐵 +%d" % int(reward.shards)
+		message += sep + (_tr_or("EQUIP_REWARD_SHARDS", "星鐵 +%d") % int(reward.shards))
 	if int(reward.get("gems", 0)) > 0:
-		message += "　寶石 +%d" % int(reward.gems)
+		message += sep + (_tr_or("EQUIP_REWARD_GEMS", "寶石 +%d") % int(reward.gems))
 	var entry := item(str(reward.get("item", "")))
 	if not entry.is_empty():
-		message += "\n%s%s" % [entry.name, "（重複收藏 → 星鐵）" if reward.get("duplicate", false) else "（新收藏）"]
+		var caption := _tr_or("EQUIP_REWARD_NEW", "（新收藏）")
+		if reward.get("duplicate", false):
+			caption = _tr_or("EQUIP_REWARD_DUP_SHARDS", "（重複收藏 → 星鐵）") if int(reward.get("shards", 0)) > 0 else _tr_or("EQUIP_REWARD_DUP_FULL", "（重複收藏，星鐵已滿）")
+		var gap := "" if TranslationServer.get_locale().begins_with("zh") else " "
+		message += "\n%s%s%s" % [display_name(str(entry.id)), gap, caption]
 	return message
 
 
@@ -272,14 +304,15 @@ static func effect_text(entry: Dictionary, level: int) -> String:
 	for key: String in entry.effects:
 		var value := float(entry.effects[key]) * effect_multiplier(level)
 		match key:
-			"counter": parts.append("反擊 +%.1f%%" % (value * 100))
-			"splash": parts.append("爆炸半徑 +%.1f" % value)
-			"pierce": parts.append("貫穿 +%d" % roundi(value))
-			"guard": parts.append("護盾減傷 %.1f%%" % (minf(.6, value) * 100))
-			"ambush": parts.append("蓄勢 +%.1f%%" % (value * 100))
-			"loyalty": parts.append("忠誠 +%.1f%%" % (value * 100))
-			"pack": parts.append("連攜 +%.1f%%" % (value * 100))
-			"wave_heal": parts.append("清波治療 %.1f%%" % (minf(.08, value) * 100))
-			"control": parts.append("震懾 %.2f 秒" % (RULES.control_time * value))
-			"ult_heal": parts.append("必殺治療 %.1f%%" % (minf(.15, value) * 100))
-	return "／".join(parts)
+			"counter": parts.append(_tr_or("EQUIP_FX_COUNTER", "反擊 +%.1f%%") % (value * 100))
+			"splash": parts.append(_tr_or("EQUIP_FX_SPLASH", "爆炸半徑 +%.1f") % value)
+			"pierce": parts.append(_tr_or("EQUIP_FX_PIERCE", "貫穿 +%d") % roundi(value))
+			"guard": parts.append(_tr_or("EQUIP_FX_GUARD", "護盾減傷 %.1f%%") % (minf(.6, value) * 100))
+			"ambush": parts.append(_tr_or("EQUIP_FX_AMBUSH", "蓄勢 +%.1f%%") % (value * 100))
+			"loyalty": parts.append(_tr_or("EQUIP_FX_LOYALTY", "忠誠 +%.1f%%") % (value * 100))
+			"pack": parts.append(_tr_or("EQUIP_FX_PACK", "連攜 +%.1f%%") % (value * 100))
+			"wave_heal": parts.append(_tr_or("EQUIP_FX_WAVE_HEAL", "清波治療 %.1f%%") % (minf(.08, value) * 100))
+			"control": parts.append(_tr_or("EQUIP_FX_CONTROL", "震懾 %.2f 秒") % (RULES.control_time * value))
+			"ult_heal": parts.append(_tr_or("EQUIP_FX_ULT_HEAL", "必殺治療 %.1f%%") % (minf(.15, value) * 100))
+	var joiner := "／" if TranslationServer.get_locale().begins_with("zh") else " / "
+	return joiner.join(parts)

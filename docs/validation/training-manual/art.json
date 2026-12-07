@@ -1,0 +1,58 @@
+{
+  "generator": "OpenAI GPT Image",
+  "source_sha256": "cfa63a155939dfa1b1a9ddde7abe6f6d7113daf052ffc01751ea8d1c9db1a0fd",
+  "source_px": [
+    1536,
+    1024
+  ],
+  "crop_order": [
+    "vitality",
+    "strength",
+    "agility",
+    "loyalty",
+    "luck",
+    "trainer"
+  ],
+  "source_boxes_ltrb": [
+    [
+      9,
+      4,
+      465,
+      503
+    ],
+    [
+      542,
+      3,
+      967,
+      498
+    ],
+    [
+      1030,
+      4,
+      1522,
+      491
+    ],
+    [
+      4,
+      534,
+      490,
+      1007
+    ],
+    [
+      522,
+      531,
+      942,
+      1003
+    ],
+    [
+      945,
+      521,
+      1536,
+      1019
+    ]
+  ],
+  "atlas_cell_px": 192,
+  "content_max_px": 184,
+  "game_atlas_sha256": "1a430c7c5e74770bc85941a36e8fb6bcbbd310d2ec6ac32d1c96e8b195b5b5e6",
+  "prompt": "Create a premium, hand-painted inventory illustration atlas for the Golden Knight, a heroic golden retriever in a dark teal and antique-gold storybook adventure. Transparent background everywhere, no backplates. Landscape canvas 3:2, exactly three columns and two rows of isolated equally sized square slots in a precise regular grid, with noticeable empty transparent gutters on all sides. A single complete standalone centered object group in each slot; no grid lines and no ink extending between slots. TOP LEFT: an oxblood-red leather field canteen, stitched edges, a small metal heart-shaped charm. TOP CENTER: a short training sword pointing upward diagonally laid across a round beaten bronze buckler. TOP RIGHT: one midnight blue scouting boot tipped forward with two ivory wing feathers at the ankle. BOTTOM LEFT: overlapping two interlocked looped green leather dog collars with two clasp rivets and one warm gold dog tag, symbol of loyalty. BOTTOM CENTER: vivid emerald four-leaf clover wrapped in a small brass horseshoe, strong simple lucky silhouette. BOTTOM RIGHT: a waist-up friendly golden retriever knight trainer, clearly canine, plate gauntlets and teal mantle, gesturing toward a little wooden sword training pell, golden face lit from upper left. All six tiny illustrations should be readily recognizable at 32 pixels each. European classical animal storybook with tactile matte gouache, confident etched umber silhouettes, cream glints and very selective gold. Brilliant silhouette and distinct colors for each, emotionally warm. No text, no lettering, no numbers, no emojis, no interface, no borders, no drop shadow planes, no scenery. Keep each unique drawing wholly inside its regular slot. Composition suitable for a shipped 2D action RPG, not concept sketches."
+}

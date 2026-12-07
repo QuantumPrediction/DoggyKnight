@@ -1,14 +1,16 @@
 class_name BossBar
 extends Control
-## 頭目血條(C 線,CP4)。聽 boss_hp_changed 出現;第二階段(boss_phase_changed(2))變紅並閃一下。
+## 頭目血條(C 線,CP4)。聽 boss_hp_changed 出現;第二階段(boss_phase_changed(2))更換赤羽盾徽，傷害餘光限於盾面。
 ## 名字:v2.3 起用 boss_appeared(enemy_id) 的 tr("ENEMY_" + id 大寫)(HUD 呼叫 set_boss);
 ## 沒收到時預設 tr("ENEMY_BLACK_KNIGHT")。不攔觸控。
 
+const Art = preload("res://ui/illustrated/fieldcraft_art.gd")
 const BAR_HEIGHT: float = 7.0
 
 var name_label: Label
 var bar: PixelBar
 var icon: TextureRect
+var spell_sign: MorganaSpellSign
 var phase: int = 1
 var boss_id: StringName = &"black_knight"
 
@@ -19,12 +21,19 @@ var _flash: float = 0.0
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	icon = UiKit.texture_rect(preload("res://assets/ui/icon_boss.png"))
+	icon = UiKit.texture_rect(null)
+	icon.texture = Art.mark(Art.HELM)
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	icon.size = Vector2(15, 15)
 	icon.name = "Icon"
 	add_child(icon)
 	name_label = UiKit.label(tr("ENEMY_BLACK_KNIGHT"), &"LabelLight", HORIZONTAL_ALIGNMENT_LEFT)
 	name_label.name = "Name"
 	add_child(name_label)
+	spell_sign = MorganaSpellSign.new()
+	spell_sign.name = "SpellSign"
+	add_child(spell_sign)
+	spell_sign.visibility_changed.connect(_layout_heading)
 	bar = PixelBar.new()
 	bar.name = "Bar"
 	bar.fill_color = PaletteColors.VIOLET
@@ -41,6 +50,9 @@ func _ready() -> void:
 ## 再沒有才用黑騎士。
 func set_boss(enemy_id: StringName) -> void:
 	var code := String(enemy_id).to_upper()
+	if boss_id != enemy_id:
+		spell_sign.set_intent(&"")
+		set_phase(1)
 	boss_id = enemy_id
 	var text := tr("ENEMY_" + code)
 	if text == "ENEMY_" + code:
@@ -48,34 +60,32 @@ func set_boss(enemy_id: StringName) -> void:
 	if text == "SPEAKER_" + code:
 		text = tr("ENEMY_BLACK_KNIGHT")
 	name_label.text = text
-	name_label.size = name_label.get_minimum_size()
+	_layout_heading()
 
 
 func set_hp(current: int, maximum: int) -> void:
-	var first := not _shown
+	var previous := bar.value
 	bar.set_values(current, maximum)
-	if first:
+	if current <= 0:
+		if _shown:
+			_disappear(0.6)
+	elif not _shown:
 		bar.snap_to_value()
 		_appear()
-	elif current <= 0:
-		_disappear(0.6)
-	else:
-		_flash = 0.12
-
+	elif current < previous:
+		_flash = 0.16
 
 func set_phase(p: int) -> void:
 	if p == phase:
 		return
 	phase = p
-	if p >= 2:
-		bar.fill_color = PaletteColors.RED
-		bar.fill_light = PaletteColors.PINK
-		name_label.add_theme_color_override(&"font_color", PaletteColors.PINK)
-		_flash = 0.5
-		var t := create_tween().set_ignore_time_scale(true)
-		for dx: float in [-2.0, 2.0, -1.0, 1.0, 0.0]:
-			t.tween_property(self, "position:x", position.x + dx, 0.04)
-
+	var enraged := phase >= 2
+	icon.texture = Art.mark(Art.FURY if enraged else Art.HELM)
+	bar.fill_color = PaletteColors.RED if enraged else PaletteColors.VIOLET
+	bar.fill_light = PaletteColors.PINK if enraged else PaletteColors.LILAC
+	name_label.add_theme_color_override(&"font_color", Color("ffd1aa") if enraged else Color("f4e5c7"))
+	_flash = 0.42 if enraged else 0.0
+	icon.self_modulate = Color.WHITE
 
 func is_shown() -> bool:
 	return _shown
@@ -83,7 +93,13 @@ func is_shown() -> bool:
 
 func reset() -> void:
 	_shown = false
-	phase = 1
+	if _tween != null:
+		_tween.kill()
+	set_phase(1)
+	_flash = 0.0
+	icon.self_modulate = Color.WHITE
+	spell_sign.set_intent(&"")
+	spell_sign.suspend(false)
 	set_boss(&"black_knight")
 	bar.fill_color = PaletteColors.VIOLET
 	bar.fill_light = PaletteColors.LILAC
@@ -94,12 +110,19 @@ func reset() -> void:
 
 func layout(width: float) -> void:
 	size = Vector2(width, 18)
-	icon.position = Vector2(0, 0)
-	name_label.size = name_label.get_minimum_size()
-	name_label.position = Vector2(11, -3)
+	icon.position = Vector2(0, -5)
+	_layout_heading()
+	spell_sign.position = Vector2(width - MorganaSpellSign.SIGN_SIZE.x, -4)
 	bar.position = Vector2(0, 10)
 	bar.size = Vector2(width, BAR_HEIGHT)
 
+
+func _layout_heading() -> void:
+	if spell_sign == null or name_label == null:
+		return
+	var reserve := MorganaSpellSign.SIGN_SIZE.x + 2 if spell_sign.visible else 0.0
+	Art.fit_label(name_label, name_label.text, maxf(1, size.x - 17 - reserve), 10, 7)
+	name_label.position = Vector2(16, 3 - name_label.size.y * 0.5)
 
 func _appear() -> void:
 	_shown = true
@@ -122,7 +145,5 @@ func _disappear(delay: float) -> void:
 
 func _process(delta: float) -> void:
 	if _flash > 0.0:
-		_flash -= delta
-		bar.self_modulate = Color(1.6, 1.6, 1.6) if fmod(_flash, 0.08) > 0.04 else Color.WHITE
-		if _flash <= 0.0:
-			bar.self_modulate = Color.WHITE
+		_flash = maxf(0.0, _flash - delta)
+		icon.self_modulate = Color.WHITE.lerp(Color(1.3, 1.15, 0.85), clampf(_flash / 0.32, 0.0, 1.0))

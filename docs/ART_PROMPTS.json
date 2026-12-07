@@ -161,6 +161,1561 @@
       "key": "app_icon",
       "prompt": "Create a square original Windows game app icon for GOLDEN KNIGHT: a joyful golden retriever dog knight bust, honey fur, friendly brown eyes, blue royal cape and aged-brass small knight shoulder armor, round silver sword pommel near lower left, no helmet covering the ears. Painterly gouache storybook aesthetic, thick clear dark umber silhouette, high readability at tiny icon size, detailed but simple large shapes. Symmetrical centered three-quarter portrait with head slightly turned right, ears and fur entirely inside frame, 10% transparent padding. A dark teal circular medallion behind the dog bounded by one aged-brass ring. Everything outside the circle is genuine transparent background. No text, no letters, no labels. Not photorealistic or 3D, not pixel art.",
       "transparent": true
+    },
+    {
+      "key": "portrait_wake_base",
+      "transparent": true,
+      "prompt": "Production painted animation atlas for Golden Knight. Preserve the exact three distinct dog designs, colours and costumes seen left to right in the reference, one character per ROW, three rows. Each row has FOUR sequential poses from left to right: 1 asleep curled on side, cheek down on paws; 2 awake eyes open with head raised but elbow/body still resting fully down; 3 both forepaws planted, shoulder pushes up while rear haunch still on ground; 4 softly alert seated quadruped with benign face and tail resting. All face screen RIGHT. The same individual remains the same size and same breed throughout each row. Tiny details still legible in a 70px icon. Traditional ink stipple, watercolor/gouache ochre highlights and muted coloured shadows like the reference. 4 equal columns by 3 equal rows, one entire unobstructed character centered with clear transparent space around each of exactly 12 independent silhouettes. Even grid and same foot baseline within each row. No text, boxes, logos, floor, ground, cast shadows, glow or background. Transparent RGBA sprite atlas; orthographic consistent scale. No floating equipment; props only snug to the dog as in reference.",
+      "reference": "extra_cast / hero_classes, original sleeping poses"
+    },
+    {
+      "key": "portrait_wake_premium",
+      "transparent": true,
+      "prompt": "Production painted animation atlas for Golden Knight. Preserve the exact three distinct dog designs, colours and costumes seen left to right in the reference, one character per ROW, three rows. Each row has FOUR sequential poses from left to right: 1 asleep curled on side, cheek down on paws; 2 awake eyes open with head raised but elbow/body still resting fully down; 3 both forepaws planted, shoulder pushes up while rear haunch still on ground; 4 softly alert seated quadruped with benign face and tail resting. All face screen RIGHT. The same individual remains the same size and same breed throughout each row. Tiny details still legible in a 70px icon. Traditional ink stipple, watercolor/gouache ochre highlights and muted coloured shadows like the reference. 4 equal columns by 3 equal rows, one entire unobstructed character centered with clear transparent space around each of exactly 12 independent silhouettes. Even grid and same foot baseline within each row. No text, boxes, logos, floor, ground, cast shadows, glow or background. Transparent RGBA sprite atlas; orthographic consistent scale. No floating equipment; props only snug to the dog as in reference.",
+      "reference": "shield_warden_motion / storm_weaver_motion / dawn_knight_motion, sleeping poses"
+    },
+    {
+      "key": "portrait_diagonal_base",
+      "transparent": true,
+      "prompt": "Golden Knight production motion sprite atlas, match all THREE costumed upright golden retriever adventurers in this reference exactly, left to right maps to three rows, preserve hero silhouette and equipment, boots and paws. Each row has FOUR animation cells; read row horizontally. Columns 1 and 2: a clear three-quarter FRONT running pose moving diagonally toward the camera and screen RIGHT, left boot steps forward then the opposite boot forward, strong line of action. Columns 3 and 4: three-quarter REAR running diagonally away from camera to screen RIGHT, see back of cape, back of head, flopping ears and tip of muzzle on right only, alternating feet stride. Tilted 3/4 game camera a little above, full body ink and warm gouache, mobile RPG sprites with readable contour and soft inside modelling. No static standing or profile. Do not change equipment, costume, or character between poses of that row. 4 equal columns, 3 equal rows, 12 separated full figures with generous transparent gutter around each, boot soles on common baseline. No ground plane, drop shadow, vignette, outline frame, text, scenery, captions or labels. Truly transparent background.",
+      "reference": "motion/knight, mage and archer standing portraits"
+    },
+    {
+      "key": "portrait_diagonal_premium",
+      "transparent": true,
+      "prompt": "Golden Knight production motion sprite atlas, match all THREE costumed upright golden retriever adventurers in this reference exactly, left to right maps to three rows, preserve hero silhouette and equipment, boots and paws. Each row has FOUR animation cells; read row horizontally. Columns 1 and 2: a clear three-quarter FRONT running pose moving diagonally toward the camera and screen RIGHT, left boot steps forward then the opposite boot forward, strong line of action. Columns 3 and 4: three-quarter REAR running diagonally away from camera to screen RIGHT, see back of cape, back of head, flopping ears and tip of muzzle on right only, alternating feet stride. Tilted 3/4 game camera a little above, full body ink and warm gouache, mobile RPG sprites with readable contour and soft inside modelling. No static standing or profile. Do not change equipment, costume, or character between poses of that row. 4 equal columns, 3 equal rows, 12 separated full figures with generous transparent gutter around each, boot soles on common baseline. No ground plane, drop shadow, vignette, outline frame, text, scenery, captions or labels. Truly transparent background.",
+      "reference": "shield_warden_motion / storm_weaver_motion / dawn_knight_motion, standing poses"
+    },
+    {
+      "key": "portrait_victory",
+      "transparent": true,
+      "prompt": "Paint a single wide heraldic victory ribbon for the storybook mobile game Golden Knight on a fully transparent background. Silhouette about 3.1 times as wide as tall, fit entirely in picture with transparent margins. Hand painted rich shadowed evergreen / deep petrol blue linen, short folded swallowtail ends, understated hand-sewn double gold hem and dark warm ink, tactile gold-gouache thread. Folded ends curl down and away. Small beautifully legible crest rising at top CENTER, a gold profile of a golden retriever knight on a small warm brass medal, above the usable text area; small delicate sprigs of grain left and right as if from a knight's first harvest. Keep central 65 percent of the cloth broad and quiet in deep forest teal to receive bright localized UI text later. Painterly children's adventure book consistent with a warm illuminated medieval manuscript. Front face broad and straight, open ends with dynamic folds, handsome at a handset width of 230 px. Soft tonal modelling, thoughtful restrained warm accents. Isolated cutout, no lettering, no numbers, no symbols resembling writing, no background scene, no rectangular base plate, no cast shadow, no rectangular border box."
+    },
+    {
+      "key": "portrait_bulldog",
+      "transparent": true,
+      "prompt": "Identity-preserving animation for Golden Knight: the SAME stocky white and tan bulldog companion seen in the reference, blue surcoat with gold fleur-de-lis, articulated steel pauldrons, unmistakable broad blue-gold shield and bulldog muzzle. Paint 1 horizontal sprite strip, FOUR separate full-body movement poses, uniformly spaced, 4 equal cells on genuinely transparent background. Poses left to right: two successive feet for front-three-quarter diagonal run towards the observer and right, then two successive feet for rear-three-quarter diagonal run moving away and right with cape back and shield edge visible, little tail and metal boots. His chunky physique, warm gouache/ink illustrated medieval aesthetic and natural colours must stay recognizable in every pose. No floating, no printed words, no scenery, no shadows, no floor. Enough clean margins between cells. Side turn clear, left/right boots exchange, believable weight, all entire figures on a common baseline.",
+      "reference": "party_sheet"
+    },
+    {
+      "key": "portrait_plant",
+      "transparent": true,
+      "prompt": "Golden Knight hero game sprites. EXACTLY SIX separate gouache full-body cutouts arranged in TWO columns and THREE rows of equally sized cells on transparent alpha; read the reference's left, middle, right characters as rows one, two, three, with same faces, costumes, weapons and colour design. Left column: an upright, restrained three-quarter FRONT stance slightly to screen RIGHT showing face and chest. Right column: same hero facing away over right shoulder at a three-quarter REAR angle showing BACK. These are grounded quiet READY poses, both boots planted under the pelvis, knees soft, no leaping. Whole body, no hats added, no scenery, shadow, text, frame, scenery, UI or lettering; authentic illustrated storybook ink, gold edging and gouache medieval dogs. Show complete held equipment, calm cape, stable contact with ground. Generous even empty gutters. This is for the quiet passing beat in the run/walk cycle, after slowing to a stop.",
+      "reference": "field_originals / field_premium"
+    },
+    {
+      "key": "portrait_foes",
+      "transparent": true,
+      "prompt": "Golden Knight storybook movement turnarounds of the two harvest scarecrows in this reference. ONE atlas of eight separate transparent sprite cutouts, 4 columns by 2 rows. Top row the exact crooked-hat red-banded scarecrow with pitchfork. Bottom row the exact hooded blue-brown archer scarecrow with bow and quiver. Each row reads: (1) forward three-quarter running, face looking diagonally toward screen RIGHT/camera, one leading boot stepping; (2) same front view passing beat, opposite knee lifted, feet close under torso; (3) rear three-quarter running away and screen RIGHT, backpack/quiver or back of hat and jacket visible, far boot in air; (4) rear passing beat, weight changes, other boot. Same costume, handmade ink outlines and warm gouache field paint, intact silhouettes, no glow or scary human features, no shadows or scenery, no typography. Equal cells with empty space, full figures. Camera slightly above the actor, full length props, visually distinct stride beats, believable weight.",
+      "reference": "foes_meadow / extra_cast"
+    },
+    {
+      "key": "portrait_star",
+      "transparent": true,
+      "prompt": "Paint a two-cell transparent game effects atlas for Golden Knight, medieval storybook gouache, no logo or icon badge. Left cell: a SINGLE narrow, fast, directional comet stroke travelling horizontally LEFT TO RIGHT; glowing four-point ivory-gold star tip on far RIGHT, two fine tapered brush ribbons drawn out on LEFT, honey-gold body with a thin deep petrol/umber ink contour readable on a sunlit field. Tactile ink with three tiny flecks close to this trail. Right cell: a compact four-point impact bloom seen head-on, champagne gold and cream sharp central flash with slightly cool teal shadow edging and a few short outward flicks, no circle or badge. Two wholly separate VFX sprites next to each other, both fully visible, clearly centered within their own equal square half with empty gutters. Left comet head is important, more compact than its tapered tail. The scene must be entirely transparent except for painted effects. No purple flame, cartoon black outline, letters, text, scenery, UI, sun disc or checkerboard. These are game-world brush strokes drawn at a skill impact, readable at 18–30 pixels."
+    },
+    {
+      "key": "camp_workshop_shores",
+      "transparent": false,
+      "prompt": "Original production game scenery atlas for The Golden Knight, an intimate classic canine Arthurian gouache storybook. ONE image 1536x1024 landscape divided into THREE borderless equally wide vertical portrait paintings edge to edge. Each panel fills its exact third, no separation bars, letters, objects over seams, characters, nets, fish or UI. All share camera and layout with a horizon near the upper quarter, a broad bank of lateral water in the middle, gently curving shore at about 45% height, clear quiet playable foreground beneath. Left 512-column: Cornwall summer tidal cove, turquoise sea and shell-strewn warm sand, two far sailboats, sea thrift, sunlight. Middle: winter slate-blue alpine fishing inlet, ice shelf and silver spruce, warm distant smoke, quiet snowy bank. Right: autumn Avalon river, copper willows, drifting leaves, dark jade water and ochre gravel, misty stone bridge in distance. Painted gesso and fine ink, atmospheric perspective, hand-painted organic contours, foreground edge botanicals, large uncluttered centre, beautiful independent illustrated book plates, rich midtone separation for tiny fish. No digital gradients or typography."
+    },
+    {
+      "key": "camp_workshop_rooms",
+      "transparent": false,
+      "prompt": "Original Golden Knight production background sheet, square 1024x1024, exactly TWO separate equal vertical portrait paintings, columns 512 by 1024 each with no border and no extension between columns. Antique Arthurian canine-knights illustrated storybook, gouache, earth pigments, walnut ink contours and light aged paper grain; polished painterly mobile RPG. LEFT: Merlin's royal scriptorium as seen from a small golden retriever's eye level, quiet dark olive writing desk and wood floor at center, candle and extinguished wick in a brass holder to left edge, walnut cupboards to far sides, dawn through a stone lancet. Vertical golden parchment gameplay will overlay the centre; do not paint a scroll or any character. RIGHT: tranquil oak-beamed moonlit round-table hall for sleepy knights, indigo banners, quiet window with crescent, embers on the far right, clean middle and floor with generous negative space; do NOT paint a table or characters, these are live sprites. Both fill complete panel including top and bottom. Mood inviting and storybook-specific. No UI, no labels, no letters, no frames."
+    },
+    {
+      "key": "camp_workshop_knights",
+      "transparent": true,
+      "prompt": "One original finished native game character animation atlas for The Golden Knight, true transparent background. Square page, exactly 3 columns by 3 rows of nine self-contained bust sprites of friendly canine knights seated behind a table. Each row shows a different character; columns show the very SAME character with identical outfit & camera & scale in three hand-painted consecutive poses: left deeply asleep resting cheeks on folded forepaws, middle eyelids half open and lifting chin off forepaws, right alert and smiling with ears perked, shoulders and one paw rising. ROW ONE stout tan-and-white English bulldog, blue-enamel quilted armor, rounded pauldrons and teal scarf. ROW TWO gentle white-and-chestnut long-eared spaniel Lancelot in silver plate, burgundy tabard and small wine-red plume. ROW THREE rangy honey-brown hound Tristan in forest-green brigandine and a little green feather. Face in three quarter front view, all looking just to viewer right. Show upper body and BOTH front paws, same baseline and centered in each cell with wide transparent margins. Large readable noses/ears. Original Arthurian children's book gouache and ink, natural fur and brushed metal, ochre rim light, beautiful subtle expression. Never include table, chairs, glow, shared ground, frames or lettering. Nine isolated sprites, not a mockup."
+    },
+    {
+      "key": "camp_workshop_tools",
+      "transparent": true,
+      "prompt": "A professional transparent production atlas for the canine Arthurian storybook game The Golden Knight, 1536x1024 landscape; 4 columns by 3 rows = 12 isolated objects, each fully within its equal cell with clear transparent margins, dark walnut ink edges and rich original gouache, front or slightly three-quarter. No letters or numerals. Row 1 left to right: long horizontal medieval oak refectory table with carved scalloped apron and two short legs (viewed from front, width 3x height), a solitary ivory candle in a bronze holder with small gold flame, an elliptical spreading navy-black ink blot with sharp lobes and a couple of close specks, a deep-red wax seal with a raised golden paw mark and folded ribbon tails. Row 2: a golden retriever paw in a little leather cuff with one claw pointing down (instruction cursor), open underside of dog paw like stop signal with visible paw pads (distinct upright flat silhouette), horizontal ivory parchment scroll fully rolled shut tied with a crimson ribbon, unfurling short strip of broad warm parchment curved like a loose S with both ends visible. Row 3: small bronze handbell with a red enamel roundel and tall handle, a differently shaped silver double bell with a blue diamond-shaped badge, a squat bell of patinated green bronze with a gold triangular cap, a brass minute hourglass with amber sand. Strong silhouettes for small sizes; no icons enclosed in boxes no printed labels, no shadows outside each sprite, conventional equal spacing, genuine transparent background."
+    },
+    {
+      "key": "camp_workshop_manuscript",
+      "transparent": false,
+      "prompt": "One high-quality production texture atlas for The Golden Knight. Square 1024x1024, 2 columns by 2 rows, each cell fills a full square with NO inter-panel borders. Top left: straight-on pale buff medieval vellum with delicate natural fibers, tiny gold/olive leaf ornaments on extreme side edges and broad unmarked central 80%, vertically seamless open top and bottom for scrolling linear texture. Top right: deep dark peacock-green bookcloth with very subtle embossed leaf weave and faded gold stitched border ONLY along lower edge, mostly even for laying readable interface text on top. Bottom left: narrow horizontal arched gold-foil edge highlights on cloudy indigo leather forming a blank circular embossed timing medal with centre calm (disc centered, no glyph whatsoever). Bottom right: soft warm parchment with subtle faded pen florets in far corners, empty centre for a pause note. Flat overhead surfaces, fine natural ink and gouache texture, English Arthurian illustrated folio. No words, no letters, no interface, no text, no watermark."
+    },
+    {
+      "key": "combat_recovery_starter_heroes",
+      "transparent": true,
+      "prompt": "Create a production mobile game animation asset to fill the three missing BETWEEN poses of each hero in the supplied model sheet. Supplied reference has three different heroes stacked as rows, with exact downed and standing poses as bookends. Return a new transparent 3 rows by 3 columns game sprite sheet, NINE isolated full-body figures total, equal cell spacing, no lettering, no labels, no guides or lines, no backgrounds or cast shadows. Preserve the named rows in the same order. Within each row depict the same single golden retriever anthropomorphic knight, facing screen RIGHT three-quarter profile, from the side at ground level. Preserve the exact costume, fur identity and weapon from the reference in all three frames. Natural knees, elbows and paws, double-hinged hind legs in boots for these bipedal heroes. Column one lifts head and shoulder off ground using one gauntleted forearm, rear still on ground, low and compact; column two rises onto one knee with one boot planted and the weapon held close to the floor, body half-height; column three has both boot soles planted and straightens out of a slight crouch, weapon returns near its standing grip, almost the upright bipedal pose of the paired right-hand original. DO NOT paint a naked four-legged pet. Increase silhouette height clearly from left to right. Preserve the exact palette and materials. Hand-drawn medieval children's book natural-media gouache, honey fur with fine russet ink, clear boot/hand silhouettes and soft watercolor modeling as in reference, usable at 100px in-game. Give each individual a generous transparent gutter including all cloak and weapon extremities. Same camera, body size and facing direction across all 9 cells. Fill three equal horizontal bands, e.g. rows at 18%, 50%, 82% of sheet height, no merging between figures.\nTop row silver-and-gold plate, blue cape, short steel sword. Middle row dark teal-and-gold scholar robe, wooden amber-tipped staff. Bottom row forest green cape, quiver and simple wooden bow."
+    },
+    {
+      "key": "combat_recovery_premium_heroes",
+      "transparent": true,
+      "prompt": "Create a production mobile game animation asset to fill the three missing BETWEEN poses of each hero in the supplied model sheet. Supplied reference has three different heroes stacked as rows, with exact downed and standing poses as bookends. Return a new transparent 3 rows by 3 columns game sprite sheet, NINE isolated full-body figures total, equal cell spacing, no lettering, no labels, no guides or lines, no backgrounds or cast shadows. Preserve the named rows in the same order. Within each row depict the same single golden retriever anthropomorphic knight, facing screen RIGHT three-quarter profile, from the side at ground level. Preserve the exact costume, fur identity and weapon from the reference in all three frames. Natural knees, elbows and paws, double-hinged hind legs in boots for these bipedal heroes. Column one lifts head and shoulder off ground using one gauntleted forearm, rear still on ground, low and compact; column two rises onto one knee with one boot planted and the weapon held close to the floor, body half-height; column three has both boot soles planted and straightens out of a slight crouch, weapon returns near its standing grip, almost the upright bipedal pose of the paired right-hand original. DO NOT paint a naked four-legged pet. Increase silhouette height clearly from left to right. Preserve the exact palette and materials. Hand-drawn medieval children's book natural-media gouache, honey fur with fine russet ink, clear boot/hand silhouettes and soft watercolor modeling as in reference, usable at 100px in-game. Give each individual a generous transparent gutter including all cloak and weapon extremities. Same camera, body size and facing direction across all 9 cells. Fill three equal horizontal bands, e.g. rows at 18%, 50%, 82% of sheet height, no merging between figures.\nTop row green cloak and silver-gold plate, distinctive broad paw-emblem shield and short sword. Middle row dark purple robe and teal crystal-tipped wooden staff. Bottom row warm cream/gold armor, crimson cape and short silver sword with gilt guard."
+    },
+    {
+      "key": "p0_storefront_goldie_portrait",
+      "transparent": true,
+      "prompt": "Production master for The Golden Knight, a hand-painted Arthurian dog storybook game. The supplied cast sheet is a continuity MODEL REFERENCE only. Draw one new isolated color portrait of Goldie, the honey-gold golden retriever protagonist, facing right in three-quarter view, head held just slightly high, near eye meeting the viewer; warm dark almond eyes with one precise bright glint, recognizable long broad muzzle, soft charcoal nose, floppy feathered ears, a confident kind smile with a small warm tongue accent. Keep his face proportions adult and expressive as in the upper-left model: a retriever, never fox, corgi, cub, wolf or human. Bold simple outer shape and just a few beautiful flowing tufts, ear edge with a few larger brush cuts, a subtly wind-lifted forelock. One cobalt-blue folded travel cape, broad indigo shadow, small brass round fleur-de-lis clasp, one worn warm iron pauldron edged in brass. Original fresh composition and paint, tighter and more sculptural than the reference medallion. Strong warm directional side light, cool violet/brown lower planes; visible dry gouache brushwork, finely engraved ochre ink in selected edges, striking clean value grouping that reads at 48px. Close head-and-shoulder cameo; eyes and nose are the emphasis, neckline and shoulders taper gracefully into a compact standalone silhouette; no hands, hero body, weapon, paws, additional characters, helmet, crown or lettering. Square working plate with comfortable CLEAR margin all around the fully drawn silhouette, shoulders included. SINGLE transparent-background foreground on real alpha. No disk, no crest, no ring, no border, no floor or cast shadow, no background or opaque square. All painting is within the character, no floating sparks or surrounding light. No copy of the labeled model sheet.",
+      "date": "2026-12-05",
+      "source_sha256": "165fd098684c499c3df7f82ebdd20e491e00744a5ba6a3411666de097e18ce9d",
+      "reference_assets": [
+        "assets/illustrated/app_icon.png",
+        "assets/illustrated/class_codex/knight.webp",
+        "assets/illustrated/camp/fireside_portraits.webp",
+        "assets/illustrated/title_art.png",
+        "assets/illustrated/chapter_1.png"
+      ],
+      "outputs": [
+        "assets/app_icon/icon_1024.png",
+        "assets/app_icon/android_foreground.png"
+      ],
+      "packaging": {
+        "apple": {
+          "canvas_px": [
+            1024,
+            1024
+          ],
+          "portrait_width_px": 986,
+          "top_left_px": [
+            10,
+            60
+          ],
+          "background_prompt": "p0_storefront_ink_teal_ground",
+          "mode": "RGB"
+        },
+        "android": {
+          "source_bbox_size": [
+            1085,
+            1219
+          ],
+          "layer_origin": [
+            116,
+            89
+          ],
+          "layer_size": [
+            204,
+            230
+          ]
+        }
+      }
+    },
+    {
+      "key": "p0_storefront_ink_teal_ground",
+      "transparent": false,
+      "prompt": "Paint a completely opaque square FULL-BLEED background plate for a deluxe gouache-fantasy game's launcher icon. This is the background layer ONLY. Midnight petrol-green/ink teal in the upper right, deep green blue on left, slightly lighter brushed teal glow off centre to the upper left (around x0.32 y0.36), with a quiet cool, rolling indigo-teal underpainting near the bottom. Quiet, tactile, hand-laid opaque gouache and subtle fibrous book-board tooth, broad graceful diagonally rising facets of tone like light filtering into a forest. Restrained, broad and legible: well over 90 percent of the field should remain deep cool dark jewel teal to make a golden dog's face pop. Saturated painted color right to all FOUR square corners at the same intensity as the neighbouring edges. No vignette-to-black, no transparent edges, no mask, no castle, leaves, branches, sun, objects, characters, fur, badges, stars, radiating spokes, concentric rings, borders, writing, white margins or pattern. Flat 2D scanned painting, no embossed plastic, no wallpaper mock-up or canvas on a table. 1:1 square.",
+      "date": "2026-12-05",
+      "source_sha256": "2d2edc97edbe825c4703d27d701fd72489b05c2c875e40ec76d5fce106c77bb8",
+      "outputs": [
+        "assets/app_icon/icon_1024.png",
+        "assets/app_icon/android_background.png"
+      ],
+      "packaging": {
+        "apple": {
+          "size_px": [
+            1024,
+            1024
+          ],
+          "foreground_prompt": "p0_storefront_goldie_portrait"
+        },
+        "android": {
+          "size_px": [
+            432,
+            432
+          ],
+          "mode": "RGB"
+        }
+      }
+    },
+    {
+      "key": "p0_storefront_adaptive_single_ink",
+      "transparent": true,
+      "prompt": "Create the SINGLE-INK Android themed launcher glyph of this exact golden retriever knight from the supplied color portrait. This is an EDIT of the portrait into a bold emblem that still reads at 32 px; retain the same right-facing three-quarter head, sweeping forelock, large drooping near ear, rounded projecting muzzle, friendly mouth and one asymmetrical cape shoulder. Dog first, knight second. Use a strong compact almost-square silhouette of a HEAD with just a collar and a single simple fleur-de-lis clasp, not torso armour, much like a carefully cut woodblock stamp or a heraldic bookplate mark. High design economy: one or two boldly carved eye openings, broad ear fold, sweeping cheek/muzzle separation and a single opening for the smiling mouth. Make these negative cuts substantial and open enough to survive thumbnail reduction, avoid lots of little flakes, thin hatch marks or isolated tiny rivets. The near eye should be a friendly almond with clear brow and the nose unmistakable. ALL visible material is one uniform pure BLACK ink. The background and intentional negative shapes inside the face, muzzle and collar are REAL TRANSPARENCY (alpha); transparent support never forms an enclosing disk or square. Do not draw white paint or color, no cast shadow, gradients, grayscale shading, drop shadow, frame, badge surround, circle, letters, signature, helpers, crop marks, or a two-panel image. Center the entire detached graphic inside a square with a margin on all four sides. A quietly regal golden retriever, not a wolf or spaniel, not a human.",
+      "date": "2026-12-05",
+      "source_sha256": "212e9520b16e930da6e72db6b63c88e2565e1af7f1395dfe04cbce8b1346cc89",
+      "reference_prompt_key": "p0_storefront_goldie_portrait",
+      "outputs": [
+        "assets/app_icon/android_monochrome.png"
+      ],
+      "packaging": {
+        "android": {
+          "source_bbox_size": [
+            990,
+            1152
+          ],
+          "layer_origin": [
+            118,
+            94
+          ],
+          "layer_size": [
+            193,
+            225
+          ]
+        },
+        "ink_rgb": [
+          255,
+          255,
+          255
+        ],
+        "shape_channel": "alpha"
+      }
+    },
+    {
+      "key": "p0_storefront_sword_in_stone",
+      "transparent": false,
+      "prompt": "Create ONE bespoke panoramic illustrated feature graphic for the Arthurian golden retriever RPG The Golden Knight, as a full-bleed hand-painted storybook double-page spread, approximately 2.05:1 landscape. The supplied cast sheet is only a continuity guide to individual dog breeds, outfits and the Camelot palette; do not reproduce reference layouts, text or medallions. Tell one unmistakable story in a single glance: Goldie, an anthropomorphic GOLDEN RETRIEVER (honey fur, dropped ears, cobalt cloak with brass clasp, light steel and brass shoulder armour) braces one boot on a mossy stone and leans back, both forepaws wrapped around the SAME hilt as he pulls one gleaming Excalibur blade up from a clearly visible fissure in the stone. Show a short bright length of blade between the crossguard and the stone, aligned in one straight axis. Weight, tension, an expressive determined face looking at the hilt; blue cape lifts to the left. The golden blade and his honey face make one clear focal cluster at x35–43%, y33–60%. At the FAR LEFT close behind him, smaller and subordinate, Bedivere is a stocky tan BULLDOG with folded ears, a blue-and-ivory shield and iron armour; Merlin is an old small shaggy ivory Shih Tzu DOG, blue-violet starry wizard hat and spectacles, watching in wonder. Three dogs total, physically clean readable silhouettes; no humans. Middle distance at x52–59% a small but recognizable sunlit Camelot castle on a low ridge, painted with a few confident shapes, far less bright than the sword. Dawn sidelight on old armour, warm ochre, muted blue-green hills and desaturated morning sky, one beautifully curved shape of dark oak leaves framing ONLY the far left and bottom left. Thick rich dry gouache brushwork over warm laid paper, expressive organic ink edges, painterly narrative depth like a premium vintage book jacket. Keep the RIGHTMOST 35% genuinely quiet: airy pale silvery-sage sky gradually melting into light low-contrast meadow only, with restful values suitable for later dark localized copy. No dog, sword, tower, branches, tall flowers, frames or decorative motifs in this right third. Stage all important art in the middle vertical 65% with natural bleed above and below for a 1024 by 500 final; no letterboxing, no white margin. NO WORDS, letters, title, logo, badge, play button, watermark or UI. This is narrative key art, not an app-icon portrait, three hero portraits or a film poster.",
+      "date": "2026-12-05",
+      "source_sha256": "8632084618b4db6dc26226fa6ed43c447052309a8eab524a46b6bf19bdf136a2",
+      "reference_assets": [
+        "assets/illustrated/app_icon.png",
+        "assets/illustrated/class_codex/knight.webp",
+        "assets/illustrated/camp/fireside_portraits.webp",
+        "assets/illustrated/title_art.png",
+        "assets/illustrated/chapter_1.png"
+      ],
+      "outputs": [
+        "assets/app_icon/feature_graphic_1024x500.png"
+      ],
+      "packaging": {
+        "size_px": [
+          1024,
+          500
+        ],
+        "mode": "RGB",
+        "framing": "center crop to aspect, Lanczos",
+        "quiet_side": "right 35%",
+        "suggested_copy_rect_xywh_px": [
+          690,
+          56,
+          270,
+          202
+        ],
+        "suggested_copy_color": "#17292B"
+      }
+    },
+    {
+      "key": "art02_part2_royal_coronation",
+      "transparent": false,
+      "prompt": "Original The Golden Knight gouache and umber-ink illustration on warm paper. Use the attached project model paintings as a continuity guide, not a collage or layout to copy. Goldie is an adult honey-gold golden retriever knight with the rounded long muzzle, dark nose, feathered DROP ears, soft expressive brown eyes and swept forelock of the approved app icon. Keep him unmistakably the same individual in a new pose. Broad masses of light and a few deliberate sharp ink accents must hold at small phone size; tactile drybrush in the lit cloth. All paint reaches the edges. No words, writing, logos, lettering, numbers, user interface, mock-up or border. Paint ONE 2:1 landscape action-fashion plate for the Royal Coronation outfit, final reduced to 512 by 256. Low viewpoint at the carved steps of Camelot's great hall. Goldie is caught midway through a measured step up onto the sunlit dais, his head turning towards the light on the right, bright attentive and quietly delighted. A narrow hand-wrought LAUREL wreath of individually legible old-gold leaves around his forehead, uncovered floppy ears; a sumptuous ivory-white ceremonial mantle swept diagonally open by the step with a broad gilt hem embroidered in medieval oak leaves and a small cobalt fleur-de-lis throat clasp. A warm steel shoulder beneath the cloth and a simple sword at his hip. Show a convincing garment with weight and folds. Compose a commanding three-quarter thigh-up figure in the left-center; head around 39% across, 36% down, tall enough to read at thumbnail size. Leave a little calm air above the wreath and avoid top or bottom trimming of it. On the right, one great amber Gothic arch, cool distant stone and a few broad blue heraldic textiles staged in depth; no crowd or secondary faces. A beam of early gold hitting white brocade creates one luminous silhouette against warm, deep shadow. A lived-in coronation scene, not a standing mannequin. Arms and canine paws anatomically clear, sword resting.",
+      "date": "2026-12-06",
+      "source_file": "exec-70d557d7-8d9e-4a59-a352-1fce49c0e8a3.png",
+      "source_sha256": "744503731aa5b2eeaa1994e689eb0e6010ff97b8379dd2254661d73bbb2b560b",
+      "source_size_px": [
+        1774,
+        887
+      ],
+      "reference_assets": [
+        "assets/app_icon/icon_1024.png",
+        "assets/app_icon/feature_graphic_1024x500.png",
+        "assets/illustrated/class_codex/knight.webp"
+      ],
+      "outputs": [
+        "assets/illustrated/skins/royal_coronation.webp"
+      ],
+      "packaging": {
+        "size_px": [
+          512,
+          256
+        ],
+        "mode": "RGB",
+        "webp_quality": 90,
+        "webp_method": 6,
+        "godot_import": {
+          "compress/mode": 1,
+          "compress/lossy_quality": 0.9
+        },
+        "framing": "全幅等比縮放，Lanczos。",
+        "portrait_manifest": "assets/illustrated/skins/skins_art.json"
+      }
+    },
+    {
+      "key": "art02_part2_sakura_samurai",
+      "transparent": false,
+      "prompt": "Original The Golden Knight gouache and umber-ink illustration on warm paper. Use the attached project model paintings as a continuity guide, not a collage or layout to copy. Goldie is an adult honey-gold golden retriever knight with the rounded long muzzle, dark nose, feathered DROP ears, soft expressive brown eyes and swept forelock of the approved app icon. Keep him unmistakably the same individual in a new pose. Broad masses of light and a few deliberate sharp ink accents must hold at small phone size; tactile drybrush in the lit cloth. All paint reaches the edges. No words, writing, logos, lettering, numbers, user interface, mock-up or border. Paint ONE wide 2:1 narrative fashion illustration of the Sakura Ronin costume, final 512 by 256. Goldie is walking across a dark red wooden footbridge in a spring garden at warm dusk; he pauses as a single cherry petal lands on his open, raised canine paw. His eyes follow it with a small smile. The far paw rests naturally near a SHEATHED curved sword tucked into an indigo woven obi, warm and peaceful. Distinctly Japanese open vermilion-and-crimson haori with ivory lining and a few bold hand-embroidered five-petal sakura at its hem, over an ivory crossed kosode; indigo ties, worn gold tsuba, one garment edge lifted by the breeze. No bulky Western plate and no helmet, no human hands or samurai beard. Three-quarter half-to-thigh figure, golden face centered near 40% width, 36% height: expressive muzzle and both ear shapes visible; outfit legible in a 76x38 miniature. Frame scenery with deep plum-red trees at far left, one quiet bridge rail leading to misty water and sunset on the right, just a handful of coral-pink windblown petals. Keep the environment Japan-inspired with natural timber and seasonal cherry branches, no pagoda collage or decorative icons. Ink and opaque gouache brushwork, muted warm paper with a cooler shadow in cloth to separate it from red bridge.",
+      "date": "2026-12-06",
+      "source_file": "exec-2d0df7b7-1eda-4ba4-b75f-8b485b87741e.png",
+      "source_sha256": "37156dec952435e913ba3884092d2a7938b5fa0a838758002b727b53ef7c3969",
+      "source_size_px": [
+        1774,
+        887
+      ],
+      "reference_assets": [
+        "assets/app_icon/icon_1024.png",
+        "assets/app_icon/feature_graphic_1024x500.png",
+        "assets/illustrated/class_codex/knight.webp"
+      ],
+      "outputs": [
+        "assets/illustrated/skins/sakura_samurai.webp"
+      ],
+      "packaging": {
+        "size_px": [
+          512,
+          256
+        ],
+        "mode": "RGB",
+        "webp_quality": 90,
+        "webp_method": 6,
+        "godot_import": {
+          "compress/mode": 1,
+          "compress/lossy_quality": 0.9
+        },
+        "framing": "全幅等比縮放，Lanczos。",
+        "portrait_manifest": "assets/illustrated/skins/skins_art.json"
+      }
+    },
+    {
+      "key": "art02_part2_starlight_astral",
+      "transparent": false,
+      "prompt": "Original The Golden Knight gouache and umber-ink illustration on warm paper. Use the attached project model paintings as a continuity guide, not a collage or layout to copy. Goldie is an adult honey-gold golden retriever knight with the rounded long muzzle, dark nose, feathered DROP ears, soft expressive brown eyes and swept forelock of the approved app icon. Keep him unmistakably the same individual in a new pose. Broad masses of light and a few deliberate sharp ink accents must hold at small phone size; tactile drybrush in the lit cloth. All paint reaches the edges. No words, writing, logos, lettering, numbers, user interface, mock-up or border. Paint ONE 2:1 landscape scene for the prestige Starlight Astral outfit, final 512 by 256. On a weathered stone observatory terrace above misty Avalon, Goldie steps into a gust at blue hour and looks upwards towards a single bright star off to the right. His midnight-indigo travel mantle opens like a star chart, sewn with a few purposeful GOLD constellation lines and discrete luminous stars; pale steel shoulder, warm brass fittings and deep ultramarine lining. Above the brow a delicate floating-looking but coherent circlet of linked brass points of starlight, three clear points catching ivory light, distinct from a leaf wreath. No wizard hat, human face, human hand or extra limbs. Three-quarter waist/thigh figure facing right, fully visible crown and golden head around 40% across, 36% down; broad cloak sweeps to lower right. Big hierarchy: warm face and narrow starlit crown first, mantle embroidery second, quiet silhouette of the valley and one observatory ring far right last. Keep sky inky, leave deep shadow and breathing space. Three or four sharply picked stars; restrained blue-green rim lighting, mustard-gold gouache and dry-brushed cobalt; never sci-fi neon or a glitter wallpaper. This is one continuous scene at heroic phone-banner scale.",
+      "date": "2026-12-06",
+      "source_file": "exec-7de6625d-f38b-4fb1-b24b-5953b5ab6949.png",
+      "source_sha256": "bca13152fd00310ebec851065c87752e348c574f56f7eba60f0e42da3dc95d2e",
+      "source_size_px": [
+        1774,
+        887
+      ],
+      "reference_assets": [
+        "assets/app_icon/icon_1024.png",
+        "assets/app_icon/feature_graphic_1024x500.png",
+        "assets/illustrated/class_codex/knight.webp"
+      ],
+      "outputs": [
+        "assets/illustrated/skins/starlight_astral.webp"
+      ],
+      "packaging": {
+        "size_px": [
+          512,
+          256
+        ],
+        "mode": "RGB",
+        "webp_quality": 90,
+        "webp_method": 6,
+        "godot_import": {
+          "compress/mode": 1,
+          "compress/lossy_quality": 0.9
+        },
+        "framing": "全幅等比縮放，Lanczos。",
+        "portrait_manifest": "assets/illustrated/skins/skins_art.json"
+      }
+    },
+    {
+      "key": "art02_part2_knights_pass_banner",
+      "transparent": false,
+      "prompt": "Create one original 8:3 panoramic painted banner for Season 1 Camelot Dawn of the Golden Knight, to finish as a 512x192 strip. Attached reference 1 gives this game's shop courts, gouache, patinated brass, reserve of color; reference 2 gives its Camelot/cobalt heraldry only. Do not reproduce either layout or character. A low old oak round table in a castle loggia at dawn. One squat, inviting blue-and-walnut treasure coffer slightly ajar with a warm amber light inside; its outward-facing latch is a large sculpted golden ROYAL CROWN CREST with three broad crown points and a small sapphire. Place crest and upper mouth of chest at the horizontal center and along mid-height where they remain visible when clipped to an even shallower mobile strip. One or two fluttering cobalt-and-ivory swallowtail Camelot pennants flank it at left and right, in clean shapes against a warm horizon; tiny distant battlements. Broad tactile velvet, worn brass hinges, hand-painted blue shadow and a controlled edge of rising sunlight, elegant storybook gouache with warm engraved brown contours. Chest, crown and moving cloth should read at tiny size. No coins sprayed everywhere, no characters, no gems floating, no UI panel, no overlay text, prices, title, letters, glyphs, captions, borders or watermarks. Paint full bleed, extra breathing room above and below the crown.",
+      "date": "2026-12-06",
+      "source_file": "exec-25d2febb-f97f-42e6-a903-245711ed4409.png",
+      "source_sha256": "ddd7ba98221f14f9f2172f8da6201321972af00abf3017c54952a6598a10251c",
+      "source_size_px": [
+        2048,
+        768
+      ],
+      "reference_assets": [
+        "assets/illustrated/shop/growth_fund_banner.webp",
+        "assets/illustrated/shop/pack_starter_bundle.webp",
+        "assets/illustrated/shop/royal_outfitter.webp",
+        "assets/app_icon/icon_1024.png",
+        "assets/app_icon/feature_graphic_1024x500.png",
+        "assets/illustrated/class_codex/knight.webp"
+      ],
+      "outputs": [
+        "assets/illustrated/shop/knights_pass_banner.webp"
+      ],
+      "packaging": {
+        "size_px": [
+          512,
+          192
+        ],
+        "mode": "RGB",
+        "webp_quality": 90,
+        "webp_method": 6,
+        "godot_import": {
+          "compress/mode": 1,
+          "compress/lossy_quality": 0.9
+        },
+        "framing": "全幅等比縮放，Lanczos。王冠鎖扣、金飾箱及黎明旌旗供旅程手冊通行證頁展示。"
+      }
+    },
+    {
+      "key": "art02_part2_round_table_ult_cutin",
+      "transparent": false,
+      "prompt": "Revise the composition of the attached ORIGINAL Golden Knight painting for the real phone HUD. Reference 1 is the style/identity edit target: keep all FOUR strong distinct dog faces, costumes, enchanted charge, honey/blue/antique-gold gouache, etched fur, armor, shield, spear, harp and one Excalibur sword. Reference 2 is ONLY an engineering placement guide, exact final 720:320 aspect, dots are the SAME four faces in the desired locations. Do NOT paint the guides, gray stripe, floating cutouts or shapes. Paint a new, seamless single wide 9:4 scene edge-to-edge. The existing heads sit at different heights and too far right to survive a shallow HUD crop. Move the four muzzles to ONE nearly level action rhythm as precisely guided: Bulldog Bedivere x10%, Goldie retriever with blue cape x21%, blue-helmet SHIBA Lancelot x31%, CORGI harp bard Tristan x41%. Dog eyes on y36–39% of the canvas and chins on y46–49%, heads approximately y24–48%. Make the physical arrangement believable in depth: bulldog is lunging up behind his shield, Goldie leans low into forward charge, Shiba crouches while leveling spear, small corgi bounds off a stone clutching his small harp. The canine noses/eyes and jawlines must all fit inside the overlay's shallow horizontal crop, not a diagonal staircase of heads; individual profiles with air between and direction toward the right. Broader duel of warm and cool: forehead rim light and expressive eyes, deep blue silhouettes, one arc of brass-gold energy fused at one point around x63%, a FEW big brush strokes, quiet deep desaturated teal at right for words supplied by the game. Left group in action, not lineup of disembodied portraits. Paint sky, cloak, architecture and stride above and below the faces for full illustration. Exactly four dogs, with the four equipment signatures visible below the eye strip in the full painting. Keep the existing book-jacket quality. No extra animals or faces, frames, type, words or literally-rendered layout guide. Do not bake a HUD into the artwork.",
+      "date": "2026-12-06",
+      "source_file": "exec-129e0532-5a65-484b-96d0-18d342ab6093.png",
+      "source_sha256": "80ad97956b9e26bbfe9347c84e3eb86a0aae58fad1b27f1ba467aeda5b1d791d",
+      "source_size_px": [
+        1881,
+        836
+      ],
+      "reference_assets": [
+        "assets/illustrated/party_sheet.png",
+        "assets/illustrated/camp/fireside_portraits.webp",
+        "assets/app_icon/icon_1024.png",
+        "assets/app_icon/feature_graphic_1024x500.png",
+        "assets/illustrated/class_codex/knight.webp"
+      ],
+      "outputs": [
+        "assets/illustrated/vfx/round_table_ult_cutin.webp"
+      ],
+      "reference_generation": {
+        "prompt": "Create one bespoke 9:4 panoramic storybook action cut-in for The Golden Knight's united Round Table technique; deliverable 720x320. Attached reference 1 is the ACTUAL party model sheet: first sprite row Bedivere the bulldog with blue-gold shield, second Lancelot the Shiba spear knight with blue-plumed helmet, third Tristan the Corgi bard with wooden harp; fourth row Saint Bernard is NOT in this lineup. The portrait at right is Goldie, also seen in reference 2. One continuous advancing charge of precisely FOUR distinct anthropomorphic dogs, no other faces or ghosts. Tight, overlapping ranks in three-quarter action toward the right, individual ears, muzzles and gazes separated so the group can still be counted. Bedivere, stocky fawn-and-white bulldog in aged steel, leads with round cobalt shield on far left (face x11%); golden retriever protagonist slightly taller and just forward at x24%, honey feathered DROP ears, cobalt cape, brass clasp, Excalibur swept DIAGONALLY forward; Lancelot, russet Shiba with triangular muzzle and blue-plumed conical helmet, at x35%, thrusts his long spear through the direction of action; Tristan, small cream-and-tan BIG-EARED Corgi bard with teal feather cap and his little wooden harp held to chest, face at x47%. Let all FOUR eye-lines sit in a thin central horizontal band between y29% and y43%, keep ears within the upper half. Show armor waists below and let the larger tableau continue to the edges. The four motions converge into a single luminous old-gold starburst BEYOND the pack at x62%, with a few broad tapering magical speed strokes and clear cool sage/inky teal and ochre negative space on the far RIGHT for runtime captions. No fifth animal, opponent, panels, separated head portraits, cartoon explosions, white silhouette flash, modern effects, floating writing or UI. Rich illustrated Arthurian book-jacket gouache, expressive fur in amber ink, heroic action but gentle faces, big clean silhouettes at tiny scale. Keep primary faces in the left half; a game HUD will crop vertically and place a title over the right.",
+        "source_file": "exec-ee9c5e63-4df1-4a57-a059-5dd706c8e7ff.png",
+        "source_sha256": "79882bf07ef0cb6e177e34453e71c0b705d7d3c1d0a76d4de260b76c2a2f8625",
+        "source_size_px": [
+          1682,
+          935
+        ],
+        "reference_assets": [
+          "assets/illustrated/party_sheet.png",
+          "assets/illustrated/camp/fireside_portraits.webp",
+          "assets/app_icon/icon_1024.png",
+          "assets/app_icon/feature_graphic_1024x500.png",
+          "assets/illustrated/class_codex/knight.webp"
+        ],
+        "layout_guide_sha256": "6a4acca86b7fe8202458344dc471facde412ba6570dc110eecca5e7a6f97999d",
+        "layout_guide": "以首稿四犬肖像排列構圖，對齊四犬眼線，供第二次 image_gen 繪製。"
+      },
+      "packaging": {
+        "size_px": [
+          720,
+          320
+        ],
+        "mode": "RGB",
+        "webp_quality": 90,
+        "webp_method": 6,
+        "godot_import": {
+          "compress/mode": 1,
+          "compress/lossy_quality": 0.9
+        },
+        "framing": "全幅等比縮放，Lanczos。四犬眼線集中於畫面上半部，配合 HUD 以偏上取樣區顯示的橫條。",
+        "cast": [
+          "Golden Knight",
+          "Bedivere",
+          "Lancelot",
+          "Tristan"
+        ]
+      }
+    },
+    {
+      "key": "art02_part2_promo_frame_portrait",
+      "transparent": true,
+      "prompt": "Create a single 9:16 portrait PRODUCTION OVERLAY, a hand-painted illuminated-book surround for The Golden Knight's store screenshots. Input 1 is solely a precise geometry guide for this asymmetric page (large header and very short foot); its rectangular hole is real transparency. Input 2 is the art direction reference only: old brass, dark emerald gouache, touches of warm parchment grain and careful medieval ink line. Preserve a rigidly straight flat front view and full 9:16 visual canvas, outer rails right to every edge and every corner of the canvas. Outer artwork is a deep forest-emerald leather binding with softly rubbed high points, two slender hand-tooled antique-gold fillets inset into the rails, small climbing oak sprigs only in the SIDE margins. Restrained bookbinder's corner fittings, a tiny gold quatrefoil or curled leaves near the outside corners, subtle craft, no fat rococo ornament. HEADER occupies top 21.25% of total height, understated, dark emerald, very broad quiet unmarked middle reserved for localized title at runtime; no central seal, banner pill or drawn lettering. Straight side rails about 14.17% of width each. Keep the huge INNER RECTANGULAR GAMEPLAY WINDOW EMPTY AND COMPLETELY TRANSPARENT from x14.167% through x85.833% and y21.25% through y92.917% of the whole image. The very bottom foot of the book is only 7.08% of height. Keep footer center dark and quiet for an overlaid line; brass ornament at far sides only. A fine gilt line may run around the straight OUTSIDE of the transparent aperture, no arch, no cast shadow, foliage or objects crossing the opening. Preserve the distinctive offset opening, not centred vertically. No words, text, letters, glyphs, animals, logos, screenshot, scene, imagery behind the hole, chessboard, simulated checkerboard, camera perspective, white margin or background. Genuine alpha-channel transparency through the aperture; four outer corners full bleed with the paint.",
+      "date": "2026-12-06",
+      "source_file": "exec-8d86ff80-d48a-4a58-ba0f-59fdee1966ea.png",
+      "source_sha256": "f4f40ecb475de0583ac3c93c1e54dd9028c2b51455533b03be52cbef3f7775ea",
+      "source_size_px": [
+        941,
+        1672
+      ],
+      "reference_assets": [
+        "assets/illustrated/shop/growth_fund_banner.webp",
+        "assets/illustrated/shop/pack_starter_bundle.webp",
+        "assets/illustrated/shop/royal_outfitter.webp"
+      ],
+      "outputs": [
+        "assets/illustrated/store/promo_frame_portrait.webp"
+      ],
+      "registration_guide_sha256": "bd97133ba0636f87e8890fa46128a681eeea45246643da5cb7252ca82ddd0b36",
+      "packaging": {
+        "size_px": [
+          1080,
+          1920
+        ],
+        "mode": "RGBA",
+        "webp_quality": 90,
+        "webp_method": 6,
+        "godot_import": {
+          "compress/mode": 1,
+          "compress/lossy_quality": 0.9
+        },
+        "alpha_quality": 100,
+        "framing": "九宮格對齊繪本框內緣；頂部依三語標題位置羽化。",
+        "source_edges_x": [
+          0,
+          144,
+          796,
+          941
+        ],
+        "source_edges_y": [
+          0,
+          386,
+          1547,
+          1672
+        ],
+        "target_edges_x": [
+          0,
+          153,
+          927,
+          1080
+        ],
+        "target_edges_y": [
+          0,
+          408,
+          1784,
+          1920
+        ],
+        "transparent_window_xywh": [
+          153,
+          408,
+          774,
+          1376
+        ],
+        "transparent_header_xywh": [
+          48,
+          55,
+          984,
+          284
+        ],
+        "header_feather_xy": [
+          34,
+          42
+        ]
+      }
+    },
+    {
+      "key": "art03_c1_trials",
+      "transparent": false,
+      "prompt": "Artist's continuity: one standalone square panel in the existing Golden Knight Arthurian illustrated story. Image 1 is the exact original panel to correct, including visual scale. Other images are only canine costume, environment and painterly continuity references, never reproduce a reference sheet. Hand-painted traditional British children's-book gouache and warm transparent watercolor on fine paper, confident fine brown ink, broken dry-brush edge highlights, soft daylight. Match the original book's craftsmanship, values and faces. Single square, edge-to-edge art with natural backdrop, no frame, gutters, letters, words, sigils resembling text, caption or contact sheet. The realm has only animal characters: animal-sized bodies, canine forepaws with closely gathered toes, no human faces, fingers or silhouettes anywhere. An entirely new cast for the sword-in-the-stone test on this same sunny hill. Exactly three UNNAMED adult dog knights, each unmistakably a different breed: wiry grey greyhound with a long muzzle at center straining with both padded forepaws on the SINGLE vertical sword hilt, a charcoal standard poodle to the left rubbing sore paws after failing, a grey-and-white husky at right with one impatient paw at his hip waiting his turn. Each has its own patinated iron armor and small personal heraldry. The sword remains embedded deep in the mossy boulder, unmoved. One is pulling now; the other two are clear of the hilt. Stage rock, faces and comic pride as one lively triangular composition; hill, wildflowers, distant Camelot. No golden retriever, corgi, St Bernard, Merlin, bulldog or named companion.",
+      "date": "2026-12-06",
+      "source_file": "exec-09dfc8f7-2323-4987-a2f9-cd74fbc75427.png",
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "source_byte_size": 3619994,
+      "source_sha256": "eb9fff91874210f63aec0c279493112c680d952521fb5e7df0b385e76dba80c9",
+      "reference_assets": [
+        "assets/illustrated/story_1.png"
+      ],
+      "reference_guides": [
+        {
+          "guide": "c1_trials.png",
+          "sha256": "c9ab70b70ffc883b4dcdca6b5e07530c4ed47169942471e6f48af8765393c4f8"
+        },
+        {
+          "guide": "sheet1.jpg",
+          "sha256": "8a483d4ae3f2db5b2d12282b20ebaf7383518866017ba01f2861034e11674aa9"
+        }
+      ],
+      "outputs": [
+        "assets/illustrated/story_1.png"
+      ],
+      "packaging": {
+        "sheet_slot_col_row": [
+          2,
+          0
+        ],
+        "pixel_rect_xyxy": [
+          888,
+          1,
+          1329,
+          442
+        ],
+        "baseline_commit": "e6f3e1b29e4bf3378b04287493523e536f2d5598",
+        "baseline_sheet_sha256": "29b5a8513e8279a13181b389a8294548f2477093049ddf05047a7c38cedf8fd1",
+        "base_rgb_region_sha256": "31247737163912a14046a8fb5fd77ab7a4aa67589d57a9e472fbd17b3c0912c4",
+        "final_rgb_region_sha256": "390fce5a6777e116e4aeecad3e2c700f6a8ef24043a65f74c8e60a03c95908d0",
+        "mobile_texture_finish": "Lanczos 至格內尺寸；僅在新格平滑顏料與紙紋中孤立的細顆粒（中值 3×3、Gaussian 0.78 px、高對比輪廓保護、13% 原畫混合），再由 Godot 以 Lossy WebP Q90 匯入。"
+      }
+    },
+    {
+      "key": "art03_c1_pup",
+      "transparent": false,
+      "prompt": "Artist's continuity: one standalone square panel in the existing Golden Knight Arthurian illustrated story. Image 1 is the exact original panel to correct, including visual scale. Other images are only canine costume, environment and painterly continuity references, never reproduce a reference sheet. Hand-painted traditional British children's-book gouache and warm transparent watercolor on fine paper, confident fine brown ink, broken dry-brush edge highlights, soft daylight. Match the original book's craftsmanship, values and faces. Single square, edge-to-edge art with natural backdrop, no frame, gutters, letters, words, sigils resembling text, caption or contact sheet. The realm has only animal characters: animal-sized bodies, canine forepaws with closely gathered toes, no human faces, fingers or silhouettes anywhere. Replace the armored main character with young Goldie BEFORE the sword chooses him. An expressive golden retriever PUP, long floppy ears, warm honey fur, short springy puppy legs, a natural all-fours puppy silhouette taking a playful airborne bound. His ONLY clothing is a small triangular faded blue neckerchief with ONE tiny ochre star; bare chest, bare back, bare legs, no packs, hat, armor, medal or trailing cape. Image 2 guides puppy muzzle and star bandana only. His eyes follow a conspicuous crooked wooden fetch stick flying toward a SEPARATE silver sword standing vertically embedded in a mossy rock at the right. Legible gap between stick, sword and his paws. Same tree-shadowed sunny hill and rolling Camelot meadow as the original. A single puppy, no other characters.",
+      "date": "2026-12-06",
+      "source_file": "exec-f7749b46-829f-45f8-a561-643e670f0d9d.png",
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "source_byte_size": 3427022,
+      "source_sha256": "a493a50c48861fbda71b06044cb4978ab6c61fbe566d619c48b008331606ceb9",
+      "reference_assets": [
+        "assets/illustrated/story_1.png",
+        "assets/illustrated/extra_cast.png"
+      ],
+      "reference_guides": [
+        {
+          "guide": "c1_pup.png",
+          "sha256": "1e58d7f1fbfd74654fe0f20c7014e9803dd7b027533d72c4d0fe7e9a237db1a6"
+        },
+        {
+          "guide": "puppy.jpg",
+          "sha256": "bb3a302a16d530ea999cc83091de15211cc60d41ce5f7379bbf7195b53a63e1c"
+        },
+        {
+          "guide": "sheet1.jpg",
+          "sha256": "8a483d4ae3f2db5b2d12282b20ebaf7383518866017ba01f2861034e11674aa9"
+        }
+      ],
+      "outputs": [
+        "assets/illustrated/story_1.png"
+      ],
+      "packaging": {
+        "sheet_slot_col_row": [
+          3,
+          0
+        ],
+        "pixel_rect_xyxy": [
+          1332,
+          1,
+          1773,
+          442
+        ],
+        "baseline_commit": "e6f3e1b29e4bf3378b04287493523e536f2d5598",
+        "baseline_sheet_sha256": "29b5a8513e8279a13181b389a8294548f2477093049ddf05047a7c38cedf8fd1",
+        "base_rgb_region_sha256": "c514af34f28375b18cd48380c02346c0843bf605a0d9f0d222a5430d151aca65",
+        "final_rgb_region_sha256": "283127e089b98e7ca882c81def21e4472e3dde0af4d54dbd690e185d0bb4540e",
+        "mobile_texture_finish": "Lanczos 至格內尺寸；僅在新格平滑顏料與紙紋中孤立的細顆粒（中值 3×3、Gaussian 0.78 px、高對比輪廓保護、13% 原畫混合），再由 Godot 以 Lossy WebP Q90 匯入。"
+      }
+    },
+    {
+      "key": "art03_c2_asleep",
+      "transparent": false,
+      "prompt": "Artist's continuity: one standalone square panel in the existing Golden Knight Arthurian illustrated story. Image 1 is the exact original panel to correct, including visual scale. Other images are only canine costume, environment and painterly continuity references, never reproduce a reference sheet. Hand-painted traditional British children's-book gouache and warm transparent watercolor on fine paper, confident fine brown ink, broken dry-brush edge highlights, soft daylight. Match the original book's craftsmanship, values and faces. Single square, edge-to-edge art with natural backdrop, no frame, gutters, letters, words, sigils resembling text, caption or contact sheet. The realm has only animal characters: animal-sized bodies, canine forepaws with closely gathered toes, no human faces, fingers or silhouettes anywhere. Repaint the royal round-table hall under the hundred-year nap. ONLY four anonymous adult guard dogs: grey sighthound, spotted Dalmatian, black-and-tan hound dog, brown rough-haired terrier. Plain simple guard coats and dull helmets or mail, all visibly ASLEEP, muzzles resting sideways on folded furry forepaws or the oak tabletop. Empty space in the front center reveals its circular oak and gold-inlaid design. Sleeping violet thorn vines curl gently between chair backs; vaulted blue and gold stained glass, pale morning stillness. No wizard hat, crowns, royal blue star mantle, lyre, spirit, fox, Shiba, Corgi, Saint Bernard, white Samoyed, golden retriever or named heroes; only ordinary guard dogs.",
+      "date": "2026-12-06",
+      "source_file": "exec-ecc92449-de6c-482e-8305-42c7a01f4b1a.png",
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "source_byte_size": 3374923,
+      "source_sha256": "1c169c86a42814a12475566c6b089df5a7db9678e85ce2635d4e74c2b1fb41ea",
+      "reference_assets": [
+        "assets/illustrated/story_2.png"
+      ],
+      "reference_guides": [
+        {
+          "guide": "c2_asleep.png",
+          "sha256": "45375c2f76a2005bc9003d1b6c48a69431ff99a0435bba2af6df0b217a9d0aeb"
+        },
+        {
+          "guide": "sheet2.jpg",
+          "sha256": "479fe9385df63a54b3595653e08bf09d8f4baea590050aacf7ca14be9cf17525"
+        }
+      ],
+      "outputs": [
+        "assets/illustrated/story_2.png"
+      ],
+      "packaging": {
+        "sheet_slot_col_row": [
+          1,
+          0
+        ],
+        "pixel_rect_xyxy": [
+          445,
+          1,
+          886,
+          442
+        ],
+        "baseline_commit": "e6f3e1b29e4bf3378b04287493523e536f2d5598",
+        "baseline_sheet_sha256": "bdfe46ad7738c550f08e81b5dcb12dd20b5eaf5bf5af054ed3638b216bd8501c",
+        "base_rgb_region_sha256": "1a6068f259ca1bde0817ef2c1dbbdd8303b59a17829db3f80e3f41b2da527605",
+        "final_rgb_region_sha256": "d2c2595e6e5a73ccad738f5a2b3d2ef71a86784e5868939c5d33dba69f35531f",
+        "mobile_texture_finish": "Lanczos 至格內尺寸；僅在新格平滑顏料與紙紋中孤立的細顆粒（中值 3×3、Gaussian 0.78 px、高對比輪廓保護、13% 原畫混合），再由 Godot 以 Lossy WebP Q90 匯入。"
+      }
+    },
+    {
+      "key": "art03_c2_garden",
+      "transparent": false,
+      "prompt": "Artist's continuity: one standalone square panel in the existing Golden Knight Arthurian illustrated story. Image 1 is the exact original panel to correct, including visual scale. Other images are only canine costume, environment and painterly continuity references, never reproduce a reference sheet. Hand-painted traditional British children's-book gouache and warm transparent watercolor on fine paper, confident fine brown ink, broken dry-brush edge highlights, soft daylight. Match the original book's craftsmanship, values and faces. Single square, edge-to-edge art with natural backdrop, no frame, gutters, letters, words, sigils resembling text, caption or contact sheet. The realm has only animal characters: animal-sized bodies, canine forepaws with closely gathered toes, no human faces, fingers or silhouettes anywhere. The enchanted garden wakes. At center Goldie the floppy-eared Golden Retriever knight (blue mantle, small brass clasp, NO crown) greets the WOKEN GREEN KNIGHT, a stocky dog in leaf-and-bark armor and an oak antler helmet; two blunt furry forepaws meet. The last broken violet bramble falls from the helmet while a pink rose arbor blooms. Behind, exactly three identifiable friends from reference 2: tan-and-white bulldog Bedivere at lower left with blue shield, red Shiba Lancelot on the right with silver helm/blue plume and spear, elderly cream Shih Tzu Merlin with indigo star-pointed hat beside him. Right proportions and dog-breed silhouettes; modest background to separate faces. Five characters total, no other bystanders, no fox, Samoyed, Corgi or St Bernard.",
+      "date": "2026-12-06",
+      "source_file": "exec-91c36312-1d59-4408-9952-45b346a60f5b.png",
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "source_byte_size": 3778101,
+      "source_sha256": "3ae478d739d5cda66a216139036c33ab1b1d37df235a11b4deee2cac2c4bcba1",
+      "reference_assets": [
+        "assets/illustrated/story_2.png",
+        "assets/illustrated/hero_sheet.png",
+        "assets/illustrated/party_sheet.png",
+        "assets/illustrated/story_cast.png",
+        "assets/illustrated/bosses_royal.png"
+      ],
+      "reference_guides": [
+        {
+          "guide": "c2_garden.png",
+          "sha256": "e106ea10bf895fb44016826010edc29dfd6f8c9eaea740edae0f4d4368b34b08"
+        },
+        {
+          "guide": "c2cast.jpg",
+          "sha256": "10cafc3f58ae83cc8f1e91a5b87dcbcb87528b924ca5c88165ecec90f32ae8b4"
+        },
+        {
+          "guide": "sheet2.jpg",
+          "sha256": "479fe9385df63a54b3595653e08bf09d8f4baea590050aacf7ca14be9cf17525"
+        }
+      ],
+      "outputs": [
+        "assets/illustrated/story_2.png"
+      ],
+      "packaging": {
+        "sheet_slot_col_row": [
+          2,
+          0
+        ],
+        "pixel_rect_xyxy": [
+          888,
+          1,
+          1329,
+          442
+        ],
+        "baseline_commit": "e6f3e1b29e4bf3378b04287493523e536f2d5598",
+        "baseline_sheet_sha256": "bdfe46ad7738c550f08e81b5dcb12dd20b5eaf5bf5af054ed3638b216bd8501c",
+        "base_rgb_region_sha256": "9da5b8a116d4fb9f7e531b40d4fbca32f3f9964b7bd928972a199c65282a391c",
+        "final_rgb_region_sha256": "03899c0702fe8ee8002c57989d671d65d04d2e0297f2904aa8b531d31acef170",
+        "mobile_texture_finish": "Lanczos 至格內尺寸；僅在新格平滑顏料與紙紋中孤立的細顆粒（中值 3×3、Gaussian 0.78 px、高對比輪廓保護、13% 原畫混合），再由 Godot 以 Lossy WebP Q90 匯入。"
+      }
+    },
+    {
+      "key": "art03_c2_awake",
+      "transparent": false,
+      "prompt": "Artist's continuity: one standalone square panel in the existing Golden Knight Arthurian illustrated story. Image 1 is the exact original panel to correct, including visual scale. Other images are only canine costume, environment and painterly continuity references, never reproduce a reference sheet. Hand-painted traditional British children's-book gouache and warm transparent watercolor on fine paper, confident fine brown ink, broken dry-brush edge highlights, soft daylight. Match the original book's craftsmanship, values and faces. Single square, edge-to-edge art with natural backdrop, no frame, gutters, letters, words, sigils resembling text, caption or contact sheet. The realm has only animal characters: animal-sized bodies, canine forepaws with closely gathered toes, no human faces, fingers or silhouettes anywhere. Back INSIDE the same oak Round Table hall. A small GROUP AWAKENS: an anonymous speckled hound guard at back stretches two furry dog forelegs after sleeping, the woken Green Knight in leaf armor smiles at left. Goldie the un-crowned golden retriever central in his familiar blue mantle; Bedivere the broad bulldog holding his shield, Lancelot the RED SHIBA with a blue plume on a steel helm, and old Merlin the cream SHIH TZU in a floppy starry wizard hat are delighted. Six dogs; old rounded table, warm shafts of light through the windows, small crumbled violet thorn on table hints the spell has lifted. Sunlit intimacy, joyful postures not mannequins. No fox, no white Samoyed, no Corgi, no St Bernard, no foreign heroes.",
+      "date": "2026-12-06",
+      "source_file": "exec-4d93bba9-0fe4-499c-a347-6a82f6bd274d.png",
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "source_byte_size": 3567219,
+      "source_sha256": "3935727540e29e23e11369c94832d8c66838372c1b14fff95bc31a92d13b9c97",
+      "reference_assets": [
+        "assets/illustrated/story_2.png",
+        "assets/illustrated/hero_sheet.png",
+        "assets/illustrated/party_sheet.png",
+        "assets/illustrated/story_cast.png",
+        "assets/illustrated/bosses_royal.png"
+      ],
+      "reference_guides": [
+        {
+          "guide": "c2_awake.png",
+          "sha256": "b25433d604cf4ea31e4c45e0287eda0a32cff9f29a630e6b60f1b47adf60ec72"
+        },
+        {
+          "guide": "c2cast.jpg",
+          "sha256": "10cafc3f58ae83cc8f1e91a5b87dcbcb87528b924ca5c88165ecec90f32ae8b4"
+        },
+        {
+          "guide": "sheet2.jpg",
+          "sha256": "479fe9385df63a54b3595653e08bf09d8f4baea590050aacf7ca14be9cf17525"
+        }
+      ],
+      "outputs": [
+        "assets/illustrated/story_2.png"
+      ],
+      "packaging": {
+        "sheet_slot_col_row": [
+          3,
+          0
+        ],
+        "pixel_rect_xyxy": [
+          1332,
+          1,
+          1773,
+          442
+        ],
+        "baseline_commit": "e6f3e1b29e4bf3378b04287493523e536f2d5598",
+        "baseline_sheet_sha256": "bdfe46ad7738c550f08e81b5dcb12dd20b5eaf5bf5af054ed3638b216bd8501c",
+        "base_rgb_region_sha256": "4731cb4b66d074b634f18f8102730e432639f93f803e2aecfefeecc2d5ffc2aa",
+        "final_rgb_region_sha256": "cf99f2dadb55715f61d8804ce0f05cc5daeaf39a13dde07fddeed2051dccc157",
+        "mobile_texture_finish": "Lanczos 至格內尺寸；僅在新格平滑顏料與紙紋中孤立的細顆粒（中值 3×3、Gaussian 0.78 px、高對比輪廓保護、13% 原畫混合），再由 Godot 以 Lossy WebP Q90 匯入。"
+      }
+    },
+    {
+      "key": "art03_c3_spirit",
+      "transparent": false,
+      "prompt": "Artist's continuity: one standalone square panel in the existing Golden Knight Arthurian illustrated story. Image 1 is the exact original panel to correct, including visual scale. Other images are only canine costume, environment and painterly continuity references, never reproduce a reference sheet. Hand-painted traditional British children's-book gouache and warm transparent watercolor on fine paper, confident fine brown ink, broken dry-brush edge highlights, soft daylight. Match the original book's craftsmanship, values and faces. Single square, edge-to-edge art with natural backdrop, no frame, gutters, letters, words, sigils resembling text, caption or contact sheet. The realm has only animal characters: animal-sized bodies, canine forepaws with closely gathered toes, no human faces, fingers or silhouettes anywhere. Precise anatomy correction of the white Samoyed Lady of the Lake ONLY. Use image 1 as edit target. Keep her EXACT existing smiling snowy white spitz dog face, upturned muzzle, ears, flowing snow-white fur, blue-green robe, extended forelimb gesture, vertical water rivulets, reeds and pool composition. At BOTH sleeve openings replace the human-like slim fingers, palms and wrists with soft compact WHITE-FURRED SAMOYED FOREPAWS attached naturally to short furred forelegs; one offered paw in side view as a round fluffy mitten, the other in a gentle three-quarter view with four close, short, rounded canine toe tips, a single soft central pad where visible. No opposing thumb, long digit, fingernail or naked human wrist. Wisps of shimmering lake mist curl a little ABOVE the forepaws rather than hiding them. Image 2 is her canine model. Keep shoulders, pose, like-for-like framing and original brush texture.",
+      "date": "2026-12-06",
+      "source_file": "exec-b545dd3e-4d61-49fe-ac0e-049677fdad92.png",
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "source_byte_size": 3140820,
+      "source_sha256": "26ecb18c9879d4d6e33254b81213a8072da69639d3edd7d2d5a0a11fc0a04cf3",
+      "reference_assets": [
+        "assets/illustrated/story_3.png",
+        "assets/illustrated/story_cast.png"
+      ],
+      "reference_guides": [
+        {
+          "guide": "c3_spirit.png",
+          "sha256": "1e2b7ce0404b5125af50f662299a7a900aa395af0f03fe8d9aa03900869394c3"
+        },
+        {
+          "guide": "lady.jpg",
+          "sha256": "1fd8de3547a973425f01c9fa8173201328bfa8a667d15194819da287de7b2fa4"
+        }
+      ],
+      "outputs": [
+        "assets/illustrated/story_3.png"
+      ],
+      "packaging": {
+        "sheet_slot_col_row": [
+          1,
+          0
+        ],
+        "pixel_rect_xyxy": [
+          445,
+          1,
+          886,
+          442
+        ],
+        "baseline_commit": "e6f3e1b29e4bf3378b04287493523e536f2d5598",
+        "baseline_sheet_sha256": "8830f14a0ca93cf1b5d5271885112f793ba34c60b42cef6a61ec87f014770b56",
+        "base_rgb_region_sha256": "2a0c4e306a81a23f11bf7444ac6f3d4270af9d7f594eb2c43b87a287505abae3",
+        "final_rgb_region_sha256": "9108d32c7b9474d30ddb6c3bd5a4032a5cc71f5a8438ec9d82c6065e39329160",
+        "local_anatomy_mask": {
+          "feather": 4,
+          "polygons": [
+            [
+              [
+                43,
+                237
+              ],
+              [
+                109,
+                207
+              ],
+              [
+                145,
+                191
+              ],
+              [
+                170,
+                214
+              ],
+              [
+                150,
+                265
+              ],
+              [
+                101,
+                313
+              ],
+              [
+                48,
+                320
+              ],
+              [
+                35,
+                295
+              ]
+            ],
+            [
+              [
+                317,
+                123
+              ],
+              [
+                346,
+                103
+              ],
+              [
+                400,
+                99
+              ],
+              [
+                441,
+                107
+              ],
+              [
+                441,
+                169
+              ],
+              [
+                387,
+                178
+              ],
+              [
+                346,
+                196
+              ],
+              [
+                316,
+                179
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "key": "art03_c3_crown",
+      "transparent": false,
+      "prompt": "Artist's continuity: one standalone square panel in the existing Golden Knight Arthurian illustrated story. Image 1 is the exact original panel to correct, including visual scale. Other images are only canine costume, environment and painterly continuity references, never reproduce a reference sheet. Hand-painted traditional British children's-book gouache and warm transparent watercolor on fine paper, confident fine brown ink, broken dry-brush edge highlights, soft daylight. Match the original book's craftsmanship, values and faces. Single square, edge-to-edge art with natural backdrop, no frame, gutters, letters, words, sigils resembling text, caption or contact sheet. The realm has only animal characters: animal-sized bodies, canine forepaws with closely gathered toes, no human faces, fingers or silhouettes anywhere. Recast the coronation three days after the rescue, in the original carved hall and warm stained-glass light. Newly crowned Goldie, a floppy-eared Golden Retriever with royal mantle and modest gilt crown, is at center. To his right the WHITE SAMOYED Lady with aqua robes presents a long silver-blue Avalon SCABBARD with an embossed water-lily pattern across both compact white canine paws. Welcomed REDEEMED Morgana is a small rust-red FOX in violet near her, friendly and shy. Opposite, gathering around the round table, Bedivere the tan bulldog with shield and Lancelot the red SHIBA with a blue-plumed helmet. Elderly cream SHIH TZU Merlin wears his drooping indigo star hat, visibly his own face. Exactly these six, different heights and facial silhouettes, no duplicates, NO Corgi, NO St Bernard. Subordinate the hall to the face/crown/scabbard exchange.",
+      "date": "2026-12-06",
+      "source_file": "exec-2af3877b-dd01-41f8-b53d-0422bfd310dd.png",
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "source_byte_size": 3559629,
+      "source_sha256": "c7649b19fc582b17ec24961d6b28a2fdcdfd65a0c3958e02a978f1a948adeb37",
+      "reference_assets": [
+        "assets/illustrated/story_3.png",
+        "assets/illustrated/hero_sheet.png",
+        "assets/illustrated/party_sheet.png",
+        "assets/illustrated/story_cast.png",
+        "assets/illustrated/bosses_royal.png"
+      ],
+      "reference_guides": [
+        {
+          "guide": "c3_crown.png",
+          "sha256": "7e8c4703335a93e367e649255a28806863d5d75c0dc2d10b325e871c92a31e27"
+        },
+        {
+          "guide": "c3cast.jpg",
+          "sha256": "6ae5a7baf58fbac899116cfa98bc7384ddf08ec7ff7a17ea70167dbd73e25b45"
+        },
+        {
+          "guide": "sheet3.jpg",
+          "sha256": "2237e70c0c4a0bdd3f410880adbaf44d9c9f24685d04d403a74b7f4ab557bf03"
+        }
+      ],
+      "outputs": [
+        "assets/illustrated/story_3.png"
+      ],
+      "packaging": {
+        "sheet_slot_col_row": [
+          3,
+          0
+        ],
+        "pixel_rect_xyxy": [
+          1332,
+          1,
+          1773,
+          442
+        ],
+        "baseline_commit": "e6f3e1b29e4bf3378b04287493523e536f2d5598",
+        "baseline_sheet_sha256": "8830f14a0ca93cf1b5d5271885112f793ba34c60b42cef6a61ec87f014770b56",
+        "base_rgb_region_sha256": "334b91a169ecdb228198e974cb18e8040834f80cef4628bb485031d548637fdc",
+        "final_rgb_region_sha256": "4c78870295ef155bb90e7dd45edb2f8c8c46a49fc50a8f26b6756c0bd703e589",
+        "mobile_texture_finish": "Lanczos 至格內尺寸；僅在新格平滑顏料與紙紋中孤立的細顆粒（中值 3×3、Gaussian 0.78 px、高對比輪廓保護、13% 原畫混合），再由 Godot 以 Lossy WebP Q90 匯入。"
+      }
+    },
+    {
+      "key": "art03_c3_fetch",
+      "transparent": false,
+      "prompt": "Artist's continuity: one standalone square panel in the existing Golden Knight Arthurian illustrated story. Image 1 is the exact original panel to correct, including visual scale. Other images are only canine costume, environment and painterly continuity references, never reproduce a reference sheet. Hand-painted traditional British children's-book gouache and warm transparent watercolor on fine paper, confident fine brown ink, broken dry-brush edge highlights, soft daylight. Match the original book's craftsmanship, values and faces. Single square, edge-to-edge art with natural backdrop, no frame, gutters, letters, words, sigils resembling text, caption or contact sheet. The realm has only animal characters: animal-sized bodies, canine forepaws with closely gathered toes, no human faces, fingers or silhouettes anywhere. The first Royal Fetch Day in sunlit wildflowers, sunset Camelot across the meadow. One crooked WOODEN TWIG in the air (not a ball); Goldie the honey Golden Retriever bounding for it, small crown and blue mantle. Red SHIBA Lancelot with plumed helm and squat tan BULLDOG Bedivere cheer and run left; in a second quieter plane the old cream Shih Tzu MERLIN in his indigo star hat and the WHITE SAMOYED Lady in turquoise cheer beside redeemed rust-red FOX Morgana in violet, who has just thrown the twig. Exactly those six friends, with physically distinct faces and costumes; no corgi or Saint Bernard, no other people/creatures. Make this a playful candid moment distinct from the previous solemn coronation, with enough breathing room around faces.",
+      "date": "2026-12-06",
+      "source_file": "exec-6ca1fcee-f72d-4934-9712-f05d8730311e.png",
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "source_byte_size": 3376471,
+      "source_sha256": "49b8862eb0ae3d427421c152cdf29846e0b40ccdfdbec517d836ef1eac3757a9",
+      "reference_assets": [
+        "assets/illustrated/story_3.png",
+        "assets/illustrated/hero_sheet.png",
+        "assets/illustrated/party_sheet.png",
+        "assets/illustrated/story_cast.png",
+        "assets/illustrated/bosses_royal.png"
+      ],
+      "reference_guides": [
+        {
+          "guide": "c3_fetch.png",
+          "sha256": "406e1f87f2e5ede81544f893ec3f0bf29ab03623ce5085fb94fa95ae29d1a5da"
+        },
+        {
+          "guide": "c3cast.jpg",
+          "sha256": "6ae5a7baf58fbac899116cfa98bc7384ddf08ec7ff7a17ea70167dbd73e25b45"
+        },
+        {
+          "guide": "sheet3.jpg",
+          "sha256": "2237e70c0c4a0bdd3f410880adbaf44d9c9f24685d04d403a74b7f4ab557bf03"
+        }
+      ],
+      "outputs": [
+        "assets/illustrated/story_3.png"
+      ],
+      "packaging": {
+        "sheet_slot_col_row": [
+          0,
+          1
+        ],
+        "pixel_rect_xyxy": [
+          1,
+          445,
+          442,
+          886
+        ],
+        "baseline_commit": "e6f3e1b29e4bf3378b04287493523e536f2d5598",
+        "baseline_sheet_sha256": "8830f14a0ca93cf1b5d5271885112f793ba34c60b42cef6a61ec87f014770b56",
+        "base_rgb_region_sha256": "49b1655e29f7acb9a23313044a7bdfda3071932869e625ec4e62ac7d77e7dc3a",
+        "final_rgb_region_sha256": "cf2635f7012a9f0abb0516d890d21c2b6f9a02bf882f00353a44979e482e0831",
+        "mobile_texture_finish": "Lanczos 至格內尺寸；僅在新格平滑顏料與紙紋中孤立的細顆粒（中值 3×3、Gaussian 0.78 px、高對比輪廓保護、13% 原畫混合），再由 Godot 以 Lossy WebP Q90 匯入。"
+      }
+    },
+    {
+      "key": "art03_c4_bowl",
+      "transparent": false,
+      "prompt": "Artist's continuity: one standalone square panel in the existing Golden Knight Arthurian illustrated story. Image 1 is the exact original panel to correct, including visual scale. Other images are only canine costume, environment and painterly continuity references, never reproduce a reference sheet. Hand-painted traditional British children's-book gouache and warm transparent watercolor on fine paper, confident fine brown ink, broken dry-brush edge highlights, soft daylight. Match the original book's craftsmanship, values and faces. Single square, edge-to-edge art with natural backdrop, no frame, gutters, letters, words, sigils resembling text, caption or contact sheet. The realm has only animal characters: animal-sized bodies, canine forepaws with closely gathered toes, no human faces, fingers or silhouettes anywhere. Golden Dog Bowl found: a glowing low, wide golden DOG FOOD BOWL with paw-and-bone filigree, piled with warm treats, exactly one bowl as the focal point, in a sunlit sea-palace loggia with a glimmer of turquoise sea. Seven familiar named characters in reference 2, each only ONCE, gather at different heights: gold retriever Goldie; squat bulldog Bedivere with blue shield; upright red Shiba Lancelot with blue plume; newly allied short-legged orange-white CORGI Tristan with his small gold lyre and sage cape; cream shaggy Shih Tzu Merlin in starry pointed hat; redeemed red FOX Morgana in plum; fluffy snow-white Samoyed Lady in aqua. Replace the early Gawain in the high back-left with a happy anonymous lean blue-grey whippet town baker in simple linen. Eight distinct animal faces around the glow, not a row of portraits, eyelines toward the bowl. ZERO Saint Bernard or orange-blanketed mountain knight.",
+      "date": "2026-12-06",
+      "source_file": "exec-f6b33988-19a6-42fd-870d-917515f31405.png",
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "source_byte_size": 3738506,
+      "source_sha256": "7b789f60b85c862053f86bdd724e8d2f79c77a4942be1a37d8c72368d885d3d7",
+      "reference_assets": [
+        "assets/illustrated/story_4.png",
+        "assets/illustrated/hero_sheet.png",
+        "assets/illustrated/party_sheet.png",
+        "assets/illustrated/story_cast.png",
+        "assets/illustrated/bosses_royal.png"
+      ],
+      "reference_guides": [
+        {
+          "guide": "c4_bowl.png",
+          "sha256": "baf5f47c087a3d560357e3845bb26a20bc3b387988a4775a295bbdc043a70399"
+        },
+        {
+          "guide": "c4cast.jpg",
+          "sha256": "340a7327fa617ac84aa3ffae52399f09b8366f0e933e1ddd77bd54e0e742e06b"
+        },
+        {
+          "guide": "sheet4.jpg",
+          "sha256": "b6c66affc56cb13fb6aac3ad5e927506186e086beb11237d69b73d6bb6af5e1e"
+        }
+      ],
+      "outputs": [
+        "assets/illustrated/story_4.png"
+      ],
+      "packaging": {
+        "sheet_slot_col_row": [
+          3,
+          0
+        ],
+        "pixel_rect_xyxy": [
+          1332,
+          1,
+          1773,
+          442
+        ],
+        "baseline_commit": "e6f3e1b29e4bf3378b04287493523e536f2d5598",
+        "baseline_sheet_sha256": "e12872f7498c73120cfd6f94ffe616d7a5c572cb44011eb6398edd0fd3002bac",
+        "base_rgb_region_sha256": "5a58fd29294f465a7d3d65fa985820f353769a53c39449b8355ee90fb083e1f5",
+        "final_rgb_region_sha256": "4b0142e85a2aaf1dbb9ff5bd5d5b7faa50a19243dbcfb486b4b1269cdf6e358c",
+        "mobile_texture_finish": "Lanczos 至格內尺寸；僅在新格平滑顏料與紙紋中孤立的細顆粒（中值 3×3、Gaussian 0.78 px、高對比輪廓保護、13% 原畫混合），再由 Godot 以 Lossy WebP Q90 匯入。"
+      }
+    },
+    {
+      "key": "art03_c5_gate",
+      "transparent": false,
+      "prompt": "Artist's continuity: one standalone square panel in the existing Golden Knight Arthurian illustrated story. Image 1 is the exact original panel to correct, including visual scale. Other images are only canine costume, environment and painterly continuity references, never reproduce a reference sheet. Hand-painted traditional British children's-book gouache and warm transparent watercolor on fine paper, confident fine brown ink, broken dry-brush edge highlights, soft daylight. Match the original book's craftsmanship, values and faces. Single square, edge-to-edge art with natural backdrop, no frame, gutters, letters, words, sigils resembling text, caption or contact sheet. The realm has only animal characters: animal-sized bodies, canine forepaws with closely gathered toes, no human faces, fingers or silhouettes anywhere. First departure beat, from INSIDE Camelot at morning, warm gatehouse masonry and a raised portcullis. Show only THREE familiar knights: in near foreground at the LEFT, tan-and-white squashed-nose bulldog BEDIVERE stays firmly behind the threshold BESIDE the low gleaming Golden Dog Bowl on a stone bench, his blue shield leans against it; he lifts one furry forepaw in farewell. Further down the cobbles at right, GOLDIE the gold retriever in blue cloak and red SHIBA LANCELOT in blue-plumed helm with silver lance set off, briefly glancing back. Blue glacial summit and ember plume beyond the gate. Intentional space between stationary guardian and departing pair. No Merlin, no Gawain, no Corgi, no Morgana, no Lady or crowd.",
+      "date": "2026-12-06",
+      "source_file": "exec-8ed0ca0f-c799-4049-aa5e-bd613fc89115.png",
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "source_byte_size": 3589226,
+      "source_sha256": "660c8ba71a69b761934f29cad175c6da608c38edd8bff8017b0b29f58e5d0941",
+      "reference_assets": [
+        "assets/illustrated/story_5.png",
+        "assets/illustrated/hero_sheet.png",
+        "assets/illustrated/party_sheet.png"
+      ],
+      "reference_guides": [
+        {
+          "guide": "c5_gate.png",
+          "sha256": "84c44f6adaeb757bf583c893c27915bdd992b79fdaef69b2bf42795f3c122612"
+        },
+        {
+          "guide": "c5leave.jpg",
+          "sha256": "17a729cb42b7b90076b344f2296938c6cd1235a18488e15f21accd7fc7214912"
+        },
+        {
+          "guide": "sheet5.jpg",
+          "sha256": "0ef50c27c772824a3eee859f3a3a2fa7babd6a59259620d79a08877631e89baf"
+        }
+      ],
+      "outputs": [
+        "assets/illustrated/story_5.png"
+      ],
+      "packaging": {
+        "sheet_slot_col_row": [
+          0,
+          0
+        ],
+        "pixel_rect_xyxy": [
+          1,
+          1,
+          442,
+          442
+        ],
+        "baseline_commit": "e6f3e1b29e4bf3378b04287493523e536f2d5598",
+        "baseline_sheet_sha256": "885c15e5ffe686d9c523099d57ab13f4052a5353cd354cbd348ad06ced9dbb29",
+        "base_rgb_region_sha256": "003af7501439a43dd24e2081d8505c81a83c8b0b2053815fe6ba7f9386dffda5",
+        "final_rgb_region_sha256": "89adb388241e2b1695060a1075f0980fd031dcae229b013dec0a7a14810bf7d9",
+        "mobile_texture_finish": "Lanczos 至格內尺寸；僅在新格平滑顏料與紙紋中孤立的細顆粒（中值 3×3、Gaussian 0.78 px、高對比輪廓保護、13% 原畫混合），再由 Godot 以 Lossy WebP Q90 匯入。"
+      }
+    },
+    {
+      "key": "art03_c5_road",
+      "transparent": false,
+      "prompt": "Artist's continuity: one standalone square panel in the existing Golden Knight Arthurian illustrated story. Image 1 is the exact original panel to correct, including visual scale. Other images are only canine costume, environment and painterly continuity references, never reproduce a reference sheet. Hand-painted traditional British children's-book gouache and warm transparent watercolor on fine paper, confident fine brown ink, broken dry-brush edge highlights, soft daylight. Match the original book's craftsmanship, values and faces. Single square, edge-to-edge art with natural backdrop, no frame, gutters, letters, words, sigils resembling text, caption or contact sheet. The realm has only animal characters: animal-sized bodies, canine forepaws with closely gathered toes, no human faces, fingers or silhouettes anywhere. Second departure beat, a reverse wide landscape shot OUTSIDE Camelot on the climbing road, visually distinct from the close gate farewell. Goldie the golden retriever and red SHIBA Lancelot in silver helm with blue plume walk SIDE BY SIDE on the right foreground, seen from rear three-quarter with clear dog muzzles, looking towards the spectacular Twin Dragon Peak which fills the upper half: one snowy white glacier face and the other glowing volcanic orange lava face, one mountain. In the lower left down the bend, a SIDE VIEW of the small receding city gate: stocky bulldog Bedivere stays there, paw raised, right beside the glowing gold bowl on its stone slab; he is not traveling. The road curves from gate, through travelers, up to the mountain; just three dogs. No others, no dragon in sky, no Gawain before the mountain.",
+      "date": "2026-12-06",
+      "source_file": "exec-0f642bdb-1374-45da-b21c-0cfc8a4cc22f.png",
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "source_byte_size": 3670640,
+      "source_sha256": "095a3905b53341153800d35b3430bd99b2a14356731560fdecea33f7141eb202",
+      "reference_assets": [
+        "assets/illustrated/story_5.png",
+        "assets/illustrated/hero_sheet.png",
+        "assets/illustrated/party_sheet.png"
+      ],
+      "reference_guides": [
+        {
+          "guide": "c5_road.png",
+          "sha256": "67a95be6685fd7c8951dcbf572c96ea3319575c6864f78a6e580548617a5e1aa"
+        },
+        {
+          "guide": "c5leave.jpg",
+          "sha256": "17a729cb42b7b90076b344f2296938c6cd1235a18488e15f21accd7fc7214912"
+        },
+        {
+          "guide": "sheet5.jpg",
+          "sha256": "0ef50c27c772824a3eee859f3a3a2fa7babd6a59259620d79a08877631e89baf"
+        }
+      ],
+      "outputs": [
+        "assets/illustrated/story_5.png"
+      ],
+      "packaging": {
+        "sheet_slot_col_row": [
+          1,
+          0
+        ],
+        "pixel_rect_xyxy": [
+          445,
+          1,
+          886,
+          442
+        ],
+        "baseline_commit": "e6f3e1b29e4bf3378b04287493523e536f2d5598",
+        "baseline_sheet_sha256": "885c15e5ffe686d9c523099d57ab13f4052a5353cd354cbd348ad06ced9dbb29",
+        "base_rgb_region_sha256": "fda4df06241abbff9ec643b2c3b233d01127562f641e20ad8c21206d04d6bcd0",
+        "final_rgb_region_sha256": "0221efd7858bf10fe5fd72afd1c176b09f5c60d5bc0627eda312e27728ebff0c",
+        "mobile_texture_finish": "Lanczos 至格內尺寸；僅在新格平滑顏料與紙紋中孤立的細顆粒（中值 3×3、Gaussian 0.78 px、高對比輪廓保護、13% 原畫混合），再由 Godot 以 Lossy WebP Q90 匯入。"
+      }
+    },
+    {
+      "key": "art03_c5_climb",
+      "transparent": false,
+      "prompt": "Artist's continuity: one standalone square panel in the existing Golden Knight Arthurian illustrated story. Image 1 is the exact original panel to correct, including visual scale. Other images are only canine costume, environment and painterly continuity references, never reproduce a reference sheet. Hand-painted traditional British children's-book gouache and warm transparent watercolor on fine paper, confident fine brown ink, broken dry-brush edge highlights, soft daylight. Match the original book's craftsmanship, values and faces. Single square, edge-to-edge art with natural backdrop, no frame, gutters, letters, words, sigils resembling text, caption or contact sheet. The realm has only animal characters: animal-sized bodies, canine forepaws with closely gathered toes, no human faces, fingers or silhouettes anywhere. Redraw the original diagonally climbing snowy slope as a THREE-dog roped hiking party only. Newly met big shaggy white-and-chestnut SAINT BERNARD GAWAIN in the familiar rust orange cloak, holding his square-headed climbing hammer, takes a sure step up on the right. GOLDIE the honey retriever in blue cloak follows and RED SHIBA LANCELOT with curled tail and blue-plumed silver helm pushes up just behind, spear tip above the ridge. Give each one a separate muzzle, different posture, readable in a tiny book square. Windblown snow, frosted pines, blue-grey high mountains, warm orange scarf motion, friendly resolve. No Bedivere, no Merlin, no corgi, no fox, no Samoyed, no other hikers/dragons.",
+      "date": "2026-12-06",
+      "source_file": "exec-4c2f2348-aeb7-45c6-9f2a-fa09d3d0f1bc.png",
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "source_byte_size": 3563896,
+      "source_sha256": "a3bc703703186c7a6aca511e8f1562fd378ff498e20d46bdecd67b33b5f4db8e",
+      "reference_assets": [
+        "assets/illustrated/story_5.png",
+        "assets/illustrated/hero_sheet.png",
+        "assets/illustrated/party_sheet.png"
+      ],
+      "reference_guides": [
+        {
+          "guide": "c5_climb.png",
+          "sha256": "0dc36b29ffd8f6bb61c70744e9e4f0d57b9c4706c653fd2b755a6c19405d7497"
+        },
+        {
+          "guide": "c5summit.jpg",
+          "sha256": "20ba39211809817b71715ee09b32426e25d32d12b9d450943c7b7fd5e6ec4a2c"
+        },
+        {
+          "guide": "sheet5.jpg",
+          "sha256": "0ef50c27c772824a3eee859f3a3a2fa7babd6a59259620d79a08877631e89baf"
+        }
+      ],
+      "outputs": [
+        "assets/illustrated/story_5.png"
+      ],
+      "packaging": {
+        "sheet_slot_col_row": [
+          2,
+          1
+        ],
+        "pixel_rect_xyxy": [
+          888,
+          445,
+          1329,
+          886
+        ],
+        "baseline_commit": "e6f3e1b29e4bf3378b04287493523e536f2d5598",
+        "baseline_sheet_sha256": "885c15e5ffe686d9c523099d57ab13f4052a5353cd354cbd348ad06ced9dbb29",
+        "base_rgb_region_sha256": "8c309b087a73231ef9d0149ab4395de36ef1b4dc5be492d9e533b1e95419d9b9",
+        "final_rgb_region_sha256": "640ff44b30e1e9708e9cc27c96245fa25ed4f24cc5b6229318864bed1345188d",
+        "mobile_texture_finish": "Lanczos 至格內尺寸；僅在新格平滑顏料與紙紋中孤立的細顆粒（中值 3×3、Gaussian 0.78 px、高對比輪廓保護、13% 原畫混合），再由 Godot 以 Lossy WebP Q90 匯入。"
+      }
+    },
+    {
+      "key": "art03_c6_return",
+      "transparent": false,
+      "prompt": "Artist's continuity: one standalone square panel in the existing Golden Knight Arthurian illustrated story. Image 1 is the exact original panel to correct, including visual scale. Other images are only canine costume, environment and painterly continuity references, never reproduce a reference sheet. Hand-painted traditional British children's-book gouache and warm transparent watercolor on fine paper, confident fine brown ink, broken dry-brush edge highlights, soft daylight. Match the original book's craftsmanship, values and faces. Single square, edge-to-edge art with natural backdrop, no frame, gutters, letters, words, sigils resembling text, caption or contact sheet. The realm has only animal characters: animal-sized bodies, canine forepaws with closely gathered toes, no human faces, fingers or silhouettes anywhere. Edit this quiet waterside exchange: preserve the original left kneeling GOLDEN RETRIEVER king (blue cloak and armor, nose facing right), the right half-submerged white SAMOYED Lady, the willow canopy and luminous water lilies, blue-green Avalon dusk, original relative scale and silhouettes. Camlann is at peace. Show a single coherent EXCALIBUR IN its Avalon scabbard so the gilded hilt and a short line of steel at the throat AND the long silver-blue water-lily embossed protective sheath with metal chape can both be read. Goldie offers it from the left. The Samoyed receives it gently with TWO genuinely canine forepaws from her aqua sleeves, white fur from forearms to very ends, short curved mitten-like bodies with four close round canine toes not splayed; one paw tucked under the flat of the sheath, second softly rests on it. No human fingers, no thumbs/wrists, no pink bare human flesh. Make the two paws easily inspectable against the darker water. Keep her elegant soft smile, floating lilies and painterly detail as in the original.",
+      "date": "2026-12-06",
+      "source_file": "exec-15a3a796-2349-4d6d-bed2-b497fdb98d02.png",
+      "source_size_px": [
+        1254,
+        1254
+      ],
+      "source_byte_size": 3435836,
+      "source_sha256": "0c0ff59477474a2feb0bc9750d225c6520af01af534fb2367fe0505f50dd4bb1",
+      "reference_assets": [
+        "assets/illustrated/story_6.png",
+        "assets/illustrated/hero_sheet.png",
+        "assets/illustrated/story_cast.png"
+      ],
+      "reference_guides": [
+        {
+          "guide": "c6_return.png",
+          "sha256": "ad10f450ed54d708994f04611747e59970ffd3ea128e738643ab654e9bf99c7d"
+        },
+        {
+          "guide": "c6cast.jpg",
+          "sha256": "8839ee1133a114360bf58a98eebfd395da32135a50a865d90ad0602690e19d26"
+        },
+        {
+          "guide": "sheet6.jpg",
+          "sha256": "653aeea1b1b081146e86b0b8a91118ccfe73eb2e21bec84a6c5234135a74f068"
+        }
+      ],
+      "outputs": [
+        "assets/illustrated/story_6.png"
+      ],
+      "packaging": {
+        "sheet_slot_col_row": [
+          3,
+          0
+        ],
+        "pixel_rect_xyxy": [
+          1332,
+          1,
+          1773,
+          442
+        ],
+        "baseline_commit": "e6f3e1b29e4bf3378b04287493523e536f2d5598",
+        "baseline_sheet_sha256": "285c2f4e84d7a06c430e8af3b0b14e11e2d286ad4aafc5091db5a3ff9cecc2b0",
+        "base_rgb_region_sha256": "24c5a392fb184504e3b945d3ec901a08d8f17a15fd07cd3aa71d6df9376dd7e0",
+        "final_rgb_region_sha256": "a0f26b5a8c193111235d41d462ad471ea5052af30925d3e09b05082eacfa9244",
+        "local_anatomy_mask": {
+          "feather": 6,
+          "polygons": [
+            [
+              [
+                131,
+                202
+              ],
+              [
+                155,
+                175
+              ],
+              [
+                175,
+                149
+              ],
+              [
+                202,
+                147
+              ],
+              [
+                236,
+                160
+              ],
+              [
+                278,
+                154
+              ],
+              [
+                307,
+                137
+              ],
+              [
+                340,
+                150
+              ],
+              [
+                357,
+                171
+              ],
+              [
+                383,
+                205
+              ],
+              [
+                400,
+                248
+              ],
+              [
+                383,
+                287
+              ],
+              [
+                349,
+                279
+              ],
+              [
+                298,
+                257
+              ],
+              [
+                260,
+                253
+              ],
+              [
+                224,
+                259
+              ],
+              [
+                188,
+                280
+              ],
+              [
+                151,
+                282
+              ],
+              [
+                128,
+                252
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "key": "art03_lancelot_shiba",
+      "transparent": false,
+      "prompt": "Same hand-painted Golden Knight picture-book edition: warm layered gouache over textured paper, fine lively umber ink and restrained lustrous accents. Real canine paws, joints, ears, muzzles; all figures are storybook animals/scarecrows. No humans, no human hands, no text, logos or UI. Use these supplied project art images only to make this original pose and location. Create ONE complete 2:1 landscape illuminated-storybook action illustration for the class codex. Featured subject SIR LANCELOT is an actual red-and-cream SHIBA INU knight: triangular prick ears, foxy squint and cream cheeks, compact dog build, curled brush tail, single silver-plumed steel helmet and royal cobalt-blue mantle. Image 1 is his canonical cast & straw enemies, image 2 sets the painterly framing only. Dynamic left-to-right low lunge with hind paws pushing off flagstones. One straight gleaming SILVER LANCE is visibly braced between two furry forepaws. Its single shaft passes through the straw tunics of TWO startled whimsical practice scarecrows at different depths on the right; loose straw flies, no injuries. Camelot courtyard with warm arched masonry and blue pennants, late sun, a few confident dry-brushed shapes. Lancelot’s muzzle and silver plume occupy the left-central upper part, head wholly inside x22–48%, y8–68%, plenty of clear backdrop, his lance reads at 150px. Full bleed horizontal frame edge-to-edge filled for 512×256, coherent perspective, no lettering, panels, UI or banner borders.",
+      "date": "2026-12-06",
+      "source_file": "exec-0524545c-db3f-4463-aa30-a70848c602e0.png",
+      "source_size_px": [
+        1774,
+        887
+      ],
+      "source_byte_size": 3685637,
+      "source_sha256": "65290a980a9ecc3ac3bbfc602f2f4854dd4f80ac1de5c1286177bb9b981908a8",
+      "reference_assets": [
+        "assets/illustrated/party_sheet.png",
+        "assets/illustrated/foes_meadow.png",
+        "assets/illustrated/class_codex/shield_warden.webp"
+      ],
+      "reference_guides": [
+        {
+          "guide": "lance-ref.jpg",
+          "sha256": "62bcec09f3bf051713d06bc1b390ad6a14d31203de20c16c44e5a5bf64345f34"
+        },
+        {
+          "guide": "class-style.jpg",
+          "sha256": "9af2479b4771ad1244cdba3f37fc6afd24a83a328c25ccdc6e8cee1417e7fda2"
+        }
+      ],
+      "outputs": [
+        "assets/illustrated/class_codex/lancelot_shiba.webp"
+      ],
+      "packaging": {
+        "master_sha256": "5fc2fc0209fc5225d7617e2dc51ff578a48c1b2bbdc482c92cb9974bb4d908d6",
+        "sheet_crop_xywh": [
+          0,
+          0,
+          1536,
+          768
+        ],
+        "portrait_xywh_in_asset": [
+          88,
+          26,
+          240,
+          132
+        ],
+        "size_px": [
+          512,
+          256
+        ],
+        "webp_quality": 90,
+        "webp_method": 6
+      },
+      "refinement": {
+        "prompt": "Precise-object-edit for the Golden Knight storybook. This is a close detail from the already finished heroic painting. Repaint ONLY the large blue FEATHER PLUME on top of the Shiba Inu knight's helmet as unmistakable moonlit SILVER WHITE feather. White and pale neutral silver are the dominant areas, warm ivory highlights, charcoal grey shadow at the base, no cobalt or periwinkle pigmentation in the feather. The tiny cloth hanging in the courtyard and the actual lower left mantle remain deep royal BLUE. Trace the SAME plume silhouette and orientation exactly, curving left and down with the same base immediately behind the forehead, individual barbs, no extra plume. Leave the same Shiba ear, eye, gilt-steel helmet, stone arch, composition and original brushwork exactly in place. An edit of this precise crop, fill the same wide frame, no borders, no text.",
+        "source_file": "exec-d6dc1319-fc04-4f3c-b3cf-311171775302.png",
+        "source_size_px": [
+          1604,
+          981
+        ],
+        "source_byte_size": 2909156,
+        "source_sha256": "7d7ab01aa0b50bee7cd4d62f453871267926a8a5d04c91afd9a7389b3a81fc6c",
+        "input_crop_sha256": "ca63d73f7de3b010b36d6b916f03b82a8e7459dbbd6a016f0b467d6a89e5bfb8",
+        "registration": {
+          "banner_patch_xyxy": [
+            352,
+            108,
+            823,
+            396
+          ],
+          "source_crop_xyxy": [
+            0,
+            0.1050955414012833,
+            1604,
+            980.8949044585987
+          ],
+          "polygon_in_patch": [
+            [
+              56,
+              112
+            ],
+            [
+              93,
+              81
+            ],
+            [
+              152,
+              55
+            ],
+            [
+              199,
+              52
+            ],
+            [
+              240,
+              57
+            ],
+            [
+              274,
+              77
+            ],
+            [
+              298,
+              103
+            ],
+            [
+              319,
+              133
+            ],
+            [
+              322,
+              153
+            ],
+            [
+              314,
+              169
+            ],
+            [
+              295,
+              180
+            ],
+            [
+              280,
+              176
+            ],
+            [
+              257,
+              167
+            ],
+            [
+              217,
+              161
+            ],
+            [
+              180,
+              158
+            ],
+            [
+              146,
+              170
+            ],
+            [
+              123,
+              191
+            ],
+            [
+              128,
+              202
+            ],
+            [
+              116,
+              212
+            ],
+            [
+              91,
+              215
+            ],
+            [
+              77,
+              207
+            ],
+            [
+              61,
+              190
+            ],
+            [
+              53,
+              168
+            ],
+            [
+              53,
+              146
+            ]
+          ],
+          "feather_px": 3
+        }
+      }
+    },
+    {
+      "key": "art03_tristan_corgi",
+      "transparent": false,
+      "prompt": "Same hand-painted Golden Knight picture-book edition: warm layered gouache over textured paper, fine lively umber ink and restrained lustrous accents. Real canine paws, joints, ears, muzzles; all figures are storybook animals/scarecrows. No humans, no human hands, no text, logos or UI. Use these supplied project art images only to make this original pose and location. Create ONE complete 2:1 landscape illuminated-storybook action illustration for the class codex. SIR TRISTAN, clearly a Pembroke CORGI with large upright ears, warm orange and ivory muzzle, somewhat long round little body and short legs, canonical sage-blue bard cloak and small jaunty feathered cap from image 1. His compact gilded triangular HARP has finely visible taut strings. Mid-hop on a sunlit coastal cliff, happy squint and lifted ears, one rounded furry paw steadies the harp and the other brushes the strings. A graceful unbroken arc of delicate shimmering azure music notes follows the cliff wind from the strings toward two cheeky shelled CRAB PIRATES with little sailor scarves at right, one lifting its claw to the music. No written text. Golden gorse and sea spray, cobalt ocean, distant sunlit rocky headland. Image 2 is painterly framing reference. Tristan’s muzzle and ears completely inside left upper-mid x20–47%, y8–69%, harp next to his face when cropped; show short feet airborne over their shadow. Full bleed landscape 512×256, generous rightward action, legible at 150px, no rail, card borders or UI.",
+      "date": "2026-12-06",
+      "source_file": "exec-b4e56988-09fd-458a-ab12-cc29da8e0403.png",
+      "source_size_px": [
+        1774,
+        887
+      ],
+      "source_byte_size": 3766397,
+      "source_sha256": "5f80b8a8188a372de4d3483b902bf0fa28dfd57f61583d65e925a48cc8168176",
+      "reference_assets": [
+        "assets/illustrated/party_sheet.png",
+        "assets/illustrated/foes_elements.png",
+        "assets/illustrated/class_codex/shield_warden.webp"
+      ],
+      "reference_guides": [
+        {
+          "guide": "harp-ref.jpg",
+          "sha256": "9b49a27c5daf3664caa2829fd01add5d9de3ad09aecc77085c7793770a439ad3"
+        },
+        {
+          "guide": "class-style.jpg",
+          "sha256": "9af2479b4771ad1244cdba3f37fc6afd24a83a328c25ccdc6e8cee1417e7fda2"
+        }
+      ],
+      "outputs": [
+        "assets/illustrated/class_codex/tristan_corgi.webp"
+      ],
+      "packaging": {
+        "master_sha256": "5fc2fc0209fc5225d7617e2dc51ff578a48c1b2bbdc482c92cb9974bb4d908d6",
+        "sheet_crop_xywh": [
+          0,
+          768,
+          1536,
+          768
+        ],
+        "portrait_xywh_in_asset": [
+          31,
+          3,
+          240,
+          132
+        ],
+        "size_px": [
+          512,
+          256
+        ],
+        "webp_quality": 90,
+        "webp_method": 6
+      }
     }
   ]
 }
