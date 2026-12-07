@@ -190,16 +190,85 @@ def check_safety_flags() -> list[str]:
     return errors
 
 
-def main() -> int:
+def check_launch_kit() -> list[str]:
+    import csv as _csv
+    errors: list[str] = []
+
+    wf = ROOT / ".github/workflows/ios-testflight.yml"
+    if not wf.is_file():
+        errors.append("Missing .github/workflows/ios-testflight.yml")
+    else:
+        wtxt = wf.read_text(encoding="utf-8")
+        if "workflow_dispatch:" not in wtxt:
+            errors.append("ios-testflight.yml must be manual workflow_dispatch")
+        if "BEGIN PRIVATE KEY" in wtxt:
+            errors.append("ios-testflight.yml must never contain private keys")
+
+    for rel in (
+        "store/privacy_policy_zh-Hant.md",
+        "store/privacy_policy_en.md",
+        "store/privacy_policy_ja.md",
+        "store/privacy/index.html",
+        "store/privacy/.gdignore",
+    ):
+        p = ROOT / rel
+        if not p.is_file():
+            errors.append(f"Missing privacy kit file: {rel}")
+    html_p = ROOT / "store/privacy/index.html"
+    if html_p.is_file():
+        htxt = html_p.read_text(encoding="utf-8")
+        for marker in ("panel-zh-Hant", "panel-en", "panel-ja", "13+"):
+            if marker not in htxt:
+                errors.append(f"store/privacy/index.html missing marker '{marker}'")
+
+    bridge_txt = (ROOT / "platform/native_store_bridge.gd").read_text(encoding="utf-8")
+    m_pref = re.search(r'const\s+BUNDLE_PREFIX\s*:=\s*"([^"]+)"', bridge_txt)
+    prefix = m_pref.group(1) if m_pref else ""
+    expected_skus = {
+        prefix + m.group(2)
+        for m in re.finditer(r'"([^"]+)"\s*:\s*BUNDLE_PREFIX\s*\+\s*"([^"]+)"', bridge_txt)
+    }
+
+    if not (ROOT / "store/console/.gdignore").is_file():
+        errors.append("Missing store/console/.gdignore")
+    gp_csv = ROOT / "store/console/skus_google_play.csv"
+    if not gp_csv.is_file():
+        errors.append("Missing store/console/skus_google_play.csv")
+    else:
+        with gp_csv.open("r", encoding="utf-8", newline="") as fh:
+            gp_skus = {row["Product ID"].strip() for row in _csv.DictReader(fh) if row.get("Product ID")}
+        if gp_skus != expected_skus:
+            errors.append(f"skus_google_play.csv SKU mismatch: diff={sorted(gp_skus ^ expected_skus)}")
+
+    asc_json = ROOT / "store/console/skus_app_store.json"
+    if not asc_json.is_file():
+        errors.append("Missing store/console/skus_app_store.json")
+    else:
+        asc_data = json.loads(asc_json.read_text(encoding="utf-8"))
+        asc_skus = {p.get("product_id", "") for p in asc_data.get("products", [])}
+        if asc_skus != expected_skus:
+            errors.append(f"skus_app_store.json SKU mismatch: diff={sorted(asc_skus ^ expected_skus)}")
+    return errors
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = argv if argv is not None else sys.argv[1:]
+    allow_live_sdk = "--allow-live-sdk" in args
     print("=== Golden Knight Native Mobile Launch Preflight ===")
     all_errors: list[str] = []
-    for name, fn in (
+    gates: list[tuple[str, object]] = [
         ("Store Icons & Adaptive Safe Circle", check_icons),
         ("ART_ORDER_02 Part 2 Deliverables", check_art_order_02),
         ("ART_ORDER_03 Story Continuity & Round Table Heroes", check_art_order_03),
         ("18 Trilingual Storefront Promo Assets", check_store_pack),
-        ("Pre-Launch Fail-Closed SDK Flags", check_safety_flags),
-    ):
+        ("Store Console Kit (iOS CI, HTTPS Privacy & 12 SKUs)", check_launch_kit),
+    ]
+    if not allow_live_sdk:
+        gates.append(("Pre-Launch Fail-Closed SDK Flags", check_safety_flags))
+    else:
+        print("  [SKIP] Pre-Launch Fail-Closed SDK Flags (--allow-live-sdk enabled for release branch)")
+
+    for name, fn in gates:
         errs = fn()
         status = "PASS" if not errs else f"FAIL ({len(errs)})"
         print(f"  [{status}] {name}")

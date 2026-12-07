@@ -1,0 +1,272 @@
+{
+  "app_name": "The Golden Knight",
+  "bundle_id_production": "com.quantumprediction.doggyknight",
+  "target_audience": "13+ General Audience (Non-Kids)",
+  "sku_count": 12,
+  "products": [
+    {
+      "internal_id": "starter_pack",
+      "product_id": "com.quantumprediction.doggyknight.starter_pack",
+      "reference_name": "Golden Knight - Starter Pack",
+      "type": "Non-Consumable",
+      "usd_reference_price": "1.99",
+      "localizations": {
+        "en-US": {
+          "display_name": "Starter Pack",
+          "description": "400 Coins + 120 Gems + Leaf Compass (one-time starter bundle)"
+        },
+        "zh-Hant": {
+          "display_name": "初征禮包",
+          "description": "400 金幣 + 120 寶石 + 聖葉羅盤（每人限購一次）"
+        },
+        "ja": {
+          "display_name": "初陣パック",
+          "description": "400コイン＋120ジェム＋聖葉の羅針盤（お一人様1回限り）"
+        }
+      },
+      "review_note": "Non-consumable permanent entitlement; supports Restore Purchases in Shop and Settings."
+    },
+    {
+      "internal_id": "remove_ads",
+      "product_id": "com.quantumprediction.doggyknight.remove_ads",
+      "reference_name": "Golden Knight - Permanent Ad-Free",
+      "type": "Non-Consumable",
+      "usd_reference_price": "4.99",
+      "localizations": {
+        "en-US": {
+          "display_name": "Permanent Ad-Free",
+          "description": "Permanent pass. Claim daily hero trials, free supplies, revives, and 2× coins with zero ad wait."
+        },
+        "zh-Hant": {
+          "display_name": "永久免廣告",
+          "description": "永久權益。每日角色試玩、每日免費補給、免費復活與雙倍金幣皆可免等待直接領取。"
+        },
+        "ja": {
+          "display_name": "永久広告オフ",
+          "description": "永久特典。毎日のお試しや無料補給・復活・2倍報酬を待機なしで即受取。"
+        }
+      },
+      "review_note": "Non-consumable permanent entitlement; supports Restore Purchases in Shop and Settings."
+    },
+    {
+      "internal_id": "hero_moon_sage",
+      "product_id": "com.quantumprediction.doggyknight.hero_moon_sage",
+      "reference_name": "Golden Knight - Moon Sage",
+      "type": "Non-Consumable",
+      "usd_reference_price": "1.99",
+      "localizations": {
+        "en-US": {
+          "display_name": "Moon Sage",
+          "description": "Unlock permanently, or earn free with Coins or Hero Shards."
+        },
+        "zh-Hant": {
+          "display_name": "月光賢者",
+          "description": "永久解鎖這名角色。也可用遊戲內金幣或角色碎片免費解鎖。"
+        },
+        "ja": {
+          "display_name": "ムーンセージ",
+          "description": "この騎士を永久解放。ゲーム内コインやかけらでも無料解放できます。"
+        }
+      },
+      "review_note": "Non-consumable permanent entitlement; supports Restore Purchases in Shop and Settings."
+    },
+    {
+      "internal_id": "hero_forest_ranger",
+      "product_id": "com.quantumprediction.doggyknight.hero_forest_ranger",
+      "reference_name": "Golden Knight - Forest Ranger",
+      "type": "Non-Consumable",
+      "usd_reference_price": "2.99",
+      "localizations": {
+        "en-US": {
+          "display_name": "Forest Ranger",
+          "description": "Unlock permanently, or earn free with Coins or Hero Shards."
+        },
+        "zh-Hant": {
+          "display_name": "森林遊俠",
+          "description": "永久解鎖這名角色。也可用遊戲內金幣或角色碎片免費解鎖。"
+        },
+        "ja": {
+          "display_name": "フォレストレンジャー",
+          "description": "この騎士を永久解放。ゲーム内コインやかけらでも無料解放できます。"
+        }
+      },
+      "review_note": "Non-consumable permanent entitlement; supports Restore Purchases in Shop and Settings."
+    },
+    {
+      "internal_id": "hero_shield_warden",
+      "product_id": "com.quantumprediction.doggyknight.hero_shield_warden",
+      "reference_name": "Golden Knight - Shield Warden",
+      "type": "Non-Consumable",
+      "usd_reference_price": "3.99",
+      "localizations": {
+        "en-US": {
+          "display_name": "Shield Warden",
+          "description": "Unlock permanently, or try daily via Hero Select."
+        },
+        "zh-Hant": {
+          "display_name": "聖盾守衛",
+          "description": "永久解鎖這種玩法。也可在選角頁查看每日一局試玩資格。"
+        },
+        "ja": {
+          "display_name": "シールドウォーデン",
+          "description": "この戦い方を永久解放。騎士選択で1日1回お試しも可能です。"
+        }
+      },
+      "review_note": "Non-consumable permanent entitlement; supports Restore Purchases in Shop and Settings."
+    },
+    {
+      "internal_id": "hero_storm_weaver",
+      "product_id": "com.quantumprediction.doggyknight.hero_storm_weaver",
+      "reference_name": "Golden Knight - Storm Weaver",
+      "type": "Non-Consumable",
+      "usd_reference_price": "3.99",
+      "localizations": {
+        "en-US": {
+          "display_name": "Storm Weaver",
+          "description": "Unlock permanently, or try daily via Hero Select."
+        },
+        "zh-Hant": {
+          "display_name": "風暴術士",
+          "description": "永久解鎖這種玩法。也可在選角頁查看每日一局試玩資格。"
+        },
+        "ja": {
+          "display_name": "ストームウィーバー",
+          "description": "この戦い方を永久解放。騎士選択で1日1回お試しも可能です。"
+        }
+      },
+      "review_note": "Non-consumable permanent entitlement; supports Restore Purchases in Shop and Settings."
+    },
+    {
+      "internal_id": "all_heroes",
+      "product_id": "com.quantumprediction.doggyknight.all_heroes",
+      "reference_name": "Golden Knight - All-Heroes Bundle",
+      "type": "Non-Consumable",
+      "usd_reference_price": "11.99",
+      "localizations": {
+        "en-US": {
+          "display_name": "All-Heroes Bundle",
+          "description": "Permanently unlocks all 6 heroes, including Dawn Knight. Excludes Ad-Free and Growth Fund."
+        },
+        "zh-Hant": {
+          "display_name": "全角色組合",
+          "description": "永久解鎖目前六名角色，包括黎明騎士。不包含免廣告或成長基金獎勵。"
+        },
+        "ja": {
+          "display_name": "全騎士コンプリート",
+          "description": "ドーンナイトを含む全6騎士を永久解放。広告オフ・成長ファンドは別売。"
+        }
+      },
+      "review_note": "Non-consumable permanent entitlement; supports Restore Purchases in Shop and Settings."
+    },
+    {
+      "internal_id": "growth_fund",
+      "product_id": "com.quantumprediction.doggyknight.growth_fund",
+      "reference_name": "Golden Knight - Journey Growth Fund",
+      "type": "Non-Consumable",
+      "usd_reference_price": "8.99",
+      "localizations": {
+        "en-US": {
+          "display_name": "Journey Growth Fund",
+          "description": "Unlock 10 chapter milestones totaling 1,000 Gems + 3 Epic gear pieces"
+        },
+        "zh-Hant": {
+          "display_name": "旅程成長基金",
+          "description": "通關六章 10 個里程碑，累計領取 1,000 寶石與 3 件史詩裝備"
+        },
+        "ja": {
+          "display_name": "旅の成長ファンド",
+          "description": "全6章の10マイルストーン達成で合計1,000ジェム＋エピック装備3種を獲得"
+        }
+      },
+      "review_note": "Non-consumable permanent entitlement; supports Restore Purchases in Shop and Settings."
+    },
+    {
+      "internal_id": "gems_120",
+      "product_id": "com.quantumprediction.doggyknight.gems_120",
+      "reference_name": "Golden Knight - 120 Gems",
+      "type": "Consumable",
+      "usd_reference_price": "1.99",
+      "localizations": {
+        "en-US": {
+          "display_name": "120 Gems",
+          "description": "Instant 120 Gems for Royal Forge, heroes, and cosmetic unlocks"
+        },
+        "zh-Hant": {
+          "display_name": "120 寶石",
+          "description": "立即獲得 120 寶石，可用於王室鍛造、英雄或時裝解鎖"
+        },
+        "ja": {
+          "display_name": "120 ジェム",
+          "description": "120ジェムを即時付与（王室鍛造・英雄・スキン解放に使用可能）"
+        }
+      },
+      "review_note": "Consumable gem pack credited atomically to local wallet upon StoreKit confirmation."
+    },
+    {
+      "internal_id": "gems_360",
+      "product_id": "com.quantumprediction.doggyknight.gems_360",
+      "reference_name": "Golden Knight - 360 Gems",
+      "type": "Consumable",
+      "usd_reference_price": "4.99",
+      "localizations": {
+        "en-US": {
+          "display_name": "360 Gems",
+          "description": "Instant 360 Gems for Royal Forge, heroes, and cosmetic unlocks"
+        },
+        "zh-Hant": {
+          "display_name": "360 寶石",
+          "description": "立即獲得 360 寶石，可用於王室鍛造、英雄或時裝解鎖"
+        },
+        "ja": {
+          "display_name": "360 ジェム",
+          "description": "360ジェムを即時付与（王室鍛造・英雄・スキン解放に使用可能）"
+        }
+      },
+      "review_note": "Consumable gem pack credited atomically to local wallet upon StoreKit confirmation."
+    },
+    {
+      "internal_id": "gems_800",
+      "product_id": "com.quantumprediction.doggyknight.gems_800",
+      "reference_name": "Golden Knight - 800 Gems",
+      "type": "Consumable",
+      "usd_reference_price": "9.99",
+      "localizations": {
+        "en-US": {
+          "display_name": "800 Gems",
+          "description": "Instant 800 Gems for Royal Forge, heroes, and cosmetic unlocks"
+        },
+        "zh-Hant": {
+          "display_name": "800 寶石",
+          "description": "立即獲得 800 寶石，可用於王室鍛造、英雄或時裝解鎖"
+        },
+        "ja": {
+          "display_name": "800 ジェム",
+          "description": "800ジェムを即時付与（王室鍛造・英雄・スキン解放に使用可能）"
+        }
+      },
+      "review_note": "Consumable gem pack credited atomically to local wallet upon StoreKit confirmation."
+    },
+    {
+      "internal_id": "gems_1800",
+      "product_id": "com.quantumprediction.doggyknight.gems_1800",
+      "reference_name": "Golden Knight - 1800 Gems",
+      "type": "Consumable",
+      "usd_reference_price": "19.99",
+      "localizations": {
+        "en-US": {
+          "display_name": "1800 Gems",
+          "description": "Instant 1800 Gems for Royal Forge, heroes, and cosmetic unlocks"
+        },
+        "zh-Hant": {
+          "display_name": "1800 寶石",
+          "description": "立即獲得 1800 寶石，可用於王室鍛造、英雄或時裝解鎖"
+        },
+        "ja": {
+          "display_name": "1800 ジェム",
+          "description": "1800ジェムを即時付与（王室鍛造・英雄・スキン解放に使用可能）"
+        }
+      },
+      "review_note": "Consumable gem pack credited atomically to local wallet upon StoreKit confirmation."
+    }
+  ]
+}

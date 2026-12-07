@@ -8,8 +8,13 @@
 | `listing_zh-Hant.md` | 商店頁面文字(繁體中文):名稱、簡短說明、完整說明、App Store 副標題與關鍵字 |
 | `listing_en.md` | 全球英文商店頁 ASO 文案（6 章 36 關、6 英雄犬、軍械工坊與留存賣點） |
 | `listing_ja.md` | 日本市場日文商店頁 ASO 文案（ゴールデンナイト、片手絵本RPG） |
-| `privacy_policy_zh-Hant.md` | 隱私權政策（繁中原型版）；商用 1.0 同步參閱英文版 |
+| `privacy_policy_zh-Hant.md` | 商用 v1.0 繁體中文隱私權政策（13+ 一般大眾、原生內購、自願激勵廣告與預設關閉分析） |
 | `privacy_policy_en.md` | 全球英文隱私權政策（涵蓋 13+ 一般大眾、原生內購與自願激勵廣告揭露） |
+| `privacy_policy_ja.md` | 日本市場商用 v1.0 日文隱私權政策（13歳以上一般向け・アプリ内課金・任意リワード広告） |
+| `privacy/index.html` | 零相依三語響應式 HTTPS 靜態隱私權網頁（支援 `#zh-Hant` / `#en` / `#ja`，可直接部署 GitHub Pages / Cloudflare Pages，含 `.gdignore` 不進 PCK） |
+| `generate_sku_pack.py` | 從 `catalog.tres` + `NativeStoreBridge.SKU_MAP` + `strings.csv` 單一來源產出雙平台 12 SKU 匯入包 |
+| `console/skus_google_play.csv` | Google Play Console 12 SKU 批次匯入 CSV（含三語標題說明與 USD Micros；目錄含 `.gdignore` 避開 Godot 翻譯掃描） |
+| `console/skus_app_store.json` | App Store Connect 12 SKU 結構化規格表（含 Consumable / Non-Consumable 與審核備註） |
 | `data_safety_answers.md` | Google Play「資料安全」表單建議答案（含商用 1.0 13+ 非兒童專區紅線） |
 | `app_privacy_answers.md` | Apple「App 隱私」標籤建議答案（含 StoreKit 2 / ATT 商用 1.0 清單） |
 | `content_rating_answers.md` | Google Play(IARC)與 Apple 年齡分級建議答案（含鍛造寶箱機率揭露） |
@@ -17,7 +22,7 @@
 | `screenshots/generate_store_pack.py` | 商用三語（`zh_TW`/`en`/`ja`）`1080×1920` 宣傳卡與 `1024×500` Google Play 橫幅自動產生器（自動載入 `ART_ORDER_02` 主圖與繪本框，零缺字檢查） |
 | `screenshots/generated/{zh_TW,en,ja}/` | 已產出之 **18 張**可直接上傳 App Store / Google Play 的宣傳圖（每語系 5 張 `1080×1920` 宣傳卡＋1 張 `1024×500` 拔劍橫幅，含 `.gdignore`，不進手機 PCK） |
 
-送審前請在專案根目錄執行 `python3 export/release_audit.py` 一鍵檢核體積（< 80 MB）、排除清單、多語系佔位符與商店檔案完整性；重新產出三語 `1080×1920` 宣傳卡請執行 `/usr/bin/python3 store/screenshots/generate_store_pack.py`。
+送審前請在專案根目錄執行 `python3 export/preflight_mobile.py` 一鍵檢核 6 大商用門檻（含體積 < 80 MB、排除清單、多語系佔位符、iOS TestFlight CI、三語隱私權網頁與 12 SKU 一致性）；重新產出三語 `1080×1920` 宣傳卡請執行 `/usr/bin/python3 store/screenshots/generate_store_pack.py`，更新 12 SKU 匯入包請執行 `/usr/bin/python3 store/generate_sku_pack.py`。
 原型答案只在關閉金流／廣告時成立；商用 1.0 啟用真實金流或激勵廣告前，請依各檔底部的「商用 v1.0 上架更新清單」逐項填寫。
 
 ## 自動截圖
