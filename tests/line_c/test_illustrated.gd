@@ -91,3 +91,24 @@ func test_gallery_does_not_unlock_chapters_or_change_progress() -> void:
 	gallery.call("_layout")
 	var content := gallery.get("_root") as Control
 	assert_true(SafeArea.get_safe_rect().encloses(Rect2(content.position, content.size * content.scale)), "gallery respects the notch")
+
+func test_unchanged_enemy_frame_still_tracks_flips_geometry_and_new_animation() -> void:
+	var sprite := AnimatedSprite2D.new()
+	sprite.sprite_frames = preload("res://assets/sprites/gargoyle/gargoyle_frames.tres")
+	sprite.animation = &"run"
+	add_child(sprite)
+	await wait_frames(2)
+	var skin := sprite.get_node("IllustratedActor") as Node2D
+	var original: Rect2 = skin.get("_rect")
+	sprite.offset += Vector2(2, 5)
+	sprite.flip_h = true
+	sprite.flip_v = true
+	await wait_frames(2)
+	assert_eq(skin.get("_rect"), Rect2(original.position + Vector2(2, 5), original.size))
+	assert_eq(skin.scale, Vector2(-1, -1))
+	sprite.frame = 1
+	await wait_frames(2)
+	assert_eq(skin.get("_tex"), StoryArt.actor("gargoyle", StoryArt.pose("gargoyle", &"run", 1)))
+	sprite.animation = &"idle"
+	await wait_frames(2)
+	assert_eq(skin.get("_tex"), StoryArt.actor("gargoyle", StoryArt.pose("gargoyle", &"idle", 0)))

@@ -185,8 +185,10 @@ static func is_unlocked(hero_id: StringName, chapters_cleared: int = -1, state_p
 
 
 static func active_hero(state_path: String = STATE_PATH) -> StringName:
-	var st := _read_state(state_path)
-	return st.active
+	if state_path == STATE_PATH:
+		_ensure_state()
+		return _active_id
+	return _read_state(state_path).active
 
 
 static func set_active_hero(hero_id: StringName, chapters_cleared: int = -1, state_path: String = STATE_PATH) -> Dictionary:

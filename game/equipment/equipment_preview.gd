@@ -6,31 +6,43 @@ const STAT_KEYS: Array[String] = ["attack_damage", "attack_interval", "attack_ra
 const CURVE: DifficultyData = preload("res://game/progression/difficulty.tres")
 
 static func stats(profile: Dictionary, hero: String) -> StatBlock:
+	return _stats_with_bonuses(hero, EquipmentInventory.bonuses(profile, hero))
+
+static func _stats_with_bonuses(hero: String, bonuses: Dictionary) -> StatBlock:
 	var base := HeroClasses.get_data(Characters.archetype(hero)).stats
 	var result := base.duplicate() as StatBlock
 	var training := MetaUpgradeTable.load_default()
 	if training != null:
 		training.apply_to(result, base)
-	TrickDeck.apply_modifiers(result, base, EquipmentInventory.bonuses(profile, hero).mods, CURVE.min_damage_taken_mult)
+	TrickDeck.apply_modifiers(result, base, bonuses.mods, CURVE.min_damage_taken_mult)
 	return result
 
 static func candidate(profile: Dictionary, hero: String, id: String, slot: String, level: int = 0) -> Dictionary:
 	var out := EquipmentInventory.sanitize(profile)
+	_equip_candidate(out, hero, id, slot, level)
+	return out
+
+static func _equip_candidate(out: Dictionary, hero: String, id: String, slot: String, level: int) -> void:
 	var entry := EquipmentInventory.item(id)
 	if not EquipmentInventory.fits(entry, hero, slot):
-		return out
+		return
 	out.owned[id] = clampi(level if level > 0 else int(out.owned.get(id, 1)), 1, EquipmentInventory.cap(entry))
 	EquipmentInventory.transact(out, "equip", id, hero, slot)
-	return out
 
 static func compare(profile: Dictionary, hero: String, id: String, slot: String, upgrade: bool = false) -> Dictionary:
 	var entry := EquipmentInventory.item(id)
 	if not EquipmentInventory.fits(entry, hero, slot):
 		return {}
-	var level := maxi(1, int(profile.owned.get(id, 0)))
-	var before := candidate(profile, hero, id, slot, level) if upgrade else EquipmentInventory.sanitize(profile)
-	var after := candidate(profile, hero, id, slot, mini(level + 1, EquipmentInventory.cap(entry)) if upgrade else level)
-	return compare_loadouts(before, after, hero)
+	var before := EquipmentInventory.sanitize(profile)
+	var level := maxi(1, int(before.owned.get(id, 0)))
+	if upgrade:
+		_equip_candidate(before, hero, id, slot, level)
+	var after := before.duplicate(true)
+	if upgrade:
+		after.owned[id] = mini(level + 1, EquipmentInventory.cap(entry))
+	else:
+		_equip_candidate(after, hero, id, slot, level)
+	return _compare_clean(before, after, hero)
 
 static func compare_element(profile: Dictionary, hero: String, id: String, element: String) -> Dictionary:
 	var entry := EquipmentInventory.item(id)
@@ -40,9 +52,13 @@ static func compare_element(profile: Dictionary, hero: String, id: String, eleme
 	var after := before.duplicate(true)
 	if not EquipmentInventory.transact(after, "attune", id, hero, element).ok:
 		return {}
-	return compare_loadouts(before, after, hero)
+	return _compare_clean(before, after, hero)
 
 static func compare_loadouts(before: Dictionary, after: Dictionary, hero: String) -> Dictionary:
-	return {"before": stats(before, hero), "after": stats(after, hero),
-		"before_bonuses": EquipmentInventory.bonuses(before, hero),
-		"after_bonuses": EquipmentInventory.bonuses(after, hero)}
+	return _compare_clean(EquipmentInventory.sanitize(before), EquipmentInventory.sanitize(after), hero)
+
+static func _compare_clean(before: Dictionary, after: Dictionary, hero: String) -> Dictionary:
+	var before_bonuses := EquipmentInventory.bonuses_from_sanitized(before, hero)
+	var after_bonuses := EquipmentInventory.bonuses_from_sanitized(after, hero)
+	return {"before": _stats_with_bonuses(hero, before_bonuses), "after": _stats_with_bonuses(hero, after_bonuses),
+		"before_bonuses": before_bonuses, "after_bonuses": after_bonuses}

@@ -18,13 +18,13 @@ jobs:
       github.repository == 'QuantumPrediction/DoggyKnight' &&
       (github.event_name == 'push' ||
        (github.event.pull_request.head.repo.full_name == github.repository &&
-        github.head_ref == 'codex/camp-games-workshop'))
+        (github.head_ref == 'codex/camp-games-workshop' || github.head_ref == 'perf/combat-frame-cost')))
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       REPOSITORY: ${{ github.repository }}
       CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-      BASELINE_SHA: c83fcbe934f82a195dcb0cb2fe1b1d5251bc4e9e
+      BASELINE_SHA: ${{ github.head_ref == 'perf/combat-frame-cost' && github.event.pull_request.base.sha || 'c83fcbe934f82a195dcb0cb2fe1b1d5251bc4e9e' }}
     steps:
       - name: Fetch exact public revisions without credentials
         shell: bash
