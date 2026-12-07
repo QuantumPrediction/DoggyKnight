@@ -23,10 +23,12 @@ const IDS: Array[StringName] = [&"vitality", &"strength", &"agility", &"loyalty"
 @export var entries: Array[MetaUpgrade] = []
 
 
+static var _default_table: MetaUpgradeTable
+
 static func load_default() -> MetaUpgradeTable:
-	if not ResourceLoader.exists(DEFAULT_PATH):
-		return null
-	return load(DEFAULT_PATH) as MetaUpgradeTable
+	if _default_table == null and ResourceLoader.exists(DEFAULT_PATH):
+		_default_table = load(DEFAULT_PATH) as MetaUpgradeTable
+	return _default_table
 
 
 ## 目前的效果(用正式的升級表):等級 × per_level。找不到升級表或 id 時傳回 0。

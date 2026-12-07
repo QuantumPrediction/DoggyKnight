@@ -18,13 +18,13 @@ jobs:
       github.repository == 'QuantumPrediction/DoggyKnight' &&
       (github.event_name == 'push' ||
        (github.event.pull_request.head.repo.full_name == github.repository &&
-        github.head_ref == 'codex/camp-games-workshop'))
+        (github.head_ref == 'codex/camp-games-workshop' || github.head_ref == 'perf/combat-frame-cost')))
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       REPOSITORY: ${{ github.repository }}
       CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-      BASELINE_SHA: c83fcbe934f82a195dcb0cb2fe1b1d5251bc4e9e
+      BASELINE_SHA: ${{ github.head_ref == 'perf/combat-frame-cost' && github.event.pull_request.base.sha || 'c83fcbe934f82a195dcb0cb2fe1b1d5251bc4e9e' }}
     steps:
       - name: Fetch exact public revisions without credentials
         shell: bash
@@ -72,6 +72,25 @@ jobs:
             --capture-script "$GITHUB_WORKSPACE/project/tools/capture_camp_workshop.gd" \
             --expected "$GITHUB_WORKSPACE/project/tools/render_validation/expected-frames.json" \
             --output "$RUNNER_TEMP/camp-review/source-pair" --timeout 180
+
+      - name: Measure the same boss encounter with OpenGL drawing enabled
+        if: github.head_ref == 'perf/combat-frame-cost'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/camp-before/tools/perf"
+          cp project/tools/perf/combat_bench.{gd,tscn} "$RUNNER_TEMP/camp-before/tools/perf/"
+          export LIBGL_ALWAYS_SOFTWARE=1
+          for version in before after after before before after; do
+            source="$GITHUB_WORKSPACE/project"
+            if [[ "$version" == before ]]; then source="$RUNNER_TEMP/camp-before"; fi
+            log="$RUNNER_TEMP/camp-review/gl-bench-$version.log"
+            XDG_DATA_HOME="$RUNNER_TEMP/bench-$version" xvfb-run -a "$RUNNER_TEMP/godot" \
+              --path "$source" --rendering-driver opengl3 --disable-vsync --audio-driver Dummy \
+              --fixed-fps 60 --resolution 360x640 res://tools/perf/combat_bench.tscn >>"$log" 2>&1
+            if grep -q 'SCRIPT ERROR' "$log"; then cat "$log"; exit 1; fi
+            grep -E '^OpenGL|^BENCH' "$log" | tail -4
+          done
 
       - name: Preserve raw PNGs, per-frame results and failed diagnostics
         if: always()

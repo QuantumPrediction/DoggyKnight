@@ -59,8 +59,11 @@ static func texture(id: String) -> Texture2D:
 	return _textures[id] as Texture2D
 
 static func cell(id: String, column: int, row: int, columns: int = 4, rows: int = 4) -> Texture2D:
-	var key := "%s/%d/%d/%d/%d" % [id, column, row, columns, rows]
-	if not _cells.has(key):
+	var key := Vector4i(column, row, columns, rows)
+	if not _cells.has(id):
+		_cells[id] = {}
+	var cells: Dictionary = _cells[id]
+	if not cells.has(key):
 		var sheet := texture(id)
 		if sheet == null:
 			return null
@@ -80,8 +83,8 @@ static func cell(id: String, column: int, row: int, columns: int = 4, rows: int 
 			tex.region.position.y = sheet.get_height() * cuts[row] + 1
 			tex.region.size.y = sheet.get_height() * (cuts[row + 1] - cuts[row]) - 2
 		tex.filter_clip = true
-		_cells[key] = tex
-	return _cells[key] as Texture2D
+		cells[key] = tex
+	return cells[key] as Texture2D
 
 static func actor(code: String, pose: int = 0) -> Texture2D:
 	if code == "camp_goldie" or code == "scarecrow_archer":

@@ -20,6 +20,10 @@ var _revive_next_mirror := false
 var _revive_blend := 0.0
 enum RunView { SIDE, FRONT, REAR, FRONT_DIAGONAL, REAR_DIAGONAL }
 var _run_view := RunView.SIDE
+var _frame_driven := false
+var _frame_dirty := true
+var _last_flip_h := false
+var _last_flip_v := false
 
 func _ready() -> void:
 	sprite = get_parent() as AnimatedSprite2D
@@ -61,7 +65,18 @@ func _ready() -> void:
 			StoryArt.texture("motion/scarecrow_swing")
 	if _walker != null:
 		StoryArt.texture("motion/diagonal_" + actor_code)
+	# These actors use discrete SpriteFrames. Directional walkers, waking dogs,
+	# mutable chest tiers and hero poses also depend on live gameplay state.
+	_frame_driven = _walker == null and actor_code not in ["goldie", "camp_goldie", "chest"] and not sprite is OneShotFx
+	if _frame_driven:
+		sprite.frame_changed.connect(_invalidate_frame)
+		sprite.animation_changed.connect(_invalidate_frame)
+		sprite.sprite_frames_changed.connect(_invalidate_frame)
+		sprite.item_rect_changed.connect(_invalidate_frame)
 	_update()
+
+func _invalidate_frame() -> void:
+	_frame_dirty = true
 
 func _process(delta: float) -> void:
 	if _bulldog != null and is_instance_valid(_party_lead):
@@ -79,6 +94,12 @@ func _hero_leveled_up(level: int) -> void:
 func _update() -> void:
 	if sprite == null or sprite.sprite_frames == null:
 		return
+	if _frame_driven:
+		if not _frame_dirty and _last_flip_h == sprite.flip_h and _last_flip_v == sprite.flip_v:
+			return
+		_frame_dirty = false
+		_last_flip_h = sprite.flip_h
+		_last_flip_v = sprite.flip_v
 	var count := sprite.sprite_frames.get_frame_count(sprite.animation)
 	if count <= 0:
 		return
