@@ -527,6 +527,20 @@
       "height": 256,
       "bytes": 78650,
       "sha256": "e08e39464c85039b8a1d8cbc17334d051757b980a811b49d7e1e8a0d74da46e9"
+    },
+    {
+      "file": "assets/illustrated/combat/class_light.webp",
+      "width": 627,
+      "height": 627,
+      "bytes": 129440,
+      "sha256": "81576dbc5cf3a4f95b4efa267b4f67e6c22f1f101ab42165cc67302181b69683"
+    },
+    {
+      "file": "assets/illustrated/combat/oak.webp",
+      "width": 256,
+      "height": 384,
+      "bytes": 43874,
+      "sha256": "d4b0c0f9de72bac1345e656195c7c63b6a3d04286a34d435ec78f47827ca17c9"
     }
   ]
 }

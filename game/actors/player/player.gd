@@ -598,6 +598,7 @@ func _swing() -> void:
 	var slash := CombatFx.spawn(self, &"slash", global_position + facing.normalized() * 10.0, facing.angle(),
 			Vector2.ONE * (1.35 if power else 1.0), slash_tint)
 	if slash != null:
+		slash.strike_role = loadout.id
 		# 預設圖是一個方向的弧光(朝左時鏡像);每一下反過來一次,看起來是上下交替揮。
 		slash.flip_v = (facing.x < 0.0) != _swing_down
 	_spawn_trail(eff_range, power)
@@ -669,7 +670,9 @@ func _strike(enemy: Node2D, damage: int, knockback: float,
 		enemy.call(&"take_damage", damage)
 	if not paint_impact or (is_instance_valid(body) and body.hp >= before):
 		return
-	CombatFx.spawn(self, &"hit_spark", spark_at, randf() * TAU)
+	var spark := CombatFx.spawn(self, &"hit_spark", spark_at, randf() * TAU)
+	if spark != null:
+		spark.strike_role = loadout.id
 	if burst:
 		CombatFx.particles(self, &"hit_burst", spark_at)
 		if style == DamageNumber.Style.CRIT:
