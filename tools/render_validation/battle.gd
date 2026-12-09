@@ -46,7 +46,8 @@ func _fight(room: Array) -> void:
 	player.set_physics_process(false)
 	var target := arena.spawn_enemy(room[2], player.position + Vector2(room[3], 0)) as EnemyBase
 	target.set_physics_process(false)
-	for pos in [Vector2(39, 86), Vector2(136, 108), Vector2(127, 240)]:
+	var original_hp := target.hp
+	for pos in [Vector2(39, 86), Vector2(147, 85), Vector2(120, 257)]:
 		var extra := arena.spawn_enemy(&"scarecrow_archer" if pos.x < 50 else room[2], pos)
 		extra.set_physics_process(false)
 	for tick in 4:
@@ -68,7 +69,7 @@ func _fight(room: Array) -> void:
 			release_tick = tick
 		if released and tick == release_tick + 5 and room[0] != &"golden_knight":
 			await _snap("flight")
-		if player.last_swing_hits > 0:
+		if player.last_swing_hits > 0 and target.hp < original_hp:
 			for i in 3:
 				await get_tree().process_frame
 			await _snap("contact")
