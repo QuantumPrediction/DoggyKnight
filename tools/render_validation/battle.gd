@@ -67,7 +67,7 @@ func _fight(room: Array) -> void:
 			await _snap("release")
 			released = true
 			release_tick = tick
-		if released and tick == release_tick + 5 and room[0] != &"golden_knight":
+		if released and tick == release_tick + 11 and room[0] != &"golden_knight":
 			await _snap("flight")
 		if player.last_swing_hits > 0 and target.hp < original_hp:
 			for i in 3:

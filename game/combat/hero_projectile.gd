@@ -100,8 +100,10 @@ func _physics_process(delta: float) -> void:
 			return
 	global_position = to
 	remaining -= distance
+	_paint_distance += distance
+	if _paint_distance < 36.0 + distance:
+		queue_redraw()
 	if not _flight_frames.is_empty():
-		_paint_distance += distance
 		var drawing := _flight_frames[floori(_paint_distance / 4.0) % _flight_frames.size()]
 		if _tex != drawing:
 			_tex = drawing
@@ -127,6 +129,8 @@ func _draw() -> void:
 	var dim := Vector2(14, 14) if loadout.id == &"mage" else Vector2(16, 16)
 	var pivot := Vector2(0.74, 0.5) if loadout.id == &"mage" else Vector2(0.96, 0.5)
 	# Keep the leading glint behind the swept hit point even when mirrored.
-	if _wake != null and not ultimate:
-		draw_texture_rect(_wake, Rect2(-24, -5, 23, 10), false, Color(1, 1, 1, 0.92))
+	var length := clampf(_paint_distance - 13.0, 0.0, 23.0)
+	if _wake != null and not ultimate and length > 0.0:
+		var height := minf(10.0, length * 0.7)
+		draw_texture_rect(_wake, Rect2(-length - 1.0, -height * 0.5, length, height), false, Color(1, 1, 1, 0.92))
 	draw_texture_rect(_tex, Rect2(-dim * pivot, dim), false)

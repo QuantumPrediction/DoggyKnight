@@ -354,8 +354,8 @@ func _draw_strike() -> void:
 	var span: float = [0.78, 1.0, 1.14, 1.2][frame]
 	var size := _rect.size * span
 	if slash:
-		size *= Vector2(0.87, 1.06)
-	var center := _rect.get_center()
+		size *= Vector2(0.72, 0.9)
+	var center := _rect.get_center() + (Vector2(5, 0) if slash else Vector2.ZERO)
 	if strength > 0.0:
 		draw_texture_rect(_stroke, Rect2(center - size * 0.5, size), false, Color(1, 1, 1, strength))
 	draw_texture_rect(_tex, _rect, false, Color(1, 1, 1, 1.0 - strength * 0.72))
