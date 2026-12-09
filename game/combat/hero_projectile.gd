@@ -14,6 +14,7 @@ var damage: int = 0
 var hits: int = 0
 var hit_ids: Array[int] = []
 var _tex: Texture2D
+var _wake: Texture2D
 var _flight_frames: Array[Texture2D] = []
 var _paint_distance: float = 0.0
 
@@ -52,6 +53,7 @@ func _ready() -> void:
 			trail.z_as_relative = false
 			trail.z_index = -4
 			add_child(trail)
+	_wake = StoryArt.class_light(loadout.id, StoryArt.Light.TRAIL)
 	rotation = direction.angle()
 	z_index = 2
 
@@ -124,4 +126,7 @@ func _draw() -> void:
 	# Register the spell core and the arrow tip at the position used by swept collision.
 	var dim := Vector2(14, 14) if loadout.id == &"mage" else Vector2(16, 16)
 	var pivot := Vector2(0.74, 0.5) if loadout.id == &"mage" else Vector2(0.96, 0.5)
+	# Keep the leading glint behind the swept hit point even when mirrored.
+	if _wake != null and not ultimate:
+		draw_texture_rect(_wake, Rect2(-24, -5, 23, 10), false, Color(1, 1, 1, 0.92))
 	draw_texture_rect(_tex, Rect2(-dim * pivot, dim), false)

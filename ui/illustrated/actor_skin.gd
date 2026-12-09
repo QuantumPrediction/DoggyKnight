@@ -1,6 +1,11 @@
 extends Node2D
 ## Original SpriteFrames still own the timing, completion signal and combat dimensions.
+const HERO_INK := preload("res://ui/illustrated/hero_ink.gdshader")
+const HERO_ZOOM := 1.18
 var actor_code: String = ""
+var _charge: Texture2D
+var _charging := false
+var _stroke: Texture2D
 var sprite: AnimatedSprite2D
 var _tex: Texture2D
 var _rect: Rect2
@@ -35,6 +40,11 @@ func _ready() -> void:
 		StoryArt.prepare_combat_paint(role)
 		StoryArt.texture("motion/diagonal_" + String(GameState.current_character()))
 		if _player != null:
+			use_parent_material = false
+			var ink := ShaderMaterial.new()
+			ink.shader = HERO_INK
+			material = ink
+			_charge = StoryArt.class_light(role, StoryArt.Light.CHARGE)
 			_worn = WornGear.new()
 			_worn.configure(StringName(GameState.equipment_identity()), GameState.run_equipment, GameState.hero_level)
 			if _worn.rank > 0 or _worn.armor_grade > 0 or _worn.weapon_grade > 0:
@@ -63,6 +73,11 @@ func _ready() -> void:
 			_swing_enemy = enemy
 			_walker = enemy
 			StoryArt.texture("motion/scarecrow_swing")
+	if sprite is OneShotFx:
+		var effect := sprite as OneShotFx
+		if effect.strike_role != &"":
+			var phase := StoryArt.Light.TRAIL if actor_code == "fx:slash" else StoryArt.Light.IMPACT
+			_stroke = StoryArt.class_light(effect.strike_role, phase)
 	if _walker != null:
 		StoryArt.texture("motion/diagonal_" + actor_code)
 	# These actors use discrete SpriteFrames. Directional walkers, waking dogs,
@@ -212,6 +227,12 @@ func _update() -> void:
 		_revive_next_rect = second.rect
 		_revive_next_mirror = bool(second.flip) != flip
 		_revive_blend = smoothstep(0.45, 1.0, phase - index)
+	if _player != null:
+		var sole := at.y + size.y * (1.0 if active_rt != &"" else StoryArt.HERO_SOLE_Y / StoryArt.HERO_TILE.y)
+		var anchor := Vector2(at.x + size.x * 0.5, sole)
+		rect = _enlarge(rect, anchor)
+		if _revive_next != null:
+			_revive_next_rect = _enlarge(_revive_next_rect, anchor)
 	var breath := 1.0
 	if actor_code == "goldie" and revive_phase < 0.0 and sprite.animation in [&"idle", &"sleep"]:
 		breath += 0.012 * sin(TAU * (sprite.frame + sprite.frame_progress) / count)
@@ -219,10 +240,16 @@ func _update() -> void:
 	# Anchor the idle breath at the painted soles rather than bobbing the entire body.
 	position.y = (at.y + size.y * StoryArt.HERO_SOLE_Y / StoryArt.HERO_TILE.y) * (1.0 - breath) * (-1.0 if sprite.flip_v else 1.0)
 	sprite.self_modulate.a = 0.0 if texture != null else 1.0
-	if texture != _tex or rect != _rect or previous_blend != _wake_blend or previous_revive_blend != _revive_blend:
+	var charging := _charge != null and sprite.animation == &"attack" and sprite.frame == 0 and not sprite.is_playing()
+	if charging != _charging or texture != _tex or rect != _rect or previous_blend != _wake_blend or previous_revive_blend != _revive_blend:
+		_charging = charging
 		_tex = texture
 		_rect = rect
 		queue_redraw()
+
+
+func _enlarge(rect: Rect2, anchor: Vector2) -> Rect2:
+	return Rect2(anchor + (rect.position - anchor) * HERO_ZOOM, rect.size * HERO_ZOOM)
 
 
 func _paint_rect(texture: Texture2D, at: Vector2, size: Vector2, premium_pose: int, registered: bool) -> Rect2:
@@ -300,8 +327,38 @@ func _draw() -> void:
 			draw_texture_rect(_wake_next, _rect, false, Color(1, 1, 1, _wake_blend))
 		elif _worn != null:
 			_worn.draw_hero(self, _tex, _rect)
+			if _charging:
+				_draw_charge()
+		elif _stroke != null:
+			_draw_strike()
 		else:
 			draw_texture_rect(_tex, _rect, false)
+
+
+func _draw_charge() -> void:
+	# Reuse the fittings' registered coordinates so the gleam follows the pose.
+	var pose := WornGear.SOCKETS.locate(_worn.hero, _tex)
+	var point := Vector2(0.72, 0.32)
+	if not pose.is_empty():
+		var pin := 5 if _worn.hero == "knight" and pose.size() == 7 else 2
+		point = Vector2(pose[pin], pose[pin + 1]) / StoryArt.HERO_TILE
+	draw_texture_rect(_charge, Rect2(_rect.position + point * _rect.size - Vector2(6, 6), Vector2(12, 12)), false)
+
+
+func _draw_strike() -> void:
+	var frame := clampi(sprite.frame, 0, 3)
+	var slash := actor_code == "fx:slash"
+	# Use the live four-frame clock. A brief bright core gives way to the
+	# original hand-drawn follow-through, including its alternating direction.
+	var strength: float = [0.86, 1.0, 0.48, 0.0][frame]
+	var span: float = [0.78, 1.0, 1.14, 1.2][frame]
+	var size := _rect.size * span
+	if slash:
+		size *= Vector2(0.87, 1.06)
+	var center := _rect.get_center()
+	if strength > 0.0:
+		draw_texture_rect(_stroke, Rect2(center - size * 0.5, size), false, Color(1, 1, 1, strength))
+	draw_texture_rect(_tex, _rect, false, Color(1, 1, 1, 1.0 - strength * 0.72))
 
 
 func _draw_combat_paint(texture: Texture2D, rect: Rect2, opacity: float, mirrored: bool) -> void:
