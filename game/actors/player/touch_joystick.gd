@@ -60,6 +60,10 @@ func get_vector() -> Vector2:
 	return drag.normalized() * strength
 
 
+func aim_travel() -> Vector2:
+	return ((_current - _origin) / maxf(radius, 1.0)).limit_length() if is_active() else Vector2.ZERO
+
+
 func is_active() -> bool:
 	return _index >= 0
 

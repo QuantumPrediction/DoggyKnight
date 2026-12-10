@@ -11,6 +11,7 @@ var status: Dictionary = {}
 var meter: float = 0.0
 var accent := Color("b8ddcd")
 var warning_active: bool = false
+var counter_active: bool = false
 var _ended: bool = false
 var _hero: StringName = &""
 var _panel := StyleBoxFlat.new()
@@ -63,7 +64,6 @@ func _on_status(value: Dictionary) -> void:
 		key = "UI_TACTIC_WARNING_OVERLAP"
 	elif warning_active:
 		key = "UI_TACTIC_WARNING_LOCKED" if int(status.get("locked_warning_count", 0)) > 0 else "UI_TACTIC_WARNING_TRACKING"
-	action.size.x = WIDTH - (18.0 if warning_active else 8.0)
 	action.add_theme_color_override("font_color", Color("ffe0ae") if warning_active else Color("fff0cf"))
 	_panel.border_color = Color("edb779") if warning_active else Color("a68d62cc")
 	_panel.set_border_width_all(2 if warning_active else 1)
@@ -78,6 +78,21 @@ func _on_status(value: Dictionary) -> void:
 	if not character.is_empty():
 		detail.text = tr(character.key)
 		meter = clampf(float(character.fraction), 0.0, 1.0)
+	var counter_key := String(status.get("counter_key", ""))
+	var show_counter := not warning_active and not counter_key.is_empty()
+	if counter_active != show_counter:
+		counter_active = show_counter
+		action.add_theme_font_size_override("font_size", 7 if counter_active else 6)
+		action.position.x = 15.0 if counter_active else 4.0
+		detail.position.x = action.position.x
+		detail.size.x = WIDTH - detail.position.x - 4.0
+	action.size.x = WIDTH - action.position.x - (14.0 if warning_active else 4.0)
+	if counter_active:
+		action.text = tr(counter_key)
+		detail.text = tr("UI_COUNTER_WINDOW") % (ceilf(float(status.counter_left) * 10.0) / 10.0)
+		meter = clampf(float(status.counter_left) / float(status.counter_window), 0.0, 1.0)
+		_panel.border_color = Color("efc171")
+		action.add_theme_color_override("font_color", Color("ffe5a3"))
 	match status.roll:
 		&"absent": dodge.text = tr("UI_TACTIC_DODGE")
 		&"rolling": dodge.text = tr("UI_TACTIC_ROLL_ACTIVE") % (ceilf(float(status.roll_active_left) * 10.0) / 10.0)
@@ -100,6 +115,8 @@ func resume_after_revive() -> void:
 
 func _draw() -> void:
 	draw_style_box(_panel, Rect2(Vector2.ZERO, size))
+	if counter_active:
+		draw_texture_rect(CompanionGuardControl.ICON, Rect2(2, 4, 12, 12), false)
 	if warning_active:
 		# A steady shape + words, not colour or flashing alone. No extra HUD area.
 		var center := Vector2(WIDTH - 7, 6)
@@ -108,4 +125,4 @@ func _draw() -> void:
 		draw_line(center + Vector2(0, -1), center + Vector2(0, 1), Color("ffe0ae"), 1.0)
 		draw_circle(center + Vector2(0, 2.2), 0.5, Color("ffe0ae"))
 	draw_rect(Rect2(4, METER_Y, size.x - 8, 1.5), Color("45615db8"))
-	draw_rect(Rect2(4, METER_Y, (size.x - 8) * meter, 1.5), accent)
+	draw_rect(Rect2(4, METER_Y, (size.x - 8) * meter, 1.5), Color("f5cf81") if counter_active else accent)

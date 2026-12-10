@@ -71,7 +71,9 @@ var _banner_tween: Tween
 var _ultimate_ready: bool = false
 var _boss_level: bool = false
 var _boss_banner_shown: bool = false
-var _last_layout_key: String = ""
+var _last_safe_rect: Rect2
+var _last_screen_size: Vector2
+var _last_left_handed: bool
 var _time: float = 0.0
 var _pop_tween: Tween
 var _celebration_tween: Tween
@@ -124,8 +126,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_time += delta
 	# 安全區可能在不改變畫面大小的情況下改變(例如沙盒切換模擬瀏海)。
-	var key := _layout_key()
-	if key != _last_layout_key:
+	if _last_safe_rect != SafeArea.get_safe_rect() or _last_screen_size != SafeArea.get_screen_size() or _last_left_handed != ControlsConfig.is_left_handed():
 		relayout()
 	_update_heartbeat()
 
@@ -365,13 +366,11 @@ func _make_bar(bar_name: String, fill: Color, light: Color, dark: Color, icon: T
 # 版面
 # --------------------------------------------------------------------------
 
-func _layout_key() -> String:
-	return "%s|%s|%s" % [SafeArea.get_safe_rect(), SafeArea.get_screen_size(), ControlsConfig.is_left_handed()]
-
-
 func relayout() -> void:
-	_last_layout_key = _layout_key()
-	apply_layout(SafeArea.get_safe_rect(), SafeArea.get_game_rect())
+	_last_safe_rect = SafeArea.get_safe_rect()
+	_last_screen_size = SafeArea.get_screen_size()
+	_last_left_handed = ControlsConfig.is_left_handed()
+	apply_layout(_last_safe_rect, SafeArea.get_game_rect())
 
 
 ## 依安全區與遊戲區排列所有元件(畫面座標,邏輯像素)。測試可直接呼叫。

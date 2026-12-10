@@ -92,6 +92,9 @@ var _arena_margin: Vector2 = Vector2(6, 6)
 var _swing_down: bool = true
 var _ult_left: float = -1.0
 var _ult_overlay: ScreenTint
+var _thumb_anchor := Vector2.ZERO
+var _thumb_turn_left := 0.0
+var _thumb_extra_used := 0.0
 var _cheer_left: float = 0.0
 var _cheer_count: int = 0
 ## Painted footfalls use ground distance. Combat continues to use the original SpriteFrames clock.
@@ -144,6 +147,7 @@ func _enter_tree() -> void:
 
 
 func _exit_tree() -> void:
+	_end_ultimate_guide()
 	ControlsConfig.disconnect_dash(_on_dash_requested)
 
 
@@ -514,13 +518,14 @@ func _update_attack(delta: float, moving: bool) -> void:
 			_start_windup()
 
 
+func _normal_attack_reach() -> float:
+	return character_behavior.reach(GameState.player_stats.attack_range * float(_rt_spec().get("range_mult", 1.0)))
+
+
 func _start_windup() -> void:
-	var stats := GameState.player_stats
-	var rt := _rt_spec()
-	var reach_mult := float(rt.get("range_mult", 1.0))
 	# Commit only when a target is actually within reach (including its body radius).
 	# Searching farther made melee spend cooldown on empty space before enemies arrived.
-	_attack_target = _nearest_enemy(character_behavior.reach(stats.attack_range * reach_mult))
+	_attack_target = _nearest_enemy(_normal_attack_reach())
 	if _attack_target == null:
 		return
 	if _attack_target != null:
@@ -598,6 +603,7 @@ func _swing() -> void:
 	var slash := CombatFx.spawn(self, &"slash", global_position + facing.normalized() * 10.0, facing.angle(),
 			Vector2.ONE * (1.35 if power else 1.0), slash_tint)
 	if slash != null:
+		slash.strike_role = loadout.id
 		# 預設圖是一個方向的弧光(朝左時鏡像);每一下反過來一次,看起來是上下交替揮。
 		slash.flip_v = (facing.x < 0.0) != _swing_down
 	_spawn_trail(eff_range, power)
@@ -669,7 +675,9 @@ func _strike(enemy: Node2D, damage: int, knockback: float,
 		enemy.call(&"take_damage", damage)
 	if not paint_impact or (is_instance_valid(body) and body.hp >= before):
 		return
-	CombatFx.spawn(self, &"hit_spark", spark_at, randf() * TAU)
+	var spark := CombatFx.spawn(self, &"hit_spark", spark_at, randf() * TAU)
+	if spark != null:
+		spark.strike_role = loadout.id
 	if burst:
 		CombatFx.particles(self, &"hit_burst", spark_at)
 		if style == DamageNumber.Style.CRIT:
@@ -713,11 +721,10 @@ func use_ultimate() -> bool:
 	_hitstop_left = 0.0
 	velocity = Vector2.ZERO
 	var windup := maxf(0.0, feel.ultimate_windup)
-	invuln_left = maxf(invuln_left, windup + tuning.ultimate_invuln_time)
-	# 所有敵人停頓(包括範圍外的),斬下之後再多停一下。
-	for node in get_tree().get_nodes_in_group(ENEMY_GROUP):
-		if node.has_method(&"apply_hitstop"):
-			node.call(&"apply_hitstop", windup + feel.ultimate_freeze_after)
+	_thumb_anchor = joystick.aim_travel() if joystick != null else Vector2.ZERO
+	_thumb_turn_left = 0.0
+	_thumb_extra_used = 0.0
+	_hold_ultimate(windup)
 	# Below GroundFx (-10) and live enemy marks (-1), above the illustrated ground (-100).
 	_ult_overlay = CombatFx.tint(self, Color(0.03, 0.0, 0.1, feel.ultimate_dark_alpha),
 			maxf(feel.ultimate_dark_time, windup + 0.2), 0.08, 0.35, -12)
@@ -726,6 +733,7 @@ func use_ultimate() -> bool:
 		_ult_overlay.charge_at = global_position
 		_ult_overlay.charge_facing = facing
 		_ult_overlay.charge_seconds = windup
+	_update_cast_guide()
 	z_index = ULT_Z
 	# 舉劍:停在攻擊動畫的第一格,身體拉高。
 	_play(&"attack", true)
@@ -763,18 +771,60 @@ func is_ultimate_charging() -> bool:
 	return _ult_left >= 0.0
 
 
+func _hold_ultimate(remaining: float) -> void:
+	invuln_left = maxf(invuln_left, remaining + tuning.ultimate_invuln_time)
+	for node in get_tree().get_nodes_in_group(ENEMY_GROUP):
+		if node.has_method(&"apply_hitstop"):
+			node.call(&"apply_hitstop", remaining + feel.ultimate_freeze_after)
+
+
+func _allow_thumb_turn(delta: float) -> void:
+	if loadout.id == &"knight" or _override_active or joystick == null or not joystick.is_active() \
+			or not joystick.get_vector().is_equal_approx(get_move_input()):
+		_thumb_anchor = Vector2.ZERO
+		_thumb_turn_left = 0.0
+		if _thumb_extra_used > 0.0:
+			_ult_left = -1.0
+		return
+	_thumb_turn_left = maxf(0.0, _thumb_turn_left - delta)
+	var travel := joystick.aim_travel()
+	if travel.distance_to(_thumb_anchor) >= feel.thumb_aim_motion_threshold:
+		_thumb_anchor = travel
+		_thumb_turn_left = feel.thumb_aim_settle_time
+	if _ult_left >= 0.0:
+		return
+	var extra := minf(_thumb_turn_left, feel.thumb_aim_extra_limit - _thumb_extra_used)
+	if extra <= 0.0 or _ult_left + extra < 0.0:
+		return
+	_ult_left += extra
+	_thumb_extra_used += extra
+	_hold_ultimate(_ult_left)
+	if is_instance_valid(_ult_overlay):
+		_ult_overlay.holding_turn = true
+
+
 func _tick_ultimate(delta: float) -> void:
 	velocity = Vector2.ZERO
 	_ult_left -= delta
+	_allow_thumb_turn(delta)
+	if _ult_left >= 0.0:
+		_update_cast_guide()
 	# 蓄力時越舉越高、微微發抖。
-	var t := 1.0 - clampf(_ult_left / maxf(feel.ultimate_windup, 0.001), 0.0, 1.0)
+	var t := 1.0 if _thumb_extra_used > 0.0 else 1.0 - clampf(_ult_left / maxf(feel.ultimate_windup, 0.001), 0.0, 1.0)
 	sprite.position = Vector2(roundf(sin(t * 60.0) * 0.5), -2.0 - roundf(2.0 * t))
 	if _ult_left < 0.0:
 		_ultimate_strike()
 
 
+func _end_ultimate_guide() -> void:
+	if is_instance_valid(_ult_overlay):
+		_ult_overlay.aim_loadout = null
+		_ult_overlay.holding_turn = false
+
+
 func _ultimate_strike() -> void:
 	_ult_left = -1.0
+	_end_ultimate_guide()
 	character_behavior.on_ultimate()
 	var ult_mult := tuning.ultimate_damage_mult
 	if GameState.mode == &"endless":
@@ -1188,7 +1238,7 @@ func _has_enemies() -> bool:
 	return false
 
 
-func _nearest_enemy(max_distance: float) -> Node2D:
+func _nearest_enemy(max_distance: float, aim := Vector2.ZERO) -> Node2D:
 	var best: Node2D = null
 	var best_distance := INF
 	for node in get_tree().get_nodes_in_group(ENEMY_GROUP):
@@ -1197,6 +1247,8 @@ func _nearest_enemy(max_distance: float) -> Node2D:
 			continue
 		var d := global_position.distance_to(enemy.global_position) - _radius_of(enemy)
 		if d > max_distance:
+			continue
+		if aim != Vector2.ZERO and aim.dot(global_position.direction_to(enemy.global_position)) < cos(deg_to_rad(tuning.ultimate_aim_cone_degrees)):
 			continue
 		# v2.6:變成石頭的石像鬼打不動,附近有別的敵人時先打別的。
 		if enemy.has_method(&"is_stone") and bool(enemy.call(&"is_stone")):
@@ -1390,6 +1442,7 @@ func _go_down() -> void:
 	_blink_left = 0.0
 	_windup_left = -1.0
 	_ult_left = -1.0
+	_end_ultimate_guide()
 	_hitstop_left = 0.0
 	z_index = 0
 	velocity = Vector2.ZERO
@@ -1528,17 +1581,40 @@ func projectile_impact_damage(mult: float, is_ultimate: bool) -> int:
 	return CombatMath.player_damage(GameState.player_stats, GameState.next_level_bonus, mult)
 
 
-func _class_ultimate() -> Vector2:
-	var target := _nearest_enemy(GameState.player_stats.attack_range)
+func _ranged_ultimate_point() -> Vector2:
+	var reach := GameState.player_stats.attack_range
+	var stick := get_move_input()
+	var aim := stick.normalized() if stick.length() >= tuning.ultimate_aim_threshold else Vector2.ZERO
+	if aim != Vector2.ZERO and loadout.id == &"archer":
+		return global_position + aim * reach
+	var target := _nearest_enemy(reach, aim)
 	if target != null:
-		_face_toward(target.global_position)
+		return target.global_position
+	if loadout.id == &"mage":
+		return CombatMath.clamp_to_arena(global_position + aim * reach, 0.0)
+	return global_position + facing.normalized() * reach
+
+
+func _update_cast_guide() -> void:
+	if loadout.id == &"knight" or not is_instance_valid(_ult_overlay):
+		return
+	var point := _ranged_ultimate_point()
+	var direction := global_position.direction_to(point)
+	_ult_overlay.aim_point = point
+	_ult_overlay.charge_facing = direction if direction != Vector2.ZERO else facing
+	_ult_overlay.aim_loadout = loadout
+	_ult_overlay.aim_reach = GameState.player_stats.attack_range
+
+
+func _class_ultimate() -> Vector2:
+	var center := _ranged_ultimate_point()
+	_face_toward(center)
 	var season_ult := float(EndlessSeason.active_mutator().get("ult_damage_mult", 1.0)) if GameState.mode == &"endless" else 1.0
 	if loadout.id == &"archer":
 		for i in loadout.ultimate_projectiles:
-			var angle := (float(i) - float(loadout.ultimate_projectiles - 1) * 0.5) * loadout.ultimate_spread
+			var angle := loadout.ultimate_arrow_angle(i)
 			HeroProjectile.launch(self, facing.rotated(angle), loadout.ultimate_mult * season_ult, true)
 		return global_position
-	var center := target.global_position if target != null else global_position
 	var damage := projectile_impact_damage(loadout.ultimate_mult * season_ult, true)
 	CombatFx.ring(self, center, 6.0, loadout.ultimate_radius, 0.5, loadout.accent, 1.5, true)
 	UltimateImprint.place(self, GameState.current_character() if Characters.IDS.find(GameState.current_character()) >= 3 else loadout.id, center, loadout.ultimate_radius, facing)
@@ -1611,12 +1687,12 @@ func _publish_combat_readiness() -> void:
 		if _ult_left >= 0.0 or _hitstop_left > 0.0 or _flop_left >= 0.0 or _wake_left >= 0.0:
 			state = &"busy"
 		elif get_move_input() != Vector2.ZERO:
-			state = &"moving"
+			state = &"moving" if _nearest_enemy(_normal_attack_reach()) != null else &"out_of_range"
 		elif _windup_left >= 0.0:
 			state = &"windup"
 		elif _attack_cooldown > 0.0:
 			state = &"recovering"
-		elif _nearest_enemy(GameState.player_stats.attack_range) == null:
+		elif _nearest_enemy(_normal_attack_reach()) == null:
 			state = &"out_of_range"
 		else:
 			state = &"ready"
@@ -1631,6 +1707,7 @@ func tactics_status() -> Dictionary:
 	var phase: StringName = &"ready"
 	var busy := _ult_left >= 0.0 or _hitstop_left > 0.0 or _flop_left >= 0.0 or _wake_left >= 0.0 or _pounce_left >= 0.0
 	var moving := get_move_input() != Vector2.ZERO
+	var counter_left := equipment_combat.charged_left if _companion_counter_pending else 0.0
 	if _downed or celebrating:
 		phase = &"unavailable"
 	elif busy:
@@ -1641,7 +1718,7 @@ func tactics_status() -> Dictionary:
 		phase = &"windup"
 	elif _attack_cooldown > 0.0:
 		phase = &"recovering"
-	elif _nearest_enemy(GameState.player_stats.attack_range) == null:
+	elif _nearest_enemy(_normal_attack_reach()) == null:
 		phase = &"out_of_range" if _has_enemies() else &"waiting"
 	var roll := abilities.roll
 	var roll_state: StringName = &"absent"
@@ -1651,7 +1728,9 @@ func tactics_status() -> Dictionary:
 	var warnings := Vector2i.ZERO
 	if phase != &"unavailable" and is_inside_tree() and not is_queued_for_deletion():
 		warnings = AttackTelegraph.warning_counts(get_tree(), global_position, tuning.body_radius)
-	return {"hero": loadout.id, "phase": phase, "focus": fraction,
+
+	return {"counter_key": _counter_instruction(phase, warnings.x) if counter_left > 0.0 else "", "counter_left": counter_left, "counter_window": equipment_combat.rules.synergy_window,
+		"hero": loadout.id, "phase": phase, "focus": fraction,
 		"character": character_behavior.status() if character_behavior != null else {},
 		"warning_count": warnings.x, "locked_warning_count": warnings.y,
 		"focus_bonus": loadout.focus_mult, "focus_seconds": loadout.focus_time,
@@ -1659,6 +1738,22 @@ func tactics_status() -> Dictionary:
 		"roll_active_left": roll.roll_left, "roll_duration": roll.roll_time(),
 		"dash_left": maxf(0.0, _dash_cooldown), "dash_total": dash_cooldown_total(), "dash_active": _dash_left > 0.0,
 		"attack_left": maxf(0.0, _attack_cooldown), "attack_total": maxf(0.001, GameState.player_stats.attack_interval - loadout.windup)}
+
+
+# Instructions use the same reach, target radius and exclusions as ordinary windup.
+func _counter_instruction(phase: StringName, warnings: int) -> String:
+	if warnings > 0 or _dash_left > 0.0 or abilities.roll.is_rolling():
+		return ""
+	match phase:
+		&"out_of_range": return "UI_COUNTER_APPROACH"
+		&"ready", &"windup": return "UI_COUNTER_STRIKING"
+		&"moving", &"recovering":
+			if _nearest_enemy(_normal_attack_reach()) == null:
+				return "UI_COUNTER_APPROACH" if _has_enemies() else ""
+			if _attack_cooldown > 0.0:
+				return "UI_COUNTER_RECOVER"
+			return "UI_COUNTER_STOP"
+	return ""
 
 
 ## A padded visibility check for one optional card. It does not advance combat
@@ -1678,6 +1773,8 @@ func _publish_tactics() -> void:
 	var key := "%s:%s:%d:%s:%d:%d:%d:%s:%d:%d:%d:%s" % [status.hero, status.phase, roundi(float(status.focus) * 20.0),
 		status.roll, ceili(float(status.roll_left) * 10.0), ceili(float(status.roll_active_left) * 10.0), ceili(float(status.attack_left) * 10.0), float(status.focus) >= 1.0,
 		status.warning_count, status.locked_warning_count, ceili(float(status.dash_left) * 10.0), bool(status.dash_active)]
+	if status.counter_key != "":
+		key += ":%s:%d" % [status.counter_key, ceili(float(status.counter_left) * 10.0)]
 	var character: Dictionary = status.get("character", {})
 	if not character.is_empty():
 		key += ":%s:%d" % [character.key, roundi(float(character.fraction) * 20.0)]

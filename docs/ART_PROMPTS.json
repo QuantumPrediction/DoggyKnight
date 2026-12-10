@@ -1716,6 +1716,20 @@
         "webp_quality": 90,
         "webp_method": 6
       }
+    },
+    {
+      "key": "combat/class_light",
+      "transparent": true,
+      "prompt": "Nine hand-painted transparent light effects in three rows. Knight in amber and gold, sage in sapphire and cyan, ranger with jade leaves. Each row contains a charge glint, a directional stroke, and a radial impact. Distinct gouache silhouettes, no lettering.",
+      "output": "assets/illustrated/combat/class_light.webp",
+      "webp_quality": 90
+    },
+    {
+      "key": "combat/oak",
+      "transparent": true,
+      "prompt": "Upper-left overhanging English oak branch, honey rims, dark teal shadows, golden acorns, tapered diagonal silhouette and open transparent spaces between leaves. Gouache storybook style.",
+      "output": "assets/illustrated/combat/oak.webp",
+      "webp_quality": 90
     }
   ]
 }

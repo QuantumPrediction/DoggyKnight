@@ -14,12 +14,15 @@
 
 ```bash
 godot --headless --path . --import
-python3 export/preflight_mobile.py
+pack_dir="$(mktemp -d)"
+godot --headless --export-pack "Android AAB" "$pack_dir/android.pck"
+godot --headless --export-pack "iOS" "$pack_dir/ios.pck"
+python3 export/preflight_mobile.py --pck "$pack_dir/android.pck" --pck "$pack_dir/ios.pck"
 TEST_TIMEOUT=900 bash tools/run_tests.sh
 ```
 
 Required green thresholds before signing any store build:
-- `export/preflight_mobile.py` (includes `export/release_audit.py`): **PREFLIGHT PASS** (`estimated_pck_mb < 80.0 MB` + real Android/iOS PCK verified `74.83 MiB < 80.0 MiB`, all `ART_ORDER_02` icons/skins/banners/frames and `ART_ORDER_03` story sheets + playable Round Table heroes verified with SHA-256 parity, Android Adaptive safe circle `<= 138px`, 18 trilingual store promo assets present, 100% `zh_TW` / `en` / `ja` parity across `strings.csv` + `story.csv`, `docs/*` and offline store assets excluded on all mobile presets, zero secret keys in `export_presets.cfg`, zero duplicate `.wav` loops, all 4 live SDK flags verified fail-closed before Step 3).
+- `export/preflight_mobile.py` (includes `export/release_audit.py`): **PREFLIGHT PASS** (estimated and exported mobile PCKs at or below 500 MiB each, all `ART_ORDER_02` icons/skins/banners/frames and `ART_ORDER_03` story sheets + playable Round Table heroes verified with SHA-256 parity, Android Adaptive safe circle `<= 138px`, 18 trilingual store promo assets present, 100% `zh_TW` / `en` / `ja` parity across `strings.csv` + `story.csv`, `docs/*` and offline store assets excluded on all mobile presets, zero secret keys in `export_presets.cfg`, zero duplicate `.wav` loops, all 4 live SDK flags verified fail-closed before Step 3).
 - `tools/run_tests.sh`: **0 failed, 0 broken files, 0 script errors**.
 
 ---

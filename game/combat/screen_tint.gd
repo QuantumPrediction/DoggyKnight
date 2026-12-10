@@ -11,6 +11,10 @@ var charge_role: StringName
 var charge_at := Vector2.ZERO
 var charge_facing := Vector2.RIGHT
 var charge_seconds := 0.0
+var holding_turn := false
+var aim_loadout: HeroClassData
+var aim_point := Vector2.ZERO
+var aim_reach := 0.0
 var _age := 0.0
 
 func _ready() -> void:
@@ -18,7 +22,7 @@ func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 
 func _process(delta: float) -> void:
-	_age += delta
+	_age += delta * CombatFx.time_scale if aim_loadout != null else delta
 	if _age >= duration:
 		queue_free()
 		return
@@ -31,7 +35,9 @@ func strength() -> float:
 
 func _draw() -> void:
 	draw_rect(COVER, Color(color, color.a * strength()))
-	if charge_role == &"" or _age >= charge_seconds:
+	if aim_loadout != null:
+		_draw_cast_guide()
+	if charge_role == &"" or (not holding_turn and _age >= charge_seconds):
 		return
 	var t := clampf(_age / charge_seconds, 0.0, 1.0)
 	var alpha := smoothstep(0.0, 0.19, t) * (1.0 - 0.35 * smoothstep(0.8, 1.0, t))
@@ -52,3 +58,20 @@ func _draw() -> void:
 			dim = Vector2(24.0, 14.0) * lerpf(0.4, 1.0, t)
 	draw_set_transform(at, angle)
 	draw_texture_rect(UltimateArt.stroke(charge_role), Rect2(-dim * 0.5, dim), false, Color(Color.WHITE, alpha))
+
+
+func _draw_cast_guide() -> void:
+	var ink := Color("172d42bf")
+	var light := Color("d1f5ebdd")
+	if aim_loadout.id == &"archer":
+		for i in aim_loadout.ultimate_projectiles:
+			var dir := charge_facing.rotated(aim_loadout.ultimate_arrow_angle(i))
+			var start := charge_at + dir * 15.0
+			var end := charge_at + dir * aim_reach
+			draw_dashed_line(start, end, ink, 1.5, 5.0, true, true)
+			draw_dashed_line(start, end, light, 0.65, 5.0, true, true)
+		return
+	for quadrant in 4:
+		var angle := quadrant * PI * 0.5
+		draw_arc(aim_point, aim_loadout.ultimate_radius, angle - 0.51, angle + 0.51, 18, ink, 2.1, true)
+		draw_arc(aim_point, aim_loadout.ultimate_radius, angle - 0.51, angle + 0.51, 18, light, 0.85, true)

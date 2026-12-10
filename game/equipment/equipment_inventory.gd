@@ -7,11 +7,15 @@ const HEROES: Array[String] = ["knight", "mage", "archer", "shield_warden", "sto
 const ELEMENTS: Array[String] = ["earth", "water", "fire", "wind"]
 const LIMIT: int = 9999999
 
+# The shipped catalog is shared by combat and the armory. Only index definitions;
+# player ownership, attunements and upgrade levels can change on every transaction.
+static var _items_by_id: Dictionary = {}
+
 static func item(id: String) -> Dictionary:
-	for entry in RULES.items:
-		if entry.id == id:
-			return entry
-	return {}
+	if _items_by_id.is_empty():
+		for entry in RULES.items:
+			_items_by_id[entry.id] = entry
+	return _items_by_id.get(id, {})
 
 static func display_name(id: String) -> String:
 	var key := "EQUIP_" + id.to_upper()
@@ -93,7 +97,9 @@ static func element_of(profile: Dictionary, id: String) -> String:
 	return fallback if ELEMENTS.has(fallback) else ""
 
 static func resonance(profile: Dictionary, hero: String) -> String:
-	var clean := loadout(profile, hero)
+	return _loadout_resonance(loadout(profile, hero), hero)
+
+static func _loadout_resonance(clean: Dictionary, hero: String) -> String:
 	var slots: Dictionary = clean.loadouts.get(hero, {})
 	var weapon := element_of(clean, str(slots.get("weapon", "")))
 	var armor := element_of(clean, str(slots.get("armor", "")))
@@ -190,11 +196,16 @@ static func loadout(profile: Dictionary, hero: String) -> Dictionary:
 	return out
 
 static func bonuses(profile: Dictionary, hero: String) -> Dictionary:
+	return bonuses_from_sanitized(sanitize(profile), hero)
+
+## Callers that already normalized a preview can reuse it for both stats and effects.
+static func bonuses_from_sanitized(clean: Dictionary, hero: String) -> Dictionary:
 	var mods := {}
 	var effects := {}
 	var sets := {}
-	var clean := loadout(profile, hero)
-	for id: String in clean.owned:
+	var slots: Dictionary = clean.loadouts.get(hero, {})
+	for slot: String in slots:
+		var id: String = slots[slot]
 		var entry := item(id)
 		var level := int(clean.owned[id])
 		var item_mods := item_modifiers(entry, level)
@@ -210,7 +221,7 @@ static func bonuses(profile: Dictionary, hero: String) -> Dictionary:
 		if int(sets[group]) >= 2:
 			for key: String in RULES.set_bonuses.get(group, {}):
 				mods[key] = float(mods.get(key, 0.0)) + float(RULES.set_bonuses[group][key])
-	var active := resonance(clean, hero)
+	var active := _loadout_resonance(clean, hero)
 	if active != "":
 		_add_element_bonus(mods, effects, RULES.elements[active].resonance)
 	for key: String in RULES.effect_caps:

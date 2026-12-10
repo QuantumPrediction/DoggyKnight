@@ -59,8 +59,11 @@ static func texture(id: String) -> Texture2D:
 	return _textures[id] as Texture2D
 
 static func cell(id: String, column: int, row: int, columns: int = 4, rows: int = 4) -> Texture2D:
-	var key := "%s/%d/%d/%d/%d" % [id, column, row, columns, rows]
-	if not _cells.has(key):
+	var key := Vector4i(column, row, columns, rows)
+	if not _cells.has(id):
+		_cells[id] = {}
+	var cells: Dictionary = _cells[id]
+	if not cells.has(key):
 		var sheet := texture(id)
 		if sheet == null:
 			return null
@@ -70,6 +73,8 @@ static func cell(id: String, column: int, row: int, columns: int = 4, rows: int 
 		# Fractional grid dimensions are intentional: generated PNG sizes need not divide evenly.
 		var inset := Vector2.ZERO if id.begins_with("motion/") else Vector2.ONE
 		tex.region = Rect2(Vector2(column, row) * dim + inset, dim - inset * 2)
+		if id == "combat/class_light":
+			tex.region = LIGHT_BOUNDS[row][column]
 		if id == "ui_icons" and column == 2 and row == 1:
 			# Row 0 Col 2 (exp crystal) tip extends 22px past the 25% grid line into star_empty.
 			tex.region.position.y += 24.0
@@ -80,8 +85,8 @@ static func cell(id: String, column: int, row: int, columns: int = 4, rows: int 
 			tex.region.position.y = sheet.get_height() * cuts[row] + 1
 			tex.region.size.y = sheet.get_height() * (cuts[row + 1] - cuts[row]) - 2
 		tex.filter_clip = true
-		_cells[key] = tex
-	return _cells[key] as Texture2D
+		cells[key] = tex
+	return cells[key] as Texture2D
 
 static func actor(code: String, pose: int = 0) -> Texture2D:
 	if code == "camp_goldie" or code == "scarecrow_archer":
@@ -223,6 +228,7 @@ static func prepare_combat_paint(id: StringName) -> void:
 	texture("motion/stride_" + String(id))
 	texture("motion/reactions")
 	texture("motion/effects")
+	texture("combat/class_light")
 	texture("motion/objects")
 
 
@@ -248,6 +254,21 @@ static func hero_motion(id: StringName, sprite: AnimatedSprite2D, frame_count: i
 		_:
 			return hero(id, pose("goldie", sprite.animation, sprite.frame))
 	return motion_pose(id, index)
+
+
+enum Light { CHARGE, TRAIL, IMPACT }
+
+# Hand-painted columns have uneven gutters. Keep each flash centred at the
+# actual point of contact, excluding neighbouring strokes and stray sparks.
+const LIGHT_BOUNDS := [
+	[Rect2(41, 47, 114, 114), Rect2(209, 9, 190, 190), Rect2(416, 1, 206, 201)],
+	[Rect2(41, 247, 116, 116), Rect2(190, 244, 224, 122), Rect2(418, 203, 206, 206)],
+	[Rect2(29, 441, 136, 136), Rect2(190, 456, 224, 106), Rect2(425, 409, 202, 202)],
+]
+
+static func class_light(role: StringName, phase: Light) -> Texture2D:
+	var row := HeroClasses.IDS.find(HeroClasses.valid_id(role))
+	return cell("combat/class_light", phase, row, 3, 3)
 
 
 static func action_effect(row: int, frame: int) -> Texture2D:

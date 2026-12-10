@@ -14,7 +14,13 @@ func _ready() -> void:
 	_source = get_parent() as Control
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_update()
+	visibility_changed.connect(_sync_visibility)
+	_sync_visibility()
+
+func _sync_visibility() -> void:
+	set_process(is_visible_in_tree())
+	if is_visible_in_tree():
+		_update()
 
 func _process(_delta: float) -> void:
 	_update()

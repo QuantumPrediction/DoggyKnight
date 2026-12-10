@@ -1,3 +1,5 @@
+> **2026-12-10 · 1.0.0-rc6**　[開始冒險](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [森林遊俠直接試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=field&role=archer)。本版包含遠程必殺轉向、同伴反擊距離提示及黎明騎士強化光束結算。新存檔從金毛騎士出發；職業短訪使用獨立進度。
+
 > 2026-12-03 Phase 1 candidate: [六角色與成長試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=roster) uses an isolated session with sample currency, Dawn Knight and labelled premium trial authorization. It does not write the normal adventure save. Normal new saves start with Golden Knight; pre-v12 players retain three heroes. [24 changes and verification limits](../docs/validation/mobile-phase1/README.md). WebGL 2 is required; current cloud-browser gameplay rendering remains unverified. The historical build counts and descriptions below refer to their earlier releases.
 
 # 黃金騎士 · The Golden Knight 網頁試玩
