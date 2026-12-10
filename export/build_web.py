@@ -58,12 +58,12 @@ def stage_sources(project):
     # Use smaller browser-only raw files; the in-game title still loads its regular painting.
     settings = (project / "project.godot").read_text()
     for field, source, basename, limit in (
-            ("config/icon", "app_icon", "web_icon", "128x128"),
-            ("boot_splash/image", "title_art", "web_splash", "480x720")):
+            ("config/icon", "assets/app_icon/icon.png", "web_icon", "128x128"),
+            ("boot_splash/image", "assets/illustrated/title_art.png", "web_splash", "480x720")):
         relative = "assets/app_icon/" + basename + ".png"
-        subprocess.run(["magick", str(art / (source + ".png")), "-thumbnail", limit,
+        subprocess.run(["magick", str(project / source), "-thumbnail", limit,
                         "-strip", str(project / relative)], check=True)
-        old = f'{field}="res://assets/illustrated/{source}.png"'
+        old = f'{field}="res://{source}"'
         if old not in settings:
             raise ValueError("Check the current game artwork for " + field)
         settings = settings.replace(old, f'{field}="res://{relative}"')
