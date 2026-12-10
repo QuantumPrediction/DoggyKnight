@@ -801,7 +801,7 @@ UI_SHOP_PREVIEW_NOTICE,商店預覽 · 真實付款尚未開放,Shop Preview · 
 UI_SHOP_STARTER,初征禮包,Starter Pack,初陣パック
 UI_SHOP_STARTER_DETAIL,一次性禮包：尋路葉盤 Lv.1、金幣與寶石。裝備也可在冒險中取得；沒有期限。,"One-time pack: Leaf Compass Lv.1, Coins & Gems. Gear can also be earned in-game.",1回限定：道しるべの葉盤 Lv.1、コイン＆ジェム。装備は冒険でも入手可能。
 UI_SHOP_AD_FREE,永久免廣告,Permanent Ad-Free,永久広告オフ
-UI_SHOP_AD_FREE_DETAIL,永久權益。每日角色試玩可直接領取，次數不變。獎勵復活、雙倍金幣與重抽入口尚待開放。,Permanent pass. Claim daily hero trials and rewarded supplies with zero ad wait.,永久特典。毎日のお試しや無料補給・復活・2倍報酬を待機なしで即受取。
+UI_SHOP_AD_FREE_DETAIL,永久權益。每日角色試玩、每日免費補給、免費復活與雙倍金幣皆可免等待直接領取。,"Permanent pass. Claim daily hero trials, free supplies, revives, and 2× coins with zero ad wait.",永久特典。毎日のお試しや無料補給・復活・2倍報酬を待機なしで即受取。
 UI_SHOP_HERO_EARNED,永久解鎖這名角色。也可用遊戲內金幣或角色碎片免費解鎖。,"Unlock permanently, or earn free with Coins or Hero Shards.",この騎士を永久解放。ゲーム内コインやかけらでも無料解放できます。
 UI_SHOP_HERO_PREMIUM,永久解鎖這種玩法。也可在選角頁查看每日一局試玩資格。,"Unlock permanently, or try daily via Hero Select.",この戦い方を永久解放。騎士選択で1日1回お試しも可能です。
 UI_SHOP_ALL_HEROES,全角色組合,All-Heroes Bundle,全騎士コンプリート

@@ -34,11 +34,11 @@ Required green thresholds before signing any store build:
    - Reference pre-filled answers in [`store/content_rating_answers.md`](../store/content_rating_answers.md), [`store/data_safety_answers.md`](../store/data_safety_answers.md), and [`store/app_privacy_answers.md`](../store/app_privacy_answers.md).
    - In-app compliance verified: Royal Forge Drop Rates & Pity disclosure (`Shop -> Gems -> Drop Rates & Pity`, Apple Guideline 3.1.1 / Google Play) and opt-in Gameplay Analytics consent toggle + Privacy & Safety summary (`Settings -> Privacy & Safety`, default OFF).
 2. **Host Privacy Policies (HTTPS)**:
-   - Publish [`store/privacy_policy_zh-Hant.md`](../store/privacy_policy_zh-Hant.md) and [`store/privacy_policy_en.md`](../store/privacy_policy_en.md) to stable public HTTPS URLs and enter them in Google Play Console & App Store Connect.
+   - Publish [`store/privacy/index.html`](../store/privacy/index.html) (zero-dependency trilingual `#zh-Hant` / `#en` / `#ja` static page, synced with [`store/privacy_policy_zh-Hant.md`](../store/privacy_policy_zh-Hant.md), [`store/privacy_policy_en.md`](../store/privacy_policy_en.md), and [`store/privacy_policy_ja.md`](../store/privacy_policy_ja.md)) to GitHub Pages / Cloudflare Pages after replacing the placeholder support email, and enter the HTTPS URL in Google Play Console & App Store Connect.
 3. **Storefront Metadata & Pre-Built Visual Pack (`zh-Hant` / `en-US` / `ja-JP`)**:
    - Copy approved ASO titles, subtitles, keywords, and descriptions from [`store/listing_zh-Hant.md`](../store/listing_zh-Hant.md), [`store/listing_en.md`](../store/listing_en.md), and [`store/listing_ja.md`](../store/listing_ja.md).
    - Upload the **18 pre-generated, zero-Tofu opaque RGB store assets** under `store/screenshots/generated/{zh_TW,en,ja}/` (15 `1080×1920` portrait cards framed with `promo_frame_portrait.webp` + 3 localized `1024×500` Excalibur Feature Graphics) along with `assets/app_icon/icon_1024.png` (App Store) and `assets/app_icon/play_icon_512.png` (Google Play). Regenerate anytime via `python3 store/screenshots/generate_store_pack.py`.
-4. **Create Canonical 12 In-App Product SKUs** (matching `NativeStoreBridge.SKU_MAP` 1-to-1):
+4. **Create Canonical 12 In-App Product SKUs** (import directly via [`store/console/skus_google_play.csv`](../store/console/skus_google_play.csv) & [`store/console/skus_app_store.json`](../store/console/skus_app_store.json), generated from SSOT via `python3 store/generate_sku_pack.py` matching `NativeStoreBridge.SKU_MAP` 1-to-1):
 
 | Internal ID | Store SKU (`com.quantumprediction.doggyknight.*`) | Type | Ref USD (SSOT `catalog.tres`) |
 | :--- | :--- | :--- | :--- |
@@ -78,9 +78,9 @@ export/build_android.sh verify
 Confirm `zipalign -c -P 16` PASS and `check_16k.py` PASS before uploading `export/build/doggyknight-release.aab` to Play Console Internal Testing.
 
 ### iOS Xcode Archive & TestFlight
-1. Copy `export/ci/ios-testflight.yml` to `.github/workflows/ios-testflight.yml` (or run Xcode locally on macOS per [`export/IOS.md`](IOS.md)).
+1. [`.github/workflows/ios-testflight.yml`](../.github/workflows/ios-testflight.yml) is already installed and preflight-gated (synced with [`export/ci/ios-testflight.yml`](ci/ios-testflight.yml); local macOS steps in [`export/IOS.md`](IOS.md)).
 2. Populate GitHub Actions Secrets: `APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8_BASE64`.
-3. Trigger `workflow_dispatch` to archive and upload directly to TestFlight.
+3. Trigger `workflow_dispatch` from GitHub Actions (`iOS TestFlight`), optionally unchecking `upload_to_testflight` for an archive dry-run or setting `allow_live_sdk=true` on the final commercial release branch.
 
 ---
 

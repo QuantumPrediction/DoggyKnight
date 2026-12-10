@@ -1,0 +1,61 @@
+{
+  "verified_at_utc": "2026-12-07T09:26:21Z",
+  "branch": "claude/sleepy-hawking-8cvkvl",
+  "base_commit": "7667660",
+  "godot_version": "4.7.2.stable.official.ed1daf0bf",
+  "android_sdk": {
+    "build_tools": "35.0.0",
+    "target_sdk": 36,
+    "min_sdk": 24,
+    "jdk": "openjdk-21"
+  },
+  "artifacts_verified": {
+    "debug_apk": {
+      "file": "export/build/doggyknight-debug.apk",
+      "bytes": 134022459,
+      "mib": 127.81,
+      "package": "com.doggyknight.prototype",
+      "label": "黃金騎士",
+      "min_sdk": 24,
+      "target_sdk": 36,
+      "permissions": ["android.permission.VIBRATE"],
+      "abis": ["arm64-v8a", "armeabi-v7a"],
+      "zipalign_16kb": "PASS",
+      "check_16k": {
+        "lib/arm64-v8a/libc++_shared.so": "LOAD align 16384 -> OK",
+        "lib/arm64-v8a/libgodot_android.so": "LOAD align 16384 -> OK",
+        "lib/armeabi-v7a/libc++_shared.so": "LOAD align 4096 -> OK (32-bit, 4 KB pages)",
+        "lib/armeabi-v7a/libgodot_android.so": "LOAD align 4096 -> OK (32-bit, 4 KB pages)"
+      }
+    },
+    "release_aab_ephemeral_dry_run": {
+      "file": "export/build/doggyknight-release.aab",
+      "bytes": 128452268,
+      "mib": 122.5,
+      "arm64_libs_compressed_mib": 23.34,
+      "armv7_libs_compressed_mib": 24.71,
+      "estimated_single_abi_arm64_download_mib": 97.79,
+      "google_play_base_limit_mib": 200.0,
+      "gradle_merged_manifest": {
+        "package": "com.doggyknight.prototype",
+        "min_sdk": 24,
+        "target_sdk": 36,
+        "permissions": ["android.permission.VIBRATE"]
+      },
+      "jarsigner_verify": "jar verified.",
+      "signing_keystore": "ephemeral /tmp keystore deleted immediately after verification; zero secrets committed",
+      "check_16k": {
+        "base/lib/arm64-v8a/libc++_shared.so": "LOAD align 16384 -> OK",
+        "base/lib/arm64-v8a/libgodot_android.so": "LOAD align 16384 -> OK",
+        "base/lib/armeabi-v7a/libc++_shared.so": "LOAD align 4096 -> OK (32-bit, 4 KB pages)",
+        "base/lib/armeabi-v7a/libgodot_android.so": "LOAD align 4096 -> OK (32-bit, 4 KB pages)"
+      }
+    }
+  },
+  "safety_flags_verified_fail_closed": {
+    "NativeStoreBridge.LIVE_BILLING_ENABLED": false,
+    "PlatformAds.ENABLED": false,
+    "PlatformAnalytics.ENABLED": false,
+    "CloudSaveBridge.LIVE_CLOUD_ENABLED": false
+  }
+}
