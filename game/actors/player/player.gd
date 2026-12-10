@@ -518,13 +518,14 @@ func _update_attack(delta: float, moving: bool) -> void:
 			_start_windup()
 
 
+func _normal_attack_reach() -> float:
+	return character_behavior.reach(GameState.player_stats.attack_range * float(_rt_spec().get("range_mult", 1.0)))
+
+
 func _start_windup() -> void:
-	var stats := GameState.player_stats
-	var rt := _rt_spec()
-	var reach_mult := float(rt.get("range_mult", 1.0))
 	# Commit only when a target is actually within reach (including its body radius).
 	# Searching farther made melee spend cooldown on empty space before enemies arrived.
-	_attack_target = _nearest_enemy(character_behavior.reach(stats.attack_range * reach_mult))
+	_attack_target = _nearest_enemy(_normal_attack_reach())
 	if _attack_target == null:
 		return
 	if _attack_target != null:
@@ -1686,12 +1687,12 @@ func _publish_combat_readiness() -> void:
 		if _ult_left >= 0.0 or _hitstop_left > 0.0 or _flop_left >= 0.0 or _wake_left >= 0.0:
 			state = &"busy"
 		elif get_move_input() != Vector2.ZERO:
-			state = &"moving"
+			state = &"moving" if _nearest_enemy(_normal_attack_reach()) != null else &"out_of_range"
 		elif _windup_left >= 0.0:
 			state = &"windup"
 		elif _attack_cooldown > 0.0:
 			state = &"recovering"
-		elif _nearest_enemy(GameState.player_stats.attack_range) == null:
+		elif _nearest_enemy(_normal_attack_reach()) == null:
 			state = &"out_of_range"
 		else:
 			state = &"ready"
@@ -1706,6 +1707,7 @@ func tactics_status() -> Dictionary:
 	var phase: StringName = &"ready"
 	var busy := _ult_left >= 0.0 or _hitstop_left > 0.0 or _flop_left >= 0.0 or _wake_left >= 0.0 or _pounce_left >= 0.0
 	var moving := get_move_input() != Vector2.ZERO
+	var counter_left := equipment_combat.charged_left if _companion_counter_pending else 0.0
 	if _downed or celebrating:
 		phase = &"unavailable"
 	elif busy:
@@ -1716,7 +1718,7 @@ func tactics_status() -> Dictionary:
 		phase = &"windup"
 	elif _attack_cooldown > 0.0:
 		phase = &"recovering"
-	elif _nearest_enemy(GameState.player_stats.attack_range) == null:
+	elif _nearest_enemy(_normal_attack_reach()) == null:
 		phase = &"out_of_range" if _has_enemies() else &"waiting"
 	var roll := abilities.roll
 	var roll_state: StringName = &"absent"
@@ -1726,7 +1728,9 @@ func tactics_status() -> Dictionary:
 	var warnings := Vector2i.ZERO
 	if phase != &"unavailable" and is_inside_tree() and not is_queued_for_deletion():
 		warnings = AttackTelegraph.warning_counts(get_tree(), global_position, tuning.body_radius)
-	return {"hero": loadout.id, "phase": phase, "focus": fraction,
+
+	return {"counter_key": _counter_instruction(phase, warnings.x) if counter_left > 0.0 else "", "counter_left": counter_left, "counter_window": equipment_combat.rules.synergy_window,
+		"hero": loadout.id, "phase": phase, "focus": fraction,
 		"character": character_behavior.status() if character_behavior != null else {},
 		"warning_count": warnings.x, "locked_warning_count": warnings.y,
 		"focus_bonus": loadout.focus_mult, "focus_seconds": loadout.focus_time,
@@ -1734,6 +1738,22 @@ func tactics_status() -> Dictionary:
 		"roll_active_left": roll.roll_left, "roll_duration": roll.roll_time(),
 		"dash_left": maxf(0.0, _dash_cooldown), "dash_total": dash_cooldown_total(), "dash_active": _dash_left > 0.0,
 		"attack_left": maxf(0.0, _attack_cooldown), "attack_total": maxf(0.001, GameState.player_stats.attack_interval - loadout.windup)}
+
+
+# Instructions use the same reach, target radius and exclusions as ordinary windup.
+func _counter_instruction(phase: StringName, warnings: int) -> String:
+	if warnings > 0 or _dash_left > 0.0 or abilities.roll.is_rolling():
+		return ""
+	match phase:
+		&"out_of_range": return "UI_COUNTER_APPROACH"
+		&"ready", &"windup": return "UI_COUNTER_STRIKING"
+		&"moving", &"recovering":
+			if _nearest_enemy(_normal_attack_reach()) == null:
+				return "UI_COUNTER_APPROACH" if _has_enemies() else ""
+			if _attack_cooldown > 0.0:
+				return "UI_COUNTER_RECOVER"
+			return "UI_COUNTER_STOP"
+	return ""
 
 
 ## A padded visibility check for one optional card. It does not advance combat
@@ -1753,6 +1773,8 @@ func _publish_tactics() -> void:
 	var key := "%s:%s:%d:%s:%d:%d:%d:%s:%d:%d:%d:%s" % [status.hero, status.phase, roundi(float(status.focus) * 20.0),
 		status.roll, ceili(float(status.roll_left) * 10.0), ceili(float(status.roll_active_left) * 10.0), ceili(float(status.attack_left) * 10.0), float(status.focus) >= 1.0,
 		status.warning_count, status.locked_warning_count, ceili(float(status.dash_left) * 10.0), bool(status.dash_active)]
+	if status.counter_key != "":
+		key += ":%s:%d" % [status.counter_key, ceili(float(status.counter_left) * 10.0)]
 	var character: Dictionary = status.get("character", {})
 	if not character.is_empty():
 		key += ":%s:%d" % [character.key, roundi(float(character.fraction) * 20.0)]

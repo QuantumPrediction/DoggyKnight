@@ -342,3 +342,95 @@ func test_deferred_success_freezes_on_pause_and_cancels_on_down_and_reopen() -> 
 	assert_true(coach.heading.is_visible_in_tree(), "a new lesson is not waiting on the old success")
 	assert_ne(coach.heading.text, tr("UI_COACH_DONE"))
 	assert_eq(done.count, 1)
+
+
+func test_borrowed_counter_hud_switches_at_attack_reach_and_clears_on_hit() -> void:
+	prepare()
+	var readout := hud.get("combat_readout") as CombatReadout
+	player.clear_move_override()
+	var touch := InputEventScreenTouch.new()
+	touch.position = Vector2(44, 188)
+	touch.pressed = true
+	get_viewport().push_input(touch, true)
+	var drag := InputEventScreenDrag.new()
+	drag.position = touch.position + Vector2(16, 0)
+	get_viewport().push_input(drag, true)
+	assert_eq(player.joystick.get_vector(), Vector2.RIGHT)
+	target_enemy.global_position = Vector2(155, 105)
+	charge_by_block()
+	assert_eq(readout.action.text, tr("UI_COUNTER_APPROACH"))
+	assert_eq(hud.guard_coach.instruction.text, tr("UI_COACH_RANGE"))
+	target_enemy.global_position = player.global_position + Vector2(18, 0)
+	player._publish_combat_readiness()
+	assert_eq(readout.action.text, tr("UI_COUNTER_STOP"))
+	assert_eq(hud.guard_coach.instruction.text, tr("UI_COACH_STOP"))
+	player.equipment_combat.tick(1.5, true)
+	player._publish_combat_readiness()
+	assert_almost_eq(readout.meter, 0.5)
+	assert_true(readout.detail.text.contains("1.5"))
+	touch.position = drag.position
+	touch.pressed = false
+	get_viewport().push_input(touch, true)
+	var hp := target_enemy.hp
+	for tick in 60:
+		player._physics_process(1.0 / 60.0)
+		if target_enemy.hp < hp:
+			break
+	assert_true(target_enemy.hp < hp)
+	assert_false(readout.counter_active)
+	assert_false(hud.companion_guard.charge_label.visible)
+
+
+func test_equipment_charge_and_warning_do_not_prompt_counter_stop() -> void:
+	prepare()
+	var readout := hud.get("combat_readout") as CombatReadout
+	player.equipment_combat.charge(0.5)
+	player._publish_combat_readiness()
+	assert_false(readout.counter_active)
+	charge_by_block()
+	var warned := player.tactics_status()
+	warned.warning_count = 1
+	readout._on_status(warned)
+	assert_true(readout.warning_active)
+	assert_false(readout.counter_active)
+	assert_eq(readout.action.text, tr("UI_TACTIC_WARNING_TRACKING"))
+
+
+func test_dawn_beam_uses_one_charge_on_hit_and_preserves_one_on_miss() -> void:
+	GameState.select_character(&"dawn_knight")
+	prepare()
+	player.character_behavior.set("radiance_left", 4.0)
+	var resolved := watch_signal(EventBus.companion_counter_resolved)
+	charge_by_block()
+	target_enemy.global_position = Vector2(14,200)
+	player._swing()
+	assert_eq(resolved.count, 0)
+	target_enemy.global_position = Vector2(127,200)
+	var base := player.ability_base_damage(float(player.character_behavior.data.tuning.beam_multiplier))
+	player._refresh_combat_readiness()
+	assert_eq(player.tactics_status().phase, &"recovering")
+	player._attack_cooldown = 0.0
+	player._start_windup()
+	assert_true(player._windup_left >= 0.0)
+	player._swing()
+	assert_eq(resolved.last_args(), [&"used"])
+	assert_eq(resolved.count, 1)
+	assert_true(player.last_swing_damage > base)
+	assert_false(hud.combat_readout.counter_active)
+
+
+func test_counter_actions_fit_the_existing_mobile_panel_in_three_locales() -> void:
+	prepare()
+	var readout := hud.get("combat_readout") as CombatReadout
+	var snapshot := player.tactics_status()
+	var original_locale := TranslationServer.get_locale()
+	snapshot.counter_left = 2.8
+	for language in ["zh_TW", "en", "ja"]:
+		TranslationServer.set_locale(language)
+		for key in ["UI_COUNTER_APPROACH", "UI_COUNTER_STOP", "UI_COUNTER_RECOVER", "UI_COUNTER_STRIKING"]:
+			snapshot.counter_key = key
+			readout._on_status(snapshot)
+			for row: Label in [readout.action, readout.detail]:
+				assert_false(row.text.contains("UI_"))
+				assert_true(row.position.x + row.get_minimum_size().x <= CombatReadout.WIDTH - 3, row.text)
+	TranslationServer.set_locale(original_locale)

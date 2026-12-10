@@ -454,6 +454,11 @@ UI_COACH_START_PC,避開紅區。按 Q 護陣；靠近同伴讓牠擋彈。,Dodg
 UI_COACH_START_TOUCH,避開紅區。點盾牌護陣；靠近同伴讓牠擋彈。,Dodge red zones. Tap Shield to guard; let ally block shots.,赤予兆を避け、盾タップで護衛。弾を防がせよう。
 UI_COACH_DANGER,先躲這一招,Dodge This First,まずはこの技を回避
 UI_COACH_DANGER_BODY,隊長正在出招。先避開紅區或回旋叉。,Captain attacking—clear red arcs and returning fork.,隊長が攻撃中。赤い範囲と戻る熊手を避けよう。
+UI_COUNTER_WINDOW,反擊 %.1fs,Counter %.1fs,反撃 %.1fs
+UI_COUNTER_APPROACH,靠近敵人,Close in,敵に近づく
+UI_COUNTER_STOP,停步反擊,Stop to strike,止まって反撃
+UI_COUNTER_STRIKING,準備出手,Attacking,攻撃準備
+UI_COUNTER_RECOVER,等下一擊,Recovering,次の一撃を待つ
 UI_COACH_COUNTER,反擊蓄力已備妥,Counter Ready!,反撃チャージ完了
 UI_COACH_STOP,先找空檔；停下會自動攻擊。別急著換血。,Find an opening; stop to auto-strike safely.,すきを見つけて止まれば自動攻撃。無理は禁物。
 UI_COACH_RANGE,目標還太遠。避開危險再靠近攻擊距離。,"Target too far—dodge first, then close in.",相手が遠いよ。安全に近づいてから止まろう。

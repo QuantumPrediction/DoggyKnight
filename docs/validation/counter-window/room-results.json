@@ -1,0 +1,106 @@
+{
+  "hz": 60,
+  "rng7_matching_before_and_after": {
+    "contacts": true,
+    "rooms": true,
+    "first": true,
+    "outcome": true,
+    "downs": true
+  },
+  "after": [
+    {
+      "seed": 7,
+      "hero": "knight",
+      "outcome": "third_room_complete",
+      "downs": 0,
+      "first_guard": {
+        "detail": "",
+        "room": "1-1",
+        "tick": 1716
+      },
+      "first_charge": {
+        "detail": "protected_damage",
+        "room": "1-1",
+        "tick": 1748
+      },
+      "first_counter": {
+        "detail": "protected_damage",
+        "room": "1-1",
+        "tick": 1784
+      },
+      "rooms": [
+        {
+          "combat_s": 45.3999999999987,
+          "damage": 10,
+          "kills": 16,
+          "level": "1-1",
+          "tick": 2981,
+          "won": true
+        },
+        {
+          "combat_s": 56.7833333333314,
+          "damage": 5,
+          "kills": 24,
+          "level": "1-2",
+          "tick": 6577,
+          "won": true
+        },
+        {
+          "combat_s": 62.883333333331,
+          "damage": 15,
+          "kills": 33,
+          "level": "1-3",
+          "tick": 11809,
+          "won": true
+        }
+      ]
+    },
+    {
+      "seed": 19,
+      "hero": "knight",
+      "outcome": "third_room_complete",
+      "downs": 0,
+      "first_guard": {
+        "detail": "",
+        "room": "1-1",
+        "tick": 1768
+      },
+      "first_charge": {
+        "detail": "projectile",
+        "room": "1-1",
+        "tick": 1844
+      },
+      "first_counter": {
+        "detail": "projectile",
+        "room": "1-1",
+        "tick": 1873
+      },
+      "rooms": [
+        {
+          "combat_s": 44.0666666666654,
+          "damage": 5,
+          "kills": 16,
+          "level": "1-1",
+          "tick": 2901,
+          "won": true
+        },
+        {
+          "combat_s": 58.449999999998,
+          "damage": 6,
+          "kills": 24,
+          "level": "1-2",
+          "tick": 6597,
+          "won": true
+        },
+        {
+          "combat_s": 61.1333333333311,
+          "damage": 34,
+          "kills": 33,
+          "level": "1-3",
+          "tick": 11724,
+          "won": true
+        }
+      ]
+    }
+  ]
+}
