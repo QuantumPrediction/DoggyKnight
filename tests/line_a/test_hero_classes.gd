@@ -161,3 +161,49 @@ func test_starfall_paint_uses_resolved_center_even_without_a_target() -> void:
 	assert_eq(marks[0].global_position, player.global_position)
 	assert_eq(marks[0].radius, player.loadout.ultimate_radius)
 	assert_eq(get_tree().get_nodes_in_group(&"damage_number").size(), 0, "空放不產生命中數字")
+
+
+func test_touch_sweep_extends_cast_and_lifting_restores_assist() -> void:
+	load_class(&"mage")
+	var near := stationary(Vector2(72,160))
+	var far := stationary(Vector2(40,235))
+	var finger := InputEventScreenTouch.new()
+	finger.pressed = true
+	finger.position = Vector2(50,225)
+	player.joystick.handle_input(finger)
+	player.add_loyalty(player.tuning.loyalty_max)
+	assert_true(player.use_ultimate())
+	for tick in 21:
+		if tick == 18:
+			var drag := InputEventScreenDrag.new()
+			drag.position = finger.position + Vector2(0,16)
+			player.joystick.handle_input(drag)
+		player._physics_process(1.0 / 60.0)
+	assert_true(player.is_ultimate_charging())
+	assert_eq(player._ult_overlay.aim_point, far.global_position)
+	assert_false(player.use_ultimate())
+	player.joystick.release()
+	player._physics_process(1.0 / 60.0)
+	assert_false(player.is_ultimate_charging())
+	assert_true(far.is_targetable())
+	assert_false(near.is_targetable())
+	assert_almost_eq(player.loyalty, 0.0)
+
+
+func test_continuous_thumb_motion_has_a_deadline() -> void:
+	load_class(&"archer")
+	var finger := InputEventScreenTouch.new()
+	finger.pressed = true
+	finger.position = Vector2(50,225)
+	player.joystick.handle_input(finger)
+	player.add_loyalty(player.tuning.loyalty_max)
+	assert_true(player.use_ultimate())
+	var ticks := 0
+	while ticks < 60 and player.is_ultimate_charging():
+		var drag := InputEventScreenDrag.new()
+		drag.position = finger.position + Vector2.from_angle(ticks * 0.25) * 16.0
+		player.joystick.handle_input(drag)
+		player._physics_process(1.0 / 60.0)
+		ticks += 1
+	assert_eq(ticks, ceili((player.feel.ultimate_windup + player.feel.thumb_aim_extra_limit) * 60.0))
+	assert_eq(get_tree().get_nodes_in_group(&"hero_projectile").size(), player.loadout.ultimate_projectiles)

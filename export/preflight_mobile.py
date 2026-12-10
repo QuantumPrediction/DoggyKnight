@@ -7,7 +7,7 @@ Verifies every hard technical & store-compliance gate before signed native expor
 3. All ART_ORDER_02 Part 1 & Part 2 commercial art deliverables + Lossy WebP q=0.90 compression.
 4. All 18 generated storefront assets (15 portrait 1080x1920 + 3 localized 1024x500 RGB opaque PNGs).
 5. NativeStoreBridge 12/12 SKU parity with CommerceCatalog & fail-closed safety flags.
-6. Delegates to export/release_audit.py for < 80 MB PCK budget and 100% trilingual i18n parity.
+6. Delegates to export/release_audit.py for 500 MiB PCK budget and 100% trilingual i18n parity.
 """
 
 from __future__ import annotations
@@ -205,7 +205,7 @@ def main() -> int:
         print(f"  [{status}] {name}")
         all_errors.extend(errs)
 
-    res = subprocess.run([sys.executable, str(ROOT / "export/release_audit.py")], capture_output=True, text=True)
+    res = subprocess.run([sys.executable, str(ROOT / "export/release_audit.py"), *sys.argv[1:]], capture_output=True, text=True)
     print(res.stdout.strip())
     if res.returncode != 0:
         all_errors.append(f"release_audit.py failed: {res.stderr.strip()}")

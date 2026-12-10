@@ -416,8 +416,8 @@ UI_CLASS_KNIGHT_DESC,揮劍橫掃近身敵人，活力充足。,Sweeping melee s
 UI_CLASS_MAGE_DESC,法球爆開，傷害附近敵人。,Arcane orbs burst on impact to hit nearby foes.,着弾時に広がる魔弾で周囲の敵をまとめて攻撃。
 UI_CLASS_ARCHER_DESC,箭矢穿透兩個目標，擅長遠距離。,Piercing arrows strike through two foes from afar.,2体を貫く矢を放つ、遠距離戦の名手。
 UI_CLASS_KNIGHT_TACTIC,靠近敵群側面，停步揮劍；移動避開紅色預警。,Flank foes and stop to swing; step clear of red warnings.,敵の側面へ回り止まって斬る。赤い予兆は避けよう。
-UI_CLASS_MAGE_TACTIC,利用走位聚攏敵人，再停步施法；詠唱期間仍可移動取消。,"Herd enemies together, then stop to cast; move to cancel anytime.",敵を集めて止まって詠唱。動けばいつでも中断可能。
-UI_CLASS_ARCHER_TACTIC,停步 0.7 秒進入專注，傷害提升 35%；移動會重置。,Stand still 0.7s to focus for +35% damage; moving resets focus.,0.7秒静止で集中し威力+35%。動くとリセット。
+UI_CLASS_MAGE_TACTIC,聚敵後停步施法。必殺蓄力時用搖桿瞄準，放手自動選敵。,"Stop to cast. Steer your finisher, or release the stick for auto-aim.",止まって詠唱。必殺技は方向入力で狙い、指を離すと自動照準。
+UI_CLASS_ARCHER_TACTIC,停步 0.7 秒提升 35% 傷害。必殺蓄力時用搖桿轉動箭陣。,Stand still 0.7s for +35% damage. Steer the volley as it charges.,0.7秒静止で威力+35%。必殺技の溜め中に矢の向きを選べる。
 UI_CLASS_KNIGHT_ULT,王者之劍,Excalibur,エクスカリバー
 UI_CLASS_MAGE_ULT,星落術,Starfall,スターフォール
 UI_CLASS_ARCHER_ULT,疾風箭陣,Gale Volley,疾風の矢雨

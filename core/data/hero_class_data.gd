@@ -20,3 +20,7 @@ extends Resource
 @export var ultimate_projectiles: int = 1
 @export var ultimate_spread: float = 0.14
 @export var accent: Color = Color("c5a361")
+
+
+func ultimate_arrow_angle(index: int) -> float:
+	return (index - (ultimate_projectiles - 1) * 0.5) * ultimate_spread

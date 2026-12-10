@@ -36,6 +36,8 @@ extends Resource
 @export_group("忠誠度與必殺技")
 @export var loyalty_max: float = 100.0
 @export var loyalty_per_hit: float = 4.0        ## 每打中一隻敵人
+@export_range(0.05, 1.0) var ultimate_aim_threshold := 0.35
+@export_range(1.0, 89.0) var ultimate_aim_cone_degrees := 24.0
 @export var ultimate_radius: float = 80.0
 @export var ultimate_damage_mult: float = 6.0
 @export var ultimate_invuln_time: float = 0.6
