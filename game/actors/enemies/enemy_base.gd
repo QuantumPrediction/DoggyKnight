@@ -683,6 +683,8 @@ func _tick_flash(delta: float) -> void:
 
 func _set_flash(amount: float) -> void:
 	if _material != null:
+		if ControlsConfig.reduce_flashes():
+			amount = minf(amount, 0.15)
 		_material.set_shader_parameter(&"flash_color", Color.WHITE)
 		_material.set_shader_parameter(&"flash", amount if amount > 0.0 else _glow_amount)
 		if amount <= 0.0 and _glow_amount > 0.0:

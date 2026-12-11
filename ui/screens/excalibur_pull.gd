@@ -170,7 +170,7 @@ func _complete_pull() -> void:
 	_pull_button.disabled = true
 	UiKit.play_fanfare(&"epic")
 	Haptics.play(&"heavy")
-	_flash.color.a = 0.72
+	_flash.color.a = 0.0 if ControlsConfig.reduce_flashes() else 0.72
 	_finish_timer = 0.85
 	_gauge_canvas.queue_redraw()
 

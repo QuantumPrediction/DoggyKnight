@@ -134,7 +134,7 @@ func _draw() -> void:
 			draw_rect(Rect2(scrim_x, stage.position.y, scrim_w, stage.size.y), Color(0.08, 0.10, 0.13, opacity * 0.56), true)
 	# Sweeping gilded highlight strictly clipped inside stage.
 	var sheen_t := smoothstep(0.08, 0.72, _phase)
-	if sheen_t > 0.01 and sheen_t < 0.99 and stage.size.x > 6.0:
+	if not ControlsConfig.reduce_flashes() and sheen_t > 0.01 and sheen_t < 0.99 and stage.size.x > 6.0:
 		var band_w := clampf(stage.size.x * 0.16, 4.0, 16.0)
 		var sx := lerpf(stage.position.x, stage.end.x - band_w, sheen_t)
 		var glint := Rect2(sx, stage.position.y + 1.0, band_w, maxf(1.0, stage.size.y - 2.0))

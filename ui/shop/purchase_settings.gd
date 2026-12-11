@@ -14,6 +14,7 @@ var restore_button: Button
 var language_button: Button
 var handedness_button: Button
 var double_tap_button: Button
+var flash_button: Button
 var analytics_button: Button
 var privacy_button: Button
 var _show_privacy := false
@@ -93,6 +94,12 @@ func _rebuild_contents() -> void:
 	double_tap_button.pressed.connect(_toggle_double_tap_ult)
 	controls_row.add_child(double_tap_button)
 
+	var quiet := ControlsConfig.reduce_flashes(controls_path)
+	flash_button = _button(tr("UI_CTRL_FLASH_LOW" if quiet else "UI_CTRL_FLASH_FULL"), _toggle_flashes, 22)
+	flash_button.name = "ReduceFlashes"
+	flash_button.toggle_mode = true
+	flash_button.set_pressed_no_signal(quiet)
+
 	var privacy_row := HBoxContainer.new()
 	privacy_row.name = "PrivacyRow"
 	privacy_row.add_theme_constant_override(&"separation", 3)
@@ -158,6 +165,16 @@ func _rebuild_contents() -> void:
 	UiKit.focus_ring(buttons)
 	back_button.grab_focus()
 	_layout()
+
+
+func _toggle_flashes() -> void:
+	var quiet := not ControlsConfig.reduce_flashes(controls_path)
+	if ControlsConfig.set_reduce_flashes(quiet, controls_path):
+		flash_button.text = tr("UI_CTRL_FLASH_LOW" if quiet else "UI_CTRL_FLASH_FULL")
+	else:
+		flash_button.set_pressed_no_signal(not quiet)
+		_feedback.text = tr("UI_SHOP_RESULT_SAVE_FAILED")
+		_feedback.show()
 
 
 func _toggle_handedness() -> void:

@@ -145,6 +145,8 @@
       await engine.startGame({
         canvas,
         locale: 'zh_TW',
+        // Fresh first-session study. No persistent user filesystem is mounted for this launch.
+        ...(query.get('visit') === 'first' ? { persistentPaths: [] } : {}),
         args: visit ? [visit.scene, ...(visit.args || [])] : [],
         onProgress(loaded, total) {
           if (total > 0) {

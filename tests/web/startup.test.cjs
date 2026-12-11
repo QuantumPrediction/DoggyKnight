@@ -18,6 +18,7 @@ async function visit(options = {}) {
   class Engine {
     static getMissingFeatures() { return options.missing || []; }
     async startGame(config) {
+      page.persistentPaths = config.persistentPaths && Array.from(config.persistentPaths);
       page.exit = config.onExit;
       page.args = Array.from(config.args);
       if (options.start) await options.start(page);
@@ -202,4 +203,12 @@ test('shop is a fixed isolated mock visit and cannot inject an arbitrary scene',
   const unsupported = await visit({ search: '?visit=shop', missing: ['WebGL 2'] });
   assert.match(unsupported.controls.status.textContent, /WebGL 2/);
   assert.equal(unsupported.args, undefined);
+});
+
+test('first-session study starts the ordinary title on a volatile filesystem', async () => {
+  const blind = await visit({ search: '?visit=first&role=archer' });
+  assert.deepEqual(blind.args, []);
+  assert.deepEqual(blind.persistentPaths, []);
+  assert.equal((await visit()).persistentPaths, undefined);
+  assert.equal((await visit({ search: '?visit=bridge' })).persistentPaths, undefined);
 });

@@ -32,6 +32,8 @@ var _current: Vector2 = Vector2.ZERO
 var _last_tap_msec: int = 0
 var _last_tap_pos: Vector2 = Vector2.ZERO
 var _press_dragged: bool = false
+var _press_msec := 0
+var _press_pos := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -73,6 +75,8 @@ func get_touch_index() -> int:
 
 
 func release(linger: bool = false) -> void:
+	if not linger:
+		_last_tap_msec = 0
 	_afterglow = RELEASE_TIME if linger and _index >= 0 else 0.0
 	_index = -1
 	set_process(_afterglow > 0.0)
@@ -93,6 +97,16 @@ static func is_blocked(tree: SceneTree, screen_pos: Vector2) -> bool:
 	return false
 
 
+# A drag can end over a HUD control. Deliver the owning finger's motion and release
+# before GUI dispatch; other fingers still reach the dash and ultimate buttons.
+func _input(event: InputEvent) -> void:
+	if _index < 0:
+		return
+	if (event is InputEventScreenDrag and event.index == _index) or (event is InputEventScreenTouch and event.index == _index and (not event.pressed or event.canceled)):
+		handle_input(event)
+		get_viewport().set_input_as_handled()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	handle_input(event)
 
@@ -111,21 +125,25 @@ func handle_input(event: InputEvent) -> void:
 			_afterglow = 0.0
 			set_process(false)
 			_index = touch.index
+			_press_msec = Time.get_ticks_msec()
+			_press_pos = touch.position
 			_origin = touch.position
 			_current = touch.position
 			_press_dragged = false
 			queue_redraw()
 		elif touch.index == _index:
-			var was_tap := not touch.canceled and not _press_dragged and _current.distance_to(_origin) <= deadzone * 2.0
+			var now_ms := Time.get_ticks_msec()
+			var was_tap := not touch.canceled and not _press_dragged and now_ms - _press_msec <= DOUBLE_TAP_MAX_MSEC and touch.position.distance_to(_press_pos) <= deadzone * 2.0
 			release(not touch.canceled)
 			if was_tap and ControlsConfig.is_double_tap_ult():
-				var now_ms := Time.get_ticks_msec()
 				if _last_tap_msec > 0 and (now_ms - _last_tap_msec) <= DOUBLE_TAP_MAX_MSEC and touch.position.distance_to(_last_tap_pos) <= DOUBLE_TAP_MAX_DIST:
 					_last_tap_msec = 0
 					EventBus.ultimate_requested.emit()
 				else:
 					_last_tap_msec = now_ms
 					_last_tap_pos = touch.position
+			else:
+				_last_tap_msec = 0
 		return
 	var drag := event as InputEventScreenDrag
 	if drag != null and drag.index == _index:

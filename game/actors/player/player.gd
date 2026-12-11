@@ -867,6 +867,8 @@ func _ultimate_strike() -> void:
 	if burst != null and loadout.id != &"knight":
 		burst.scale = Vector2.ONE * (0.27 if loadout.id == &"archer" else 0.52)
 		burst.modulate = Color("a4d4bd") if loadout.id == &"archer" else Color("b3b3fc")
+	if burst != null and ControlsConfig.reduce_flashes():
+		burst.modulate.a *= 0.30
 	sprite.play()
 	sprite.scale = Vector2(1.2, 0.85)
 	sprite.position = Vector2.ZERO
@@ -1327,7 +1329,7 @@ func _tick_feedback(delta: float) -> void:
 		invuln_left = maxf(0.0, invuln_left - delta)
 	if _blink_left > 0.0:
 		_blink_left = maxf(0.0, _blink_left - delta)
-		sprite.visible = _blink_left <= 0.0 or int(_blink_left / tuning.blink_interval) % 2 == 0
+		sprite.visible = ControlsConfig.reduce_flashes() or _blink_left <= 0.0 or int(_blink_left / tuning.blink_interval) % 2 == 0
 	elif not sprite.visible:
 		sprite.visible = true
 

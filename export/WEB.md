@@ -1,3 +1,5 @@
+> **1.0.0-rc9**　[首章首次試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=first)從正常標題開始，每次重新載入均是新局。想保留進度請用[主線冒險](https://doggy-knight-playtest.quantumprediction.chatgpt.site/)。標題設定與戰鬥暫停均可調整畫面閃光。
+
 > **2026-12-11 · 1.0.0-rc8**　[直接挑戰綠騎士](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=chapel) · [主線](https://doggy-knight-playtest.quantumprediction.chatgpt.site/)。側移閃過瞄準自己的第二鞭，藤尖纏住時上前反擊。短訪使用獨立進度。
 
 > **2026-12-11 · 1.0.0-rc7**　[直接進入守橋戰](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=bridge) · [正常冒險](https://doggy-knight-playtest.quantumprediction.chatgpt.site/)。守橋戰短訪使用獨立進度。留意衝鋒前搖，召盾犬擋路，再停步接普攻。 [守橋、雙英雄與招募實拍](../docs/validation/bridge-guard/README.md)。

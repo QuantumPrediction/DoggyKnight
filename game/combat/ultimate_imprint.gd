@@ -33,6 +33,8 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var t := clampf(age / LIFETIME, 0.0, 1.0)
 	var fade := 1.0 - smoothstep(0.28, 1.0, t)
+	if ControlsConfig.reduce_flashes():
+		fade *= 0.45
 	if RoundTableHeroes.known(role):
 		# The lance travels across its caster, the ballad opens from its chosen landing point.
 		var extent := radius * lerpf(0.7, 2.0, ease(t, 0.45))

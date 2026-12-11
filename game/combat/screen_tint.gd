@@ -33,8 +33,17 @@ func strength() -> float:
 		return _age / maxf(fade_in, 0.001)
 	return clampf((duration - _age) / maxf(fade_out, 0.001), 0.0, 1.0)
 
+func cover_alpha() -> float:
+	if ControlsConfig.reduce_flashes():
+		# Suppress white impact washes. Keep a faint dark backing under the aim guide.
+		return minf(color.a, 0.10) * strength() if color.get_luminance() < 0.1 else 0.0
+	return color.a * strength()
+
+
 func _draw() -> void:
-	draw_rect(COVER, Color(color, color.a * strength()))
+	var opacity := cover_alpha()
+	if opacity > 0.0:
+		draw_rect(COVER, Color(color, opacity))
 	if aim_loadout != null:
 		_draw_cast_guide()
 	if charge_role == &"" or (not holding_turn and _age >= charge_seconds):

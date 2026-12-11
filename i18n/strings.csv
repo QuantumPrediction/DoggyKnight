@@ -1274,3 +1274,5 @@ UI_GREEN_RETURN,回鞭・再閃一次,Return lash · Dodge again,返しのツル
 UI_GREEN_OPENING,藤鞭卡住・上前反擊,Vine snagged · Strike now,ツルが絡んだ・反撃！
 UI_GUARD_RECAP_USED,貝德維爾護陣 %d 次，你接上了 %d 次反擊。,Bedivere’s guard ×%d · Your counters ×%d,ベディヴィアの守り %d 回。反撃は %d 回成功。
 UI_GUARD_RECAP_GIVEN,貝德維爾護陣 %d 次。下次靠近對手停步反擊。,Bedivere’s guard ×%d. Stop near a foe to counter.,ベディヴィアの守り %d 回。次は相手に近づき立ち止まって反撃。
+UI_CTRL_FLASH_LOW,畫面閃光：減弱,Screen flashes: reduced,画面のフラッシュ：弱
+UI_CTRL_FLASH_FULL,畫面閃光：標準,Screen flashes: standard,画面のフラッシュ：標準
