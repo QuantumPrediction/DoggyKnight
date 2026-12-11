@@ -177,6 +177,14 @@ test('bridge opens the first chapter boss with its isolated knight save', async 
   assert.deepEqual(run.args, ['res://game/flow/field_visit.tscn', '--', 'knight', 'bridge']);
 });
 
+test('forest and tide visits open their own campaign room with the selected class', async () => {
+  for (const destination of ['lantern', 'tides']) {
+    const run = await visit({ search: '?visit=' + destination + '&role=mage' });
+    assert.deepEqual(run.args, ['res://game/flow/field_visit.tscn', '--', 'mage', destination]);
+    assert.deepEqual(run.persistentPaths, []);
+  }
+});
+
 test('chapel opens the isolated second chapter boss with the chosen role', async () => {
   const run = await visit({ search: '?visit=chapel&role=archer' });
   assert.deepEqual(run.args, ['res://game/flow/field_visit.tscn', '--', 'archer', 'chapel']);

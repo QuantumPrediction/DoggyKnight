@@ -1,0 +1,11 @@
+keys,zh_TW,en,ja
+FIELD_LANTERN,森林提燈,Forest lantern,森の灯
+FIELD_LANTERN_HINT,伴燈前行，或清路後守在拱門。,Walk beside it or clear its path and wait at the gate.,灯に沿うか、道を空けて門で待とう。
+FIELD_BLOCKED,前路有敵，清路或靠近提燈。,Foe in the way. Clear it or escort the light.,前方に敵。倒すか、灯のそばに立とう。
+FIELD_PLATES,潮汐石盤,Tide stones,潮の石盤
+FIELD_PLATES_HINT,輪流踩亮兩盤，或引敵踩住另一盤。,Hold both in turn or lure a foe onto the other.,順に踏むか、もう片方へ敵を誘おう。
+FIELD_WALK_DONE,提燈已護送到門前,Lantern escorted,灯を門まで護衛した
+FIELD_CALL_DONE,提燈循空路抵達,Lantern called through,灯を門へ呼び寄せた
+FIELD_RELAY_DONE,雙盤接力完成,Both stones relayed,二つの石盤を踏破した
+FIELD_WEIGHT_DONE,借敵之力啟動雙盤,Tide stone held by a foe,敵の重みで石盤が動いた
+UI_FIELD_GAIN,忠誠 +%d,Loyalty +%d,きずな +%d
