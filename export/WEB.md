@@ -1,3 +1,5 @@
+> **1.0.0-rc10**　閃過迎面的一擊，停步讓下一招反擊。麥田短訪可直接選[金毛騎士](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=field&role=knight)、[月賢者](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=field&role=mage)或[森林遊俠](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=field&role=archer)，使用獨立進度。
+
 > **1.0.0-rc9**　[首章首次試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=first)從正常標題開始，每次重新載入均是新局。想保留進度請用[主線冒險](https://doggy-knight-playtest.quantumprediction.chatgpt.site/)。標題設定與戰鬥暫停均可調整畫面閃光。
 
 > **2026-12-11 · 1.0.0-rc8**　[直接挑戰綠騎士](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=chapel) · [主線](https://doggy-knight-playtest.quantumprediction.chatgpt.site/)。側移閃過瞄準自己的第二鞭，藤尖纏住時上前反擊。短訪使用獨立進度。

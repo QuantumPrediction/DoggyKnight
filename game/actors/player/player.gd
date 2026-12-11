@@ -134,6 +134,7 @@ var _dash_cooldown: float = 0.0
 var _dash_dir: Vector2 = Vector2.RIGHT
 var _perfect_dodge_triggered: bool = false
 var _perfect_dodge_flash: float = 0.0
+var _dodge_counter_left := 0.0
 var _dash_bubble: SpeechBubble
 var lance_pierce_hits: int = 0
 var ballad_ult_heals: int = 0
@@ -205,6 +206,7 @@ func _physics_process(delta: float) -> void:
 		return
 	var ts := CombatFx.time_scale
 	delta *= ts
+	_dodge_counter_left = maxf(0.0, _dodge_counter_left - delta)
 	_tick_feedback(delta)
 	if _ult_left >= 0.0:
 		_tick_ultimate(delta)
@@ -377,6 +379,9 @@ func _trigger_perfect_dodge() -> void:
 	_perfect_dodge_flash = 0.28
 	add_loyalty(PERFECT_DODGE_LOYALTY)
 	equipment_combat.charge(PERFECT_DODGE_COUNTER_BONUS)
+	# Earned by evading an incoming hit. Gear and companion charges cannot renew it.
+	if RoundTableHeroes.active_hero() == &"" and character_behavior.data.id == Characters.valid_id(loadout.id):
+		_dodge_counter_left = equipment_combat.rules.synergy_window
 	_publish_combat_readiness()
 	CombatFx.ring(self, global_position, 4.0, 26.0, 0.34, Color("ffe38a"), 2.0, true)
 	CombatFx.ring(self, global_position, 2.0, 16.0, 0.24, Color("99f3ff"), 1.2, true)
@@ -386,7 +391,7 @@ func _trigger_perfect_dodge() -> void:
 		if _dash_bubble != null and is_instance_valid(_dash_bubble):
 			_dash_bubble.queue_free()
 		_dash_bubble = SpeechBubble.new()
-		_dash_bubble.text = tr("UI_PERFECT_DODGE")
+		_dash_bubble.text = tr("UI_RIPOSTE_" + String(loadout.id).to_upper()) if _dodge_counter_left > 0.0 else tr("UI_PERFECT_DODGE")
 		_dash_bubble.lifetime = 0.85
 		_dash_bubble.position = Vector2(0, -_frame_size.y * 0.55)
 		add_child(_dash_bubble)
@@ -577,7 +582,10 @@ func _swing() -> void:
 		_face_toward(_attack_target.global_position)
 	_attack_target = null
 	var half_angle := deg_to_rad(tuning.attack_arc_degrees) * 0.5
-	var hits := _enemies_in_sector(eff_range, half_angle)
+	var circle_cut := _dodge_counter_left > 0.0
+	var hits := _enemies_in_radius(eff_range) if circle_cut else _enemies_in_sector(eff_range, half_angle)
+	if circle_cut and not hits.is_empty():
+		_spend_dodge_counter()
 	# Sir Lancelot (Shiba Lancer): silver lance pierces aligned foes behind the primary arc.
 	if bool(rt.get("pierce_line", false)):
 		var dir := facing.normalized()
@@ -620,7 +628,7 @@ func _swing() -> void:
 		slash.strike_role = loadout.id
 		# 預設圖是一個方向的弧光(朝左時鏡像);每一下反過來一次,看起來是上下交替揮。
 		slash.flip_v = (facing.x < 0.0) != _swing_down
-	_spawn_trail(eff_range, power)
+	_spawn_trail(eff_range, power, circle_cut)
 	CombatFx.nudge(self, facing, feel.swing_nudge * (1.6 if power else 1.0))
 	if power:
 		CombatFx.sfx(&"whoosh", &"swing")
@@ -655,12 +663,12 @@ func _swing() -> void:
 		CombatFx.trauma(self, feel.trauma_player_hit * 0.6)
 
 
-func _spawn_trail(attack_range: float, power: bool) -> void:
+func _spawn_trail(attack_range: float, power: bool, circle_cut := false) -> void:
 	if not is_inside_tree():
 		return
 	var trail := SwingTrail.new()
 	trail.facing_angle = facing.angle()
-	trail.arc = deg_to_rad(tuning.attack_arc_degrees)
+	trail.arc = TAU if circle_cut else deg_to_rad(tuning.attack_arc_degrees)
 	trail.inner_radius = 6.0
 	trail.outer_radius = attack_range * (1.05 if power else 0.92)
 	# 畫面上「由上往下」:朝右時角度增加(順時針),朝左時鏡像。
@@ -1106,6 +1114,7 @@ func _begin_roll(direction: Vector2) -> void:
 
 ## 裝死(play_dead):這一下本來會睡著,改為剩 1 活力。先倒下裝死一下,再跳起來(無敵、震開敵人)。
 func _save_by_playing_dead() -> void:
+	_dodge_counter_left = 0.0
 	_clear_stride()
 	var taken := maxi(0, GameState.vigor - 1)
 	GameState.vigor = 1
@@ -1210,6 +1219,7 @@ func celebrate() -> void:
 	if _downed or celebrating:
 		return
 	celebrating = true
+	_dodge_counter_left = 0.0
 	_resolve_companion_counter(&"cancelled")
 	_publish_combat_readiness()
 	_cancel_windup()
@@ -1447,6 +1457,7 @@ func _cheer(delta: float) -> void:
 func _go_down() -> void:
 	_clear_stride()
 	_downed = true
+	_dodge_counter_left = 0.0
 	_resolve_companion_counter(&"cancelled")
 	_publish_combat_readiness()
 	_cancel_pounce()
@@ -1567,6 +1578,16 @@ func _draw_wardrobe_aura(foot: Vector2) -> void:
 			draw_line(p + Vector2(0.0, -2.0), p + Vector2(0.0, 2.0), c, 0.9)
 
 
+## The position cue has served its purpose once the hero commits the counter.
+func _spend_dodge_counter() -> bool:
+	if _dodge_counter_left <= 0.0:
+		return false
+	_dodge_counter_left = 0.0
+	if is_instance_valid(_dash_bubble):
+		_dash_bubble.hide()
+	return true
+
+
 func _fire_projectile() -> void:
 	_windup_left = -1.0
 	if not _is_valid_target(_attack_target):
@@ -1577,7 +1598,7 @@ func _fire_projectile() -> void:
 	_face_toward(_attack_target.global_position)
 	_attack_target = null
 	var mult := loadout.focus_mult if loadout.focus_time > 0.0 and _focus_elapsed >= loadout.focus_time else 1.0
-	HeroProjectile.launch(self, facing, mult)
+	HeroProjectile.launch(self, facing, mult, false, _spend_dodge_counter())
 	swing_count += 1
 	last_swing_hits = 0
 	last_swing_damage = 0
