@@ -20,11 +20,19 @@ func _ready() -> void:
 	if args.size() > 1:
 		trial = args[1] == "trial"
 	var store := VisitStore.new()
-	store.write_data({
+	var entry := {
 		"chapter": chapter, "level_index": 5 if destination in ["bridge", "chapel", "boss"] else 1, "hero_class": role,
 		"tutorial_done": true, "guard_lesson_done": true,
 		"chapter_cleared": trial, "chapters_cleared": 1 if trial else chapter - 1,
-	})
+	}
+	if destination == "recruit":
+		var profile := ProfileState.defaults()
+		RunAccess.begin(profile, &"golden_knight", "story", 1, "guest-recruit")
+		for stage in ["1-1", "1-2"]:
+			JourneyProgression.award_clear(profile, "guest-recruit", stage)
+		entry["profile"] = profile
+		entry["level_index"] = 2
+	store.write_data(entry)
 	var adventure := ADVENTURE.instantiate() as FlowMain
 	adventure.save_store = store
 	add_child(adventure)

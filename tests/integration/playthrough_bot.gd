@@ -27,6 +27,8 @@ var rng_seed: int = 7
 var chapter: int = 1
 var hard: bool = false
 var hero_class: StringName = &"knight"
+var audit_hero: StringName = &""
+var stop_after_chapter := false
 var equipment_preset: String = "none"
 var equipment_element: String = "default"
 var movement_policy: String = "original"
@@ -73,6 +75,18 @@ func _ready() -> void:
 			hard = true
 		elif arg.begins_with("--class="):
 			hero_class = HeroClasses.valid_id(arg.trim_prefix("--class="))
+		elif arg.begins_with("--audit-hero="):
+			audit_hero = StringName(arg.trim_prefix("--audit-hero="))
+			if RoundTableHeroes.known(audit_hero):
+				hero_class = RoundTableHeroes.archetype(audit_hero)
+			elif Characters.known(audit_hero):
+				hero_class = Characters.archetype(audit_hero)
+			else:
+				push_error("Unknown audit hero")
+				get_tree().quit(2)
+				return
+		elif arg == "--stop-after-chapter":
+			stop_after_chapter = true
 		elif arg.begins_with("--gear="):
 			equipment_preset = arg.trim_prefix("--gear=")
 		elif arg.begins_with("--element="):
@@ -129,13 +143,24 @@ func _run() -> void:
 	GameState.chapter = chapter
 	GameState.hero_class = hero_class
 	GameState.meta_upgrades = {}
-	GameState.equipment = preload("res://tests/integration/equipment_profiles.gd").make(String(hero_class), equipment_preset)
+	var equipment_key := Characters.equipment_key(audit_hero) if Characters.known(audit_hero) else String(hero_class)
+	GameState.equipment = preload("res://tests/integration/equipment_profiles.gd").make(equipment_key, equipment_preset)
 	if equipment_element != "default":
 		for id: String in GameState.equipment.owned:
 			if EquipmentInventory.item(id).slot in ["weapon", "armor"]:
-				EquipmentInventory.transact(GameState.equipment, "attune", id, String(hero_class), equipment_element)
+				EquipmentInventory.transact(GameState.equipment, "attune", id, equipment_key, equipment_element)
 	# This isolated audit save buys earned test heroes through the real unlock path.
 	var test_character := Characters.valid_id(hero_class)
+	if RoundTableHeroes.known(audit_hero):
+		if not RoundTableHeroes.set_active_hero(audit_hero, GameState.CHAPTER_COUNT).ok:
+			push_error("Cannot equip audit hero")
+			get_tree().quit(2)
+			return
+	elif audit_hero != &"":
+		test_character = audit_hero
+		# Isolated paid-roster fixture. No store calls or real entitlements.
+		if Characters.get_data(test_character).access in [&"premium", &"bundle"]:
+			EntitlementResolver.reconcile(GameState.profile, {"status": "verified", "entitlements": {"characters": [String(test_character)]}})
 	if not EntitlementResolver.owns(GameState.profile, test_character):
 		var shard_cost := Characters.get_data(test_character).shards
 		GameState.profile.hero_shards = maxi(int(GameState.profile.hero_shards), shard_cost)
@@ -145,7 +170,7 @@ func _run() -> void:
 			get_tree().quit(2)
 			return
 	GameState.select_character(test_character)
-	_starting_equipment = EquipmentInventory.loadout(GameState.equipment, String(hero_class))
+	_starting_equipment = EquipmentInventory.loadout(GameState.equipment, equipment_key)
 	GameState.difficulty = &"hard" if hard else &"normal"
 	if not hard and OS.get_cmdline_user_args().has("--reinforced"):
 		GameState.difficulty = &"reinforced"
@@ -167,6 +192,11 @@ func _run() -> void:
 				_level_clock += get_process_delta_time()
 				await _play_level()
 			FlowMain.State.RESULTS:
+				if stop_after_chapter and flow.get_last_result().get("is_final", false):
+					_record_attempt(flow.get_last_result())
+					finished = true
+					_outcome = "chapter_complete"
+					break
 				await _on_results()
 			FlowMain.State.FAILURE:
 				var r := flow.get_last_result()
@@ -212,6 +242,8 @@ func _record_attempt(result: Dictionary) -> void:
 	var row := result.duplicate(true)
 	row["remaining_vigor"] = GameState.vigor
 	row["max_vigor"] = GameState.player_stats.max_vigor
+	row["combat_hero"] = String(RoundTableHeroes.active_hero() if RoundTableHeroes.active_hero() != &"" else GameState.current_character())
+	row["route"] = String(GameState.run_route)
 	row["build_tricks"] = GameState.active_tricks.duplicate()
 	row["moving_seconds"] = _moving_seconds
 	row["standing_seconds"] = _standing_seconds

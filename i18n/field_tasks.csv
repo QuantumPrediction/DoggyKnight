@@ -20,3 +20,9 @@ BOSS_TWIN_STEAM,冰火相撞！,Fire meets frost!,炎と氷がぶつかった！
 BOSS_FLANK_STAND,繞到同伴對面夾擊,Flank opposite an ally,仲間の反対側に回ろう
 BOSS_FLANK_CHIP,夾擊！劍鞘裂開,Flanked! Scabbard cracked!,挟み撃ち！ 鞘にひび
 BOSS_FLANK_BREAK,劍鞘破了，反攻！,Guard broken! Strike now!,鞘が割れた！ 反撃しよう
+UI_CHAR_MIXED_GAP,差 %d 碎片。首通 %d 關，再重過 %d 關。,Need %d shards. Clear %d new and replay %d.,あと %d 個。未クリア %d 戦と再戦 %d 回。
+UI_RECRUIT_BALANCE,%s · 角色碎片 %d / %d,%s · Hero Shards %d / %d,%s · 騎士のかけら %d / %d
+UI_RECRUIT_SPEND,用 %d 碎片邀請,Recruit for %d shards,かけら %d 個で仲間に
+UI_RECRUIT_JOINED,%s已加入！餘下 %d 角色碎片。,%s joined! %d Hero Shards left.,%s が仲間に！残り %d 個。
+UI_RECRUIT_RETRY,未能儲存，重試邀請（%d 碎片）,Save failed. Retry (%d shards),保存失敗。再試行（%d 個）
+UI_RECRUIT_AFTER,%s · 碎片 %d → %d,%s · Shards %d → %d,%s · かけら %d → %d

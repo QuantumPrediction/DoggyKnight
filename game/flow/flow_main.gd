@@ -1087,6 +1087,8 @@ func _on_level_finished(victory: bool) -> void:
 		_screen = _add_ui(FlowParts.RESULTS, _screen_layer)
 		if _screen != null and "double_victory_action" in _screen:
 			_screen.set(&"double_victory_action", _claim_double_victory)
+		if _screen != null and "recruit_action" in _screen:
+			_screen.set(&"recruit_action", _recruit_from_report)
 		FlowParts.call_if_present(_screen, &"setup", [_last_result.duplicate(true)])
 		FlowParts.connect_if_present(_screen, &"continue_pressed", _on_results_continue)
 		FlowParts.connect_if_present(_screen, &"rest_pressed", _on_results_rest)
@@ -1145,6 +1147,7 @@ func _build_result(victory: bool) -> Dictionary:
 		"journey_reward": _clear_record.get("journey_reward", {}),
 		"growth_rewards": _clear_record.get("growth_rewards", []),
 		"journey_goal": JourneyProgression.next_goal(GameState.profile),
+		"recruit_target": JourneyProgression.recruitment_target(GameState.profile) if victory else &"",
 		"save_pending": _clear_record.get("save_pending", false),
 		"level_id": level.id,
 		"level_name": level.display_name,
@@ -2118,6 +2121,21 @@ func _close_quit_dialog() -> void:
 func _on_quit_confirmed() -> void:
 	save_now()
 	quit_handler.call()
+
+
+func _recruit_from_report(id: StringName) -> Dictionary:
+	if state != State.RESULTS or _switching or is_endless() or _commerce_panel != null or _clear_record.get("save_pending", false):
+		return {"ok": false, "reason": "unavailable"}
+	if id == &"" or id != _last_result.get("recruit_target", &"") or id != JourneyProgression.recruitment_target(GameState.profile):
+		return {"ok": false, "reason": "unavailable"}
+	var result := SaveService.new(save_store).commit(_save_snapshot(), func(candidate: Dictionary) -> Dictionary:
+		return HeroUnlocks.purchase(candidate.profile, candidate.equipment, id, "hero_shards"))
+	if result.get("ok", false):
+		_adopt_purchase_save(result.saved)
+		result.erase("saved")
+		_last_result["recruit_target"] = &""
+		_last_result["journey_goal"] = JourneyProgression.next_goal(GameState.profile)
+	return result
 
 
 func _on_results_continue() -> void:

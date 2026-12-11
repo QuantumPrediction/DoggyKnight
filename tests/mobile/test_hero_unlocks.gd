@@ -64,3 +64,88 @@ func test_shard_route_uses_available_story_clears_and_current_balance() -> void:
 	assert_eq(JourneyProgression.shard_clear_hint(profile, cost), tr("UI_CHAR_REPEAT_GAP") % [11, 6])
 	profile.hero_shards = cost
 	assert_eq(JourneyProgression.shard_clear_hint(profile, cost), tr("UI_CHAR_SHARD_READY"))
+
+func test_mixed_route_on_a_returning_save_and_target_after_purchase() -> void:
+	var profile := ProfileState.defaults()
+	var wallet := EquipmentInventory.defaults()
+	profile.journey.target_character = "forest_ranger"
+	profile.hero_shards = 34
+	for chapter in range(1, 7):
+		for room in range(1, 7):
+			if chapter < 6 or room < 6:
+				profile.journey.seen_stages.append("%d-%d" % [chapter, room])
+	assert_eq(JourneyProgression.recruitment_target(profile), &"forest_ranger")
+	assert_eq(JourneyProgression.shard_clear_hint(profile, 45), tr("UI_CHAR_MIXED_GAP") % [11, 1, 1])
+	RunAccess.begin(profile, &"golden_knight", "story", 6, "return")
+	assert_eq(JourneyProgression.award_clear(profile, "return", "6-5").shards, 2)
+	assert_true(JourneyProgression.award_clear(profile, "return", "6-5").is_empty())
+	assert_eq(JourneyProgression.shard_clear_hint(profile, 45), tr("UI_CHAR_SHARD_GAP") % [9, 1])
+	assert_eq(JourneyProgression.award_clear(profile, "return", "6-6").shards, 10)
+	assert_true(HeroUnlocks.purchase(profile, wallet, &"forest_ranger", "hero_shards").ok)
+	assert_eq(profile.hero_shards, 1)
+	assert_eq(JourneyProgression.recruitment_target(profile), &"moon_sage")
+	assert_eq(JourneyProgression.next_goal(profile), tr("UI_JOURNEY_TARGET") % [Characters.display_name(&"moon_sage"), 29])
+
+func test_fresh_free_recruitment_reaches_both_heroes_in_eight_rooms() -> void:
+	var profile := ProfileState.defaults()
+	var wallet := EquipmentInventory.defaults()
+	for chapter in [1, 2]:
+		RunAccess.begin(profile, &"golden_knight", "story", chapter, str(chapter))
+		var rooms := 6 if chapter == 1 else 2
+		for room in range(1, rooms + 1):
+			var stage := "%d-%d" % [chapter, room]
+			assert_eq(JourneyProgression.award_clear(profile, str(chapter), stage).shards, 10)
+			if stage == "1-3" or stage == "2-2":
+				var target := JourneyProgression.recruitment_target(profile)
+				assert_eq(target, &"moon_sage" if chapter == 1 else &"forest_ranger")
+				assert_true(HeroUnlocks.purchase(profile, wallet, target, "hero_shards").ok)
+	assert_eq(profile.hero_shards, 5)
+	assert_eq(wallet.coins, 250)
+	assert_eq(JourneyProgression.recruitment_target(profile), &"")
+
+func test_hint_matches_shortest_clear_mix_for_both_prices_at_every_balance() -> void:
+	var profile := ProfileState.defaults()
+	var stages: Array = profile.journey.seen_stages
+	var fresh_reward := JourneyProgression.RULES.first_clear_shards
+	var replay_reward := JourneyProgression.RULES.repeat_clear_shards
+	for seen in range(37):
+		for id in [&"moon_sage", &"forest_ranger"]:
+			var cost := Characters.get_data(id).shards
+			for balance in range(cost + 1):
+				profile.hero_shards = balance
+				var gap := cost - balance
+				var expected := tr("UI_CHAR_SHARD_READY")
+				for clears in range(1, gap + 1):
+					var new_rooms := mini(clears, 36 - seen)
+					var repeats := clears - new_rooms
+					if fresh_reward * new_rooms + replay_reward * repeats < gap:
+						continue
+					if new_rooms == 0:
+						expected = tr("UI_CHAR_REPEAT_GAP") % [gap, repeats]
+					elif repeats == 0:
+						expected = tr("UI_CHAR_SHARD_GAP") % [gap, new_rooms]
+					else:
+						expected = tr("UI_CHAR_MIXED_GAP") % [gap, new_rooms, repeats]
+					break
+				assert_eq(JourneyProgression.shard_clear_hint(profile, cost), expected)
+		if seen < 36:
+			stages.append("%d-%d" % [floori(seen / 6.0) + 1, seen % 6 + 1])
+
+func test_completed_map_recruits_both_from_zero_in_38_replays() -> void:
+	var p := ProfileState.defaults()
+	var wallet := EquipmentInventory.defaults()
+	for chapter in range(1, 7):
+		for room in range(1, 7):
+			p.journey.seen_stages.append("%d-%d" % [chapter, room])
+	for replay in range(1, 39):
+		var run_id := "return-%d" % replay
+		RunAccess.begin(p, &"golden_knight", "story", 1, run_id)
+		assert_eq(JourneyProgression.award_clear(p, run_id, "1-1").shards, 2)
+		assert_true(JourneyProgression.award_clear(p, run_id, "1-1").is_empty())
+		if replay == 15 or replay == 38:
+			var id := JourneyProgression.recruitment_target(p)
+			assert_eq(id, &"moon_sage" if replay == 15 else &"forest_ranger")
+			assert_true(HeroUnlocks.purchase(p, wallet, id, "hero_shards").ok)
+		RunAccess.finish(p, run_id)
+	assert_eq(p.hero_shards, 1)
+	assert_eq(p.ownership.earned, ["moon_sage", "forest_ranger"])

@@ -235,3 +235,10 @@ test('first-session study starts the ordinary title on a volatile filesystem', a
   assert.equal((await visit()).persistentPaths, undefined);
   assert.equal((await visit({ search: '?visit=bridge' })).persistentPaths, undefined);
 });
+
+
+test('recruitment visit opens the story reward with an isolated save', async () => {
+  const view = await visit({ search: '?visit=recruit' });
+  assert.deepEqual(view.args, ['res://game/flow/field_visit.tscn', '--', 'knight', 'recruit']);
+  assert.deepEqual(view.persistentPaths, []);
+});
