@@ -763,7 +763,9 @@ func use_ultimate() -> bool:
 	sprite.scale = Vector2(0.85, 1.2)
 	sprite.position = Vector2(0, -2)
 	CombatFx.sfx(&"whoosh", &"swing")
-	CombatFx.particles(self, &"sparkle", global_position + Vector2(0, -_frame_size.y * 0.5), false, true)
+	var sparks := CombatFx.particles(self, &"sparkle", global_position + Vector2(0, -_frame_size.y * 0.5), false, true)
+	if sparks != null and ControlsConfig.reduce_flashes():
+		sparks.hide()
 	_ult_left = windup
 	_emit_loyalty()
 	EventBus.ultimate_used.emit()
@@ -833,7 +835,7 @@ func _tick_ultimate(delta: float) -> void:
 		_update_cast_guide()
 	# 蓄力時越舉越高、微微發抖。
 	var t := 1.0 if _thumb_extra_used > 0.0 else 1.0 - clampf(_ult_left / maxf(feel.ultimate_windup, 0.001), 0.0, 1.0)
-	sprite.position = Vector2(roundf(sin(t * 60.0) * 0.5), -2.0 - roundf(2.0 * t))
+	sprite.position = Vector2(0, -2) if ControlsConfig.reduce_flashes() else Vector2(roundf(sin(t * 60.0) * 0.5), -2.0 - roundf(2.0 * t))
 	if _ult_left < 0.0:
 		_ultimate_strike()
 
@@ -856,7 +858,8 @@ func _ultimate_strike() -> void:
 	if rt_ult_heal > 0:
 		heal(rt_ult_heal)
 		ballad_ult_heals += 1
-		CombatFx.ring(self, global_position, 5.0, 42.0, 0.45, Color("7ad9ff"), 1.6, true)
+		if not ControlsConfig.reduce_flashes():
+			CombatFx.ring(self, global_position, 5.0, 42.0, 0.45, Color("7ad9ff"), 1.6, true)
 	var damage := CombatMath.player_damage(GameState.player_stats, GameState.next_level_bonus, ult_mult)
 	var targets := _enemies_in_radius(tuning.ultimate_radius)
 	var burst_at := global_position
@@ -865,10 +868,12 @@ func _ultimate_strike() -> void:
 		targets.clear()
 	Sfx.play(&"ultimate")
 	CombatFx.haptic(feel.haptic_ultimate)
-	CombatFx.trauma(self, feel.trauma_ultimate)
+	if not ControlsConfig.reduce_flashes():
+		CombatFx.trauma(self, feel.trauma_ultimate)
 	if loadout.id == &"knight":
 		UltimateImprint.place(self, UltimateArt.active_role(), global_position, tuning.ultimate_radius, facing)
-		CombatFx.ring(self, global_position, 8.0, tuning.ultimate_radius, 0.4, Color("efc46ab0"), 1.5, true)
+		if not ControlsConfig.reduce_flashes():
+			CombatFx.ring(self, global_position, 8.0, tuning.ultimate_radius, 0.4, Color("efc46ab0"), 1.5, true)
 	# Keep the burst at the original point in the event sequence. Particle creation
 	# shares engine randomness with pickup scatter. Only the painting and anchor vary.
 	var burst := CombatFx.particles(self, &"ultimate_burst", burst_at, true, true)
@@ -876,7 +881,7 @@ func _ultimate_strike() -> void:
 		burst.scale = Vector2.ONE * (0.27 if loadout.id == &"archer" else 0.52)
 		burst.modulate = Color("a4d4bd") if loadout.id == &"archer" else Color("b3b3fc")
 	if burst != null and ControlsConfig.reduce_flashes():
-		burst.modulate.a *= 0.30
+		burst.hide()
 	sprite.play()
 	sprite.scale = Vector2(1.2, 0.85)
 	sprite.position = Vector2.ZERO
@@ -1648,12 +1653,14 @@ func _class_ultimate() -> Vector2:
 	_face_toward(center)
 	var season_ult := float(EndlessSeason.active_mutator().get("ult_damage_mult", 1.0)) if GameState.mode == &"endless" else 1.0
 	if loadout.id == &"archer":
+		UltimateImprint.place(self, UltimateArt.active_role(), global_position, 23.0, facing)
 		for i in loadout.ultimate_projectiles:
 			var angle := loadout.ultimate_arrow_angle(i)
 			HeroProjectile.launch(self, facing.rotated(angle), loadout.ultimate_mult * season_ult, true)
 		return global_position
 	var damage := projectile_impact_damage(loadout.ultimate_mult * season_ult, true)
-	CombatFx.ring(self, center, 6.0, loadout.ultimate_radius, 0.5, loadout.accent, 1.5, true)
+	if not ControlsConfig.reduce_flashes():
+		CombatFx.ring(self, center, 6.0, loadout.ultimate_radius, 0.5, loadout.accent, 1.5, true)
 	UltimateImprint.place(self, UltimateArt.active_role(), center, loadout.ultimate_radius, facing)
 	for enemy in get_tree().get_nodes_in_group(ENEMY_GROUP):
 		if _is_valid_target(enemy) and center.distance_to(enemy.global_position) - _radius_of(enemy) <= loadout.ultimate_radius:

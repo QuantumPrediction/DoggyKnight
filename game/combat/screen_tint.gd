@@ -54,20 +54,37 @@ func _draw() -> void:
 	var at := charge_at + Vector2(side * 6, -8)
 	var dim := Vector2(24, 24)
 	var angle := 0.0
-	match UltimateArt.archetype(charge_role):
-		&"knight":
-			angle = (t - 1.0) * 1.2 * side
-			dim *= lerpf(0.55, 1.12, t)
-		&"mage":
-			at += Vector2(side * 2.0, -7.0 * t)
-			dim *= lerpf(0.35, 1.12, t)
-		&"archer":
-			angle = charge_facing.angle()
-			at -= charge_facing * 9.0 * t
-			dim = Vector2(24.0, 14.0) * lerpf(0.4, 1.0, t)
+	if ControlsConfig.reduce_flashes():
+		dim = Vector2(18, 18)
+		alpha = 0.85
+	else:
+		match charge_role:
+			&"knight":
+				angle = (t - 1.0) * 1.2 * side
+				dim *= lerpf(0.55, 1.12, t)
+			&"mage":
+				at += Vector2(side * 2.0, -7.0 * t)
+				dim *= lerpf(0.35, 1.12, t)
+			&"archer":
+				angle = charge_facing.angle()
+				at -= charge_facing * 9.0 * t
+				dim = Vector2(24.0, 14.0) * lerpf(0.4, 1.0, t)
+			&"shield_warden":
+				at.y -= 5.0 * t
+				dim *= Vector2(lerpf(0.35, 1.0, t), 1.0)
+			&"storm_weaver":
+				at += Vector2(-side * 5.0, -10.0 * t)
+				angle = -side * (1.0 - t) * 0.65
+			&"dawn_knight":
+				at.y += 7.0 * (1.0 - t)
+				angle = side * lerpf(-0.45, 0.18, t)
+			&"lancelot_shiba":
+				angle = charge_facing.angle()
+				at -= charge_facing * (3.0 + 6.0 * t)
+			&"tristan_corgi":
+				at += Vector2(side * sin(t * PI) * 6.0, -4.0 * t)
 	draw_set_transform(at, angle)
-	var charge_ink := UltimateArt.seal(charge_role) if RoundTableHeroes.known(charge_role) else UltimateArt.stroke(charge_role)
-	draw_texture_rect(charge_ink, Rect2(-dim * 0.5, dim), false, Color(Color.WHITE, alpha))
+	draw_texture_rect(UltimateArt.seal(charge_role), Rect2(-dim * 0.5, dim), false, Color(Color.WHITE, alpha))
 
 
 func _draw_cast_guide() -> void:

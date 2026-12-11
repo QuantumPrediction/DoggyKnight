@@ -54,7 +54,7 @@ func _ready() -> void:
 		_tex = _flight_frames[0]
 	else:
 		_tex = StoryArt.object_icon("hero_arrow")
-		if ultimate:
+		if ultimate and not ControlsConfig.reduce_flashes():
 			var trail := Sprite2D.new()
 			trail.name = "WindWake"
 			trail.texture = UltimateArt.stroke(&"archer")

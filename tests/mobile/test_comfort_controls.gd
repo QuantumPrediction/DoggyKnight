@@ -111,7 +111,7 @@ func test_comfort_combinations_preserve_each_heroes_ultimate() -> void:
 
 func cast_once(id: StringName, reduced: bool, haptic: bool) -> Array:
 	RoundTableHeroes.clear_active()
-	GameState.select_character(&"golden_knight" if RoundTableHeroes.known(id) else id)
+	GameState.select_character(RoundTableHeroes.archetype(id) if RoundTableHeroes.known(id) else id)
 	if RoundTableHeroes.known(id):
 		assert_true(RoundTableHeroes.set_active_hero(id, 6).ok)
 	GameState.reset_run()
@@ -122,6 +122,7 @@ func cast_once(id: StringName, reduced: bool, haptic: bool) -> Array:
 	arena.spawn_telegraph_time = 0.0
 	var hero := arena.player as GoldiePlayer
 	hero.global_position = Vector2(60, 160)
+	assert_eq(hero.loadout.id, UltimateArt.archetype(UltimateArt.active_role()))
 	var foe := arena.spawn_enemy(&"scarecrow", Vector2(90, 160)) as EnemyBase
 	foe.state = EnemyBase.State.ACTIVE
 	foe.hp = 1000
@@ -134,14 +135,22 @@ func cast_once(id: StringName, reduced: bool, haptic: bool) -> Array:
 	assert_almost_eq(overlay.cover_alpha(), 0.10 if reduced else hero.feel.ultimate_dark_alpha)
 	if hero.loadout.id != &"knight":
 		assert_eq(overlay.aim_loadout, hero.loadout)
+	var expected_mark := overlay.aim_point if hero.loadout.id == &"mage" else hero.global_position
 	var ticks := 0
 	while hero.is_ultimate_charging() and ticks < 60:
 		hero._tick_ultimate(1.0 / 60.0)
 		ticks += 1
 	assert_false(hero.is_ultimate_charging())
 	assert_eq(Haptics.play_count > 0, haptic)
+	var marks := get_tree().get_nodes_in_group(&"combat_fx").filter(func(node: Node) -> bool:
+		return node is UltimateImprint and arena.is_ancestor_of(node))
+	assert_eq(marks.size(), 1, "%s leaves one field mark" % id)
+	if marks.size() == 1:
+		assert_eq(marks[0].role, UltimateArt.active_role())
+		assert_eq(marks[0].global_position, expected_mark, "%s uses the resolved cast location" % id)
 	for shot: HeroProjectile in get_tree().get_nodes_in_group(&"hero_projectile"):
 		if arena.is_ancestor_of(shot):
+			assert_eq(shot.has_node("WindWake"), not reduced)
 			shot._physics_process(0.3)
 	var result := [ticks, hero.facing, 1000 - foe.hp, hero.ultimate_count]
 	arena.free()
@@ -171,3 +180,16 @@ func test_white_boss_flash_is_suppressed_while_dark_aim_overlay_is_retained() ->
 	tint.color = Color(0, 0, 0, 0.5)
 	assert_almost_eq(tint.cover_alpha(), 0.10)
 	tint.free()
+
+
+func test_advanced_heroes_show_their_own_folio_in_the_live_cutin() -> void:
+	RoundTableHeroes.clear_active()
+	var cutin := CutIn.new()
+	add_child(cutin)
+	for id: StringName in Characters.IDS.slice(3):
+		GameState.select_character(id)
+		GameState.reset_run()
+		cutin.play()
+		assert_eq(cutin._painting, StoryArt.texture("class_codex/%s" % id))
+		assert_eq(cutin.active_label, Characters.ultimate_name(id))
+	cutin.free()

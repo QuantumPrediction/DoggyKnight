@@ -114,13 +114,14 @@ func _fit_caption_points(text: String, max_width: float, start_points: int, min_
 func _draw() -> void:
 	if not visible or not folio_rect.has_area() or _painting == null:
 		return
-	var reveal := smoothstep(0.0, 0.15, _phase)
+	var quiet := ControlsConfig.reduce_flashes()
+	var reveal := 1.0 if quiet else smoothstep(0.0, 0.15, _phase)
 	var opacity := 1.0 - smoothstep(0.76, 1.0, _phase)
 	if reveal < 0.005 or opacity < 0.005:
 		return
 	var r := folio_rect
 	var dim := _painting.get_size()
-	var crop := r.size * minf(dim.x / r.size.x, dim.y / r.size.y) / lerpf(1.0, 1.045, _phase)
+	var crop := r.size * minf(dim.x / r.size.x, dim.y / r.size.y) / (1.0 if quiet else lerpf(1.0, 1.045, _phase))
 	var source := Rect2((dim - crop) * Vector2(0.35, 0.32), crop)
 	var stage := Rect2(r.position, Vector2(r.size.x * reveal, r.size.y))
 	source.size.x *= reveal
@@ -134,7 +135,7 @@ func _draw() -> void:
 			draw_rect(Rect2(scrim_x, stage.position.y, scrim_w, stage.size.y), Color(0.08, 0.10, 0.13, opacity * 0.56), true)
 	# Sweeping gilded highlight strictly clipped inside stage.
 	var sheen_t := smoothstep(0.08, 0.72, _phase)
-	if not ControlsConfig.reduce_flashes() and sheen_t > 0.01 and sheen_t < 0.99 and stage.size.x > 6.0:
+	if not quiet and sheen_t > 0.01 and sheen_t < 0.99 and stage.size.x > 6.0:
 		var band_w := clampf(stage.size.x * 0.16, 4.0, 16.0)
 		var sx := lerpf(stage.position.x, stage.end.x - band_w, sheen_t)
 		var glint := Rect2(sx, stage.position.y + 1.0, band_w, maxf(1.0, stage.size.y - 2.0))
@@ -143,7 +144,7 @@ func _draw() -> void:
 	draw_rect(stage, Color(foil, opacity * 0.92), false, -1.0)
 	if stage.size.x > 4.0 and stage.size.y > 4.0:
 		draw_rect(stage.grow(-1.5), Color(Color("fff3cf"), opacity * 0.36), false, -1.0)
-	var name_alpha := smoothstep(0.10, 0.20, _phase) * opacity
+	var name_alpha := opacity if quiet else smoothstep(0.10, 0.20, _phase) * opacity
 	if name_alpha <= 0.0 or reveal < 0.90:
 		return
 	var available := r.size.x * 0.62
