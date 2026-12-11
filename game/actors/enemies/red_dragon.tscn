@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://game/actors/enemies/dragon.gd" id="1_script"]
+[ext_resource type="Script" path="res://game/actors/enemies/counterplay/cross_breath.gd" id="1_script"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/red_dragon/red_dragon_frames.tres" id="2_frames"]
 
 [node name="RedDragon" type="CharacterBody2D" groups=["enemy"]]

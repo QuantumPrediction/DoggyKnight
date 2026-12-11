@@ -115,11 +115,13 @@
       const pastimeArgs = ['--', pastime];
       if (pastime === 'fish' && ['4', '5', '6'].includes(chapter)) pastimeArgs.push(chapter);
       const role = ['knight', 'mage', 'archer'].includes(query.get('role')) ? query.get('role') : 'knight';
+      const bossChapter = ['3', '4', '5', '6'].includes(chapter) ? chapter : '3';
       const visits = new Map([
         ['shop', { scene: 'res://game/flow/shop_visit.tscn', end: '獨立商店測試已結束。', action: '回到冒險', gallery: './' }],
         ['roster', { scene: 'res://game/flow/roster_visit.tscn', end: '六角色獨立試玩已結束。', action: '回到冒險', gallery: './' }],
         ['lantern', { scene: 'res://game/flow/field_visit.tscn', args: ['--', role, 'lantern'], end: '妖精森林短訪已結束。', action: '回到冒險', gallery: './' }],
         ['tides', { scene: 'res://game/flow/field_visit.tscn', args: ['--', role, 'tides'], end: '海邊懸崖短訪已結束。', action: '回到冒險', gallery: './' }],
+        ['boss', { scene: 'res://game/flow/field_visit.tscn', args: ['--', role, 'boss', bossChapter], end: '章末挑戰已結束。', action: '翻閱章末圖鑑', gallery: 'chapters/?chapter=' + bossChapter + '&room=6' }],
         ['chapel', { scene: 'res://game/flow/field_visit.tscn', args: ['--', role, 'chapel'], end: '綠騎士短訪已結束。', action: '回到冒險', gallery: './' }],
         ['bridge', { scene: 'res://game/flow/field_visit.tscn', args: ['--', 'knight', 'bridge'], end: '守橋戰短訪已結束。', action: '回到冒險', gallery: './' }],
         ['trial', { scene: 'res://game/flow/field_visit.tscn', args: ['--', role, 'trial'], end: '無盡短訪已結束。', action: '回到無盡試煉', gallery: 'trials/' }],
@@ -148,7 +150,7 @@
         canvas,
         locale: 'zh_TW',
         // Study and field-objective visits use a fresh profile, including preferences and sidecar saves.
-        ...(['first', 'lantern', 'tides'].includes(query.get('visit')) ? { persistentPaths: [] } : {}),
+        ...(['first', 'lantern', 'tides', 'boss'].includes(query.get('visit')) ? { persistentPaths: [] } : {}),
         args: visit ? [visit.scene, ...(visit.args || [])] : [],
         onProgress(loaded, total) {
           if (total > 0) {

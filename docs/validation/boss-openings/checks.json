@@ -1,0 +1,1371 @@
+{
+  "engine": "Godot 4.7.2 / Mesa OpenGL Compatibility",
+  "parent": "cc21e1df101228c0be977b701c0298c9cb449959",
+  "progress": {
+    "before": 58,
+    "after": 62,
+    "remaining": 38,
+    "boss_points": [
+      7,
+      11,
+      15
+    ]
+  },
+  "native_frames": 64,
+  "mobile_hardware_devices": 0,
+  "first_time_players": 0,
+  "godot_tests": 1315,
+  "web_tests": 28,
+  "mobile_preflight": "pass",
+  "screens": {
+    "rc12-360": [
+      {
+        "move": false,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": 0.45,
+        "room": 3,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "",
+        "tentacles": 0,
+        "travel": 0.0,
+        "vigor": 100
+      },
+      {
+        "move": true,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": 0.45,
+        "room": 3,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "",
+        "tentacles": 0,
+        "travel": 46.0,
+        "vigor": 100
+      },
+      {
+        "move": false,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": 0.7,
+        "room": 4,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "",
+        "tentacles": 2,
+        "travel": 0.0,
+        "vigor": 58
+      },
+      {
+        "move": true,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": 0.7,
+        "room": 4,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "",
+        "tentacles": 2,
+        "travel": 36.7,
+        "vigor": 79
+      },
+      {
+        "move": false,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": -1.0,
+        "room": 5,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "",
+        "tentacles": 0,
+        "travel": 0.0,
+        "vigor": 85
+      },
+      {
+        "move": true,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": -1.0,
+        "room": 5,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "",
+        "tentacles": 0,
+        "travel": 46.0,
+        "vigor": 100
+      },
+      {
+        "move": false,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": -1.0,
+        "room": 6,
+        "shield_after_first": 44,
+        "shield_breaks": 0,
+        "shield_left": 20,
+        "success_cue": "",
+        "tentacles": 0,
+        "travel": 0.0,
+        "vigor": 100
+      },
+      {
+        "move": true,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": -1.0,
+        "room": 6,
+        "shield_after_first": 44,
+        "shield_breaks": 0,
+        "shield_left": 20,
+        "success_cue": "",
+        "tentacles": 0,
+        "travel": 44.8,
+        "vigor": 100
+      }
+    ],
+    "rc12-390": [
+      {
+        "move": false,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": 0.45,
+        "room": 3,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "",
+        "tentacles": 0,
+        "travel": 0.0,
+        "vigor": 100
+      },
+      {
+        "move": true,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": 0.45,
+        "room": 3,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "",
+        "tentacles": 0,
+        "travel": 46.0,
+        "vigor": 100
+      },
+      {
+        "move": false,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": 0.7,
+        "room": 4,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "",
+        "tentacles": 2,
+        "travel": 0.0,
+        "vigor": 58
+      },
+      {
+        "move": true,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": 0.7,
+        "room": 4,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "",
+        "tentacles": 2,
+        "travel": 36.7,
+        "vigor": 79
+      },
+      {
+        "move": false,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": -1.0,
+        "room": 5,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "",
+        "tentacles": 0,
+        "travel": 0.0,
+        "vigor": 85
+      },
+      {
+        "move": true,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": -1.0,
+        "room": 5,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "",
+        "tentacles": 0,
+        "travel": 46.0,
+        "vigor": 100
+      },
+      {
+        "move": false,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": -1.0,
+        "room": 6,
+        "shield_after_first": 44,
+        "shield_breaks": 0,
+        "shield_left": 20,
+        "success_cue": "",
+        "tentacles": 0,
+        "travel": 0.0,
+        "vigor": 100
+      },
+      {
+        "move": true,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": -1.0,
+        "room": 6,
+        "shield_after_first": 44,
+        "shield_breaks": 0,
+        "shield_left": 20,
+        "success_cue": "",
+        "tentacles": 0,
+        "travel": 44.8,
+        "vigor": 100
+      }
+    ],
+    "rc13-360": [
+      {
+        "move": false,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": 0.45,
+        "room": 3,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "",
+        "tentacles": 0,
+        "travel": 0.0,
+        "vigor": 100
+      },
+      {
+        "move": true,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": 1.7,
+        "room": 3,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "BOSS_SEAL_OPEN",
+        "tentacles": 0,
+        "travel": 46.0,
+        "vigor": 100
+      },
+      {
+        "move": false,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": 0.7,
+        "room": 4,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "",
+        "tentacles": 2,
+        "travel": 0.0,
+        "vigor": 58
+      },
+      {
+        "move": true,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": 1.53,
+        "room": 4,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "BOSS_REEF_OPEN",
+        "tentacles": 1,
+        "travel": 36.7,
+        "vigor": 100
+      },
+      {
+        "move": false,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": -1.0,
+        "room": 5,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "",
+        "tentacles": 0,
+        "travel": 0.0,
+        "vigor": 85
+      },
+      {
+        "move": true,
+        "natural_shield_hits": [],
+        "partner_loss": 15,
+        "recover": -1.0,
+        "room": 5,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "BOSS_TWIN_STEAM",
+        "tentacles": 0,
+        "travel": 46.0,
+        "vigor": 100
+      },
+      {
+        "move": false,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": -1.0,
+        "room": 6,
+        "shield_after_first": 44,
+        "shield_breaks": 0,
+        "shield_left": 20,
+        "success_cue": "",
+        "tentacles": 0,
+        "travel": 0.0,
+        "vigor": 100
+      },
+      {
+        "move": true,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": -1.0,
+        "room": 6,
+        "shield_after_first": 38,
+        "shield_breaks": 1,
+        "shield_left": 0,
+        "success_cue": "BOSS_FLANK_BREAK",
+        "tentacles": 0,
+        "travel": 44.8,
+        "vigor": 100
+      }
+    ],
+    "rc13-390": [
+      {
+        "move": false,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": 0.45,
+        "room": 3,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "",
+        "tentacles": 0,
+        "travel": 0.0,
+        "vigor": 100
+      },
+      {
+        "move": true,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": 1.7,
+        "room": 3,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "BOSS_SEAL_OPEN",
+        "tentacles": 0,
+        "travel": 46.0,
+        "vigor": 100
+      },
+      {
+        "move": false,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": 0.7,
+        "room": 4,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "",
+        "tentacles": 2,
+        "travel": 0.0,
+        "vigor": 58
+      },
+      {
+        "move": true,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": 1.53,
+        "room": 4,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "BOSS_REEF_OPEN",
+        "tentacles": 1,
+        "travel": 36.7,
+        "vigor": 100
+      },
+      {
+        "move": false,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": -1.0,
+        "room": 5,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "",
+        "tentacles": 0,
+        "travel": 0.0,
+        "vigor": 85
+      },
+      {
+        "move": true,
+        "natural_shield_hits": [],
+        "partner_loss": 15,
+        "recover": -1.0,
+        "room": 5,
+        "shield_after_first": -1,
+        "shield_breaks": 0,
+        "shield_left": -1,
+        "success_cue": "BOSS_TWIN_STEAM",
+        "tentacles": 0,
+        "travel": 46.0,
+        "vigor": 100
+      },
+      {
+        "move": false,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": -1.0,
+        "room": 6,
+        "shield_after_first": 44,
+        "shield_breaks": 0,
+        "shield_left": 20,
+        "success_cue": "",
+        "tentacles": 0,
+        "travel": 0.0,
+        "vigor": 100
+      },
+      {
+        "move": true,
+        "natural_shield_hits": [],
+        "partner_loss": 0,
+        "recover": -1.0,
+        "room": 6,
+        "shield_after_first": 38,
+        "shield_breaks": 1,
+        "shield_left": 0,
+        "success_cue": "BOSS_FLANK_BREAK",
+        "tentacles": 0,
+        "travel": 44.8,
+        "vigor": 100
+      }
+    ]
+  },
+  "rc12_normal_ally_ai": [
+    {
+      "move": false,
+      "natural_shield_hits": [
+        {
+          "remaining": 44,
+          "tick": 126
+        },
+        {
+          "remaining": 38,
+          "tick": 210
+        },
+        {
+          "remaining": 32,
+          "tick": 296
+        },
+        {
+          "remaining": 26,
+          "tick": 350
+        },
+        {
+          "remaining": 20,
+          "tick": 404
+        },
+        {
+          "remaining": 14,
+          "tick": 458
+        },
+        {
+          "remaining": 8,
+          "tick": 567
+        },
+        {
+          "remaining": 2,
+          "tick": 621
+        },
+        {
+          "remaining": 0,
+          "tick": 648
+        }
+      ],
+      "partner_loss": 0,
+      "recover": -1.0,
+      "room": 6,
+      "shield_after_first": -1,
+      "shield_breaks": 0,
+      "shield_left": 0,
+      "success_cue": "",
+      "tentacles": 0,
+      "travel": 0.0,
+      "vigor": 19
+    },
+    {
+      "move": true,
+      "natural_shield_hits": [
+        {
+          "remaining": 44,
+          "tick": 74
+        },
+        {
+          "remaining": 38,
+          "tick": 128
+        },
+        {
+          "remaining": 32,
+          "tick": 182
+        },
+        {
+          "remaining": 26,
+          "tick": 265
+        },
+        {
+          "remaining": 20,
+          "tick": 319
+        },
+        {
+          "remaining": 14,
+          "tick": 518
+        },
+        {
+          "remaining": 8,
+          "tick": 572
+        },
+        {
+          "remaining": 2,
+          "tick": 626
+        },
+        {
+          "remaining": 0,
+          "tick": 632
+        }
+      ],
+      "partner_loss": 0,
+      "recover": -1.0,
+      "room": 6,
+      "shield_after_first": -1,
+      "shield_breaks": 0,
+      "shield_left": 0,
+      "success_cue": "",
+      "tentacles": 0,
+      "travel": 23.8,
+      "vigor": 80
+    }
+  ],
+  "packages": {
+    "Android": {
+      "pack_sha256": "18f771b61ca95ac2ed41859156523367b61564a57ca65bb0cc120ef4265bbdc8",
+      "bytes": 79824536,
+      "staged_replays": [
+        {
+          "move": false,
+          "natural_shield_hits": [],
+          "partner_loss": 0,
+          "recover": 0.45,
+          "room": 3,
+          "shield_after_first": -1,
+          "shield_breaks": 0,
+          "shield_left": -1,
+          "success_cue": "",
+          "tentacles": 0,
+          "travel": 0.0,
+          "vigor": 100
+        },
+        {
+          "move": true,
+          "natural_shield_hits": [],
+          "partner_loss": 0,
+          "recover": 1.7,
+          "room": 3,
+          "shield_after_first": -1,
+          "shield_breaks": 0,
+          "shield_left": -1,
+          "success_cue": "BOSS_SEAL_OPEN",
+          "tentacles": 0,
+          "travel": 46.0,
+          "vigor": 100
+        },
+        {
+          "move": false,
+          "natural_shield_hits": [],
+          "partner_loss": 0,
+          "recover": 0.7,
+          "room": 4,
+          "shield_after_first": -1,
+          "shield_breaks": 0,
+          "shield_left": -1,
+          "success_cue": "",
+          "tentacles": 2,
+          "travel": 0.0,
+          "vigor": 58
+        },
+        {
+          "move": true,
+          "natural_shield_hits": [],
+          "partner_loss": 0,
+          "recover": 1.53,
+          "room": 4,
+          "shield_after_first": -1,
+          "shield_breaks": 0,
+          "shield_left": -1,
+          "success_cue": "BOSS_REEF_OPEN",
+          "tentacles": 1,
+          "travel": 36.7,
+          "vigor": 100
+        },
+        {
+          "move": false,
+          "natural_shield_hits": [],
+          "partner_loss": 0,
+          "recover": -1.0,
+          "room": 5,
+          "shield_after_first": -1,
+          "shield_breaks": 0,
+          "shield_left": -1,
+          "success_cue": "",
+          "tentacles": 0,
+          "travel": 0.0,
+          "vigor": 85
+        },
+        {
+          "move": true,
+          "natural_shield_hits": [],
+          "partner_loss": 15,
+          "recover": -1.0,
+          "room": 5,
+          "shield_after_first": -1,
+          "shield_breaks": 0,
+          "shield_left": -1,
+          "success_cue": "BOSS_TWIN_STEAM",
+          "tentacles": 0,
+          "travel": 46.0,
+          "vigor": 100
+        },
+        {
+          "move": false,
+          "natural_shield_hits": [],
+          "partner_loss": 0,
+          "recover": -1.0,
+          "room": 6,
+          "shield_after_first": 44,
+          "shield_breaks": 0,
+          "shield_left": 20,
+          "success_cue": "",
+          "tentacles": 0,
+          "travel": 0.0,
+          "vigor": 100
+        },
+        {
+          "move": true,
+          "natural_shield_hits": [],
+          "partner_loss": 0,
+          "recover": -1.0,
+          "room": 6,
+          "shield_after_first": 38,
+          "shield_breaks": 1,
+          "shield_left": 0,
+          "success_cue": "BOSS_FLANK_BREAK",
+          "tentacles": 0,
+          "travel": 44.8,
+          "vigor": 100
+        }
+      ],
+      "normal_ally_ai": [
+        {
+          "move": false,
+          "natural_shield_hits": [
+            {
+              "remaining": 44,
+              "tick": 126
+            },
+            {
+              "remaining": 38,
+              "tick": 210
+            },
+            {
+              "remaining": 32,
+              "tick": 296
+            },
+            {
+              "remaining": 26,
+              "tick": 350
+            },
+            {
+              "remaining": 20,
+              "tick": 404
+            },
+            {
+              "remaining": 14,
+              "tick": 458
+            },
+            {
+              "remaining": 8,
+              "tick": 567
+            },
+            {
+              "remaining": 2,
+              "tick": 621
+            },
+            {
+              "remaining": 0,
+              "tick": 648
+            }
+          ],
+          "partner_loss": 0,
+          "recover": -1.0,
+          "room": 6,
+          "shield_after_first": -1,
+          "shield_breaks": 0,
+          "shield_left": 0,
+          "success_cue": "",
+          "tentacles": 0,
+          "travel": 0.0,
+          "vigor": 19
+        },
+        {
+          "move": true,
+          "natural_shield_hits": [
+            {
+              "remaining": 44,
+              "tick": 74
+            },
+            {
+              "remaining": 32,
+              "tick": 128
+            },
+            {
+              "remaining": 26,
+              "tick": 182
+            },
+            {
+              "remaining": 14,
+              "tick": 265
+            },
+            {
+              "remaining": 2,
+              "tick": 319
+            },
+            {
+              "remaining": 0,
+              "tick": 518
+            }
+          ],
+          "partner_loss": 0,
+          "recover": -1.0,
+          "room": 6,
+          "shield_after_first": -1,
+          "shield_breaks": 1,
+          "shield_left": 0,
+          "success_cue": "BOSS_FLANK_BREAK",
+          "tentacles": 0,
+          "travel": 89.2,
+          "vigor": 80
+        }
+      ],
+      "visits": [
+        {
+          "bosses": [
+            "morgana"
+          ],
+          "main_save_preserved": true,
+          "ok": true,
+          "party": 2,
+          "role": "archer",
+          "room": "3-6"
+        },
+        {
+          "bosses": [
+            "kraken"
+          ],
+          "main_save_preserved": true,
+          "ok": true,
+          "party": 2,
+          "role": "archer",
+          "room": "4-6"
+        },
+        {
+          "bosses": [
+            "red_dragon",
+            "white_dragon"
+          ],
+          "main_save_preserved": true,
+          "ok": true,
+          "party": 2,
+          "role": "archer",
+          "room": "5-6"
+        },
+        {
+          "bosses": [
+            "mordred"
+          ],
+          "main_save_preserved": true,
+          "ok": true,
+          "party": 4,
+          "role": "archer",
+          "room": "6-6"
+        }
+      ]
+    },
+    "iOS": {
+      "pack_sha256": "6cddf1488db2033810b00432e875024628fb56be86d3ae9ada715d95776225fc",
+      "bytes": 79824600,
+      "staged_replays": [
+        {
+          "move": false,
+          "natural_shield_hits": [],
+          "partner_loss": 0,
+          "recover": 0.45,
+          "room": 3,
+          "shield_after_first": -1,
+          "shield_breaks": 0,
+          "shield_left": -1,
+          "success_cue": "",
+          "tentacles": 0,
+          "travel": 0.0,
+          "vigor": 100
+        },
+        {
+          "move": true,
+          "natural_shield_hits": [],
+          "partner_loss": 0,
+          "recover": 1.7,
+          "room": 3,
+          "shield_after_first": -1,
+          "shield_breaks": 0,
+          "shield_left": -1,
+          "success_cue": "BOSS_SEAL_OPEN",
+          "tentacles": 0,
+          "travel": 46.0,
+          "vigor": 100
+        },
+        {
+          "move": false,
+          "natural_shield_hits": [],
+          "partner_loss": 0,
+          "recover": 0.7,
+          "room": 4,
+          "shield_after_first": -1,
+          "shield_breaks": 0,
+          "shield_left": -1,
+          "success_cue": "",
+          "tentacles": 2,
+          "travel": 0.0,
+          "vigor": 58
+        },
+        {
+          "move": true,
+          "natural_shield_hits": [],
+          "partner_loss": 0,
+          "recover": 1.53,
+          "room": 4,
+          "shield_after_first": -1,
+          "shield_breaks": 0,
+          "shield_left": -1,
+          "success_cue": "BOSS_REEF_OPEN",
+          "tentacles": 1,
+          "travel": 36.7,
+          "vigor": 100
+        },
+        {
+          "move": false,
+          "natural_shield_hits": [],
+          "partner_loss": 0,
+          "recover": -1.0,
+          "room": 5,
+          "shield_after_first": -1,
+          "shield_breaks": 0,
+          "shield_left": -1,
+          "success_cue": "",
+          "tentacles": 0,
+          "travel": 0.0,
+          "vigor": 85
+        },
+        {
+          "move": true,
+          "natural_shield_hits": [],
+          "partner_loss": 15,
+          "recover": -1.0,
+          "room": 5,
+          "shield_after_first": -1,
+          "shield_breaks": 0,
+          "shield_left": -1,
+          "success_cue": "BOSS_TWIN_STEAM",
+          "tentacles": 0,
+          "travel": 46.0,
+          "vigor": 100
+        },
+        {
+          "move": false,
+          "natural_shield_hits": [],
+          "partner_loss": 0,
+          "recover": -1.0,
+          "room": 6,
+          "shield_after_first": 44,
+          "shield_breaks": 0,
+          "shield_left": 20,
+          "success_cue": "",
+          "tentacles": 0,
+          "travel": 0.0,
+          "vigor": 100
+        },
+        {
+          "move": true,
+          "natural_shield_hits": [],
+          "partner_loss": 0,
+          "recover": -1.0,
+          "room": 6,
+          "shield_after_first": 38,
+          "shield_breaks": 1,
+          "shield_left": 0,
+          "success_cue": "BOSS_FLANK_BREAK",
+          "tentacles": 0,
+          "travel": 44.8,
+          "vigor": 100
+        }
+      ],
+      "normal_ally_ai": [
+        {
+          "move": false,
+          "natural_shield_hits": [
+            {
+              "remaining": 44,
+              "tick": 126
+            },
+            {
+              "remaining": 38,
+              "tick": 210
+            },
+            {
+              "remaining": 32,
+              "tick": 296
+            },
+            {
+              "remaining": 26,
+              "tick": 350
+            },
+            {
+              "remaining": 20,
+              "tick": 404
+            },
+            {
+              "remaining": 14,
+              "tick": 458
+            },
+            {
+              "remaining": 8,
+              "tick": 567
+            },
+            {
+              "remaining": 2,
+              "tick": 621
+            },
+            {
+              "remaining": 0,
+              "tick": 648
+            }
+          ],
+          "partner_loss": 0,
+          "recover": -1.0,
+          "room": 6,
+          "shield_after_first": -1,
+          "shield_breaks": 0,
+          "shield_left": 0,
+          "success_cue": "",
+          "tentacles": 0,
+          "travel": 0.0,
+          "vigor": 19
+        },
+        {
+          "move": true,
+          "natural_shield_hits": [
+            {
+              "remaining": 44,
+              "tick": 74
+            },
+            {
+              "remaining": 32,
+              "tick": 128
+            },
+            {
+              "remaining": 26,
+              "tick": 182
+            },
+            {
+              "remaining": 14,
+              "tick": 265
+            },
+            {
+              "remaining": 2,
+              "tick": 319
+            },
+            {
+              "remaining": 0,
+              "tick": 518
+            }
+          ],
+          "partner_loss": 0,
+          "recover": -1.0,
+          "room": 6,
+          "shield_after_first": -1,
+          "shield_breaks": 1,
+          "shield_left": 0,
+          "success_cue": "BOSS_FLANK_BREAK",
+          "tentacles": 0,
+          "travel": 89.2,
+          "vigor": 80
+        }
+      ],
+      "visits": [
+        {
+          "bosses": [
+            "morgana"
+          ],
+          "main_save_preserved": true,
+          "ok": true,
+          "party": 2,
+          "role": "archer",
+          "room": "3-6"
+        },
+        {
+          "bosses": [
+            "kraken"
+          ],
+          "main_save_preserved": true,
+          "ok": true,
+          "party": 2,
+          "role": "archer",
+          "room": "4-6"
+        },
+        {
+          "bosses": [
+            "red_dragon",
+            "white_dragon"
+          ],
+          "main_save_preserved": true,
+          "ok": true,
+          "party": 2,
+          "role": "archer",
+          "room": "5-6"
+        },
+        {
+          "bosses": [
+            "mordred"
+          ],
+          "main_save_preserved": true,
+          "ok": true,
+          "party": 4,
+          "role": "archer",
+          "room": "6-6"
+        }
+      ]
+    },
+    "Web": {
+      "pack_sha256": "9fe6dcc81a059b9ef26e3fcef900cad039d950c5659ac66d65b5211a3a71f0d6",
+      "bytes": 77431312,
+      "staged_replays": [
+        {
+          "move": false,
+          "natural_shield_hits": [],
+          "partner_loss": 0,
+          "recover": 0.45,
+          "room": 3,
+          "shield_after_first": -1,
+          "shield_breaks": 0,
+          "shield_left": -1,
+          "success_cue": "",
+          "tentacles": 0,
+          "travel": 0.0,
+          "vigor": 100
+        },
+        {
+          "move": true,
+          "natural_shield_hits": [],
+          "partner_loss": 0,
+          "recover": 1.7,
+          "room": 3,
+          "shield_after_first": -1,
+          "shield_breaks": 0,
+          "shield_left": -1,
+          "success_cue": "BOSS_SEAL_OPEN",
+          "tentacles": 0,
+          "travel": 46.0,
+          "vigor": 100
+        },
+        {
+          "move": false,
+          "natural_shield_hits": [],
+          "partner_loss": 0,
+          "recover": 0.7,
+          "room": 4,
+          "shield_after_first": -1,
+          "shield_breaks": 0,
+          "shield_left": -1,
+          "success_cue": "",
+          "tentacles": 2,
+          "travel": 0.0,
+          "vigor": 58
+        },
+        {
+          "move": true,
+          "natural_shield_hits": [],
+          "partner_loss": 0,
+          "recover": 1.53,
+          "room": 4,
+          "shield_after_first": -1,
+          "shield_breaks": 0,
+          "shield_left": -1,
+          "success_cue": "BOSS_REEF_OPEN",
+          "tentacles": 1,
+          "travel": 36.7,
+          "vigor": 100
+        },
+        {
+          "move": false,
+          "natural_shield_hits": [],
+          "partner_loss": 0,
+          "recover": -1.0,
+          "room": 5,
+          "shield_after_first": -1,
+          "shield_breaks": 0,
+          "shield_left": -1,
+          "success_cue": "",
+          "tentacles": 0,
+          "travel": 0.0,
+          "vigor": 85
+        },
+        {
+          "move": true,
+          "natural_shield_hits": [],
+          "partner_loss": 15,
+          "recover": -1.0,
+          "room": 5,
+          "shield_after_first": -1,
+          "shield_breaks": 0,
+          "shield_left": -1,
+          "success_cue": "BOSS_TWIN_STEAM",
+          "tentacles": 0,
+          "travel": 46.0,
+          "vigor": 100
+        },
+        {
+          "move": false,
+          "natural_shield_hits": [],
+          "partner_loss": 0,
+          "recover": -1.0,
+          "room": 6,
+          "shield_after_first": 44,
+          "shield_breaks": 0,
+          "shield_left": 20,
+          "success_cue": "",
+          "tentacles": 0,
+          "travel": 0.0,
+          "vigor": 100
+        },
+        {
+          "move": true,
+          "natural_shield_hits": [],
+          "partner_loss": 0,
+          "recover": -1.0,
+          "room": 6,
+          "shield_after_first": 38,
+          "shield_breaks": 1,
+          "shield_left": 0,
+          "success_cue": "BOSS_FLANK_BREAK",
+          "tentacles": 0,
+          "travel": 44.8,
+          "vigor": 100
+        }
+      ],
+      "normal_ally_ai": [
+        {
+          "move": false,
+          "natural_shield_hits": [
+            {
+              "remaining": 44,
+              "tick": 126
+            },
+            {
+              "remaining": 38,
+              "tick": 210
+            },
+            {
+              "remaining": 32,
+              "tick": 296
+            },
+            {
+              "remaining": 26,
+              "tick": 350
+            },
+            {
+              "remaining": 20,
+              "tick": 404
+            },
+            {
+              "remaining": 14,
+              "tick": 458
+            },
+            {
+              "remaining": 8,
+              "tick": 567
+            },
+            {
+              "remaining": 2,
+              "tick": 621
+            },
+            {
+              "remaining": 0,
+              "tick": 648
+            }
+          ],
+          "partner_loss": 0,
+          "recover": -1.0,
+          "room": 6,
+          "shield_after_first": -1,
+          "shield_breaks": 0,
+          "shield_left": 0,
+          "success_cue": "",
+          "tentacles": 0,
+          "travel": 0.0,
+          "vigor": 19
+        },
+        {
+          "move": true,
+          "natural_shield_hits": [
+            {
+              "remaining": 44,
+              "tick": 74
+            },
+            {
+              "remaining": 32,
+              "tick": 128
+            },
+            {
+              "remaining": 26,
+              "tick": 182
+            },
+            {
+              "remaining": 14,
+              "tick": 265
+            },
+            {
+              "remaining": 2,
+              "tick": 319
+            },
+            {
+              "remaining": 0,
+              "tick": 518
+            }
+          ],
+          "partner_loss": 0,
+          "recover": -1.0,
+          "room": 6,
+          "shield_after_first": -1,
+          "shield_breaks": 1,
+          "shield_left": 0,
+          "success_cue": "BOSS_FLANK_BREAK",
+          "tentacles": 0,
+          "travel": 89.2,
+          "vigor": 80
+        }
+      ],
+      "visits": [
+        {
+          "bosses": [
+            "morgana"
+          ],
+          "main_save_preserved": true,
+          "ok": true,
+          "party": 2,
+          "role": "archer",
+          "room": "3-6"
+        },
+        {
+          "bosses": [
+            "kraken"
+          ],
+          "main_save_preserved": true,
+          "ok": true,
+          "party": 2,
+          "role": "archer",
+          "room": "4-6"
+        },
+        {
+          "bosses": [
+            "red_dragon",
+            "white_dragon"
+          ],
+          "main_save_preserved": true,
+          "ok": true,
+          "party": 2,
+          "role": "archer",
+          "room": "5-6"
+        },
+        {
+          "bosses": [
+            "mordred"
+          ],
+          "main_save_preserved": true,
+          "ok": true,
+          "party": 4,
+          "role": "archer",
+          "room": "6-6"
+        }
+      ]
+    }
+  },
+  "campaign": {
+    "rooms_won": 36,
+    "chapter_boss_wins": 6,
+    "downs": 1,
+    "return_to_title": true,
+    "game_complete": true,
+    "credits": "from_ending",
+    "clipped_result_controls": 0,
+    "missing_rest": 0,
+    "complete": true
+  },
+  "independent_save_readback": {
+    "after_sha256": "9d150bc53fe6899d53064a657b7cb99cf5e7131676a364470c493b73ab57de01",
+    "before_sha256": "9d150bc53fe6899d53064a657b7cb99cf5e7131676a364470c493b73ab57de01",
+    "chapter": 6,
+    "chapter_6_locked": false,
+    "chapters_cleared": 6,
+    "class": "knight",
+    "continue_visible": false,
+    "credits_open": false,
+    "departure": 0,
+    "passed": true,
+    "selected": 6
+  },
+  "engine_exit": {
+    "objectdb": 27,
+    "resources": 21
+  }
+}
