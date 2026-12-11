@@ -30,6 +30,18 @@ static func award_clear(profile: Dictionary, run_id: String, stage: String) -> D
 	journey.last_reward = result.duplicate(true)
 	return result
 
+## An attainable route even when an old save has already claimed every first-clear reward.
+static func shard_clear_hint(profile: Dictionary, cost: int) -> String:
+	var gap := maxi(0, cost - int(profile.hero_shards))
+	if gap == 0:
+		return TranslationServer.translate("UI_CHAR_SHARD_READY")
+	var fresh := ceili(float(gap) / RULES.first_clear_shards)
+	var remaining := GameState.CHAPTER_COUNT * ProfileState.ROOMS_PER_CHAPTER - int(profile.journey.seen_stages.size())
+	if fresh <= remaining:
+		return TranslationServer.translate("UI_CHAR_SHARD_GAP") % [gap, fresh]
+	var repeats := ceili(float(gap) / RULES.repeat_clear_shards)
+	return TranslationServer.translate("UI_CHAR_REPEAT_GAP") % [gap, repeats]
+
 static func next_goal(profile: Dictionary) -> String:
 	var trn := func(key: String) -> String: return TranslationServer.translate(key)
 	var seen: Array = profile.journey.seen_stages

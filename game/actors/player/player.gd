@@ -518,6 +518,18 @@ func _update_attack(delta: float, moving: bool) -> void:
 			_start_windup()
 
 
+## Four painted beats driven by the attack itself, including the paused wind-up frame.
+func round_table_attack_beat() -> int:
+	if is_ultimate_charging():
+		return 0 if _ult_left > feel.ultimate_windup * 0.5 else 1
+	if _windup_left >= 0.0:
+		var total := tuning.attack_windup if loadout.id == &"knight" else loadout.windup
+		return 0 if _windup_left > total * 0.5 else 1
+	if _attack_anim_left > 0.0:
+		return 2 if _attack_anim_left > tuning.attack_anim_time * 0.5 else 3
+	return -1
+
+
 func _normal_attack_reach() -> float:
 	return character_behavior.reach(GameState.player_stats.attack_range * float(_rt_spec().get("range_mult", 1.0)))
 
@@ -729,7 +741,7 @@ func use_ultimate() -> bool:
 	_ult_overlay = CombatFx.tint(self, Color(0.03, 0.0, 0.1, feel.ultimate_dark_alpha),
 			maxf(feel.ultimate_dark_time, windup + 0.2), 0.08, 0.35, -12)
 	if _ult_overlay != null:
-		_ult_overlay.charge_role = GameState.current_character() if Characters.IDS.find(GameState.current_character()) >= 3 else loadout.id
+		_ult_overlay.charge_role = UltimateArt.active_role()
 		_ult_overlay.charge_at = global_position
 		_ult_overlay.charge_facing = facing
 		_ult_overlay.charge_seconds = windup
@@ -845,7 +857,7 @@ func _ultimate_strike() -> void:
 	CombatFx.haptic(feel.haptic_ultimate)
 	CombatFx.trauma(self, feel.trauma_ultimate)
 	if loadout.id == &"knight":
-		UltimateImprint.place(self, GameState.current_character() if Characters.IDS.find(GameState.current_character()) >= 3 else loadout.id, global_position, tuning.ultimate_radius, facing)
+		UltimateImprint.place(self, UltimateArt.active_role(), global_position, tuning.ultimate_radius, facing)
 		CombatFx.ring(self, global_position, 8.0, tuning.ultimate_radius, 0.4, Color("efc46ab0"), 1.5, true)
 	# Keep the burst at the original point in the event sequence. Particle creation
 	# shares engine randomness with pickup scatter. Only the painting and anchor vary.
@@ -1617,7 +1629,7 @@ func _class_ultimate() -> Vector2:
 		return global_position
 	var damage := projectile_impact_damage(loadout.ultimate_mult * season_ult, true)
 	CombatFx.ring(self, center, 6.0, loadout.ultimate_radius, 0.5, loadout.accent, 1.5, true)
-	UltimateImprint.place(self, GameState.current_character() if Characters.IDS.find(GameState.current_character()) >= 3 else loadout.id, center, loadout.ultimate_radius, facing)
+	UltimateImprint.place(self, UltimateArt.active_role(), center, loadout.ultimate_radius, facing)
 	for enemy in get_tree().get_nodes_in_group(ENEMY_GROUP):
 		if _is_valid_target(enemy) and center.distance_to(enemy.global_position) - _radius_of(enemy) <= loadout.ultimate_radius:
 			_strike(enemy, damage, tuning.ultimate_knockback_speed * 0.5, DamageNumber.Style.ULTIMATE)

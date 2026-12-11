@@ -52,3 +52,15 @@ func test_six_loadouts_share_collection_but_not_selected_weapon() -> void:
 	EquipmentInventory.transact(clean, "unequip", "training_sword", "shield_warden", "weapon")
 	assert_eq(clean.loadouts.knight.weapon, "training_sword")
 	assert_true(clean.loadouts.shield_warden.is_empty())
+
+func test_shard_route_uses_available_story_clears_and_current_balance() -> void:
+	var profile := ProfileState.defaults()
+	var cost := Characters.get_data(&"forest_ranger").shards
+	assert_eq(JourneyProgression.shard_clear_hint(profile, cost), tr("UI_CHAR_SHARD_GAP") % [45, 5])
+	profile.hero_shards = 34
+	for chapter in range(1, 7):
+		for room in range(1, 7):
+			profile.journey.seen_stages.append("%d-%d" % [chapter, room])
+	assert_eq(JourneyProgression.shard_clear_hint(profile, cost), tr("UI_CHAR_REPEAT_GAP") % [11, 6])
+	profile.hero_shards = cost
+	assert_eq(JourneyProgression.shard_clear_hint(profile, cost), tr("UI_CHAR_SHARD_READY"))

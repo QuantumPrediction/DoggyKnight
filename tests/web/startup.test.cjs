@@ -171,6 +171,11 @@ test('wheat field practice opens a permitted class and the illustrated fallback'
   assert.deepEqual((await visit({ search: '?role=mage' })).args, []);
 });
 
+test('bridge opens the first chapter boss with its isolated knight save', async () => {
+  const run = await visit({ search: '?visit=bridge&role=mage' });
+  assert.deepEqual(run.args, ['res://game/flow/field_visit.tscn', '--', 'knight', 'bridge']);
+});
+
 test('trial uses the isolated game scene and sends unsupported devices back to the trial gallery', async () => {
   for (const role of ['knight', 'mage', 'archer']) {
     const run = await visit({ search: '?visit=trial&role=' + role });

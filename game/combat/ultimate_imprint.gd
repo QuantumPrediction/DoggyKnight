@@ -14,6 +14,8 @@ static func place(host: Node, id: StringName, at: Vector2, reach: float, face: V
 	mark.radius = reach
 	mark.side = -1.0 if face.x < 0.0 else 1.0
 	mark._ink = UltimateArt.stroke(id)
+	if id == &"lancelot_shiba":
+		mark.rotation = face.angle()
 	CombatFx.layer_for(host, true).add_child(mark)
 	mark.global_position = at
 
@@ -31,7 +33,12 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var t := clampf(age / LIFETIME, 0.0, 1.0)
 	var fade := 1.0 - smoothstep(0.28, 1.0, t)
-	if Characters.archetype(role) == &"knight":
+	if RoundTableHeroes.known(role):
+		# The lance travels across its caster, the ballad opens from its chosen landing point.
+		var extent := radius * lerpf(0.7, 2.0, ease(t, 0.45))
+		var dim := Vector2.ONE * extent
+		draw_texture_rect(_ink, Rect2(-dim * 0.5, dim), false, Color(Color.WHITE, fade))
+	elif Characters.archetype(role) == &"knight":
 		var extent := radius * lerpf(0.78, 1.84, ease(t, 0.35))
 		draw_set_transform(Vector2.ZERO, side * lerpf(-0.60, 1.0, t), Vector2(side, 1))
 		draw_texture_rect(_ink, Rect2(-Vector2.ONE * extent * 0.5, Vector2.ONE * extent), false, Color(Color.WHITE, fade))

@@ -726,7 +726,8 @@ UI_CHAR_UNLOCK_COST,永久解鎖：%d 金幣 或 %d 角色碎片,Unlock: %d Coin
 UI_CHAR_WALLET,持有：%d 金幣 · %d 角色碎片,Owned: %d Coins · %d Hero Shards,所持：%d コイン · %d かけら
 UI_CHAR_USE_COINS,用金幣解鎖,Unlock w/ Coins,コインで解放
 UI_CHAR_USE_SHARDS,用碎片解鎖,Unlock w/ Shards,かけらで解放
-UI_CHAR_SHARD_GAP,還差 %d 角色碎片；通關會持續累積。,Need %d more Hero Shards; earned from clears.,かけらがあと %d 個必要です（クリアで獲得）。
+UI_CHAR_SHARD_GAP,差 %d 碎片：再首通 %d 關即可。,Need %d shards. Clear %d new stages.,あと %d 個。未クリアのステージを %d 回クリア。
+UI_CHAR_REPEAT_GAP,差 %d 碎片：重過已完成關卡 %d 次即可。,Need %d shards. Replay cleared stages %d times.,あと %d 個。クリア済みのステージを %d 回クリア。
 UI_CHAR_SHARD_READY,碎片已足夠，可永久解鎖。,Enough shards to unlock permanently!,かけらが揃いました！永久解放できます。
 UI_CHAR_TARGET,設為旅途目標,Set Journey Goal,旅の目標にする
 UI_CHAR_TARGET_SET,目前旅途目標,Active Goal,現在の目標

@@ -10,6 +10,7 @@ var sprite: AnimatedSprite2D
 var _tex: Texture2D
 var _rect: Rect2
 var _swing_enemy: ScarecrowEnemy
+var _bridge: BlackKnightBoss
 var _archer: ArcherEnemy
 var _player: GoldiePlayer
 var _worn: WornGear
@@ -62,6 +63,10 @@ func _ready() -> void:
 		_walker = _bulldog
 		if _bulldog != null:
 			_party_lead = get_tree().get_first_node_in_group(&"player") as GoldiePlayer
+	elif actor_code == "black_knight":
+		_bridge = sprite.get_parent() as BlackKnightBoss
+		if _bridge != null and not _bridge.phantom:
+			StoryArt.texture("motion/bridge_knight")
 	elif actor_code == "scarecrow_archer":
 		_archer = sprite.get_parent() as ArcherEnemy
 		_walker = _archer
@@ -82,7 +87,7 @@ func _ready() -> void:
 		StoryArt.texture("motion/diagonal_" + actor_code)
 	# These actors use discrete SpriteFrames. Directional walkers, waking dogs,
 	# mutable chest tiers and hero poses also depend on live gameplay state.
-	_frame_driven = _walker == null and actor_code not in ["goldie", "camp_goldie", "chest"] and not sprite is OneShotFx
+	_frame_driven = _walker == null and (_bridge == null or _bridge.phantom) and actor_code not in ["goldie", "camp_goldie", "chest"] and not sprite is OneShotFx
 	if _frame_driven:
 		sprite.frame_changed.connect(_invalidate_frame)
 		sprite.animation_changed.connect(_invalidate_frame)
@@ -131,12 +136,17 @@ func _update() -> void:
 	_wake_next = null
 	_revive_blend = 0.0
 	_revive_next = null
+	var painted_rt_attack := false
 	var active_rt := RoundTableHeroes.active_hero() if _player != null else &""
 	if _player != null and active_rt != &"":
 		var heading := _player.stride_direction if (sprite.animation in [&"run", &"idle"] and _player.stride_direction != Vector2.ZERO) else _player.facing
 		var rt_code := RoundTableHeroes.actor_code(active_rt)
-		var pose_idx := StoryArt.pose(rt_code, sprite.animation, sprite.frame)
-		texture = StoryArt.actor(rt_code, pose_idx)
+		var beat := _player.round_table_attack_beat() if sprite.animation == &"attack" else -1
+		if beat >= 0:
+			texture = StoryArt.cell("motion/round_table_strikes", beat, 0 if rt_code == "lancelot" else 1, 4, 2)
+			painted_rt_attack = texture != null
+		if texture == null:
+			texture = StoryArt.actor(rt_code, StoryArt.pose(rt_code, sprite.animation, sprite.frame))
 		flip = heading.x < 0.0
 	elif _player != null:
 		var id := GameState.current_character()
@@ -174,6 +184,10 @@ func _update() -> void:
 			elif sprite.animation == &"run":
 				texture = StoryArt.motion_pose(role, 0)
 			flip = heading.x < 0.0
+	elif _bridge != null:
+		var beat := _bridge.bridge_pose()
+		if beat >= 0:
+			texture = StoryArt.cell("motion/bridge_knight", beat, 0, 4, 1)
 	elif _camp != null:
 		texture = _wake_drawing(GameState.current_character(), _camp.wake_phase * 3.0)
 	elif _bulldog != null:
@@ -211,7 +225,7 @@ func _update() -> void:
 	size.y -= float(sprite.sprite_frames.get_meta(&"foot_lift", 0))
 	var rect := _paint_rect(texture, at, size, premium_pose, (actor_code == "goldie" and active_rt == &"") or walker_stride)
 	if active_rt != &"":
-		var rt_span := size.y * 1.18
+		var rt_span := size.y * (1.36 if painted_rt_attack else 1.18)
 		rect = Rect2(at.x + size.x * 0.5 - rt_span * 0.5, at.y + size.y - rt_span, rt_span, rt_span)
 	if revive_phase >= 0.0 and active_rt == &"":
 		# Keep both production endpoints, including premium registration and equipment sockets.
