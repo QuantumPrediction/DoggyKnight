@@ -44,7 +44,7 @@ h2{font-size:clamp(1.5rem,3.6vw,2.8rem);line-height:1.3;font-weight:600;margin:0
 <div class="toolbar"><h1>旅途圖鑑</h1><select id="chapters" aria-label="選擇章節"></select></div>
 <article aria-labelledby="room"><figure class="picture"><img id="land" width="310" height="785" alt=""></figure>
 <div class="facing"><img id="seal" width="192" height="192" alt=""><p id="chapter"></p><h2 id="room" aria-live="polite"></h2>
-<div class="meet"><h3>一般首波</h3><div id="foes"></div><p id="names" hidden></p></div><a id="spell-link" class="replay-link" href="#spells" hidden>觀看頭目施法實錄</a></div></article>
+<div class="meet"><h3>一般首波</h3><div id="foes"></div><p id="names" hidden></p></div><a id="fight-link" class="replay-link" hidden>挑戰本章頭目</a><a id="spell-link" class="replay-link" href="#spells" hidden>觀看頭目施法實錄</a></div></article>
 <nav class="rooms" id="rooms" aria-label="本章六個地點"></nav>
 <section id="spells" hidden aria-labelledby="spells-title">
 <video id="spell-video" controls playsinline muted preload="none" width="360" height="640" aria-labelledby="spells-title" aria-describedby="spell-caption"></video>
@@ -85,6 +85,13 @@ function show(c, r) {
   picker.value = String(c);
   byId('chapter').textContent = chapter.title;
   byId('room').textContent = room.title;
+  const fight = byId('fight-link');
+  fight.hidden = r !== chapter.rooms.length - 1;
+  if (fight.hidden) {
+    fight.removeAttribute('href');
+  } else {
+    fight.href = '../?visit=' + (c === 0 ? 'bridge' : c === 1 ? 'chapel' : 'boss&chapter=' + (c + 1));
+  }
   byId('seal').src = 'seal-' + (c + 1) + '.webp';
   byId('land').src = landscape(c, r);
   byId('land').alt = room.title + '的全幅地景';

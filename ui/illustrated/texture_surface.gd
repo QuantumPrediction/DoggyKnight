@@ -39,7 +39,9 @@ func _update() -> void:
 	else:
 		original = _source.get("texture") as Texture2D
 	var path := original.resource_path if original != null else ""
-	var role := GameState.hero_class
+	var role := _ultimate_role
+	if _kind == "ultimate" or (path != _path and path.begins_with("res://assets/ui/ultimate_")):
+		role = UltimateArt.active_role()
 	if path != _path or (_kind == "ultimate" and _ultimate_role != role):
 		_path = path
 		_kind = ""

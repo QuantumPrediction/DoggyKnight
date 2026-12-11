@@ -1,0 +1,28 @@
+keys,zh_TW,en,ja
+FIELD_LANTERN,森林提燈,Forest lantern,森の灯
+FIELD_LANTERN_HINT,伴燈前行，或清路後守在拱門。,Walk beside it or clear its path and wait at the gate.,灯に沿うか、道を空けて門で待とう。
+FIELD_BLOCKED,前路有敵，清路或靠近提燈。,Foe in the way. Clear it or escort the light.,前方に敵。倒すか、灯のそばに立とう。
+FIELD_PLATES,潮汐石盤,Tide stones,潮の石盤
+FIELD_PLATES_HINT,輪流踩亮兩盤，或引敵踩住另一盤。,Hold both in turn or lure a foe onto the other.,順に踏むか、もう片方へ敵を誘おう。
+FIELD_WALK_DONE,提燈已護送到門前,Lantern escorted,灯を門まで護衛した
+FIELD_CALL_DONE,提燈循空路抵達,Lantern called through,灯を門へ呼び寄せた
+FIELD_RELAY_DONE,雙盤接力完成,Both stones relayed,二つの石盤を踏破した
+FIELD_WEIGHT_DONE,借敵之力啟動雙盤,Tide stone held by a foe,敵の重みで石盤が動いた
+UI_FIELD_GAIN,忠誠 +%d,Loyalty +%d,きずな +%d
+BOSS_SEAL_STEP,站進她留下的月印,Step into her old moon seal,元いた場所の月印を踏もう
+BOSS_SEAL_OPEN,月印封住了，反攻！,Seal bound! Strike now!,月印を封じた！ 今が攻め時
+BOSS_REEF_LURE,把觸手引向繫纜樁,Lure an arm to the mooring,触手を杭へ誘おう
+BOSS_REEF_LEAVE,紅線過樁，快離開！,Line on the post! Step clear!,杭に照準！ 線から離れよう
+BOSS_REEF_OPEN,觸手纏住了，反攻！,Arm caught! Strike now!,触手が絡んだ！ 反撃しよう
+BOSS_TWIN_LURE,把吐息引向另一條龍,Aim the breath at its twin,吐息をもう一頭に向けよう
+BOSS_TWIN_LEAVE,吐息已對準，快側移！,Twin in range! Step aside!,もう一頭が射程内！ 横へ
+BOSS_TWIN_STEAM,冰火相撞！,Fire meets frost!,炎と氷がぶつかった！
+BOSS_FLANK_STAND,繞到同伴對面夾擊,Flank opposite an ally,仲間の反対側に回ろう
+BOSS_FLANK_CHIP,夾擊！劍鞘裂開,Flanked! Scabbard cracked!,挟み撃ち！ 鞘にひび
+BOSS_FLANK_BREAK,劍鞘破了，反攻！,Guard broken! Strike now!,鞘が割れた！ 反撃しよう
+UI_CHAR_MIXED_GAP,差 %d 碎片。首通 %d 關，再重過 %d 關。,Need %d shards. Clear %d new and replay %d.,あと %d 個。未クリア %d 戦と再戦 %d 回。
+UI_RECRUIT_BALANCE,%s · 角色碎片 %d / %d,%s · Hero Shards %d / %d,%s · 騎士のかけら %d / %d
+UI_RECRUIT_SPEND,用 %d 碎片邀請,Recruit for %d shards,かけら %d 個で仲間に
+UI_RECRUIT_JOINED,%s已加入！餘下 %d 角色碎片。,%s joined! %d Hero Shards left.,%s が仲間に！残り %d 個。
+UI_RECRUIT_RETRY,未能儲存，重試邀請（%d 碎片）,Save failed. Retry (%d shards),保存失敗。再試行（%d 個）
+UI_RECRUIT_AFTER,%s · 碎片 %d → %d,%s · Shards %d → %d,%s · かけら %d → %d

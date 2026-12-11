@@ -85,6 +85,7 @@ var _move_index: int = 0
 var _charge_dir: Vector2 = Vector2.DOWN
 var _charge_length: float = 0.0
 var _charge_traveled: float = 0.0
+var _stagger_duration: float = 0.0
 var _charge_into_wall: bool = false
 var _charge_hit: Array[Node2D] = []
 var _summon_points: Array[Vector2] = []
@@ -208,7 +209,12 @@ func _ai(delta: float) -> void:
 			var speed := scaled_speed(charge_speed) * _speed_mult()
 			desired_velocity = _charge_dir * speed
 			_charge_traveled += speed * delta
-			for victim in victims():
+			var contacts := victims()
+			# Resolve the shield in front of the leader before applying contact damage.
+			if not phantom and _meets_commanded_shield(contacts):
+				_bonk()
+				return
+			for victim in contacts:
 				if not _charge_hit.has(victim) and global_position.distance_to(victim.global_position) <= charge_width * 0.5 + slam_hit_margin:
 					_charge_hit.append(victim)
 					CombatMath.deliver_damage(victim, data.contact_damage, global_position)
@@ -315,6 +321,7 @@ func _start_charge() -> void:
 	var to_edge := CombatMath.distance_to_rect_edge(global_position, _charge_dir, CombatMath.arena_bounds(arena_margin))
 	_charge_length = minf(charge_max_distance, to_edge)
 	_charge_into_wall = to_edge <= charge_max_distance
+	_stagger_duration = 0.0
 	phase = Phase.CHARGE_TELL
 	_phase_left = _tell_time(charge_telegraph)
 	anim_state = &"idle"
@@ -333,6 +340,35 @@ func _begin_charge() -> void:
 	CombatFx.sfx(&"whoosh", &"swing")
 
 
+func _meets_commanded_shield(contacts: Array[Node2D]) -> bool:
+	for actor in contacts:
+		var dog := actor as BulldogCompanion
+		if dog == null or dog.rally_left <= 0.0:
+			continue
+		var offset := dog.global_position - global_position
+		var reach := body_radius + dog.body_radius
+		if offset.dot(_charge_dir) < 0.0 or offset.length_squared() > reach * reach:
+			continue
+		if dog.brace_bridge_charge(_charge_dir):
+			return true
+	return false
+
+
+## The painted poses follow the AI clock, including pause, difficulty and interruptions.
+func bridge_pose() -> int:
+	if phantom or defeated or state != State.ACTIVE:
+		return -1
+	match phase:
+		Phase.CHARGE_TELL:
+			return 0
+		Phase.CHARGE:
+			return 1
+		Phase.CHARGE_RECOVER:
+			if _stagger_duration > 0.0:
+				return 2 if _phase_left > _stagger_duration * 0.65 else 3
+	return -1
+
+
 func _end_charge(recover: float) -> void:
 	phase = Phase.CHARGE_RECOVER
 	_phase_left = recover
@@ -345,7 +381,8 @@ func _bonk() -> void:
 	CombatFx.trauma(self, CombatFx.feel().trauma_boss_bonk)
 	CombatFx.spawn(self, &"dust", global_position + _charge_dir * body_radius, 0.0, Vector2.ONE * 2.0, Color.WHITE, true)
 	CombatFx.particles(self, &"star_burst", global_position + Vector2(0, -_frame_size.y * 0.5))
-	_end_charge(rest(charge_bonk_time))
+	_stagger_duration = rest(charge_bonk_time)
+	_end_charge(_stagger_duration)
 	if _dizzy == null:
 		_dizzy = CombatFx.attach(self, &"dizzy_stars", Vector2(0, -_frame_size.y * 0.5))
 

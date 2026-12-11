@@ -49,8 +49,7 @@ func present(id: StringName) -> void:
 		var shards := _button(tr("UI_CHAR_USE_SHARDS"), _request.bind("hero_shards"), row)
 		shards.disabled = int(profile.hero_shards) < data.shards or not transact.is_valid()
 		_note(tr("UI_CHAR_COIN_GAP") % maxi(0, data.coins - int(GameState.equipment.coins)))
-		var gap := maxi(0, data.shards - int(profile.hero_shards))
-		_note(tr("UI_CHAR_SHARD_GAP") % gap if gap > 0 else tr("UI_CHAR_SHARD_READY"))
+		_note(JourneyProgression.shard_clear_hint(profile, data.shards))
 		var target := _button(tr("UI_CHAR_TARGET_SET") if profile.journey.target_character == String(character_id) else tr("UI_CHAR_TARGET"), _set_target)
 		target.disabled = not transact.is_valid() or profile.journey.target_character == String(character_id)
 	elif data.access == &"premium":

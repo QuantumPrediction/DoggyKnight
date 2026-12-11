@@ -541,6 +541,27 @@
       "height": 384,
       "bytes": 43874,
       "sha256": "d4b0c0f9de72bac1345e656195c7c63b6a3d04286a34d435ec78f47827ca17c9"
+    },
+    {
+      "file": "assets/illustrated/motion/round_table_strikes.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 180754,
+      "sha256": "0e7699c26bb766030bd31e8862545af7cda87576b80178dca53609eed899262b"
+    },
+    {
+      "file": "assets/illustrated/motion/bridge_knight.webp",
+      "width": 1024,
+      "height": 256,
+      "bytes": 107292,
+      "sha256": "8c4a468982cc9a7e4728cfb4ae382d7694cba6935fd4f8514cf1f2ec30415306"
+    },
+    {
+      "file": "assets/illustrated/ultimates/round_table.webp",
+      "width": 640,
+      "height": 640,
+      "bytes": 151232,
+      "sha256": "33902f49442531bdb3179e72b7cc20952473a7ca5b30666befba5e8de55f7f85"
     }
   ]
 }

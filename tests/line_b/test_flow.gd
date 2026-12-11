@@ -14,7 +14,7 @@ const RESULT_KEYS: Array[String] = [
 	# DEV_PLAN 4.13(v2.6)
 	"chapter", "chapter_name", "chapters_cleared", "chapter_count", "next_chapter_unlocked",
 	# DEV_PLAN 4.14(v2.7):打完最後一章(第六章)= 全劇終
-	"game_complete", "equipment_reward", "journey_goal", "journey_reward", "growth_rewards", "save_pending",
+	"game_complete", "equipment_reward", "journey_goal", "recruit_target", "journey_reward", "growth_rewards", "save_pending",
 ]
 
 
@@ -327,3 +327,33 @@ func test_companion_is_already_there_after_1_3() -> void:
 	assert_eq(flow.get_session().arriving.size(), 0, "1-4 的鬥牛犬一開始就在場上")
 	await wait_frames(1)
 	assert_eq(get_tree().get_node_count_in_group(&"companion"), 1)
+
+
+func test_report_recruitment_commits_once_and_preserves_active_hero() -> void:
+	make_flow()
+	await wait_frames(1)
+	GameState.profile = ProfileState.defaults()
+	GameState.profile.hero_shards = 20
+	assert_false(flow._recruit_from_report(&"moon_sage").ok)
+	assert_true(await start_new_game())
+	assert_true(await play_until_level_ends())
+	assert_true(await wait_until(func() -> bool: return flow.state == FlowMain.State.RESULTS and not flow.is_switching()))
+	assert_eq(flow.get_last_result().recruit_target, &"moon_sage")
+	assert_eq(GameState.profile.hero_shards, 30)
+	assert_false(flow._recruit_from_report(&"forest_ranger").ok)
+	flow._clear_record["save_pending"] = true
+	assert_false(flow._recruit_from_report(&"moon_sage").ok)
+	assert_eq(GameState.profile.hero_shards, 30)
+	flow._clear_record["save_pending"] = false
+	flow.save_store.simulate_crash_during_write = true
+	assert_eq(flow._recruit_from_report(&"moon_sage").reason, "save_failed")
+	assert_eq(GameState.profile.hero_shards, 30)
+	flow.save_store.simulate_crash_during_write = false
+	assert_true(flow._recruit_from_report(&"moon_sage").ok)
+	assert_false(flow._recruit_from_report(&"moon_sage").ok)
+	var saved: Dictionary = read_save()
+	assert_eq(saved.profile.hero_shards, 0)
+	assert_eq(saved.profile.ownership.earned, ["moon_sage"])
+	assert_eq(saved.profile.active_run.character_id, "golden_knight")
+	assert_eq(saved.profile.active_run.cleared, ["1-1"])
+	assert_eq(flow.get_last_result().recruit_target, &"")

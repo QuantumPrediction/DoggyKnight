@@ -34,6 +34,7 @@ var rally_left: float = 0.0
 var rally_approach_left: float = 0.0
 var rally_destination: Vector2 = Vector2.ZERO
 var rally_counter_given: bool = false
+var _charge_braced: bool = false
 var rally_commands: int = 0
 var rally_protected_hits: int = 0
 var rally_prevented_damage: int = 0
@@ -239,25 +240,47 @@ func woof() -> bool:
 func block_projectile(projectile: Node2D) -> void:
 	EventBus.companion_blocked.emit(global_position)
 	var player := get_tree().get_first_node_in_group(PLAYER_GROUP) as Node2D
-	if player != null and is_protecting(player.global_position):
+	var covering := player != null and is_protecting(player.global_position)
+	if covering:
 		_grant_rally_counter()
 	blocks += 1
-	_block_flash_left = block_flash_time
-	_bump_anim_left = maxf(_bump_anim_left, 0.12)
-	var at := global_position
-	if projectile != null and is_instance_valid(projectile):
-		at = global_position.lerp(projectile.global_position, 0.6)
-		var dir := projectile.global_position - global_position
-		if dir.length() > 0.5:
-			facing = dir.normalized()
-	CombatFx.spawn(self, &"hit_spark", at, randf() * TAU, Vector2.ONE * 1.2, Color(0.85, 0.97, 1.0))
-	CombatFx.ring(self, at, 2.0, 12.0, 0.22, Color(0.8, 0.95, 1.0, 0.9), 1.5)
-	CombatFx.particles(self, &"sparkle", at, false, false)
+	if is_instance_valid(projectile):
+		var incoming := projectile.global_position - global_position
+		if incoming.length_squared() > 0.25:
+			facing = incoming.normalized()
+	_show_shield_contact()
 	CombatFx.sfx(&"husk_clank", &"hit")
 	CombatFx.trauma(self, 0.1)
-	if _age >= _clang_ready_at:
+	if not covering and _age >= _clang_ready_at:
 		_clang_ready_at = _age + clang_cooldown
 		_say(tr(&"COMPANION_BULLDOG_CLANG"), woof_time * 0.8)
+	queue_redraw()
+
+
+## A commanded, planted shield can meet one bridge charge. The leader must stand behind it.
+func brace_bridge_charge(heading: Vector2) -> bool:
+	if _charge_braced or rally_left <= 0.0:
+		return false
+	var leader := get_tree().get_first_node_in_group(PLAYER_GROUP) as GoldiePlayer
+	if leader == null or leader.is_downed() or not is_protecting(leader.global_position):
+		return false
+	if (leader.global_position - global_position).dot(heading) < 0.0:
+		return false
+	_charge_braced = true
+	facing = -heading
+	_grant_rally_counter()
+	_show_shield_contact()
+	CombatFx.sfx(&"husk_clank", &"hit")
+	return true
+
+
+func _show_shield_contact() -> void:
+	_block_flash_left = block_flash_time
+	_bump_anim_left = maxf(_bump_anim_left, 0.12)
+	# Sparks belong at the rim facing the incoming attack; leave the two dogs' faces clear.
+	var at := global_position + facing * (body_radius + block_reach)
+	CombatFx.spawn(self, &"hit_spark", at, facing.angle(), Vector2.ONE, Color(0.85, 0.97, 1.0))
+	CombatFx.ring(self, at, 2.0, 7.0, 0.18, Color(0.8, 0.95, 1.0, 0.85), 1.0)
 	queue_redraw()
 
 
@@ -303,6 +326,7 @@ func request_rally() -> bool:
 	rally_approach_left = rally_rules.approach_timeout
 	rally_left = 0.0
 	rally_counter_given = false
+	_charge_braced = false
 	rally_commands += 1
 	_target_enemy = null
 	_set_mode(Mode.APPROACH)
@@ -583,7 +607,8 @@ func _draw() -> void:
 		draw_circle(Vector2.ZERO, r, Color(0.22, 0.78, 0.7, 0.10))
 		draw_arc(Vector2.ZERO, r, 0.0, TAU, 64, Color(0.52, 0.9, 0.84, 0.8), 1.0, true)
 		draw_arc(Vector2.ZERO, r + 2.0, -PI * 0.5, -PI * 0.5 + TAU * rally_left / rally_rules.duration, 64, Color(1.0, 0.84, 0.43, 0.9), 1.6, true)
-		draw_texture_rect(RALLY_ICON, Rect2(-7, -_frame_size.y * 0.5 - 18, 14, 14), false)
+		if not is_instance_valid(_bubble):
+			draw_texture_rect(RALLY_ICON, Rect2(-7, -_frame_size.y * 0.5 - 18, 14, 14), false)
 	elif rally_approach_left > 0.0:
 		var dest := to_local(rally_destination)
 		draw_arc(dest, 6.0, 0, TAU, 20, Color("83ddd4"), 1.2, true)

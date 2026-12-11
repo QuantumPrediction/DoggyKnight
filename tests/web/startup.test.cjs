@@ -18,6 +18,7 @@ async function visit(options = {}) {
   class Engine {
     static getMissingFeatures() { return options.missing || []; }
     async startGame(config) {
+      page.persistentPaths = config.persistentPaths && Array.from(config.persistentPaths);
       page.exit = config.onExit;
       page.args = Array.from(config.args);
       if (options.start) await options.start(page);
@@ -171,6 +172,42 @@ test('wheat field practice opens a permitted class and the illustrated fallback'
   assert.deepEqual((await visit({ search: '?role=mage' })).args, []);
 });
 
+test('bridge opens the first chapter boss with its isolated knight save', async () => {
+  const run = await visit({ search: '?visit=bridge&role=mage' });
+  assert.deepEqual(run.args, ['res://game/flow/field_visit.tscn', '--', 'knight', 'bridge']);
+});
+
+test('forest and tide visits open their own campaign room with the selected class', async () => {
+  for (const destination of ['lantern', 'tides']) {
+    const run = await visit({ search: '?visit=' + destination + '&role=mage' });
+    assert.deepEqual(run.args, ['res://game/flow/field_visit.tscn', '--', 'mage', destination]);
+    assert.deepEqual(run.persistentPaths, []);
+  }
+});
+
+test('later boss visits isolate storage and select one of four chapter finales', async () => {
+  for (const chapter of ['3', '4', '5', '6', '', '2', 'constructor']) {
+    const view = await visit({ search: '?visit=boss&chapter=' + chapter + '&role=archer' });
+    assert.deepEqual(view.args, ['res://game/flow/field_visit.tscn', '--', 'archer', 'boss',
+      ['3', '4', '5', '6'].includes(chapter) ? chapter : '3']);
+    assert.deepEqual(view.persistentPaths, []);
+  }
+});
+
+test('boss visits return an unsupported browser to the selected finale in the journal', async () => {
+  const view = await visit({ search: '?visit=boss&chapter=5', missing: ['WebGL 2'] });
+  view.controls.retry.onclick();
+  assert.equal(view.destination, 'chapters/?chapter=5&room=6');
+});
+
+test('chapel opens the isolated second chapter boss with the chosen role', async () => {
+  const run = await visit({ search: '?visit=chapel&role=archer' });
+  assert.deepEqual(run.args, ['res://game/flow/field_visit.tscn', '--', 'archer', 'chapel']);
+  const unsupported = await visit({ search: '?visit=chapel', missing: ['WebGL 2'] });
+  unsupported.controls.retry.onclick();
+  assert.equal(unsupported.destination, './');
+});
+
 test('trial uses the isolated game scene and sends unsupported devices back to the trial gallery', async () => {
   for (const role of ['knight', 'mage', 'archer']) {
     const run = await visit({ search: '?visit=trial&role=' + role });
@@ -189,4 +226,19 @@ test('shop is a fixed isolated mock visit and cannot inject an arbitrary scene',
   const unsupported = await visit({ search: '?visit=shop', missing: ['WebGL 2'] });
   assert.match(unsupported.controls.status.textContent, /WebGL 2/);
   assert.equal(unsupported.args, undefined);
+});
+
+test('first-session study starts the ordinary title on a volatile filesystem', async () => {
+  const blind = await visit({ search: '?visit=first&role=archer' });
+  assert.deepEqual(blind.args, []);
+  assert.deepEqual(blind.persistentPaths, []);
+  assert.equal((await visit()).persistentPaths, undefined);
+  assert.equal((await visit({ search: '?visit=bridge' })).persistentPaths, undefined);
+});
+
+
+test('recruitment visit opens the story reward with an isolated save', async () => {
+  const view = await visit({ search: '?visit=recruit' });
+  assert.deepEqual(view.args, ['res://game/flow/field_visit.tscn', '--', 'knight', 'recruit']);
+  assert.deepEqual(view.persistentPaths, []);
 });

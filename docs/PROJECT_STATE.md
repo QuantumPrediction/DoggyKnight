@@ -1,5 +1,13 @@
 # 《黃金騎士》目前進度
 
+**2026-12-12 · 1.0.0-rc10 · 三職業極限閃避反擊。** 分支 `int/chapter-one-counterplay`，接續 PR #66 的 rc9（13a22e9）。金毛騎士停步迴旋斬、月賢者在落點和施法處同時引爆星印、森林遊俠命中後轉射側敵。九組固定站位驗收、完整回歸 1,299/1,299、Web 25/25、三個遊戲資源包的實際反擊全部通過。新騎士存檔完成六章並在另一程序讀回。公開試玩第 40 版，製作進度由 48 升至 53/100，待完成 47 點。下一項是雙平台 6–8 位首次玩家無提示試玩。[本輪實拍、數據及限制](validation/dodge-counters/README.md)。
+
+**1.0.0-rc9 · 首章首次試玩與手機戰鬥舒適度。** 接續 PR #66 的 rc8（e1d20f6），分支 `int/chapter-one-counterplay`。六種中斷後誤放修正，八位英雄共 32 組必殺／震動回歸，提供獨立的新玩家入口。完整製作進度 48/100，待實體雙平台與 6–8 位首次玩家驗收。[本輪驗證與前後實拍](validation/mobile-comfort/README.md)。
+
+**2026-12-11 · 1.0.0-rc8 · 綠騎士回鞭與盾犬戰報。** 接續 PR #66 的 rc7（95a86e1），分支 `int/chapter-one-counterplay`。第二章實際藤尖、傷害及回鞭落空硬直共用 Boss 時鐘；首章戰報使用玩家該關的護陣／反擊次數。兩款手機資源包通過讀回，首次玩家與實機仍待驗。 [本輪實拍與驗證](validation/chapel-counterplay/README.md) · [正式版工作進度](status/LAUNCH_PROGRESS_ZH.md)。
+
+**2026-12-11 · 1.0.0-rc7，第一章守橋戰。** 在 rc6（940c17d）上實作盾犬截停真身黑騎士、柴犬／柯基各四張動作原畫與專屬必殺印記、免費角色按碎片缺口顯示關數。1-6 網頁捷徑使用獨立存檔。配對重播中金毛剩餘活力由 88 變為 100。Android／iOS 資源包各 76.09 MiB。下一階段重點為首章實機與陌生玩家無提示測試。 [場景、測試與實拍](validation/bridge-guard/README.md)。
+
 **2026-12-10 · Web playtest 1.0.0-rc6.** Integrated the current default branch (05d783e), battle clarity and performance, adaptive mobile aiming and shield counters. The Web exporter now uses the configured launcher artwork. Godot read the exported 36 rooms, the Web transport suite passed 22/22 and the browser compiled the engine and verified the six-chapter payload. [Play](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [Shield timing evidence](validation/counter-window/README.md).
 
 **2026-12-10 · Local follow-up on `int/mobile-aim-review`, parent `e9474ec`.** Borrowed-shield counters now show approach/stop guidance at actual normal attack range, and Dawn Knight’s empowered normal beam spends the guard charge on contact. 1,280 regressions passed. Both mobile packs read back successfully at 75.00 MiB. Two new-profile knight replays cleared 1-3, first counters at 29.73 and 31.22 seconds. Four matched OpenGL pairs isolate the HUD. Local commit only. Next evidence: observe whether new players release the stick at the indicated range on physical devices. [Validation and before/after images](validation/counter-window/README.md).

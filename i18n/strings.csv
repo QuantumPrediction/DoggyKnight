@@ -415,9 +415,9 @@ UI_CLASS_ARCHER,弓箭手,Archer,弓使い
 UI_CLASS_KNIGHT_DESC,揮劍橫掃近身敵人，活力充足。,Sweeping melee strikes with sturdy vigor.,近距離の敵をなぎ払う、元気たっぷりの剣士。
 UI_CLASS_MAGE_DESC,法球爆開，傷害附近敵人。,Arcane orbs burst on impact to hit nearby foes.,着弾時に広がる魔弾で周囲の敵をまとめて攻撃。
 UI_CLASS_ARCHER_DESC,箭矢穿透兩個目標，擅長遠距離。,Piercing arrows strike through two foes from afar.,2体を貫く矢を放つ、遠距離戦の名手。
-UI_CLASS_KNIGHT_TACTIC,靠近敵群側面，停步揮劍；移動避開紅色預警。,Flank foes and stop to swing; step clear of red warnings.,敵の側面へ回り止まって斬る。赤い予兆は避けよう。
-UI_CLASS_MAGE_TACTIC,聚敵後停步施法。必殺蓄力時用搖桿瞄準，放手自動選敵。,"Stop to cast. Steer your finisher, or release the stick for auto-aim.",止まって詠唱。必殺技は方向入力で狙い、指を離すと自動照準。
-UI_CLASS_ARCHER_TACTIC,停步 0.7 秒提升 35% 傷害。必殺蓄力時用搖桿轉動箭陣。,Stand still 0.7s for +35% damage. Steer the volley as it charges.,0.7秒静止で威力+35%。必殺技の溜め中に矢の向きを選べる。
+UI_CLASS_KNIGHT_TACTIC,靠近敵群側面，停步揮劍；移動避開紅色預警。極限閃避後停步，迴旋斬能掃到身後。,"Flank foes and stop to swing; step clear of red warnings. After a perfect dodge, stop to cut a full circle.",敵の側面へ回り止まって斬る。赤い予兆は避けよう。見切り後に止まると背後まで回転斬り。
+UI_CLASS_MAGE_TACTIC,聚敵後停步施法。必殺蓄力時用搖桿瞄準，放手自動選敵。極限閃避後停步，下一發也會在施法處引爆星印。,"Stop to cast. Steer your finisher, or release the stick for auto-aim. After a perfect dodge, stop to fire. The spell also bursts where you cast it.",止まって詠唱。必殺技は方向入力で狙い、指を離すと自動照準。見切り後に止まって撃つと、撃った足元でも星印が弾ける。
+UI_CLASS_ARCHER_TACTIC,停步 0.7 秒提升 35% 傷害。必殺蓄力時用搖桿轉動箭陣。極限閃避後停步，下一箭命中會折向近敵。,"Stand still 0.7s for +35% damage. Steer the volley as it charges. After a perfect dodge, stop to shoot. Your arrow banks toward a nearby foe on impact.",0.7秒静止で威力+35%。必殺技の溜め中に矢の向きを選べる。見切り後に止まって撃つと、命中した矢が近くの敵へ跳ねる。
 UI_CLASS_KNIGHT_ULT,王者之劍,Excalibur,エクスカリバー
 UI_CLASS_MAGE_ULT,星落術,Starfall,スターフォール
 UI_CLASS_ARCHER_ULT,疾風箭陣,Gale Volley,疾風の矢雨
@@ -726,7 +726,8 @@ UI_CHAR_UNLOCK_COST,永久解鎖：%d 金幣 或 %d 角色碎片,Unlock: %d Coin
 UI_CHAR_WALLET,持有：%d 金幣 · %d 角色碎片,Owned: %d Coins · %d Hero Shards,所持：%d コイン · %d かけら
 UI_CHAR_USE_COINS,用金幣解鎖,Unlock w/ Coins,コインで解放
 UI_CHAR_USE_SHARDS,用碎片解鎖,Unlock w/ Shards,かけらで解放
-UI_CHAR_SHARD_GAP,還差 %d 角色碎片；通關會持續累積。,Need %d more Hero Shards; earned from clears.,かけらがあと %d 個必要です（クリアで獲得）。
+UI_CHAR_SHARD_GAP,差 %d 碎片：再首通 %d 關即可。,Need %d shards. Clear %d new stages.,あと %d 個。未クリアのステージを %d 回クリア。
+UI_CHAR_REPEAT_GAP,差 %d 碎片：重過已完成關卡 %d 次即可。,Need %d shards. Replay cleared stages %d times.,あと %d 個。クリア済みのステージを %d 回クリア。
 UI_CHAR_SHARD_READY,碎片已足夠，可永久解鎖。,Enough shards to unlock permanently!,かけらが揃いました！永久解放できます。
 UI_CHAR_TARGET,設為旅途目標,Set Journey Goal,旅の目標にする
 UI_CHAR_TARGET_SET,目前旅途目標,Active Goal,現在の目標
@@ -1230,6 +1231,9 @@ UI_FAILURE_GROWTH_GIFT,★ 旅途日誌／王室商店有免費好禮可領，�
 UI_FAILURE_GROWTH_ARMORY,★ 軍械工坊有足夠資源強化裝備，強化後再挑戰吧！,★ You have enough Coins/Star Iron to upgrade gear in the Armory!,★ 武器工房で装備を強化できます！鍛えて再挑戦しよう！
 UI_DASH_READY,閃避,Dash,回避
 UI_DASH_ACTIVE,瞬移!,Dash!,回避!
+UI_RIPOSTE_KNIGHT,停步·迴旋斬,Stop · circle cut,止まって回転斬り
+UI_RIPOSTE_MAGE,停步·雙星印,Stop · twin seals,止まって双星印
+UI_RIPOSTE_ARCHER,停步·跳弦箭,Stop · bank shot,止まって跳弾
 UI_PERFECT_DODGE,極限閃避!,Perfect!,見切り!
 UI_MUTATOR_SOLAR_FURY_NAME,烈日狂怒,Solar Fury,烈日の猛威
 UI_MUTATOR_SOLAR_FURY_DESC,忠誠獲得 +20% · 暴擊 +10%,+20% Loyalty · +10% Crit,忠誠+20%・会心+10%
@@ -1268,3 +1272,10 @@ UI_EXCALIBUR_PULL_TITLE,拔出石中劍！,Draw Excalibur!,石中剣を引き抜
 UI_EXCALIBUR_PULL_HINT,長按或連點下方按鈕，將王者之劍拔出青苔巨石！,Hold or tap repeatedly to draw Excalibur free from the mossy stone!,下のボタンを長押し・連打して王者之剣を引き抜こう！
 UI_EXCALIBUR_PULL_BTN,用力拔劍！,PULL EXCALIBUR!,剣を引き抜く！
 UI_EXCALIBUR_PULL_DONE,★ 王者之劍回應了你！ ★,★ Excalibur Answers You! ★,★ 王者之剣が応えた！ ★
+UI_GREEN_WINDUP,藤鞭將至・橫移,Root lash · Sidestep,ツルの一撃・横へ
+UI_GREEN_RETURN,回鞭・再閃一次,Return lash · Dodge again,返しのツル・もう一度横へ
+UI_GREEN_OPENING,藤鞭卡住・上前反擊,Vine snagged · Strike now,ツルが絡んだ・反撃！
+UI_GUARD_RECAP_USED,貝德維爾護陣 %d 次，你接上了 %d 次反擊。,Bedivere’s guard ×%d · Your counters ×%d,ベディヴィアの守り %d 回。反撃は %d 回成功。
+UI_GUARD_RECAP_GIVEN,貝德維爾護陣 %d 次。下次靠近對手停步反擊。,Bedivere’s guard ×%d. Stop near a foe to counter.,ベディヴィアの守り %d 回。次は相手に近づき立ち止まって反撃。
+UI_CTRL_FLASH_LOW,畫面閃光：減弱,Screen flashes: reduced,画面のフラッシュ：弱
+UI_CTRL_FLASH_FULL,畫面閃光：標準,Screen flashes: standard,画面のフラッシュ：標準

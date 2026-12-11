@@ -1,5 +1,6 @@
 class_name ProfileState
 extends RefCounted
+const ROOMS_PER_CHAPTER := 6
 ## Local durable state; derived entitlements are never read as authorization.
 static func defaults() -> Dictionary:
 	return {"selected_character": "golden_knight", "hero_shards": 0,
@@ -28,7 +29,7 @@ static func stage_ids(value: Variant) -> Array[String]:
 
 static func valid_stage(id: String) -> bool:
 	var parts := id.split("-")
-	return parts.size() == 2 and parts[0].is_valid_int() and parts[1].is_valid_int() and int(parts[0]) in range(1, 7) and int(parts[1]) in range(1, 7) and id == "%d-%d" % [int(parts[0]), int(parts[1])]
+	return parts.size() == 2 and parts[0].is_valid_int() and parts[1].is_valid_int() and int(parts[0]) in range(1, GameState.CHAPTER_COUNT + 1) and int(parts[1]) in range(1, ROOMS_PER_CHAPTER + 1) and id == "%d-%d" % [int(parts[0]), int(parts[1])]
 
 static func flag(value: Variant) -> bool:
 	return value is bool and value

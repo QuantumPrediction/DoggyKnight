@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://game/actors/enemies/morgana.gd" id="1_script"]
+[ext_resource type="Script" path="res://game/actors/enemies/counterplay/moon_seal.gd" id="1_script"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/morgana/morgana_frames.tres" id="2_frames"]
 
 [node name="Morgana" type="CharacterBody2D" groups=["enemy"]]
@@ -8,6 +8,8 @@ collision_layer = 8
 collision_mask = 1
 motion_mode = 1
 script = ExtResource("1_script")
+seal_radius = 19.0
+seal_recovery_bonus = 1.25
 body_radius = 13.0
 knockback_mult = 0.0
 separation_radius = 30.0

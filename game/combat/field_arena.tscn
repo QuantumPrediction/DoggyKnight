@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://game/combat/arena.tscn" id="1_arena"]
+[ext_resource type="Script" path="res://game/combat/field_objective.gd" id="2_task"]
+
+[node name="Arena" instance=ExtResource("1_arena")]
+
+[node name="FieldObjective" type="Node2D" parent="."]
+visible = false
+script = ExtResource("2_task")

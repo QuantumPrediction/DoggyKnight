@@ -39,7 +39,7 @@
         <p id="status" role="status">正在載入冒險…</p>
         <progress id="progress" max="1" aria-label="遊戲載入進度"></progress>
         <button id="retry" hidden>再開一次</button>
-        <nav class="extras" aria-label="遊戲試看與試聽"><a href="fieldbook/">麥田試行</a><a href="chapters/">旅途圖鑑</a><a href="camp/">營火同伴</a><a href="trials/">無盡戰績</a><a href="armory/">工坊試穿</a><a href="ultimates/">必殺技實錄</a><a id="music-link" href="music/">六章配樂與戰鬥聲音</a></nav>
+        <nav class="extras" aria-label="遊戲試看與試聽"><a href="fieldbook/">麥田試行</a><a href="chapters/">旅途圖鑑</a><a href="camp/">營火同伴</a><a href="trials/">無盡戰績</a><a href="armory/">工坊試穿</a><a href="?visit=recruit">戰報招募試玩</a><a href="ultimates/">必殺技實錄</a><a id="music-link" href="music/">六章配樂與戰鬥聲音</a></nav>
       </section>
     </div>
   </main>
@@ -115,9 +115,16 @@
       const pastimeArgs = ['--', pastime];
       if (pastime === 'fish' && ['4', '5', '6'].includes(chapter)) pastimeArgs.push(chapter);
       const role = ['knight', 'mage', 'archer'].includes(query.get('role')) ? query.get('role') : 'knight';
+      const bossChapter = ['3', '4', '5', '6'].includes(chapter) ? chapter : '3';
       const visits = new Map([
+        ['recruit', { scene: 'res://game/flow/field_visit.tscn', args: ['--', 'knight', 'recruit'], end: '戰報招募試玩已結束。', action: '回到冒險', gallery: './' }],
         ['shop', { scene: 'res://game/flow/shop_visit.tscn', end: '獨立商店測試已結束。', action: '回到冒險', gallery: './' }],
         ['roster', { scene: 'res://game/flow/roster_visit.tscn', end: '六角色獨立試玩已結束。', action: '回到冒險', gallery: './' }],
+        ['lantern', { scene: 'res://game/flow/field_visit.tscn', args: ['--', role, 'lantern'], end: '妖精森林短訪已結束。', action: '回到冒險', gallery: './' }],
+        ['tides', { scene: 'res://game/flow/field_visit.tscn', args: ['--', role, 'tides'], end: '海邊懸崖短訪已結束。', action: '回到冒險', gallery: './' }],
+        ['boss', { scene: 'res://game/flow/field_visit.tscn', args: ['--', role, 'boss', bossChapter], end: '章末挑戰已結束。', action: '翻閱章末圖鑑', gallery: 'chapters/?chapter=' + bossChapter + '&room=6' }],
+        ['chapel', { scene: 'res://game/flow/field_visit.tscn', args: ['--', role, 'chapel'], end: '綠騎士短訪已結束。', action: '回到冒險', gallery: './' }],
+        ['bridge', { scene: 'res://game/flow/field_visit.tscn', args: ['--', 'knight', 'bridge'], end: '守橋戰短訪已結束。', action: '回到冒險', gallery: './' }],
         ['trial', { scene: 'res://game/flow/field_visit.tscn', args: ['--', role, 'trial'], end: '無盡短訪已結束。', action: '回到無盡試煉', gallery: 'trials/' }],
         ['field', { scene: 'res://game/flow/field_visit.tscn', args: ['--', role], end: '麥田試行已結束。', action: '翻閱冒險實拍', gallery: 'fieldbook/' }],
         ['camp', { scene: 'res://game/camp/fireside_visit.tscn', end: '營火探訪已結束。', action: '看營地實拍', gallery: 'camp/' }],
@@ -143,6 +150,8 @@
       await engine.startGame({
         canvas,
         locale: 'zh_TW',
+        // Study and field-objective visits use a fresh profile, including preferences and sidecar saves.
+        ...(['first', 'lantern', 'tides', 'boss', 'recruit'].includes(query.get('visit')) ? { persistentPaths: [] } : {}),
         args: visit ? [visit.scene, ...(visit.args || [])] : [],
         onProgress(loaded, total) {
           if (total > 0) {

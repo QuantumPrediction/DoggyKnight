@@ -1,3 +1,11 @@
+> **1.0.0-rc10**　閃過迎面的一擊，停步讓下一招反擊。麥田短訪可直接選[金毛騎士](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=field&role=knight)、[月賢者](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=field&role=mage)或[森林遊俠](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=field&role=archer)，使用獨立進度。
+
+> **1.0.0-rc9**　[首章首次試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=first)從正常標題開始，每次重新載入均是新局。想保留進度請用[主線冒險](https://doggy-knight-playtest.quantumprediction.chatgpt.site/)。標題設定與戰鬥暫停均可調整畫面閃光。
+
+> **2026-12-11 · 1.0.0-rc8**　[直接挑戰綠騎士](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=chapel) · [主線](https://doggy-knight-playtest.quantumprediction.chatgpt.site/)。側移閃過瞄準自己的第二鞭，藤尖纏住時上前反擊。短訪使用獨立進度。
+
+> **2026-12-11 · 1.0.0-rc7**　[直接進入守橋戰](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=bridge) · [正常冒險](https://doggy-knight-playtest.quantumprediction.chatgpt.site/)。守橋戰短訪使用獨立進度。留意衝鋒前搖，召盾犬擋路，再停步接普攻。 [守橋、雙英雄與招募實拍](../docs/validation/bridge-guard/README.md)。
+
 > **2026-12-10 · 1.0.0-rc6**　[開始冒險](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [森林遊俠直接試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=field&role=archer)。本版包含遠程必殺轉向、同伴反擊距離提示及黎明騎士強化光束結算。新存檔從金毛騎士出發；職業短訪使用獨立進度。
 
 > 2026-12-03 Phase 1 candidate: [六角色與成長試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=roster) uses an isolated session with sample currency, Dawn Knight and labelled premium trial authorization. It does not write the normal adventure save. Normal new saves start with Golden Knight; pre-v12 players retain three heroes. [24 changes and verification limits](../docs/validation/mobile-phase1/README.md). WebGL 2 is required; current cloud-browser gameplay rendering remains unverified. The historical build counts and descriptions below refer to their earlier releases.

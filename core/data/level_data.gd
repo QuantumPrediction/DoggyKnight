@@ -15,3 +15,6 @@ extends Resource
 @export var story_before: DialogueScript         ## v2.3:開打前的對白(docs/STORY.md)
 @export var story_after: DialogueScript          ## v2.3:過關後的對白
 @export var music: StringName = &""               ## v2.6:背景音樂 id(Music.play);空白 = 一般關 &"field"、頭目關 &"boss"
+
+## Optional in-room encounter, credited once per attempt.
+@export var field_task: StringName
