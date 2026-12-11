@@ -176,6 +176,14 @@ test('bridge opens the first chapter boss with its isolated knight save', async 
   assert.deepEqual(run.args, ['res://game/flow/field_visit.tscn', '--', 'knight', 'bridge']);
 });
 
+test('chapel opens the isolated second chapter boss with the chosen role', async () => {
+  const run = await visit({ search: '?visit=chapel&role=archer' });
+  assert.deepEqual(run.args, ['res://game/flow/field_visit.tscn', '--', 'archer', 'chapel']);
+  const unsupported = await visit({ search: '?visit=chapel', missing: ['WebGL 2'] });
+  unsupported.controls.retry.onclick();
+  assert.equal(unsupported.destination, './');
+});
+
 test('trial uses the isolated game scene and sends unsupported devices back to the trial gallery', async () => {
   for (const role of ['knight', 'mage', 'archer']) {
     const run = await visit({ search: '?visit=trial&role=' + role });

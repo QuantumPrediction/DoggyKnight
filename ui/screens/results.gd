@@ -43,6 +43,7 @@ var level_value: Label
 var tricks_row: HFlowContainer
 var pairs_box: VBoxContainer
 var footer_label: Label
+var guard_recap: Label
 var journey_receipt: Label
 var stars_row: HBoxContainer
 var star_rects: Array[TextureRect] = []
@@ -96,10 +97,10 @@ func _ready() -> void:
 
 	level_label = UiKit.label("", &"LabelSoft")
 	box.add_child(level_label)
-	journey_receipt = UiKit.wrapped_label("", 0, &"LabelSoft")
-	journey_receipt.name = "JourneyReceipt"
-	journey_receipt.add_theme_font_size_override(&"font_size", 9)
-	box.add_child(journey_receipt)
+	guard_recap = UiKit.wrapped_label("", 0, &"LabelSoft")
+	guard_recap.name = "GuardRecap"
+	guard_recap.add_theme_font_size_override(&"font_size", 9)
+	box.add_child(guard_recap)
 
 	# Goldie cheering beside the three stars
 	var hero_row := HBoxContainer.new()
@@ -122,6 +123,11 @@ func _ready() -> void:
 		star.pivot_offset = star.size * 0.5
 		stars_row.add_child(star)
 		star_rects.append(star)
+
+	journey_receipt = UiKit.wrapped_label("", 0, &"LabelSoft")
+	journey_receipt.name = "JourneyReceipt"
+	journey_receipt.add_theme_font_size_override(&"font_size", 9)
+	box.add_child(journey_receipt)
 
 	goals_box = VBoxContainer.new()
 	goals_box.name = "Goals"
@@ -290,6 +296,11 @@ func has_stars() -> bool:
 func _apply() -> void:
 	var is_final: bool = _result.get("is_final", false)
 	reward_receipt.present(_result)
+	var guards := int(_result.get("guard_chances", 0))
+	var counters := int(_result.get("guard_followups", 0))
+	guard_recap.visible = guards > 0
+	if guards > 0:
+		guard_recap.text = tr("UI_GUARD_RECAP_USED") % [guards, counters] if counters > 0 else tr("UI_GUARD_RECAP_GIVEN") % guards
 	_scroll.scroll_vertical = 0
 	hard_badge.visible = StringName(str(_result.get("difficulty", "normal"))) == &"hard"
 	title_label.text = final_title(chapter_of(_result), is_game_complete(_result)) if is_final else tr("UI_LEVEL_CLEAR")

@@ -17,8 +17,9 @@ extends BossBase
 ## whip_bare、summon_bare)就播那個,沒有就播原本的動畫(_play 統一處理)。
 
 enum Phase { INTRO, IDLE, CHASE, WHIP_TELL, WHIP_RECOVER, THORN_TELL, THORN_RECOVER, SUMMON_TELL,
-		SUMMON_RECOVER, HAT_OFF }
+		SUMMON_RECOVER, HAT_OFF, WHIP_TRAVEL }
 
+const VineWarning := preload("res://game/actors/enemies/vine_warning.gd")
 const THORN: ProjectileData = preload("res://data/enemies/projectiles/thorn.tres")
 const GREEN := Color(0.45, 0.85, 0.35)
 const LEAF_COLORS: Array[Color] = [Color("4f9a34"), Color("2f6a24"), Color("9fdc62")]
@@ -34,6 +35,8 @@ const LEAF_COLORS: Array[Color] = [Color("4f9a34"), Color("2f6a24"), Color("9fdc
 @export var whip_second_telegraph: float = 0.7   ## 第二階段第二鞭的預警(× 第二階段與難度倍數)
 @export var whip_length: float = 120.0
 @export var whip_width: float = 14.0             ## 預警線寬度 = 打中範圍
+@export_range(0.04, 0.4, 0.01) var whip_travel_time := 0.12
+@export var missed_return_opening := 0.55
 @export var whip_recover: float = 0.6
 @export var whips_phase2: int = 2                ## 第二階段一次甩幾鞭
 @export_group("荊棘環")
@@ -62,6 +65,14 @@ var _move_index: int = 0
 var _whips_left: int = 0
 var _whip_dir: Vector2 = Vector2.DOWN
 var _whip_len: float = 100.0
+var _lash_origin := Vector2.ZERO
+var _lash_front := 0.0
+var _lash_hits: Array[Node2D] = []
+var _lash_picture: VineLash
+var _returning := false
+var _caught_leader := false
+var _aimed_at_leader := false
+var _whip_cue: StringName = &""
 var _thorn_dirs: Array[Vector2] = []
 var _thorn_lengths: Array[float] = []
 var _thorn_lines: Array[AttackTelegraph] = []
@@ -128,6 +139,9 @@ func _ai(delta: float) -> void:
 					mark.progress = p
 			if _phase_left <= 0.0:
 				_summon()
+		Phase.WHIP_TRAVEL:
+			desired_velocity = Vector2.ZERO
+			_advance_lash()
 		Phase.WHIP_RECOVER:
 			desired_velocity = Vector2.ZERO
 			if _phase_left <= 0.0:
@@ -185,6 +199,7 @@ func _next_move() -> void:
 
 
 func _go_idle() -> void:
+	_set_whip_cue(&"")
 	phase = Phase.IDLE
 	_phase_left = rest(idle_time_phase2 if boss_phase >= 2 else idle_time)
 	anim_state = &"idle"
@@ -215,6 +230,8 @@ func _start_whip(count: int, second: bool = false) -> void:
 		return
 	if not second:
 		moves_started[&"whip"] += 1
+	_aimed_at_leader = target.is_in_group(&"player")
+	_returning = second
 	_whips_left = maxi(0, count - 1)
 	var to_target := target.global_position - global_position
 	_whip_dir = to_target.normalized() if to_target.length() > 0.5 else facing
@@ -227,7 +244,14 @@ func _start_whip(count: int, second: bool = false) -> void:
 	_play(&"whip", true)
 	if sprite != null:
 		sprite.pause()
-	_show_telegraph(AttackTelegraph.make_line(_whip_dir, _whip_len, whip_width))
+	var warning := VineWarning.new()
+	warning.shape = AttackTelegraph.Shape.LINE
+	warning.direction = _whip_dir
+	warning.length = _whip_len
+	warning.width = whip_width
+	warning.returning = second
+	_show_telegraph(warning)
+	_set_whip_cue(&"return" if second else &"windup")
 	Sfx.play(&"boss_warning", -4.0)
 
 
@@ -235,19 +259,58 @@ func _start_whip(count: int, second: bool = false) -> void:
 func _lash() -> void:
 	_clear_telegraph()
 	whips_released += 1
-	phase = Phase.WHIP_RECOVER
-	_phase_left = rest(whip_recover) * (0.5 if _whips_left > 0 else 1.0)
+	phase = Phase.WHIP_TRAVEL
+	_phase_left = whip_travel_time
+	_lash_origin = global_position
+	_lash_front = 0.0
+	_lash_hits.clear()
+	_caught_leader = false
+	_set_whip_cue(&"")
 	if sprite != null:
 		sprite.position = _sprite_base_offset
 		_play(&"whip")
 		sprite.play()
-	var end := global_position + _whip_dir * _whip_len
-	for victim in victims():
-		if EnemyProjectile.segment_distance(global_position, end, victim.global_position) <= whip_width * 0.5 + radius_of(victim):
-			CombatMath.deliver_damage(victim, data.contact_damage, global_position)
-	VineLash.lash(self, global_position, _whip_dir, _whip_len, whip_width)
+	_lash_picture = VineLash.lash(self, _lash_origin, _whip_dir, _whip_len, whip_width)
+	_advance_lash()
 	CombatFx.trauma(self, 0.25)
 	CombatFx.sfx(&"whip", &"whoosh")
+
+
+func _advance_lash() -> void:
+	var fraction := clampf(1.0 - _phase_left / maxf(whip_travel_time, 0.001), 0.0, 1.0)
+	var start := _lash_origin + _whip_dir * _lash_front
+	_lash_front = _whip_len * fraction
+	var tip := _lash_origin + _whip_dir * _lash_front
+	if is_instance_valid(_lash_picture):
+		_lash_picture.set_unfurled(fraction)
+	for victim in victims():
+		if not _lash_hits.has(victim) and EnemyProjectile.segment_distance(start, tip, victim.global_position) <= whip_width * 0.5 + radius_of(victim):
+			_lash_hits.append(victim)
+			if victim.is_in_group(&"player"):
+				_caught_leader = true
+			CombatMath.deliver_damage(victim, data.contact_damage, _lash_origin)
+			if phase != Phase.WHIP_TRAVEL:
+				return
+	if fraction < 1.0:
+		return
+	phase = Phase.WHIP_RECOVER
+	_phase_left = rest(whip_recover) * (0.5 if _whips_left > 0 else 1.0)
+	if _returning and _whips_left == 0 and _aimed_at_leader and not _caught_leader:
+		if is_instance_valid(_lash_picture):
+			_lash_picture.snag_tip()
+		_phase_left += rest(missed_return_opening)
+		_set_whip_cue(&"opening")
+	else:
+		_lash_picture = null # The released vine finishes its own recoil.
+
+
+func _set_whip_cue(cue: StringName) -> void:
+	if cue != _whip_cue:
+		if _whip_cue == &"opening" and is_instance_valid(_lash_picture):
+			_lash_picture.queue_free()
+			_lash_picture = null
+		_whip_cue = cue
+		EventBus.boss_intent_changed.emit(&"green_knight", cue, 0.0)
 
 
 # --- 荊棘環 ---------------------------------------------------------------------
@@ -349,11 +412,11 @@ func _laugh(trauma_amount: float) -> void:
 
 
 func _uses_separation() -> bool:
-	return not (phase in [Phase.WHIP_TELL, Phase.THORN_TELL, Phase.SUMMON_TELL, Phase.HAT_OFF])
+	return not (phase in [Phase.WHIP_TELL, Phase.WHIP_TRAVEL, Phase.THORN_TELL, Phase.SUMMON_TELL, Phase.HAT_OFF])
 
 
 func _is_committed() -> bool:
-	return phase in [Phase.WHIP_TELL, Phase.THORN_TELL, Phase.SUMMON_TELL]
+	return phase in [Phase.WHIP_TELL, Phase.WHIP_TRAVEL, Phase.THORN_TELL, Phase.SUMMON_TELL]
 
 
 # --- 第二階段:帽子掉下來 -------------------------------------------------------------
@@ -384,10 +447,14 @@ func _tick_boss(_delta: float) -> bool:
 
 func _cancel_attack() -> void:
 	super()
+	_set_whip_cue(&"")
+	if is_instance_valid(_lash_picture):
+		_lash_picture.queue_free()
+	_lash_picture = null
 	_clear_thorn_lines()
 	_clear_summon_marks()
 	_whips_left = 0
-	if phase in [Phase.WHIP_TELL, Phase.THORN_TELL, Phase.SUMMON_TELL]:
+	if phase in [Phase.WHIP_TELL, Phase.WHIP_TRAVEL, Phase.THORN_TELL, Phase.SUMMON_TELL]:
 		_go_idle()
 	if sprite != null and state != State.SPAWNING:
 		sprite.position = _sprite_base_offset

@@ -10,7 +10,8 @@ const VisitStore := preload("res://game/flow/visit_save_store.gd")
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
-	var bridge := args.size() > 1 and args[1] == "bridge"
+	var destination := args[1] if args.size() > 1 else ""
+	var chapel := destination == "chapel"
 	var role := HeroClasses.valid_id(profession)
 	if not args.is_empty() and StringName(args[0]) in HeroClasses.IDS:
 		role = StringName(args[0])
@@ -18,9 +19,9 @@ func _ready() -> void:
 		trial = args[1] == "trial"
 	var store := VisitStore.new()
 	store.write_data({
-		"chapter": 1, "level_index": 5 if bridge else 1, "hero_class": role,
+		"chapter": 2 if chapel else 1, "level_index": 5 if destination in ["bridge", "chapel"] else 1, "hero_class": role,
 		"tutorial_done": true, "guard_lesson_done": true,
-		"chapter_cleared": trial, "chapters_cleared": 1 if trial else 0,
+		"chapter_cleared": trial, "chapters_cleared": 1 if trial or chapel else 0,
 	})
 	var adventure := ADVENTURE.instantiate() as FlowMain
 	adventure.save_store = store

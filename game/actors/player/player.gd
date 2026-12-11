@@ -54,6 +54,8 @@ var character_behavior: CharacterBehavior
 var _focus_elapsed: float = 0.0
 
 var equipment_combat := EquipmentCombat.new()
+var guard_chances := 0
+var guard_followups := 0
 var _companion_counter_pending: bool = false
 var _combat_readiness_key: String = ""
 var _tactics_key: String = ""
@@ -1653,6 +1655,7 @@ func _on_equipment_wave(_index: int) -> void:
 
 func _on_companion_counter(bonus: float) -> void:
 	if not _downed and not celebrating:
+		guard_chances += 1
 		equipment_combat.charge(bonus) # Strongest charge wins; fire/wind/pack cannot multiply it.
 		_companion_counter_pending = true
 		_publish_combat_readiness()
@@ -1672,6 +1675,8 @@ func _resolve_companion_counter(result: StringName) -> void:
 	if not _companion_counter_pending:
 		return
 	_companion_counter_pending = false
+	if result == &"used":
+		guard_followups += 1
 	EventBus.companion_counter_resolved.emit(result)
 
 

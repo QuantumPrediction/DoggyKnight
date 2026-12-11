@@ -1,3 +1,5 @@
+> **2026-12-11 · 1.0.0-rc8**　[直接挑戰綠騎士](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=chapel) · [主線](https://doggy-knight-playtest.quantumprediction.chatgpt.site/)。側移閃過瞄準自己的第二鞭，藤尖纏住時上前反擊。短訪使用獨立進度。
+
 > **2026-12-11 · 1.0.0-rc7**　[直接進入守橋戰](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=bridge) · [正常冒險](https://doggy-knight-playtest.quantumprediction.chatgpt.site/)。守橋戰短訪使用獨立進度。留意衝鋒前搖，召盾犬擋路，再停步接普攻。 [守橋、雙英雄與招募實拍](../docs/validation/bridge-guard/README.md)。
 
 > **2026-12-10 · 1.0.0-rc6**　[開始冒險](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [森林遊俠直接試玩](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=field&role=archer)。本版包含遠程必殺轉向、同伴反擊距離提示及黎明騎士強化光束結算。新存檔從金毛騎士出發；職業短訪使用獨立進度。

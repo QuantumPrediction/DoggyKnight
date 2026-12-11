@@ -892,13 +892,16 @@ func _on_boss_intent(enemy_id: StringName, intent: StringName, remaining: float)
 	if enemy_id == &"morgana" and boss_bar.boss_id == enemy_id:
 		boss_bar.spell_sign.set_intent(intent)
 		return
-	if enemy_id != &"scarecrow_captain":
+	if enemy_id == &"green_knight" and boss_bar.boss_id != enemy_id:
+		return
+	if enemy_id not in [&"scarecrow_captain", &"green_knight"]:
 		return
 	boss_tactic.visible = intent != &"" and not _celebrating
 	if not boss_tactic.visible:
 		return
-	var key := "UI_CAPTAIN_" + String(intent).to_upper()
-	boss_tactic.text = tr(key) % remaining if intent == &"opening" else tr(key)
+	var prefix := "UI_GREEN_" if enemy_id == &"green_knight" else "UI_CAPTAIN_"
+	var key := prefix + String(intent).to_upper()
+	boss_tactic.text = tr(key) % remaining if enemy_id == &"scarecrow_captain" and intent == &"opening" else tr(key)
 	boss_tactic.add_theme_color_override("font_color", Color("abefda") if intent == &"opening" else Color("ffe3a7"))
 	relayout()
 

@@ -1269,3 +1269,8 @@ UI_EXCALIBUR_PULL_TITLE,拔出石中劍！,Draw Excalibur!,石中剣を引き抜
 UI_EXCALIBUR_PULL_HINT,長按或連點下方按鈕，將王者之劍拔出青苔巨石！,Hold or tap repeatedly to draw Excalibur free from the mossy stone!,下のボタンを長押し・連打して王者之剣を引き抜こう！
 UI_EXCALIBUR_PULL_BTN,用力拔劍！,PULL EXCALIBUR!,剣を引き抜く！
 UI_EXCALIBUR_PULL_DONE,★ 王者之劍回應了你！ ★,★ Excalibur Answers You! ★,★ 王者之剣が応えた！ ★
+UI_GREEN_WINDUP,藤鞭將至・橫移,Root lash · Sidestep,ツルの一撃・横へ
+UI_GREEN_RETURN,回鞭・再閃一次,Return lash · Dodge again,返しのツル・もう一度横へ
+UI_GREEN_OPENING,藤鞭卡住・上前反擊,Vine snagged · Strike now,ツルが絡んだ・反撃！
+UI_GUARD_RECAP_USED,貝德維爾護陣 %d 次，你接上了 %d 次反擊。,Bedivere’s guard ×%d · Your counters ×%d,ベディヴィアの守り %d 回。反撃は %d 回成功。
+UI_GUARD_RECAP_GIVEN,貝德維爾護陣 %d 次。下次靠近對手停步反擊。,Bedivere’s guard ×%d. Stop near a foe to counter.,ベディヴィアの守り %d 回。次は相手に近づき立ち止まって反撃。

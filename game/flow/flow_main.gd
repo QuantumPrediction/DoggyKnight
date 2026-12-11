@@ -1177,6 +1177,9 @@ func _build_result(victory: bool) -> Dictionary:
 		"next_chapter_unlocked": victory and chapter.is_last(_level_index) and _run_chapter < chapter_count(),
 		"game_complete": victory and chapter.is_last(_level_index) and is_final_chapter(_run_chapter),
 	}
+	if victory and hero != null and hero.guard_chances > 0:
+		result["guard_chances"] = hero.guard_chances
+		result["guard_followups"] = hero.guard_followups
 	if hero != null and hero.abilities != null and not hero.abilities.landed_pairs.is_empty():
 		result["landed_pairs"] = hero.abilities.landed_pairs.duplicate()
 	return result

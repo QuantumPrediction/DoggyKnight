@@ -152,3 +152,11 @@ func test_star_report_gives_actual_margins_only_for_missed_thresholds() -> void:
 	assert_eq(screen.goals_box.find_child("MissedBy", true, false).text, tr("UI_LEDGER_TIME_OVER") % 1.2)
 	screen.setup({"star_goals": StarRating.goals(level, true, 40.0, 0), "time_sec": 40.0, "damage_taken": 0})
 	assert_true(screen.goals_box.find_children("MissedBy", "Label", true, false).is_empty())
+
+func test_shield_story_only_recounts_the_opportunities_and_attacks_in_this_room() -> void:
+	screen.setup({"guard_chances": 2, "guard_followups": 1})
+	assert_eq(screen.guard_recap.text, tr("UI_GUARD_RECAP_USED") % [2, 1])
+	screen.setup({"guard_chances": 1, "guard_followups": 0})
+	assert_eq(screen.guard_recap.text, tr("UI_GUARD_RECAP_GIVEN") % 1)
+	screen.setup({})
+	assert_false(screen.guard_recap.visible)
