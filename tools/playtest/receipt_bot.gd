@@ -21,7 +21,7 @@ func _on_results() -> void:
 		await super()
 		return
 	var screen := flow.get_screen()
-	if not PlayLog.first_visit or not screen.share_button.is_visible_in_tree():
+	if not PlayLog.first_visit or not screen.receipt_button.is_visible_in_tree():
 		get_tree().quit(3)
 		return
 	for lang in ["zh_TW", "en", "ja"]:
@@ -30,7 +30,7 @@ func _on_results() -> void:
 			get_window().size = size
 			SafeArea.simulate_notch = size.x == 390
 			await _frames(8)
-			screen.share_button.pressed.emit()
+			screen.receipt_button.pressed.emit()
 			await _frames(8)
 			var slip := screen.get_node("FirstReceipt")
 			slip.answer[1].pressed.emit()

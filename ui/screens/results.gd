@@ -34,6 +34,7 @@ var reward_receipt: FieldRewardReceipt
 var double_victory_action: Callable
 var double_coins_button: Button
 var share_button: Button
+var receipt_button: Button
 var continue_button: Button
 var title_label: Label
 var level_label: Label
@@ -220,6 +221,14 @@ func _ready() -> void:
 	_rest_button.pressed.connect(func() -> void: rest_pressed.emit())
 	_actions.add_child(_rest_button)
 	_rest_button.gui_input.connect(_read_report_key)
+	if PlayLog.first_visit:
+		receipt_button = UiKit.button(tr("UI_FIRST_RECEIPT"), &"ButtonAlt", Vector2(0, 24))
+		receipt_button.name = "ReceiptButton"
+		receipt_button.add_theme_font_size_override(&"font_size", 9)
+		receipt_button.pressed.connect(func() -> void:
+			preload("res://ui/pause/first_receipt.gd").present(self, "results"))
+		receipt_button.gui_input.connect(_read_report_key)
+		page.add_child(receipt_button)
 	page.add_child(_actions)
 
 	_ribbon = PanelContainer.new()
@@ -755,17 +764,14 @@ func _refresh_share_button() -> void:
 	if share_button == null:
 		return
 	var show_share := bool(_result.get("victory", false))
-	share_button.visible = show_share
+	share_button.visible = show_share and receipt_button == null
+	if receipt_button != null:
+		receipt_button.visible = show_share
 	share_button.disabled = _shared
 	share_button.text = tr("UI_RESULTS_SHARED") if _shared else tr("UI_RESULTS_SHARE")
-	if PlayLog.first_visit:
-		share_button.text = tr("UI_FIRST_RECEIPT")
 
 
 func _on_share_pressed() -> void:
-	if PlayLog.first_visit:
-		preload("res://ui/pause/first_receipt.gd").present(self, "results")
-		return
 	if _shared or share_button == null or not share_button.visible:
 		return
 	_shared = true
@@ -1046,6 +1052,8 @@ func _layout() -> void:
 	# Keep both actions on screen, even when long trick lists and equipment drops need scrolling.
 	var border := _panel.get_theme_stylebox(&"panel").get_minimum_size().y
 	var reserved := ceilf(_ribbon.size.y * 0.5) + border + _actions.get_combined_minimum_size().y + 6.0
+	if receipt_button != null and receipt_button.visible:
+		reserved += receipt_button.get_combined_minimum_size().y + 2.0
 	if double_coins_button != null and double_coins_button.visible:
 		reserved += double_coins_button.get_combined_minimum_size().y + 2.0
 	if _itinerary.visible:

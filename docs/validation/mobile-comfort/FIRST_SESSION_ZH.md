@@ -1,6 +1,14 @@
 # 首章首次玩家觀察表
 
-rc16 的[無提示試玩及回條說明](../first-minute/PLAYTEST_KIT_ZH.md)已備妥。入口未發布，真人結果仍是零。
+## 發出前兩分鐘自測
+
+1. 自己用 iPhone 和 Android 各開一次[首次試玩連結](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=first)，確認版本是 1.0.0-rc17。
+2. 各打完 1-1，在結算頁直接按「試玩回條」。
+3. 選明天還想不想玩，按「複製回條」。若彈出文字框，長按文字，選取全部再複製。
+4. 貼到手機備忘錄，確認第一行是 1.0.0-rc17，最後一行以 `DK1:` 開頭而且完整。
+5. 兩部都成功才發。任何一步不成功，先不要發。自測回條不要混入盲測。
+
+參閱 rc17 的[首次試玩及回條說明](../first-minute/PLAYTEST_KIT_ZH.md)。真人結果仍待收集。
 
 玩家只收到[開始遊戲](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=first)。使用支援 WebGL 2 的手機瀏覽器。這個入口從正常標題與序章開始，同一分頁可連續玩完整章。重新整理或關閉後，本次進度與設定會清除。普通遊戲網址沿用原來的存檔。觀察者在自己的表上記錄，遊戲不會上傳這份紀錄。
 

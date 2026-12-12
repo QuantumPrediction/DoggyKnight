@@ -54,7 +54,9 @@ func _draw() -> void:
 	if FONT.get_string_size(copy, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > 158:
 		font_size = 7
 	var w := minf(174.0, FONT.get_string_size(copy, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x + 14.0)
-	var rect := Rect2((180.0 - w) * 0.5, 107, w, 12)
+	# Reef captions sit between the kraken and the mooring. Keep the world marker anchored.
+	var caption_y := 143.0 if String(message).begins_with("BOSS_REEF_") else 107.0
+	var rect := Rect2((180.0 - w) * 0.5, caption_y, w, 12)
 	draw_rect(rect, Color(INK, 0.88))
 	draw_line(rect.position, Vector2(rect.end.x, rect.position.y), color, 0.75, true)
 	draw_string(FONT, rect.position + Vector2(0, 9), copy, HORIZONTAL_ALIGNMENT_CENTER, w, font_size, color)

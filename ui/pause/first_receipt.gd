@@ -105,6 +105,10 @@ func _vote(value: String) -> void:
 func _copy() -> void:
 	summary.grab_focus()
 	summary.select_all()
+	if OS.has_feature("web"):
+		var browser := JavaScriptBridge.get_interface("window")
+		browser.copyFirstVisit(summary.text, tr("UI_FIRST_MANUAL"), tr("UI_FIRST_CLOSE"), tr("UI_FIRST_COPIED"))
+		return
 	DisplayServer.clipboard_set(summary.text)
 	copy.text = tr("UI_FIRST_MANUAL") if DisplayServer.clipboard_get() != summary.text else tr("UI_FIRST_COPIED")
 

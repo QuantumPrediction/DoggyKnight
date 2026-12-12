@@ -340,6 +340,12 @@ func test_chapters_ramp_and_each_5_is_the_hardest_normal_level() -> void:
 		assert_true(fifth > first * 1.3, "第 %d 章逐關變難(%.0f → %.0f)" % [n, first, fifth])
 
 
+# 7346a3a (rc15), level_1_1.tres active spawns only, difficulty.tres and
+# _work: 1.6s intro + 2.5s gap + (7+9) scarecrows at 2.5s + two 3s approaches.
+const RC15_OPENING_PAR_SEC := 70.0
+const RC15_OPENING_ESTIMATE_SEC := 1.6 + 2.5 + (7 + 9) * 2.5 + 2 * 3.0
+
+
 func test_star_goals_are_sensible() -> void:
 	# par_time 與估計時間的比例,要落在第一章(已經用試玩機器人校正過)的範圍之內。
 	var low := INF
@@ -350,7 +356,7 @@ func test_star_goals_are_sensible() -> void:
 			low = minf(low, ratio)
 			high = maxf(high, ratio)
 	# Preserve the original rc15 star calibration even if the dense opening raises the maximum.
-	high = minf(high, 70.0 / 50.1)
+	high = minf(high, RC15_OPENING_PAR_SEC / RC15_OPENING_ESTIMATE_SEC)
 	for n in _new_chapters():
 		var chapter := _chapter(n)
 		var reference := _chapter(1)
