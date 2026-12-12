@@ -1,0 +1,32 @@
+{
+  "zh_TW": {
+    "knight": "PROMO knight 6 4.81666666666665 (1080, 1920)",
+    "mage": "PROMO mage 6 7.14999999999998 (1080, 1920)",
+    "archer": "PROMO archer 7 3.71666666666666 (1080, 1920)",
+    "knight.png": "32ecf125904701d057bb56f1fc5f3e01a50b9a40d4fe3a5f62caed92c2db771d",
+    "mage.png": "ceb0db722564e3f3406fde4d9333ff4cdec4dc015f176445e0e5d2d289a86978",
+    "archer.png": "f868b8ae99423fe0acfe9ff218ead7b7a32a5f1a4dd69a6806924f14e5973d3d",
+    "card1.png": "07d98fea0226dedf1e21ff374c59363aea78dbbfd3bfee138cfabd9d870205fe",
+    "card2.png": "ecf512a2a5ba3a47797f63b96d7ecfcc5e94a7a168fc5ae89ec9c07e148b1ee1"
+  },
+  "en": {
+    "knight": "PROMO knight 6 4.81666666666665 (1080, 1920)",
+    "mage": "PROMO mage 6 7.14999999999998 (1080, 1920)",
+    "archer": "PROMO archer 7 3.71666666666666 (1080, 1920)",
+    "knight.png": "ac6f9be524cdbb0dc1b064f36c0921aad98846aa37f77af676b1ad2d6fb50478",
+    "mage.png": "6913238f03a34403bd1f6c7952f6ff57c2750b54395240f2fa88f921835c1cab",
+    "archer.png": "cebab330f9317e316b5f50d5e4e74fb43d1c065f1729a7c44fd5cf9913322c4a",
+    "card1.png": "6d666f4e33e5fa8870853c10e12becea03d0b5111029af4fbe59f78d5fa85dca",
+    "card2.png": "6a66cfdf7cba6041d68676982dd3d826cdbd512fa8ea6ed0c1cae39a7690670d"
+  },
+  "ja": {
+    "knight": "PROMO knight 6 4.81666666666665 (1080, 1920)",
+    "mage": "PROMO mage 6 7.14999999999998 (1080, 1920)",
+    "archer": "PROMO archer 7 3.71666666666666 (1080, 1920)",
+    "knight.png": "e695848e6f47a6986237256b44d209efe4d96d246de8066adf211d49803b4571",
+    "mage.png": "4f8d316ca9b62cfd8ce6a1f22a3bc8d78c2cb93dbfd31807b270563c2f279201",
+    "archer.png": "43be0b8416b4c17215e89d5560440d2c95e213c482260712838dfe5ae3f5a1db",
+    "card1.png": "e1bd885a2afce1a096b8ecf7346ea2a39e748c26c16e54965d6ec45cbad6177b",
+    "card2.png": "68eaf22ac9921bdec287df58e5264dededbf8682275b5adcbdfe81805aef714d"
+  }
+}
