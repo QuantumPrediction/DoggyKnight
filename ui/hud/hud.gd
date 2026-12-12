@@ -1,7 +1,7 @@
 extends Control
 ## 戰鬥 HUD(C8、CP4,DEV_PLAN 4.4、4.9、4.10)。
 ##
-## 只聽 EventBus,不讀任何戰鬥節點。B 線把它放在第 10 層 CanvasLayer。
+## 戰鬥狀態來自 EventBus，預警圖形只供下方控制透明避讓。B 線把它放在第 10 層 CanvasLayer。
 ## - 左上:等級徽章、活力條(愛心;受擊有白色殘影、低活力時心跳)、經驗條、忠誠度條,
 ##   墊一塊半透明深色底板,在明亮的背景上也看得清楚
 ## - 右上:暫停按鈕(等同 Android 返回鍵:AppLifecycle.simulate_back())
@@ -65,6 +65,7 @@ var boss_tactic: Label
 var combat_readout: CombatReadout
 var character_label: Label
 
+var _warning_window := ShaderMaterial.new()
 var _plate: NinePatchRect
 var _bar_icons: Array[TextureRect] = []
 var _banner_queue: Array[Dictionary] = []
@@ -98,6 +99,8 @@ func _ready() -> void:
 	UiKit.setup_root(self)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build()
+	_setup_warning_window()
+	RenderingServer.frame_pre_draw.connect(_show_warnings_through_controls)
 	EventBus.vigor_changed.connect(_on_vigor_changed)
 	EventBus.exp_changed.connect(_on_exp_changed)
 	EventBus.leveled_up.connect(_on_leveled_up)
@@ -137,6 +140,69 @@ func _process(delta: float) -> void:
 	if _last_safe_rect != SafeArea.get_safe_rect() or _last_screen_size != SafeArea.get_screen_size() or _last_left_handed != ControlsConfig.is_left_handed():
 		relayout()
 	_update_heartbeat()
+
+
+# Only change the control ink inside the warning. Buttons and hit testing
+# stay in the same canvas, with the same focus order and touch targets.
+func _setup_warning_window() -> void:
+	var shader := Shader.new()
+	shader.code = """
+shader_type canvas_item;
+uniform int count;
+uniform vec4 origin_axis[16];
+uniform vec4 extent[16];
+void fragment() {
+	vec2 pixel = SCREEN_UV / SCREEN_PIXEL_SIZE;
+	for (int i = 0; i < count; i++) {
+		vec2 v = pixel - origin_axis[i].xy;
+		vec2 axis = origin_axis[i].zw;
+		vec4 shape = extent[i];
+		float x = dot(v, axis);
+		float y = abs(dot(v, vec2(-axis.y, axis.x)));
+		float edge;
+		if (shape.y > 0.0) {
+			edge = max(max(-x, x - shape.x), y - shape.y);
+		} else {
+			edge = length(v) - shape.x;
+			if (shape.z > -1.0) {
+				edge = max(edge, y * shape.z - x * sqrt(max(0.0, 1.0 - shape.z*shape.z)));
+			}
+		}
+		COLOR.a *= smoothstep(shape.w, shape.w * 2.0, edge);
+	}
+}
+"""
+	_warning_window.shader = shader
+	for control in [ultimate_button, ultimate_label, guard_coach, combat_readout, companion_guard, dash_control]:
+		control.material = _warning_window
+		for child in control.find_children("*", "CanvasItem", true, false):
+			child.use_parent_material = true
+
+
+func _show_warnings_through_controls() -> void:
+	var axes := PackedVector4Array()
+	var sizes := PackedVector4Array()
+	var screen := get_viewport().get_final_transform()
+	for mark in get_tree().get_nodes_in_group(&"combat_fx"):
+		if not (mark is AttackTelegraph and mark.is_visible_in_tree()):
+			continue
+		var view: Transform2D = screen * mark.get_global_transform_with_canvas()
+		var unit := view.x.length()
+		var axis := view.basis_xform(mark.direction).normalized()
+		var line: bool = mark.shape == AttackTelegraph.Shape.LINE
+		var angle := cos(mark.half_angle) if mark.shape == AttackTelegraph.Shape.SECTOR else -1.0
+		axes.append(Vector4(view.origin.x, view.origin.y, axis.x, axis.y))
+		sizes.append(Vector4(mark.length if line else mark.radius, mark.width * 0.5 if line else 0.0,
+				0.0, 2.0) * unit)
+		sizes[-1].z = angle
+		if sizes.size() == 16:
+			break
+	_warning_window.set_shader_parameter("count", sizes.size())
+	if not sizes.is_empty():
+		axes.resize(16)
+		sizes.resize(16)
+		_warning_window.set_shader_parameter("origin_axis", axes)
+		_warning_window.set_shader_parameter("extent", sizes)
 
 
 # --------------------------------------------------------------------------
@@ -416,8 +482,7 @@ func apply_layout(safe: Rect2, game: Rect2) -> void:
 	_plate.size = Vector2(plate_width, ceilf(bottom + INFO_INSET - _plate.position.y))
 	character_label.size = character_label.get_minimum_size()
 	if boss_bar.visible and not is_endless():
-		# Reserve the heading below the plate for the boss name. A tactic takes
-		# precedence over the secondary counters while the intent is visible.
+		# Keep both counters on the same row above the optional instruction.
 		character_label.position = Vector2(_plate.get_rect().end.x - character_label.size.x - INFO_INSET,
 				snack_label.get_rect().get_center().y - character_label.size.y * 0.5).floor()
 	else:
@@ -425,9 +490,13 @@ func apply_layout(safe: Rect2, game: Rect2) -> void:
 
 	var boss_w := floorf(minf(160.0, safe.size.x - MARGIN * 2 - 8))
 	boss_bar.layout(boss_w)
+	if boss_tactic.visible:
+		var width := plate_width - INFO_INSET * 2.0
+		preload("res://ui/illustrated/fieldcraft_art.gd").fit_label(boss_tactic, boss_tactic.text, width, 7, 6)
+		boss_tactic.size = Vector2(width, maxf(11, boss_tactic.get_minimum_size().y))
+		boss_tactic.position = Vector2(bar_x, _plate.get_rect().end.y - 1.0)
+		_plate.size.y += boss_tactic.size.y + INFO_INSET - 1.0
 	boss_bar.position = Vector2(floorf(safe.get_center().x - boss_w * 0.5), _plate.get_rect().end.y + 5.0)
-	boss_tactic.position = Vector2(boss_bar.position.x, _plate.get_rect().end.y - 14)
-	boss_tactic.size = Vector2(boss_w, 11)
 
 	combo.position = Vector2(floorf(safe.end.x - MARGIN - combo.size.x),
 			_plate.get_rect().end.y + (29.0 if boss_bar.visible else 5.0))
@@ -936,6 +1005,7 @@ func _on_boss_intent(enemy_id: StringName, intent: StringName, remaining: float)
 		return
 	boss_tactic.visible = intent != &"" and not _celebrating
 	if not boss_tactic.visible:
+		relayout()
 		return
 	var prefix := "UI_GREEN_" if enemy_id == &"green_knight" else "UI_CAPTAIN_"
 	var key := prefix + String(intent).to_upper()
