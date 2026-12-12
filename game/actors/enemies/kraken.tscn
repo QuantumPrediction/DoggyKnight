@@ -9,6 +9,7 @@ collision_mask = 1
 motion_mode = 1
 script = ExtResource("1_script")
 mooring_radius = 8.0
+caption_y = 143.0
 snag_recovery_bonus = 0.85
 body_radius = 18.0
 knockback_mult = 0.0
