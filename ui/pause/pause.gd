@@ -74,6 +74,11 @@ func _ready() -> void:
 	flash_button.pressed.connect(func() -> void:
 		ControlsConfig.set_reduce_flashes(not ControlsConfig.reduce_flashes())
 		_refresh_sound())
+	if PlayLog.first_visit:
+		var receipt := _button("ReceiptButton", tr("FIRST_RECEIPT"), _menu)
+		_menu.add_theme_constant_override(&"separation", 2)
+		receipt.text = tr("FIRST_RECEIPT")
+		receipt.pressed.connect(func() -> void: preload("res://ui/pause/first_receipt.gd").present(self, "pause"))
 	title_button = _button("TitleButton", tr("UI_BACK_TO_TITLE"), _menu)
 	title_button.pressed.connect(func() -> void: EventBus.quit_to_title_requested.emit())
 	_guide = AttackSoundGuide.new()
@@ -109,6 +114,8 @@ func _button(id: String, caption: String, parent: Container) -> Button:
 
 
 func _input(event: InputEvent) -> void:
+	if has_node("FirstReceipt"):
+		return
 	var device := _last_input
 	if event is InputEventJoypadButton:
 		device = &"pad"

@@ -1285,3 +1285,23 @@ OPENING_GALE_DISC,每三擊，風刃穿過後排,Every third hit sends a blade t
 OPENING_BARK,吠一聲，震暈身邊的敵人,Bark to stun nearby foes.,吠えて周りの敵をひるませる
 OPENING_ROLL,起步翻滾，閃過攻擊,Roll as you start moving to dodge a hit.,動き始めに転がって攻撃をかわす
 OPENING_POUNCE,停下來，撲向最近的敵人,Stop moving to pounce on the nearest foe.,立ち止まると近くの敵に飛びかかる
+FIRST_RECEIPT,試玩回條,Playtest slip,試遊メモ
+FIRST_QUESTION,明天還想再玩嗎？,Play again tomorrow?,明日も遊びたい？
+FIRST_YES,會,Yes,はい
+FIRST_MAYBE,可能,Maybe,たぶん
+FIRST_NO,不會,No,いいえ
+FIRST_COPY,複製回條,Copy slip,メモをコピー
+FIRST_CLOSE,返回,Back,戻る
+FIRST_MANUAL,長按文字複製,Hold text to copy,長押しでコピー
+FIRST_COPIED,已複製,Copied,コピー済み
+FIRST_CONTROL,開始走動  %.1f 秒,Control in %.1f s,操作まで %.1f 秒
+FIRST_COUNTS,倒地 %d　選擇 %d 次 %.1f 秒,Down %d · Cards %d · %.1fs,ダウン %d　選択 %d 回 %.1f 秒
+FIRST_GUARD,盾,Guard,盾
+FIRST_DASH,閃,Dash,回避
+FIRST_ULTIMATE,必殺,Ult,必殺
+FIRST_RESULTS,戰報,Results,戦果
+FIRST_FAILURE,休息,Defeat,休憩
+FIRST_PAUSE,暫停,Paused,一時停止
+FIRST_COMPLETED,通關,Clear,突破
+FIRST_FAILED,倒下,Down,ダウン
+FIRST_PLAYING,進行中,In play,挑戦中

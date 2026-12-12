@@ -775,6 +775,8 @@ func show_title() -> void:
 	_leave_current()
 	_set_state(State.TITLE)
 	_screen = _add_ui(FlowParts.TITLE, _screen_layer)
+	if PlayLog.first_visit and "new_game_button" in _screen:
+		_screen.new_game_button.pressed.connect(PlayLog.begin_visit)
 	FlowParts.call_if_present(_screen, &"setup", [has_save()])
 	FlowParts.call_if_present(_screen, &"set_character_action", [_character_transaction])
 	FlowParts.call_if_present(_screen, &"set_retention_action", [_retention_transaction])
@@ -971,6 +973,20 @@ func _arriving_companions(index: int) -> Array[StringName]:
 
 
 ## (先播開打前的對白)發 level_started、開始開場倒數。
+var _attempts_by_room := {}
+
+func _stage_fields() -> Dictionary:
+	return {"chapter": _run_chapter, "level": _level_index + 1, "hero": String(GameState.current_character()),
+			"attempt": int(_attempts_by_room.get(_session.level.id, 0))}
+
+func _start_attempt() -> void:
+	if is_endless():
+		return
+	var id := _session.level.id
+	_attempts_by_room[id] = int(_attempts_by_room.get(id, 0)) + 1
+	analytics.log_event(&"stage_start", _stage_fields())
+
+
 func _begin_level() -> void:
 	_session_waiting = false
 	if state != State.LEVEL or _session == null or not is_instance_valid(_session):
@@ -993,6 +1009,9 @@ func _begin_level() -> void:
 	var production := not session.endless and events != null and events.resource_path == LevelEventTable.DEFAULT_PATH
 	progression.opening_lesson = production and session.level.id == &"1-1"
 	session.begin(progression)
+	_start_attempt()
+	if PlayLog.first_visit:
+		PlayLog.visit_control(session.get_player())
 	# The first room has already banked its rewards. Pause before 1-2's first
 	# formation so that the normal mid-room supply encounter still happens.
 	if production and session.level.id == &"1-2" and GameState.run_route == &"":
@@ -1023,7 +1042,7 @@ func _on_level_cleared() -> void:
 	_flush_quest_kills()
 	KnightPass.record_event(&"stage_clear", 1)
 	if analytics != null:
-		analytics.log_event(&"stage_complete", {"chapter": _run_chapter, "level": _level_index + 1, "hero": String(GameState.current_character())})
+		analytics.log_event(&"stage_complete", _stage_fields())
 	_clear_record = _record_stars(level)
 	GameState.profile.commerce.completed_play_seconds = mini(CommerceCatalog.RULES.starter_offer_min_seconds, GameState.profile.commerce.completed_play_seconds + int(_session.time_sec if _session != null else 0))
 	var bonus := economy.clear_reward(_clear_record["stars"], _run_difficulty == HARD)
@@ -1109,6 +1128,10 @@ func _on_level_finished(victory: bool) -> void:
 		var recovery := _last_result.duplicate(true)
 		recovery["revive_used"] = _revive_used
 		recovery["can_free_revive"] = _can_free_revive()
+		if not is_endless():
+			analytics.log_event(&"stage_fail", _stage_fields())
+			if recovery.get("can_revive", false) or recovery.can_free_revive:
+				analytics.log_event(&"revive_offer", _stage_fields())
 		if not is_endless() and not _checkpoint.is_empty():
 			recovery["retry_snacks"] = int(_checkpoint.snacks)
 		if _session != null and _session.spawner != null and not is_endless():
@@ -1656,11 +1679,13 @@ func _close_pause() -> void:
 
 
 func _on_choice_opened() -> void:
+	PlayLog.visit_choice(true)
 	_choice_open = true
 	_apply_pause()
 
 
 func _on_choice_closed() -> void:
+	PlayLog.visit_choice(false)
 	_choice_open = false
 	_apply_pause()
 
@@ -1673,6 +1698,7 @@ func _can_offer_echo() -> bool:
 
 
 func _on_event_opened() -> void:
+	PlayLog.visit_choice(true)
 	var offer_shield := events != null and events.resource_path == LevelEventTable.DEFAULT_PATH \
 			and BuildRoutes.is_route_event(level_events.get_open_id()) and _can_offer_echo()
 	if _event_ui != null and _event_ui.has_method(&"set_shield_echo_available"):
@@ -1690,6 +1716,7 @@ func _on_event_choice_applied(id: StringName) -> void:
 
 
 func _on_event_closed() -> void:
+	PlayLog.visit_choice(false)
 	_event_open = false
 	_apply_pause()
 
@@ -1745,6 +1772,10 @@ func _perform_revive() -> void:
 	_screen = null
 	_freeze_world(false)
 	_session.revive()
+	if not is_endless():
+		analytics.log_event(&"revive_accept", _stage_fields())
+		_start_attempt()
+		PlayLog.visit_revive(_session.get_player())
 	FlowParts.call_if_present(_session.get_player(), &"revive")
 	progression.resume_level()
 	rewards.resume_level()
@@ -2310,6 +2341,7 @@ func _open_shop() -> void:
 	if _camp is Camp and _equipment_screen == null and not _camp.is_menu_visible():
 		return
 	_close_equipment()
+	analytics.log_event(&"shop_view", {"screen": int(state)})
 	var panel := ShopPanel.new()
 	panel.service = purchases
 	panel.closed.connect(_close_commerce)

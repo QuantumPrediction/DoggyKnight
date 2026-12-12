@@ -89,6 +89,10 @@ func _ready() -> void:
 	revive_button.add_theme_constant_override(&"icon_max_width", 12)
 	revive_button.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	revive_button.pressed.connect(_on_revive)
+	if PlayLog.first_visit:
+		var receipt := _button("ReceiptButton", &"ButtonAlt")
+		receipt.text = tr("FIRST_RECEIPT")
+		receipt.pressed.connect(func() -> void: preload("res://ui/pause/first_receipt.gd").present(self, "failure"))
 	retry_button = _button("RetryButton", &"")
 	retry_button.pressed.connect(func() -> void: retry_pressed.emit())
 	title_button = _button("TitleButton", &"ButtonAlt")
@@ -418,6 +422,8 @@ func _on_revive() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if has_node("FirstReceipt"):
+		return
 	if not is_visible_in_tree() or retry_button == null:
 		return
 	var view := get_viewport()

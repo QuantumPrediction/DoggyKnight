@@ -758,9 +758,14 @@ func _refresh_share_button() -> void:
 	share_button.visible = show_share
 	share_button.disabled = _shared
 	share_button.text = tr("UI_RESULTS_SHARED") if _shared else tr("UI_RESULTS_SHARE")
+	if PlayLog.first_visit:
+		share_button.text = tr("FIRST_RECEIPT")
 
 
 func _on_share_pressed() -> void:
+	if PlayLog.first_visit:
+		preload("res://ui/pause/first_receipt.gd").present(self, "results")
+		return
 	if _shared or share_button == null or not share_button.visible:
 		return
 	_shared = true

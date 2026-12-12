@@ -16,6 +16,8 @@ static var active_instance: PlatformAnalytics = null
 
 const FUNNEL_EVENTS: Array[StringName] = [
 	&"session_start",
+	&"endless_milestone_claim",
+	&"rt_hero_unlock",
 	&"stage_start",
 	&"stage_complete",
 	&"stage_fail",
