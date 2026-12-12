@@ -65,10 +65,10 @@ func _play_level() -> void:
 			for i in 38:
 				await get_tree().process_frame
 			snap("card%d" % cards.size())
-			if not flow.is_event_open():
-				for card in flow.get_trick_choice().cards:
-					var label := card.get_node("Description") as Label
-					print("COPY ", JSON.stringify({"text": label.text, "length": label.text.length()}))
+			var menu := flow.get_event_ui() if flow.is_event_open() else flow.get_trick_choice()
+			for card in menu.cards:
+				var label := card.get_node("Description") as Label
+				print("COPY ", JSON.stringify({"text": label.text, "length": label.text.length()}))
 	waiting = flow.is_choice_open()
 	await super()
 
