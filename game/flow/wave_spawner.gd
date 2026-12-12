@@ -296,7 +296,11 @@ func _telegraph_due() -> void:
 func _spawn_due() -> void:
 	while not _pending.is_empty() and _pending[0]["time"] <= _timer:
 		var item: Dictionary = _pending.pop_front()
-		_spawn(item["enemy_id"], _position_for(item))
+		var rank: Dictionary = _groups[item["group"]]
+		# A lone front rank is the lead attacker. The remaining ranks close
+		# to melee range before committing so the approach is interruptible.
+		var point: bool = rank["pattern"] == SHIELD_LINE and rank["count"] == 1
+		_spawn(item["enemy_id"], _position_for(item), point)
 		_remove_marker(item)
 
 
@@ -322,7 +326,7 @@ func _position_for(item: Dictionary) -> Vector2:
 			return _pick_spawn_point()
 
 
-func _spawn(enemy_id: StringName, at: Vector2) -> void:
+func _spawn(enemy_id: StringName, at: Vector2, point: bool = false) -> void:
 	if arena == null or not arena.has_method(&"spawn_enemy"):
 		push_warning("WaveSpawner: 場地沒有 spawn_enemy(),略過 %s" % enemy_id)
 		return
@@ -331,10 +335,19 @@ func _spawn(enemy_id: StringName, at: Vector2) -> void:
 		# Both arenas accept EnemyData. Preserve scaled stats when supplied by the arena.
 		var source: EnemyData = node.data if node is EnemyBase else load("res://data/enemies/%s.tres" % enemy_id)
 		var local := source.duplicate() as EnemyData
-		local.max_hp = maxi(1, roundi(local.max_hp * float(_formation.hp)))
-		local.contact_damage = maxi(1, roundi(local.contact_damage * float(_formation.damage)))
+		var rules := _formation
+		if point and enemy_id == &"scarecrow":
+			rules = _formation.front
+		local.max_hp = maxi(1, roundi(local.max_hp * float(rules.hp)))
+		local.contact_damage = maxi(1, roundi(local.contact_damage * float(rules.damage)))
 		if enemy_id == &"scarecrow":
 			local.move_speed *= float(_formation.speed)
+			if node is ScarecrowEnemy:
+				node.attack_trigger_range = float(rules.reach)
+				if point:
+					node.recover_time = float(rules.rest)
+					node.attack_half_angle_deg = float(rules.half_angle)
+					node.attack_radius = float(rules.radius)
 		_spawned += 1
 		if _spawned % int(_formation.xp_stride) != 0:
 			local.exp_value = 0

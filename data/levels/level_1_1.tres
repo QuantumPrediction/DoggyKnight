@@ -26,9 +26,17 @@ formation_distance = 81.0
 [sub_resource type="Resource" id="wave1_spawn3"]
 script = ExtResource("3_spawn")
 enemy_id = &"scarecrow"
-count = 5
+count = 4
 delay = 3.0
 pattern = &"line_top"
+
+[sub_resource type="Resource" id="wave1_spawn3_point"]
+script = ExtResource("3_spawn")
+enemy_id = &"scarecrow"
+count = 1
+delay = 3.0
+pattern = &"shield_line"
+formation_distance = 26.0
 
 [sub_resource type="Resource" id="wave1_spawn4"]
 script = ExtResource("3_spawn")
@@ -40,9 +48,17 @@ pattern = &"edges"
 [sub_resource type="Resource" id="wave1_spawn5"]
 script = ExtResource("3_spawn")
 enemy_id = &"scarecrow"
-count = 4
+count = 3
 delay = 8.0
 pattern = &"corners"
+
+[sub_resource type="Resource" id="wave1_spawn5_point"]
+script = ExtResource("3_spawn")
+enemy_id = &"scarecrow"
+count = 1
+delay = 8.0
+pattern = &"shield_line"
+formation_distance = 26.0
 
 [sub_resource type="Resource" id="wave1_spawn6"]
 script = ExtResource("3_spawn")
@@ -54,9 +70,17 @@ pattern = &"edges"
 [sub_resource type="Resource" id="wave1_spawn7"]
 script = ExtResource("3_spawn")
 enemy_id = &"scarecrow"
-count = 4
+count = 3
 delay = 14.0
 pattern = &"line_top"
+
+[sub_resource type="Resource" id="wave1_spawn7_point"]
+script = ExtResource("3_spawn")
+enemy_id = &"scarecrow"
+count = 1
+delay = 14.0
+pattern = &"shield_line"
+formation_distance = 26.0
 
 [sub_resource type="Resource" id="wave1_spawn8"]
 script = ExtResource("3_spawn")
@@ -68,9 +92,17 @@ pattern = &"corners"
 [sub_resource type="Resource" id="wave1_spawn9"]
 script = ExtResource("3_spawn")
 enemy_id = &"scarecrow"
-count = 3
+count = 2
 delay = 20.0
 pattern = &"edges"
+
+[sub_resource type="Resource" id="wave1_spawn9_point"]
+script = ExtResource("3_spawn")
+enemy_id = &"scarecrow"
+count = 1
+delay = 20.0
+pattern = &"shield_line"
+formation_distance = 26.0
 
 [sub_resource type="Resource" id="wave1_reserve1"]
 script = ExtResource("3_spawn")
@@ -81,7 +113,7 @@ pattern = &"line_top"
 
 [sub_resource type="Resource" id="wave1"]
 script = ExtResource("2_wave")
-spawns = Array[ExtResource("3_spawn")]([SubResource("wave1_spawn1"), SubResource("wave1_spawn2"), SubResource("wave1_spawn3"), SubResource("wave1_spawn4"), SubResource("wave1_spawn5"), SubResource("wave1_spawn6"), SubResource("wave1_spawn7"), SubResource("wave1_spawn8"), SubResource("wave1_spawn9")])
+spawns = Array[ExtResource("3_spawn")]([SubResource("wave1_spawn1"), SubResource("wave1_spawn2"), SubResource("wave1_spawn3"), SubResource("wave1_spawn3_point"), SubResource("wave1_spawn4"), SubResource("wave1_spawn5"), SubResource("wave1_spawn5_point"), SubResource("wave1_spawn6"), SubResource("wave1_spawn7"), SubResource("wave1_spawn7_point"), SubResource("wave1_spawn8"), SubResource("wave1_spawn9"), SubResource("wave1_spawn9_point")])
 reinforcements = Array[ExtResource("3_spawn")]([SubResource("wave1_reserve1")])
 
 [sub_resource type="Resource" id="wave2_spawn1"]
@@ -101,9 +133,17 @@ pattern = &"edges"
 [sub_resource type="Resource" id="wave2_spawn3"]
 script = ExtResource("3_spawn")
 enemy_id = &"scarecrow"
-count = 5
+count = 4
 delay = 3.0
 pattern = &"corners"
+
+[sub_resource type="Resource" id="wave2_spawn3_point"]
+script = ExtResource("3_spawn")
+enemy_id = &"scarecrow"
+count = 1
+delay = 3.0
+pattern = &"shield_line"
+formation_distance = 26.0
 
 [sub_resource type="Resource" id="wave2_spawn4"]
 script = ExtResource("3_spawn")
@@ -115,9 +155,17 @@ pattern = &"edges"
 [sub_resource type="Resource" id="wave2_spawn5"]
 script = ExtResource("3_spawn")
 enemy_id = &"scarecrow"
-count = 5
+count = 4
 delay = 9.0
 pattern = &"line_top"
+
+[sub_resource type="Resource" id="wave2_spawn5_point"]
+script = ExtResource("3_spawn")
+enemy_id = &"scarecrow"
+count = 1
+delay = 9.0
+pattern = &"shield_line"
+formation_distance = 26.0
 
 [sub_resource type="Resource" id="wave2_spawn6"]
 script = ExtResource("3_spawn")
@@ -129,16 +177,32 @@ pattern = &"edges"
 [sub_resource type="Resource" id="wave2_spawn7"]
 script = ExtResource("3_spawn")
 enemy_id = &"scarecrow"
-count = 4
+count = 3
 delay = 15.0
 pattern = &"corners"
+
+[sub_resource type="Resource" id="wave2_spawn7_point"]
+script = ExtResource("3_spawn")
+enemy_id = &"scarecrow"
+count = 1
+delay = 15.0
+pattern = &"shield_line"
+formation_distance = 26.0
 
 [sub_resource type="Resource" id="wave2_spawn8"]
 script = ExtResource("3_spawn")
 enemy_id = &"scarecrow"
-count = 4
+count = 3
 delay = 19.0
 pattern = &"edges"
+
+[sub_resource type="Resource" id="wave2_spawn8_point"]
+script = ExtResource("3_spawn")
+enemy_id = &"scarecrow"
+count = 1
+delay = 19.0
+pattern = &"shield_line"
+formation_distance = 26.0
 
 [sub_resource type="Resource" id="wave2_reserve1"]
 script = ExtResource("3_spawn")
@@ -173,7 +237,7 @@ pattern = &"edges"
 [sub_resource type="Resource" id="wave2_echo4"]
 script = ExtResource("3_spawn")
 enemy_id = &"scarecrow"
-count = 5
+count = 4
 delay = 3.0
 pattern = &"corners"
 
@@ -187,7 +251,7 @@ pattern = &"edges"
 [sub_resource type="Resource" id="wave2_echo6"]
 script = ExtResource("3_spawn")
 enemy_id = &"scarecrow"
-count = 5
+count = 4
 delay = 9.0
 pattern = &"line_top"
 
@@ -201,22 +265,22 @@ pattern = &"edges"
 [sub_resource type="Resource" id="wave2_echo8"]
 script = ExtResource("3_spawn")
 enemy_id = &"scarecrow"
-count = 4
+count = 3
 delay = 15.0
 pattern = &"corners"
 
 [sub_resource type="Resource" id="wave2_echo9"]
 script = ExtResource("3_spawn")
 enemy_id = &"scarecrow"
-count = 4
+count = 3
 delay = 19.0
 pattern = &"edges"
 
 [sub_resource type="Resource" id="wave2"]
 script = ExtResource("2_wave")
-spawns = Array[ExtResource("3_spawn")]([SubResource("wave2_spawn1"), SubResource("wave2_spawn2"), SubResource("wave2_spawn3"), SubResource("wave2_spawn4"), SubResource("wave2_spawn5"), SubResource("wave2_spawn6"), SubResource("wave2_spawn7"), SubResource("wave2_spawn8")])
+spawns = Array[ExtResource("3_spawn")]([SubResource("wave2_spawn1"), SubResource("wave2_spawn2"), SubResource("wave2_spawn3"), SubResource("wave2_spawn3_point"), SubResource("wave2_spawn4"), SubResource("wave2_spawn5"), SubResource("wave2_spawn5_point"), SubResource("wave2_spawn6"), SubResource("wave2_spawn7"), SubResource("wave2_spawn7_point"), SubResource("wave2_spawn8"), SubResource("wave2_spawn8_point")])
 reinforcements = Array[ExtResource("3_spawn")]([SubResource("wave2_reserve1")])
-shield_echo_spawns = Array[ExtResource("3_spawn")]([SubResource("wave2_echo1"), SubResource("wave2_echo2"), SubResource("wave2_echo3"), SubResource("wave2_echo4"), SubResource("wave2_echo5"), SubResource("wave2_echo6"), SubResource("wave2_echo7"), SubResource("wave2_echo8"), SubResource("wave2_echo9")])
+shield_echo_spawns = Array[ExtResource("3_spawn")]([SubResource("wave2_echo1"), SubResource("wave2_echo2"), SubResource("wave2_echo3"), SubResource("wave2_echo4"), SubResource("wave2_spawn3_point"), SubResource("wave2_echo5"), SubResource("wave2_echo6"), SubResource("wave2_spawn5_point"), SubResource("wave2_echo7"), SubResource("wave2_echo8"), SubResource("wave2_spawn7_point"), SubResource("wave2_echo9"), SubResource("wave2_spawn8_point")])
 
 [resource]
 script = ExtResource("1_level")
