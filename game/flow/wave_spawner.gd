@@ -61,6 +61,10 @@ var _wave: int = 0                       # 目前的波次(1 起算;0 = 還沒�
 var _timer: float = 0.0                  # WAITING:倒數;IN_WAVE:本波已過的秒數
 ## 本波還沒放出的敵人,依 time 排序:
 ## {"time": float, "enemy_id": StringName, "order": int, "group": int, "slot": int}
+var _former_loot: LootTuning
+var _room_loot: LootTuning
+var _formation: Dictionary = {}
+var _spawned := 0
 var _pending: Array[Dictionary] = []
 ## 本波每一組(一個 SpawnEntry)的隊形資料:
 ## {"pattern": StringName, "count": int, "telegraph_at": float(-1 = 不預警),
@@ -83,6 +87,15 @@ func setup(level_data: LevelData, arena_node: Node, curve: DifficultyData, rando
 
 ## 開始第一波的倒數。initial_delay < 0 時用 difficulty.first_wave_delay(LevelSession 傳入開場秒數)。
 func start(initial_delay: float = -1.0, completed: int = 0) -> void:
+	_spawned = 0
+	_formation = difficulty.formation_rules.get(String(level.id), {}) if level != null and not endless else {}
+	_restore_loot()
+	if not _formation.is_empty():
+		_former_loot = Loot.tuning()
+		_room_loot = _former_loot.duplicate() as LootTuning
+		_room_loot.chest_chance *= float(_formation.chest_ratio)
+		_room_loot.snack_chance *= float(_formation.drop_ratio)
+		Loot.set_tuning(_room_loot)
 	_wave = clampi(completed, 0, maxi(0, level.waves.size() - 1)) if level != null else 0
 	_clear_wave_state()
 	_not_yet_in_tree.clear()
@@ -95,7 +108,19 @@ func start(initial_delay: float = -1.0, completed: int = 0) -> void:
 
 
 ## 停止生成(例如金毛倒下)。已在場上的敵人不受影響;還沒冒出來的預警記號會移除。
+func _restore_loot() -> void:
+	if _room_loot != null and Loot.tuning() == _room_loot:
+		Loot.set_tuning(_former_loot)
+	_room_loot = null
+	_former_loot = null
+
+
+func _exit_tree() -> void:
+	_restore_loot()
+
+
 func stop() -> void:
+	_restore_loot()
 	_phase = Phase.IDLE
 	_held = false
 	_clear_wave_state()
@@ -302,6 +327,18 @@ func _spawn(enemy_id: StringName, at: Vector2) -> void:
 		push_warning("WaveSpawner: 場地沒有 spawn_enemy(),略過 %s" % enemy_id)
 		return
 	var node: Variant = arena.call(&"spawn_enemy", enemy_id, at)
+	if node is EnemyBase and not _formation.is_empty():
+		# Keep archetypes, difficulty scaling and tell timings. Never mutate cached EnemyData.
+		var enemy := node as EnemyBase
+		var local := enemy.data.duplicate() as EnemyData
+		local.max_hp = maxi(1, roundi(local.max_hp * float(_formation.hp)))
+		local.contact_damage = maxi(1, roundi(local.contact_damage * float(_formation.damage)))
+		if enemy_id == &"scarecrow":
+			local.move_speed *= float(_formation.speed)
+		_spawned += 1
+		if _spawned % int(_formation.xp_stride) != 0:
+			local.exp_value = 0
+		enemy.setup(local)
 	if node is Node and not (node as Node).is_inside_tree():
 		var enemy := node as Node
 		_not_yet_in_tree.append(enemy)
@@ -324,7 +361,7 @@ func _finish_wave() -> void:
 		all_waves_cleared.emit()
 	else:
 		_phase = Phase.WAITING
-		_timer = difficulty.inter_wave_delay
+		_timer = minf(difficulty.inter_wave_delay, float(_formation.get("gap", difficulty.inter_wave_delay)))
 
 
 func _clear_wave_state() -> void:

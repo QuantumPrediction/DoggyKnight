@@ -109,3 +109,7 @@ func hard_extra(enemy_id: StringName, count: int) -> int:
 ## 由 level 級升到 level + 1 級需要的經驗。
 func exp_to_next(level: int) -> int:
 	return maxi(1, exp_first_level_up + exp_step_per_level * maxi(0, level - 1))
+
+## Room-local scaling of existing enemies. Unlisted rooms use their original data.
+@export_group("Opening formations")
+@export var formation_rules: Dictionary = {}

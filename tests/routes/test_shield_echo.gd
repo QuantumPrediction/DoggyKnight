@@ -14,7 +14,7 @@ func _roster(wave: WaveData, reinforced: bool, borrow_shield: bool) -> Dictionar
 
 func test_optional_shot_replaces_one_foe_and_keeps_all_other_rooms() -> void:
 	for reinforced: bool in [false, true]:
-		var crowd := 11 if reinforced else 9
+		var crowd := 40 if reinforced else 38
 		assert_eq(_roster(OPENING.waves[0], reinforced, false), _roster(OPENING.waves[0], reinforced, true))
 		assert_eq(_roster(OPENING.waves[1], reinforced, false), {&"scarecrow": crowd})
 		assert_eq(_roster(OPENING.waves[1], reinforced, true), {&"scarecrow": crowd - 1, &"scarecrow_archer": 1})

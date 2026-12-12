@@ -989,7 +989,7 @@ func _begin_level() -> void:
 		_freeze_world(false)
 		_set_state(State.LEVEL)
 	level_events.reset_level()
-	rewards.begin_level()
+	rewards.begin_level(not is_endless() and difficulty.formation_rules.has(String(session.level.id)))
 	session.begin(progression)
 
 
