@@ -1,7 +1,7 @@
 extends Node2D
 ## Original SpriteFrames still own the timing, completion signal and combat dimensions.
 const HERO_INK := preload("res://ui/illustrated/hero_ink.gdshader")
-const HERO_ZOOM := 1.61
+const HERO_ZOOM := 1.55
 var actor_code: String = ""
 var _charge: Texture2D
 var _charging := false
