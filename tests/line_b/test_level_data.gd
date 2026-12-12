@@ -67,7 +67,16 @@ func test_level_contents() -> void:
 	var levels := _levels()
 	assert_eq(_enemy_set(levels[0]), [&"scarecrow"] as Array[StringName], "1-1 只有稻草人兵")
 	assert_true(_enemy_set(levels[1]).has(&"crow"), "1-2 認識烏鴉")
-	assert_eq(_enemy_set(levels[1].waves[1]), [&"crow"] as Array[StringName], "1-2 第 2 波只有烏鴉")
+	assert_eq(_enemy_set(levels[1].waves[1]), [&"crow", &"scarecrow"] as Array[StringName], "1-2 第 2 波烏鴉與前排")
+	var crow_count := 0
+	var front := 0
+	for entry in levels[1].waves[1].spawns:
+		if entry.enemy_id == &"crow":
+			crow_count += entry.count
+		else:
+			front += entry.count
+	assert_eq(crow_count, 6)
+	assert_eq(front, 14)
 	assert_true(_enemy_set(levels[4]).has(&"scarecrow_elite"), "1-5 有精英稻草人兵")
 	assert_false(_enemy_set(levels[4]).has(&"scarecrow"), "1-5 用精英,不用普通稻草人兵")
 	# v2.3(BS5)
@@ -107,6 +116,8 @@ func test_estimated_length_and_level_ups_are_on_target() -> void:
 	for level in _levels():
 		var seconds := curve.intro_duration + curve.first_wave_delay + curve.inter_wave_delay * (level.waves.size() - 1)
 		var exp_gained := BOSS_SUMMON_EXP if level.is_boss else 0
+		var formation: Dictionary = curve.formation_rules.get(String(level.id), {})
+		var spawned := 0
 		var factor := COMPANION_FACTOR if not level.companions.is_empty() else 1.0
 		for wave in level.waves:
 			var spawn_end := 0.0
@@ -114,10 +125,15 @@ func test_estimated_length_and_level_ups_are_on_target() -> void:
 			for entry in wave.spawns:
 				spawn_end = maxf(spawn_end, entry.delay + (entry.count - 1) * curve.spawn_spacing)
 				work += entry.count * float(HANDLE_SEC[entry.enemy_id])
-				exp_gained += entry.count * int(EXP_VALUE[entry.enemy_id])
+				for slot in entry.count:
+					spawned += 1
+					if spawned % int(formation.get("xp_stride", 1)) == 0:
+						exp_gained += int(EXP_VALUE[entry.enemy_id])
 				if entry.enemy_id == &"scarecrow_captain":
 					exp_gained += CAPTAIN_SUMMON_EXP
 			seconds += maxf(spawn_end, work * factor) + APPROACH_SEC
+		if not formation.is_empty():
+			assert_eq(exp_gained, 19 if level.id == &"1-1" else 20)
 		progress += exp_gained
 		var ups := 0
 		while progress >= curve.exp_to_next(hero):

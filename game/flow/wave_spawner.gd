@@ -327,10 +327,10 @@ func _spawn(enemy_id: StringName, at: Vector2) -> void:
 		push_warning("WaveSpawner: 場地沒有 spawn_enemy(),略過 %s" % enemy_id)
 		return
 	var node: Variant = arena.call(&"spawn_enemy", enemy_id, at)
-	if node is EnemyBase and not _formation.is_empty():
-		# Keep archetypes, difficulty scaling and tell timings. Never mutate cached EnemyData.
-		var enemy := node as EnemyBase
-		var local := enemy.data.duplicate() as EnemyData
+	if node is Node and node.has_method(&"setup") and not _formation.is_empty():
+		# Both arenas accept EnemyData. Preserve scaled stats when supplied by the arena.
+		var source: EnemyData = node.data if node is EnemyBase else load("res://data/enemies/%s.tres" % enemy_id)
+		var local := source.duplicate() as EnemyData
 		local.max_hp = maxi(1, roundi(local.max_hp * float(_formation.hp)))
 		local.contact_damage = maxi(1, roundi(local.contact_damage * float(_formation.damage)))
 		if enemy_id == &"scarecrow":
@@ -338,7 +338,7 @@ func _spawn(enemy_id: StringName, at: Vector2) -> void:
 		_spawned += 1
 		if _spawned % int(_formation.xp_stride) != 0:
 			local.exp_value = 0
-		enemy.setup(local)
+		node.setup(local)
 	if node is Node and not (node as Node).is_inside_tree():
 		var enemy := node as Node
 		_not_yet_in_tree.append(enemy)

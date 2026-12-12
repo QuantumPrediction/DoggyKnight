@@ -204,7 +204,7 @@ func test_results_have_exactly_the_contract_keys() -> void:
 			expected_kills += entry.count
 	assert_eq(result["kills"], expected_kills, "1-1 的稻草人兵全部被擊倒")
 	assert_true(result["tricks"] is Array)
-	assert_eq((result["tricks"] as Array).size(), 2, "21 點經驗 → 升兩級 → 兩個把戲")
+	assert_eq((result["tricks"] as Array).size(), 2, "19 點經驗 → 升兩級 → 兩個把戲")
 	assert_eq(result["hero_level"], 3)
 	assert_eq(result["next_is_camp"], false)
 	assert_eq(result["is_final"], false)
