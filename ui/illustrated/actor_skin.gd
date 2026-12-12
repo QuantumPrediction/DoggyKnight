@@ -221,9 +221,12 @@ func _update() -> void:
 	if texture == null:
 		texture = _drawing(count)
 	var size := original.get_size()
-	var at := sprite.offset - (size * 0.5 if sprite.centered else Vector2.ZERO)
+	var origin := -size * 0.5 if sprite.centered else Vector2.ZERO
+	var at := origin + sprite.offset
 	size.y -= float(sprite.sprite_frames.get_meta(&"foot_lift", 0))
-	var rect := _paint_rect(texture, at, size, premium_pose, (actor_code == "goldie" and active_rt == &"") or walker_stride)
+	# Register in sprite-local coordinates, then apply the independent translation once.
+	var rect := _paint_rect(texture, origin, size, premium_pose, (actor_code == "goldie" and active_rt == &"") or walker_stride)
+	rect.position += sprite.offset
 	if active_rt != &"":
 		var rt_span := size.y * (1.36 if painted_rt_attack else 1.18)
 		rect = _register(texture, Rect2(at.x + size.x * 0.5 - rt_span * 0.5, at.y + size.y - rt_span, rt_span, rt_span))
