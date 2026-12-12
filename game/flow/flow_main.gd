@@ -990,7 +990,13 @@ func _begin_level() -> void:
 		_set_state(State.LEVEL)
 	level_events.reset_level()
 	rewards.begin_level(not is_endless() and difficulty.formation_rules.has(String(session.level.id)))
+	var production := not session.endless and events != null and events.resource_path == LevelEventTable.DEFAULT_PATH
+	progression.opening_lesson = production and session.level.id == &"1-1"
 	session.begin(progression)
+	# The first room has already banked its rewards. Pause before 1-2's first
+	# formation so that the normal mid-room supply encounter still happens.
+	if production and session.level.id == &"1-2" and GameState.run_route == &"":
+		level_events.offer(BuildRoutes.event_for(GameState.hero_class))
 
 
 func _on_boss_wave_started(_index: int) -> void:
@@ -1659,9 +1665,16 @@ func _on_choice_closed() -> void:
 	_apply_pause()
 
 
+func _can_offer_echo() -> bool:
+	if _session == null or _session.endless or _session.difficulty_mode == HARD:
+		return false
+	return _session.level.id == &"1-2" and _session.spawner.is_before_first_wave() \
+			and _session.level.waves.size() > 1 and not _session.level.waves[1].shield_echo_spawns.is_empty()
+
+
 func _on_event_opened() -> void:
 	var offer_shield := events != null and events.resource_path == LevelEventTable.DEFAULT_PATH \
-			and BuildRoutes.is_route_event(level_events.get_open_id()) and _session != null and _session.can_borrow_shield()
+			and BuildRoutes.is_route_event(level_events.get_open_id()) and _can_offer_echo()
 	if _event_ui != null and _event_ui.has_method(&"set_shield_echo_available"):
 		_event_ui.call(&"set_shield_echo_available", offer_shield)
 	if _event_ui != null and _event_ui.has_method(&"set_event_source"):
@@ -1671,7 +1684,7 @@ func _on_event_opened() -> void:
 
 
 func _on_event_choice_applied(id: StringName) -> void:
-	if BuildRoutes.is_route_event(id) and _session != null and _session.can_borrow_shield() \
+	if BuildRoutes.is_route_event(id) and _can_offer_echo() \
 			and _event_ui != null and _event_ui.has_method(&"wants_shield_echo"):
 		_session.spawner.borrow_shield = _event_ui.call(&"wants_shield_echo")
 
@@ -1694,9 +1707,9 @@ func _on_event_due(_index: int) -> void:
 		event = events.event_for_level(_session.level.id)
 		# Override only the production first-chapter table. Custom test/lab tables
 		# and later chapters/endless keep their existing event contract.
-		if events.resource_path == LevelEventTable.DEFAULT_PATH and _session.level.id == &"1-1" and GameState.run_route == &"":
-			event = BuildRoutes.event_for(GameState.hero_class)
-		elif events.resource_path == LevelEventTable.DEFAULT_PATH:
+		if events.resource_path == LevelEventTable.DEFAULT_PATH:
+			if _session.level.id == &"1-1":
+				return
 			var encounter := BuildRoutes.encounter_for(_session.level.id)
 			if encounter != null:
 				event = encounter

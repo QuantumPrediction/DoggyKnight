@@ -192,6 +192,11 @@ func test_first_chapter_route_and_upgrade_resume_the_real_flow() -> void:
 	assert_true(await wait_until(func() -> bool: return flow.progression.accepting_exp))
 	# Stage only the opportunities. The real flow resolves data, pause, UI and rewards.
 	flow.get_session().event_due.emit(0)
+	assert_false(flow.is_event_open())
+	assert_eq(GameState.run_route, &"")
+	flow._start_level(1)
+	assert_true(await wait_until(flow.is_event_open))
+	assert_eq(flow.get_session().level.id, &"1-2")
 	assert_eq(flow.get_open_event_id(), &"route_archer")
 	assert_true(get_tree().paused)
 	await _settle()

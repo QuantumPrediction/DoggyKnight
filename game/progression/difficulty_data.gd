@@ -113,3 +113,6 @@ func exp_to_next(level: int) -> int:
 ## Room-local scaling of existing enemies. Unlisted rooms use their original data.
 @export_group("Opening formations")
 @export var formation_rules: Dictionary = {}
+
+## Ordered sequences of visible techniques for the two opening lessons.
+@export var opening_lessons: Array[PackedStringArray] = []

@@ -6,7 +6,7 @@ var previous := 0
 var cards := []
 var milestones := {}
 var waiting := false
-var seconds := [5, 15, 30]
+var seconds := [1, 5, 15, 30]
 var rendered := DisplayServer.get_name() != "headless"
 
 func _ready() -> void:
@@ -40,7 +40,7 @@ func _process(_delta: float) -> void:
 		var second: int = seconds.pop_front()
 		if rendered:
 			snap("battle%d" % second)
-			if second == 5:
+			if second == 1:
 				var player := room.get_player()
 				for node in player.find_children("*", "Node2D", true, false):
 					if "actor_code" in node and node.actor_code == "goldie":
@@ -65,6 +65,10 @@ func _play_level() -> void:
 			for i in 38:
 				await get_tree().process_frame
 			snap("card%d" % cards.size())
+			if not flow.is_event_open():
+				for card in flow.get_trick_choice().cards:
+					var label := card.get_node("Description") as Label
+					print("COPY ", JSON.stringify({"text": label.text, "length": label.text.length()}))
 	waiting = flow.is_choice_open()
 	await super()
 
