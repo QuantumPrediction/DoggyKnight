@@ -91,7 +91,7 @@ func _ready() -> void:
 	revive_button.pressed.connect(_on_revive)
 	if PlayLog.first_visit:
 		var receipt := _button("ReceiptButton", &"ButtonAlt")
-		receipt.text = tr("FIRST_RECEIPT")
+		receipt.text = tr("UI_FIRST_RECEIPT")
 		receipt.pressed.connect(func() -> void: preload("res://ui/pause/first_receipt.gd").present(self, "failure"))
 	retry_button = _button("RetryButton", &"")
 	retry_button.pressed.connect(func() -> void: retry_pressed.emit())

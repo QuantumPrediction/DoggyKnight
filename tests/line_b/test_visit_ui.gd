@@ -20,7 +20,7 @@ func test_visit_controls_on_all_three_screens() -> void:
 		assert_not_null(button, screen)
 		if button != null:
 			assert_true(button.is_visible_in_tree(), screen)
-			assert_eq(button.text, tr("FIRST_RECEIPT"), screen)
+			assert_eq(button.text, tr("UI_FIRST_RECEIPT"), screen)
 			button.pressed.emit()
 			await wait_frames(2)
 			var view := page.get_node("FirstReceipt")

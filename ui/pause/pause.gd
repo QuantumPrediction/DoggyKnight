@@ -75,9 +75,9 @@ func _ready() -> void:
 		ControlsConfig.set_reduce_flashes(not ControlsConfig.reduce_flashes())
 		_refresh_sound())
 	if PlayLog.first_visit:
-		var receipt := _button("ReceiptButton", tr("FIRST_RECEIPT"), _menu)
+		var receipt := _button("ReceiptButton", tr("UI_FIRST_RECEIPT"), _menu)
 		_menu.add_theme_constant_override(&"separation", 2)
-		receipt.text = tr("FIRST_RECEIPT")
+		receipt.text = tr("UI_FIRST_RECEIPT")
 		receipt.pressed.connect(func() -> void: preload("res://ui/pause/first_receipt.gd").present(self, "pause"))
 	title_button = _button("TitleButton", tr("UI_BACK_TO_TITLE"), _menu)
 	title_button.pressed.connect(func() -> void: EventBus.quit_to_title_requested.emit())

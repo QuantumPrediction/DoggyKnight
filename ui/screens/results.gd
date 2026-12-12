@@ -759,7 +759,7 @@ func _refresh_share_button() -> void:
 	share_button.disabled = _shared
 	share_button.text = tr("UI_RESULTS_SHARED") if _shared else tr("UI_RESULTS_SHARE")
 	if PlayLog.first_visit:
-		share_button.text = tr("FIRST_RECEIPT")
+		share_button.text = tr("UI_FIRST_RECEIPT")
 
 
 func _on_share_pressed() -> void:
