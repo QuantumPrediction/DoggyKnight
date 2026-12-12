@@ -1,5 +1,11 @@
 # Integration checkpoint — Dual-AI Global Launch Release Candidate (v1.0.0-rc5 MERGED on `claude/sleepy-hawking-8cvkvl`)
 
+## 2026-12-12 · 1.0.0-rc16 · [草稿 PR #67](https://github.com/QuantumPrediction/DoggyKnight/pull/67)
+
+由 PR #66 的 7346a3a 開出 int/first-minute-impact，程式及驗收工具 953a32d。開場 4 頁，控制時間 11.0 秒。1-1 擊倒 76 隻，兩張升級卡相隔至少 27.97 秒。路線移到 1-2。首訪回條僅供離線複製，公開站未發布此版。Godot 1,325 項、Web 31 項通過。[驗收紀錄](../validation/first-minute/README.md)及[真人試玩套件](../validation/first-minute/PLAYTEST_KIT_ZH.md)。章末文字與預警視線仍待修，G1 真人 0 份。
+
+[rc15 整合版記錄](../validation/recruitment/README.md)為 70/100，餘 30。rc16 沒有新的真人驗收項目可加分。rc13 的 62 點與 rc15 的 70 點之間欠缺 rc14 的獨立提交，這裡引用上次整合版記錄，並未獨立重算 70 點。
+
 ## 首章整合分支補記（2026-12-12）
 
 - rc11 · 8477ad9 · [八位英雄必殺起手、出招與收勢](../validation/ultimate-signatures/README.md)，有減少動態版本，手機體感待驗。
