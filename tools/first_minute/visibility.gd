@@ -1,6 +1,27 @@
 extends "res://tools/first_minute/visual.gd"
 ## Observe rendered bounds, including camera zoom, skin flips and transparency.
 var ink := {}
+var tactic_frames := 0
+var tactic_max := 0
+var tactic_clip := 0
+
+func observe_tactic(hud: Control, safe: Rect2) -> void:
+	var t := widget(hud.boss_tactic)
+	if not t.has_area():
+		return
+	var c: Label = hud.boss_tactic
+	var width := c.get_theme_font("font").get_string_size(c.text, HORIZONTAL_ALIGNMENT_LEFT, -1, c.get_theme_font_size("font_size")).x
+	if not safe.encloses(c.get_global_rect()) or c.size.x < width or c.size.y < c.get_minimum_size().y:
+		tactic_clip += 1
+	var overlap := 0
+	for label in [hud.snack_icon, hud.snack_label, hud.character_label, hud.vigor_bar, hud.exp_bar,
+			hud.loyalty_bar, hud.boss_bar.name_label, hud.boss_bar.bar, hud.boss_bar.icon] + hud._bar_icons:
+		overlap += int(t.intersection(widget(label)).get_area())
+	tactic_max = maxi(tactic_max, overlap)
+	tactic_frames += 1
+	if tactic_frames == 3:
+		snap("tactic")
+
 
 func box(r: Rect2) -> Array:
 	return [r.position.x, r.position.y, r.size.x, r.size.y]
@@ -77,6 +98,7 @@ func run() -> void:
 		await get_tree().process_frame
 		if flow.is_choice_open():
 			flow.get_trick_choice().call("choose", 0)
+		observe_tactic(hud, safe)
 		var active: bool = hud.banner.visible and hud.banner_label.text in expected
 		if active:
 			began = true
@@ -110,6 +132,8 @@ func run() -> void:
 			print("FRAME ", JSON.stringify([i, box(banner), box(tactic), bosses.map(box), box(hero), overlap]))
 			if not shot and active and full >= 30 and seen >= 15:
 				snap("entrance")
+				if "--poses" in OS.get_cmdline_user_args():
+					await capture_poses()
 				shot = true
 		if not warning and seen >= 75:
 			var marks := []
@@ -119,7 +143,42 @@ func run() -> void:
 			if not marks.is_empty():
 				warnings(hud, marks)
 				warning = true
-		if done and (warning or seen >= 420):
+		if done and (warning or seen >= 420) and stage not in ["1-4", "2-6"]:
 			break
+	print("TACTIC ", JSON.stringify([tactic_frames, tactic_max, tactic_clip]))
 	print("VIS ", JSON.stringify([full, seen, shot, done, warning]))
 	get_tree().quit()
+
+# Freeze the real entrance and draw the four production poses without advancing
+# the fight. Restore the live registration before the next frame.
+func capture_poses() -> void:
+	for enemy in get_tree().get_nodes_in_group("enemy"):
+		for skin in enemy.find_children("*", "Node2D", true, false):
+			if not ("actor_code" in skin and skin.actor_code in ["scarecrow_captain", "black_knight", "kraken"]):
+				continue
+			var sprite: AnimatedSprite2D = skin.sprite
+			var original := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+			var size := original.get_size()
+			var at := sprite.offset - (size * 0.5 if sprite.centered else Vector2.ZERO)
+			size.y -= float(sprite.sprite_frames.get_meta(&"foot_lift", 0))
+			var texture: Texture2D = skin._tex
+			var rect: Rect2 = skin._rect
+			var running := skin.is_processing()
+			skin.set_process(false)
+			var previous := get_tree().paused
+			get_tree().paused = true
+			for pose in 4:
+				skin._tex = StoryArt.actor(skin.actor_code, pose)
+				skin._rect = skin._paint_rect(skin._tex, at, size, -1, false)
+				skin.queue_redraw()
+				# CanvasItem flushes queued drawing commands at the end of the idle frame.
+				await get_tree().process_frame
+				snap("pose-%d" % pose)
+			skin._tex = texture
+			skin._rect = rect
+			skin.queue_redraw()
+			await get_tree().process_frame
+			get_tree().paused = previous
+			skin.set_process(running)
+			return
+	push_error("No illustrated boss ready for pose capture")

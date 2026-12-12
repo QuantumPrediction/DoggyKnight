@@ -10,9 +10,16 @@
 [sub_resource type="Resource" id="wave1_spawn1"]
 script = ExtResource("3_spawn")
 enemy_id = &"scarecrow"
-count = 5
+count = 2
 delay = 0.5
 pattern = &"surround"
+
+[sub_resource type="Resource" id="wave1_rear"]
+script = ExtResource("3_spawn")
+enemy_id = &"scarecrow"
+count = 3
+delay = 4.0
+pattern = &"line_top"
 
 [sub_resource type="Resource" id="wave1_spawn2"]
 script = ExtResource("3_spawn")
@@ -30,14 +37,21 @@ pattern = &"edges"
 
 [sub_resource type="Resource" id="wave1"]
 script = ExtResource("2_wave")
-spawns = Array[ExtResource("3_spawn")]([SubResource("wave1_spawn1"), SubResource("wave1_spawn2"), SubResource("wave1_spawn3")])
+spawns = Array[ExtResource("3_spawn")]([SubResource("wave1_spawn1"), SubResource("wave1_rear"), SubResource("wave1_spawn2"), SubResource("wave1_spawn3")])
 
 [sub_resource type="Resource" id="wave2_spawn1"]
 script = ExtResource("3_spawn")
 enemy_id = &"scarecrow"
-count = 6
+count = 2
 delay = 0.0
 pattern = &"surround"
+
+[sub_resource type="Resource" id="wave2_rear"]
+script = ExtResource("3_spawn")
+enemy_id = &"scarecrow"
+count = 4
+delay = 3.5
+pattern = &"line_top"
 
 [sub_resource type="Resource" id="wave2_spawn2"]
 script = ExtResource("3_spawn")
@@ -55,7 +69,7 @@ pattern = &"line_top"
 
 [sub_resource type="Resource" id="wave2"]
 script = ExtResource("2_wave")
-spawns = Array[ExtResource("3_spawn")]([SubResource("wave2_spawn1"), SubResource("wave2_spawn2"), SubResource("wave2_spawn3")])
+spawns = Array[ExtResource("3_spawn")]([SubResource("wave2_spawn1"), SubResource("wave2_rear"), SubResource("wave2_spawn2"), SubResource("wave2_spawn3")])
 
 [sub_resource type="Resource" id="wave3_spawn1"]
 script = ExtResource("3_spawn")
@@ -67,9 +81,16 @@ pattern = &"line_top"
 [sub_resource type="Resource" id="wave3_spawn2"]
 script = ExtResource("3_spawn")
 enemy_id = &"scarecrow"
-count = 5
+count = 2
 delay = 9.0
 pattern = &"surround"
+
+[sub_resource type="Resource" id="wave3_rear"]
+script = ExtResource("3_spawn")
+enemy_id = &"scarecrow"
+count = 3
+delay = 12.5
+pattern = &"line_top"
 
 [sub_resource type="Resource" id="wave3_spawn3"]
 script = ExtResource("3_spawn")
@@ -80,7 +101,7 @@ pattern = &"corners"
 
 [sub_resource type="Resource" id="wave3"]
 script = ExtResource("2_wave")
-spawns = Array[ExtResource("3_spawn")]([SubResource("wave3_spawn1"), SubResource("wave3_spawn2"), SubResource("wave3_spawn3")])
+spawns = Array[ExtResource("3_spawn")]([SubResource("wave3_spawn1"), SubResource("wave3_spawn2"), SubResource("wave3_rear"), SubResource("wave3_spawn3")])
 
 [resource]
 script = ExtResource("1_level")

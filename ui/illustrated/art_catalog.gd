@@ -47,6 +47,76 @@ const STORY: Array = [
 	["c5_prologue_1", "c5_prologue_2", "c5_ending_1", "c5_ending_2", "c5_ending_3", "teaser_5"],
 	["c6_prologue_1", "c6_prologue_2", "c6_ending_1", "c6_ending_2", "c6_ending_3", "c6_ending_4"],
 ]
+# Registration uses the original drawing coordinate system, even after a move.
+const ROW_CUTS := {"bosses_avalon": [0.0, 0.235, 0.47, 0.715, 1.0]}
+const FIXED_CUTS := {
+	"ui_icons": {Vector2i(2, 1): Rect2(642.5, 331.5, 318.75, 280.5)},
+	"combat/class_light": {
+		Vector2i(0, 0): Rect2(41, 47, 114, 114),
+		Vector2i(1, 0): Rect2(209, 9, 190, 190),
+		Vector2i(2, 0): Rect2(416, 1, 206, 201),
+		Vector2i(0, 1): Rect2(41, 247, 116, 116),
+		Vector2i(1, 1): Rect2(190, 244, 224, 122),
+		Vector2i(2, 1): Rect2(418, 203, 206, 206),
+		Vector2i(0, 2): Rect2(29, 441, 136, 136),
+		Vector2i(1, 2): Rect2(190, 456, 224, 106),
+		Vector2i(2, 2): Rect2(425, 409, 202, 202),
+	},
+}
+# atlas_bounds.py generates [x, y, width, height, horizontal translation].
+const CAST_CUTS := {
+	"party_sheet": [
+		[48, 23, 227, 266, 0], [339, 37, 250, 245, 0], [645, 43, 262, 235, 0], [940, 41, 296, 241, 0],
+		[36, 311, 208, 296, 0], [314, 334, 293, 267, 0], [633, 335, 287, 257, 0], [933, 334, 313, 266, 0],
+		[33, 638, 225, 278, 0], [321, 642, 269, 268, 0], [634, 644, 260, 270, 0], [950, 637, 248, 277, 0],
+		[8, 947, 282, 290, 0], [315, 967, 293, 264, 0], [630, 982, 293, 250, 0], [938, 927, 294, 312, 0],
+	],
+	"foes_meadow": [
+		[48, 9, 207, 294, 0], [355, 25, 238, 276, 0], [653, 13, 256, 268, 0], [954, 37, 300, 259, 0],
+		[27, 390, 268, 215, 0], [317, 422, 305, 177, 0], [640, 313, 285, 276, 0], [953, 348, 286, 244, 0],
+		[39, 625, 242, 295, 0], [339, 635, 268, 280, 0], [651, 630, 239, 253, 0], [956, 648, 301, 259, 0],
+		[13, 961, 263, 257, 0], [318, 971, 279, 239, 0], [639, 945, 282, 232, 0], [947, 946, 307, 278, 0],
+	],
+	"foes_magic": [
+		[50, 39, 202, 248, 0], [335, 35, 211, 244, 0], [629, 36, 257, 242, 0], [944, 32, 311, 239, 0],
+		[16, 340, 256, 221, 0], [292, 374, 287, 183, 0], [601, 365, 290, 174, 0], [905, 374, 351, 184, 0],
+		[28, 627, 238, 211, 0], [305, 650, 274, 187, 0], [601, 654, 291, 157, 0], [925, 645, 332, 192, 0],
+		[42, 909, 198, 271, 0], [311, 915, 247, 234, 0], [607, 914, 290, 209, 0], [917, 911, 332, 258, 0],
+	],
+	"foes_elements": [
+		[43, 61, 260, 203, 0], [354, 59, 277, 205, 0], [675, 66, 269, 190, 0], [978, 73, 309, 196, 0],
+		[26, 324, 270, 266, 0], [341, 323, 278, 269, 0], [674, 323, 255, 265, 0], [970, 333, 314, 256, 0],
+		[21, 634, 273, 219, 0], [337, 657, 278, 189, 0], [648, 659, 290, 186, 0], [957, 650, 336, 203, -1],
+		[21, 906, 267, 259, 0], [337, 910, 284, 247, 0], [659, 911, 269, 232, 0], [959, 922, 330, 237, 0],
+	],
+	"bosses_royal": [
+		[5, 0, 219, 292, 0], [295, 34, 267, 258, 0], [589, 39, 280, 254, 0], [884, 16, 354, 276, 0],
+		[2, 306, 281, 307, 0], [292, 320, 278, 293, 0], [593, 321, 269, 293, 0], [883, 304, 357, 309, 0],
+		[4, 621, 226, 274, 0], [231, 636, 315, 263, -15], [546, 636, 312, 262, -10], [858, 645, 376, 254, 0],
+		[4, 904, 270, 293, 0], [293, 919, 280, 271, 0], [583, 928, 293, 258, 0], [880, 939, 358, 251, 0],
+	],
+	"bosses_avalon": [
+		[14, 8, 255, 265, 0], [320, 52, 283, 215, 0], [627, 68, 297, 189, 0], [943, 4, 325, 266, -1],
+		[6, 302, 252, 265, 0], [290, 348, 310, 217, 0], [618, 357, 301, 185, 0], [934, 302, 334, 265, -1],
+		[21, 589, 204, 282, 0], [309, 623, 261, 249, 0], [624, 622, 264, 237, 0], [906, 628, 355, 244, 0],
+		[22, 893, 225, 322, 0], [293, 917, 304, 281, 0], [623, 925, 292, 261, 0], [929, 933, 335, 271, 0],
+	],
+	"story_cast": [
+		[7, 3, 264, 282, 0], [310, 3, 273, 282, 0], [633, 3, 269, 274, 0], [940, 12, 321, 276, 0],
+		[3, 311, 255, 283, 0], [306, 316, 268, 277, 0], [616, 315, 286, 277, 0], [919, 321, 342, 274, 0],
+		[23, 623, 202, 265, 0], [305, 625, 237, 256, 0], [618, 639, 267, 242, 0], [931, 615, 319, 259, 0],
+		[14, 967, 274, 237, 0], [329, 950, 267, 254, 0], [641, 929, 276, 275, 0], [945, 918, 297, 286, 0],
+	],
+	"extra_cast": [
+		[53, 13, 321, 424, 0], [462, 39, 362, 394, 0], [934, 25, 359, 409, 0], [1349, 11, 405, 429, 0],
+		[42, 580, 372, 221, 0], [461, 512, 399, 299, 0], [914, 463, 315, 384, 0], [1353, 459, 335, 387, 0],
+	],
+	"hero_sheet": [
+		[38, 30, 296, 391, 0], [487, 17, 288, 406, 0], [925, 44, 360, 352, 0], [1372, 48, 364, 365, 0],
+		[34, 464, 314, 391, 0], [430, 523, 479, 331, 0], [931, 448, 317, 415, 0], [1339, 662, 390, 190, 0],
+	],
+}
+
 static var _textures: Dictionary = {}
 static var _cells: Dictionary = {}
 
@@ -73,17 +143,19 @@ static func cell(id: String, column: int, row: int, columns: int = 4, rows: int 
 		# Fractional grid dimensions are intentional: generated PNG sizes need not divide evenly.
 		var inset := Vector2.ZERO if id.begins_with("motion/") else Vector2.ONE
 		tex.region = Rect2(Vector2(column, row) * dim + inset, dim - inset * 2)
-		if id == "combat/class_light":
-			tex.region = LIGHT_BOUNDS[row][column]
-		if id == "ui_icons" and column == 2 and row == 1:
-			# Row 0 Col 2 (exp crystal) tip extends 22px past the 25% grid line into star_empty.
-			tex.region.position.y += 24.0
-			tex.region.size.y -= 24.0
-		if id == "bosses_avalon":
-			# This atlas has uneven authored row gutters. Exclude the next character's plume.
-			var cuts: Array[float] = [0.0, 0.235, 0.47, 0.715, 1.0]
-			tex.region.position.y = sheet.get_height() * cuts[row] + 1
-			tex.region.size.y = sheet.get_height() * (cuts[row + 1] - cuts[row]) - 2
+		var row_bounds: Array = ROW_CUTS.get(id, [])
+		if not row_bounds.is_empty():
+			tex.region.position.y = sheet.get_height() * row_bounds[row] + inset.y
+			tex.region.size.y = sheet.get_height() * (row_bounds[row+1] - row_bounds[row]) - 2 * inset.y
+		if CAST_CUTS.has(id):
+			var cut: Array = CAST_CUTS[id][row * columns + column]
+			var grid := tex.region
+			tex.region = Rect2(cut[0], cut[1], cut[2], cut[3])
+			tex.set_meta(&"atlas_shift", float(cut[4]))
+			var delta := tex.region.position - Vector2(cut[4], 0) - grid.position
+			tex.set_meta(&"registration", Rect2(delta / grid.size, tex.region.size / grid.size))
+		elif FIXED_CUTS.has(id):
+			tex.region = FIXED_CUTS[id].get(Vector2i(column, row), tex.region)
 		tex.filter_clip = true
 		cells[key] = tex
 	return cells[key] as Texture2D
@@ -260,12 +332,6 @@ enum Light { CHARGE, TRAIL, IMPACT }
 
 # Hand-painted columns have uneven gutters. Keep each flash centred at the
 # actual point of contact, excluding neighbouring strokes and stray sparks.
-const LIGHT_BOUNDS := [
-	[Rect2(41, 47, 114, 114), Rect2(209, 9, 190, 190), Rect2(416, 1, 206, 201)],
-	[Rect2(41, 247, 116, 116), Rect2(190, 244, 224, 122), Rect2(418, 203, 206, 206)],
-	[Rect2(29, 441, 136, 136), Rect2(190, 456, 224, 106), Rect2(425, 409, 202, 202)],
-]
-
 static func class_light(role: StringName, phase: Light) -> Texture2D:
 	var row := HeroClasses.IDS.find(HeroClasses.valid_id(role))
 	return cell("combat/class_light", phase, row, 3, 3)

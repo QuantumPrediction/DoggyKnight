@@ -34,22 +34,47 @@ func test_visit_controls_on_all_three_screens() -> void:
 
 
 func test_v1_entrance_stays_above_boss_image() -> void:
-	var hud := preload("res://ui/hud/hud.tscn").instantiate()
-	add_child(hud)
-	hud.call("_on_boss_appeared", &"scarecrow_captain")
-	hud.call("_on_boss_hp_changed", 320, 320)
-	hud.call("_on_boss_intent", &"scarecrow_captain", &"opening", 1.5)
-	await wait_frames(45)
+	var flow := preload("res://game/flow/main.tscn").instantiate() as FlowMain
+	flow.rng_seed = 7
+	flow.use_stand_ins = false
+	add_child(flow)
+	await wait_frames(8)
+	flow._use_chapter(1)
+	flow._start_level(3, false)
+	flow.get_session().spawner.start(1.6, 2)
+	var hud := flow.get_hud()
 	var banner: Control = hud.get("banner")
 	var tactic: Control = hud.get("boss_tactic")
-	assert_true(banner.is_visible_in_tree() and banner.modulate.a >= 0.99 and tactic.is_visible_in_tree())
-	# The captain's visible body, measured on the short screen during its approach.
 	var area := SafeArea.get_safe_rect()
-	var body := Rect2(Vector2(area.get_center().x - 24, area.position.y + 70), Vector2(48, 48))
-	for label in [banner, tactic]:
-		assert_true(area.encloses(label.get_global_rect()), label.name)
-		assert_false(body.intersects(label.get_global_rect()), "V1 " + String(label.name))
-	hud.queue_free()
+	var frames := 0
+	var overlaps := 0
+	for i in 600:
+		await wait_frames(1)
+		if flow.is_choice_open():
+			flow.get_trick_choice().call("choose", 0)
+		if not (banner.is_visible_in_tree() and banner.modulate.a >= 0.99 and tactic.is_visible_in_tree()):
+			continue
+		for enemy in get_tree().get_nodes_in_group("enemy"):
+			if not enemy is CaptainBoss:
+				continue
+			for skin in enemy.find_children("*", "Node2D", true, false):
+				if not ("actor_code" in skin and skin.actor_code == "scarecrow_captain" and skin.is_visible_in_tree() and skin._tex != null):
+					continue
+				var tex: Texture2D = skin._tex
+				var used := Rect2(tex.get_image().get_used_rect())
+				var rect: Rect2 = skin._rect
+				var units := rect.size / tex.get_size()
+				var body: Rect2 = skin.get_global_transform_with_canvas() * Rect2(rect.position + used.position * units, used.size * units)
+				assert_true(body.has_area())
+				for label in [banner, tactic]:
+					assert_true(area.encloses(label.get_global_rect()), label.name)
+					overlaps += int(body.intersects(label.get_global_rect()))
+				frames += 1
+		if frames >= 30:
+			break
+	assert_true(frames > 0, "captain, full banner and tactic visible together")
+	assert_eq(overlaps, 0, "V1 actual captain artwork")
+	flow.queue_free()
 	await wait_frames(2)
 
 

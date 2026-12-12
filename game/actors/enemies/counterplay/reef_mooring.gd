@@ -1,6 +1,7 @@
 extends KrakenBoss
 ## A landed tentacle can catch the mooring. Its own damage check runs first.
 @export var mooring_radius: float
+@export var caption_y: float
 @export var snag_recovery_bonus: float
 var _mooring := Layout.ARENA_RECT.get_center()
 var _cue: BossCounterSign
@@ -10,6 +11,7 @@ var _bait: GoldiePlayer
 func _on_ready() -> void:
 	super()
 	_cue = BossCounterSign.attach(self, StoryArt.cell("fieldcraft/insignia", 2, 2))
+	_cue.caption_y = caption_y
 
 func _on_activated() -> void:
 	super()

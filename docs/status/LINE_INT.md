@@ -1,5 +1,11 @@
 # Integration checkpoint — Dual-AI Global Launch Release Candidate (v1.0.0-rc5 MERGED on `claude/sleepy-hawking-8cvkvl`)
 
+## 2026-12-12 · 1.0.0-rc18 · 未發布
+
+以 int/playtest-ready 的 2cbdbe1 為基線，分支 int/first-testers。依序審查草稿 #67（基於 int/chapter-one-counterplay）、#68（基於 int/first-minute-impact）及本輪（基於 int/playtest-ready）。合併由擁有人處理。若要重驗，將本分支 tools/first_minute 複製到基線，兩邊先匯入 Godot 4.7.2 資源，再於 X 顯示下用 measure.py 順序產生 baseline.json 及 metrics.json，放在同一目錄。未授權公開驗收檔案。
+
+既有公開站仍為獨立的 rc21。rc17、rc18 均未上線。未移除任何線上內容，未壓縮圖鑑。第四章字幕保持原位，仍待擁有人追認。
+
 ## 2026-12-12 · 1.0.0-rc16 · [草稿 PR #67](https://github.com/QuantumPrediction/DoggyKnight/pull/67)
 
 由 PR #66 的 7346a3a 開出 int/first-minute-impact，程式及驗收工具 953a32d。開場 4 頁，控制時間 11.0 秒。1-1 擊倒 76 隻，兩張升級卡相隔至少 27.97 秒。路線移到 1-2。首訪回條僅供離線複製，公開站未發布此版。Godot 1,325 項、Web 31 項通過。[驗收紀錄](../validation/first-minute/README.md)及[真人試玩套件](../validation/first-minute/PLAYTEST_KIT_ZH.md)。章末文字與預警視線仍待修，G1 真人 0 份。

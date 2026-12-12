@@ -336,11 +336,12 @@ func _spawn(enemy_id: StringName, at: Vector2, point: bool = false) -> void:
 		var source: EnemyData = node.data if node is EnemyBase else load("res://data/enemies/%s.tres" % enemy_id)
 		var local := source.duplicate() as EnemyData
 		var rules := _formation
-		if point and enemy_id == &"scarecrow":
+		var walker := enemy_id == StringName(_formation.walker)
+		if point and walker:
 			rules = _formation.front
 		local.max_hp = maxi(1, roundi(local.max_hp * float(rules.hp)))
 		local.contact_damage = maxi(1, roundi(local.contact_damage * float(rules.damage)))
-		if enemy_id == &"scarecrow":
+		if walker:
 			local.move_speed *= float(_formation.speed)
 			if node is ScarecrowEnemy:
 				node.attack_trigger_range = float(rules.reach)

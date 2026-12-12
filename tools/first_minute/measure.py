@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure rc16 or rc17 after Godot import. Requires an X display, Pillow and numpy."""
+"""Measure rc17 or rc18 after Godot import. Requires an X display, Pillow and numpy."""
 import argparse
 import ast
 from concurrent.futures import ThreadPoolExecutor
@@ -140,12 +140,20 @@ def audit(checks):
         if (checks/"saves").is_file():
             info["saves"] = [s for s in (checks/"saves").read_text().splitlines() if s.startswith(("RESTORED", "SAVED"))]
     else:
-        tests = run(["tools/run_tests.sh"], TEST_TIMEOUT="1500")
+        with tempfile.TemporaryDirectory() as d:
+            engine = Path(d) / "verbose-godot"
+            engine.write_text('#!/bin/sh\nexec godot --verbose "$@"\n')
+            engine.chmod(0o700)
+            tests = run(["tools/run_tests.sh"], TEST_TIMEOUT="1500", GODOT=str(engine))
         info["leaks"] = leakage(tests)
         info["regression"] = list(map(int, re.search(r"(\d+) tests, (\d+) failed, (\d+) broken", tests).groups()))
         info["scripts"] = tests.count("SCRIPT ERROR")
         web = run(["node", "--test", *map(str, sorted(ROOT.glob("tests/web/*.test.cjs")))])
         info["web"] = list(map(int, re.findall(r"(?:pass|fail) (\d+)\s*$", web, re.M)))
+    info["leaked_items"] = [s for s in tests.splitlines()
+                            if s.startswith(("Leaked instance:", "Resource still in use:"))]
+    if sum(info["leaks"].values()) and not info["leaked_items"]:
+        raise ValueError("Leak attribution requires a --verbose suite log")
     return info
 
 
@@ -167,12 +175,14 @@ def extra_case(case):
                     downs=result["downs"], attempts=result["attempts"])
 
 
-def threats(pace_cases):
+def threats(pace_cases, details=None):
     cases = [("knight", seed, policy) for policy in ("still", "original") for seed in (1, 7, 19)]
     cases += [(h, s, "still") for h in ("archer", "mage") for s in (7, 19)]
     with ThreadPoolExecutor(4) as pool:
         trials = list(pool.map(extra_case, cases))
     output = []
+    if details is not None:
+        details.extend(trials)
     for case in trials + pace_cases:
         for a in case["attempts"]:
             row = {k: case[k] for k in ("hero", "policy", "seed", "downs", "outcome")}
@@ -199,7 +209,8 @@ def entrance(task):
         hud = np.abs(a-b).max(axis=2) > 8
         ink = np.abs(b-c).max(axis=2) > 8
         sample = dict(ink=int(ink.sum()), covered=int((hud & ink).sum()))
-    return dict(stage=stage, viewport=size, locale=lang, frames=len(rows), max_px=maximum,
+    visible, h1, clip = fields(log, "TACTIC")[0]
+    return dict(tactic_frames=visible, tactic_overlap=h1, tactic_clip=clip, stage=stage, viewport=size, locale=lang, frames=len(rows), max_px=maximum,
                 full_seconds=ticks/60, clipped_frames=log.count("CLIP "), warning=sample)
 
 
@@ -235,7 +246,79 @@ def layout_tests(result):
             "V6": len(normal) == 6 and all(b["share"] and not b["receipt"] for b in normal)}
 
 
-def measure(frames, checks):
+def chapter(task):
+    hero, seed = task
+    with tempfile.TemporaryDirectory() as tmp:
+        report = Path(tmp) / "chapter.json"
+        args = ["godot", "--headless", "--path", ".", "--fixed-fps", "60", "--max-fps", "0",
+                "--disable-render-loop", "res://tests/integration/playthrough_bot.tscn", "--",
+                *FIXED[:6], "--max-downs=6", "--max-sim-seconds=640", f"--class={hero}",
+                f"--seed={seed}", "--policy=cautious", f"--report={report}"]
+        p = subprocess.run(args, cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                           env=dict(os.environ, XDG_DATA_HOME=tmp), timeout=900)
+        if not report.exists() or "SCRIPT ERROR" in p.stdout:
+            raise RuntimeError((task, p.stdout[-1000:]))
+        raw = json.loads(report.read_text())
+        # Without --stop-after-chapter the stock bot goes on into chapter two.
+        if p.returncode and not (p.returncode == 1 and raw["outcome"] in ("simulation_limit", "down_limit")):
+            raise RuntimeError((task, p.returncode, raw["outcome"]))
+        rows, counts = [], {}
+        for a in raw["attempts"]:
+            stage = a["level_id"]
+            counts[stage] = counts.get(stage, 0) + 1
+            rows.append(dict(attempt=counts[stage], **{k: a[k] for k in (
+                "level_id", "victory", "damage_taken", "max_vigor", "time_sec", "kills", "hero_level")}))
+        if not counts.get("1-4"):
+            raise ValueError((task, counts))
+        print(hero, seed, raw["outcome"], counts, flush=True)
+        return dict(hero=hero, seed=seed, exit=p.returncode, outcome=raw["outcome"], attempts=rows)
+
+
+def atlas(reference, frames=None):
+    rows = fields(scene("atlas", (), frames, SIZES[0] if frames else None), "ATLAS")
+    if frames:
+        with Image.open(frames/"poses.png") as image:
+            for i, row in enumerate(rows):
+                x, y = i % 16 * 96, i // 16 * 96
+                tile = image.crop((x, y, x+96, y+96)).convert("RGBA")
+                row["rendered_pixels"] = int((np.asarray(tile)[:, :, 3] >= 128).sum())
+                if not row["rendered_pixels"]:
+                    raise ValueError(("Empty pose", row))
+    if len(rows) < 128:
+        raise ValueError("Incomplete atlas probe")
+    by_key = {(r["sheet"], r["actor"], r["pose"]): r for r in reference or rows}
+    coverage = {}
+    for sheet in sorted({r["sheet"] for r in rows}):
+        path = next(p for p in (ROOT/"assets/illustrated").glob(sheet+".*") if p.suffix in (".png", ".webp"))
+        alpha = np.array(Image.open(path).convert("RGBA"))[:, :, 3] >= 128
+        mask = np.zeros_like(alpha)
+        for r in (r for r in rows if r["sheet"] == sheet):
+            x, y, w, h = r["region"]
+            mask[int(y):int(np.ceil(y+h)), int(x):int(np.ceil(x+w))] = True
+            old = by_key[sheet, r["actor"], r["pose"]]
+            def transform(row):
+                region, draw = np.array(row["region"]), np.array(row["draw"])
+                scale = draw[2:] / region[2:]
+                return scale, draw[:2] - (region[:2] - [row["shift"], 0]) * scale
+            scale, pos = transform(r)
+            before, origin = transform(old)
+            r["scale"] = scale.tolist()
+            r["relative_scale_change"] = float(np.abs(scale / before - 1).max())
+            r["drift"] = float(np.abs(pos - origin).max())
+        coverage[sheet] = dict(total=int(alpha.sum()), covered=int((mask & alpha).sum()),
+                               fraction=float((mask & alpha).sum() / alpha.sum()))
+    return dict(poses=rows, coverage=coverage, compared=bool(reference))
+
+
+def measure_chapter_and_art(result, reference, frames):
+    ref = json.loads(reference.read_text()) if reference else None
+    result["atlas"] = atlas(ref["atlas"]["poses"] if ref else None, frames/"atlas")
+    tasks = list(itertools.product(("knight", "archer", "mage"), (1, 3, 7, 11, 19, 42)))
+    with ThreadPoolExecutor(4) as pool:
+        result["chapter"] = list(pool.map(chapter, tasks))
+
+
+def measure(frames, checks, reference):
     frames.mkdir(parents=True, exist_ok=True)
     result = {"commit": run(["git", "rev-parse", "HEAD"]), "engine": run(["godot", "--version"])}
     result["A1"] = sum((ROOT/f"data/story/{f}.tres").read_text().count("text_key =") for f in ("prologue", "l1_before"))
@@ -243,7 +326,7 @@ def measure(frames, checks):
     print("Running original 12 cases", flush=True)
     result["pace"] = pace(frames/"pace.json")
     print("Threats and first-visit run", flush=True)
-    result["threats"] = threats(result["pace"]["cases"])
+    result["threats"] = threats(result["pace"]["cases"], result.setdefault("opening_detail", []))
     result["buttons"] = buttons(frames / "buttons")
     scene("trace_still", [*FIXED, "--seed=7", "--policy=original", "--class=knight"], frames / "still", SIZES[0])
     result["knight"] = [dict(seed=seed, policy=policy, **trace(seed, policy)[0]) for seed, policy in KNIGHTS]
@@ -277,6 +360,7 @@ def measure(frames, checks):
     result["visibility"] = visibility(frames / "visibility")
     result["layout"] = layout_tests(result)
     result["checks"] = audit(checks)
+    measure_chapter_and_art(result, reference, frames)
     return result
 
 
@@ -286,6 +370,7 @@ def main():
     parser.add_argument("--test-layout", type=Path, help="Assert V1/V2/V4/V5/V6 on a completed measurement")
     parser.add_argument("--frames", type=Path, help="Keep raw OpenGL frames outside the repository")
     parser.add_argument("--checks", type=Path, help="Include independent test logs (see validation README)")
+    parser.add_argument("--reference", type=Path, help="Reference metrics for rendered pose alignment")
     args = parser.parse_args()
     if args.test_layout:
         checks = layout_tests(json.loads(args.test_layout.read_text()))
@@ -295,7 +380,9 @@ def main():
     if not args.output:
         parser.error("--output required for a measurement")
     with tempfile.TemporaryDirectory() as tmp:
-        result = measure((args.frames or Path(tmp)).resolve(), args.checks)
+        default = args.output.with_name("baseline.json")
+        ref = args.reference or (default if default != args.output and default.exists() else None)
+        result = measure((args.frames or Path(tmp)).resolve(), args.checks, ref)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     print("commit", result["commit"])
