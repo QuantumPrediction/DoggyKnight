@@ -145,7 +145,7 @@ def measure(frames, checks):
     for size, lang in itertools.product(SIZES, LANGS):
         path = frames / (lang + size)
         live, labels = trace(*KNIGHTS[0], path, size, lang)
-        assert len(labels) == 3 * len(live["cards"])
+        assert len(labels) == sum(2 if c["kind"].startswith("route_") else len(c["options"]) for c in live["cards"])
         if lang == LANGS[0]:
             result["B1"][size] = height(path)
         if size == SIZES[0]:
