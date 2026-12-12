@@ -11,10 +11,34 @@ const MOTION := {
 }
 
 var rows := []
+var drawings := []
+
+# Render at the same 64-unit scale and origin in both worktrees.
+class PosePage extends Node2D:
+	var drawings: Array
+	func _draw() -> void:
+		for i in drawings.size():
+			var rect: Rect2 = drawings[i][1]
+			rect.position += Vector2(16 + (i % 16) * 96, 16 + (i / 16) * 96)
+			draw_texture_rect(drawings[i][0], rect, false)
+
 
 func _ready() -> void:
 	for row in measure():
 		print("ATLAS ", JSON.stringify(row))
+	var out := OS.get_environment("FIRST_OUT")
+	if not out.is_empty():
+		var view := SubViewport.new()
+		view.size = Vector2i(16 * 96, ceili(drawings.size() / 16.0) * 96)
+		view.transparent_bg = true
+		view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		add_child(view)
+		var page := PosePage.new()
+		page.drawings = drawings
+		view.add_child(page)
+		await RenderingServer.frame_post_draw
+		var image := view.get_texture().get_image()
+		assert(image.save_png(out + "/poses.png") == OK)
 	get_tree().quit()
 
 func measure() -> Array:
@@ -54,6 +78,7 @@ func _check(sheets: Dictionary, skin: Node2D, code: String, pose: int, tex: Atla
 		edges[2] += int(image.get_pixel(r.position.x, y).a8 >= 128)
 		edges[3] += int(image.get_pixel(r.end.x - 1, y).a8 >= 128)
 	var rect: Rect2 = skin._paint_rect(tex, Vector2.ZERO, Vector2(64,64), -1, path.begins_with("motion/"))
+	drawings.append([tex, rect])
 	var shift: float = tex.get_meta(&"atlas_shift", 0.0)
 	rows.append({"sheet": path, "actor": code, "pose": pose, "edges": edges,
 			"overlap": overlap, "region": _box(tex.region), "draw": _box(rect), "shift": shift})

@@ -133,7 +133,7 @@ func run() -> void:
 			if not shot and active and full >= 30 and seen >= 15:
 				snap("entrance")
 				if "--poses" in OS.get_cmdline_user_args():
-					capture_poses()
+					await capture_poses()
 				shot = true
 		if not warning and seen >= 75:
 			var marks := []
@@ -163,13 +163,22 @@ func capture_poses() -> void:
 			size.y -= float(sprite.sprite_frames.get_meta(&"foot_lift", 0))
 			var texture: Texture2D = skin._tex
 			var rect: Rect2 = skin._rect
+			var running := skin.is_processing()
+			skin.set_process(false)
+			var previous := get_tree().paused
+			get_tree().paused = true
 			for pose in 4:
 				skin._tex = StoryArt.actor(skin.actor_code, pose)
 				skin._rect = skin._paint_rect(skin._tex, at, size, -1, false)
 				skin.queue_redraw()
+				# CanvasItem flushes queued drawing commands at the end of the idle frame.
+				await get_tree().process_frame
 				snap("pose-%d" % pose)
 			skin._tex = texture
 			skin._rect = rect
 			skin.queue_redraw()
+			await get_tree().process_frame
+			get_tree().paused = previous
+			skin.set_process(running)
 			return
 	push_error("No illustrated boss ready for pose capture")

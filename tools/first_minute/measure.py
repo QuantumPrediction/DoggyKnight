@@ -274,8 +274,16 @@ def chapter(task):
         return dict(hero=hero, seed=seed, exit=p.returncode, outcome=raw["outcome"], attempts=rows)
 
 
-def atlas(reference):
-    rows = fields(scene("atlas"), "ATLAS")
+def atlas(reference, frames=None):
+    rows = fields(scene("atlas", (), frames, SIZES[0] if frames else None), "ATLAS")
+    if frames:
+        with Image.open(frames/"poses.png") as image:
+            for i, row in enumerate(rows):
+                x, y = i % 16 * 96, i // 16 * 96
+                tile = image.crop((x, y, x+96, y+96)).convert("RGBA")
+                row["rendered_pixels"] = int((np.asarray(tile)[:, :, 3] >= 128).sum())
+                if not row["rendered_pixels"]:
+                    raise ValueError(("Empty pose", row))
     if len(rows) < 128:
         raise ValueError("Incomplete atlas probe")
     by_key = {(r["sheet"], r["actor"], r["pose"]): r for r in reference or rows}
@@ -302,9 +310,9 @@ def atlas(reference):
     return dict(poses=rows, coverage=coverage, compared=bool(reference))
 
 
-def measure_chapter_and_art(result, reference):
+def measure_chapter_and_art(result, reference, frames):
     ref = json.loads(reference.read_text()) if reference else None
-    result["atlas"] = atlas(ref["atlas"]["poses"] if ref else None)
+    result["atlas"] = atlas(ref["atlas"]["poses"] if ref else None, frames/"atlas")
     tasks = list(itertools.product(("knight", "archer", "mage"), (1, 3, 7, 11, 19, 42)))
     with ThreadPoolExecutor(4) as pool:
         result["chapter"] = list(pool.map(chapter, tasks))
@@ -352,7 +360,7 @@ def measure(frames, checks, reference):
     result["visibility"] = visibility(frames / "visibility")
     result["layout"] = layout_tests(result)
     result["checks"] = audit(checks)
-    measure_chapter_and_art(result, reference)
+    measure_chapter_and_art(result, reference, frames)
     return result
 
 
