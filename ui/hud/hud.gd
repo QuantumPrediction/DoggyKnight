@@ -26,7 +26,8 @@ const BOSS_BANNER_HOLD: float = 2.2
 ## 必殺技按鈕與戰鬥區右下角、安全區底邊的距離(避開系統手勢區)。
 const ULTIMATE_INSET: Vector2 = Vector2(6, 6)
 const ULTIMATE_BOTTOM_CLEARANCE: float = 14.0
-const BOSS_LEVEL_SUFFIX: String = "1-6"
+# The knight walks down through the upper band during the first second.
+const BOSS_WALK_IN := 1.0
 const INFO_INSET := 3.0
 
 var level_badge: TextureRect
@@ -70,6 +71,7 @@ var _banner_queue: Array[Dictionary] = []
 var _banner_tween: Tween
 var _ultimate_ready: bool = false
 var _boss_level: bool = false
+var _header_banner := false
 var _boss_banner_shown: bool = false
 var _last_safe_rect: Rect2
 var _last_screen_size: Vector2
@@ -276,6 +278,10 @@ func _build() -> void:
 	boss_tactic.add_theme_color_override("font_outline_color", Color("102923"))
 	boss_tactic.add_theme_constant_override("outline_size", 2)
 	boss_tactic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	boss_tactic.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var backing := StyleBoxFlat.new()
+	backing.bg_color = Color("142c2c")
+	boss_tactic.add_theme_stylebox_override("normal", backing)
 	boss_tactic.visible = false
 	add_child(boss_tactic)
 
@@ -415,7 +421,7 @@ func apply_layout(safe: Rect2, game: Rect2) -> void:
 	var boss_w := floorf(minf(160.0, safe.size.x - MARGIN * 2 - 8))
 	boss_bar.layout(boss_w)
 	boss_bar.position = Vector2(floorf(safe.get_center().x - boss_w * 0.5), _plate.get_rect().end.y + 5.0)
-	boss_tactic.position = Vector2(boss_bar.position.x, boss_bar.position.y + boss_bar.size.y + 1)
+	boss_tactic.position = Vector2(boss_bar.position.x, _plate.get_rect().end.y - 14)
 	boss_tactic.size = Vector2(boss_w, 11)
 
 	combo.position = Vector2(floorf(safe.end.x - MARGIN - combo.size.x),
@@ -454,6 +460,12 @@ func apply_layout(safe: Rect2, game: Rect2) -> void:
 
 
 func _layout_banner(safe: Rect2) -> void:
+	if _header_banner:
+		# Use the two meter rows inside the plate. Vigor and pause remain exposed.
+		var plate := _plate.get_rect()
+		banner.size = Vector2(plate.size.x, maxf(16, banner.get_minimum_size().y))
+		banner.position = Vector2(plate.position.x, plate.position.y + 11)
+		return
 	banner.size = banner.get_minimum_size()
 	var cx := safe.position.x + safe.size.x * 0.5
 	var y := _plate.get_rect().end.y + (31.0 if boss_bar.visible or _boss_level else 9.0)
@@ -634,7 +646,7 @@ func _on_boss_appeared(enemy_id: StringName) -> void:
 	boss_bar.set_boss(enemy_id)
 	if not _boss_banner_shown:
 		_boss_banner_shown = true
-		# 稍等一下:A 線緊接著發 boss_hp_changed,血條出現後橫幅才排在它下面
+		# Pair the entrance with the incoming health bar.
 		queue_banner(tr("UI_BOSS") if _boss_level else tr("UI_MIDBOSS"), BOSS_BANNER_HOLD, true, 0.05)
 	relayout()
 
@@ -673,7 +685,7 @@ func _on_level_started(level_id: StringName) -> void:
 		delay = CONFIG.title_card_time
 	if _boss_level:
 		_boss_banner_shown = true
-		queue_banner(tr("UI_BOSS"), BOSS_BANNER_HOLD, true, delay)
+		queue_banner(tr("UI_BOSS"), BOSS_BANNER_HOLD, true, delay + BOSS_WALK_IN)
 	relayout()
 
 
@@ -830,7 +842,7 @@ func _spawn_fx(scene: PackedScene, at: Vector2) -> CPUParticles2D:
 
 static func is_boss_level(level_id: StringName) -> bool:
 	var id := String(level_id)
-	return id.ends_with(BOSS_LEVEL_SUFFIX) or id.ends_with(BOSS_LEVEL_SUFFIX.replace("-", "_")) or id.contains("boss")
+	return id.ends_with("-6") or id.ends_with("_6") or id.contains("boss")
 
 
 # --------------------------------------------------------------------------
@@ -869,12 +881,26 @@ func _next_banner() -> void:
 		_banner_tween.tween_callback(_next_banner)
 		return
 	_banner_queue.pop_front()
+	_header_banner = item["text"] in [tr("UI_BOSS"), tr("UI_MIDBOSS"), tr("UI_WAVE_FINAL")]
+	if _header_banner:
+		var ribbon := StyleBoxFlat.new()
+		ribbon.bg_color = Color("182838")
+		ribbon.border_color = Color("d8ae63")
+		ribbon.set_border_width_all(1)
+		ribbon.set_corner_radius_all(3)
+		banner.add_theme_stylebox_override("panel", ribbon)
+		banner_label.add_theme_font_size_override("font_size", 9)
+		banner_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		banner_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	else:
+		banner.remove_theme_stylebox_override("panel")
+		banner_label.remove_theme_font_size_override("font_size")
 	banner_label.text = item["text"]
-	banner.self_modulate = Color(PaletteColors.VIOLET) if item["boss"] else Color.WHITE
+	banner.self_modulate = Color(PaletteColors.VIOLET) if item["boss"] and not _header_banner else Color.WHITE
 	banner.visible = true
 	_layout_banner(SafeArea.get_safe_rect())
 	var rest := banner.position
-	banner.position = rest - Vector2(0, 6)
+	banner.position = rest if _header_banner else rest - Vector2(0, 6)
 	banner.modulate.a = 0.0
 	_banner_tween = create_tween()
 	_banner_tween.tween_property(banner, "position", rest, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
