@@ -132,6 +132,8 @@ func run() -> void:
 			print("FRAME ", JSON.stringify([i, box(banner), box(tactic), bosses.map(box), box(hero), overlap]))
 			if not shot and active and full >= 30 and seen >= 15:
 				snap("entrance")
+				if "--poses" in OS.get_cmdline_user_args():
+					capture_poses()
 				shot = true
 		if not warning and seen >= 75:
 			var marks := []
@@ -146,3 +148,28 @@ func run() -> void:
 	print("TACTIC ", JSON.stringify([tactic_frames, tactic_max, tactic_clip]))
 	print("VIS ", JSON.stringify([full, seen, shot, done, warning]))
 	get_tree().quit()
+
+# Freeze the real entrance and draw the four production poses without advancing
+# the fight. Restore the live registration before the next frame.
+func capture_poses() -> void:
+	for enemy in get_tree().get_nodes_in_group("enemy"):
+		for skin in enemy.find_children("*", "Node2D", true, false):
+			if not ("actor_code" in skin and skin.actor_code in ["scarecrow_captain", "black_knight", "kraken"]):
+				continue
+			var sprite: AnimatedSprite2D = skin.sprite
+			var original := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+			var size := original.get_size()
+			var at := sprite.offset - (size * 0.5 if sprite.centered else Vector2.ZERO)
+			size.y -= float(sprite.sprite_frames.get_meta(&"foot_lift", 0))
+			var texture: Texture2D = skin._tex
+			var rect: Rect2 = skin._rect
+			for pose in 4:
+				skin._tex = StoryArt.actor(skin.actor_code, pose)
+				skin._rect = skin._paint_rect(skin._tex, at, size, -1, false)
+				skin.queue_redraw()
+				snap("pose-%d" % pose)
+			skin._tex = texture
+			skin._rect = rect
+			skin.queue_redraw()
+			return
+	push_error("No illustrated boss ready for pose capture")

@@ -38,7 +38,9 @@ func _check(sheets: Dictionary, skin: Node2D, code: String, pose: int, tex: Atla
 		sheets[path] = {"image": tex.atlas.get_image(), "regions": []}
 	var sheet: Dictionary = sheets[path]
 	var image: Image = sheet.image
-	var r := Rect2i(tex.region)
+	# Include every sampled pixel of a fractional source rectangle.
+	var start := tex.region.position.floor()
+	var r := Rect2i(start, tex.region.end.ceil() - start)
 	assert(Rect2i(Vector2i.ZERO, image.get_size()).encloses(r))
 	var overlap := 0.0
 	for other: Rect2 in sheet.regions:
