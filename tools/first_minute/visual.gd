@@ -47,7 +47,10 @@ func run() -> void:
 		get_tree().quit(2)
 		return
 
-	flow._start_level(0, false)
+	var stage := int(OS.get_cmdline_user_args()[1]) if OS.get_cmdline_user_args().size() > 1 else 1
+	if stage > 1:
+		GameState.run_route = &"bulwark"
+	flow._start_level(stage - 1, false)
 	var arena := flow.get_arena() as CombatArena
 	flow.get_session().spawner.stop()
 	arena.spawn_telegraph_time = 0.0
