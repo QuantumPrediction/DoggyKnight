@@ -184,6 +184,7 @@ var _run_chapter: int = 1
 var _run_hero_class: StringName = &"knight"
 var _run_character_id: StringName = &"golden_knight"
 ## 這一關開打前要先播 story_before(新的一關、繼續冒險;重試時為 false)。
+var _knows_legend := false
 var _story_before_pending: bool = false
 ## 轉場露出後要播的整頁故事(開場繪本、預告),與播完之後要做的事。
 var _page_story: DialogueScript
@@ -743,6 +744,7 @@ func _load_save() -> void:
 	for id: String in (data["story_seen"] as Dictionary):
 		seen[StringName(id)] = true
 	GameState.story_seen = seen
+	_knows_legend = seen.get(&"prologue", false)
 	var meta := {}
 	var stored := data["meta_upgrades"] as Dictionary
 	for id: String in stored:
@@ -816,7 +818,8 @@ func _start_chapter_run(number: int) -> void:
 		GameState.difficulty = NORMAL
 	_run_difficulty = GameState.difficulty
 	_camp_pending = false
-	if can_play_story(chapter.prologue):
+	_knows_legend = GameState.story_seen.get(&"prologue", false)
+	if can_play_story(chapter.prologue) and not (_knows_legend and chapter.prologue.id == &"prologue"):
 		_reached_level = 0
 		save_now()
 		_show_page_story(chapter.prologue, _go.bind(_start_level.bind(0, true)))
@@ -1457,6 +1460,12 @@ func _play_story(script: DialogueScript) -> bool:
 	var serial := _story_serial
 	_story_playing = true
 	_story_id = script.id
+	# Already-read pages of the old prologue now sit inside the debrief.
+	# Filter a private copy so the shared story resource stays complete.
+	if _knows_legend and script.id == &"l1_after":
+		script = script.duplicate() as DialogueScript
+		script.lines = script.lines.filter(func(line: DialogueLine) -> bool:
+			return not line.text_key.begins_with("STORY_PROLOGUE_"))
 	await _dialogue_box.play(script)
 	if serial != _story_serial or not is_inside_tree():
 		return false
