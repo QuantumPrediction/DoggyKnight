@@ -226,7 +226,7 @@ func _update() -> void:
 	var rect := _paint_rect(texture, at, size, premium_pose, (actor_code == "goldie" and active_rt == &"") or walker_stride)
 	if active_rt != &"":
 		var rt_span := size.y * (1.36 if painted_rt_attack else 1.18)
-		rect = Rect2(at.x + size.x * 0.5 - rt_span * 0.5, at.y + size.y - rt_span, rt_span, rt_span)
+		rect = _register(texture, Rect2(at.x + size.x * 0.5 - rt_span * 0.5, at.y + size.y - rt_span, rt_span, rt_span))
 	if revive_phase >= 0.0 and active_rt == &"":
 		# Keep both production endpoints, including premium registration and equipment sockets.
 		var standing := {"texture": texture, "rect": rect, "flip": flip}
@@ -278,7 +278,14 @@ func _paint_rect(texture: Texture2D, at: Vector2, size: Vector2, premium_pose: i
 		var units_per_pixel := size.y / StoryArt.HERO_TILE.y
 		rect.position.x += size.x * 0.5 - StoryArt.HERO_HIP_X * units_per_pixel
 		rect.size.x = StoryArt.HERO_TILE.x * units_per_pixel
-	return rect
+	return _register(texture, rect)
+
+
+func _register(texture: Texture2D, rect: Rect2) -> Rect2:
+	if texture == null or not texture.has_meta(&"registration"):
+		return rect
+	var mapping: Rect2 = texture.get_meta(&"registration")
+	return Rect2(rect.position + mapping.position * rect.size, rect.size * mapping.size)
 
 
 func _revive_pose(index: int, at: Vector2, size: Vector2, standing: Dictionary) -> Dictionary:
