@@ -94,8 +94,7 @@ func _accent_volley(node: Node) -> void:
 
 
 func _ready() -> void:
-	if GameState.mode == &"story" and GameState.chapter == 1 and GameState.level_index == 0:
-		get_tree().node_added.connect(_accent_volley)
+	get_tree().node_added.connect(_accent_volley)
 	UiKit.setup_root(self)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build()
