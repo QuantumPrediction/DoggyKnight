@@ -415,7 +415,13 @@ func apply_layout(safe: Rect2, game: Rect2) -> void:
 	var bottom := _layout_info_row(bar_x, y, _plate.position.x + plate_width - INFO_INSET)
 	_plate.size = Vector2(plate_width, ceilf(bottom + INFO_INSET - _plate.position.y))
 	character_label.size = character_label.get_minimum_size()
-	character_label.position = Vector2(top_left.x, _plate.position.y + _plate.size.y + 1.0).floor()
+	if boss_bar.visible and not is_endless():
+		# Reserve the heading below the plate for the boss name. A tactic takes
+		# precedence over the secondary counters while the intent is visible.
+		character_label.position = Vector2(_plate.get_rect().end.x - character_label.size.x - INFO_INSET,
+				snack_label.get_rect().get_center().y - character_label.size.y * 0.5).floor()
+	else:
+		character_label.position = Vector2(top_left.x, _plate.get_rect().end.y + 1.0).floor()
 
 	var boss_w := floorf(minf(160.0, safe.size.x - MARGIN * 2 - 8))
 	boss_bar.layout(boss_w)
