@@ -1,3 +1,5 @@
+2026-12-12 · 1.0.0-rc17（2cbdbe1）未發布。保留主線 rc21 時，加入獨立試玩包超出當時記錄的容量，沒有變更公開入口。
+
 > **1.0.0-rc10**　閃過迎面的一擊，停步讓下一招反擊。麥田短訪可直接選[金毛騎士](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=field&role=knight)、[月賢者](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=field&role=mage)或[森林遊俠](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=field&role=archer)，使用獨立進度。
 
 2026-12-12 · R16 未發布。首次入口沿用 ?visit=first 與空的 persistentPaths。PlayLog 只在此入口開啟本次試玩回條，關閉分頁即失效。普通入口不變。
