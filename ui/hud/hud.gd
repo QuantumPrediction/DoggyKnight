@@ -86,7 +86,14 @@ var _trial_previous_best: int = 0
 var _trial_cleared: int = 0
 
 
+func _accent_volley(node: Node) -> void:
+	if node is TechniqueVolley and not ControlsConfig.reduce_flashes():
+		node.add_child.call_deferred(preload("res://ui/hud/technique_brush.gd").new())
+
+
 func _ready() -> void:
+	if GameState.mode == &"story" and GameState.chapter == 1 and GameState.level_index == 0:
+		get_tree().node_added.connect(_accent_volley)
 	UiKit.setup_root(self)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build()

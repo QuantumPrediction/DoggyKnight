@@ -184,6 +184,7 @@ var _run_chapter: int = 1
 var _run_hero_class: StringName = &"knight"
 var _run_character_id: StringName = &"golden_knight"
 ## 這一關開打前要先播 story_before(新的一關、繼續冒險;重試時為 false)。
+var _knows_legend := false
 var _story_before_pending: bool = false
 ## 轉場露出後要播的整頁故事(開場繪本、預告),與播完之後要做的事。
 var _page_story: DialogueScript
@@ -743,6 +744,7 @@ func _load_save() -> void:
 	for id: String in (data["story_seen"] as Dictionary):
 		seen[StringName(id)] = true
 	GameState.story_seen = seen
+	_knows_legend = seen.get(&"prologue", false)
 	var meta := {}
 	var stored := data["meta_upgrades"] as Dictionary
 	for id: String in stored:
@@ -773,6 +775,8 @@ func show_title() -> void:
 	_leave_current()
 	_set_state(State.TITLE)
 	_screen = _add_ui(FlowParts.TITLE, _screen_layer)
+	if PlayLog.first_visit and "new_game_button" in _screen:
+		_screen.new_game_button.pressed.connect(PlayLog.begin_visit)
 	FlowParts.call_if_present(_screen, &"setup", [has_save()])
 	FlowParts.call_if_present(_screen, &"set_character_action", [_character_transaction])
 	FlowParts.call_if_present(_screen, &"set_retention_action", [_retention_transaction])
@@ -816,7 +820,8 @@ func _start_chapter_run(number: int) -> void:
 		GameState.difficulty = NORMAL
 	_run_difficulty = GameState.difficulty
 	_camp_pending = false
-	if can_play_story(chapter.prologue):
+	_knows_legend = GameState.story_seen.get(&"prologue", false)
+	if can_play_story(chapter.prologue) and not (_knows_legend and chapter.prologue.id == &"prologue"):
 		_reached_level = 0
 		save_now()
 		_show_page_story(chapter.prologue, _go.bind(_start_level.bind(0, true)))
@@ -968,6 +973,20 @@ func _arriving_companions(index: int) -> Array[StringName]:
 
 
 ## (先播開打前的對白)發 level_started、開始開場倒數。
+var _attempts_by_room := {}
+
+func _stage_fields() -> Dictionary:
+	return {"chapter": _run_chapter, "level": _level_index + 1, "hero": String(GameState.current_character()),
+			"attempt": int(_attempts_by_room.get(_session.level.id, 0))}
+
+func _start_attempt() -> void:
+	if is_endless():
+		return
+	var id := _session.level.id
+	_attempts_by_room[id] = int(_attempts_by_room.get(id, 0)) + 1
+	analytics.log_event(&"stage_start", _stage_fields())
+
+
 func _begin_level() -> void:
 	_session_waiting = false
 	if state != State.LEVEL or _session == null or not is_instance_valid(_session):
@@ -986,8 +1005,17 @@ func _begin_level() -> void:
 		_freeze_world(false)
 		_set_state(State.LEVEL)
 	level_events.reset_level()
-	rewards.begin_level()
+	rewards.begin_level(not is_endless() and difficulty.formation_rules.has(String(session.level.id)))
+	var production := not session.endless and events != null and events.resource_path == LevelEventTable.DEFAULT_PATH
+	progression.opening_lesson = production and session.level.id == &"1-1"
 	session.begin(progression)
+	_start_attempt()
+	if PlayLog.first_visit:
+		PlayLog.visit_control(session.get_player())
+	# The first room has already banked its rewards. Pause before 1-2's first
+	# formation so that the normal mid-room supply encounter still happens.
+	if production and session.level.id == &"1-2" and GameState.run_route == &"":
+		level_events.offer(BuildRoutes.event_for(GameState.hero_class))
 
 
 func _on_boss_wave_started(_index: int) -> void:
@@ -1014,7 +1042,7 @@ func _on_level_cleared() -> void:
 	_flush_quest_kills()
 	KnightPass.record_event(&"stage_clear", 1)
 	if analytics != null:
-		analytics.log_event(&"stage_complete", {"chapter": _run_chapter, "level": _level_index + 1, "hero": String(GameState.current_character())})
+		analytics.log_event(&"stage_complete", _stage_fields())
 	_clear_record = _record_stars(level)
 	GameState.profile.commerce.completed_play_seconds = mini(CommerceCatalog.RULES.starter_offer_min_seconds, GameState.profile.commerce.completed_play_seconds + int(_session.time_sec if _session != null else 0))
 	var bonus := economy.clear_reward(_clear_record["stars"], _run_difficulty == HARD)
@@ -1100,6 +1128,10 @@ func _on_level_finished(victory: bool) -> void:
 		var recovery := _last_result.duplicate(true)
 		recovery["revive_used"] = _revive_used
 		recovery["can_free_revive"] = _can_free_revive()
+		if not is_endless():
+			analytics.log_event(&"stage_fail", _stage_fields())
+			if recovery.get("can_revive", false) or recovery.can_free_revive:
+				analytics.log_event(&"revive_offer", _stage_fields())
 		if not is_endless() and not _checkpoint.is_empty():
 			recovery["retry_snacks"] = int(_checkpoint.snacks)
 		if _session != null and _session.spawner != null and not is_endless():
@@ -1457,6 +1489,12 @@ func _play_story(script: DialogueScript) -> bool:
 	var serial := _story_serial
 	_story_playing = true
 	_story_id = script.id
+	# Already-read pages of the old prologue now sit inside the debrief.
+	# Filter a private copy so the shared story resource stays complete.
+	if _knows_legend and script.id == &"l1_after":
+		script = script.duplicate() as DialogueScript
+		script.lines = script.lines.filter(func(line: DialogueLine) -> bool:
+			return not line.text_key.begins_with("STORY_PROLOGUE_"))
 	await _dialogue_box.play(script)
 	if serial != _story_serial or not is_inside_tree():
 		return false
@@ -1641,18 +1679,28 @@ func _close_pause() -> void:
 
 
 func _on_choice_opened() -> void:
+	PlayLog.visit_choice(true)
 	_choice_open = true
 	_apply_pause()
 
 
 func _on_choice_closed() -> void:
+	PlayLog.visit_choice(false)
 	_choice_open = false
 	_apply_pause()
 
 
+func _can_offer_echo() -> bool:
+	if _session == null or _session.endless or _session.difficulty_mode == HARD:
+		return false
+	return _session.level.id == &"1-2" and _session.spawner.is_before_first_wave() \
+			and _session.level.waves.size() > 1 and not _session.level.waves[1].shield_echo_spawns.is_empty()
+
+
 func _on_event_opened() -> void:
+	PlayLog.visit_choice(true)
 	var offer_shield := events != null and events.resource_path == LevelEventTable.DEFAULT_PATH \
-			and BuildRoutes.is_route_event(level_events.get_open_id()) and _session != null and _session.can_borrow_shield()
+			and BuildRoutes.is_route_event(level_events.get_open_id()) and _can_offer_echo()
 	if _event_ui != null and _event_ui.has_method(&"set_shield_echo_available"):
 		_event_ui.call(&"set_shield_echo_available", offer_shield)
 	if _event_ui != null and _event_ui.has_method(&"set_event_source"):
@@ -1662,12 +1710,13 @@ func _on_event_opened() -> void:
 
 
 func _on_event_choice_applied(id: StringName) -> void:
-	if BuildRoutes.is_route_event(id) and _session != null and _session.can_borrow_shield() \
+	if BuildRoutes.is_route_event(id) and _can_offer_echo() \
 			and _event_ui != null and _event_ui.has_method(&"wants_shield_echo"):
 		_session.spawner.borrow_shield = _event_ui.call(&"wants_shield_echo")
 
 
 func _on_event_closed() -> void:
+	PlayLog.visit_choice(false)
 	_event_open = false
 	_apply_pause()
 
@@ -1685,9 +1734,9 @@ func _on_event_due(_index: int) -> void:
 		event = events.event_for_level(_session.level.id)
 		# Override only the production first-chapter table. Custom test/lab tables
 		# and later chapters/endless keep their existing event contract.
-		if events.resource_path == LevelEventTable.DEFAULT_PATH and _session.level.id == &"1-1" and GameState.run_route == &"":
-			event = BuildRoutes.event_for(GameState.hero_class)
-		elif events.resource_path == LevelEventTable.DEFAULT_PATH:
+		if events.resource_path == LevelEventTable.DEFAULT_PATH:
+			if _session.level.id == &"1-1":
+				return
 			var encounter := BuildRoutes.encounter_for(_session.level.id)
 			if encounter != null:
 				event = encounter
@@ -1723,6 +1772,10 @@ func _perform_revive() -> void:
 	_screen = null
 	_freeze_world(false)
 	_session.revive()
+	if not is_endless():
+		analytics.log_event(&"revive_accept", _stage_fields())
+		_start_attempt()
+		PlayLog.visit_revive(_session.get_player())
 	FlowParts.call_if_present(_session.get_player(), &"revive")
 	progression.resume_level()
 	rewards.resume_level()
@@ -2288,6 +2341,7 @@ func _open_shop() -> void:
 	if _camp is Camp and _equipment_screen == null and not _camp.is_menu_visible():
 		return
 	_close_equipment()
+	analytics.log_event(&"shop_view", {"screen": int(state)})
 	var panel := ShopPanel.new()
 	panel.service = purchases
 	panel.closed.connect(_close_commerce)

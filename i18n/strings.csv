@@ -483,17 +483,17 @@ UI_ENCOUNTER_SUPPLY,磨坊的補給車,Mill Supply Cart,風車小屋の補給車
 UI_ENCOUNTER_LESSON,風車下的練習,Windmill Drill,風車下のけいこ
 UI_ENCOUNTER_WATCH,守望岔路,Watchtower Fork,見張りの分かれ道
 ROUTE_BULWARK_NAME,守陣,Bulwark,堅守
-ROUTE_BULWARK_DESC,吠叫暈眩近敵。受擊 −10%，移速 −8%。守住護陣，再找空檔反擊。,"Bark stuns foes. Dmg −10%, Spd −8%. Hold guard and counter.",ワン吠えで敵を怯ませる。被弾−10%、速度−8%。
+ROUTE_BULWARK_DESC,吠叫震暈近敵。更耐打，走得較慢。,Bark to stun. Take less damage but walk slower.,吠えて敵をひるませる。打たれ強いが歩みはゆっくり。
 ROUTE_VANGUARD_NAME,追擊,Vanguard,突撃
-ROUTE_VANGUARD_DESC,停步向近敵撲擊。移速 +10%，受擊 +10%。找空檔突進，切忌久站。,"Pounce on stop. Spd +10%, Dmg +10%. Strike openings, stay agile.",止まって飛びかかる。速度+10%、被弾+10%。
+ROUTE_VANGUARD_DESC,停步飛撲。跑得更快，也較怕挨打。,Pounce when you stop. Run faster but take harder hits.,止まると飛びかかる。足は速いが打たれ弱い。
 ROUTE_SPELLWEAVER_NAME,連咒,Spellweaver,連呪
-ROUTE_SPELLWEAVER_DESC,握手增加連擊。攻擊間隔 −10%，移速 −8%。停步施法，連續壓制。,"Paw Shake combos. Attack cd −10%, Spd −8%. Cast relentlessly.",おてで連撃強化。攻撃間隔−10%、速度−8%。
+ROUTE_SPELLWEAVER_DESC,握手追加連擊。出招更快，走得較慢。,Paw Shake adds hits. Cast faster but walk slower.,おてで追撃。手数が増えるが歩みはゆっくり。
 ROUTE_MISTWALKER_NAME,踏霧,Mistwalker,霧歩み
-ROUTE_MISTWALKER_DESC,起步打滾短暫無敵。射程 +12%，攻擊 −10%。閃避後再施法。,"Roll invulnerability. Range +12%, ATK −10%. Dodge then cast.",回避ロール付与。射程+12%、攻撃−10%。
+ROUTE_MISTWALKER_DESC,翻滾避險。打得更遠，威力較小。,Roll to dodge. Reach farther but hit less hard.,転がって回避。遠くまで届くが威力は低い。
 ROUTE_MARKSMAN_NAME,狙擊,Marksman,狙撃
-ROUTE_MARKSMAN_DESC,嗅嗅增加暴擊。射程 +15%，攻擊間隔 +10%。拉遠距離，瞄準出手。,"Keen Sniff crits. Range +15%, Attack cd +10%. Snipe from afar.",くんくんで会心強化。射程+15%、間隔+10%。
+ROUTE_MARKSMAN_DESC,嗅出弱點。射得更遠，出手較慢。,Sniff out weak spots. Shoot farther but less often.,弱点を嗅ぎ分ける。遠くを狙えるが連射はゆっくり。
 ROUTE_OUTRIDER_NAME,游擊,Outrider,遊撃
-ROUTE_OUTRIDER_DESC,起步打滾短暫無敵。移速 +10%，射程 −10%。穿梭後停步射擊。,"Roll invulnerability. Spd +10%, Range −10%. Weave and shoot.",回避ロール付与。速度+10%、射程−10%。
+ROUTE_OUTRIDER_DESC,翻滾避險。跑得更快，射程較短。,Roll to dodge. Run faster but shoot a shorter distance.,転がって回避。足は速いが射程は短い。
 EVENT_SUPPLY_REST,圍坐分享,Share Around Fire,みんなで休憩
 EVENT_SUPPLY_REST_DESC,回復活力上限的45%。現在補給，不取零食。,Restore 45% Max Vigor now; take no snacks.,最大元気の45%を回復。おやつは取らない。
 EVENT_SUPPLY_CACHE,搬走補給,Take Supply Cache,補給箱を運ぶ
@@ -1279,3 +1279,29 @@ UI_GUARD_RECAP_USED,貝德維爾護陣 %d 次，你接上了 %d 次反擊。,Bed
 UI_GUARD_RECAP_GIVEN,貝德維爾護陣 %d 次。下次靠近對手停步反擊。,Bedivere’s guard ×%d. Stop near a foe to counter.,ベディヴィアの守り %d 回。次は相手に近づき立ち止まって反撃。
 UI_CTRL_FLASH_LOW,畫面閃光：減弱,Screen flashes: reduced,画面のフラッシュ：弱
 UI_CTRL_FLASH_FULL,畫面閃光：標準,Screen flashes: standard,画面のフラッシュ：標準
+OPENING_ARC_RUNE,每三擊，閃電跳向旁邊的敵人,Every third hit chains lightning to a nearby foe.,三撃ごとに隣の敵へ雷が走る
+OPENING_STARFALL,每三擊，落星砸向敵群,Every third hit drops a star on the group.,三撃ごとに敵の群れへ星が落ちる
+OPENING_GALE_DISC,每三擊，風刃穿過後排,Every third hit sends a blade through the back row.,三撃ごとに風の刃が後列を貫く
+OPENING_BARK,吠一聲，震暈身邊的敵人,Bark to stun nearby foes.,吠えて周りの敵をひるませる
+OPENING_ROLL,起步翻滾，閃過攻擊,Roll as you start moving to dodge a hit.,動き始めに転がって攻撃をかわす
+OPENING_POUNCE,停下來，撲向最近的敵人,Stop moving to pounce on the nearest foe.,立ち止まると近くの敵に飛びかかる
+UI_FIRST_RECEIPT,試玩回條,Playtest slip,試遊メモ
+UI_FIRST_QUESTION,明天還想再玩嗎？,Play again tomorrow?,明日も遊びたい？
+UI_FIRST_YES,會,Yes,はい
+UI_FIRST_MAYBE,可能,Maybe,たぶん
+UI_FIRST_NO,不會,No,いいえ
+UI_FIRST_COPY,複製回條,Copy slip,メモをコピー
+UI_FIRST_CLOSE,返回,Back,戻る
+UI_FIRST_MANUAL,長按文字複製,Hold text to copy,長押しでコピー
+UI_FIRST_COPIED,已複製,Copied,コピー済み
+UI_FIRST_CONTROL,開始走動  %.1f 秒,Control in %.1f s,操作まで %.1f 秒
+UI_FIRST_COUNTS,倒地 %d　選擇 %d 次 %.1f 秒,Down %d · Cards %d · %.1fs,ダウン %d　選択 %d 回 %.1f 秒
+UI_FIRST_GUARD,盾,Guard,盾
+UI_FIRST_DASH,閃,Dash,回避
+UI_FIRST_ULTIMATE,必殺,Ult,必殺
+UI_FIRST_RESULTS,戰報,Results,戦果
+UI_FIRST_FAILURE,休息,Defeat,休憩
+UI_FIRST_PAUSE,暫停,Paused,一時停止
+UI_FIRST_COMPLETED,通關,Clear,突破
+UI_FIRST_FAILED,倒下,Down,ダウン
+UI_FIRST_PLAYING,進行中,In play,挑戦中

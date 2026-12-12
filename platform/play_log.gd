@@ -37,6 +37,7 @@ var _tricks: Array[String] = []
 
 
 func _ready() -> void:
+	_setup_first_visit()
 	EventBus.level_started.connect(_on_level_started)
 	EventBus.trick_chosen.connect(_on_trick_chosen)
 	EventBus.level_completed.connect(_on_level_finished.bind("completed"))
@@ -74,6 +75,7 @@ func clear() -> void:
 
 
 func _on_level_started(level_id: StringName) -> void:
+	_visit_room(level_id)
 	_level_id = level_id
 	_in_level = true
 	_active_sec = 0.0
@@ -88,6 +90,9 @@ func _on_trick_chosen(trick_id: StringName) -> void:
 func _on_level_finished(level_id: StringName, result: String) -> void:
 	# 沒收到 level_started(例如讀檔後直接結束)時,時間記為 -1。
 	var known := _in_level and level_id == _level_id
+	if known and first_visit:
+		visit_choice(false)
+		_snapshot_room(result)
 	var tricks: Array = []
 	var duration := -1.0
 	var wall := -1.0
@@ -154,3 +159,117 @@ func _rotate_if_needed() -> void:
 	if FileAccess.file_exists(old):
 		DirAccess.remove_absolute(old)
 	DirAccess.rename_absolute(absolute, old)
+
+# Optional, memory-only portion of the current PlayLog. No account, clock time,
+# persistent token, device model or arbitrary user input goes into an export.
+var first_visit := false
+var return_vote := ""
+var _visit_start := -1
+var _control_ms := -1
+var _visit_rooms: Array[Dictionary] = []
+var _visit_card := -1
+var _hero: WeakRef
+var _dash_base := 0
+var _shield_up := false
+
+func _setup_first_visit() -> void:
+	if OS.has_feature("web"):
+		first_visit = JavaScriptBridge.eval("new URLSearchParams(location.search).get('visit') === 'first'") == true
+	else:
+		first_visit = OS.get_cmdline_user_args().has("--visit=first")
+	if not first_visit:
+		return
+	EventBus.player_downed.connect(_visit_down)
+	EventBus.ultimate_requested.connect(_visit_action.bind("ultimate", 0))
+	EventBus.ultimate_used.connect(_visit_action.bind("ultimate", 1))
+	EventBus.companion_guard_requested.connect(_visit_action.bind("guard", 0))
+	EventBus.companion_guard_state.connect(_visit_guard)
+	ControlsConfig.connect_dash(_visit_action.bind("dash", 0))
+
+func _exit_tree() -> void:
+	if first_visit:
+		ControlsConfig.disconnect_dash(_visit_action.bind("dash", 0))
+
+func begin_visit() -> void:
+	if first_visit and _visit_start < 0:
+		_visit_start = Time.get_ticks_msec()
+
+func visit_control(player: Node2D) -> void:
+	if not first_visit:
+		return
+	if _control_ms < 0 and _visit_start >= 0:
+		_control_ms = Time.get_ticks_msec() - _visit_start
+	_hero = weakref(player)
+	_dash_base = (player as GoldiePlayer).dash_count if player is GoldiePlayer else 0
+
+func _visit_room(id: StringName) -> void:
+	if not first_visit:
+		return
+	_visit_card = -1
+	_shield_up = false
+	var row := {"stage": String(id), "attempt": 1, "result": "playing", "seconds": 0.0,
+			"downs": 0, "cards": 0, "card_ms": 0, "actions": {}}
+	for prev in _visit_rooms:
+		if prev.stage == String(id):
+			row.attempt += 1
+	if id in [&"1-1", &"1-3", &"1-6"]:
+		row.actions = {"guard": [0, 0], "dash": [0, 0], "ultimate": [0, 0]}
+	_visit_rooms.append(row)
+
+func _visit_down() -> void:
+	if _in_level and not _visit_rooms.is_empty():
+		_visit_rooms.back().downs += 1
+
+func _visit_action(kind: String, column: int) -> void:
+	if _in_level and not _visit_rooms.is_empty() and _visit_rooms.back().actions.has(kind):
+		_visit_rooms.back().actions[kind][column] += 1
+
+func _visit_guard(state: StringName, _cooldown: float, _duration: float) -> void:
+	var active := state in [&"approach", &"guard"]
+	if active and not _shield_up:
+		_visit_action("guard", 1)
+	_shield_up = active
+
+func visit_choice(open: bool) -> void:
+	if not first_visit or not _in_level or _visit_rooms.is_empty():
+		return
+	if open and _visit_card < 0:
+		_visit_rooms.back().cards += 1
+		_visit_card = Time.get_ticks_msec()
+	elif not open and _visit_card >= 0:
+		_visit_rooms.back().card_ms += Time.get_ticks_msec() - _visit_card
+		_visit_card = -1
+
+func _snapshot_room(result: String) -> void:
+	if _visit_rooms.is_empty() or not _in_level:
+		return
+	var room: Dictionary = _visit_rooms.back()
+	room.seconds = snappedf(_active_sec, 0.01)
+	room.result = result
+	if room.actions.has("dash") and _hero != null:
+		var player := _hero.get_ref() as GoldiePlayer
+		if is_instance_valid(player):
+			room.actions.dash[1] = player.dash_count - _dash_base
+
+func visit_revive(player: Node2D) -> void:
+	if first_visit and not _visit_rooms.is_empty():
+		_on_level_started(_level_id)
+		visit_control(player)
+
+func receipt(screen: String) -> Dictionary:
+	if not first_visit:
+		return {}
+	_snapshot_room("playing")
+	var size := DisplayServer.window_get_size()
+	var furthest := ""
+	for room in _visit_rooms:
+		if room.stage.naturalnocasecmp_to(furthest) > 0:
+			furthest = room.stage
+	return {"v": ProjectSettings.get_setting("application/config/version"),
+			"viewport": [size.x, size.y], "platform": OS.get_name(), "control_ms": _control_ms,
+			"rooms": _visit_rooms.duplicate(true), "furthest": furthest, "screen": screen, "vote": return_vote}
+
+func receipt_code(value: Dictionary) -> String:
+	var raw := JSON.stringify(value).to_utf8_buffer()
+	var body := Marshalls.raw_to_base64(raw.compress(FileAccess.COMPRESSION_DEFLATE))
+	return "DK1:" + body + "." + body.sha256_text().left(12)

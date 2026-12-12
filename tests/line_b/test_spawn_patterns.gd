@@ -237,4 +237,10 @@ func test_levels_have_identity_and_a_climax() -> void:
 		var first_delay := INF
 		for entry in level.waves.back().spawns:
 			first_delay = minf(first_delay, entry.delay)
-		assert_true(first_delay >= 1.0, "%s 高潮前有喘息(%.1f 秒)" % [level.id, first_delay])
+		if i < 2:
+			# R16 puts the entire short breath in the spawner. No additional idle second.
+			var rule: Dictionary = (load(DIFFICULTY) as DifficultyData).formation_rules[String(level.id)]
+			assert_eq(first_delay, 0.0)
+			assert_eq(rule.gap, 0.35 if i == 0 else 0.4)
+		else:
+			assert_true(first_delay >= 1.0, "%s 高潮前有喘息(%.1f 秒)" % [level.id, first_delay])

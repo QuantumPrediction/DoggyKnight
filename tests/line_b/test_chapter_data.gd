@@ -349,6 +349,8 @@ func test_star_goals_are_sensible() -> void:
 			var ratio := level.par_time / _estimated_seconds(level)
 			low = minf(low, ratio)
 			high = maxf(high, ratio)
+	# Preserve the original rc15 star calibration even if the dense opening raises the maximum.
+	high = minf(high, 70.0 / 50.1)
 	for n in _new_chapters():
 		var chapter := _chapter(n)
 		var reference := _chapter(1)
@@ -443,7 +445,9 @@ func _count(level: LevelData) -> int:
 ## 估計的過關秒數(含開場標題卡與波間休息)。
 func _estimated_seconds(level: LevelData) -> float:
 	var curve := load(DIFFICULTY) as DifficultyData
-	return curve.intro_duration + curve.inter_wave_delay * (level.waves.size() - 1) + _work(level)
+	var formation: Dictionary = curve.formation_rules.get(String(level.id), {})
+	var gap := float(formation.get("gap", curve.inter_wave_delay))
+	return curve.intro_duration + gap * (level.waves.size() - 1) + _work(level)
 
 
 ## 估計的戰鬥秒數:每波 max(出場完的時間, 處理所有敵人的時間) + 走近的時間;有同伴時快一點。
@@ -462,6 +466,14 @@ func _work(level: LevelData) -> float:
 		var work := 0.0
 		for entry in wave.spawns:
 			spawn_end = maxf(spawn_end, entry.delay + (entry.count - 1) * curve.spawn_spacing)
-			work += entry.count * float(HANDLE_SEC[entry.enemy_id])
+			var formation: Dictionary = curve.formation_rules.get(String(level.id), {})
+			var handle := float(HANDLE_SEC[entry.enemy_id])
+			if not formation.is_empty():
+				# Simultaneous packs share the approach cost. Count sword swings at
+				# 10 damage / 0.5s, plus the existing 1s dive allowance per crow.
+				var data := load("res://data/enemies/%s.tres" % entry.enemy_id) as EnemyData
+				var hp := maxi(1, roundi(data.max_hp * float(formation.hp)))
+				handle = 0.5 * ceilf(hp / 10.0) + (1.0 if entry.enemy_id == &"crow" else 0.0)
+			work += entry.count * handle
 		seconds += maxf(spawn_end, work * factor) + APPROACH_SEC
 	return seconds

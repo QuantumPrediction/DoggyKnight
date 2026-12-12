@@ -12,6 +12,7 @@ Strictly enforces zero missing font glyphs (0 Tofu) and 100% opaque RGB output.
 from __future__ import annotations
 
 import argparse
+import tempfile
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -19,7 +20,6 @@ from fontTools.ttLib import TTCollection, TTFont
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
-FRAMES_DIR = ROOT / "docs/validation/dual-ai-foundation/frames"
 OUT_ROOT = ROOT / "store/screenshots/generated"
 ART_ORDER_FRAME = ROOT / "assets/illustrated/store/promo_frame_portrait.webp"
 
@@ -33,133 +33,118 @@ BUNDLED_SANS = ROOT / "assets/fonts/StorySans.otf"
 # Noto CJK TTC face indices: 0=JP, 1=KR, 2=SC, 3=TC, 4=HK
 LOCALE_TTC_INDEX = {"ja": 0, "zh_TW": 3, "en": 3}
 
-CARDS: Dict[str, List[Dict[str, str]]] = {
+CARDS = {
     "zh_TW": [
         {
             "file": "01_combat_action.png",
-            "src": "cutin_round_table_360x640.png",
-            "fallback": "hud_1_4_guard_360x640.png",
-            "tag": "單手繪本動作 RPG",
-            "title": "圓桌合擊・一指開無雙",
-            "sub": "手繪奇幻戰場 × 爽快連擊必殺技",
+            "src": "knight.png",
+            "tag": "金毛騎士",
+            "title": "等牠們靠近，一劍掃開",
+            "sub": "拖動走位，放手揮劍"
         },
         {
             "file": "02_six_heroes_wardrobe.png",
-            "src": "class_select_wardrobe_sakura_360x640.png",
-            "fallback": "class_select_360x640.png",
-            "tag": "六大犬騎士 × 王室衣櫥",
-            "title": "解鎖六位傳說犬英雄",
-            "sub": "櫻花浪人・加冕禮袍・星光斗篷隨心換裝",
+            "src": "mage.png",
+            "tag": "法師",
+            "title": "穿過包圍，回身施法",
+            "sub": "引開前排，留出施法的空間"
         },
         {
             "file": "03_roguelite_tricks.png",
-            "src": "trick_choice_bestiary_360x640.png",
-            "fallback": "camp_360x640.png",
-            "tag": "百變肉鴿流派",
-            "title": "每場冒險自組神裝流派",
-            "sub": "繪本流派卡 × 進化絕招自由搭配",
+            "src": "archer.png",
+            "tag": "弓手",
+            "title": "拉開距離，瞄準後排",
+            "sub": "閃過追兵，停步放箭"
         },
         {
             "file": "04_armory_forge.png",
-            "src": "shop_forge_reveal_360x640.png",
-            "fallback": "armory_360x640.png",
-            "tag": "王室鍛造 × 10 抽必出史詩",
-            "title": "打造專屬神兵與神裝",
-            "sub": "四屬性附魔 × 鍛造保底輕鬆集齊",
+            "src": "card1.png",
+            "tag": "第一招",
+            "title": "連雷、彗星還是迴風？",
+            "sub": "每三擊，讓新招加入戰局"
         },
         {
             "file": "05_knights_pass_camp.png",
-            "src": "journey_quests_zh_360x640.png",
-            "fallback": "journey_rewards_zh_360x640.png",
-            "tag": "騎士通行證 × 七日慶典",
-            "title": "天天巡邏領好禮無壓力",
-            "sub": "離線收益・每日任務・30 階通行證滿載而歸",
-        },
+            "src": "card2.png",
+            "tag": "第二招",
+            "title": "敵人追上來了！",
+            "sub": "吠叫震敵、翻滾閃避，或撲向最近的對手"
+        }
     ],
     "en": [
         {
             "file": "01_combat_action.png",
-            "src": "hud_1_4_guard_360x640.png",
-            "fallback": "arena_props_ch1_360x640.png",
-            "tag": "ONE-HAND STORYBOOK ARPG",
-            "title": "SLASH, GUARD & UNLEASH",
-            "sub": "Hand-painted fantasy combat built for portrait play",
+            "src": "knight.png",
+            "tag": "Knight",
+            "title": "One swing, a whole crowd",
+            "sub": "Drag to move. Lift your finger to swing."
         },
         {
             "file": "02_six_heroes_wardrobe.png",
-            "src": "class_select_en_360x640.png",
-            "fallback": "class_select_360x640.png",
-            "tag": "6 DOG HEROES · ROYAL WARDROBE",
-            "title": "COLLECT LEGENDARY KNIGHTS",
-            "sub": "Distinct fighting styles & regal outfits to unlock",
+            "src": "mage.png",
+            "tag": "Mage",
+            "title": "Slip through the line",
+            "sub": "Draw the pack away and make room to cast."
         },
         {
             "file": "03_roguelite_tricks.png",
-            "src": "results_share_en_360x640.png",
-            "fallback": "dialogue_en_360x640.png",
-            "tag": "6 CHAPTERS · 36 STAGES",
-            "title": "CONQUER & SHARE VICTORIES",
-            "sub": "3-star mastery challenges & instant victory cards",
+            "src": "archer.png",
+            "tag": "Archer",
+            "title": "Keep a step ahead",
+            "sub": "Dodge the chase. Stop to fire."
         },
         {
             "file": "04_armory_forge.png",
-            "src": "armory_en_360x640.png",
-            "fallback": "shop_en_540x960.png",
-            "tag": "ROYAL ARMORY & FORGE",
-            "title": "FORGE ELEMENTAL GEAR",
-            "sub": "18 weapons & relics with Fire, Frost, Storm & Holy",
+            "src": "card1.png",
+            "tag": "First trick",
+            "title": "Lightning, stars or wind?",
+            "sub": "Your third hit unleashes a new trick."
         },
         {
             "file": "05_knights_pass_camp.png",
-            "src": "journey_pass_en_540x960.png",
-            "fallback": "journey_rewards_en_540x960.png",
-            "tag": "30-TIER KNIGHT'S PASS",
-            "title": "PLAY AT YOUR OWN PACE",
-            "sub": "7-Day Carnival, 12h Offline Patrol & seasonal skins",
-        },
+            "src": "card2.png",
+            "tag": "Second trick",
+            "title": "Surrounded?",
+            "sub": "Bark to stun, roll to dodge or pounce on a foe."
+        }
     ],
     "ja": [
         {
             "file": "01_combat_action.png",
-            "src": "cutin_round_table_ja_360x640.png",
-            "fallback": "camp_ja_360x640.png",
-            "tag": "片手絵本アクションRPG",
-            "title": "円卓合撃・指一本で爽快無双",
-            "sub": "温かな手描き世界 × 必殺カットイン演出",
+            "src": "knight.png",
+            "tag": "騎士",
+            "title": "引きつけて、一気になぎ払え",
+            "sub": "指を動かして移動、離して攻撃"
         },
         {
             "file": "02_six_heroes_wardrobe.png",
-            "src": "class_select_ja_360x640.png",
-            "fallback": "class_select_360x640.png",
-            "tag": "6人の犬騎士 × 王室ワードローブ",
-            "title": "個性豊かな犬騎士を集めよう",
-            "sub": "桜浪人・戴冠礼装・星光マントで着せ替え",
+            "src": "mage.png",
+            "tag": "魔法使い",
+            "title": "包囲を抜けて魔法を放て",
+            "sub": "敵を誘い出し、魔法を放つ隙を作ろう"
         },
         {
             "file": "03_roguelite_tricks.png",
-            "src": "trick_choice_ja_360x640.png",
-            "fallback": "dialogue_ja_360x640.png",
-            "tag": "毎回変わるローグライト強化",
-            "title": "絵本スキルで最強ビルド構築",
-            "sub": "多彩な技カードと進化コンボが奥深い",
+            "src": "archer.png",
+            "tag": "弓使い",
+            "title": "間合いを取って狙い撃ち",
+            "sub": "追手をかわし、立ち止まって矢を放とう"
         },
         {
             "file": "04_armory_forge.png",
-            "src": "armory_ja_360x640.png",
-            "fallback": "shop_ja_540x960.png",
-            "tag": "王室鍛造 × 天井保証つき",
-            "title": "属性装備を鍛えて強敵突破",
-            "sub": "18種の武器・防具・遺物を自由に強化",
+            "src": "card1.png",
+            "tag": "一つ目の技",
+            "title": "雷、彗星、それとも風？",
+            "sub": "攻撃のたびに近づく、三撃目の大技"
         },
         {
             "file": "05_knights_pass_camp.png",
-            "src": "journey_pass_ja_360x640.png",
-            "fallback": "camp_ja_360x640.png",
-            "tag": "騎士パス × 放置パトロール",
-            "title": "毎日コツコツ豪華報酬をゲット",
-            "sub": "30段階シーズンパス＆7日間ウェルカム祭",
-        },
-    ],
+            "src": "card2.png",
+            "tag": "二つ目の技",
+            "title": "追いつかれたら？",
+            "sub": "ほえてひるませるか、転がるか、飛びかかるか"
+        }
+    ]
 }
 
 
@@ -249,12 +234,8 @@ def draw_centered_text(
     return h
 
 
-def render_card(locale: str, card: Dict[str, str], out_dir: Path, custom_frame: Image.Image | None) -> Path:
-    src_path = FRAMES_DIR / card["src"]
-    if not src_path.exists():
-        src_path = FRAMES_DIR / card["fallback"]
-    if not src_path.exists():
-        raise FileNotFoundError(f"Missing screenshot source: {card['src']} / {card['fallback']}")
+def render_card(locale: str, card: Dict[str, str], out_dir: Path, custom_frame: Image.Image | None, frames: Path) -> Path:
+    src_path = frames / locale / card["src"]
 
     canvas = draw_storybook_background(draw_border=(custom_frame is None)).convert("RGBA")
     draw = ImageDraw.Draw(canvas)
@@ -322,6 +303,8 @@ def render_card(locale: str, card: Dict[str, str], out_dir: Path, custom_frame: 
 
     # Fit live OpenGL screenshot crisply inside rounded mask
     shot = Image.open(src_path).convert("RGBA")
+    if shot.size != (CANVAS_W, CANVAS_H):
+        raise ValueError(f"Expected a native portrait capture: {src_path} ({shot.size})")
     shot_resized = shot.resize((win_w, win_h), Image.Resampling.LANCZOS)
     mask = Image.new("L", (win_w, win_h), 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, win_w, win_h), radius=30, fill=255)
@@ -430,7 +413,19 @@ def render_feature_graphic(locale: str, out_dir: Path) -> Path | None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate 1080x1920 trilingual storefront promo cards & 1024x500 feature graphics.")
     parser.add_argument("--out", type=Path, default=OUT_ROOT, help="Output root directory")
+    parser.add_argument("--frames", type=Path, help="Native action captures, by locale. Default: render with Godot.")
+    parser.add_argument("--portraits-only", action="store_true", help="Leave the existing feature graphics untouched")
     args = parser.parse_args()
+    if args.frames:
+        return generate(args)
+    from render_action import render
+    with tempfile.TemporaryDirectory() as tmp:
+        args.frames = Path(tmp)
+        render(args.frames)
+        return generate(args)
+
+
+def generate(args: argparse.Namespace) -> int:
 
     custom_frame = None
     if ART_ORDER_FRAME.exists():
@@ -449,11 +444,13 @@ def main() -> int:
     for locale, cards in CARDS.items():
         loc_dir = args.out / locale
         for card in cards:
-            out_path = render_card(locale, card, loc_dir, custom_frame)
+            out_path = render_card(locale, card, loc_dir, custom_frame, args.frames)
             with Image.open(out_path) as check:
                 assert check.size == (CANVAS_W, CANVAS_H), f"Wrong size {check.size} for {out_path}"
                 assert check.mode == "RGB", f"Must be opaque RGB, got {check.mode} for {out_path}"
             generated.append(out_path)
+        if args.portraits_only:
+            continue
         fg = render_feature_graphic(locale, loc_dir)
         if fg is not None:
             with Image.open(fg) as check:

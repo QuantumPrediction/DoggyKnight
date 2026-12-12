@@ -5,24 +5,25 @@ func test_production_first_event_chooses_route_and_retry_restores_boundary() -> 
 	GameState.hero_class = &"knight"
 	await wait_frames(1)
 	assert_true(await start_new_game())
-	assert_true(await wait_until(func() -> bool:
-		if flow.is_trick_choice_open():
-			EventBus.trick_chosen.emit(flow.progression.get_current_offer()[0].id)
-		elif in_level() and not flow.is_event_open():
-			flow.get_arena().call(&"debug_kill_all")
-		return flow.is_event_open()))
+	assert_true(await play_until_level_ends())
+	assert_eq(flow.get_last_result().level_id, &"1-1")
+	assert_eq(GameState.run_route, &"")
+	var banked := GameState.active_tricks.duplicate()
+	flow.get_screen().emit_signal(&"continue_pressed")
+	assert_true(await wait_until(flow.is_event_open))
+	assert_eq(flow.get_session().level.id, &"1-2")
 	assert_eq(flow.level_events.get_open_id(), &"route_knight")
 	assert_true(get_tree().paused)
 	flow.get_event_ui().call(&"choose", 1)
 	assert_eq(GameState.run_route, &"vanguard")
 	assert_false(get_tree().paused)
-	assert_true(GameState.active_tricks.has(&"pounce"))
+	assert_eq(GameState.active_tricks.count(&"pounce"), banked.count(&"pounce") + 1)
 	flow.get_arena().call(&"debug_down_player")
 	assert_true(await wait_until(func() -> bool: return flow.state == FlowMain.State.FAILURE))
 	flow.get_screen().emit_signal(&"retry_pressed")
 	assert_true(await wait_until(in_level))
 	assert_eq(GameState.run_route, &"")
-	assert_false(GameState.active_tricks.has(&"pounce"))
+	assert_eq(GameState.active_tricks, banked, "keep 1-1 upgrades, remove the 1-2 route grant")
 
 func test_banked_route_survives_actual_save_and_continue() -> void:
 	make_flow(false, 1234)

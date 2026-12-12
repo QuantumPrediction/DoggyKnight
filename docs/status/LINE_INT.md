@@ -1,5 +1,19 @@
 # Integration checkpoint — Dual-AI Global Launch Release Candidate (v1.0.0-rc5 MERGED on `claude/sleepy-hawking-8cvkvl`)
 
+## 2026-12-12 · 1.0.0-rc16 · [草稿 PR #67](https://github.com/QuantumPrediction/DoggyKnight/pull/67)
+
+由 PR #66 的 7346a3a 開出 int/first-minute-impact，程式及驗收工具 953a32d。開場 4 頁，控制時間 11.0 秒。1-1 擊倒 76 隻，兩張升級卡相隔至少 27.97 秒。路線移到 1-2。首訪回條僅供離線複製，公開站未發布此版。Godot 1,325 項、Web 31 項通過。[驗收紀錄](../validation/first-minute/README.md)及[真人試玩套件](../validation/first-minute/PLAYTEST_KIT_ZH.md)。章末文字與預警視線仍待修，G1 真人 0 份。
+
+[rc15 整合版記錄](../validation/recruitment/README.md)為 70/100，餘 30。rc16 沒有新的真人驗收項目可加分。rc13 的 62 點與 rc15 的 70 點之間欠缺 rc14 的獨立提交，這裡引用上次整合版記錄，並未獨立重算 70 點。
+
+## 首章整合分支補記（2026-12-12）
+
+- rc11 · 8477ad9 · [八位英雄必殺起手、出招與收勢](../validation/ultimate-signatures/README.md)，有減少動態版本，手機體感待驗。
+- rc12 · cc21e1d · [森林提燈與海崖石盤的四種解法](../validation/field-objectives/README.md)，玩家能否自行發現仍待驗。
+- rc13 · f99b029 · [第三至六章頭目的走位反制](../validation/boss-openings/README.md)，無提示真機操作待驗。
+- rc14 · 此分支沒有獨立提交。[7346a3a 的說明](../validation/recruitment/README.md)及版本差異顯示從 rc13 直接升至 rc15，不能確認整合站 rc14 的內容已併入。
+- rc15 · 7346a3a · [戰報碎片招募與取消、確認、讀檔](../validation/recruitment/README.md)，48 組平衡測試屬整合試玩版，本分支的真人留存未驗。
+
 **2026-12-12 · 1.0.0-rc10 · 三職業極限閃避反擊。** 分支 `int/chapter-one-counterplay`，接續 PR #66 的 rc9（13a22e9）。金毛騎士停步迴旋斬、月賢者在落點和施法處同時引爆星印、森林遊俠命中後轉射側敵。九組固定站位驗收、完整回歸 1,299/1,299、Web 25/25、三個遊戲資源包的實際反擊全部通過。新騎士存檔完成六章並在另一程序讀回。公開試玩第 40 版，製作進度由 48 升至 53/100，待完成 47 點。下一項是雙平台 6–8 位首次玩家無提示試玩。[本輪實拍、數據及限制](../validation/dodge-counters/README.md)。
 
 **1.0.0-rc9 · 首章首次試玩與手機戰鬥舒適度。** 接續 PR #66 的 rc8（e1d20f6），分支 `int/chapter-one-counterplay`。六種中斷後誤放修正，八位英雄共 32 組必殺／震動回歸，提供獨立的新玩家入口。完整製作進度 48/100，待實體雙平台與 6–8 位首次玩家驗收。[本輪驗證與前後實拍](../validation/mobile-comfort/README.md)。

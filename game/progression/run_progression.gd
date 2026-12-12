@@ -30,6 +30,7 @@ var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 ## 營地訓練(留空 = 不套用)。
 var meta: MetaUpgradeTable
 ## 只有在關卡進行中才計算經驗(結算、營地、標題時收到的經驗不算)。
+var opening_lesson := false
 var accepting_exp: bool = false
 ## 這一關新學的把戲 id(依選擇次序,同一個把戲可出現多次;進化把戲也會記)。結算用。
 var tricks_this_level: Array[StringName] = []
@@ -98,6 +99,7 @@ func resume_level() -> void:
 
 
 func end_level() -> void:
+	opening_lesson = false
 	accepting_exp = false
 	cancel_choices()
 
@@ -289,6 +291,13 @@ func _on_exp_collected(amount: int) -> void:
 
 func _offer_next() -> void:
 	if not _choice_open or _pending_choices <= 0:
+		return
+	var page := GameState.hero_level - 2
+	if opening_lesson and page >= 0 and page < difficulty.opening_lessons.size():
+		_current_offer.clear()
+		for id in difficulty.opening_lessons[page]:
+			_current_offer.append(_deck.get_trick(StringName(id)))
+		EventBus.trick_offered.emit(_current_offer.duplicate())
 		return
 	_current_offer = _deck.draw(difficulty.trick_offer_count, rng, GameState.active_tricks)
 	_current_offer = BuildRoutes.guide_offer(_current_offer, _deck, GameState.active_tricks, GameState.run_route)

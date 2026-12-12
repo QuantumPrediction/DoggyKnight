@@ -14,12 +14,16 @@ func _roster(wave: WaveData, reinforced: bool, borrow_shield: bool) -> Dictionar
 
 func test_optional_shot_replaces_one_foe_and_keeps_all_other_rooms() -> void:
 	for reinforced: bool in [false, true]:
-		var crowd := 11 if reinforced else 9
+		var crowd := 40 if reinforced else 38
 		assert_eq(_roster(OPENING.waves[0], reinforced, false), _roster(OPENING.waves[0], reinforced, true))
 		assert_eq(_roster(OPENING.waves[1], reinforced, false), {&"scarecrow": crowd})
 		assert_eq(_roster(OPENING.waves[1], reinforced, true), {&"scarecrow": crowd - 1, &"scarecrow_archer": 1})
 		for room: LevelData in [SECOND, REUNION]:
 			for wave in room.waves:
+				if room == SECOND and wave == SECOND.waves[1]:
+					assert_eq(_roster(wave, reinforced, false), {&"crow": 6, &"scarecrow": 14})
+					assert_eq(_roster(wave, reinforced, true), {&"crow": 6, &"scarecrow": 13, &"scarecrow_archer": 1})
+					continue
 				assert_eq(_roster(wave, reinforced, false), _roster(wave, reinforced, true))
 	assert_true(OPENING.companions.is_empty() and SECOND.companions.is_empty())
 	assert_eq(REUNION.companions, [&"bulldog"])
@@ -28,27 +32,35 @@ func test_optional_shot_replaces_one_foe_and_keeps_all_other_rooms() -> void:
 func test_checked_trial_stays_in_one_session_and_retry_opens_without_it() -> void:
 	make_flow(false, 1234, false, true)
 	# Use the production fork with the existing fast lifecycle fixture.
-	flow.chapter.levels[0].waves[1].shield_echo_spawns.assign(OPENING.waves[1].shield_echo_spawns)
+	var middle := flow.chapter.levels[1].waves[1]
+	for entry in SECOND.waves[1].shield_echo_spawns:
+		var fast := entry.duplicate() as SpawnEntry
+		fast.delay = 0.0
+		middle.shield_echo_spawns.append(fast)
 	await wait_frames(1)
 	assert_true(await start_new_game())
+	assert_false(flow._can_offer_echo())
+	assert_true(await play_until_level_ends())
+	assert_eq(GameState.run_route, &"")
+	flow.get_screen().emit_signal(&"continue_pressed")
+	assert_true(await wait_until(flow.is_event_open))
 	var first := flow.get_session()
-	assert_false(first.can_borrow_shield())
-	assert_true(await wait_until(func() -> bool:
-		if not flow.is_event_open():
-			_auto_step()
-		return flow.is_event_open()))
-	assert_true(first.can_borrow_shield())
+	assert_eq(first.level.id, &"1-2")
+	assert_true(flow._can_offer_echo())
 	for mode: StringName in [FlowMain.HARD, FlowMain.NORMAL, FlowMain.REINFORCED]:
 		first.difficulty_mode = mode
-		assert_eq(first.can_borrow_shield(), mode != FlowMain.HARD)
+		assert_eq(flow._can_offer_echo(), mode != FlowMain.HARD)
 	first.endless = true
-	assert_false(first.can_borrow_shield())
+	assert_false(flow._can_offer_echo())
 	first.endless = false
 	first.difficulty_mode = FlowMain.NORMAL
 	first.spawner.borrow_shield = true
 	flow.choose_event(0)
-	assert_true(await wait_until(func() -> bool: return first.spawner.current_wave() == 2))
-	assert_false(first.can_borrow_shield())
+	assert_true(await wait_until(func() -> bool:
+		if first.spawner.current_wave() < 2:
+			_auto_step()
+		return first.spawner.current_wave() == 2))
+	assert_false(flow._can_offer_echo())
 	flow.get_arena().call(&"debug_down_player")
 	assert_true(await wait_until(func() -> bool: return flow.state == FlowMain.State.FAILURE))
 	flow.get_screen().emit_signal(&"retry_pressed")
