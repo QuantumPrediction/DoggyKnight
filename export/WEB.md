@@ -1,3 +1,5 @@
+2026-12-12 · 1.0.0-rc18（程式與量尺 d8433e206435eee1a4dbdba453d9934345a935b9）未發布。建置共 122,921,546 位元組，遊戲根目錄及資料分段共 84,225,318 位元組。既有試玩站保留 rc21，雙版本超過上輪記錄的 256 MiB。未授權縮圖或移除舊版，採方案 4。驗收與容量決定之前請勿發出試玩邀請。
+
 2026-12-12 · 1.0.0-rc17（2cbdbe1）未發布。保留主線 rc21 時，加入獨立試玩包超出當時記錄的容量，沒有變更公開入口。
 
 > **1.0.0-rc10**　閃過迎面的一擊，停步讓下一招反擊。麥田短訪可直接選[金毛騎士](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=field&role=knight)、[月賢者](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=field&role=mage)或[森林遊俠](https://doggy-knight-playtest.quantumprediction.chatgpt.site/?visit=field&role=archer)，使用獨立進度。
