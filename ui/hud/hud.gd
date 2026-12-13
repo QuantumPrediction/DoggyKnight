@@ -64,6 +64,7 @@ var dash_control: DashControl
 var boss_tactic: Label
 var combat_readout: CombatReadout
 var character_label: Label
+var achievement_toast: AchievementToast
 
 var _warning_window := ShaderMaterial.new()
 var _plate: NinePatchRect
@@ -118,6 +119,8 @@ func _ready() -> void:
 	EventBus.combo_changed.connect(_on_combo_changed)
 	EventBus.player_damaged.connect(_on_player_damaged)
 	EventBus.snacks_changed.connect(_on_snacks_changed)
+	EventBus.trick_evolved.connect(_on_trick_evolved_achievement)
+	GameCenterService.connect_unlocked(_on_achievement_unlocked)
 	get_viewport().size_changed.connect(relayout)
 	_set_level(GameState.hero_level)
 	_on_vigor_changed(GameState.vigor, GameState.player_stats.max_vigor if GameState.player_stats else 100)
@@ -132,6 +135,19 @@ func _ready() -> void:
 	_refresh_endless(0)
 	_refresh_resonance()
 	relayout()
+
+
+func _exit_tree() -> void:
+	GameCenterService.disconnect_unlocked(_on_achievement_unlocked)
+
+
+func _on_achievement_unlocked(spec: Dictionary) -> void:
+	if achievement_toast != null and is_inside_tree():
+		achievement_toast.enqueue(spec)
+
+
+func _on_trick_evolved_achievement(_evolved_id: StringName) -> void:
+	GameCenterService.unlock("trick_evolution")
 
 
 func _process(delta: float) -> void:
@@ -387,6 +403,10 @@ func _build() -> void:
 	celebration_label.add_theme_constant_override(&"shadow_offset_y", 1)
 	celebration.add_child(celebration_label)
 	add_child(celebration)
+
+	achievement_toast = AchievementToast.new()
+	achievement_toast.name = "AchievementToast"
+	add_child(achievement_toast)
 
 	cut_in = CutIn.new()
 	cut_in.name = "CutIn"
@@ -664,6 +684,8 @@ func _on_ultimate_pressed() -> void:
 func _on_ultimate_used() -> void:
 	_hide_ultimate()
 	var boss_climax := _boss_level or (boss_bar != null and boss_bar.visible)
+	if boss_climax:
+		GameCenterService.unlock("round_table_climax")
 	cut_in.play(CONFIG.cut_in_time, [_plate, level_badge, pause_button, character_label,
 			boss_bar, boss_tactic, guard_coach, companion_guard, dash_control,
 			combat_readout, ultimate_button, ultimate_label, banner, resonance_icon, resonance_label], boss_climax)
@@ -727,6 +749,12 @@ func _on_boss_appeared(enemy_id: StringName) -> void:
 
 func _on_combo_changed(count: int) -> void:
 	combo.set_count(count)
+	if count >= 50:
+		GameCenterService.unlock("combo_50")
+	elif count >= 25:
+		GameCenterService.unlock("combo_25")
+	elif count >= 10:
+		GameCenterService.unlock("combo_10")
 
 
 func _on_level_started(level_id: StringName) -> void:
@@ -844,6 +872,11 @@ func _on_trial_clear(index: int) -> void:
 	_trial_cleared = index
 	_show_trial_best()
 	relayout()
+	GameCenterService.submit_score("endless_weekly", index)
+	GameCenterService.submit_score("endless_alltime", index)
+	for pair: Array in [[5, "endless_w5"], [10, "endless_w10"], [20, "endless_w20"], [50, "endless_w50"]]:
+		if index >= int(pair[0]):
+			GameCenterService.unlock(String(pair[1]))
 	if index > _trial_previous_best and not _endless_record_shown:
 		_endless_record_shown = true
 		var key := "UI_TRIAL_FIRST_CLEAR" if _trial_previous_best == 0 else "UI_ENDLESS_NEW_BEST"
@@ -861,9 +894,21 @@ func _on_boss_phase_changed(phase: int) -> void:
 		queue_banner(angry, BOSS_BANNER_HOLD, true)
 
 
-func _on_level_completed(_level_id: StringName) -> void:
+func _on_level_completed(level_id: StringName) -> void:
 	boss_bar.spell_sign.suspend(true)
 	boss_tactic.hide()
+	var id := String(level_id)
+	var boss_map := {
+		"1-6": ["ch1_clear", "boss_black_knight"],
+		"2-6": ["ch2_clear", "boss_green_knight"],
+		"3-6": ["ch3_clear", "boss_morgana"],
+		"4-6": ["ch4_clear", "boss_kraken"],
+		"5-6": ["ch5_clear", "boss_twin_dragons"],
+		"6-6": ["ch6_clear"],
+	}
+	if boss_map.has(id):
+		for ach_id: String in boss_map[id]:
+			GameCenterService.unlock(ach_id)
 	celebrate()
 
 

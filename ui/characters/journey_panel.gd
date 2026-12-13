@@ -9,6 +9,7 @@ var pass_state_path: String = KnightPass.STATE_PATH
 var wardrobe_state_path: String = WardrobeService.STATE_PATH
 var endless_state_path: String = EndlessSeason.STATE_PATH
 var rt_state_path: String = RoundTableHeroes.STATE_PATH
+var gc_state_path: String = GameCenterService.STATE_PATH
 var day_override: String = ""
 var week_override: String = ""
 var now_unix_override: int = 0
@@ -26,7 +27,7 @@ var _cards: Array[Button] = []
 const GEMS_SHEET_PATH := "res://assets/illustrated/shop/gems_tiers_sheet.webp"
 const BADGES_SHEET_PATH := "res://assets/illustrated/shop/commerce_badges_sheet.webp"
 const PASS_BANNER_PATH := "res://assets/illustrated/shop/knights_pass_banner.webp"
-const TAB_IDS: Array[String] = ["rewards", "quests", "pass"]
+const TAB_IDS: Array[String] = ["rewards", "quests", "pass", "trophies"]
 
 
 static func pass_banner_texture() -> Texture2D:
@@ -48,12 +49,12 @@ func _ready() -> void:
 
 	_tabs_row = HBoxContainer.new()
 	_tabs_row.name = "JourneyTabs"
-	_tabs_row.add_theme_constant_override(&"separation", 3)
+	_tabs_row.add_theme_constant_override(&"separation", 2)
 	page.add_child(_tabs_row)
 	var max_len := 0
 	for tid in TAB_IDS:
 		max_len = maxi(max_len, tr("UI_JOURNEY_TAB_" + tid.to_upper()).length())
-	var tab_font := 7 if max_len >= 6 else 8
+	var tab_font := 6 if max_len >= 6 else 7
 	for tid in TAB_IDS:
 		var tb := UiKit.button(tr("UI_JOURNEY_TAB_" + tid.to_upper()), &"ButtonAlt", Vector2(0, 22))
 		tb.name = "Tab_" + tid
@@ -121,6 +122,8 @@ func _render_body() -> void:
 			_render_quests_tab()
 		"pass":
 			_render_pass_tab()
+		"trophies":
+			_render_trophies_tab()
 		_:
 			_render_rewards_tab()
 
@@ -770,6 +773,67 @@ func _claim_pass_tier(tier: int, track: String) -> void:
 	else:
 		_feedback.text = ShopPanel.message(result)
 		_feedback.visible = true
+
+
+func _render_trophies_tab() -> void:
+	GameCenterService.sync_from_state(GameState.chapters_cleared, GameState.endless_best, gc_state_path)
+	var sum := GameCenterService.summary(gc_state_path)
+	var state := GameCenterService.load_state(gc_state_path)
+	var unlocked: Dictionary = state.unlocked
+
+	var header := PanelContainer.new()
+	header.name = "TrophiesHeaderCard"
+	var hstyle := StyleBoxFlat.new()
+	hstyle.bg_color = Color("163632")
+	hstyle.border_color = Color("e2b968")
+	hstyle.set_border_width_all(1)
+	hstyle.set_corner_radius_all(4)
+	hstyle.set_content_margin_all(5)
+	header.add_theme_stylebox_override(&"panel", hstyle)
+	var hcol := VBoxContainer.new()
+	hcol.add_theme_constant_override(&"separation", 2)
+	header.add_child(hcol)
+	var title := UiKit.wrapped_label(tr("UI_GC_HEADER") % [int(sum.unlocked_count), int(sum.total_count), int(sum.earned_points), int(sum.total_points)], 0, &"LabelLight")
+	title.add_theme_font_size_override(&"font_size", 8)
+	title.add_theme_color_override(&"font_color", Color("ffe7a0"))
+	hcol.add_child(title)
+	var sync_key := "UI_GC_STATUS_LIVE" if GameCenterService.LIVE_GAME_CENTER_ENABLED else "UI_GC_STATUS_OFFLINE"
+	var status := UiKit.wrapped_label(tr(sync_key), 0, &"LabelLight")
+	status.add_theme_font_size_override(&"font_size", 7)
+	status.add_theme_color_override(&"font_color", Color("cfe8dc"))
+	hcol.add_child(status)
+	var scores: Dictionary = sum.scores
+	var lb_line := UiKit.wrapped_label(tr("UI_GC_LB_SUMMARY") % [int(scores.get("endless_weekly", 0)), int(scores.get("endless_alltime", GameState.endless_best))], 0, &"LabelLight")
+	lb_line.add_theme_font_size_override(&"font_size", 7)
+	lb_line.add_theme_color_override(&"font_color", Color("f4d799"))
+	hcol.add_child(lb_line)
+	_notes.add_child(header)
+
+	for item in GameCenterService.ACHIEVEMENTS:
+		var aid := String(item.id)
+		var done := unlocked.has(aid)
+		var card := PanelContainer.new()
+		card.name = "Ach_" + aid
+		var cstyle := StyleBoxFlat.new()
+		cstyle.bg_color = Color("1b3d38") if done else Color("162626")
+		cstyle.border_color = Color("e2b968") if done else Color("4c6460")
+		cstyle.set_border_width_all(1)
+		cstyle.set_corner_radius_all(3)
+		cstyle.set_content_margin_all(4)
+		card.add_theme_stylebox_override(&"panel", cstyle)
+		var row := VBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 1)
+		card.add_child(row)
+		var mark := "★" if done else "○"
+		var heading := UiKit.wrapped_label("%s %s · +%d" % [mark, tr(String(item.title_key)), int(item.pts)], 0, &"LabelLight")
+		heading.add_theme_font_size_override(&"font_size", 8)
+		heading.add_theme_color_override(&"font_color", Color("ffe7a0") if done else Color("c7d8d2"))
+		row.add_child(heading)
+		var desc := UiKit.wrapped_label(tr(String(item.desc_key)), 0, &"LabelLight")
+		desc.add_theme_font_size_override(&"font_size", 7)
+		desc.add_theme_color_override(&"font_color", Color("dceee6") if done else Color("9cb2aa"))
+		row.add_child(desc)
+		_notes.add_child(card)
 
 
 func _note(parent: Node, copy: String, font: int = 9) -> void:

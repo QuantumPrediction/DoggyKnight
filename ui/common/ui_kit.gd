@@ -11,8 +11,14 @@ const GAP: float = 6.0
 const BUTTON_SIZE: Vector2 = Vector2(116, 26)
 
 
+## Set true during mobile storefront/trailer captures on desktop Linux so touch-only labels render.
+static var force_touch_hints: bool = false
+
+
 ## A desktop browser has the web feature even when its primary input is a keyboard.
 static func uses_keyboard_hints() -> bool:
+	if force_touch_hints:
+		return false
 	return OS.has_feature("pc") or (OS.has_feature("web") and not DisplayServer.is_touchscreen_available())
 
 

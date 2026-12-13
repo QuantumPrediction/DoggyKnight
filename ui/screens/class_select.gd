@@ -77,7 +77,7 @@ func _ready() -> void:
 	_portrait.name = "AttackIllustration"
 	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_portrait.custom_minimum_size = Vector2(0, 38)
+	_portrait.custom_minimum_size = Vector2(0, 34)
 	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	page.add_child(_portrait)
@@ -118,10 +118,10 @@ func _ready() -> void:
 	_wardrobe_note.add_theme_font_size_override(&"font_size", 7)
 	_wardrobe_box.add_child(_wardrobe_note)
 	_description = UiKit.wrapped_label("", 0)
-	_description.add_theme_font_size_override(&"font_size", 10)
+	_description.add_theme_font_size_override(&"font_size", 8)
 	notes.add_child(_description)
 	_tactic = UiKit.wrapped_label("", 0, &"LabelSoft")
-	_tactic.add_theme_font_size_override(&"font_size", 9)
+	_tactic.add_theme_font_size_override(&"font_size", 8)
 	notes.add_child(_tactic)
 	_facts = HBoxContainer.new()
 	notes.add_child(_facts)

@@ -151,16 +151,21 @@ func is_visible_damage_warning() -> bool:
 	return damage_warning and not is_queued_for_deletion() and is_visible_in_tree() and modulate.a > 0.0 and self_modulate.a > 0.0 and absf(global_transform.determinant()) >= 0.000001
 
 
+var _cb_active: bool = false
+
+
 func _draw() -> void:
 	if shape == Shape.CIRCLE and not damage_warning:
 		_draw_arrival()
 		return
+	_cb_active = ControlsConfig.colorblind_safe()
 	var heat := smoothstep(0.62, 1.0, progress)
-	var base := color.lerp(Color("ff9653"), heat * 0.43)
-	var area := Color(base, 0.14 + heat * 0.07)
-	var fill := Color(base, 0.23 + progress * 0.17)
-	var edge := Color(base.lerp(Color("ffdb91"), 0.35 + heat * 0.50), 0.96)
-	var ripple := Color(edge, 0.39 + 0.18 * progress)
+	var active_color := Color("f09a1e") if _cb_active and color == DANGER else color
+	var base := active_color.lerp(Color("ffe875") if _cb_active else Color("ff9653"), heat * 0.46)
+	var area := Color(base, 0.16 + heat * 0.08)
+	var fill := Color(base, 0.25 + progress * 0.18)
+	var edge := Color(base.lerp(Color("fff7cc") if _cb_active else Color("ffdb91"), 0.40 + heat * 0.50), 0.98)
+	var ripple := Color(edge, 0.42 + 0.20 * progress)
 	match shape:
 		Shape.CIRCLE:
 			_draw_circle(area, fill, edge, ripple)
@@ -187,12 +192,21 @@ func _draw_circle(area: Color, fill: Color, edge: Color, ripple: Color) -> void:
 	draw_arc(Vector2.ZERO, radius, 0.0, TAU, maxi(24, int(radius * 1.2)), INK, 2.3, true)
 	if progress > 0.0:
 		draw_circle(Vector2.ZERO, radius * progress, fill)
+	if _cb_active and radius >= 6.0:
+		var step := maxf(5.0, radius * 0.38)
+		var d := -radius + step * 0.5
+		while d < radius:
+			var span := sqrt(maxf(0.0, radius * radius - d * d))
+			var p1 := Vector2(d, -span).rotated(PI * 0.25)
+			var p2 := Vector2(d, span).rotated(PI * 0.25)
+			draw_line(p1, p2, Color(edge, 0.36), 1.0, true)
+			d += step
 	# 往中心收的波紋(像在聚力)。
 	var wave := 1.0 - fmod(_time * 0.5, 1.0)
 	if radius * wave > radius * progress + 1.0:
 		draw_arc(Vector2.ZERO, radius * wave, 0.0, TAU, maxi(12, int(radius)), Color(ripple, ripple.a * wave), 1.0)
 	# 外框:實線 + 外面一圈轉動的虛線。
-	draw_arc(Vector2.ZERO, radius, 0.0, TAU, maxi(16, int(radius * 1.2)), edge, 1.0)
+	draw_arc(Vector2.ZERO, radius, 0.0, TAU, maxi(16, int(radius * 1.2)), edge, 1.2 if _cb_active else 1.0)
 	var stamp := minf(radius * 0.76, 14)
 	draw_texture_rect(Art.threat(0), Rect2(-Vector2.ONE * stamp * 0.5, Vector2.ONE * stamp), false)
 	var dashes := clampi(int(radius / 3.0), 6, 18)
@@ -213,10 +227,13 @@ func _draw_sector(area: Color, fill: Color, edge: Color, ripple: Color) -> void:
 		var r := radius * wave
 		if r > radius * progress:
 			draw_arc(Vector2.ZERO, r, base - half_angle, base + half_angle, 8, Color(ripple, ripple.a * (1.0 - wave)), 1.0)
+	if _cb_active:
+		for ring_frac in [0.35, 0.65]:
+			draw_arc(Vector2.ZERO, radius * ring_frac, base - half_angle, base + half_angle, 10, Color(edge, 0.48), 1.1, true)
 	var outline := _sector_points(radius)
 	outline.append(outline[0])
 	draw_polyline(outline, INK, 2.3, true)
-	draw_polyline(outline, edge, 0.9, true)
+	draw_polyline(outline, edge, 1.1 if _cb_active else 0.9, true)
 	var stamp := minf(radius * sin(half_angle) * 0.75, 13.0)
 	draw_set_transform(direction * radius * 0.6, direction.angle())
 	draw_texture_rect(Art.threat(1), Rect2(-Vector2.ONE * stamp * 0.5, Vector2.ONE * stamp), false)
@@ -233,6 +250,13 @@ func _draw_line(area: Color, fill: Color, edge: Color, ripple: Color) -> void:
 	draw_polygon(corners, PackedColorArray([area, Color(area, area.a * 0.25), Color(area, area.a * 0.25), area]))
 	if progress > 0.0:
 		draw_rect(Rect2(0, -half_w, length * progress, width), fill)
+	if _cb_active:
+		var hatch := 6.0
+		var hx := 0.0
+		while hx < length:
+			var x2 := minf(length, hx + half_w)
+			draw_line(Vector2(hx, -half_w), Vector2(x2, half_w), Color(edge, 0.34), 1.0, true)
+			hx += hatch
 	# 沿著衝鋒方向流動的箭頭(>)。
 	var spacing := maxf(8.0, width * 0.9)
 	var shift := fmod(_time * spacing * 0.8, spacing)
@@ -240,11 +264,11 @@ func _draw_line(area: Color, fill: Color, edge: Color, ripple: Color) -> void:
 	var x := arm + shift
 	while x < length - 2.0:
 		var a := Color(ripple, ripple.a * clampf(1.0 - x / maxf(length, 1.0) * 0.5, 0.3, 1.0))
-		draw_line(Vector2(x - arm, -arm), Vector2(x, 0), a, 1.0)
-		draw_line(Vector2(x - arm, arm), Vector2(x, 0), a, 1.0)
+		draw_line(Vector2(x - arm, -arm), Vector2(x, 0), a, 1.3 if _cb_active else 1.0)
+		draw_line(Vector2(x - arm, arm), Vector2(x, 0), a, 1.3 if _cb_active else 1.0)
 		x += spacing
 	draw_rect(Rect2(0, -half_w, length, width), INK, false, 2.1, true)
-	draw_rect(Rect2(0, -half_w, length, width), edge, false, 0.85, true)
+	draw_rect(Rect2(0, -half_w, length, width), edge, false, 1.1 if _cb_active else 0.85, true)
 	var stamp := minf(length * 0.45, width * 1.45)
 	draw_texture_rect(Art.threat(2), Rect2(length - stamp - 0.5, -stamp * 0.5, stamp, stamp), false)
 	if show_aim_lock:

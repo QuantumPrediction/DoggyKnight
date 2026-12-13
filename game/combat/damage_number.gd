@@ -82,10 +82,15 @@ func _draw() -> void:
 	var t := _age / maxf(_lifetime, 0.001)
 	var alpha := clampf((1.0 - t) / 0.3, 0.0, 1.0)
 	var scale_out := Vector2.ONE
+	var remaining := 1.0 - smoothstep(0.0, IMPACT_SETTLE, _age)
 	if style == Style.CRIT or style == Style.ULTIMATE:
-		var remaining := 1.0 - smoothstep(0.0, IMPACT_SETTLE, _age)
-		scale_out += Vector2(0.09, 0.17) * remaining
+		scale_out += Vector2(0.32, 0.42) * remaining
+	else:
+		scale_out += Vector2(0.14, 0.18) * remaining
 	draw_set_transform(_offset, 0.0, scale_out)
-	draw_string_outline(FONT, _origin, _text, HORIZONTAL_ALIGNMENT_LEFT, -1, _font_size, 1,
+	if (style == Style.CRIT or style == Style.ULTIMATE) and not ControlsConfig.reduce_flashes():
+		var halo_center := Vector2(0.0, _origin.y - _font_size * 0.34)
+		draw_circle(halo_center, _font_size * 0.72, Color(_color, alpha * 0.24), true, -1.0, true)
+	draw_string_outline(FONT, _origin, _text, HORIZONTAL_ALIGNMENT_LEFT, -1, _font_size, 2,
 			Color(feel.number_outline, alpha))
 	draw_string(FONT, _origin, _text, HORIZONTAL_ALIGNMENT_LEFT, -1, _font_size, Color(_color, alpha))

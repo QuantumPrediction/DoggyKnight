@@ -182,6 +182,7 @@ def check_safety_flags() -> list[str]:
         ("platform/ads.gd", r"const\s+ENABLED:\s*bool\s*=\s*false"),
         ("platform/analytics.gd", r"const\s+ENABLED:\s*bool\s*=\s*false"),
         ("platform/cloud_save_bridge.gd", r"const\s+LIVE_CLOUD_ENABLED:\s*bool\s*=\s*false"),
+        ("platform/game_center_service.gd", r"const\s+LIVE_GAME_CENTER_ENABLED:\s*bool\s*=\s*false"),
     ]
     for rel, pattern in checks:
         txt = (ROOT / rel).read_text(encoding="utf-8")
@@ -210,10 +211,11 @@ def check_launch_kit() -> list[str]:
         "store/privacy_policy_ja.md",
         "store/privacy/index.html",
         "store/privacy/.gdignore",
+        "store/APP_STORE_EDITORIAL_PITCH.md",
     ):
         p = ROOT / rel
         if not p.is_file():
-            errors.append(f"Missing privacy kit file: {rel}")
+            errors.append(f"Missing privacy/editorial kit file: {rel}")
     html_p = ROOT / "store/privacy/index.html"
     if html_p.is_file():
         htxt = html_p.read_text(encoding="utf-8")
@@ -248,6 +250,22 @@ def check_launch_kit() -> list[str]:
         asc_skus = {p.get("product_id", "") for p in asc_data.get("products", [])}
         if asc_skus != expected_skus:
             errors.append(f"skus_app_store.json SKU mismatch: diff={sorted(asc_skus ^ expected_skus)}")
+
+    gc_json = ROOT / "store/console/game_center_manifest.json"
+    if not gc_json.is_file():
+        errors.append("Missing store/console/game_center_manifest.json")
+    else:
+        gc_data = json.loads(gc_json.read_text(encoding="utf-8"))
+        if int(gc_data.get("total_achievements", 0)) != 30:
+            errors.append(f"game_center_manifest.json expected 30 achievements, got {gc_data.get('total_achievements')}")
+        if len(gc_data.get("leaderboards", [])) != 2:
+            errors.append("game_center_manifest.json expected 2 leaderboards")
+
+    if not (ROOT / "store/preview/.gdignore").is_file():
+        errors.append("Missing store/preview/.gdignore")
+    preview_mp4 = ROOT / "store/preview/app_preview_1080x1920.mp4"
+    if not preview_mp4.is_file() or preview_mp4.stat().st_size < 200_000:
+        errors.append("Missing or truncated store/preview/app_preview_1080x1920.mp4")
     return errors
 
 

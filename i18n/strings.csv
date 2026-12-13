@@ -1305,3 +1305,77 @@ UI_FIRST_PAUSE,暫停,Paused,一時停止
 UI_FIRST_COMPLETED,通關,Clear,突破
 UI_FIRST_FAILED,倒下,Down,ダウン
 UI_FIRST_PLAYING,進行中,In play,挑戦中
+UI_CTRL_CB_ON,色覺友善：開,Colorblind: On,色覚補助：オン
+UI_CTRL_CB_OFF,色覺友善：關,Colorblind: Off,色覚補助：オフ
+UI_CTRL_HUD_COMPACT,精簡介面：開,Clean HUD: On,簡易HUD：オン
+UI_CTRL_HUD_FULL,精簡介面：關,Clean HUD: Off,簡易HUD：オフ
+UI_CTRL_HZ_120,高幀率：120Hz,Refresh: 120Hz,高FPS：120Hz
+UI_CTRL_HZ_60,高幀率：60Hz,Refresh: 60Hz,高FPS：60Hz
+UI_JOURNEY_TAB_TROPHIES,榮譽,Trophies,実績
+UI_ACH_UNLOCKED,成就解鎖,Achievement Unlocked,実績解除
+UI_GC_HEADER,圓桌榮譽：%d / %d 枚 · %d / %d 分,Round Table Trophies: %d / %d · %d / %d pts,円卓の実績：%d / %d 個 · %d / %d pt
+UI_GC_STATUS_LIVE,Game Center 雲端同步已啟用,Game Center live sync active,Game Center 同期有効
+UI_GC_STATUS_OFFLINE,離線本機記錄 · 上架自動同步 Game Center,Saved offline · Auto-syncs with Game Center at launch,オフライン保存中 · 配信時に Game Center 同期
+UI_GC_LB_WEEKLY,每週無盡試煉榜,Weekly Endless Trials,週間エンドレス順位
+UI_GC_LB_ALLTIME,傳說無盡最高波數,All-Time Endless Best,歴代エンドレス最高波
+UI_GC_LB_SUMMARY,無盡試煉紀錄：本週第 %d 波 · 歷史最佳第 %d 波,Endless Boards: Weekly Wave %d · All-Time Wave %d,エンドレス記録：今週 %d 波 · 歴代最高 %d 波
+UI_ACH_EXCALIBUR_TITLE,拔出王者之劍,Blade of the Stone,聖剣を抜きし者
+UI_ACH_EXCALIBUR_DESC,親手從青苔巨石中拔出傳說之劍,Draw Excalibur free from the mossy stone,苔むした岩から伝説の聖剣を引き抜く
+UI_ACH_CH1_TITLE,破曉牧場英雄,Dawn of the Meadow,夜明けの牧場の英雄
+UI_ACH_CH1_DESC,通關第一章全部六座戰場,Clear all six stages of Chapter 1,第1章の全6ステージを突破する
+UI_ACH_CH2_TITLE,翠林守護騎士,Emerald Glade Warden,翠の森の守護騎士
+UI_ACH_CH2_DESC,通關第二章全部六座戰場,Clear all six stages of Chapter 2,第2章の全6ステージを突破する
+UI_ACH_CH3_TITLE,破霧星塔行者,Starlight Spire Walker,霧を払う星塔の旅人
+UI_ACH_CH3_DESC,通關第三章全部六座戰場,Clear all six stages of Chapter 3,第3章の全6ステージを突破する
+UI_ACH_CH4_TITLE,碧海潮汐領航,Tidebreaker Captain,蒼海の潮を越えて
+UI_ACH_CH4_DESC,通關第四章全部六座戰場,Clear all six stages of Chapter 4,第4章の全6ステージを突破する
+UI_ACH_CH5_TITLE,雙龍雪峰盟誓,Oath of Twin Peaks,双竜雪峰の誓い
+UI_ACH_CH5_DESC,通關第五章全部六座戰場,Clear all six stages of Chapter 5,第5章の全6ステージを突破する
+UI_ACH_CH6_TITLE,卡美洛黃金之王,Golden King of Camelot,キャメロットの黄金王
+UI_ACH_CH6_DESC,完成全六章史詩戰役迎向凱旋,Complete all six chapters of the royal campaign,全6章の物語を制覇して凱旋する
+UI_ACH_BOSS1_TITLE,鐵橋破黑甲,Bridge Breaker,鉄橋の黒騎士撃破
+UI_ACH_BOSS1_DESC,擊敗第一章守橋黑騎士,Defeat the Black Knight on the bridge,第1章の黒騎士を撃破する
+UI_ACH_BOSS2_TITLE,綠禮拜堂之勝,Chapel Challenger,緑の礼拝堂の勝者
+UI_ACH_BOSS2_DESC,在綠禮拜堂擊敗綠騎士,Defeat the Green Knight in his chapel,緑の礼拝堂で緑の騎士を撃破する
+UI_ACH_BOSS3_TITLE,碎鏡月影,Shattered Moon,鏡月を砕く光
+UI_ACH_BOSS3_DESC,看破鏡月幻陣擊敗摩根娜,Break Morgana's lunar mirror spell,鏡と月の陣を破りモルガナを撃破する
+UI_ACH_BOSS4_TITLE,平息深海怒濤,Kraken Tamer,深海の王を鎮めて
+UI_ACH_BOSS4_DESC,擊敗深海巨腕章魚王,Defeat the deep-sea Kraken Sovereign,深海のクラーケン王を撃破する
+UI_ACH_BOSS5_TITLE,冰火雙龍平息者,Peacemaker of Dragons,氷炎双竜の調停者
+UI_ACH_BOSS5_DESC,在雪峰擊敗紅龍與白龍,Overcome the Red and White Dragons,雪峰で赤竜と白竜を撃破する
+UI_ACH_COMBO10_TITLE,連斬初成,Swift Paws,十連撃の幕開け
+UI_ACH_COMBO10_DESC,在單場戰鬥達成 10 連擊,Reach a 10-hit combo in battle,戦闘中に10コンボを達成する
+UI_ACH_COMBO25_TITLE,無雙犬影,Unstoppable Knight,無双の黄金閃
+UI_ACH_COMBO25_DESC,在單場戰鬥達成 25 連擊,Reach a 25-hit combo in battle,戦闘中に25コンボを達成する
+UI_ACH_COMBO50_TITLE,五十連斬傳說,Legend of Fifty,五十連撃の伝説
+UI_ACH_COMBO50_DESC,在單場戰鬥達成 50 連擊,Reach a 50-hit combo in battle,戦闘中に50コンボを達成する
+UI_ACH_DODGE_TITLE,見切反擊,Razor Reflex,極限回避カウンター
+UI_ACH_DODGE_DESC,成功施展一次極限閃避反擊,Land a perfect-dodge counter strike,極限回避からの反撃を成功させる
+UI_ACH_GUARD_TITLE,並肩護陣,Shield Brothers,円卓の盾護陣
+UI_ACH_GUARD_DESC,呼叫同伴成功擋下致命攻擊,Block an enemy strike with Companion Guard,仲間の護陣で敵の攻撃を防ぎ切る
+UI_ACH_SYNERGY_TITLE,流派共鳴師,Arcane Tactician,流派シナジーの達人
+UI_ACH_SYNERGY_DESC,在實戰中觸發雙招式組合共鳴,Trigger a dual-technique combat synergy,実戦で二大技の連携共鳴を発動する
+UI_ACH_EVOLVE_TITLE,絕招覺醒,Master Evolution,奥義覚醒
+UI_ACH_EVOLVE_DESC,在冒險中完成一次把戲進化,Evolve a trick during an adventure,冒険中にワザを進化させる
+UI_ACH_CLIMAX_TITLE,圓桌四犬合擊,Round Table Finale,円卓四犬合撃
+UI_ACH_CLIMAX_DESC,在頭目戰發動圓桌合擊必殺技,Unleash a Round Table ultimate against a boss,ボス戦で円卓合撃の必殺技を放つ
+UI_ACH_LANCELOT_TITLE,銀槍柴犬入列,Sir Lancelot Joins,銀槍の柴犬参戦
+UI_ACH_LANCELOT_DESC,解鎖並肩作戰的柴犬蘭斯洛特,Unlock playable Sir Lancelot the Shiba,柴犬ランスロットを仲間に迎える
+UI_ACH_TRISTAN_TITLE,豎琴柯基入列,Sir Tristan Joins,竪琴のコーギー参戦
+UI_ACH_TRISTAN_DESC,解鎖並肩作戰的柯基崔斯坦,Unlock playable Sir Tristan the Corgi,コーギー・トリスタンを仲間に迎える
+UI_ACH_ROSTER_TITLE,圓桌八騎士齊聚,Full Round Table,円卓八騎士集結
+UI_ACH_ROSTER_DESC,集齊全部可出戰的傳說犬英雄,Unlock every playable dog hero in the roster,全プレイアブル犬騎士を集結させる
+UI_ACH_WARDROBE_TITLE,王室華服鑑賞家,Royal Outfitter,王室衣装の収集家
+UI_ACH_WARDROBE_DESC,在王室衣櫥換上專屬時裝外觀,Equip a royal costume in the Wardrobe,王室クローゼットで衣装を着替える
+UI_ACH_FORGE_TITLE,神兵鍛造師,Master Blacksmith,伝説の鍛冶職人
+UI_ACH_FORGE_DESC,在王室工坊取得史詩級神兵,Forge an Epic weapon or armor piece,王室工房でエピック装備を鍛造する
+UI_ACH_PET_TITLE,營火摸摸頭,Goodest Boy,焚き火のなでなで
+UI_ACH_PET_DESC,在營火旁溫柔撫摸金毛騎士,Pet Goldie warmly by the campfire,キャンプの焚き火で金毛騎士をなでる
+UI_ACH_EW5_TITLE,無盡試煉新星,Trial Initiate,試練の突破者
+UI_ACH_EW5_DESC,在無盡試煉突破第 5 波,Clear Wave 5 in Endless Trials,エンドレス試練で第5波を突破する
+UI_ACH_EW10_TITLE,十波試煉勇者,Trial Veteran,十波の猛者
+UI_ACH_EW10_DESC,在無盡試煉突破第 10 波,Clear Wave 10 in Endless Trials,エンドレス試練で第10波を突破する
+UI_ACH_EW20_TITLE,二十波圓桌名將,Trial Champion,二十波の円卓名将
+UI_ACH_EW20_DESC,在無盡試煉突破第 20 波,Clear Wave 20 in Endless Trials,エンドレス試練で第20波を突破する
+UI_ACH_EW50_TITLE,永恆試煉傳奇,Eternal Legend,永遠の試練伝説
+UI_ACH_EW50_DESC,在無盡試煉突破第 50 波,Clear Wave 50 in Endless Trials,エンドレス試練で第50波を突破する

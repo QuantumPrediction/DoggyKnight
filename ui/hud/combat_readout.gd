@@ -19,8 +19,8 @@ var _panel := StyleBoxFlat.new()
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	size = Vector2(WIDTH, HEIGHT)
-	_panel.bg_color = Color("102627b2")
-	_panel.border_color = Color("a68d62cc")
+	_panel.bg_color = Color("122b29d4")
+	_panel.border_color = Color("cfa65ecc")
 	_panel.set_border_width_all(1)
 	_panel.set_corner_radius_all(4)
 	action = _label(Vector2(4, 2), 6, 9)
@@ -48,8 +48,9 @@ func _label(at: Vector2, font_size: int = 6, row_height: float = 8.0) -> Label:
 
 func _on_status(value: Dictionary) -> void:
 	status = value.duplicate()
-	visible = not _ended and status.phase != &"unavailable"
-	if not visible:
+	var unavailable: bool = _ended or status.phase == &"unavailable"
+	if unavailable:
+		visible = false
 		return
 	var hero := String(status.hero)
 	if _hero != status.hero:
@@ -65,7 +66,7 @@ func _on_status(value: Dictionary) -> void:
 	elif warning_active:
 		key = "UI_TACTIC_WARNING_LOCKED" if int(status.get("locked_warning_count", 0)) > 0 else "UI_TACTIC_WARNING_TRACKING"
 	action.add_theme_color_override("font_color", Color("ffe0ae") if warning_active else Color("fff0cf"))
-	_panel.border_color = Color("edb779") if warning_active else Color("a68d62cc")
+	_panel.border_color = Color("edb779") if warning_active else Color("cfa65ecc")
 	_panel.set_border_width_all(2 if warning_active else 1)
 	action.text = tr(key)
 	if status.hero == &"archer":
@@ -100,6 +101,7 @@ func _on_status(value: Dictionary) -> void:
 		&"moving": dodge.text = tr("UI_TACTIC_ROLL_STOP")
 		&"busy": dodge.text = tr("UI_TACTIC_ROLL_BUSY")
 		_: dodge.text = tr("UI_TACTIC_ROLL_READY")
+	visible = not ControlsConfig.compact_hud() or warning_active or counter_active
 	queue_redraw()
 
 func _on_ended(_id: StringName) -> void:

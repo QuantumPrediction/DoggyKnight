@@ -37,112 +37,112 @@ CARDS = {
     "zh_TW": [
         {
             "file": "01_combat_action.png",
-            "src": "knight.png",
-            "tag": "金毛騎士",
-            "title": "等牠們靠近，一劍掃開",
-            "sub": "拖動走位，放手揮劍"
+            "src": "combat.png",
+            "tag": "單手繪本動作 RPG",
+            "title": "一指無雙・連雷彗星炸裂",
+            "sub": "拖動閃避、停步揮斬，流派連擊爽快清場"
         },
         {
             "file": "02_six_heroes_wardrobe.png",
-            "src": "mage.png",
-            "tag": "法師",
-            "title": "穿過包圍，回身施法",
-            "sub": "引開前排，留出施法的空間"
+            "src": "heroes.png",
+            "tag": "八大傳說犬騎士",
+            "title": "解鎖柴犬銀槍與圓桌夥伴",
+            "sub": "金毛騎士・蘭斯洛特・崔斯坦與王室衣櫥"
         },
         {
             "file": "03_roguelite_tricks.png",
-            "src": "archer.png",
-            "tag": "弓手",
-            "title": "拉開距離，瞄準後排",
-            "sub": "閃過追兵，停步放箭"
+            "src": "tricks.png",
+            "tag": "百變肉鴿流派",
+            "title": "連雷、彗星、迴風自由合成",
+            "sub": "每場冒險自組專屬神招，觸發高光共鳴"
         },
         {
             "file": "04_armory_forge.png",
-            "src": "card1.png",
-            "tag": "第一招",
-            "title": "連雷、彗星還是迴風？",
-            "sub": "每三擊，讓新招加入戰局"
+            "src": "boss.png",
+            "tag": "六大繪本頭目戰",
+            "title": "並肩圓桌・迎戰冰火雙龍",
+            "sub": "看破頭目預警、呼喚盾犬護陣逆轉戰局"
         },
         {
             "file": "05_knights_pass_camp.png",
-            "src": "card2.png",
-            "tag": "第二招",
-            "title": "敵人追上來了！",
-            "sub": "吠叫震敵、翻滾閃避，或撲向最近的對手"
+            "src": "camp.png",
+            "tag": "星夜營火 × 30 枚榮譽",
+            "title": "戰後摸摸頭・療癒營地小遊戲",
+            "sub": "星空營火與夥伴閒聊，零壓力輕鬆成長"
         }
     ],
     "en": [
         {
             "file": "01_combat_action.png",
-            "src": "knight.png",
-            "tag": "Knight",
-            "title": "One swing, a whole crowd",
-            "sub": "Drag to move. Lift your finger to swing."
+            "src": "combat.png",
+            "tag": "ONE-HAND STORYBOOK ARPG",
+            "title": "SLASH, CHAIN & UNLEASH",
+            "sub": "Drag to weave. Lift to strike with mythic combos."
         },
         {
             "file": "02_six_heroes_wardrobe.png",
-            "src": "mage.png",
-            "tag": "Mage",
-            "title": "Slip through the line",
-            "sub": "Draw the pack away and make room to cast."
+            "src": "heroes.png",
+            "tag": "8 LEGENDARY DOG KNIGHTS",
+            "title": "RALLY THE ROUND TABLE",
+            "sub": "Play Goldie, Sir Lancelot Shiba & Sir Tristan Corgi."
         },
         {
             "file": "03_roguelite_tricks.png",
-            "src": "archer.png",
-            "tag": "Archer",
-            "title": "Keep a step ahead",
-            "sub": "Dodge the chase. Stop to fire."
+            "src": "tricks.png",
+            "tag": "ROGUELITE SYNERGIES",
+            "title": "LIGHTNING, COMETS & GALES",
+            "sub": "Mix hand-painted tricks into explosive builds."
         },
         {
             "file": "04_armory_forge.png",
-            "src": "card1.png",
-            "tag": "First trick",
-            "title": "Lightning, stars or wind?",
-            "sub": "Your third hit unleashes a new trick."
+            "src": "boss.png",
+            "tag": "6 HAND-PAINTED BOSSES",
+            "title": "CONFRONT THE TWIN DRAGONS",
+            "sub": "Read telegraphs, summon shields & counterstrike."
         },
         {
             "file": "05_knights_pass_camp.png",
-            "src": "card2.png",
-            "tag": "Second trick",
-            "title": "Surrounded?",
-            "sub": "Bark to stun, roll to dodge or pounce on a foe."
+            "src": "camp.png",
+            "tag": "COZY CAMP & 30 TROPHIES",
+            "title": "PET GOLDIE BY THE FIRELIGHT",
+            "sub": "Starlit campfire minigames & Game Center trophies."
         }
     ],
     "ja": [
         {
             "file": "01_combat_action.png",
-            "src": "knight.png",
-            "tag": "騎士",
-            "title": "引きつけて、一気になぎ払え",
-            "sub": "指を動かして移動、離して攻撃"
+            "src": "combat.png",
+            "tag": "片手絵本アクションRPG",
+            "title": "一指無双・雷と彗星が炸裂",
+            "sub": "指一本で回避＆斬撃、連携コンボで爽快突破"
         },
         {
             "file": "02_six_heroes_wardrobe.png",
-            "src": "mage.png",
-            "tag": "魔法使い",
-            "title": "包囲を抜けて魔法を放て",
-            "sub": "敵を誘い出し、魔法を放つ隙を作ろう"
+            "src": "heroes.png",
+            "tag": "八人の伝説犬騎士",
+            "title": "柴犬銀槍や円卓の仲間と出陣",
+            "sub": "金毛騎士・ランスロット・トリスタンを解放"
         },
         {
             "file": "03_roguelite_tricks.png",
-            "src": "archer.png",
-            "tag": "弓使い",
-            "title": "間合いを取って狙い撃ち",
-            "sub": "追手をかわし、立ち止まって矢を放とう"
+            "src": "tricks.png",
+            "tag": "変幻自在のローグライト",
+            "title": "連雷・彗星・旋風で奥義連携",
+            "sub": "絵本カードを組み合わせて最強ビルドを創造"
         },
         {
             "file": "04_armory_forge.png",
-            "src": "card1.png",
-            "tag": "一つ目の技",
-            "title": "雷、彗星、それとも風？",
-            "sub": "攻撃のたびに近づく、三撃目の大技"
+            "src": "boss.png",
+            "tag": "六大絵本ボス決戦",
+            "title": "円卓総力・氷炎の双竜に挑め",
+            "sub": "予兆を見切り、仲間の護陣で反撃を決めろ"
         },
         {
             "file": "05_knights_pass_camp.png",
-            "src": "card2.png",
-            "tag": "二つ目の技",
-            "title": "追いつかれたら？",
-            "sub": "ほえてひるませるか、転がるか、飛びかかるか"
+            "src": "camp.png",
+            "tag": "星夜の焚き火 × 30の実績",
+            "title": "戦いの後は焚き火でなでなで",
+            "sub": "癒やしのキャンプ遊び＆Game Center実績対応"
         }
     ]
 }
@@ -413,16 +413,17 @@ def render_feature_graphic(locale: str, out_dir: Path) -> Path | None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate 1080x1920 trilingual storefront promo cards & 1024x500 feature graphics.")
     parser.add_argument("--out", type=Path, default=OUT_ROOT, help="Output root directory")
-    parser.add_argument("--frames", type=Path, help="Native action captures, by locale. Default: render with Godot.")
+    parser.add_argument("--frames", type=Path, help="Native action captures, by locale. Default: render via capture_flagship_showcase.tscn.")
     parser.add_argument("--portraits-only", action="store_true", help="Leave the existing feature graphics untouched")
     args = parser.parse_args()
     if args.frames:
         return generate(args)
-    from render_action import render
-    with tempfile.TemporaryDirectory() as tmp:
-        args.frames = Path(tmp)
-        render(args.frames)
-        return generate(args)
+    import os
+    import subprocess
+    godot = os.environ.get("GODOT", "godot")
+    subprocess.run([godot, "--path", str(ROOT), "res://tools/capture_flagship_showcase.tscn"], check=True)
+    args.frames = Path("/tmp/doggyknight_flagship_store")
+    return generate(args)
 
 
 def generate(args: argparse.Namespace) -> int:

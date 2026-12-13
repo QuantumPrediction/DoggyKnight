@@ -1,0 +1,672 @@
+{
+  "schema_version": 1,
+  "bundle_prefix": "com.quantumprediction.doggyknight.",
+  "total_achievements": 30,
+  "total_points": 970,
+  "leaderboards": [
+    {
+      "id": "endless_weekly",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.lb.endless_weekly",
+      "sort_order": "high_to_low",
+      "localizations": {
+        "zh-Hant": {
+          "title": "每週無盡試煉榜"
+        },
+        "en": {
+          "title": "Weekly Endless Trials"
+        },
+        "ja": {
+          "title": "週間エンドレス順位"
+        }
+      }
+    },
+    {
+      "id": "endless_alltime",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.lb.endless_alltime",
+      "sort_order": "high_to_low",
+      "localizations": {
+        "zh-Hant": {
+          "title": "傳說無盡最高波數"
+        },
+        "en": {
+          "title": "All-Time Endless Best"
+        },
+        "ja": {
+          "title": "歴代エンドレス最高波"
+        }
+      }
+    }
+  ],
+  "achievements": [
+    {
+      "id": "excalibur_drawn",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.excalibur_drawn",
+      "google_play_reference": "ach_excalibur_drawn",
+      "category": "story",
+      "points": 20,
+      "localizations": {
+        "zh-Hant": {
+          "title": "拔出王者之劍",
+          "description": "親手從青苔巨石中拔出傳說之劍"
+        },
+        "en": {
+          "title": "Blade of the Stone",
+          "description": "Draw Excalibur free from the mossy stone"
+        },
+        "ja": {
+          "title": "聖剣を抜きし者",
+          "description": "苔むした岩から伝説の聖剣を引き抜く"
+        }
+      }
+    },
+    {
+      "id": "ch1_clear",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.ch1_clear",
+      "google_play_reference": "ach_ch1_clear",
+      "category": "story",
+      "points": 25,
+      "localizations": {
+        "zh-Hant": {
+          "title": "破曉牧場英雄",
+          "description": "通關第一章全部六座戰場"
+        },
+        "en": {
+          "title": "Dawn of the Meadow",
+          "description": "Clear all six stages of Chapter 1"
+        },
+        "ja": {
+          "title": "夜明けの牧場の英雄",
+          "description": "第1章の全6ステージを突破する"
+        }
+      }
+    },
+    {
+      "id": "ch2_clear",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.ch2_clear",
+      "google_play_reference": "ach_ch2_clear",
+      "category": "story",
+      "points": 25,
+      "localizations": {
+        "zh-Hant": {
+          "title": "翠林守護騎士",
+          "description": "通關第二章全部六座戰場"
+        },
+        "en": {
+          "title": "Emerald Glade Warden",
+          "description": "Clear all six stages of Chapter 2"
+        },
+        "ja": {
+          "title": "翠の森の守護騎士",
+          "description": "第2章の全6ステージを突破する"
+        }
+      }
+    },
+    {
+      "id": "ch3_clear",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.ch3_clear",
+      "google_play_reference": "ach_ch3_clear",
+      "category": "story",
+      "points": 30,
+      "localizations": {
+        "zh-Hant": {
+          "title": "破霧星塔行者",
+          "description": "通關第三章全部六座戰場"
+        },
+        "en": {
+          "title": "Starlight Spire Walker",
+          "description": "Clear all six stages of Chapter 3"
+        },
+        "ja": {
+          "title": "霧を払う星塔の旅人",
+          "description": "第3章の全6ステージを突破する"
+        }
+      }
+    },
+    {
+      "id": "ch4_clear",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.ch4_clear",
+      "google_play_reference": "ach_ch4_clear",
+      "category": "story",
+      "points": 30,
+      "localizations": {
+        "zh-Hant": {
+          "title": "碧海潮汐領航",
+          "description": "通關第四章全部六座戰場"
+        },
+        "en": {
+          "title": "Tidebreaker Captain",
+          "description": "Clear all six stages of Chapter 4"
+        },
+        "ja": {
+          "title": "蒼海の潮を越えて",
+          "description": "第4章の全6ステージを突破する"
+        }
+      }
+    },
+    {
+      "id": "ch5_clear",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.ch5_clear",
+      "google_play_reference": "ach_ch5_clear",
+      "category": "story",
+      "points": 35,
+      "localizations": {
+        "zh-Hant": {
+          "title": "雙龍雪峰盟誓",
+          "description": "通關第五章全部六座戰場"
+        },
+        "en": {
+          "title": "Oath of Twin Peaks",
+          "description": "Clear all six stages of Chapter 5"
+        },
+        "ja": {
+          "title": "双竜雪峰の誓い",
+          "description": "第5章の全6ステージを突破する"
+        }
+      }
+    },
+    {
+      "id": "ch6_clear",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.ch6_clear",
+      "google_play_reference": "ach_ch6_clear",
+      "category": "story",
+      "points": 50,
+      "localizations": {
+        "zh-Hant": {
+          "title": "卡美洛黃金之王",
+          "description": "完成全六章史詩戰役迎向凱旋"
+        },
+        "en": {
+          "title": "Golden King of Camelot",
+          "description": "Complete all six chapters of the royal campaign"
+        },
+        "ja": {
+          "title": "キャメロットの黄金王",
+          "description": "全6章の物語を制覇して凱旋する"
+        }
+      }
+    },
+    {
+      "id": "boss_black_knight",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.boss_black_knight",
+      "google_play_reference": "ach_boss_black_knight",
+      "category": "boss",
+      "points": 25,
+      "localizations": {
+        "zh-Hant": {
+          "title": "鐵橋破黑甲",
+          "description": "擊敗第一章守橋黑騎士"
+        },
+        "en": {
+          "title": "Bridge Breaker",
+          "description": "Defeat the Black Knight on the bridge"
+        },
+        "ja": {
+          "title": "鉄橋の黒騎士撃破",
+          "description": "第1章の黒騎士を撃破する"
+        }
+      }
+    },
+    {
+      "id": "boss_green_knight",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.boss_green_knight",
+      "google_play_reference": "ach_boss_green_knight",
+      "category": "boss",
+      "points": 25,
+      "localizations": {
+        "zh-Hant": {
+          "title": "綠禮拜堂之勝",
+          "description": "在綠禮拜堂擊敗綠騎士"
+        },
+        "en": {
+          "title": "Chapel Challenger",
+          "description": "Defeat the Green Knight in his chapel"
+        },
+        "ja": {
+          "title": "緑の礼拝堂の勝者",
+          "description": "緑の礼拝堂で緑の騎士を撃破する"
+        }
+      }
+    },
+    {
+      "id": "boss_morgana",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.boss_morgana",
+      "google_play_reference": "ach_boss_morgana",
+      "category": "boss",
+      "points": 30,
+      "localizations": {
+        "zh-Hant": {
+          "title": "碎鏡月影",
+          "description": "看破鏡月幻陣擊敗摩根娜"
+        },
+        "en": {
+          "title": "Shattered Moon",
+          "description": "Break Morgana's lunar mirror spell"
+        },
+        "ja": {
+          "title": "鏡月を砕く光",
+          "description": "鏡と月の陣を破りモルガナを撃破する"
+        }
+      }
+    },
+    {
+      "id": "boss_kraken",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.boss_kraken",
+      "google_play_reference": "ach_boss_kraken",
+      "category": "boss",
+      "points": 30,
+      "localizations": {
+        "zh-Hant": {
+          "title": "平息深海怒濤",
+          "description": "擊敗深海巨腕章魚王"
+        },
+        "en": {
+          "title": "Kraken Tamer",
+          "description": "Defeat the deep-sea Kraken Sovereign"
+        },
+        "ja": {
+          "title": "深海の王を鎮めて",
+          "description": "深海のクラーケン王を撃破する"
+        }
+      }
+    },
+    {
+      "id": "boss_twin_dragons",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.boss_twin_dragons",
+      "google_play_reference": "ach_boss_twin_dragons",
+      "category": "boss",
+      "points": 40,
+      "localizations": {
+        "zh-Hant": {
+          "title": "冰火雙龍平息者",
+          "description": "在雪峰擊敗紅龍與白龍"
+        },
+        "en": {
+          "title": "Peacemaker of Dragons",
+          "description": "Overcome the Red and White Dragons"
+        },
+        "ja": {
+          "title": "氷炎双竜の調停者",
+          "description": "雪峰で赤竜と白竜を撃破する"
+        }
+      }
+    },
+    {
+      "id": "combo_10",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.combo_10",
+      "google_play_reference": "ach_combo_10",
+      "category": "combat",
+      "points": 15,
+      "localizations": {
+        "zh-Hant": {
+          "title": "連斬初成",
+          "description": "在單場戰鬥達成 10 連擊"
+        },
+        "en": {
+          "title": "Swift Paws",
+          "description": "Reach a 10-hit combo in battle"
+        },
+        "ja": {
+          "title": "十連撃の幕開け",
+          "description": "戦闘中に10コンボを達成する"
+        }
+      }
+    },
+    {
+      "id": "combo_25",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.combo_25",
+      "google_play_reference": "ach_combo_25",
+      "category": "combat",
+      "points": 25,
+      "localizations": {
+        "zh-Hant": {
+          "title": "無雙犬影",
+          "description": "在單場戰鬥達成 25 連擊"
+        },
+        "en": {
+          "title": "Unstoppable Knight",
+          "description": "Reach a 25-hit combo in battle"
+        },
+        "ja": {
+          "title": "無双の黄金閃",
+          "description": "戦闘中に25コンボを達成する"
+        }
+      }
+    },
+    {
+      "id": "combo_50",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.combo_50",
+      "google_play_reference": "ach_combo_50",
+      "category": "combat",
+      "points": 40,
+      "localizations": {
+        "zh-Hant": {
+          "title": "五十連斬傳說",
+          "description": "在單場戰鬥達成 50 連擊"
+        },
+        "en": {
+          "title": "Legend of Fifty",
+          "description": "Reach a 50-hit combo in battle"
+        },
+        "ja": {
+          "title": "五十連撃の伝説",
+          "description": "戦闘中に50コンボを達成する"
+        }
+      }
+    },
+    {
+      "id": "perfect_dodge_counter",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.perfect_dodge_counter",
+      "google_play_reference": "ach_perfect_dodge_counter",
+      "category": "combat",
+      "points": 25,
+      "localizations": {
+        "zh-Hant": {
+          "title": "見切反擊",
+          "description": "成功施展一次極限閃避反擊"
+        },
+        "en": {
+          "title": "Razor Reflex",
+          "description": "Land a perfect-dodge counter strike"
+        },
+        "ja": {
+          "title": "極限回避カウンター",
+          "description": "極限回避からの反撃を成功させる"
+        }
+      }
+    },
+    {
+      "id": "shield_guard_hero",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.shield_guard_hero",
+      "google_play_reference": "ach_shield_guard_hero",
+      "category": "combat",
+      "points": 25,
+      "localizations": {
+        "zh-Hant": {
+          "title": "並肩護陣",
+          "description": "呼叫同伴成功擋下致命攻擊"
+        },
+        "en": {
+          "title": "Shield Brothers",
+          "description": "Block an enemy strike with Companion Guard"
+        },
+        "ja": {
+          "title": "円卓の盾護陣",
+          "description": "仲間の護陣で敵の攻撃を防ぎ切る"
+        }
+      }
+    },
+    {
+      "id": "synergy_spark",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.synergy_spark",
+      "google_play_reference": "ach_synergy_spark",
+      "category": "combat",
+      "points": 30,
+      "localizations": {
+        "zh-Hant": {
+          "title": "流派共鳴師",
+          "description": "在實戰中觸發雙招式組合共鳴"
+        },
+        "en": {
+          "title": "Arcane Tactician",
+          "description": "Trigger a dual-technique combat synergy"
+        },
+        "ja": {
+          "title": "流派シナジーの達人",
+          "description": "実戦で二大技の連携共鳴を発動する"
+        }
+      }
+    },
+    {
+      "id": "trick_evolution",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.trick_evolution",
+      "google_play_reference": "ach_trick_evolution",
+      "category": "combat",
+      "points": 30,
+      "localizations": {
+        "zh-Hant": {
+          "title": "絕招覺醒",
+          "description": "在冒險中完成一次把戲進化"
+        },
+        "en": {
+          "title": "Master Evolution",
+          "description": "Evolve a trick during an adventure"
+        },
+        "ja": {
+          "title": "奥義覚醒",
+          "description": "冒険中にワザを進化させる"
+        }
+      }
+    },
+    {
+      "id": "round_table_climax",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.round_table_climax",
+      "google_play_reference": "ach_round_table_climax",
+      "category": "combat",
+      "points": 35,
+      "localizations": {
+        "zh-Hant": {
+          "title": "圓桌四犬合擊",
+          "description": "在頭目戰發動圓桌合擊必殺技"
+        },
+        "en": {
+          "title": "Round Table Finale",
+          "description": "Unleash a Round Table ultimate against a boss"
+        },
+        "ja": {
+          "title": "円卓四犬合撃",
+          "description": "ボス戦で円卓合撃の必殺技を放つ"
+        }
+      }
+    },
+    {
+      "id": "recruit_lancelot",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.recruit_lancelot",
+      "google_play_reference": "ach_recruit_lancelot",
+      "category": "roster",
+      "points": 30,
+      "localizations": {
+        "zh-Hant": {
+          "title": "銀槍柴犬入列",
+          "description": "解鎖並肩作戰的柴犬蘭斯洛特"
+        },
+        "en": {
+          "title": "Sir Lancelot Joins",
+          "description": "Unlock playable Sir Lancelot the Shiba"
+        },
+        "ja": {
+          "title": "銀槍の柴犬参戦",
+          "description": "柴犬ランスロットを仲間に迎える"
+        }
+      }
+    },
+    {
+      "id": "recruit_tristan",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.recruit_tristan",
+      "google_play_reference": "ach_recruit_tristan",
+      "category": "roster",
+      "points": 30,
+      "localizations": {
+        "zh-Hant": {
+          "title": "豎琴柯基入列",
+          "description": "解鎖並肩作戰的柯基崔斯坦"
+        },
+        "en": {
+          "title": "Sir Tristan Joins",
+          "description": "Unlock playable Sir Tristan the Corgi"
+        },
+        "ja": {
+          "title": "竪琴のコーギー参戦",
+          "description": "コーギー・トリスタンを仲間に迎える"
+        }
+      }
+    },
+    {
+      "id": "full_roster",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.full_roster",
+      "google_play_reference": "ach_full_roster",
+      "category": "roster",
+      "points": 50,
+      "localizations": {
+        "zh-Hant": {
+          "title": "圓桌八騎士齊聚",
+          "description": "集齊全部可出戰的傳說犬英雄"
+        },
+        "en": {
+          "title": "Full Round Table",
+          "description": "Unlock every playable dog hero in the roster"
+        },
+        "ja": {
+          "title": "円卓八騎士集結",
+          "description": "全プレイアブル犬騎士を集結させる"
+        }
+      }
+    },
+    {
+      "id": "royal_wardrobe",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.royal_wardrobe",
+      "google_play_reference": "ach_royal_wardrobe",
+      "category": "roster",
+      "points": 25,
+      "localizations": {
+        "zh-Hant": {
+          "title": "王室華服鑑賞家",
+          "description": "在王室衣櫥換上專屬時裝外觀"
+        },
+        "en": {
+          "title": "Royal Outfitter",
+          "description": "Equip a royal costume in the Wardrobe"
+        },
+        "ja": {
+          "title": "王室衣装の収集家",
+          "description": "王室クローゼットで衣装を着替える"
+        }
+      }
+    },
+    {
+      "id": "epic_forge",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.epic_forge",
+      "google_play_reference": "ach_epic_forge",
+      "category": "roster",
+      "points": 30,
+      "localizations": {
+        "zh-Hant": {
+          "title": "神兵鍛造師",
+          "description": "在王室工坊取得史詩級神兵"
+        },
+        "en": {
+          "title": "Master Blacksmith",
+          "description": "Forge an Epic weapon or armor piece"
+        },
+        "ja": {
+          "title": "伝説の鍛冶職人",
+          "description": "王室工房でエピック装備を鍛造する"
+        }
+      }
+    },
+    {
+      "id": "campfire_pats",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.campfire_pats",
+      "google_play_reference": "ach_campfire_pats",
+      "category": "camp",
+      "points": 20,
+      "localizations": {
+        "zh-Hant": {
+          "title": "營火摸摸頭",
+          "description": "在營火旁溫柔撫摸金毛騎士"
+        },
+        "en": {
+          "title": "Goodest Boy",
+          "description": "Pet Goldie warmly by the campfire"
+        },
+        "ja": {
+          "title": "焚き火のなでなで",
+          "description": "キャンプの焚き火で金毛騎士をなでる"
+        }
+      }
+    },
+    {
+      "id": "endless_w5",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.endless_w5",
+      "google_play_reference": "ach_endless_w5",
+      "category": "endless",
+      "points": 20,
+      "localizations": {
+        "zh-Hant": {
+          "title": "無盡試煉新星",
+          "description": "在無盡試煉突破第 5 波"
+        },
+        "en": {
+          "title": "Trial Initiate",
+          "description": "Clear Wave 5 in Endless Trials"
+        },
+        "ja": {
+          "title": "試練の突破者",
+          "description": "エンドレス試練で第5波を突破する"
+        }
+      }
+    },
+    {
+      "id": "endless_w10",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.endless_w10",
+      "google_play_reference": "ach_endless_w10",
+      "category": "endless",
+      "points": 30,
+      "localizations": {
+        "zh-Hant": {
+          "title": "十波試煉勇者",
+          "description": "在無盡試煉突破第 10 波"
+        },
+        "en": {
+          "title": "Trial Veteran",
+          "description": "Clear Wave 10 in Endless Trials"
+        },
+        "ja": {
+          "title": "十波の猛者",
+          "description": "エンドレス試練で第10波を突破する"
+        }
+      }
+    },
+    {
+      "id": "endless_w20",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.endless_w20",
+      "google_play_reference": "ach_endless_w20",
+      "category": "endless",
+      "points": 45,
+      "localizations": {
+        "zh-Hant": {
+          "title": "二十波圓桌名將",
+          "description": "在無盡試煉突破第 20 波"
+        },
+        "en": {
+          "title": "Trial Champion",
+          "description": "Clear Wave 20 in Endless Trials"
+        },
+        "ja": {
+          "title": "二十波の円卓名将",
+          "description": "エンドレス試練で第20波を突破する"
+        }
+      }
+    },
+    {
+      "id": "endless_w50",
+      "apple_game_center_id": "com.quantumprediction.doggyknight.ach.endless_w50",
+      "google_play_reference": "ach_endless_w50",
+      "category": "endless",
+      "points": 100,
+      "localizations": {
+        "zh-Hant": {
+          "title": "永恆試煉傳奇",
+          "description": "在無盡試煉突破第 50 波"
+        },
+        "en": {
+          "title": "Eternal Legend",
+          "description": "Clear Wave 50 in Endless Trials"
+        },
+        "ja": {
+          "title": "永遠の試練伝説",
+          "description": "エンドレス試練で第50波を突破する"
+        }
+      }
+    }
+  ]
+}

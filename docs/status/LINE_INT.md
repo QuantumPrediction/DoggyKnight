@@ -1,4 +1,11 @@
-# Integration checkpoint — Dual-AI Global Launch Release Candidate (v1.0.0-rc5 MERGED on `claude/sleepy-hawking-8cvkvl`)
+# Integration checkpoint — Flagship App Store Candidate (`v1.1.0-rc1` on `antigravity/appstore-flagship-v2`)
+
+## 2026-12-13 · `1.1.0-rc1` · `antigravity/appstore-flagship-v2`（統一 PR #63–#69 + Sprint 14 旗艦打磨，Draft PR 待檢閱）
+
+- **分支與基線**：基於 `refs/remotes/pr/69`（`int/first-testers` @ `f766c3d`，完整承接 `rc6`–`rc18` 54 筆提交與預設分支 `05d783e`），未合併、未啟用任何 live SDK，且 `assets/illustrated/**` 零改動。移除未引用之 30,931 行 `docs/validation/first-testers/{baseline,metrics}.json`。
+- **實作摘要**：120Hz ProMotion（`DisplayProfile` + `AppLifecycle` 冷啟動/前景套用）、語意化 CoreHaptics（`Haptics`）、fail-closed 30 成就 + 2 榜單 `GameCenterService` + 頂部 `AchievementToast` + `JourneyPanel`「榮譽」分頁、五聲音階經驗連響／連擊和聲／雙招共鳴爆裂／鎏金斬影／彈性暴擊跳字、Okabe-Ito 色覺友善網格預警（保持 4 參數覆寫相容 `VineWarning`）、精簡 HUD 與雙欄無障礙設定、12 道聖光拔劍、小螢幕 `HeroClassSelect` 無裁切排版、15 張零 PC 熱鍵多場景三語 `1080×1920` 宣傳卡、16.0 秒 `1080×1920` 30fps App Preview MP4（`2.72 MiB`）、`game_center_manifest.json`、`APP_STORE_EDITORIAL_PITCH.md` 與 `ART_ORDER_04_FLAGSHIP_JUICE.md`。
+- **實測驗證**：Godot 完整回歸 **`1,336 / 1,336 PASS`**（`0 failed, 0 broken files, 0 script errors`）、Web **`32 / 32 PASS`**、實機匯出 PCK **Android `76.22 MiB`（`79,921,360 B`）／iOS `76.22 MiB`（`79,921,424 B`）< `80 MiB`**、`preflight_mobile.py` **6/6 PASS**（`1,728 / 1,728` 三語鍵、`2,226` Noto CJK 字形 0 缺字、5 大 live SDK 旗標皆為 `false`）、OpenGL 實拍與預告片聯絡表目視驗收通過。既有 Godot 結束時殘留資源警告維持原狀。
+- **下一步具體行動**：擁有人審查並合併草稿 PR（並關閉已整併的 #63–#69）→ 填入 Apple Secrets 觸發 `iOS TestFlight` → 真機 iPhone 實測 + `G1` 真人盲測 → 派發 `ART_ORDER_04_FLAGSHIP_JUICE.md` 給 ChatGPT → 軟發售驗證留存與遞交 Apple 編輯自薦信。
 
 ## 2026-12-12 · 1.0.0-rc18 · 未發布
 

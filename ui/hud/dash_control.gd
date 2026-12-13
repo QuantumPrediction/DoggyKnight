@@ -5,8 +5,8 @@ extends Control
 ## standalone HUD unit-test touch-blocker invariants).
 
 const TOUCH_BLOCKER_GROUP: StringName = &"ui_touch_blocker"
-const READY_COLOR := Color("6be3b5")
-const ACTIVE_COLOR := Color("ffe28a")
+const READY_COLOR := Color("f2cb6d")
+const ACTIVE_COLOR := Color("fff0a8")
 const COOLDOWN_COLOR := Color("7d9c96")
 
 var button: Button
@@ -25,7 +25,7 @@ var _btn_style_cd: StyleBoxFlat
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	size = Vector2(30, 38)
-	_btn_style_ready = _make_style(Color("163d40"), Color("e2b968"), 1)
+	_btn_style_ready = _make_style(Color("143531"), Color("e2b968"), 1)
 	_btn_style_cd = _make_style(Color("102427"), Color("5b7874"), 1)
 
 	button = Button.new()
@@ -38,7 +38,7 @@ func _ready() -> void:
 	button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	button.add_theme_stylebox_override(&"normal", _btn_style_ready)
 	button.add_theme_stylebox_override(&"hover", _btn_style_ready)
-	button.add_theme_stylebox_override(&"pressed", _make_style(Color("24595c"), Color("ffe39b"), 2))
+	button.add_theme_stylebox_override(&"pressed", _make_style(Color("224f49"), Color("ffe39b"), 2))
 	button.add_theme_stylebox_override(&"disabled", _btn_style_cd)
 	button.add_to_group(TOUCH_BLOCKER_GROUP)
 	button.pressed.connect(_on_pressed)
@@ -76,7 +76,7 @@ func _on_pressed() -> void:
 	if button.disabled or _ended or _downed or get_tree().paused:
 		return
 	UiKit.tap_sound()
-	Haptics.play(&"light")
+	Haptics.play(&"dash")
 	ControlsConfig.emit_dash_requested()
 
 

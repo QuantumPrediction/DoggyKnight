@@ -1,11 +1,12 @@
 # The Golden Knight (`DoggyKnight`) — Commercial v1.0 Go-Live Runbook
 
-> **Scope**: Exact operator checklist to take the verified Unified Release Candidate (`v1.0.0-rc5`, `antigravity/dual-ai-commercial-foundation` / Draft PR #54) from **fail-closed staging** to **Google Play (Android AAB) + App Store (iOS Xcode)** global launch.  
+> **Scope**: Exact operator checklist to take the verified Flagship Release Candidate (`v1.1.0-rc1`, `antigravity/appstore-flagship-v2`, unifying `rc6–rc18` + Sprint 14 App Store Polish) from **fail-closed staging** to **Google Play (Android AAB) + App Store (iOS Xcode)** global launch.  
 > **Current Code Guardrails (DO NOT flip until Step 3 below)**:
 > - `platform/native_store_bridge.gd`: `LIVE_BILLING_ENABLED = false`
 > - `platform/ads.gd`: `PlatformAds.ENABLED = false`
 > - `platform/analytics.gd`: `PlatformAnalytics.ENABLED = false`
 > - `platform/cloud_save_bridge.gd`: `LIVE_CLOUD_ENABLED = false`
+> - `platform/game_center_service.gd`: `LIVE_GAME_CENTER_ENABLED = false`
 > - `export_presets.cfg`: keystores & Apple Team ID intentionally blank (no secrets in git).
 
 ---
@@ -22,7 +23,7 @@ TEST_TIMEOUT=900 bash tools/run_tests.sh
 ```
 
 Required green thresholds before signing any store build:
-- `export/preflight_mobile.py` (includes `export/release_audit.py`): **PREFLIGHT PASS** (estimated and exported mobile PCKs at or below 500 MiB each, all `ART_ORDER_02` icons/skins/banners/frames and `ART_ORDER_03` story sheets + playable Round Table heroes verified with SHA-256 parity, Android Adaptive safe circle `<= 138px`, 18 trilingual store promo assets present, 100% `zh_TW` / `en` / `ja` parity across `strings.csv` + `story.csv`, `docs/*` and offline store assets excluded on all mobile presets, zero secret keys in `export_presets.cfg`, zero duplicate `.wav` loops, all 4 live SDK flags verified fail-closed before Step 3).
+- `export/preflight_mobile.py` (includes `export/release_audit.py`): **PREFLIGHT PASS** (estimated and exported mobile PCKs at or below 500 MiB each, all `ART_ORDER_02` icons/skins/banners/frames and `ART_ORDER_03` story sheets + playable Round Table heroes verified with SHA-256 parity, Android Adaptive safe circle `<= 138px`, 18 trilingual store promo assets + 16s `1080×1920` App Preview MP4 + 30-trophy Game Center manifest present, 100% `zh_TW` / `en` / `ja` parity across `strings.csv` + `story.csv`, `docs/*` and offline store assets excluded on all mobile presets, zero secret keys in `export_presets.cfg`, zero duplicate `.wav` loops, all 5 live SDK flags verified fail-closed before Step 3).
 - `tools/run_tests.sh`: **0 failed, 0 broken files, 0 script errors**.
 
 ---
@@ -35,9 +36,10 @@ Required green thresholds before signing any store build:
    - In-app compliance verified: Royal Forge Drop Rates & Pity disclosure (`Shop -> Gems -> Drop Rates & Pity`, Apple Guideline 3.1.1 / Google Play) and opt-in Gameplay Analytics consent toggle + Privacy & Safety summary (`Settings -> Privacy & Safety`, default OFF).
 2. **Host Privacy Policies (HTTPS)**:
    - Publish [`store/privacy/index.html`](../store/privacy/index.html) (zero-dependency trilingual `#zh-Hant` / `#en` / `#ja` static page, synced with [`store/privacy_policy_zh-Hant.md`](../store/privacy_policy_zh-Hant.md), [`store/privacy_policy_en.md`](../store/privacy_policy_en.md), and [`store/privacy_policy_ja.md`](../store/privacy_policy_ja.md)) to GitHub Pages / Cloudflare Pages after replacing the placeholder support email, and enter the HTTPS URL in Google Play Console & App Store Connect.
-3. **Storefront Metadata & Pre-Built Visual Pack (`zh-Hant` / `en-US` / `ja-JP`)**:
+3. **Storefront Metadata, Pre-Built Visual Pack & App Preview (`zh-Hant` / `en-US` / `ja-JP`)**:
    - Copy approved ASO titles, subtitles, keywords, and descriptions from [`store/listing_zh-Hant.md`](../store/listing_zh-Hant.md), [`store/listing_en.md`](../store/listing_en.md), and [`store/listing_ja.md`](../store/listing_ja.md).
-   - Upload the **18 pre-generated, zero-Tofu opaque RGB store assets** under `store/screenshots/generated/{zh_TW,en,ja}/` (15 `1080×1920` portrait cards framed with `promo_frame_portrait.webp` + 3 localized `1024×500` Excalibur Feature Graphics) along with `assets/app_icon/icon_1024.png` (App Store) and `assets/app_icon/play_icon_512.png` (Google Play). Regenerate anytime via `python3 store/screenshots/generate_store_pack.py`.
+   - Upload the **18 pre-generated, zero-Tofu opaque RGB store assets** under `store/screenshots/generated/{zh_TW,en,ja}/` (15 `1080×1920` portrait cards framed with `promo_frame_portrait.webp` + 3 localized `1024×500` Excalibur Feature Graphics), the **16s `1080×1920` App Preview trailer** (`store/preview/app_preview_1080x1920.mp4`), and `assets/app_icon/icon_1024.png` (App Store) / `assets/app_icon/play_icon_512.png` (Google Play).
+   - Import the **30 achievements (970 pts) + 2 Endless leaderboards** from [`store/console/game_center_manifest.json`](../store/console/game_center_manifest.json) in App Store Connect → Game Center (and Play Games Services), and submit [`store/APP_STORE_EDITORIAL_PITCH.md`](../store/APP_STORE_EDITORIAL_PITCH.md) via Apple's *Promote Your App* form 6–8 weeks before global launch.
 4. **Create Canonical 12 In-App Product SKUs** (import directly via [`store/console/skus_google_play.csv`](../store/console/skus_google_play.csv) & [`store/console/skus_app_store.json`](../store/console/skus_app_store.json), generated from SSOT via `python3 store/generate_sku_pack.py` matching `NativeStoreBridge.SKU_MAP` 1-to-1):
 
 | Internal ID | Store SKU (`com.quantumprediction.doggyknight.*`) | Type | Ref USD (SSOT `catalog.tres`) |
@@ -59,9 +61,9 @@ Required green thresholds before signing any store build:
 
 ## Step 3 — Activate Native SDKs (Authorized Release Branch Only)
 
-1. Install official Godot 4.7.2 Android `GodotGooglePlayBilling` plugin & iOS `InAppStore` (StoreKit 2) plugin + AdMob / AppLovin MAX rewarded-video plugin (no forced interstitials or banners) + optional Firebase Analytics / Cloud Save plugins.
+1. Install official Godot 4.7.2 Android `GodotGooglePlayBilling` plugin & iOS `InAppStore` (StoreKit 2) + GameKit (`GameCenter`) plugin + AdMob / AppLovin MAX rewarded-video plugin (no forced interstitials or banners) + optional Firebase Analytics / Cloud Save plugins.
 2. Configure server receipt validation endpoint & live Rewarded Ad Unit IDs (placements: `revive`, `double_victory`, `daily_supply`).
-3. Flip `NativeStoreBridge.LIVE_BILLING_ENABLED = true`, `PlatformAds.ENABLED = true`, and (when ready) `PlatformAnalytics.ENABLED = true` / `CloudSaveBridge.LIVE_CLOUD_ENABLED = true` on the signed release branch only.
+3. Flip `NativeStoreBridge.LIVE_BILLING_ENABLED = true`, `PlatformAds.ENABLED = true`, `GameCenterService.LIVE_GAME_CENTER_ENABLED = true`, and (when ready) `PlatformAnalytics.ENABLED = true` / `CloudSaveBridge.LIVE_CLOUD_ENABLED = true` on the signed release branch only.
 
 ---
 

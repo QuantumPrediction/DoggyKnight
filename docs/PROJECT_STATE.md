@@ -1,5 +1,20 @@
 # 《黃金騎士》目前進度
 
+## 2026-12-13 · `1.1.0-rc1` · App Store 旗艦候選版（分支 `antigravity/appstore-flagship-v2`，統一 PR #63–#69 + Sprint 14 旗艦打磨，草稿 PR 待擁有人檢閱）
+
+從 `PR #69`（`int/first-testers` @ `f766c3d`，已完整包含 `PR #63`–`#68` 共 54 筆 `rc6`–`rc18` 提交與預設分支 `05d783e`）開出單一整合分支 `antigravity/appstore-flagship-v2`，清理未引用的 30,931 行暫存 JSON 檔（`docs/validation/first-testers/{baseline,metrics}.json`），並完成 **Sprint 14 App Store 旗艦打磨**：
+
+- **Apple 原生平台與無障礙（零改動 v13 存檔）**：新增 [`core/display_profile.gd`](../core/display_profile.gd)（120Hz ProMotion 偵測／冷啟動與前景恢復自動套用 via [`core/app_lifecycle.gd`](../core/app_lifecycle.gd) + iPad 畫面比例判定）、[`core/haptics.gd`](../core/haptics.gd)（語意化 CoreHaptics 震動曲線 `hit`/`crit`/`dash`/`combo_milestone`/`excalibur_tick`/`excalibur_burst`/`achievement` + `play_scaled`）、[`platform/game_center_service.gd`](../platform/game_center_service.gd)（嚴格 fail-closed `LIVE_GAME_CENTER_ENABLED = false`，30 項三語成就 970 分 + 2 個無盡排行榜 + 離線同步佇列）、[`core/controls_config.gd`](../core/controls_config.gd)（色覺友善、精簡戰鬥介面、120Hz 高幀率持久化）與 [`ui/shop/purchase_settings.gd`](../ui/shop/purchase_settings.gd) 雙欄無截斷設定列。
+- **戰鬥手感、音效與繪本 UI 一體化（100% 物理決定論零漂移）**：[`ui/audio/sfx.gd`](../ui/audio/sfx.gd) 五聲音階經驗吸取連響／連擊里程碑和聲／共鳴與成就號角；[`game/combat/swing_trail.gd`](../game/combat/swing_trail.gd) 鎏金斬擊殘影與火星；[`ui/hud/technique_brush.gd`](../ui/hud/technique_brush.gd) 雙招共鳴八芒金星爆裂；[`game/combat/damage_number.gd`](../game/combat/damage_number.gd) 彈性暴擊跳字；[`game/combat/attack_telegraph.gd`](../game/combat/attack_telegraph.gd) Okabe-Ito 色覺友善斜線網格預警（保持 4 參數簽名完全相容 `VineWarning` 子類）；[`ui/hud/achievement_toast.gd`](../ui/hud/achievement_toast.gd) 頂部安全區鎏金成就橫幅、[`ui/hud/dash_control.gd`](../ui/hud/dash_control.gd) 翡翠金徽章、[`ui/screens/excalibur_pull.gd`](../ui/screens/excalibur_pull.gd) 12 道旋轉日輪聖光與分段震動、[`ui/characters/journey_panel.gd`](../ui/characters/journey_panel.gd) 第 4 分頁「榮譽」（30 成就與排行榜），以及 [`ui/screens/class_select.gd`](../ui/screens/class_select.gd) 小螢幕三行完整顯示修潤。
+- **App Store 商店門面、實機預告片與編輯推薦包**：[`ui/common/ui_kit.gd`](../ui/common/ui_kit.gd) 新增 `force_touch_hints` 確保宣傳圖零 PC `Q` 鍵殘留；重建 **15 張三語 `1080×1920` 五大主題宣傳卡**（割草共鳴、八犬英雄、肉鴿流派、冰火雙龍頭目、星夜營火）＋ **16.0 秒 `1080×1920` 30fps App Preview 實機預告片**（[`store/preview/app_preview_1080x1920.mp4`](../store/preview/app_preview_1080x1920.mp4)，`2.72 MiB`，H.264 High + AAC 48kHz 雙聲道，含 `.gdignore` 零佔用 PCK）、[`store/console/game_center_manifest.json`](../store/console/game_center_manifest.json)、[`store/APP_STORE_EDITORIAL_PITCH.md`](../store/APP_STORE_EDITORIAL_PITCH.md) 與給 ChatGPT/Codex 的下一批工單 [`docs/collab/ART_ORDER_04_FLAGSHIP_JUICE.md`](collab/ART_ORDER_04_FLAGSHIP_JUICE.md)。
+- **完整驗證證據（全數於最終修改後實跑通過）**：
+  - `tools/run_tests.sh`（Godot `4.7.2-stable`）：**`1,336 / 1,336 PASS`**（`0 failed, 0 broken files, 0 script errors`，含新增 `test_sprint14_flagship_polish.gd` 8/8 PASS）。
+  - `node --test tests/web/*.test.cjs`：**`32 / 32 PASS`**。
+  - 實際匯出手機 PCK：**Android AAB `76.22 MiB`（`79,921,360` bytes）／iOS `76.22 MiB`（`79,921,424` bytes）< `80 MiB`**（仍餘 `3.78 MiB` 空間）。
+  - `python3 export/preflight_mobile.py`：**PREFLIGHT PASS（6/6 全綠）**，三語鍵 `1,317` strings + `411` story = **`1,728 / 1,728`**（Noto CJK 子集 `2,226` 字，0 缺字），5 大 live SDK 旗標全為 `false`（`LIVE_BILLING_ENABLED`、`PlatformAds.ENABLED`、`PlatformAnalytics.ENABLED`、`LIVE_CLOUD_ENABLED`、`LIVE_GAME_CENTER_ENABLED`），`assets/illustrated/**` 零改動。
+  - OpenGL 實機視覺驗收：4 張 Sprint 14 專項截圖 + 15 張三語商店宣傳卡 + 8 格預告片聯絡表（[`docs/validation/dual-ai-foundation/README.md`](validation/dual-ai-foundation/README.md)）逐張目視核過。既有 Godot 結束時殘留資源警告維持原狀。
+- **誠實完成度與剩餘外部關卡**：所有 Linux VM／程式碼／實機 OpenGL 視覺／商店素材／Apple 生態架構面已達 **~94%**；但以「App Store 最佳遊戲」總目標計，目前實測完成度約 **~74%**，剩餘 **~26%** 屬外部實體硬體與真人留存驗證（不可偽造）：① 合併本草稿 PR 並關閉已整併之 PR #63–#69；② 設定 Apple Secrets 觸發 `.github/workflows/ios-testflight.yml` 上真機 iPhone 120Hz 實測與 `G1` 6–8 位陌生玩家無提示盲測；③ 派發 `ART_ORDER_04_FLAGSHIP_JUICE.md` 給 ChatGPT/Codex；④ 軟發售驗證真實 D1/D7 留存與 StoreKit 2 沙盒購買並遞交 `APP_STORE_EDITORIAL_PITCH.md`。
+
 ## 2026-12-12 · 1.0.0-rc18 · 未發布
 
 rc18 沿用 rc17 的首兩關。按圖案邊界切出角色，保留原本的大小和站位。招式提示獨立一行，地面預警穿過按鈕時只淡化交疊的介面。1-4 的稻草人分批接近，隊長招式保留。三輪調整後，法師種子 7 可以無傷通過，未達每案至少受傷 8 點的 C3 門檻。

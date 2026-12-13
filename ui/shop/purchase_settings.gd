@@ -15,6 +15,9 @@ var language_button: Button
 var handedness_button: Button
 var double_tap_button: Button
 var flash_button: Button
+var colorblind_button: Button
+var compact_hud_button: Button
+var high_refresh_button: Button
 var analytics_button: Button
 var privacy_button: Button
 var _show_privacy := false
@@ -94,11 +97,55 @@ func _rebuild_contents() -> void:
 	double_tap_button.pressed.connect(_toggle_double_tap_ult)
 	controls_row.add_child(double_tap_button)
 
+	var display_row := HBoxContainer.new()
+	display_row.name = "DisplayRow"
+	display_row.add_theme_constant_override(&"separation", 3)
+	_page.add_child(display_row)
 	var quiet := ControlsConfig.reduce_flashes(controls_path)
-	flash_button = _button(tr("UI_CTRL_FLASH_LOW" if quiet else "UI_CTRL_FLASH_FULL"), _toggle_flashes, 22)
+	flash_button = UiKit.button(tr("UI_CTRL_FLASH_LOW" if quiet else "UI_CTRL_FLASH_FULL"), &"" if quiet else &"ButtonAlt", Vector2(0, 20))
 	flash_button.name = "ReduceFlashes"
+	flash_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	flash_button.clip_text = true
+	flash_button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	flash_button.add_theme_font_size_override(&"font_size", 7)
 	flash_button.toggle_mode = true
 	flash_button.set_pressed_no_signal(quiet)
+	flash_button.pressed.connect(_toggle_flashes)
+	display_row.add_child(flash_button)
+
+	var hr_on := ControlsConfig.high_refresh(controls_path)
+	high_refresh_button = UiKit.button(tr("UI_CTRL_HZ_120" if hr_on else "UI_CTRL_HZ_60"), &"" if hr_on else &"ButtonAlt", Vector2(0, 20))
+	high_refresh_button.name = "HighRefreshToggle"
+	high_refresh_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	high_refresh_button.clip_text = true
+	high_refresh_button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	high_refresh_button.add_theme_font_size_override(&"font_size", 7)
+	high_refresh_button.pressed.connect(_toggle_high_refresh)
+	display_row.add_child(high_refresh_button)
+
+	var a11y_row := HBoxContainer.new()
+	a11y_row.name = "AccessibilityRow"
+	a11y_row.add_theme_constant_override(&"separation", 3)
+	_page.add_child(a11y_row)
+	var cb_on := ControlsConfig.colorblind_safe(controls_path)
+	colorblind_button = UiKit.button(tr("UI_CTRL_CB_ON" if cb_on else "UI_CTRL_CB_OFF"), &"" if cb_on else &"ButtonAlt", Vector2(0, 20))
+	colorblind_button.name = "ColorblindSafeToggle"
+	colorblind_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	colorblind_button.clip_text = true
+	colorblind_button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	colorblind_button.add_theme_font_size_override(&"font_size", 7)
+	colorblind_button.pressed.connect(_toggle_colorblind)
+	a11y_row.add_child(colorblind_button)
+
+	var compact_on := ControlsConfig.compact_hud(controls_path)
+	compact_hud_button = UiKit.button(tr("UI_CTRL_HUD_COMPACT" if compact_on else "UI_CTRL_HUD_FULL"), &"" if compact_on else &"ButtonAlt", Vector2(0, 20))
+	compact_hud_button.name = "CompactHudToggle"
+	compact_hud_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	compact_hud_button.clip_text = true
+	compact_hud_button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	compact_hud_button.add_theme_font_size_override(&"font_size", 7)
+	compact_hud_button.pressed.connect(_toggle_compact_hud)
+	a11y_row.add_child(compact_hud_button)
 
 	var privacy_row := HBoxContainer.new()
 	privacy_row.name = "PrivacyRow"
@@ -175,6 +222,37 @@ func _toggle_flashes() -> void:
 		flash_button.set_pressed_no_signal(not quiet)
 		_feedback.text = tr("UI_SHOP_RESULT_SAVE_FAILED")
 		_feedback.show()
+
+
+func _toggle_colorblind() -> void:
+	if _busy:
+		return
+	var next_cb := not ControlsConfig.colorblind_safe(controls_path)
+	ControlsConfig.set_colorblind_safe(next_cb, controls_path)
+	UiKit.tap_sound()
+	_rebuild_contents()
+	colorblind_button.grab_focus(true)
+
+
+func _toggle_compact_hud() -> void:
+	if _busy:
+		return
+	var next_compact := not ControlsConfig.compact_hud(controls_path)
+	ControlsConfig.set_compact_hud(next_compact, controls_path)
+	UiKit.tap_sound()
+	_rebuild_contents()
+	compact_hud_button.grab_focus(true)
+
+
+func _toggle_high_refresh() -> void:
+	if _busy:
+		return
+	var next_hr := not ControlsConfig.high_refresh(controls_path)
+	ControlsConfig.set_high_refresh(next_hr, controls_path)
+	DisplayProfile.apply_refresh_preference(controls_path)
+	UiKit.tap_sound()
+	_rebuild_contents()
+	high_refresh_button.grab_focus(true)
 
 
 func _toggle_handedness() -> void:
