@@ -77,6 +77,7 @@ func setup(p_id: StringName, at: Vector2) -> void:
 
 func _ready() -> void:
 	add_to_group(GROUP)
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	collision_layer = Layers.ARENA
 	collision_mask = 0
 
@@ -121,6 +122,9 @@ func _draw() -> void:
 	draw_colored_polygon(shadow, Color(0.08, 0.06, 0.04, 0.34))
 	if prop_id == &"healing_fountain":
 		draw_arc(Vector2(0, -1), FOUNTAIN_HEAL_RADIUS, 0.0, TAU, 24, Color(0.42, 0.92, 0.84, 0.22), 1.0)
+		var buff_sheet := FlagshipArt.retain_for(self, FlagshipArt.BUFF_MEDALLIONS_PATH)
+		if buff_sheet != null:
+			draw_texture_rect_region(buff_sheet, Rect2(-5.5, -31.0, 11.0, 11.0), FlagshipArt.field_buff_region("magnet"), Color(1.0, 1.0, 1.0, 0.92))
 
 
 func _physics_process(delta: float) -> void:

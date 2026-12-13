@@ -254,3 +254,48 @@ func test_boss_cue_hud_follows_signal_and_clears_at_level_end() -> void:
 	EventBus.level_failed.emit(&"1-4")
 	assert_false(hud.boss_tactic.visible)
 	hud.queue_free()
+
+func test_bridge_charge_stops_before_the_protected_leader() -> void:
+	prepare()
+	arrive()
+	for existing in get_tree().get_nodes_in_group(&"enemy"):
+		existing.position = Vector2(32, 100)
+	var boss := spawn(&"black_knight", Vector2(140, 150)) as BlackKnightBoss
+	boss.global_position = dog.global_position + Vector2(19, 0)
+	boss.set_physics_process(false)
+	boss.target = player
+	boss._start_charge()
+	assert_eq(boss.bridge_pose(), 0)
+	boss._begin_charge()
+	assert_eq(boss.bridge_pose(), 1)
+	var before := GameState.vigor
+	boss._ai(1.0 / 60.0)
+	assert_eq(GameState.vigor, before)
+	assert_eq(boss.phase, BlackKnightBoss.Phase.CHARGE_RECOVER)
+	assert_eq(boss.bridge_pose(), 2)
+	assert_true(dog.rally_counter_given)
+	assert_eq(player.guard_chances, 1)
+	assert_eq(player.guard_followups, 0)
+	assert_false(dog.brace_bridge_charge(Vector2.LEFT), "one charge stopped per shield command")
+	var before_hit := boss.hp
+	player._start_windup()
+	player._swing()
+	assert_true(boss.hp < before_hit)
+	assert_eq(player.guard_followups, 1)
+	assert_almost_eq(player.equipment_combat.charged_left, 0.0)
+	boss._ai(boss._phase_left * 0.6)
+	assert_eq(boss.bridge_pose(), 3)
+	boss._ai(boss._phase_left + 0.01)
+	assert_eq(boss.bridge_pose(), -1)
+
+func test_charge_cannot_be_stopped_with_leader_outside_or_ahead() -> void:
+	prepare()
+	arrive()
+	player.global_position = dog.global_position + Vector2(45, 0)
+	assert_false(dog.brace_bridge_charge(Vector2.RIGHT))
+	player.global_position = dog.global_position - Vector2(8, 0)
+	assert_false(dog.brace_bridge_charge(Vector2.RIGHT))
+	assert_false(dog.rally_counter_given)
+	dog._cancel_rally()
+	player.global_position = dog.global_position + Vector2(8, 0)
+	assert_false(dog.brace_bridge_charge(Vector2.RIGHT))

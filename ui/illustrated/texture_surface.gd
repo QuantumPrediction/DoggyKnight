@@ -14,7 +14,13 @@ func _ready() -> void:
 	_source = get_parent() as Control
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_update()
+	visibility_changed.connect(_sync_visibility)
+	_sync_visibility()
+
+func _sync_visibility() -> void:
+	set_process(is_visible_in_tree())
+	if is_visible_in_tree():
+		_update()
 
 func _process(_delta: float) -> void:
 	_update()
@@ -33,7 +39,9 @@ func _update() -> void:
 	else:
 		original = _source.get("texture") as Texture2D
 	var path := original.resource_path if original != null else ""
-	var role := GameState.hero_class
+	var role := _ultimate_role
+	if _kind == "ultimate" or (path != _path and path.begins_with("res://assets/ui/ultimate_")):
+		role = UltimateArt.active_role()
 	if path != _path or (_kind == "ultimate" and _ultimate_role != role):
 		_path = path
 		_kind = ""

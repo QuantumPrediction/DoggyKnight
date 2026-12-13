@@ -155,6 +155,9 @@ func _make_card(trick: TrickData) -> Button:
 		var frequency := tr("UI_SHAKE_FIRST") % interval if current == 0 else tr("UI_SHAKE_RANK") % [ABILITY_TUNING.shake_interval(current), interval]
 		var damage := String.num(ABILITY_TUNING.shake_damage(target), 2).trim_suffix(".00").trim_suffix(".0")
 		description = frequency + "\n" + tr("UI_SHAKE_DAMAGE") % damage
+	var brief := progression != null and progression.opening_lesson
+	if brief:
+		description = tr("OPENING_" + String(trick.id).to_upper())
 	var desc := UiKit.wrapped_label(description, text_w, &"LabelSoft")
 	desc.name = "Description"
 	desc.add_theme_font_size_override(&"font_size", 9)
@@ -162,7 +165,7 @@ func _make_card(trick: TrickData) -> Button:
 	desc.position = Vector2(text_x, 21)
 	desc.size = Vector2(text_w, 30)
 	card.add_child(desc)
-	var recipe := FIELD_NOTES.recipe(trick, target, progression.get_deck() if progression != null else null)
+	var recipe := "" if brief else FIELD_NOTES.recipe(trick, target, progression.get_deck() if progression != null else null)
 	if not recipe.is_empty():
 		var note := UiKit.wrapped_label(recipe, text_w, &"LabelSoft")
 		note.name = "Recipe"

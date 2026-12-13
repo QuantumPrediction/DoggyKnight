@@ -16,6 +16,8 @@ var completed: bool = false
 var _holding: bool = false
 var _time: float = 0.0
 var _finish_timer: float = -1.0
+var _last_milestone: int = 0
+var achievement_state_path: String = GameCenterService.STATE_PATH
 
 var _panel: PanelContainer
 var _art_frame: Panel
@@ -141,10 +143,19 @@ func apply_pull_step(amount: float) -> void:
 		return
 	progress = clampf(progress + amount, 0.0, 1.0)
 	UiKit.play_sfx(&"ui_tap")
-	Haptics.play(&"light")
+	Haptics.play_scaled(&"excalibur_tick", 0.55 + progress * 0.75)
+	_check_tension_milestone()
 	_gauge_canvas.queue_redraw()
 	if progress >= 1.0:
 		_complete_pull()
+
+
+func _check_tension_milestone() -> void:
+	var step := int(floorf(progress * 4.0))
+	if step > _last_milestone and step < 4:
+		_last_milestone = step
+		Sfx.play(&"star", -6.0, 0.92 + float(step) * 0.16)
+		Haptics.play_scaled(&"excalibur_tick", 0.65 + float(step) * 0.2)
 
 
 func set_preview_progress(value: float) -> void:
@@ -169,8 +180,9 @@ func _complete_pull() -> void:
 	_pull_button.text = tr("UI_EXCALIBUR_PULL_DONE")
 	_pull_button.disabled = true
 	UiKit.play_fanfare(&"epic")
-	Haptics.play(&"heavy")
-	_flash.color.a = 0.72
+	Haptics.play(&"excalibur_burst")
+	GameCenterService.unlock("excalibur_drawn", achievement_state_path)
+	_flash.color.a = 0.0 if ControlsConfig.reduce_flashes() else 0.78
 	_finish_timer = 0.85
 	_gauge_canvas.queue_redraw()
 
@@ -189,6 +201,7 @@ func _process(delta: float) -> void:
 		return
 	if _holding:
 		progress = clampf(progress + HOLD_RATE * delta, 0.0, 1.0)
+		_check_tension_milestone()
 		if progress >= 1.0:
 			_complete_pull()
 	elif progress > 0.0:
@@ -216,20 +229,42 @@ func _input(event: InputEvent) -> void:
 func _draw_gauge() -> void:
 	var c := _gauge_canvas.size * 0.5
 	var radius := minf(_gauge_canvas.size.x, _gauge_canvas.size.y) * 0.42
+	var quiet := ControlsConfig.reduce_flashes()
+	# Rotating golden sunburst god-rays scaling with pull tension
+	if progress > 0.05 and not quiet:
+		var ray_count := 12
+		var ray_len := radius + 6.0 + progress * 16.0
+		for i in ray_count:
+			var a := _time * (0.65 + progress * 0.9) + TAU * float(i) / float(ray_count)
+			var w := 0.07 + progress * 0.04
+			var ray := PackedVector2Array([
+				c,
+				c + Vector2.from_angle(a - w) * ray_len,
+				c + Vector2.from_angle(a + w) * ray_len,
+			])
+			_gauge_canvas.draw_colored_polygon(ray, Color(1.0, 0.87, 0.44, 0.08 + progress * 0.16))
 	# Soft golden outer halo pulsing with pull progress
 	var pulse := 0.35 + 0.25 * sin(_time * 5.0)
-	_gauge_canvas.draw_circle(c, radius + 5.0, Color(0.96, 0.80, 0.38, 0.16 + progress * 0.32 * pulse))
-	_gauge_canvas.draw_circle(c, radius, Color("163438"))
+	_gauge_canvas.draw_circle(c, radius + 5.0 + progress * 3.0, Color(0.96, 0.80, 0.38, 0.16 + progress * 0.36 * pulse))
+	_gauge_canvas.draw_circle(c, radius, Color("143230"))
 	_gauge_canvas.draw_arc(c, radius, 0.0, TAU, 36, Color("8a6a38"), 2.0, true)
 	if progress > 0.005:
-		_gauge_canvas.draw_arc(c, radius - 2.0, -PI * 0.5, -PI * 0.5 + TAU * progress, 40,
-			Color("ffea92") if completed else Color("f3c969"), 4.0, true)
-	# Crisp minimalist golden sword silhouette rising as progress grows!
-	var lift := -progress * 8.0
+		_gauge_canvas.draw_arc(c, radius - 2.0, -PI * 0.5, -PI * 0.5 + TAU * progress, 44,
+			Color("ffef9e") if completed else Color("f3c969"), 4.2, true)
+	# Rising golden ember sparks around the stone
+	if progress > 0.1 and not quiet:
+		for i in 6:
+			var phase := fmod(_time * 1.1 + float(i) * 0.17, 1.0)
+			var sx := c.x + sin(float(i) * 2.1 + _time * 2.0) * (radius * 0.72)
+			var sy := c.y + radius * 0.55 - phase * (radius * 1.45)
+			_gauge_canvas.draw_circle(Vector2(sx, sy), 1.4 * (1.0 - phase * 0.5),
+				Color(1.0, 0.94, 0.65, (1.0 - phase) * progress * 0.9), true, -1.0, true)
+	# Crisp rising golden Excalibur silhouette!
+	var lift := -progress * 8.5
 	var tip := c + Vector2(0.0, -radius * 0.58 + lift)
 	var guard_y := c.y + radius * 0.20 + lift
 	var pommel := c + Vector2(0.0, radius * 0.48 + lift)
-	_gauge_canvas.draw_line(tip, Vector2(c.x, guard_y), Color("fff6d2"), 3.2, true)
-	_gauge_canvas.draw_line(Vector2(c.x - 9.0, guard_y), Vector2(c.x + 9.0, guard_y), Color("e5b95c"), 2.8, true)
+	_gauge_canvas.draw_line(tip, Vector2(c.x, guard_y), Color("fff9dc"), 3.5, true)
+	_gauge_canvas.draw_line(Vector2(c.x - 9.5, guard_y), Vector2(c.x + 9.5, guard_y), Color("f0c464"), 3.0, true)
 	_gauge_canvas.draw_line(Vector2(c.x, guard_y), pommel, Color("c28f3c"), 2.4, true)
-	_gauge_canvas.draw_circle(pommel, 2.5, Color("6ec2ff"))
+	_gauge_canvas.draw_circle(pommel, 2.7, Color("72cbff"))

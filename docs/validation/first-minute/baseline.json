@@ -1,0 +1,1386 @@
+{
+  "commit": "7346a3a06c52837ac9c5a119cfdae3de9eeef7ec",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "A1": 12,
+  "B12": {
+    "p99_us": [
+      1996,
+      2070,
+      1961,
+      2077,
+      2503
+    ],
+    "boss_us": [
+      1667034,
+      1678492,
+      1641977,
+      1756862,
+      1765299
+    ],
+    "median_p99_us": 2070,
+    "median_boss_us": 1678492
+  },
+  "pace": {
+    "engine": "4.7.2.stable.official.ed1daf0bf",
+    "fixed": [
+      "--speed=1",
+      "--chapter=1",
+      "--route=0",
+      "--build=route",
+      "--gear=none",
+      "--guard=off",
+      "--max-downs=3",
+      "--max-sim-seconds=360"
+    ],
+    "physics_fps": 60,
+    "sha256": {
+      "project.godot": "f39249b92dcc60c3a62727d72edabb58b3db625e2f8d145bee857c7ba5ecc3a8",
+      "tests/integration/escape_policy.gd": "5db4a0145baa7bb8dfa0c2598a4c167de6e9fd822ac41e4774538b4b6ad6d7c7",
+      "tests/integration/equipment_profiles.gd": "a5d384572963a02b86233271bdd7a67f8b53d1f66abb8443558a3c807c508195",
+      "tests/integration/playthrough_bot.gd": "df1e6e38f73d4299f5dbb430a5bd41228f3ba8f1949cff84742917581e967722",
+      "tests/integration/opening_pace_probe.gd": "3af1db01cba8baa61668503aefa721d1a4048a7a42c19b20e40fc5f2799ecbe4",
+      "tests/integration/opening_pace_probe.tscn": "a60a8cbaa2bf961fd7b942965a860e1d3d360affe1b9d6924afc5f0e5066127e",
+      "data/levels/level_1_1.tres": "e6b847cd73b90233e3a4b56f84f091832d935f89a511845220ebf25ba0f2f7b8",
+      "data/levels/level_1_2.tres": "50e1868827121c32edde487f8e38a3d75e3f589a54ad5080ab23872d2668f042",
+      "game/flow/wave_spawner.gd": "a53bdde4ee4ce09c87ec4594291540468225e82fd702d0043888707913b4aee9",
+      "game/progression/difficulty_data.gd": "37a2719d0ff504aea50dc8bc02852896f2c0187ebbe54eeb40a8780875005422",
+      "game/progression/difficulty.tres": "63ca33d5c02ccb2f1fd101bc8ed99019bd17aacf96bc3f513e14a383ee9a17f0",
+      "game/flow/flow_main.gd": "0028b7ad08b8a127317e7151e1eaab9485d11e9a3dac01e29b225c5871b6bf0c",
+      "game/flow/level_session.gd": "b9f3fbdb0d9c2c1aeb9e08356aeb644500e1793a53d4d7a9d9534f07f764a59a",
+      "game/flow/save_store.gd": "fe0f09df84b81da364ce55785e21e4df803f3a7ce64441442d48334dd2ca50cd",
+      "core/game_state.gd": "3cde9f4a6cde108bef9e938f522db5202990982a77685b4c7e33e6efacabbd1b",
+      "core/data/wave_data.gd": "981c5b14fb9c4bef9fa80213268c5e98a4cbe37eb452fe120a261357ebd1acd9",
+      "core/data/level_data.gd": "260f965d46dc7c977ce9ee7ab38fc90da9e88ae105d2849f64b2ac26d1c73685",
+      "core/data/spawn_entry.gd": "3056e1667c07842fc5c51b8b4459ef552f1f5abddc88a19e89855190b67dfd07"
+    },
+    "cases": [
+      {
+        "hero": "knight",
+        "seed": 7,
+        "policy": "cautious",
+        "exit_code": 0,
+        "messages": [],
+        "outcome": "opening_complete",
+        "downs": 0,
+        "route": "bulwark",
+        "attempts": [
+          {
+            "level_id": "1-1",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 16,
+            "damage_taken": 16,
+            "time_sec": 47.5666666666652,
+            "stars": 3,
+            "hero_level": 3,
+            "snacks_earned": 22,
+            "remaining_vigor": 84,
+            "build_tricks": [
+              "bark",
+              "bark",
+              "bark"
+            ],
+            "active_enemy_histogram": [
+              625,
+              630,
+              944,
+              339,
+              218
+            ],
+            "mean": 1.599056603773585,
+            "peak": 4,
+            "empty_pct": 22.677793904208997
+          },
+          {
+            "level_id": "1-2",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 24,
+            "damage_taken": 17,
+            "time_sec": 55.8499999999981,
+            "stars": 3,
+            "hero_level": 4,
+            "snacks_earned": 34,
+            "remaining_vigor": 83,
+            "build_tricks": [
+              "bark",
+              "bark",
+              "bark",
+              "sit"
+            ],
+            "active_enemy_histogram": [
+              724,
+              493,
+              576,
+              898,
+              328,
+              69,
+              165
+            ],
+            "mean": 2.1475561020596374,
+            "peak": 6,
+            "empty_pct": 22.25637872732862
+          }
+        ]
+      },
+      {
+        "hero": "knight",
+        "seed": 7,
+        "policy": "escape",
+        "exit_code": 0,
+        "messages": [],
+        "outcome": "opening_complete",
+        "downs": 0,
+        "route": "bulwark",
+        "attempts": [
+          {
+            "level_id": "1-1",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 16,
+            "damage_taken": 7,
+            "time_sec": 46.3166666666653,
+            "stars": 3,
+            "hero_level": 3,
+            "snacks_earned": 22,
+            "remaining_vigor": 93,
+            "build_tricks": [
+              "bark",
+              "bark",
+              "bark"
+            ],
+            "active_enemy_histogram": [
+              586,
+              623,
+              760,
+              402,
+              310
+            ],
+            "mean": 1.711674748228273,
+            "peak": 4,
+            "empty_pct": 21.857515852293922
+          },
+          {
+            "level_id": "1-2",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 24,
+            "damage_taken": 5,
+            "time_sec": 58.9833333333313,
+            "stars": 3,
+            "hero_level": 4,
+            "snacks_earned": 34,
+            "remaining_vigor": 95,
+            "build_tricks": [
+              "bark",
+              "bark",
+              "bark",
+              "sit"
+            ],
+            "active_enemy_histogram": [
+              484,
+              772,
+              695,
+              510,
+              236,
+              104,
+              542,
+              64,
+              34
+            ],
+            "mean": 2.6527172333623947,
+            "peak": 8,
+            "empty_pct": 14.065678581807614
+          }
+        ]
+      },
+      {
+        "hero": "knight",
+        "seed": 19,
+        "policy": "cautious",
+        "exit_code": 0,
+        "messages": [
+          "WARNING: 29 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 14 resources still in use at exit (run with --verbose for details)."
+        ],
+        "outcome": "opening_complete",
+        "downs": 0,
+        "route": "bulwark",
+        "attempts": [
+          {
+            "level_id": "1-1",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 16,
+            "damage_taken": 8,
+            "time_sec": 48.6166666666652,
+            "stars": 3,
+            "hero_level": 3,
+            "snacks_earned": 22,
+            "remaining_vigor": 92,
+            "build_tricks": [
+              "bark",
+              "bark",
+              "bark"
+            ],
+            "active_enemy_histogram": [
+              559,
+              578,
+              1076,
+              367,
+              239
+            ],
+            "mean": 1.6981199006739978,
+            "peak": 4,
+            "empty_pct": 19.829726853494147
+          },
+          {
+            "level_id": "1-2",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 24,
+            "damage_taken": 25,
+            "time_sec": 58.6833333333313,
+            "stars": 2,
+            "hero_level": 4,
+            "snacks_earned": 22,
+            "remaining_vigor": 83,
+            "build_tricks": [
+              "bark",
+              "bark",
+              "bark",
+              "sit"
+            ],
+            "active_enemy_histogram": [
+              702,
+              646,
+              543,
+              438,
+              395,
+              260,
+              371,
+              68
+            ],
+            "mean": 2.5205959684487294,
+            "peak": 7,
+            "empty_pct": 20.508326029798422
+          }
+        ]
+      },
+      {
+        "hero": "knight",
+        "seed": 19,
+        "policy": "escape",
+        "exit_code": 0,
+        "messages": [
+          "WARNING: 28 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 13 resources still in use at exit (run with --verbose for details)."
+        ],
+        "outcome": "opening_complete",
+        "downs": 0,
+        "route": "bulwark",
+        "attempts": [
+          {
+            "level_id": "1-1",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 16,
+            "damage_taken": 0,
+            "time_sec": 49.6999999999985,
+            "stars": 3,
+            "hero_level": 3,
+            "snacks_earned": 22,
+            "remaining_vigor": 100,
+            "build_tricks": [
+              "zoomies",
+              "bark",
+              "bark"
+            ],
+            "active_enemy_histogram": [
+              610,
+              471,
+              969,
+              585,
+              249
+            ],
+            "mean": 1.7891816920943135,
+            "peak": 4,
+            "empty_pct": 21.151178918169208
+          },
+          {
+            "level_id": "1-2",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 24,
+            "damage_taken": 12,
+            "time_sec": 58.449999999998,
+            "stars": 3,
+            "hero_level": 4,
+            "snacks_earned": 26,
+            "remaining_vigor": 88,
+            "build_tricks": [
+              "zoomies",
+              "bark",
+              "bark",
+              "bark"
+            ],
+            "active_enemy_histogram": [
+              671,
+              911,
+              462,
+              508,
+              376,
+              160,
+              55,
+              266
+            ],
+            "mean": 2.3041947785274273,
+            "peak": 7,
+            "empty_pct": 19.683191551774716
+          }
+        ]
+      },
+      {
+        "hero": "mage",
+        "seed": 7,
+        "policy": "cautious",
+        "exit_code": 0,
+        "messages": [
+          "WARNING: 16 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 5 resources still in use at exit (run with --verbose for details)."
+        ],
+        "outcome": "opening_complete",
+        "downs": 0,
+        "route": "spellweaver",
+        "attempts": [
+          {
+            "level_id": "1-1",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 16,
+            "damage_taken": 16,
+            "time_sec": 45.4166666666654,
+            "stars": 3,
+            "hero_level": 3,
+            "snacks_earned": 22,
+            "remaining_vigor": 59,
+            "build_tricks": [
+              "shake",
+              "shake",
+              "shake"
+            ],
+            "active_enemy_histogram": [
+              401,
+              997,
+              476,
+              555,
+              198
+            ],
+            "mean": 1.677198325085649,
+            "peak": 4,
+            "empty_pct": 15.26456033498287
+          },
+          {
+            "level_id": "1-2",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 24,
+            "damage_taken": 7,
+            "time_sec": 55.1833333333315,
+            "stars": 3,
+            "hero_level": 4,
+            "snacks_earned": 34,
+            "remaining_vigor": 68,
+            "build_tricks": [
+              "shake",
+              "shake",
+              "shake",
+              "fetch"
+            ],
+            "active_enemy_histogram": [
+              749,
+              870,
+              1003,
+              301,
+              290
+            ],
+            "mean": 1.5371926548397137,
+            "peak": 4,
+            "empty_pct": 23.311546840958606
+          }
+        ]
+      },
+      {
+        "hero": "mage",
+        "seed": 7,
+        "policy": "escape",
+        "exit_code": 0,
+        "messages": [],
+        "outcome": "opening_complete",
+        "downs": 0,
+        "route": "spellweaver",
+        "attempts": [
+          {
+            "level_id": "1-1",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 16,
+            "damage_taken": 0,
+            "time_sec": 42.3666666666655,
+            "stars": 3,
+            "hero_level": 3,
+            "snacks_earned": 22,
+            "remaining_vigor": 75,
+            "build_tricks": [
+              "roll",
+              "shake",
+              "fetch"
+            ],
+            "active_enemy_histogram": [
+              822,
+              760,
+              578,
+              190,
+              94
+            ],
+            "mean": 1.1710310965630115,
+            "peak": 4,
+            "empty_pct": 33.633387888707034
+          },
+          {
+            "level_id": "1-2",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 24,
+            "damage_taken": 0,
+            "time_sec": 60.4833333333312,
+            "stars": 3,
+            "hero_level": 5,
+            "snacks_earned": 34,
+            "remaining_vigor": 75,
+            "build_tricks": [
+              "roll",
+              "shake",
+              "fetch",
+              "shake",
+              "shake"
+            ],
+            "active_enemy_histogram": [
+              806,
+              887,
+              967,
+              568,
+              303
+            ],
+            "mean": 1.6247521948456527,
+            "peak": 4,
+            "empty_pct": 22.826394789011612
+          }
+        ]
+      },
+      {
+        "hero": "mage",
+        "seed": 19,
+        "policy": "cautious",
+        "exit_code": 0,
+        "messages": [],
+        "outcome": "opening_complete",
+        "downs": 0,
+        "route": "spellweaver",
+        "attempts": [
+          {
+            "level_id": "1-1",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 16,
+            "damage_taken": 8,
+            "time_sec": 44.8499999999987,
+            "stars": 3,
+            "hero_level": 3,
+            "snacks_earned": 22,
+            "remaining_vigor": 67,
+            "build_tricks": [
+              "spin",
+              "shake",
+              "shake"
+            ],
+            "active_enemy_histogram": [
+              488,
+              793,
+              744,
+              485,
+              83
+            ],
+            "mean": 1.568839182414192,
+            "peak": 4,
+            "empty_pct": 18.819899730042422
+          },
+          {
+            "level_id": "1-2",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 24,
+            "damage_taken": 16,
+            "time_sec": 57.199999999998,
+            "stars": 3,
+            "hero_level": 4,
+            "snacks_earned": 26,
+            "remaining_vigor": 59,
+            "build_tricks": [
+              "spin",
+              "shake",
+              "shake",
+              "shake"
+            ],
+            "active_enemy_histogram": [
+              903,
+              757,
+              742,
+              599,
+              333
+            ],
+            "mean": 1.6106778644271145,
+            "peak": 4,
+            "empty_pct": 27.084583083383322
+          }
+        ]
+      },
+      {
+        "hero": "mage",
+        "seed": 19,
+        "policy": "escape",
+        "exit_code": 0,
+        "messages": [
+          "WARNING: 15 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 6 resources still in use at exit (run with --verbose for details)."
+        ],
+        "outcome": "opening_complete",
+        "downs": 0,
+        "route": "spellweaver",
+        "attempts": [
+          {
+            "level_id": "1-1",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 16,
+            "damage_taken": 0,
+            "time_sec": 41.5166666666656,
+            "stars": 3,
+            "hero_level": 3,
+            "snacks_earned": 22,
+            "remaining_vigor": 75,
+            "build_tricks": [
+              "shake",
+              "shake",
+              "shake"
+            ],
+            "active_enemy_histogram": [
+              926,
+              743,
+              520,
+              76,
+              128
+            ],
+            "mean": 1.0543251149185122,
+            "peak": 4,
+            "empty_pct": 38.6961972419557
+          },
+          {
+            "level_id": "1-2",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 24,
+            "damage_taken": 0,
+            "time_sec": 59.6999999999979,
+            "stars": 3,
+            "hero_level": 4,
+            "snacks_earned": 26,
+            "remaining_vigor": 75,
+            "build_tricks": [
+              "shake",
+              "shake",
+              "shake",
+              "fetch"
+            ],
+            "active_enemy_histogram": [
+              944,
+              781,
+              1038,
+              619,
+              102
+            ],
+            "mean": 1.4701492537313432,
+            "peak": 4,
+            "empty_pct": 27.09529276693456
+          }
+        ]
+      },
+      {
+        "hero": "archer",
+        "seed": 7,
+        "policy": "cautious",
+        "exit_code": 0,
+        "messages": [],
+        "outcome": "opening_complete",
+        "downs": 0,
+        "route": "marksman",
+        "attempts": [
+          {
+            "level_id": "1-1",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 16,
+            "damage_taken": 8,
+            "time_sec": 45.2499999999987,
+            "stars": 3,
+            "hero_level": 3,
+            "snacks_earned": 22,
+            "remaining_vigor": 77,
+            "build_tricks": [
+              "roll",
+              "sniff",
+              "fetch"
+            ],
+            "active_enemy_histogram": [
+              527,
+              384,
+              1255,
+              288,
+              163
+            ],
+            "mean": 1.6851356515093618,
+            "peak": 4,
+            "empty_pct": 20.137562094000764
+          },
+          {
+            "level_id": "1-2",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 24,
+            "damage_taken": 88,
+            "time_sec": 74.4666666666637,
+            "stars": 2,
+            "hero_level": 5,
+            "snacks_earned": 30,
+            "remaining_vigor": 6,
+            "build_tricks": [
+              "roll",
+              "sniff",
+              "fetch",
+              "sniff",
+              "sniff"
+            ],
+            "active_enemy_histogram": [
+              625,
+              935,
+              838,
+              447,
+              227,
+              259,
+              139,
+              346,
+              242,
+              312
+            ],
+            "mean": 3.239130434782609,
+            "peak": 9,
+            "empty_pct": 14.302059496567505
+          }
+        ]
+      },
+      {
+        "hero": "archer",
+        "seed": 7,
+        "policy": "escape",
+        "exit_code": 0,
+        "messages": [],
+        "outcome": "opening_complete",
+        "downs": 0,
+        "route": "marksman",
+        "attempts": [
+          {
+            "level_id": "1-1",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 16,
+            "damage_taken": 0,
+            "time_sec": 40.6666666666656,
+            "stars": 3,
+            "hero_level": 3,
+            "snacks_earned": 22,
+            "remaining_vigor": 85,
+            "build_tricks": [
+              "sniff",
+              "sniff",
+              "sniff"
+            ],
+            "active_enemy_histogram": [
+              891,
+              591,
+              500,
+              220,
+              140
+            ],
+            "mean": 1.2002561912894962,
+            "peak": 4,
+            "empty_pct": 38.044406490179334
+          },
+          {
+            "level_id": "1-2",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 24,
+            "damage_taken": 7,
+            "time_sec": 55.1166666666648,
+            "stars": 3,
+            "hero_level": 4,
+            "snacks_earned": 34,
+            "remaining_vigor": 78,
+            "build_tricks": [
+              "sniff",
+              "sniff",
+              "sniff",
+              "shake"
+            ],
+            "active_enemy_histogram": [
+              616,
+              830,
+              763,
+              637,
+              291,
+              37,
+              35
+            ],
+            "mean": 1.815518853225304,
+            "peak": 6,
+            "empty_pct": 19.196011218448113
+          }
+        ]
+      },
+      {
+        "hero": "archer",
+        "seed": 19,
+        "policy": "cautious",
+        "exit_code": 0,
+        "messages": [
+          "WARNING: 26 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 11 resources still in use at exit (run with --verbose for details)."
+        ],
+        "outcome": "opening_complete",
+        "downs": 1,
+        "route": "marksman",
+        "attempts": [
+          {
+            "level_id": "1-1",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 16,
+            "damage_taken": 8,
+            "time_sec": 42.6666666666655,
+            "stars": 3,
+            "hero_level": 3,
+            "snacks_earned": 22,
+            "remaining_vigor": 77,
+            "build_tricks": [
+              "sniff",
+              "sniff",
+              "sniff"
+            ],
+            "active_enemy_histogram": [
+              676,
+              750,
+              642,
+              214,
+              180
+            ],
+            "mean": 1.3793663688058488,
+            "peak": 4,
+            "empty_pct": 27.457351746547523
+          },
+          {
+            "level_id": "1-2",
+            "difficulty": "normal",
+            "victory": false,
+            "kills": 16,
+            "damage_taken": 89,
+            "time_sec": 67.9499999999974,
+            "stars": 0,
+            "hero_level": 4,
+            "snacks_earned": 7,
+            "remaining_vigor": 0,
+            "build_tricks": [
+              "sniff",
+              "sniff",
+              "sniff",
+              "shake"
+            ],
+            "active_enemy_histogram": [
+              728,
+              576,
+              791,
+              237,
+              186,
+              0,
+              302,
+              30,
+              500,
+              556,
+              67,
+              6
+            ],
+            "mean": 3.8640361899974867,
+            "peak": 11,
+            "empty_pct": 18.29605428499623
+          },
+          {
+            "level_id": "1-2",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 24,
+            "damage_taken": 63,
+            "time_sec": 70.166666666664,
+            "stars": 2,
+            "hero_level": 4,
+            "snacks_earned": 20,
+            "remaining_vigor": 40,
+            "build_tricks": [
+              "sniff",
+              "sniff",
+              "sniff",
+              "shake"
+            ],
+            "active_enemy_histogram": [
+              808,
+              722,
+              690,
+              829,
+              151,
+              344,
+              272,
+              240,
+              37,
+              19
+            ],
+            "mean": 2.600194552529183,
+            "peak": 9,
+            "empty_pct": 19.64980544747082
+          }
+        ]
+      },
+      {
+        "hero": "archer",
+        "seed": 19,
+        "policy": "escape",
+        "exit_code": 0,
+        "messages": [
+          "WARNING: 29 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 13 resources still in use at exit (run with --verbose for details)."
+        ],
+        "outcome": "opening_complete",
+        "downs": 0,
+        "route": "marksman",
+        "attempts": [
+          {
+            "level_id": "1-1",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 16,
+            "damage_taken": 0,
+            "time_sec": 41.2499999999989,
+            "stars": 3,
+            "hero_level": 3,
+            "snacks_earned": 22,
+            "remaining_vigor": 85,
+            "build_tricks": [
+              "sniff",
+              "sniff",
+              "sniff"
+            ],
+            "active_enemy_histogram": [
+              823,
+              672,
+              586,
+              149,
+              147
+            ],
+            "mean": 1.2111905763567523,
+            "peak": 4,
+            "empty_pct": 34.623474968447624
+          },
+          {
+            "level_id": "1-2",
+            "difficulty": "normal",
+            "victory": true,
+            "kills": 24,
+            "damage_taken": 0,
+            "time_sec": 53.6666666666649,
+            "stars": 3,
+            "hero_level": 4,
+            "snacks_earned": 26,
+            "remaining_vigor": 85,
+            "build_tricks": [
+              "sniff",
+              "sniff",
+              "sniff",
+              "shake"
+            ],
+            "active_enemy_histogram": [
+              893,
+              724,
+              654,
+              659,
+              192
+            ],
+            "mean": 1.5301089045483665,
+            "peak": 4,
+            "empty_pct": 28.60345932094811
+          }
+        ]
+      }
+    ]
+  },
+  "knight": [
+    {
+      "seed": 7,
+      "policy": "cautious",
+      "cards": [
+        {
+          "kills": 7,
+          "kind": "route_knight",
+          "options": [],
+          "time": 23.1166666666666
+        },
+        {
+          "kills": 7,
+          "kind": "upgrade",
+          "options": [
+            "bark",
+            "fetch",
+            "gale_disc"
+          ],
+          "time": 23.8833333333333
+        },
+        {
+          "kills": 14,
+          "kind": "upgrade",
+          "options": [
+            "fetch",
+            "sniff",
+            "bark"
+          ],
+          "time": 43.6333333333321
+        }
+      ],
+      "frames": 2853,
+      "kills": {
+        "first": 5.73333333333332,
+        "tenth": 31.0833333333328
+      },
+      "p99_us": 2445,
+      "time": 47.5666666666652
+    },
+    {
+      "seed": 7,
+      "policy": "escape",
+      "cards": [
+        {
+          "kills": 7,
+          "kind": "route_knight",
+          "options": [],
+          "time": 22.0833333333334
+        },
+        {
+          "kills": 7,
+          "kind": "upgrade",
+          "options": [
+            "bark",
+            "fetch",
+            "gale_disc"
+          ],
+          "time": 22.8333333333333
+        },
+        {
+          "kills": 16,
+          "kind": "upgrade",
+          "options": [
+            "fetch",
+            "sniff",
+            "bark"
+          ],
+          "time": 46.3166666666653
+        }
+      ],
+      "frames": 2778,
+      "kills": {
+        "first": 5.48333333333332,
+        "tenth": 31.5833333333328
+      },
+      "p99_us": 2147,
+      "time": 46.3166666666653
+    },
+    {
+      "seed": 19,
+      "policy": "cautious",
+      "cards": [
+        {
+          "kills": 7,
+          "kind": "route_knight",
+          "options": [],
+          "time": 23.1666666666666
+        },
+        {
+          "kills": 7,
+          "kind": "upgrade",
+          "options": [
+            "sit",
+            "gale_disc",
+            "bark"
+          ],
+          "time": 23.9833333333333
+        },
+        {
+          "kills": 16,
+          "kind": "upgrade",
+          "options": [
+            "shake",
+            "starfall",
+            "bark"
+          ],
+          "time": 48.6166666666652
+        }
+      ],
+      "frames": 2916,
+      "kills": {
+        "first": 5.16666666666665,
+        "tenth": 31.4833333333328
+      },
+      "p99_us": 3094,
+      "time": 48.6166666666652
+    },
+    {
+      "seed": 19,
+      "policy": "escape",
+      "cards": [
+        {
+          "kills": 7,
+          "kind": "upgrade",
+          "options": [
+            "zoomies",
+            "bark",
+            "gale_disc"
+          ],
+          "time": 22.1833333333334
+        },
+        {
+          "kills": 7,
+          "kind": "route_knight",
+          "options": [],
+          "time": 22.2166666666667
+        },
+        {
+          "kills": 16,
+          "kind": "upgrade",
+          "options": [
+            "sit",
+            "zoomies",
+            "bark"
+          ],
+          "time": 49.6999999999985
+        }
+      ],
+      "frames": 2981,
+      "kills": {
+        "first": 5.08333333333332,
+        "tenth": 30.6999999999995
+      },
+      "p99_us": 2096,
+      "time": 49.6999999999985
+    }
+  ],
+  "A2": {
+    "control": 24.2,
+    "first": 29.25,
+    "pulled": true
+  },
+  "B1": {
+    "390x844": {
+      "px": 62,
+      "pct": 7.345971563981043,
+      "bbox": [
+        171,
+        532,
+        219,
+        593
+      ]
+    },
+    "360x640": {
+      "px": 62,
+      "pct": 9.6875,
+      "bbox": [
+        156,
+        430,
+        204,
+        491
+      ]
+    }
+  },
+  "C2": {
+    "zh_TW": [
+      "吠叫暈眩近敵。受擊 −10%，移速 −8%。守住護陣，再找空檔反擊。",
+      "停步向近敵撲擊。移速 +10%，受擊 +10%。找空檔突進，切忌久站。",
+      "拾取範圍 +50%、經驗 +20%",
+      "拾取範圍 +50%、經驗 +20%",
+      "拾取範圍 +30%，暴擊率 +8%"
+    ],
+    "en": [
+      "Bark stuns foes. Dmg −10%, Spd −8%. Hold guard and counter.",
+      "Pounce on stop. Spd +10%, Dmg +10%. Strike openings, stay agile.",
+      "Pickup range +50%, EXP +20%",
+      "Pickup range +50%, EXP +20%",
+      "Pickup range +30%, Crit chance +8%"
+    ],
+    "ja": [
+      "ワン吠えで敵を怯ませる。被弾−10%、速度−8%。",
+      "止まって飛びかかる。速度+10%、被弾+10%。",
+      "回収範囲 +50%、経験値 +20%",
+      "回収範囲 +50%、経験値 +20%",
+      "回収範囲 +30%、会心率 +8%"
+    ]
+  },
+  "C3": {
+    "zh_TW": [
+      {
+        "length": 34,
+        "text": "吠叫暈眩近敵。受擊 −10%，移速 −8%。守住護陣，再找空檔反擊。"
+      },
+      {
+        "length": 35,
+        "text": "停步向近敵撲擊。移速 +10%，受擊 +10%。找空檔突進，切忌久站。"
+      },
+      {
+        "length": 23,
+        "text": "震懾近敵 1.5→2 秒\n冷卻 8→6.8 秒"
+      },
+      {
+        "length": 17,
+        "text": "拾取範圍 +50%、經驗 +20%"
+      },
+      {
+        "length": 19,
+        "text": "每三擊穿擊後方敵人\n配彗星印可再落一星"
+      },
+      {
+        "length": 17,
+        "text": "拾取範圍 +50%、經驗 +20%"
+      },
+      {
+        "length": 17,
+        "text": "拾取範圍 +30%，暴擊率 +8%"
+      },
+      {
+        "length": 26,
+        "text": "震懾近敵 2→2.5 秒\n冷卻 6.8→5.78 秒"
+      }
+    ],
+    "en": [
+      {
+        "length": 59,
+        "text": "Bark stuns foes. Dmg −10%, Spd −8%. Hold guard and counter."
+      },
+      {
+        "length": 64,
+        "text": "Pounce on stop. Spd +10%, Dmg +10%. Strike openings, stay agile."
+      },
+      {
+        "length": 35,
+        "text": "Stuns nearby 1.5→2s\nCooldown 8→6.8s"
+      },
+      {
+        "length": 27,
+        "text": "Pickup range +50%, EXP +20%"
+      },
+      {
+        "length": 67,
+        "text": "Every 3rd hit pierces foes behind\nPair w/ Comet Seal to drop a star"
+      },
+      {
+        "length": 27,
+        "text": "Pickup range +50%, EXP +20%"
+      },
+      {
+        "length": 34,
+        "text": "Pickup range +30%, Crit chance +8%"
+      },
+      {
+        "length": 38,
+        "text": "Stuns nearby 2→2.5s\nCooldown 6.8→5.78s"
+      }
+    ],
+    "ja": [
+      {
+        "length": 25,
+        "text": "ワン吠えで敵を怯ませる。被弾−10%、速度−8%。"
+      },
+      {
+        "length": 24,
+        "text": "止まって飛びかかる。速度+10%、被弾+10%。"
+      },
+      {
+        "length": 22,
+        "text": "周囲ひるみ 1.5→2秒\n待機 8→6.8秒"
+      },
+      {
+        "length": 18,
+        "text": "回収範囲 +50%、経験値 +20%"
+      },
+      {
+        "length": 26,
+        "text": "3撃ごとに後方の敵を貫く風刃\n彗星の印と連携で追撃星"
+      },
+      {
+        "length": 18,
+        "text": "回収範囲 +50%、経験値 +20%"
+      },
+      {
+        "length": 17,
+        "text": "回収範囲 +30%、会心率 +8%"
+      },
+      {
+        "length": 25,
+        "text": "周囲ひるみ 2→2.5秒\n待機 6.8→5.78秒"
+      }
+    ]
+  },
+  "C5": {
+    "field": [
+      19.0,
+      246.0,
+      352.0,
+      448.0
+    ],
+    "max_channel_gt": 8,
+    "options": [
+      {
+        "option": "bark",
+        "tick": 0,
+        "pixels": 0,
+        "pct": 0.0,
+        "samples": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "option": "fetch",
+        "tick": 0,
+        "pixels": 0,
+        "pct": 0.0,
+        "samples": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "option": "gale_disc",
+        "tick": 12,
+        "pixels": 2318,
+        "pct": 1.469916801948052,
+        "samples": [
+          326,
+          320,
+          324,
+          1855,
+          2064,
+          2171,
+          2318,
+          2087,
+          2017,
+          2017,
+          2017,
+          2017,
+          2016,
+          2016,
+          2016,
+          2017,
+          2017,
+          2016
+        ]
+      }
+    ]
+  },
+  "boss": [
+    "BOSS 1 tick 229 telegraph true",
+    "BOSS 2 tick 224 telegraph true",
+    "BOSS 3 tick 240 telegraph true",
+    "BOSS 4 tick 228 telegraph true",
+    "BOSS 5 tick 228 telegraph true",
+    "BOSS 6 tick 228 telegraph true"
+  ],
+  "checks": {
+    "regression": [
+      1320,
+      0,
+      0
+    ],
+    "scripts": 0,
+    "web": [
+      29,
+      0
+    ],
+    "exit": {
+      "web": "0",
+      "mobile": "0",
+      "audit": "0",
+      "pace": "0",
+      "tests": "0"
+    },
+    "saves": [
+      "SAVED 1-1",
+      "SAVED 1-3",
+      "SAVED chapter"
+    ],
+    "mobile": 6,
+    "sdk_off": true,
+    "i18n": {
+      "strings_total_keys": 1217,
+      "strings_en_translated": 1217,
+      "strings_ja_translated": 1217,
+      "story_total_keys": 411,
+      "story_en_translated": 411,
+      "story_ja_translated": 411
+    },
+    "mb": 76.62
+  }
+}

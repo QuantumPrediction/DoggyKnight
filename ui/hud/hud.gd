@@ -1,7 +1,7 @@
 extends Control
 ## 戰鬥 HUD(C8、CP4,DEV_PLAN 4.4、4.9、4.10)。
 ##
-## 只聽 EventBus,不讀任何戰鬥節點。B 線把它放在第 10 層 CanvasLayer。
+## 戰鬥狀態來自 EventBus，預警圖形只供下方控制透明避讓。B 線把它放在第 10 層 CanvasLayer。
 ## - 左上:等級徽章、活力條(愛心;受擊有白色殘影、低活力時心跳)、經驗條、忠誠度條,
 ##   墊一塊半透明深色底板,在明亮的背景上也看得清楚
 ## - 右上:暫停按鈕(等同 Android 返回鍵:AppLifecycle.simulate_back())
@@ -26,7 +26,8 @@ const BOSS_BANNER_HOLD: float = 2.2
 ## 必殺技按鈕與戰鬥區右下角、安全區底邊的距離(避開系統手勢區)。
 const ULTIMATE_INSET: Vector2 = Vector2(6, 6)
 const ULTIMATE_BOTTOM_CLEARANCE: float = 14.0
-const BOSS_LEVEL_SUFFIX: String = "1-6"
+# The knight walks down through the upper band during the first second.
+const BOSS_WALK_IN := 1.0
 const INFO_INSET := 3.0
 
 var level_badge: TextureRect
@@ -63,15 +64,20 @@ var dash_control: DashControl
 var boss_tactic: Label
 var combat_readout: CombatReadout
 var character_label: Label
+var achievement_toast: AchievementToast
 
+var _warning_window := ShaderMaterial.new()
 var _plate: NinePatchRect
 var _bar_icons: Array[TextureRect] = []
 var _banner_queue: Array[Dictionary] = []
 var _banner_tween: Tween
 var _ultimate_ready: bool = false
 var _boss_level: bool = false
+var _header_banner := false
 var _boss_banner_shown: bool = false
-var _last_layout_key: String = ""
+var _last_safe_rect: Rect2
+var _last_screen_size: Vector2
+var _last_left_handed: bool
 var _time: float = 0.0
 var _pop_tween: Tween
 var _celebration_tween: Tween
@@ -84,10 +90,18 @@ var _trial_previous_best: int = 0
 var _trial_cleared: int = 0
 
 
+func _accent_volley(node: Node) -> void:
+	if node is TechniqueVolley and not ControlsConfig.reduce_flashes():
+		node.add_child.call_deferred(preload("res://ui/hud/technique_brush.gd").new())
+
+
 func _ready() -> void:
+	get_tree().node_added.connect(_accent_volley)
 	UiKit.setup_root(self)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build()
+	_setup_warning_window()
+	RenderingServer.frame_pre_draw.connect(_show_warnings_through_controls)
 	EventBus.vigor_changed.connect(_on_vigor_changed)
 	EventBus.exp_changed.connect(_on_exp_changed)
 	EventBus.leveled_up.connect(_on_leveled_up)
@@ -105,6 +119,8 @@ func _ready() -> void:
 	EventBus.combo_changed.connect(_on_combo_changed)
 	EventBus.player_damaged.connect(_on_player_damaged)
 	EventBus.snacks_changed.connect(_on_snacks_changed)
+	EventBus.trick_evolved.connect(_on_trick_evolved_achievement)
+	GameCenterService.connect_unlocked(_on_achievement_unlocked)
 	get_viewport().size_changed.connect(relayout)
 	_set_level(GameState.hero_level)
 	_on_vigor_changed(GameState.vigor, GameState.player_stats.max_vigor if GameState.player_stats else 100)
@@ -121,13 +137,88 @@ func _ready() -> void:
 	relayout()
 
 
+func _exit_tree() -> void:
+	GameCenterService.disconnect_unlocked(_on_achievement_unlocked)
+
+
+func _on_achievement_unlocked(spec: Dictionary) -> void:
+	if achievement_toast != null and is_inside_tree():
+		achievement_toast.enqueue(spec)
+
+
+func _on_trick_evolved_achievement(_evolved_id: StringName) -> void:
+	GameCenterService.unlock("trick_evolution")
+
+
 func _process(delta: float) -> void:
 	_time += delta
 	# 安全區可能在不改變畫面大小的情況下改變(例如沙盒切換模擬瀏海)。
-	var key := _layout_key()
-	if key != _last_layout_key:
+	if _last_safe_rect != SafeArea.get_safe_rect() or _last_screen_size != SafeArea.get_screen_size() or _last_left_handed != ControlsConfig.is_left_handed():
 		relayout()
 	_update_heartbeat()
+
+
+# Only change the control ink inside the warning. Buttons and hit testing
+# stay in the same canvas, with the same focus order and touch targets.
+func _setup_warning_window() -> void:
+	var shader := Shader.new()
+	shader.code = """
+shader_type canvas_item;
+uniform int count;
+uniform vec4 origin_axis[16];
+uniform vec4 extent[16];
+void fragment() {
+	vec2 pixel = SCREEN_UV / SCREEN_PIXEL_SIZE;
+	for (int i = 0; i < count; i++) {
+		vec2 v = pixel - origin_axis[i].xy;
+		vec2 axis = origin_axis[i].zw;
+		vec4 shape = extent[i];
+		float x = dot(v, axis);
+		float y = abs(dot(v, vec2(-axis.y, axis.x)));
+		float edge;
+		if (shape.y > 0.0) {
+			edge = max(max(-x, x - shape.x), y - shape.y);
+		} else {
+			edge = length(v) - shape.x;
+			if (shape.z > -1.0) {
+				edge = max(edge, y * shape.z - x * sqrt(max(0.0, 1.0 - shape.z*shape.z)));
+			}
+		}
+		COLOR.a *= smoothstep(shape.w, shape.w * 2.0, edge);
+	}
+}
+"""
+	_warning_window.shader = shader
+	for control in [ultimate_button, ultimate_label, guard_coach, combat_readout, companion_guard, dash_control]:
+		control.material = _warning_window
+		for child in control.find_children("*", "CanvasItem", true, false):
+			child.use_parent_material = true
+
+
+func _show_warnings_through_controls() -> void:
+	var axes := PackedVector4Array()
+	var sizes := PackedVector4Array()
+	var screen := get_viewport().get_final_transform()
+	for mark in get_tree().get_nodes_in_group(&"combat_fx"):
+		if not (mark is AttackTelegraph and mark.is_visible_in_tree()):
+			continue
+		var view: Transform2D = screen * mark.get_global_transform_with_canvas()
+		var unit := view.x.length()
+		var axis := view.basis_xform(mark.direction).normalized()
+		var line: bool = mark.shape == AttackTelegraph.Shape.LINE
+		var angle := cos(mark.half_angle) if mark.shape == AttackTelegraph.Shape.SECTOR else -1.0
+		axes.append(Vector4(view.origin.x, view.origin.y, axis.x, axis.y))
+		sizes.append(Vector4(mark.length if line else mark.radius, mark.width * 0.5 if line else 0.0,
+				0.0, 2.0) * unit)
+		sizes[-1].z = angle
+		if sizes.size() == 16:
+			break
+	_warning_window.set_shader_parameter("count", sizes.size())
+	if not sizes.is_empty():
+		axes.resize(16)
+		sizes.resize(16)
+		_warning_window.set_shader_parameter("origin_axis", axes)
+		_warning_window.set_shader_parameter("extent", sizes)
 
 
 # --------------------------------------------------------------------------
@@ -137,13 +228,33 @@ func _process(delta: float) -> void:
 func _build() -> void:
 	_plate = NinePatchRect.new()
 	_plate.name = "Plate"
-	_plate.texture = preload("res://assets/ui/hud_plate.png")
-	_plate.patch_margin_left = 4
-	_plate.patch_margin_top = 4
-	_plate.patch_margin_right = 4
-	_plate.patch_margin_bottom = 4
+	var custom_plate := FlagshipArt.hud_plate_texture()
+	if custom_plate != null:
+		_plate.texture = custom_plate
+		_plate.self_modulate = Color(1.0, 1.0, 1.0, 0.0)
+		var hi := NinePatchRect.new()
+		hi.name = "HiDpiPlate"
+		hi.texture = custom_plate
+		hi.patch_margin_left = 24
+		hi.patch_margin_top = 24
+		hi.patch_margin_right = 24
+		hi.patch_margin_bottom = 24
+		hi.position = Vector2(-2.0, -1.0)
+		hi.scale = Vector2(0.5, 0.5)
+		hi.self_modulate = Color(1.0, 1.0, 1.0, 0.94)
+		hi.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hi.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		_plate.add_child(hi)
+		_plate.resized.connect(func() -> void:
+			hi.size = (_plate.size + Vector2(4.0, 2.0)) * 2.0)
+	else:
+		_plate.texture = preload("res://assets/ui/hud_plate.png")
+		_plate.patch_margin_left = 4
+		_plate.patch_margin_top = 4
+		_plate.patch_margin_right = 4
+		_plate.patch_margin_bottom = 4
+		_plate.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_plate.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(_plate)
 
 	level_badge = UiKit.texture_rect(preload("res://assets/ui/level_badge.png"))
@@ -268,6 +379,10 @@ func _build() -> void:
 	boss_tactic.add_theme_color_override("font_outline_color", Color("102923"))
 	boss_tactic.add_theme_constant_override("outline_size", 2)
 	boss_tactic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	boss_tactic.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var backing := StyleBoxFlat.new()
+	backing.bg_color = Color("142c2c")
+	boss_tactic.add_theme_stylebox_override("normal", backing)
 	boss_tactic.visible = false
 	add_child(boss_tactic)
 
@@ -308,6 +423,10 @@ func _build() -> void:
 	celebration_label.add_theme_constant_override(&"shadow_offset_y", 1)
 	celebration.add_child(celebration_label)
 	add_child(celebration)
+
+	achievement_toast = AchievementToast.new()
+	achievement_toast.name = "AchievementToast"
+	add_child(achievement_toast)
 
 	cut_in = CutIn.new()
 	cut_in.name = "CutIn"
@@ -365,13 +484,11 @@ func _make_bar(bar_name: String, fill: Color, light: Color, dark: Color, icon: T
 # 版面
 # --------------------------------------------------------------------------
 
-func _layout_key() -> String:
-	return "%s|%s|%s" % [SafeArea.get_safe_rect(), SafeArea.get_screen_size(), ControlsConfig.is_left_handed()]
-
-
 func relayout() -> void:
-	_last_layout_key = _layout_key()
-	apply_layout(SafeArea.get_safe_rect(), SafeArea.get_game_rect())
+	_last_safe_rect = SafeArea.get_safe_rect()
+	_last_screen_size = SafeArea.get_screen_size()
+	_last_left_handed = ControlsConfig.is_left_handed()
+	apply_layout(_last_safe_rect, SafeArea.get_game_rect())
 
 
 ## 依安全區與遊戲區排列所有元件(畫面座標,邏輯像素)。測試可直接呼叫。
@@ -404,13 +521,22 @@ func apply_layout(safe: Rect2, game: Rect2) -> void:
 	var bottom := _layout_info_row(bar_x, y, _plate.position.x + plate_width - INFO_INSET)
 	_plate.size = Vector2(plate_width, ceilf(bottom + INFO_INSET - _plate.position.y))
 	character_label.size = character_label.get_minimum_size()
-	character_label.position = Vector2(top_left.x, _plate.position.y + _plate.size.y + 1.0).floor()
+	if boss_bar.visible and not is_endless():
+		# Keep both counters on the same row above the optional instruction.
+		character_label.position = Vector2(_plate.get_rect().end.x - character_label.size.x - INFO_INSET,
+				snack_label.get_rect().get_center().y - character_label.size.y * 0.5).floor()
+	else:
+		character_label.position = Vector2(top_left.x, _plate.get_rect().end.y + 1.0).floor()
 
 	var boss_w := floorf(minf(160.0, safe.size.x - MARGIN * 2 - 8))
 	boss_bar.layout(boss_w)
+	if boss_tactic.visible:
+		var width := plate_width - INFO_INSET * 2.0
+		preload("res://ui/illustrated/fieldcraft_art.gd").fit_label(boss_tactic, boss_tactic.text, width, 7, 6)
+		boss_tactic.size = Vector2(width, maxf(11, boss_tactic.get_minimum_size().y))
+		boss_tactic.position = Vector2(bar_x, _plate.get_rect().end.y - 1.0)
+		_plate.size.y += boss_tactic.size.y + INFO_INSET - 1.0
 	boss_bar.position = Vector2(floorf(safe.get_center().x - boss_w * 0.5), _plate.get_rect().end.y + 5.0)
-	boss_tactic.position = Vector2(boss_bar.position.x, boss_bar.position.y + boss_bar.size.y + 1)
-	boss_tactic.size = Vector2(boss_w, 11)
 
 	combo.position = Vector2(floorf(safe.end.x - MARGIN - combo.size.x),
 			_plate.get_rect().end.y + (29.0 if boss_bar.visible else 5.0))
@@ -448,6 +574,12 @@ func apply_layout(safe: Rect2, game: Rect2) -> void:
 
 
 func _layout_banner(safe: Rect2) -> void:
+	if _header_banner:
+		# Use the two meter rows inside the plate. Vigor and pause remain exposed.
+		var plate := _plate.get_rect()
+		banner.size = Vector2(plate.size.x, maxf(16, banner.get_minimum_size().y))
+		banner.position = Vector2(plate.position.x, plate.position.y + 11)
+		return
 	banner.size = banner.get_minimum_size()
 	var cx := safe.position.x + safe.size.x * 0.5
 	var y := _plate.get_rect().end.y + (31.0 if boss_bar.visible or _boss_level else 9.0)
@@ -572,6 +704,8 @@ func _on_ultimate_pressed() -> void:
 func _on_ultimate_used() -> void:
 	_hide_ultimate()
 	var boss_climax := _boss_level or (boss_bar != null and boss_bar.visible)
+	if boss_climax:
+		GameCenterService.unlock("round_table_climax")
 	cut_in.play(CONFIG.cut_in_time, [_plate, level_badge, pause_button, character_label,
 			boss_bar, boss_tactic, guard_coach, companion_guard, dash_control,
 			combat_readout, ultimate_button, ultimate_label, banner, resonance_icon, resonance_label], boss_climax)
@@ -628,13 +762,19 @@ func _on_boss_appeared(enemy_id: StringName) -> void:
 	boss_bar.set_boss(enemy_id)
 	if not _boss_banner_shown:
 		_boss_banner_shown = true
-		# 稍等一下:A 線緊接著發 boss_hp_changed,血條出現後橫幅才排在它下面
+		# Pair the entrance with the incoming health bar.
 		queue_banner(tr("UI_BOSS") if _boss_level else tr("UI_MIDBOSS"), BOSS_BANNER_HOLD, true, 0.05)
 	relayout()
 
 
 func _on_combo_changed(count: int) -> void:
 	combo.set_count(count)
+	if count >= 50:
+		GameCenterService.unlock("combo_50")
+	elif count >= 25:
+		GameCenterService.unlock("combo_25")
+	elif count >= 10:
+		GameCenterService.unlock("combo_10")
 
 
 func _on_level_started(level_id: StringName) -> void:
@@ -667,7 +807,7 @@ func _on_level_started(level_id: StringName) -> void:
 		delay = CONFIG.title_card_time
 	if _boss_level:
 		_boss_banner_shown = true
-		queue_banner(tr("UI_BOSS"), BOSS_BANNER_HOLD, true, delay)
+		queue_banner(tr("UI_BOSS"), BOSS_BANNER_HOLD, true, delay + BOSS_WALK_IN)
 	relayout()
 
 
@@ -752,6 +892,11 @@ func _on_trial_clear(index: int) -> void:
 	_trial_cleared = index
 	_show_trial_best()
 	relayout()
+	GameCenterService.submit_score("endless_weekly", index)
+	GameCenterService.submit_score("endless_alltime", index)
+	for pair: Array in [[5, "endless_w5"], [10, "endless_w10"], [20, "endless_w20"], [50, "endless_w50"]]:
+		if index >= int(pair[0]):
+			GameCenterService.unlock(String(pair[1]))
 	if index > _trial_previous_best and not _endless_record_shown:
 		_endless_record_shown = true
 		var key := "UI_TRIAL_FIRST_CLEAR" if _trial_previous_best == 0 else "UI_ENDLESS_NEW_BEST"
@@ -769,9 +914,21 @@ func _on_boss_phase_changed(phase: int) -> void:
 		queue_banner(angry, BOSS_BANNER_HOLD, true)
 
 
-func _on_level_completed(_level_id: StringName) -> void:
+func _on_level_completed(level_id: StringName) -> void:
 	boss_bar.spell_sign.suspend(true)
 	boss_tactic.hide()
+	var id := String(level_id)
+	var boss_map := {
+		"1-6": ["ch1_clear", "boss_black_knight"],
+		"2-6": ["ch2_clear", "boss_green_knight"],
+		"3-6": ["ch3_clear", "boss_morgana"],
+		"4-6": ["ch4_clear", "boss_kraken"],
+		"5-6": ["ch5_clear", "boss_twin_dragons"],
+		"6-6": ["ch6_clear"],
+	}
+	if boss_map.has(id):
+		for ach_id: String in boss_map[id]:
+			GameCenterService.unlock(ach_id)
 	celebrate()
 
 
@@ -824,7 +981,7 @@ func _spawn_fx(scene: PackedScene, at: Vector2) -> CPUParticles2D:
 
 static func is_boss_level(level_id: StringName) -> bool:
 	var id := String(level_id)
-	return id.ends_with(BOSS_LEVEL_SUFFIX) or id.ends_with(BOSS_LEVEL_SUFFIX.replace("-", "_")) or id.contains("boss")
+	return id.ends_with("-6") or id.ends_with("_6") or id.contains("boss")
 
 
 # --------------------------------------------------------------------------
@@ -863,12 +1020,26 @@ func _next_banner() -> void:
 		_banner_tween.tween_callback(_next_banner)
 		return
 	_banner_queue.pop_front()
+	_header_banner = item["text"] in [tr("UI_BOSS"), tr("UI_MIDBOSS"), tr("UI_WAVE_FINAL")]
+	if _header_banner:
+		var ribbon := StyleBoxFlat.new()
+		ribbon.bg_color = Color("182838")
+		ribbon.border_color = Color("d8ae63")
+		ribbon.set_border_width_all(1)
+		ribbon.set_corner_radius_all(3)
+		banner.add_theme_stylebox_override("panel", ribbon)
+		banner_label.add_theme_font_size_override("font_size", 9)
+		banner_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		banner_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	else:
+		banner.remove_theme_stylebox_override("panel")
+		banner_label.remove_theme_font_size_override("font_size")
 	banner_label.text = item["text"]
-	banner.self_modulate = Color(PaletteColors.VIOLET) if item["boss"] else Color.WHITE
+	banner.self_modulate = Color(PaletteColors.VIOLET) if item["boss"] and not _header_banner else Color.WHITE
 	banner.visible = true
 	_layout_banner(SafeArea.get_safe_rect())
 	var rest := banner.position
-	banner.position = rest - Vector2(0, 6)
+	banner.position = rest if _header_banner else rest - Vector2(0, 6)
 	banner.modulate.a = 0.0
 	_banner_tween = create_tween()
 	_banner_tween.tween_property(banner, "position", rest, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -893,13 +1064,17 @@ func _on_boss_intent(enemy_id: StringName, intent: StringName, remaining: float)
 	if enemy_id == &"morgana" and boss_bar.boss_id == enemy_id:
 		boss_bar.spell_sign.set_intent(intent)
 		return
-	if enemy_id != &"scarecrow_captain":
+	if enemy_id == &"green_knight" and boss_bar.boss_id != enemy_id:
+		return
+	if enemy_id not in [&"scarecrow_captain", &"green_knight"]:
 		return
 	boss_tactic.visible = intent != &"" and not _celebrating
 	if not boss_tactic.visible:
+		relayout()
 		return
-	var key := "UI_CAPTAIN_" + String(intent).to_upper()
-	boss_tactic.text = tr(key) % remaining if intent == &"opening" else tr(key)
+	var prefix := "UI_GREEN_" if enemy_id == &"green_knight" else "UI_CAPTAIN_"
+	var key := prefix + String(intent).to_upper()
+	boss_tactic.text = tr(key) % remaining if enemy_id == &"scarecrow_captain" and intent == &"opening" else tr(key)
 	boss_tactic.add_theme_color_override("font_color", Color("abefda") if intent == &"opening" else Color("ffe3a7"))
 	relayout()
 

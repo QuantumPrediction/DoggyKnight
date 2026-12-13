@@ -23,6 +23,7 @@ var snacks_this_level: int = 0
 ## 這一關開過的寶箱數(結算、測試用)。
 var chests_this_level: int = 0
 
+var _formation_rewards := false
 var _active: bool = false
 var _kills: int = 0
 
@@ -48,7 +49,8 @@ func _exit_tree() -> void:
 	EventBus.enemy_died.disconnect(_on_enemy_died)
 
 
-func begin_level() -> void:
+func begin_level(formation_rewards: bool = false) -> void:
+	_formation_rewards = formation_rewards
 	_active = true
 	_kills = 0
 	snacks_this_level = 0
@@ -110,7 +112,10 @@ func _on_snack_collected(amount: int) -> void:
 	add_snacks(amount)
 
 
-func _on_enemy_died(_enemy_id: StringName, _position: Vector2, _exp_value: int) -> void:
+func _on_enemy_died(_enemy_id: StringName, _position: Vector2, exp_value: int) -> void:
+	# In a formation one XP-bearing foe carries the reward for its group.
+	if _formation_rewards and exp_value == 0:
+		return
 	if not _active or economy == null or economy.kills_per_snack <= 0:
 		return
 	_kills += 1

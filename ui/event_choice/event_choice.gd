@@ -39,6 +39,16 @@ var _shield_echo_available: bool = false
 var _hint_backing := StyleBoxFlat.new()
 
 
+# FlowMain detaches the previous menu before queue_free. A route offered in
+# the same frame belongs exclusively to the menu of the newly entered level.
+func _enter_tree() -> void:
+	EventBus.event_offered.connect(show_event)
+
+
+func _exit_tree() -> void:
+	EventBus.event_offered.disconnect(show_event)
+
+
 func _ready() -> void:
 	UiKit.setup_root(self)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -73,7 +83,6 @@ func _ready() -> void:
 	_box.add_child(_shield_echo)
 	_shield_echo.hide()
 	visible = false
-	EventBus.event_offered.connect(show_event)
 	get_viewport().size_changed.connect(_layout)
 
 

@@ -55,6 +55,9 @@ func test_green_knight_whip_long_red_line_hits_when_standing_and_misses_when_ste
 	assert_true(gk._telegraph.length >= 100.0, "長長的一條(%.0f)" % gk._telegraph.length)
 	var frames := await _frames_while(func() -> bool: return gk.phase == GreenKnightBoss.Phase.WHIP_TELL, 120)
 	assert_true(frames >= 48, "預警約 0.9 秒(%d 格)" % frames)
+	assert_eq(gk.phase, GreenKnightBoss.Phase.WHIP_TRAVEL)
+	assert_eq(damaged.count, 0, "遠端角色要等藤尖抵達才會被擊中")
+	assert_true(await wait_until(func() -> bool: return damaged.count == 1, 12))
 	assert_eq(damaged.count, 1, "站著不動被藤鞭打中")
 	assert_true(_count_in(arena.get_fx_layer(), VineLash) == 1, "藤鞭甩出去")
 	player.invuln_left = 0.0
@@ -65,7 +68,65 @@ func test_green_knight_whip_long_red_line_hits_when_standing_and_misses_when_ste
 	await wait_physics(15)
 	player.global_position += Vector2(24, 0)
 	await wait_until(func() -> bool: return gk.phase != GreenKnightBoss.Phase.WHIP_TELL, 90)
+	await wait_physics(12)
 	assert_eq(damaged.count, 1, "看到紅線就走開,藤鞭打不中")
+
+
+func test_returning_lash_retargets_then_rewards_a_late_sidestep() -> void:
+	make_arena()
+	player.set_physics_process(false)
+	var boss := spawn(&"green_knight", Vector2(40, 170)) as GreenKnightBoss
+	boss.global_position = Vector2(40, 170)
+	boss.set_physics_process(false)
+	player.global_position = Vector2(130, 170)
+	boss.target = player
+	boss._start_whip(2)
+	var first := boss._whip_dir
+	boss._lash()
+	boss._ai(boss.whip_travel_time + 0.001)
+	assert_eq(boss._whip_cue, &"", "no opening between the two lashes")
+	player.global_position += Vector2(0, 24)
+	player.invuln_left = 0.0
+	boss._ai(boss._phase_left + 0.001)
+	assert_eq(boss._whip_cue, &"return")
+	assert_true(boss._whip_dir != first, "second tell takes a fresh bearing")
+	boss._lash()
+	var vigor := GameState.vigor
+	boss._ai(boss.whip_travel_time * 0.25)
+	player.global_position += Vector2(0, 32)
+	boss._ai(boss.whip_travel_time)
+	assert_eq(GameState.vigor, vigor, "even after release the distant tip can be evaded")
+	assert_eq(boss._whip_cue, &"opening")
+	assert_almost_eq(boss._phase_left, boss.rest(boss.whip_recover) + boss.rest(boss.missed_return_opening))
+	boss._ai(boss._phase_left + 0.001)
+	assert_eq(boss._whip_cue, &"")
+
+
+func test_lash_hits_once_and_interruption_cancels_the_untravelled_reach() -> void:
+	make_arena()
+	player.set_physics_process(false)
+	var boss := spawn(&"green_knight", Vector2(40, 170)) as GreenKnightBoss
+	boss.global_position = Vector2(40, 170)
+	boss.set_physics_process(false)
+	player.global_position = Vector2(65, 170)
+	boss.target = player
+	boss._start_whip(1, true)
+	boss._lash()
+	boss._ai(boss.whip_travel_time * 0.3)
+	var hit_vigor := GameState.vigor
+	assert_true(hit_vigor < GameState.player_stats.max_vigor)
+	player.invuln_left = 0.0
+	boss._ai(boss.whip_travel_time)
+	assert_eq(GameState.vigor, hit_vigor)
+	assert_eq(boss._whip_cue, &"", "a landed return receives normal recovery")
+	player.global_position = Vector2(145, 170)
+	boss._start_whip(1, true)
+	boss._lash()
+	boss._ai(boss.whip_travel_time * 0.2)
+	boss._enter_phase_two()
+	boss._ai(boss.whip_travel_time)
+	assert_eq(GameState.vigor, hit_vigor)
+	assert_eq(boss._lash_picture, null)
 
 
 func test_green_knight_thorn_ring_and_summon() -> void:

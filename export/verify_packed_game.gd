@@ -268,8 +268,13 @@ func _check() -> void:
 		push_error("Missing final illustrated homecoming")
 		quit(1)
 		return
-	var art_count := 0
-	for name: String in ["app_icon", "bosses_avalon", "bosses_royal", "camp_sheet", "chapter_1", "chapter_2", "chapter_3", "chapter_4", "chapter_5", "chapter_6", "extra_cast", "foes_elements", "foes_magic", "foes_meadow", "fx_sheet", "hero_sheet", "minigame_worlds", "party_sheet", "story_1", "story_2", "story_3", "story_4", "story_5", "story_6", "story_cast", "title_art", "trick_icons", "ui_icons", "combat/shield_echo"]:
+	var icon_path := String(ProjectSettings.get_setting("application/config/icon", ""))
+	if icon_path.is_empty() or not load(icon_path) is Texture2D:
+		push_error("Missing configured app icon: " + icon_path)
+		quit(1)
+		return
+	var art_count := 1
+	for name: String in ["bosses_avalon", "bosses_royal", "camp_sheet", "chapter_1", "chapter_2", "chapter_3", "chapter_4", "chapter_5", "chapter_6", "extra_cast", "foes_elements", "foes_magic", "foes_meadow", "fx_sheet", "hero_sheet", "minigame_worlds", "party_sheet", "story_1", "story_2", "story_3", "story_4", "story_5", "story_6", "story_cast", "title_art", "trick_icons", "ui_icons", "combat/shield_echo"]:
 		if load("res://assets/illustrated/%s.png" % name) == null:
 			push_error("Missing illustrated asset: " + name)
 			quit(1)

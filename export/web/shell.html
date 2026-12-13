@@ -28,6 +28,11 @@
     .extras a { display:inline-flex; align-items:center; min-height:44px; color: #ffdf9d; text-underline-offset: .22em; }
     [hidden] { display: none !important }
     noscript { position: fixed; inset: auto 1rem 1rem; text-align:center; background:#15231b; padding:1rem }
+    #slip, #copied { border: 1px solid #d4ad67; background: #152d2a; color: #fff2cd; padding: 1rem; border-radius: .8rem; }
+    #slip { width: min(92vw, 26rem); max-height: 90dvh; }
+    #slip::backdrop { background: #061e25ce; }
+    #slip textarea { display: block; width: 100%; height: 50vh; height: 50dvh; padding: .8rem; margin: .8rem 0; border: 0; border-radius: .4rem; background: #fff3d6; color: #1d332f; font: 16px/1.5 system-ui, sans-serif; resize: none; user-select: text; -webkit-user-select: text; -webkit-touch-callout: default; touch-action: auto; }
+    #copied { position: fixed; bottom: 12%; pointer-events: none; }
   </style>
 </head>
 <body>
@@ -39,7 +44,7 @@
         <p id="status" role="status">正在載入冒險…</p>
         <progress id="progress" max="1" aria-label="遊戲載入進度"></progress>
         <button id="retry" hidden>再開一次</button>
-        <nav class="extras" aria-label="遊戲試看與試聽"><a href="fieldbook/">麥田試行</a><a href="chapters/">旅途圖鑑</a><a href="camp/">營火同伴</a><a href="trials/">無盡戰績</a><a href="armory/">工坊試穿</a><a href="ultimates/">必殺技實錄</a><a id="music-link" href="music/">六章配樂與戰鬥聲音</a></nav>
+        <nav class="extras" aria-label="遊戲試看與試聽"><a href="fieldbook/">麥田試行</a><a href="chapters/">旅途圖鑑</a><a href="camp/">營火同伴</a><a href="trials/">無盡戰績</a><a href="armory/">工坊試穿</a><a href="?visit=recruit">戰報招募試玩</a><a href="ultimates/">必殺技實錄</a><a id="music-link" href="music/">六章配樂與戰鬥聲音</a></nav>
       </section>
     </div>
   </main>
@@ -115,9 +120,16 @@
       const pastimeArgs = ['--', pastime];
       if (pastime === 'fish' && ['4', '5', '6'].includes(chapter)) pastimeArgs.push(chapter);
       const role = ['knight', 'mage', 'archer'].includes(query.get('role')) ? query.get('role') : 'knight';
+      const bossChapter = ['3', '4', '5', '6'].includes(chapter) ? chapter : '3';
       const visits = new Map([
+        ['recruit', { scene: 'res://game/flow/field_visit.tscn', args: ['--', 'knight', 'recruit'], end: '戰報招募試玩已結束。', action: '回到冒險', gallery: './' }],
         ['shop', { scene: 'res://game/flow/shop_visit.tscn', end: '獨立商店測試已結束。', action: '回到冒險', gallery: './' }],
         ['roster', { scene: 'res://game/flow/roster_visit.tscn', end: '六角色獨立試玩已結束。', action: '回到冒險', gallery: './' }],
+        ['lantern', { scene: 'res://game/flow/field_visit.tscn', args: ['--', role, 'lantern'], end: '妖精森林短訪已結束。', action: '回到冒險', gallery: './' }],
+        ['tides', { scene: 'res://game/flow/field_visit.tscn', args: ['--', role, 'tides'], end: '海邊懸崖短訪已結束。', action: '回到冒險', gallery: './' }],
+        ['boss', { scene: 'res://game/flow/field_visit.tscn', args: ['--', role, 'boss', bossChapter], end: '章末挑戰已結束。', action: '翻閱章末圖鑑', gallery: 'chapters/?chapter=' + bossChapter + '&room=6' }],
+        ['chapel', { scene: 'res://game/flow/field_visit.tscn', args: ['--', role, 'chapel'], end: '綠騎士短訪已結束。', action: '回到冒險', gallery: './' }],
+        ['bridge', { scene: 'res://game/flow/field_visit.tscn', args: ['--', 'knight', 'bridge'], end: '守橋戰短訪已結束。', action: '回到冒險', gallery: './' }],
         ['trial', { scene: 'res://game/flow/field_visit.tscn', args: ['--', role, 'trial'], end: '無盡短訪已結束。', action: '回到無盡試煉', gallery: 'trials/' }],
         ['field', { scene: 'res://game/flow/field_visit.tscn', args: ['--', role], end: '麥田試行已結束。', action: '翻閱冒險實拍', gallery: 'fieldbook/' }],
         ['camp', { scene: 'res://game/camp/fireside_visit.tscn', end: '營火探訪已結束。', action: '看營地實拍', gallery: 'camp/' }],
@@ -143,6 +155,8 @@
       await engine.startGame({
         canvas,
         locale: 'zh_TW',
+        // Study and field-objective visits use a fresh profile, including preferences and sidecar saves.
+        ...(['first', 'lantern', 'tides', 'boss', 'recruit'].includes(query.get('visit')) ? { persistentPaths: [] } : {}),
         args: visit ? [visit.scene, ...(visit.args || [])] : [],
         onProgress(loaded, total) {
           if (total > 0) {
@@ -170,6 +184,59 @@
       canvas.focus({ preventScroll: true });
     }
     launch().catch(loadFailed);
+  </script>
+  <dialog id="slip" aria-labelledby="slip-label">
+    <label id="slip-label" for="slip-text"></label>
+    <textarea id="slip-text" readonly spellcheck="false" autocomplete="off"></textarea>
+    <button type="button"></button>
+  </dialog>
+  <output id="copied" hidden></output>
+  <script id="slip-copy">
+    (() => {
+      const dialog = document.getElementById('slip');
+      const box = dialog.querySelector('textarea');
+      const back = dialog.querySelector('button');
+      const notice = document.getElementById('copied');
+      let generation = 0;
+      let dismiss;
+      function clearSlip() {
+        ++generation;
+        box.value = '';
+        document.getElementById('canvas').focus({preventScroll:true});
+      }
+      back.onclick = () => dialog.close();
+      dialog.onclose = clearSlip;
+      window.copyFirstVisit = async (text, manual, close, copied) => {
+        const current = ++generation;
+        clearTimeout(dismiss);
+        notice.hidden = true;
+        const fallback = () => {
+          if (generation !== current || dialog.open) return;
+          dialog.querySelector('label').textContent = manual;
+          back.textContent = close;
+          box.value = text;
+          dialog.showModal();
+          box.focus();
+          box.select();
+          box.scrollTop = 0;
+        };
+        // Some embedded browsers leave the permission prompt unresolved.
+        const pending = setTimeout(fallback, 1600);
+        try {
+          const write = navigator.clipboard?.writeText(text);
+          if (!write || typeof write.then !== 'function') return fallback();
+          await write;
+          if (generation !== current || dialog.open) return;
+          notice.textContent = copied;
+          notice.hidden = false;
+          dismiss = setTimeout(() => { notice.hidden = true; }, 1800);
+        } catch {
+          fallback();
+        } finally {
+          clearTimeout(pending);
+        }
+      };
+    })();
   </script>
 </body>
 </html>

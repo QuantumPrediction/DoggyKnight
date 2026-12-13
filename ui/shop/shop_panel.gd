@@ -912,4 +912,15 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		back()
 	elif event is InputEventJoypadButton:
-		UiKit.forward_menu_pad(event, get_viewport())
+		var pad := event as InputEventJoypadButton
+		var tab_ids: Array[String] = ["featured", "heroes", "growth", "currency"]
+		if pad.pressed and not pad.is_echo() and pad.button_index in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:
+			var idx := tab_ids.find(group)
+			var step := 1 if pad.button_index == JOY_BUTTON_RIGHT_SHOULDER else -1
+			select_group(tab_ids[posmod(idx + step, tab_ids.size())])
+			get_viewport().set_input_as_handled()
+		elif not pad.pressed and pad.button_index == JOY_BUTTON_B:
+			get_viewport().set_input_as_handled()
+			back()
+		else:
+			UiKit.forward_menu_pad(pad, get_viewport())

@@ -9,6 +9,7 @@ var resume_button: Button
 var sound_button: Button
 var music_button: Button
 var haptics_button: Button
+var flash_button: Button
 var title_button: Button
 var lesson_button: Button
 var _panel: PanelContainer
@@ -68,6 +69,16 @@ func _ready() -> void:
 	haptics_button = _button("HapticsButton", "", _menu)
 	haptics_button.pressed.disconnect(UiKit.tap_feedback)
 	haptics_button.pressed.connect(toggle_haptics)
+	flash_button = _button("ReduceFlashes", "", _menu)
+	flash_button.toggle_mode = true
+	flash_button.pressed.connect(func() -> void:
+		ControlsConfig.set_reduce_flashes(not ControlsConfig.reduce_flashes())
+		_refresh_sound())
+	if PlayLog.first_visit:
+		var receipt := _button("ReceiptButton", tr("UI_FIRST_RECEIPT"), _menu)
+		_menu.add_theme_constant_override(&"separation", 2)
+		receipt.text = tr("UI_FIRST_RECEIPT")
+		receipt.pressed.connect(func() -> void: preload("res://ui/pause/first_receipt.gd").present(self, "pause"))
 	title_button = _button("TitleButton", tr("UI_BACK_TO_TITLE"), _menu)
 	title_button.pressed.connect(func() -> void: EventBus.quit_to_title_requested.emit())
 	_guide = AttackSoundGuide.new()
@@ -103,6 +114,8 @@ func _button(id: String, caption: String, parent: Container) -> Button:
 
 
 func _input(event: InputEvent) -> void:
+	if has_node("FirstReceipt"):
+		return
 	var device := _last_input
 	if event is InputEventJoypadButton:
 		device = &"pad"
@@ -166,7 +179,7 @@ func back_from_guide() -> bool:
 
 
 func _focus_menu() -> void:
-	var order: Array[Button] = [resume_button, sound_button, music_button, _guide_button, haptics_button, title_button]
+	var order: Array[Button] = [resume_button, sound_button, music_button, _guide_button, haptics_button, flash_button, title_button]
 	if lesson_button.visible:
 		order.append(lesson_button)
 	UiKit.focus_ring(order)
@@ -195,6 +208,10 @@ func toggle_haptics() -> void:
 
 
 func _refresh_sound() -> void:
+	var quiet := ControlsConfig.reduce_flashes()
+	flash_button.set_pressed_no_signal(quiet)
+	flash_button.text = tr("UI_CTRL_FLASH_LOW" if quiet else "UI_CTRL_FLASH_FULL")
+	flash_button.accessibility_name = flash_button.text
 	_set_switch(sound_button, 0, GameState.sound_on, "UI_SOUND")
 	_set_switch(music_button, 1, GameState.music_on, "UI_MUSIC")
 	_set_switch(haptics_button, 2, GameState.haptics_on, "UI_HAPTICS")

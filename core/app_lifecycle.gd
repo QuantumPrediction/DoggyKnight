@@ -18,6 +18,7 @@ var _in_background: bool = false
 func _ready() -> void:
 	# 遊戲暫停時仍要收到系統通知與返回鍵。
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	DisplayProfile.apply_refresh_preference()
 
 
 func _notification(what: int) -> void:
@@ -61,4 +62,5 @@ func _set_background(value: bool) -> void:
 	if value:
 		EventBus.app_backgrounded.emit()
 	else:
+		DisplayProfile.apply_refresh_preference()
 		EventBus.app_foregrounded.emit()

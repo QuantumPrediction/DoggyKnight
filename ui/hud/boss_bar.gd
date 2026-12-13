@@ -75,6 +75,9 @@ func set_hp(current: int, maximum: int) -> void:
 	elif current < previous:
 		_flash = 0.16
 
+var _phase_tween: Tween
+
+
 func set_phase(p: int) -> void:
 	if p == phase:
 		return
@@ -86,6 +89,15 @@ func set_phase(p: int) -> void:
 	name_label.add_theme_color_override(&"font_color", Color("ffd1aa") if enraged else Color("f4e5c7"))
 	_flash = 0.42 if enraged else 0.0
 	icon.self_modulate = Color.WHITE
+	if enraged:
+		Haptics.play(&"crit")
+		if not ControlsConfig.reduce_flashes() and is_inside_tree():
+			icon.pivot_offset = icon.size * 0.5
+			if _phase_tween != null and _phase_tween.is_valid():
+				_phase_tween.kill()
+			icon.scale = Vector2(1.30, 1.30)
+			_phase_tween = create_tween().set_ignore_time_scale(true)
+			_phase_tween.tween_property(icon, "scale", Vector2.ONE, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func is_shown() -> bool:
 	return _shown

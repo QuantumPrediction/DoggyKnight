@@ -30,18 +30,39 @@ static func award_clear(profile: Dictionary, run_id: String, stage: String) -> D
 	journey.last_reward = result.duplicate(true)
 	return result
 
+## An attainable route even when an old save has already claimed every first-clear reward.
+static func shard_clear_hint(profile: Dictionary, cost: int) -> String:
+	var gap := maxi(0, cost - int(profile.hero_shards))
+	if gap == 0:
+		return TranslationServer.translate("UI_CHAR_SHARD_READY")
+	var fresh := ceili(float(gap) / RULES.first_clear_shards)
+	var remaining := GameState.CHAPTER_COUNT * ProfileState.ROOMS_PER_CHAPTER - int(profile.journey.seen_stages.size())
+	if fresh <= remaining:
+		return TranslationServer.translate("UI_CHAR_SHARD_GAP") % [gap, fresh]
+	var repeats := ceili(float(gap - remaining * RULES.first_clear_shards) / RULES.repeat_clear_shards)
+	if remaining > 0:
+		return TranslationServer.translate("UI_CHAR_MIXED_GAP") % [gap, remaining, repeats]
+	return TranslationServer.translate("UI_CHAR_REPEAT_GAP") % [gap, repeats]
+
+## Preserve the selected goal until owned, then offer the other earnable hero.
+static func recruitment_target(profile: Dictionary) -> StringName:
+	var preferred := Characters.valid_id(profile.journey.target_character)
+	if Characters.get_data(preferred).access == &"earned" and not EntitlementResolver.owns(profile, preferred):
+		return preferred
+	for id in Characters.IDS:
+		if Characters.get_data(id).access == &"earned" and not EntitlementResolver.owns(profile, id):
+			return id
+	return &""
+
 static func next_goal(profile: Dictionary) -> String:
 	var trn := func(key: String) -> String: return TranslationServer.translate(key)
 	var seen: Array = profile.journey.seen_stages
 	if seen.is_empty():
 		return trn.call("UI_JOURNEY_FIRST_STEP")
-	var id := Characters.valid_id(profile.journey.target_character)
-	if Characters.get_data(id).access == &"earned" and not EntitlementResolver.owns(profile, id):
+	var id := recruitment_target(profile)
+	if id != &"":
 		var missing := maxi(0, Characters.get_data(id).shards - int(profile.hero_shards))
 		return trn.call("UI_JOURNEY_TARGET_READY") % Characters.display_name(id) if missing == 0 else trn.call("UI_JOURNEY_TARGET") % [Characters.display_name(id), missing]
-	for candidate in [&"moon_sage", &"forest_ranger"]:
-		if not EntitlementResolver.owns(profile, candidate):
-			return trn.call("UI_JOURNEY_NEXT_STYLE") % Characters.display_name(candidate)
 	for chapter in range(1, 7):
 		if not seen.has("%d-6" % chapter):
 			return trn.call("UI_JOURNEY_CHAPTER") % chapter

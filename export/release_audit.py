@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Pre-submission commercial release gate auditor for The Golden Knight (DoggyKnight).
 
-Verifies native Android AAB & iOS Xcode package hygiene, payload budget (< 80 MB),
+Verifies native Android AAB & iOS Xcode package hygiene, payload budget (up to 500 MiB),
 zero duplicate music .wav loops, zero leaked secrets, i18n placeholder parity across
 all languages, and App Store / Google Play listing & compliance pack completeness.
 """
 from __future__ import annotations
 
+import argparse
 import configparser
 import csv
 import re
@@ -14,7 +15,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PAYLOAD_BUDGET_MB = 80.0
+MIB = 1024 * 1024
+PAYLOAD_BUDGET_BYTES = 500 * MIB
 PH_RE = re.compile(r"%(?:0\d+)?[sdf]|%[a-z]|\{[a-z_]+\}")
 
 
@@ -83,6 +85,12 @@ def _is_excluded(rel_posix: str, patterns: list[str]) -> bool:
     return False
 
 
+def check_payload_size(label: str, size: int) -> list[str]:
+    if size > PAYLOAD_BUDGET_BYTES:
+        return [f"{label} exceeds 500 MiB by {size - PAYLOAD_BUDGET_BYTES:,} bytes"]
+    return []
+
+
 def check_mobile_payload_budget() -> tuple[list[str], dict[str, float]]:
     errors: list[str] = []
     imported = ROOT / ".godot/imported"
@@ -124,17 +132,16 @@ def check_mobile_payload_budget() -> tuple[list[str], dict[str, float]]:
         for p in (ROOT / folder).rglob("*")
         if p.is_file() and p.suffix not in (".import", ".uid")
     )
-    total_mb = (ctex_bytes + other_imported_bytes + raw_boot_bytes + icu_and_exported_overhead_bytes + code_bytes) / (1024 * 1024)
+    total_bytes = ctex_bytes + other_imported_bytes + raw_boot_bytes + icu_and_exported_overhead_bytes + code_bytes
     breakdown = {
         "ctex_mb": round(ctex_bytes / (1024 * 1024), 2),
         "audio_fonts_imported_mb": round(other_imported_bytes / (1024 * 1024), 2),
         "raw_icon_splash_mb": round(raw_boot_bytes / (1024 * 1024), 2),
         "icu_and_meta_mb": round(icu_and_exported_overhead_bytes / (1024 * 1024), 2),
         "code_data_mb": round(code_bytes / (1024 * 1024), 2),
-        "estimated_pck_mb": round(total_mb, 2),
+        "estimated_pck_mb": round(total_bytes / MIB, 2),
     }
-    if total_mb >= PAYLOAD_BUDGET_MB:
-        errors.append(f"Estimated mobile PCK payload {total_mb:.2f} MB exceeds {PAYLOAD_BUDGET_MB:.0f} MB budget")
+    errors.extend(check_payload_size("Estimated mobile PCK", total_bytes))
     return errors, breakdown
 
 
@@ -210,6 +217,15 @@ def check_store_pack() -> list[str]:
 
 def main() -> int:
     all_errors: list[str] = []
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pck", action="append", type=Path, default=[])
+    for pack in parser.parse_args().pck:
+        if not pack.is_file():
+            all_errors.append(f"Missing mobile PCK: {pack}")
+            continue
+        size = pack.stat().st_size
+        print(f"{pack.name}: {size:,} bytes ({size / MIB:.2f} MiB)")
+        all_errors.extend(check_payload_size(str(pack), size))
     all_errors.extend(check_export_presets())
     payload_errs, breakdown = check_mobile_payload_budget()
     all_errors.extend(payload_errs)

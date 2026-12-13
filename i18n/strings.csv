@@ -415,9 +415,9 @@ UI_CLASS_ARCHER,弓箭手,Archer,弓使い
 UI_CLASS_KNIGHT_DESC,揮劍橫掃近身敵人，活力充足。,Sweeping melee strikes with sturdy vigor.,近距離の敵をなぎ払う、元気たっぷりの剣士。
 UI_CLASS_MAGE_DESC,法球爆開，傷害附近敵人。,Arcane orbs burst on impact to hit nearby foes.,着弾時に広がる魔弾で周囲の敵をまとめて攻撃。
 UI_CLASS_ARCHER_DESC,箭矢穿透兩個目標，擅長遠距離。,Piercing arrows strike through two foes from afar.,2体を貫く矢を放つ、遠距離戦の名手。
-UI_CLASS_KNIGHT_TACTIC,靠近敵群側面，停步揮劍；移動避開紅色預警。,Flank foes and stop to swing; step clear of red warnings.,敵の側面へ回り止まって斬る。赤い予兆は避けよう。
-UI_CLASS_MAGE_TACTIC,利用走位聚攏敵人，再停步施法；詠唱期間仍可移動取消。,"Herd enemies together, then stop to cast; move to cancel anytime.",敵を集めて止まって詠唱。動けばいつでも中断可能。
-UI_CLASS_ARCHER_TACTIC,停步 0.7 秒進入專注，傷害提升 35%；移動會重置。,Stand still 0.7s to focus for +35% damage; moving resets focus.,0.7秒静止で集中し威力+35%。動くとリセット。
+UI_CLASS_KNIGHT_TACTIC,靠近敵群側面，停步揮劍；移動避開紅色預警。極限閃避後停步，迴旋斬能掃到身後。,"Flank foes and stop to swing; step clear of red warnings. After a perfect dodge, stop to cut a full circle.",敵の側面へ回り止まって斬る。赤い予兆は避けよう。見切り後に止まると背後まで回転斬り。
+UI_CLASS_MAGE_TACTIC,聚敵後停步施法。必殺蓄力時用搖桿瞄準，放手自動選敵。極限閃避後停步，下一發也會在施法處引爆星印。,"Stop to cast. Steer your finisher, or release the stick for auto-aim. After a perfect dodge, stop to fire. The spell also bursts where you cast it.",止まって詠唱。必殺技は方向入力で狙い、指を離すと自動照準。見切り後に止まって撃つと、撃った足元でも星印が弾ける。
+UI_CLASS_ARCHER_TACTIC,停步 0.7 秒提升 35% 傷害。必殺蓄力時用搖桿轉動箭陣。極限閃避後停步，下一箭命中會折向近敵。,"Stand still 0.7s for +35% damage. Steer the volley as it charges. After a perfect dodge, stop to shoot. Your arrow banks toward a nearby foe on impact.",0.7秒静止で威力+35%。必殺技の溜め中に矢の向きを選べる。見切り後に止まって撃つと、命中した矢が近くの敵へ跳ねる。
 UI_CLASS_KNIGHT_ULT,王者之劍,Excalibur,エクスカリバー
 UI_CLASS_MAGE_ULT,星落術,Starfall,スターフォール
 UI_CLASS_ARCHER_ULT,疾風箭陣,Gale Volley,疾風の矢雨
@@ -454,6 +454,11 @@ UI_COACH_START_PC,避開紅區。按 Q 護陣；靠近同伴讓牠擋彈。,Dodg
 UI_COACH_START_TOUCH,避開紅區。點盾牌護陣；靠近同伴讓牠擋彈。,Dodge red zones. Tap Shield to guard; let ally block shots.,赤予兆を避け、盾タップで護衛。弾を防がせよう。
 UI_COACH_DANGER,先躲這一招,Dodge This First,まずはこの技を回避
 UI_COACH_DANGER_BODY,隊長正在出招。先避開紅區或回旋叉。,Captain attacking—clear red arcs and returning fork.,隊長が攻撃中。赤い範囲と戻る熊手を避けよう。
+UI_COUNTER_WINDOW,反擊 %.1fs,Counter %.1fs,反撃 %.1fs
+UI_COUNTER_APPROACH,靠近敵人,Close in,敵に近づく
+UI_COUNTER_STOP,停步反擊,Stop to strike,止まって反撃
+UI_COUNTER_STRIKING,準備出手,Attacking,攻撃準備
+UI_COUNTER_RECOVER,等下一擊,Recovering,次の一撃を待つ
 UI_COACH_COUNTER,反擊蓄力已備妥,Counter Ready!,反撃チャージ完了
 UI_COACH_STOP,先找空檔；停下會自動攻擊。別急著換血。,Find an opening; stop to auto-strike safely.,すきを見つけて止まれば自動攻撃。無理は禁物。
 UI_COACH_RANGE,目標還太遠。避開危險再靠近攻擊距離。,"Target too far—dodge first, then close in.",相手が遠いよ。安全に近づいてから止まろう。
@@ -478,17 +483,17 @@ UI_ENCOUNTER_SUPPLY,磨坊的補給車,Mill Supply Cart,風車小屋の補給車
 UI_ENCOUNTER_LESSON,風車下的練習,Windmill Drill,風車下のけいこ
 UI_ENCOUNTER_WATCH,守望岔路,Watchtower Fork,見張りの分かれ道
 ROUTE_BULWARK_NAME,守陣,Bulwark,堅守
-ROUTE_BULWARK_DESC,吠叫暈眩近敵。受擊 −10%，移速 −8%。守住護陣，再找空檔反擊。,"Bark stuns foes. Dmg −10%, Spd −8%. Hold guard and counter.",ワン吠えで敵を怯ませる。被弾−10%、速度−8%。
+ROUTE_BULWARK_DESC,吠叫震暈近敵。更耐打，走得較慢。,Bark to stun. Take less damage but walk slower.,吠えて敵をひるませる。打たれ強いが歩みはゆっくり。
 ROUTE_VANGUARD_NAME,追擊,Vanguard,突撃
-ROUTE_VANGUARD_DESC,停步向近敵撲擊。移速 +10%，受擊 +10%。找空檔突進，切忌久站。,"Pounce on stop. Spd +10%, Dmg +10%. Strike openings, stay agile.",止まって飛びかかる。速度+10%、被弾+10%。
+ROUTE_VANGUARD_DESC,停步飛撲。跑得更快，也較怕挨打。,Pounce when you stop. Run faster but take harder hits.,止まると飛びかかる。足は速いが打たれ弱い。
 ROUTE_SPELLWEAVER_NAME,連咒,Spellweaver,連呪
-ROUTE_SPELLWEAVER_DESC,握手增加連擊。攻擊間隔 −10%，移速 −8%。停步施法，連續壓制。,"Paw Shake combos. Attack cd −10%, Spd −8%. Cast relentlessly.",おてで連撃強化。攻撃間隔−10%、速度−8%。
+ROUTE_SPELLWEAVER_DESC,握手追加連擊。出招更快，走得較慢。,Paw Shake adds hits. Cast faster but walk slower.,おてで追撃。手数が増えるが歩みはゆっくり。
 ROUTE_MISTWALKER_NAME,踏霧,Mistwalker,霧歩み
-ROUTE_MISTWALKER_DESC,起步打滾短暫無敵。射程 +12%，攻擊 −10%。閃避後再施法。,"Roll invulnerability. Range +12%, ATK −10%. Dodge then cast.",回避ロール付与。射程+12%、攻撃−10%。
+ROUTE_MISTWALKER_DESC,翻滾避險。打得更遠，威力較小。,Roll to dodge. Reach farther but hit less hard.,転がって回避。遠くまで届くが威力は低い。
 ROUTE_MARKSMAN_NAME,狙擊,Marksman,狙撃
-ROUTE_MARKSMAN_DESC,嗅嗅增加暴擊。射程 +15%，攻擊間隔 +10%。拉遠距離，瞄準出手。,"Keen Sniff crits. Range +15%, Attack cd +10%. Snipe from afar.",くんくんで会心強化。射程+15%、間隔+10%。
+ROUTE_MARKSMAN_DESC,嗅出弱點。射得更遠，出手較慢。,Sniff out weak spots. Shoot farther but less often.,弱点を嗅ぎ分ける。遠くを狙えるが連射はゆっくり。
 ROUTE_OUTRIDER_NAME,游擊,Outrider,遊撃
-ROUTE_OUTRIDER_DESC,起步打滾短暫無敵。移速 +10%，射程 −10%。穿梭後停步射擊。,"Roll invulnerability. Spd +10%, Range −10%. Weave and shoot.",回避ロール付与。速度+10%、射程−10%。
+ROUTE_OUTRIDER_DESC,翻滾避險。跑得更快，射程較短。,Roll to dodge. Run faster but shoot a shorter distance.,転がって回避。足は速いが射程は短い。
 EVENT_SUPPLY_REST,圍坐分享,Share Around Fire,みんなで休憩
 EVENT_SUPPLY_REST_DESC,回復活力上限的45%。現在補給，不取零食。,Restore 45% Max Vigor now; take no snacks.,最大元気の45%を回復。おやつは取らない。
 EVENT_SUPPLY_CACHE,搬走補給,Take Supply Cache,補給箱を運ぶ
@@ -721,7 +726,8 @@ UI_CHAR_UNLOCK_COST,永久解鎖：%d 金幣 或 %d 角色碎片,Unlock: %d Coin
 UI_CHAR_WALLET,持有：%d 金幣 · %d 角色碎片,Owned: %d Coins · %d Hero Shards,所持：%d コイン · %d かけら
 UI_CHAR_USE_COINS,用金幣解鎖,Unlock w/ Coins,コインで解放
 UI_CHAR_USE_SHARDS,用碎片解鎖,Unlock w/ Shards,かけらで解放
-UI_CHAR_SHARD_GAP,還差 %d 角色碎片；通關會持續累積。,Need %d more Hero Shards; earned from clears.,かけらがあと %d 個必要です（クリアで獲得）。
+UI_CHAR_SHARD_GAP,差 %d 碎片：再首通 %d 關即可。,Need %d shards. Clear %d new stages.,あと %d 個。未クリアのステージを %d 回クリア。
+UI_CHAR_REPEAT_GAP,差 %d 碎片：重過已完成關卡 %d 次即可。,Need %d shards. Replay cleared stages %d times.,あと %d 個。クリア済みのステージを %d 回クリア。
 UI_CHAR_SHARD_READY,碎片已足夠，可永久解鎖。,Enough shards to unlock permanently!,かけらが揃いました！永久解放できます。
 UI_CHAR_TARGET,設為旅途目標,Set Journey Goal,旅の目標にする
 UI_CHAR_TARGET_SET,目前旅途目標,Active Goal,現在の目標
@@ -1225,6 +1231,9 @@ UI_FAILURE_GROWTH_GIFT,★ 旅途日誌／王室商店有免費好禮可領，�
 UI_FAILURE_GROWTH_ARMORY,★ 軍械工坊有足夠資源強化裝備，強化後再挑戰吧！,★ You have enough Coins/Star Iron to upgrade gear in the Armory!,★ 武器工房で装備を強化できます！鍛えて再挑戦しよう！
 UI_DASH_READY,閃避,Dash,回避
 UI_DASH_ACTIVE,瞬移!,Dash!,回避!
+UI_RIPOSTE_KNIGHT,停步·迴旋斬,Stop · circle cut,止まって回転斬り
+UI_RIPOSTE_MAGE,停步·雙星印,Stop · twin seals,止まって双星印
+UI_RIPOSTE_ARCHER,停步·跳弦箭,Stop · bank shot,止まって跳弾
 UI_PERFECT_DODGE,極限閃避!,Perfect!,見切り!
 UI_MUTATOR_SOLAR_FURY_NAME,烈日狂怒,Solar Fury,烈日の猛威
 UI_MUTATOR_SOLAR_FURY_DESC,忠誠獲得 +20% · 暴擊 +10%,+20% Loyalty · +10% Crit,忠誠+20%・会心+10%
@@ -1263,3 +1272,110 @@ UI_EXCALIBUR_PULL_TITLE,拔出石中劍！,Draw Excalibur!,石中剣を引き抜
 UI_EXCALIBUR_PULL_HINT,長按或連點下方按鈕，將王者之劍拔出青苔巨石！,Hold or tap repeatedly to draw Excalibur free from the mossy stone!,下のボタンを長押し・連打して王者之剣を引き抜こう！
 UI_EXCALIBUR_PULL_BTN,用力拔劍！,PULL EXCALIBUR!,剣を引き抜く！
 UI_EXCALIBUR_PULL_DONE,★ 王者之劍回應了你！ ★,★ Excalibur Answers You! ★,★ 王者之剣が応えた！ ★
+UI_GREEN_WINDUP,藤鞭將至・橫移,Root lash · Sidestep,ツルの一撃・横へ
+UI_GREEN_RETURN,回鞭・再閃一次,Return lash · Dodge again,返しのツル・もう一度横へ
+UI_GREEN_OPENING,藤鞭卡住・上前反擊,Vine snagged · Strike now,ツルが絡んだ・反撃！
+UI_GUARD_RECAP_USED,貝德維爾護陣 %d 次，你接上了 %d 次反擊。,Bedivere’s guard ×%d · Your counters ×%d,ベディヴィアの守り %d 回。反撃は %d 回成功。
+UI_GUARD_RECAP_GIVEN,貝德維爾護陣 %d 次。下次靠近對手停步反擊。,Bedivere’s guard ×%d. Stop near a foe to counter.,ベディヴィアの守り %d 回。次は相手に近づき立ち止まって反撃。
+UI_CTRL_FLASH_LOW,畫面閃光：減弱,Screen flashes: reduced,画面のフラッシュ：弱
+UI_CTRL_FLASH_FULL,畫面閃光：標準,Screen flashes: standard,画面のフラッシュ：標準
+OPENING_ARC_RUNE,每三擊，閃電跳向旁邊的敵人,Every third hit chains lightning to a nearby foe.,三撃ごとに隣の敵へ雷が走る
+OPENING_STARFALL,每三擊，落星砸向敵群,Every third hit drops a star on the group.,三撃ごとに敵の群れへ星が落ちる
+OPENING_GALE_DISC,每三擊，風刃穿過後排,Every third hit sends a blade through the back row.,三撃ごとに風の刃が後列を貫く
+OPENING_BARK,吠一聲，震暈身邊的敵人,Bark to stun nearby foes.,吠えて周りの敵をひるませる
+OPENING_ROLL,起步翻滾，閃過攻擊,Roll as you start moving to dodge a hit.,動き始めに転がって攻撃をかわす
+OPENING_POUNCE,停下來，撲向最近的敵人,Stop moving to pounce on the nearest foe.,立ち止まると近くの敵に飛びかかる
+UI_FIRST_RECEIPT,試玩回條,Playtest slip,試遊メモ
+UI_FIRST_QUESTION,明天還想再玩嗎？,Play again tomorrow?,明日も遊びたい？
+UI_FIRST_YES,會,Yes,はい
+UI_FIRST_MAYBE,可能,Maybe,たぶん
+UI_FIRST_NO,不會,No,いいえ
+UI_FIRST_COPY,複製回條,Copy slip,メモをコピー
+UI_FIRST_CLOSE,返回,Back,戻る
+UI_FIRST_MANUAL,長按文字複製,Hold text to copy,長押しでコピー
+UI_FIRST_COPIED,已複製,Copied,コピー済み
+UI_FIRST_CONTROL,開始走動  %.1f 秒,Control in %.1f s,操作まで %.1f 秒
+UI_FIRST_COUNTS,倒地 %d　選擇 %d 次 %.1f 秒,Down %d · Cards %d · %.1fs,ダウン %d　選択 %d 回 %.1f 秒
+UI_FIRST_GUARD,盾,Guard,盾
+UI_FIRST_DASH,閃,Dash,回避
+UI_FIRST_ULTIMATE,必殺,Ult,必殺
+UI_FIRST_RESULTS,戰報,Results,戦果
+UI_FIRST_FAILURE,休息,Defeat,休憩
+UI_FIRST_PAUSE,暫停,Paused,一時停止
+UI_FIRST_COMPLETED,通關,Clear,突破
+UI_FIRST_FAILED,倒下,Down,ダウン
+UI_FIRST_PLAYING,進行中,In play,挑戦中
+UI_CTRL_CB_ON,色覺友善：開,Colorblind: On,色覚補助：オン
+UI_CTRL_CB_OFF,色覺友善：關,Colorblind: Off,色覚補助：オフ
+UI_CTRL_HUD_COMPACT,精簡介面：開,Clean HUD: On,簡易HUD：オン
+UI_CTRL_HUD_FULL,精簡介面：關,Clean HUD: Off,簡易HUD：オフ
+UI_CTRL_HZ_120,高幀率：120Hz,Refresh: 120Hz,高FPS：120Hz
+UI_CTRL_HZ_60,高幀率：60Hz,Refresh: 60Hz,高FPS：60Hz
+UI_JOURNEY_TAB_TROPHIES,榮譽,Trophies,実績
+UI_ACH_UNLOCKED,成就解鎖,Achievement Unlocked,実績解除
+UI_GC_HEADER,圓桌榮譽：%d / %d 枚 · %d / %d 分,Round Table Trophies: %d / %d · %d / %d pts,円卓の実績：%d / %d 個 · %d / %d pt
+UI_GC_STATUS_LIVE,Game Center 雲端同步已啟用,Game Center live sync active,Game Center 同期有効
+UI_GC_STATUS_OFFLINE,離線本機記錄 · 上架自動同步 Game Center,Saved offline · Auto-syncs with Game Center at launch,オフライン保存中 · 配信時に Game Center 同期
+UI_GC_LB_WEEKLY,每週無盡試煉榜,Weekly Endless Trials,週間エンドレス順位
+UI_GC_LB_ALLTIME,傳說無盡最高波數,All-Time Endless Best,歴代エンドレス最高波
+UI_GC_LB_SUMMARY,無盡試煉紀錄：本週第 %d 波 · 歷史最佳第 %d 波,Endless Boards: Weekly Wave %d · All-Time Wave %d,エンドレス記録：今週 %d 波 · 歴代最高 %d 波
+UI_ACH_EXCALIBUR_TITLE,拔出王者之劍,Blade of the Stone,聖剣を抜きし者
+UI_ACH_EXCALIBUR_DESC,親手從青苔巨石中拔出傳說之劍,Draw Excalibur free from the mossy stone,苔むした岩から伝説の聖剣を引き抜く
+UI_ACH_CH1_TITLE,破曉牧場英雄,Dawn of the Meadow,夜明けの牧場の英雄
+UI_ACH_CH1_DESC,通關第一章全部六座戰場,Clear all six stages of Chapter 1,第1章の全6ステージを突破する
+UI_ACH_CH2_TITLE,翠林守護騎士,Emerald Glade Warden,翠の森の守護騎士
+UI_ACH_CH2_DESC,通關第二章全部六座戰場,Clear all six stages of Chapter 2,第2章の全6ステージを突破する
+UI_ACH_CH3_TITLE,破霧星塔行者,Starlight Spire Walker,霧を払う星塔の旅人
+UI_ACH_CH3_DESC,通關第三章全部六座戰場,Clear all six stages of Chapter 3,第3章の全6ステージを突破する
+UI_ACH_CH4_TITLE,碧海潮汐領航,Tidebreaker Captain,蒼海の潮を越えて
+UI_ACH_CH4_DESC,通關第四章全部六座戰場,Clear all six stages of Chapter 4,第4章の全6ステージを突破する
+UI_ACH_CH5_TITLE,雙龍雪峰盟誓,Oath of Twin Peaks,双竜雪峰の誓い
+UI_ACH_CH5_DESC,通關第五章全部六座戰場,Clear all six stages of Chapter 5,第5章の全6ステージを突破する
+UI_ACH_CH6_TITLE,卡美洛黃金之王,Golden King of Camelot,キャメロットの黄金王
+UI_ACH_CH6_DESC,完成全六章史詩戰役迎向凱旋,Complete all six chapters of the royal campaign,全6章の物語を制覇して凱旋する
+UI_ACH_BOSS1_TITLE,鐵橋破黑甲,Bridge Breaker,鉄橋の黒騎士撃破
+UI_ACH_BOSS1_DESC,擊敗第一章守橋黑騎士,Defeat the Black Knight on the bridge,第1章の黒騎士を撃破する
+UI_ACH_BOSS2_TITLE,綠禮拜堂之勝,Chapel Challenger,緑の礼拝堂の勝者
+UI_ACH_BOSS2_DESC,在綠禮拜堂擊敗綠騎士,Defeat the Green Knight in his chapel,緑の礼拝堂で緑の騎士を撃破する
+UI_ACH_BOSS3_TITLE,碎鏡月影,Shattered Moon,鏡月を砕く光
+UI_ACH_BOSS3_DESC,看破鏡月幻陣擊敗摩根娜,Break Morgana's lunar mirror spell,鏡と月の陣を破りモルガナを撃破する
+UI_ACH_BOSS4_TITLE,平息深海怒濤,Kraken Tamer,深海の王を鎮めて
+UI_ACH_BOSS4_DESC,擊敗深海巨腕章魚王,Defeat the deep-sea Kraken Sovereign,深海のクラーケン王を撃破する
+UI_ACH_BOSS5_TITLE,冰火雙龍平息者,Peacemaker of Dragons,氷炎双竜の調停者
+UI_ACH_BOSS5_DESC,在雪峰擊敗紅龍與白龍,Overcome the Red and White Dragons,雪峰で赤竜と白竜を撃破する
+UI_ACH_COMBO10_TITLE,連斬初成,Swift Paws,十連撃の幕開け
+UI_ACH_COMBO10_DESC,在單場戰鬥達成 10 連擊,Reach a 10-hit combo in battle,戦闘中に10コンボを達成する
+UI_ACH_COMBO25_TITLE,無雙犬影,Unstoppable Knight,無双の黄金閃
+UI_ACH_COMBO25_DESC,在單場戰鬥達成 25 連擊,Reach a 25-hit combo in battle,戦闘中に25コンボを達成する
+UI_ACH_COMBO50_TITLE,五十連斬傳說,Legend of Fifty,五十連撃の伝説
+UI_ACH_COMBO50_DESC,在單場戰鬥達成 50 連擊,Reach a 50-hit combo in battle,戦闘中に50コンボを達成する
+UI_ACH_DODGE_TITLE,見切反擊,Razor Reflex,極限回避カウンター
+UI_ACH_DODGE_DESC,成功施展一次極限閃避反擊,Land a perfect-dodge counter strike,極限回避からの反撃を成功させる
+UI_ACH_GUARD_TITLE,並肩護陣,Shield Brothers,円卓の盾護陣
+UI_ACH_GUARD_DESC,呼叫同伴成功擋下致命攻擊,Block an enemy strike with Companion Guard,仲間の護陣で敵の攻撃を防ぎ切る
+UI_ACH_SYNERGY_TITLE,流派共鳴師,Arcane Tactician,流派シナジーの達人
+UI_ACH_SYNERGY_DESC,在實戰中觸發雙招式組合共鳴,Trigger a dual-technique combat synergy,実戦で二大技の連携共鳴を発動する
+UI_ACH_EVOLVE_TITLE,絕招覺醒,Master Evolution,奥義覚醒
+UI_ACH_EVOLVE_DESC,在冒險中完成一次把戲進化,Evolve a trick during an adventure,冒険中にワザを進化させる
+UI_ACH_CLIMAX_TITLE,圓桌四犬合擊,Round Table Finale,円卓四犬合撃
+UI_ACH_CLIMAX_DESC,在頭目戰發動圓桌合擊必殺技,Unleash a Round Table ultimate against a boss,ボス戦で円卓合撃の必殺技を放つ
+UI_ACH_LANCELOT_TITLE,銀槍柴犬入列,Sir Lancelot Joins,銀槍の柴犬参戦
+UI_ACH_LANCELOT_DESC,解鎖並肩作戰的柴犬蘭斯洛特,Unlock playable Sir Lancelot the Shiba,柴犬ランスロットを仲間に迎える
+UI_ACH_TRISTAN_TITLE,豎琴柯基入列,Sir Tristan Joins,竪琴のコーギー参戦
+UI_ACH_TRISTAN_DESC,解鎖並肩作戰的柯基崔斯坦,Unlock playable Sir Tristan the Corgi,コーギー・トリスタンを仲間に迎える
+UI_ACH_ROSTER_TITLE,圓桌八騎士齊聚,Full Round Table,円卓八騎士集結
+UI_ACH_ROSTER_DESC,集齊全部可出戰的傳說犬英雄,Unlock every playable dog hero in the roster,全プレイアブル犬騎士を集結させる
+UI_ACH_WARDROBE_TITLE,王室華服鑑賞家,Royal Outfitter,王室衣装の収集家
+UI_ACH_WARDROBE_DESC,在王室衣櫥換上專屬時裝外觀,Equip a royal costume in the Wardrobe,王室クローゼットで衣装を着替える
+UI_ACH_FORGE_TITLE,神兵鍛造師,Master Blacksmith,伝説の鍛冶職人
+UI_ACH_FORGE_DESC,在王室工坊取得史詩級神兵,Forge an Epic weapon or armor piece,王室工房でエピック装備を鍛造する
+UI_ACH_PET_TITLE,營火摸摸頭,Goodest Boy,焚き火のなでなで
+UI_ACH_PET_DESC,在營火旁溫柔撫摸金毛騎士,Pet Goldie warmly by the campfire,キャンプの焚き火で金毛騎士をなでる
+UI_ACH_EW5_TITLE,無盡試煉新星,Trial Initiate,試練の突破者
+UI_ACH_EW5_DESC,在無盡試煉突破第 5 波,Clear Wave 5 in Endless Trials,エンドレス試練で第5波を突破する
+UI_ACH_EW10_TITLE,十波試煉勇者,Trial Veteran,十波の猛者
+UI_ACH_EW10_DESC,在無盡試煉突破第 10 波,Clear Wave 10 in Endless Trials,エンドレス試練で第10波を突破する
+UI_ACH_EW20_TITLE,二十波圓桌名將,Trial Champion,二十波の円卓名将
+UI_ACH_EW20_DESC,在無盡試煉突破第 20 波,Clear Wave 20 in Endless Trials,エンドレス試練で第20波を突破する
+UI_ACH_EW50_TITLE,永恆試煉傳奇,Eternal Legend,永遠の試練伝説
+UI_ACH_EW50_DESC,在無盡試煉突破第 50 波,Clear Wave 50 in Endless Trials,エンドレス試練で第50波を突破する

@@ -23,7 +23,10 @@ func try_attack() -> bool:
 	if radiance_left <= 0.0:
 		return false
 	var targets := host._enemies_in_sector(float(data.tuning.beam_range), float(data.tuning.beam_width))
-	var damage := host.ability_base_damage(float(data.tuning.beam_multiplier))
+	var multiplier := float(data.tuning.beam_multiplier)
+	if not targets.is_empty():
+		multiplier *= host._consume_attack_charge()
+	var damage := host.ability_base_damage(multiplier)
 	host._windup_left = -1.0
 	host._attack_target = null
 	host._attack_cooldown = maxf(0.0, GameState.player_stats.attack_interval - host.tuning.attack_windup)

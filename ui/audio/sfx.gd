@@ -41,6 +41,10 @@ var _last_played: Dictionary = {}
 var _next: int = 0
 var _rng := RandomNumberGenerator.new()
 var last_fanfare: StringName = &""
+var _pickup_chain: int = 0
+var _pickup_last_ms: int = -10000
+const PICKUP_SCALE: Array[float] = [1.0, 1.122, 1.26, 1.498, 1.682, 2.0]
+const PICKUP_CHAIN_WINDOW_MS: int = 550
 
 
 func _ready() -> void:
@@ -108,7 +112,30 @@ func play(id: StringName, volume_db: float = 0.0, pitch: float = 1.0) -> void:
 	player.play()
 
 
-## Layered celebratory chime for forge epic drops, Golden Pass unlocks, climax cut-ins, and shares.
+## Pentatonic rising chime cascade when sweeping rapid XP orb clusters.
+func play_pickup_cascade() -> float:
+	var now_ms := Time.get_ticks_msec()
+	if now_ms - _pickup_last_ms <= PICKUP_CHAIN_WINDOW_MS:
+		_pickup_chain = mini(_pickup_chain + 1, PICKUP_SCALE.size() - 1)
+	else:
+		_pickup_chain = 0
+	_pickup_last_ms = now_ms
+	var pitch: float = PICKUP_SCALE[_pickup_chain]
+	play(&"pickup", -1.5, pitch)
+	return pitch
+
+
+## Harmonic pitch climb for combo milestones (5 / 10 / 20 / 30+).
+func play_combo_milestone(combo_count: int) -> float:
+	var step := clampi(int(combo_count / 5) - 1, 0, PICKUP_SCALE.size() - 1)
+	var pitch: float = PICKUP_SCALE[step]
+	play(&"combo", -1.0, pitch)
+	if combo_count >= 10:
+		play(&"star", -6.0, minf(2.0, pitch * 1.12))
+	return pitch
+
+
+## Layered celebratory chime for forge epic drops, Golden Pass unlocks, climax cut-ins, synergies, and trophies.
 func play_fanfare(celebration: StringName = &"epic") -> void:
 	if not GameState.sound_on:
 		return
@@ -127,6 +154,12 @@ func play_fanfare(celebration: StringName = &"epic") -> void:
 		&"ultimate":
 			play(&"whoosh", 0.0, 1.0)
 			play(&"crit", -5.0, 1.15)
+		&"synergy":
+			play(&"magic", -3.0, 1.16)
+			play(&"star", -4.5, 1.32)
+		&"achievement":
+			play(&"perfect", -2.0, 1.12)
+			play(&"star", -3.0, 1.34)
 		_:
 			play(&"evolve", -2.0, 1.04)
 

@@ -351,15 +351,18 @@ func _start_breath() -> void:
 	_breathe_hits()
 
 
+func breath_reaches(body: Node2D) -> bool:
+	var r := radius_of(body)
+	return CombatMath.in_sector(global_position, _breath_dir, body.global_position, breath_radius + r * 0.5, deg_to_rad(breath_half_angle_deg), r + 2.0)
+
+
 ## 吐息期間,扇形內(和預警同一個範圍)的角色各受一次傷。
 func _breathe_hits() -> void:
 	var damage := scaled_damage(breath_damage)
-	var half := deg_to_rad(breath_half_angle_deg)
 	for victim in victims():
 		if _breath_hit.has(victim):
 			continue
-		var r := radius_of(victim)
-		if CombatMath.in_sector(global_position, _breath_dir, victim.global_position, breath_radius + r * 0.5, half, r + 2.0):
+		if breath_reaches(victim):
 			_breath_hit.append(victim)
 			CombatMath.deliver_damage(victim, damage, global_position)
 

@@ -221,3 +221,14 @@ func test_excalibur_pull_overlay_and_title_pass_shortcut() -> void:
 	remove_child(title)
 	title.queue_free()
 	await wait_frames(1)
+
+func test_round_table_relics_and_strikes_have_independent_cells() -> void:
+	for id in RoundTableHeroes.HERO_IDS:
+		var column := RoundTableHeroes.HERO_IDS.find(id)
+		var seal := UltimateArt.seal(id) as AtlasTexture
+		var stroke := UltimateArt.stroke(id) as AtlasTexture
+		assert_eq(seal.atlas.resource_path, "res://assets/illustrated/ultimates/round_table.webp")
+		assert_eq(stroke.atlas, seal.atlas)
+		assert_eq(seal.region.position, Vector2(column * 320 + 1, 1))
+		assert_eq(stroke.region.position, Vector2(column * 320 + 1, 321))
+		assert_eq(UltimateArt.index(id), HeroClasses.IDS.find(RoundTableHeroes.archetype(id)))

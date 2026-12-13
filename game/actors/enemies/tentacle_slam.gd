@@ -7,6 +7,8 @@ extends Node2D
 ##    鏡頭震一下、揚起水花;之後停 hold_time 秒(不再傷人),縮回去淡出。
 ## 放在地面層(紅線在角色之下);觸手的身體 z_index 1。在群組 combat_fx。慢動作時跟著變慢。
 
+signal landed(slam: TentacleSlam)
+
 const PLAYER_GROUP: StringName = &"player"
 const COMPANION_GROUP: StringName = &"companion"
 const SKIN := Color("e8665c")
@@ -123,12 +125,15 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 
 
+func covers(point: Vector2, body_radius: float) -> bool:
+	return EnemyProjectile.segment_distance(global_position, global_position + direction * length, point) <= width * 0.5 + body_radius
+
+
 func _slap() -> void:
 	state = State.HOLD
 	_left = hold_time
 	_place_tip(length)
 	var a := global_position
-	var b := global_position + direction * length
 	for group: StringName in [PLAYER_GROUP, COMPANION_GROUP]:
 		for node in get_tree().get_nodes_in_group(group):
 			var victim := node as Node2D
@@ -136,7 +141,7 @@ func _slap() -> void:
 				continue
 			if victim.has_method(&"is_downed") and bool(victim.call(&"is_downed")):
 				continue
-			if EnemyProjectile.segment_distance(a, b, victim.global_position) <= width * 0.5 + EnemyBase.radius_of(victim):
+			if covers(victim.global_position, EnemyBase.radius_of(victim)):
 				CombatMath.deliver_damage(victim, damage, global_position)
 				hits += 1
 	CombatFx.trauma(self, 0.3)
@@ -145,6 +150,7 @@ func _slap() -> void:
 		var at := a + direction * length * (0.2 + 0.25 * float(i))
 		CombatFx.spawn(self, &"dust", at, 0.0, Vector2.ONE * 1.1, Color(0.75, 0.9, 1.0), true)
 	CombatFx.sfx(&"tentacle_slap", &"hit")
+	landed.emit(self)
 
 
 func _place_tip(reach: float) -> void:

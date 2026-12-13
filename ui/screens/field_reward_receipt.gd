@@ -61,6 +61,10 @@ func present(result: Dictionary) -> void:
 		if result.has("snack_bonus"):
 			var bonus := int(result.snack_bonus)
 			totals.add_child(_text(tr("UI_LEDGER_BREAKDOWN") % [earned - bonus, bonus], "SnackBreakdown", 9, PALE))
+	var outcome := String(result.get("field_outcome", ""))
+	if not outcome.is_empty():
+		var line := "%s · %s" % [tr(outcome), tr("UI_FIELD_GAIN") % int(result.get("field_loyalty", 0))]
+		_lines.add_child(_text(line, "FieldOutcome", 9, PALE))
 	if not equipment.is_empty():
 		_add_currency(equipment)
 		_add_relic(equipment)

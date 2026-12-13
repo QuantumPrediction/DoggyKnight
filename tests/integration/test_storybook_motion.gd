@@ -221,3 +221,39 @@ func test_named_gear_and_pickups_use_separate_paintings() -> void:
 	var fallback := shop.icon({"id": "other_equipment", "icon": 0}) as AtlasTexture
 	assert_eq(fallback.atlas.resource_path, "res://assets/illustrated/equipment/equipment_cutout.png")
 	shop.free()
+
+func test_class_light_atlas_has_nine_distinct_nonoverlapping_drawings() -> void:
+	var bounds: Array[Rect2] = []
+	for role in ROLES:
+		for phase in [StoryArt.Light.CHARGE, StoryArt.Light.TRAIL, StoryArt.Light.IMPACT]:
+			var drawing := StoryArt.class_light(role, phase) as AtlasTexture
+			assert_not_null(drawing)
+			assert_true(Rect2(Vector2.ZERO, drawing.atlas.get_size()).encloses(drawing.region))
+			for other in bounds:
+				assert_false(other.intersects(drawing.region))
+			bounds.append(drawing.region)
+	assert_eq(bounds.size(), 9)
+
+
+func test_weapon_glint_clears_on_cancel_and_impact_uses_the_attackers_role() -> void:
+	var player := start_role(&"mage")
+	player.set_physics_process(false)
+	arena.spawn_telegraph_time = 0.0
+	var enemy := arena.spawn_enemy(&"scarecrow_elite", player.position + Vector2(32, 0)) as EnemyBase
+	enemy.set_physics_process(false)
+	await wait_frames(2)
+	var skin := player.sprite.get_node("IllustratedActor")
+	player._start_windup()
+	skin.call("_update")
+	assert_true(skin.get("_charging"))
+	player._cancel_windup()
+	skin.call("_update")
+	assert_false(skin.get("_charging"))
+	player._strike(enemy, 2, 0.0)
+	await wait_frames(2)
+	var found := false
+	for effect in arena.get_fx_layer().get_children():
+		if effect is OneShotFx and effect.strike_role == &"mage":
+			assert_eq(effect.get_node("IllustratedActor").get("_stroke"), StoryArt.class_light(&"mage", StoryArt.Light.IMPACT))
+			found = true
+	assert_true(found)

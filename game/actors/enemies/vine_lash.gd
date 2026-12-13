@@ -13,6 +13,8 @@ var hold_time: float = 0.12
 var fade_time: float = 0.25
 
 var _age: float = 0.0
+var driven_by_boss := false
+var _snagged := false
 
 
 static func lash(host: Node, from: Vector2, dir: Vector2, p_length: float, p_width: float) -> VineLash:
@@ -33,7 +35,21 @@ func _ready() -> void:
 	z_index = 1
 
 
+func snag_tip() -> void:
+	_snagged = true
+	driven_by_boss = true
+	queue_redraw()
+
+
+func set_unfurled(fraction: float) -> void:
+	_age = clampf(fraction, 0.0, 1.0) * extend_time
+	driven_by_boss = fraction < 1.0
+	queue_redraw()
+
+
 func _process(delta: float) -> void:
+	if driven_by_boss:
+		return
 	_age += delta * CombatFx.time_scale
 	if _age >= extend_time + hold_time + fade_time:
 		queue_free()
@@ -42,6 +58,13 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
+	if _snagged:
+		# The remaining snag has no hitbox. Remove the long striking silhouette.
+		draw_set_transform(direction * length, direction.angle())
+		draw_arc(Vector2(-6, 0), 4.5, -0.4, TAU - 1.0, 15, Color("514234"), 2.0, true)
+		draw_texture_rect(_sprig, Rect2(-16, -6, 18, 12), false)
+		draw_set_transform(Vector2.ZERO)
+		return
 	var unfurl := clampf(_age / maxf(extend_time, 0.001), 0.0, 1.0)
 	var retract := smoothstep(0.0, maxf(fade_time, 0.001), _age - extend_time - hold_time)
 	var reach := length * unfurl * (1.0 - retract)

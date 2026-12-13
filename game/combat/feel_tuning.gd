@@ -70,6 +70,9 @@ extends Resource
 
 @export_group("必殺技演出(AP6)")
 @export var ultimate_windup: float = 0.32         ## 職業蓄力到實際出招的秒數
+@export_range(0.0, 0.5) var thumb_aim_extra_limit := 0.32
+@export_range(0.0, 0.15) var thumb_aim_settle_time := 0.055
+@export_range(0.05, 0.5) var thumb_aim_motion_threshold := 0.11
 @export var ultimate_freeze_after: float = 0.22   ## 斬下後敵人再多停頓幾秒
 @export var ultimate_dark_alpha: float = 0.5
 @export var ultimate_dark_time: float = 0.85      ## 變暗的總秒數(含淡入淡出)

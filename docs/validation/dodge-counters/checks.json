@@ -1,0 +1,147 @@
+{
+  "engine": "Godot 4.7.2.stable.ed1daf0bf",
+  "previous_revision": "13a22e9f9c894276cf2027acf680fe6989f8cc87",
+  "godot_tests": 1299,
+  "web_tests": 25,
+  "mobile_preflight": "pass",
+  "position_matrix": {
+    "knight_basic": [
+      10,
+      0,
+      0
+    ],
+    "knight_counter": [
+      15,
+      15,
+      0
+    ],
+    "knight_ultimate": [
+      60,
+      60,
+      60
+    ],
+    "mage_basic": [
+      15,
+      0,
+      0
+    ],
+    "mage_counter": [
+      23,
+      14,
+      0
+    ],
+    "mage_ultimate": [
+      75,
+      0,
+      75
+    ],
+    "archer_basic": [
+      9,
+      0,
+      6,
+      0
+    ],
+    "archer_counter": [
+      14,
+      9,
+      0,
+      0
+    ],
+    "archer_ultimate": [
+      60,
+      0,
+      13,
+      20
+    ]
+  },
+  "packages": {
+    "Android": {
+      "bytes": 79795868,
+      "sha256": "29af6804d894f4928c551d1b1a6bc3da067a3cc1fbe7df59bcd07a7fb3ed291d",
+      "observed_damage": {
+        "knight": [
+          15,
+          15,
+          0
+        ],
+        "mage": [
+          23,
+          14,
+          0
+        ],
+        "archer": [
+          14,
+          9,
+          0
+        ]
+      }
+    },
+    "iOS": {
+      "bytes": 79795932,
+      "sha256": "c2319702df923e844f19720cc3d445bfa2bad845ad8fdb53a62dc8492b642992",
+      "observed_damage": {
+        "knight": [
+          15,
+          15,
+          0
+        ],
+        "mage": [
+          23,
+          14,
+          0
+        ],
+        "archer": [
+          14,
+          9,
+          0
+        ]
+      }
+    },
+    "web": {
+      "bytes": 77263460,
+      "sha256": "f71ace57f8e3248cded3e17cd4df0f152cec6e16d96d000d61cdaeefbf2ccf66",
+      "observed_damage": {
+        "knight": [
+          15,
+          15,
+          0
+        ],
+        "mage": [
+          23,
+          14,
+          0
+        ],
+        "archer": [
+          14,
+          9,
+          0
+        ]
+      }
+    }
+  },
+  "campaign": {
+    "class": "knight",
+    "seed": 7,
+    "rooms_won": 36,
+    "boss_encounters_won": 6,
+    "downs": 2,
+    "attempts": 38,
+    "camp_visits": 12,
+    "returned_to_title": true,
+    "separate_process_save_readback": {
+      "after_sha256": "98e6cdd8bd3df488a1c95763a41fb98f7db8f3123e2121224c1a69e1adadd786",
+      "before_sha256": "98e6cdd8bd3df488a1c95763a41fb98f7db8f3123e2121224c1a69e1adadd786",
+      "chapter": 6,
+      "chapter_6_locked": false,
+      "chapters_cleared": 6,
+      "class": "knight",
+      "continue_visible": false,
+      "credits_open": false,
+      "departure": 0,
+      "passed": true,
+      "selected": 6
+    }
+  },
+  "physical_devices": 0,
+  "first_time_players": 0
+}

@@ -61,6 +61,10 @@ var _wave: int = 0                       # 目前的波次(1 起算;0 = 還沒�
 var _timer: float = 0.0                  # WAITING:倒數;IN_WAVE:本波已過的秒數
 ## 本波還沒放出的敵人,依 time 排序:
 ## {"time": float, "enemy_id": StringName, "order": int, "group": int, "slot": int}
+var _former_loot: LootTuning
+var _room_loot: LootTuning
+var _formation: Dictionary = {}
+var _spawned := 0
 var _pending: Array[Dictionary] = []
 ## 本波每一組(一個 SpawnEntry)的隊形資料:
 ## {"pattern": StringName, "count": int, "telegraph_at": float(-1 = 不預警),
@@ -83,6 +87,15 @@ func setup(level_data: LevelData, arena_node: Node, curve: DifficultyData, rando
 
 ## 開始第一波的倒數。initial_delay < 0 時用 difficulty.first_wave_delay(LevelSession 傳入開場秒數)。
 func start(initial_delay: float = -1.0, completed: int = 0) -> void:
+	_spawned = 0
+	_formation = difficulty.formation_rules.get(String(level.id), {}) if level != null and not endless else {}
+	_restore_loot()
+	if not _formation.is_empty():
+		_former_loot = Loot.tuning()
+		_room_loot = _former_loot.duplicate() as LootTuning
+		_room_loot.chest_chance *= float(_formation.chest_ratio)
+		_room_loot.snack_chance *= float(_formation.drop_ratio)
+		Loot.set_tuning(_room_loot)
 	_wave = clampi(completed, 0, maxi(0, level.waves.size() - 1)) if level != null else 0
 	_clear_wave_state()
 	_not_yet_in_tree.clear()
@@ -95,7 +108,19 @@ func start(initial_delay: float = -1.0, completed: int = 0) -> void:
 
 
 ## 停止生成(例如金毛倒下)。已在場上的敵人不受影響;還沒冒出來的預警記號會移除。
+func _restore_loot() -> void:
+	if _room_loot != null and Loot.tuning() == _room_loot:
+		Loot.set_tuning(_former_loot)
+	_room_loot = null
+	_former_loot = null
+
+
+func _exit_tree() -> void:
+	_restore_loot()
+
+
 func stop() -> void:
+	_restore_loot()
 	_phase = Phase.IDLE
 	_held = false
 	_clear_wave_state()
@@ -271,7 +296,11 @@ func _telegraph_due() -> void:
 func _spawn_due() -> void:
 	while not _pending.is_empty() and _pending[0]["time"] <= _timer:
 		var item: Dictionary = _pending.pop_front()
-		_spawn(item["enemy_id"], _position_for(item))
+		var rank: Dictionary = _groups[item["group"]]
+		# A lone front rank is the lead attacker. The remaining ranks close
+		# to melee range before committing so the approach is interruptible.
+		var point: bool = rank["pattern"] == SHIELD_LINE and rank["count"] == 1
+		_spawn(item["enemy_id"], _position_for(item), point)
 		_remove_marker(item)
 
 
@@ -297,11 +326,33 @@ func _position_for(item: Dictionary) -> Vector2:
 			return _pick_spawn_point()
 
 
-func _spawn(enemy_id: StringName, at: Vector2) -> void:
+func _spawn(enemy_id: StringName, at: Vector2, point: bool = false) -> void:
 	if arena == null or not arena.has_method(&"spawn_enemy"):
 		push_warning("WaveSpawner: 場地沒有 spawn_enemy(),略過 %s" % enemy_id)
 		return
 	var node: Variant = arena.call(&"spawn_enemy", enemy_id, at)
+	if node is Node and node.has_method(&"setup") and not _formation.is_empty():
+		# Both arenas accept EnemyData. Preserve scaled stats when supplied by the arena.
+		var source: EnemyData = node.data if node is EnemyBase else load("res://data/enemies/%s.tres" % enemy_id)
+		var local := source.duplicate() as EnemyData
+		var rules := _formation
+		var walker := enemy_id == StringName(_formation.walker)
+		if point and walker:
+			rules = _formation.front
+		local.max_hp = maxi(1, roundi(local.max_hp * float(rules.hp)))
+		local.contact_damage = maxi(1, roundi(local.contact_damage * float(rules.damage)))
+		if walker:
+			local.move_speed *= float(_formation.speed)
+			if node is ScarecrowEnemy:
+				node.attack_trigger_range = float(rules.reach)
+				if point:
+					node.recover_time = float(rules.rest)
+					node.attack_half_angle_deg = float(rules.half_angle)
+					node.attack_radius = float(rules.radius)
+		_spawned += 1
+		if _spawned % int(_formation.xp_stride) != 0:
+			local.exp_value = 0
+		node.setup(local)
 	if node is Node and not (node as Node).is_inside_tree():
 		var enemy := node as Node
 		_not_yet_in_tree.append(enemy)
@@ -324,7 +375,7 @@ func _finish_wave() -> void:
 		all_waves_cleared.emit()
 	else:
 		_phase = Phase.WAITING
-		_timer = difficulty.inter_wave_delay
+		_timer = minf(difficulty.inter_wave_delay, float(_formation.get("gap", difficulty.inter_wave_delay)))
 
 
 func _clear_wave_state() -> void:

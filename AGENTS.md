@@ -24,9 +24,10 @@ Read `CLAUDE.md` and the relevant development contract before implementation.
   documents, tests and screenshots to QuantumPrediction/DoggyKnight and a draft PR,
   and asked to continue development toward the quality goal. Do not ask again for
   that approved scope. This does not authorize merging or store/payment activation.
-- Dual-AI Studio Protocol (2026-12-04): owner approved **方案一（雙 AI 主權工作室）**.
-  Read `docs/collab/DUAL_AI_PROTOCOL.md` and `docs/collab/ASGA_PLAYBOOK.md` for
-  ChatGPT vs. Antigravity directory ownership, the Native Godot 4 Android AAB + iOS
-  Xcode mandate (superseding Capacitor WebView), ASGA 4-pillar criteria, and live
-  OpenGL render verification. Active art work order for ChatGPT/Codex:
-  `docs/collab/ART_ORDER_01_STORE_AND_UI.md`.
+- Dual-AI Studio Protocol (2026-12-04) → **Single Sovereign Studio Takeover (2026-12-13)**:
+  Owner instructed Antigravity to take over full end-to-end project ownership across BOTH
+  engineering and art production (`assets/illustrated/**`, `docs/ART_MANIFEST.json`,
+  `i18n/`, `store/`), preserving all prior ChatGPT/Codex art (`ART_ORDER_01`–`03`) and
+  delivering `ART_ORDER_04` directly. Read `docs/collab/DUAL_AI_PROTOCOL.md`,
+  `docs/collab/ASGA_PLAYBOOK.md`, and `docs/IMPOSSIBLE.md`. Do NOT merge into the default
+  branch or flip live SDK flags without explicit owner authorization.

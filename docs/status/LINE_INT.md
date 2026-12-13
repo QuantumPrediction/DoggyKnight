@@ -1,4 +1,45 @@
-# Integration checkpoint — Dual-AI Global Launch Release Candidate (v1.0.0-rc5 MERGED on `claude/sleepy-hawking-8cvkvl`)
+# Integration checkpoint — Flagship App Store Release (`v1.1.0` MERGED on `claude/sleepy-hawking-8cvkvl`, PR #70, 0 open stacked PRs)
+
+## 2026-12-13 · `1.1.0` · 單一主權工作室全面接管完成並合入主線（`claude/sleepy-hawking-8cvkvl`，統一 PR #63–#69 + Sprint 14–15 + `ART_ORDER_04` + 三語零重疊精修，[PR #70](https://github.com/QuantumPrediction/DoggyKnight/pull/70) 已依擁有人授權合併並關閉 `#63`–`#69`）
+
+- **分支與授權狀態**：`antigravity/appstore-flagship-v2`（統一 `PR #63`–`#69` / `rc6`–`rc18` + Sprint 14–15 + `ART_ORDER_04` + 終極細節精修）已依擁有人明確授權合併至預設分支 `claude/sleepy-hawking-8cvkvl`，並關閉已整併之舊 PR `#63`–`#69`（`0` 筆未決堆疊 PR）；5 大 live SDK 旗標仍全數安全鎖閉為 `false`。
+- **`v1.1.0` 終極 99%→100% 倉儲精修**：修復英文營地 `Continue Quest` 與 `1-5 Crow Woods` 重疊（`camp_waystation.gd`）、日文營地 `ごきげん` 貼近數值條（`camp.gd`）、App Preview 預告片結尾卡透明畫框合成黑條（`build_preview_video.py`），補齊 `flagship_field_buffs_360x640.png` 活體 OpenGL 證據（全 4 張 `ART_ORDER_04` 100% 實圖驗證），並修正 `.github/workflows/ios-testflight.yml`（同步 `export/ci/ios-testflight.yml`）在 Godot `--import` 前執行預檢及漏裝 `fonttools` 之隱患，更新 `LAUNCH_RUNBOOK.md` 與 `ci-quality-gate.yml` 為 7 閘門 `v1.1.0`。
+- **最終全量實測驗證（`v1.1.0`）**：Godot **`1,341 / 1,341 PASS`**（`0 failed, 0 broken files, 0 script errors`）、Web **`32 / 32 PASS`**、實機匯出 PCK **Android `76.47 MiB`（`80,184,464 B`）／iOS `76.47 MiB`（`80,184,512 B`）< `80 MiB`** 雙平台通過專案外 **`PACK_OK`** 與 **`ART04_PCK_OK`**、全新 `v1.1.0` 實編 `doggyknight-debug.apk`（`129.46 MiB`）與 Gradle `doggyknight-release.aab`（`124.14 MiB`，單 ABI `arm64-v8a` 預估 `99.43 MiB < 200 MiB`）通過 `zipalign -c -P 16`、`check_16k.py`（`LOAD align 16384 -> OK`）與 `jarsigner -verify`（`android-16k-verification.json`，臨時金鑰與產物已銷毀）、`preflight_mobile.py` **7/7 PASS**、5 張 OpenGL 審計圖＋15 張商店卡＋16.0s 預告片（`2.89 MiB`）目視通過。既有 Godot 結束時殘留資源警告維持原狀。
+- **下一步具體行動（`docs/IMPOSSIBLE.md` 僅剩外部硬體／帳號／真人關卡 F1/F2/F4/F5）**：倉儲可驗證完成度 **100%**／App Store 最佳遊戲整體 **~84%**。外部執行順序：填入 GitHub Apple Secrets 觸發 `iOS TestFlight` → 實機 iPhone 120Hz／CoreHaptics／MFi QA 與 `G1` 6–8 人盲測 → 依 `export/LAUNCH_RUNBOOK.md` 上架隱私頁、匯入 SKU／Game Center、於正式發佈分支開啟 5 大 SDK 跑 StoreKit 2 沙盒與軟發售留存並遞交 Apple 編輯自薦信。
+
+## 2026-12-12 · 1.0.0-rc18 · 未發布
+
+以 int/playtest-ready 的 2cbdbe1 為基線，分支 int/first-testers。依序審查草稿 #67（基於 int/chapter-one-counterplay）、#68（基於 int/first-minute-impact）及本輪（基於 int/playtest-ready）。合併由擁有人處理。若要重驗，將本分支 tools/first_minute 複製到基線，兩邊先匯入 Godot 4.7.2 資源，再於 X 顯示下用 measure.py 順序產生 baseline.json 及 metrics.json，放在同一目錄。未授權公開驗收檔案。
+
+既有公開站仍為獨立的 rc21。rc17、rc18 均未上線。未移除任何線上內容，未壓縮圖鑑。第四章字幕保持原位，仍待擁有人追認。
+
+## 2026-12-12 · 1.0.0-rc16 · [草稿 PR #67](https://github.com/QuantumPrediction/DoggyKnight/pull/67)
+
+由 PR #66 的 7346a3a 開出 int/first-minute-impact，程式及驗收工具 953a32d。開場 4 頁，控制時間 11.0 秒。1-1 擊倒 76 隻，兩張升級卡相隔至少 27.97 秒。路線移到 1-2。首訪回條僅供離線複製，公開站未發布此版。Godot 1,325 項、Web 31 項通過。[驗收紀錄](../validation/first-minute/README.md)及[真人試玩套件](../validation/first-minute/PLAYTEST_KIT_ZH.md)。章末文字與預警視線仍待修，G1 真人 0 份。
+
+[rc15 整合版記錄](../validation/recruitment/README.md)為 70/100，餘 30。rc16 沒有新的真人驗收項目可加分。rc13 的 62 點與 rc15 的 70 點之間欠缺 rc14 的獨立提交，這裡引用上次整合版記錄，並未獨立重算 70 點。
+
+## 首章整合分支補記（2026-12-12）
+
+- rc11 · 8477ad9 · [八位英雄必殺起手、出招與收勢](../validation/ultimate-signatures/README.md)，有減少動態版本，手機體感待驗。
+- rc12 · cc21e1d · [森林提燈與海崖石盤的四種解法](../validation/field-objectives/README.md)，玩家能否自行發現仍待驗。
+- rc13 · f99b029 · [第三至六章頭目的走位反制](../validation/boss-openings/README.md)，無提示真機操作待驗。
+- rc14 · 此分支沒有獨立提交。[7346a3a 的說明](../validation/recruitment/README.md)及版本差異顯示從 rc13 直接升至 rc15，不能確認整合站 rc14 的內容已併入。
+- rc15 · 7346a3a · [戰報碎片招募與取消、確認、讀檔](../validation/recruitment/README.md)，48 組平衡測試屬整合試玩版，本分支的真人留存未驗。
+
+**2026-12-12 · 1.0.0-rc10 · 三職業極限閃避反擊。** 分支 `int/chapter-one-counterplay`，接續 PR #66 的 rc9（13a22e9）。金毛騎士停步迴旋斬、月賢者在落點和施法處同時引爆星印、森林遊俠命中後轉射側敵。九組固定站位驗收、完整回歸 1,299/1,299、Web 25/25、三個遊戲資源包的實際反擊全部通過。新騎士存檔完成六章並在另一程序讀回。公開試玩第 40 版，製作進度由 48 升至 53/100，待完成 47 點。下一項是雙平台 6–8 位首次玩家無提示試玩。[本輪實拍、數據及限制](../validation/dodge-counters/README.md)。
+
+**1.0.0-rc9 · 首章首次試玩與手機戰鬥舒適度。** 接續 PR #66 的 rc8（e1d20f6），分支 `int/chapter-one-counterplay`。六種中斷後誤放修正，八位英雄共 32 組必殺／震動回歸，提供獨立的新玩家入口。完整製作進度 48/100，待實體雙平台與 6–8 位首次玩家驗收。[本輪驗證與前後實拍](../validation/mobile-comfort/README.md)。
+
+**2026-12-11 · 1.0.0-rc8 · 綠騎士回鞭與盾犬戰報。** 接續 PR #66 的 rc7（95a86e1），分支 `int/chapter-one-counterplay`。第二章實際藤尖、傷害及回鞭落空硬直共用 Boss 時鐘；首章戰報使用玩家該關的護陣／反擊次數。兩款手機資源包通過讀回，首次玩家與實機仍待驗。 [本輪實拍與驗證](../validation/chapel-counterplay/README.md) · [正式版工作進度](LAUNCH_PROGRESS_ZH.md)。
+
+**2026-12-11 · 1.0.0-rc7，第一章守橋戰。** 在 rc6（940c17d）上實作盾犬截停真身黑騎士、柴犬／柯基各四張動作原畫與專屬必殺印記、免費角色按碎片缺口顯示關數。1-6 網頁捷徑使用獨立存檔。配對重播中金毛剩餘活力由 88 變為 100。Android／iOS 資源包各 76.09 MiB。下一階段重點為首章實機與陌生玩家無提示測試。 [場景、測試與實拍](../validation/bridge-guard/README.md)。
+
+**2026-12-10 · Web playtest 1.0.0-rc6.** Integrated the current default branch (05d783e), battle clarity and performance, adaptive mobile aiming and shield counters. The Web exporter now uses the configured launcher artwork. Godot read the exported 36 rooms, the Web transport suite passed 22/22 and the browser compiled the engine and verified the six-chapter payload. [Play](https://doggy-knight-playtest.quantumprediction.chatgpt.site/) · [Shield timing evidence](../validation/counter-window/README.md).
+
+**2026-12-10 · Local follow-up on `int/mobile-aim-review`, parent `e9474ec`.** Borrowed-shield counters now show approach/stop guidance at actual normal attack range, and Dawn Knight’s empowered normal beam spends the guard charge on contact. 1,280 regressions passed. Both mobile packs read back successfully at 75.00 MiB. Two new-profile knight replays cleared 1-3, first counters at 29.73 and 31.22 seconds. Four matched OpenGL pairs isolate the HUD. Local commit only. Next evidence: observe whether new players release the stick at the indicated range on physical devices. [Validation and before/after images](../validation/counter-window/README.md).
+
+**2026-12-10 · Local integration candidate `int/mobile-aim-review` from `art/battle-clarity@042d86a`.** Directed ranged ultimates, adaptive thumb timing and the 500 MiB internal budget were rebuilt after the previous unpushed workspace was lost. Earlier unpushed Boss/art changes are outside this reconstruction. Nine gestures, 216 input replays, five main sweeps 24/60 → 60/60, 1,276 passing regressions, two packed readbacks at 75.00 MiB. No physical-device playtest or signed build. The preceding public push was blocked by approval review and no publication is recorded for this candidate. Next: observe first-time Chapter 1 players and compare Boss casts on physical devices. [Product review, controls and screenshots](../validation/thumb-aim/REVIEW_ZH.md).
 
 2026-12-07 (Hong Kong). Default branch **`claude/sleepy-hawking-8cvkvl`** ([PR #54 — MERGED `67e5dbf`](https://github.com/QuantumPrediction/DoggyKnight/pull/54)) unifies `codex/mobile-phase2` (#53), Antigravity Sprints 1–13 (`1c410c8`), and ChatGPT PRs #55–#62 (`ART_ORDER_01` + v30–v33 + `ART_ORDER_02` Complete + `ART_ORDER_03` Complete). All 32 superseded stacked PRs (`#24`–`#53`, `#55`, `#58`; `#23` auto-merged) were closed per owner authorization (**0 open PRs remaining**). [Protocol](../collab/DUAL_AI_PROTOCOL.md) · [ASGA Playbook](../collab/ASGA_PLAYBOOK.md) · [ART_ORDER_03 (Accepted)](../collab/ART_ORDER_03_STORY_AND_HEROES.md) · [ART_ORDER_02 (Completed)](../collab/ART_ORDER_02_HIT_GAME_LAUNCH.md) · [Launch Runbook](../../export/LAUNCH_RUNBOOK.md) · [Preflight Audit](../../export/preflight_mobile.py) · [OpenGL Audit](../validation/dual-ai-foundation/README.md).
 

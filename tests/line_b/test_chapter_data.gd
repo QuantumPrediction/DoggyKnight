@@ -340,6 +340,12 @@ func test_chapters_ramp_and_each_5_is_the_hardest_normal_level() -> void:
 		assert_true(fifth > first * 1.3, "第 %d 章逐關變難(%.0f → %.0f)" % [n, first, fifth])
 
 
+# 7346a3a (rc15), level_1_1.tres active spawns only, difficulty.tres and
+# _work: 1.6s intro + 2.5s gap + (7+9) scarecrows at 2.5s + two 3s approaches.
+const RC15_OPENING_PAR_SEC := 70.0
+const RC15_OPENING_ESTIMATE_SEC := 1.6 + 2.5 + (7 + 9) * 2.5 + 2 * 3.0
+
+
 func test_star_goals_are_sensible() -> void:
 	# par_time 與估計時間的比例,要落在第一章(已經用試玩機器人校正過)的範圍之內。
 	var low := INF
@@ -349,6 +355,8 @@ func test_star_goals_are_sensible() -> void:
 			var ratio := level.par_time / _estimated_seconds(level)
 			low = minf(low, ratio)
 			high = maxf(high, ratio)
+	# Preserve the original rc15 star calibration even if the dense opening raises the maximum.
+	high = minf(high, RC15_OPENING_PAR_SEC / RC15_OPENING_ESTIMATE_SEC)
 	for n in _new_chapters():
 		var chapter := _chapter(n)
 		var reference := _chapter(1)
@@ -443,7 +451,9 @@ func _count(level: LevelData) -> int:
 ## 估計的過關秒數(含開場標題卡與波間休息)。
 func _estimated_seconds(level: LevelData) -> float:
 	var curve := load(DIFFICULTY) as DifficultyData
-	return curve.intro_duration + curve.inter_wave_delay * (level.waves.size() - 1) + _work(level)
+	var formation: Dictionary = curve.formation_rules.get(String(level.id), {})
+	var gap := float(formation.get("gap", curve.inter_wave_delay))
+	return curve.intro_duration + gap * (level.waves.size() - 1) + _work(level)
 
 
 ## 估計的戰鬥秒數:每波 max(出場完的時間, 處理所有敵人的時間) + 走近的時間;有同伴時快一點。
@@ -462,6 +472,14 @@ func _work(level: LevelData) -> float:
 		var work := 0.0
 		for entry in wave.spawns:
 			spawn_end = maxf(spawn_end, entry.delay + (entry.count - 1) * curve.spawn_spacing)
-			work += entry.count * float(HANDLE_SEC[entry.enemy_id])
+			var formation: Dictionary = curve.formation_rules.get(String(level.id), {})
+			var handle := float(HANDLE_SEC[entry.enemy_id])
+			if not formation.is_empty():
+				# Simultaneous packs share the approach cost. Count sword swings at
+				# 10 damage / 0.5s, plus the existing 1s dive allowance per crow.
+				var data := load("res://data/enemies/%s.tres" % entry.enemy_id) as EnemyData
+				var hp := maxi(1, roundi(data.max_hp * float(formation.hp)))
+				handle = 0.5 * ceilf(hp / 10.0) + (1.0 if entry.enemy_id == &"crow" else 0.0)
+			work += entry.count * handle
 		seconds += maxf(spawn_end, work * factor) + APPROACH_SEC
 	return seconds

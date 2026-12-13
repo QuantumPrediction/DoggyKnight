@@ -63,4 +63,13 @@ static func parse(path: String = STORY_DOC) -> Dictionary:
 			"illustration": picture,
 			"illustration_path": picture_path,
 		})
+	# R16 keeps the manuscript intact. Bind the original lines to their new
+	# performance order for both build_story and the line-by-line assertions.
+	if result.has("prologue") and result.has("l1_before") and result.has("l1_after"):
+		var book: Array = result.prologue
+		var before: Array = result.l1_before
+		var after: Array = result.l1_after
+		result.prologue = book.slice(4)
+		result.l1_before = [before[1], before[5]]
+		result.l1_after = [after[0], before[0], before[2], before[3], before[4]] + book.slice(0, 4) + after.slice(1)
 	return result

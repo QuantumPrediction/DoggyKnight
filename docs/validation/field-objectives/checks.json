@@ -1,0 +1,401 @@
+{
+  "engine": "Godot 4.7.2, Mesa OpenGL Compatibility",
+  "parent": "8477ad97834c50f89d8c4bcbbef25caf29e23263",
+  "native_frames": 48,
+  "packed_solution_runs": 12,
+  "packed_visit_receipts": 6,
+  "web_tests": 26,
+  "mobile_preflight": "pass",
+  "screen_replays": {
+    "rc11-360": [
+      {
+        "blocked": false,
+        "foe_travel": 0.0,
+        "loyalty": 0,
+        "method": "walk",
+        "outcome": "",
+        "release_tick": 270,
+        "room": "3-2",
+        "travel": 117.6,
+        "west_occupied": false
+      },
+      {
+        "blocked": false,
+        "foe_travel": 0.0,
+        "loyalty": 0,
+        "method": "call",
+        "outcome": "",
+        "release_tick": 370,
+        "room": "3-2",
+        "travel": 113.7,
+        "west_occupied": false
+      },
+      {
+        "blocked": false,
+        "foe_travel": 0.0,
+        "loyalty": 0,
+        "method": "relay",
+        "outcome": "",
+        "release_tick": 200,
+        "room": "4-2",
+        "travel": 148.0,
+        "west_occupied": false
+      },
+      {
+        "blocked": false,
+        "foe_travel": 45.8,
+        "loyalty": 0,
+        "method": "lure",
+        "outcome": "",
+        "release_tick": 85,
+        "room": "4-2",
+        "travel": 53.0,
+        "west_occupied": true
+      }
+    ],
+    "rc11-390": [
+      {
+        "blocked": false,
+        "foe_travel": 0.0,
+        "loyalty": 0,
+        "method": "walk",
+        "outcome": "",
+        "release_tick": 270,
+        "room": "3-2",
+        "travel": 117.6,
+        "west_occupied": false
+      },
+      {
+        "blocked": false,
+        "foe_travel": 0.0,
+        "loyalty": 0,
+        "method": "call",
+        "outcome": "",
+        "release_tick": 370,
+        "room": "3-2",
+        "travel": 113.7,
+        "west_occupied": false
+      },
+      {
+        "blocked": false,
+        "foe_travel": 0.0,
+        "loyalty": 0,
+        "method": "relay",
+        "outcome": "",
+        "release_tick": 200,
+        "room": "4-2",
+        "travel": 148.0,
+        "west_occupied": false
+      },
+      {
+        "blocked": false,
+        "foe_travel": 45.8,
+        "loyalty": 0,
+        "method": "lure",
+        "outcome": "",
+        "release_tick": 85,
+        "room": "4-2",
+        "travel": 53.0,
+        "west_occupied": true
+      }
+    ],
+    "rc12-360": [
+      {
+        "blocked": false,
+        "foe_travel": 0.0,
+        "loyalty": 25,
+        "method": "walk",
+        "outcome": "FIELD_WALK_DONE",
+        "release_tick": 269,
+        "room": "3-2",
+        "travel": 118.8,
+        "west_occupied": false
+      },
+      {
+        "blocked": true,
+        "foe_travel": 0.0,
+        "loyalty": 25,
+        "method": "call",
+        "outcome": "FIELD_CALL_DONE",
+        "release_tick": 369,
+        "room": "3-2",
+        "travel": 113.7,
+        "west_occupied": false
+      },
+      {
+        "blocked": false,
+        "foe_travel": 0.0,
+        "loyalty": 25,
+        "method": "relay",
+        "outcome": "FIELD_RELAY_DONE",
+        "release_tick": 199,
+        "room": "4-2",
+        "travel": 148.0,
+        "west_occupied": false
+      },
+      {
+        "blocked": false,
+        "foe_travel": 45.8,
+        "loyalty": 25,
+        "method": "lure",
+        "outcome": "FIELD_WEIGHT_DONE",
+        "release_tick": 84,
+        "room": "4-2",
+        "travel": 53.0,
+        "west_occupied": true
+      }
+    ],
+    "rc12-390": [
+      {
+        "blocked": false,
+        "foe_travel": 0.0,
+        "loyalty": 25,
+        "method": "walk",
+        "outcome": "FIELD_WALK_DONE",
+        "release_tick": 269,
+        "room": "3-2",
+        "travel": 118.8,
+        "west_occupied": false
+      },
+      {
+        "blocked": true,
+        "foe_travel": 0.0,
+        "loyalty": 25,
+        "method": "call",
+        "outcome": "FIELD_CALL_DONE",
+        "release_tick": 369,
+        "room": "3-2",
+        "travel": 113.7,
+        "west_occupied": false
+      },
+      {
+        "blocked": false,
+        "foe_travel": 0.0,
+        "loyalty": 25,
+        "method": "relay",
+        "outcome": "FIELD_RELAY_DONE",
+        "release_tick": 199,
+        "room": "4-2",
+        "travel": 148.0,
+        "west_occupied": false
+      },
+      {
+        "blocked": false,
+        "foe_travel": 45.8,
+        "loyalty": 25,
+        "method": "lure",
+        "outcome": "FIELD_WEIGHT_DONE",
+        "release_tick": 84,
+        "room": "4-2",
+        "travel": 53.0,
+        "west_occupied": true
+      }
+    ]
+  },
+  "delivered": {
+    "Android": {
+      "pack_sha256": "77f361e8bd56b417f40b283891b1a3541162fd58621872641752c6fbe5aed636",
+      "four_solutions": [
+        {
+          "blocked": false,
+          "foe_travel": 0.0,
+          "loyalty": 25,
+          "method": "walk",
+          "outcome": "FIELD_WALK_DONE",
+          "release_tick": 269,
+          "room": "3-2",
+          "travel": 118.0,
+          "west_occupied": false
+        },
+        {
+          "blocked": true,
+          "foe_travel": 0.0,
+          "loyalty": 25,
+          "method": "call",
+          "outcome": "FIELD_CALL_DONE",
+          "release_tick": 369,
+          "room": "3-2",
+          "travel": 113.7,
+          "west_occupied": false
+        },
+        {
+          "blocked": false,
+          "foe_travel": 0.0,
+          "loyalty": 25,
+          "method": "relay",
+          "outcome": "FIELD_RELAY_DONE",
+          "release_tick": 199,
+          "room": "4-2",
+          "travel": 148.0,
+          "west_occupied": false
+        },
+        {
+          "blocked": false,
+          "foe_travel": 45.8,
+          "loyalty": 25,
+          "method": "lure",
+          "outcome": "FIELD_WEIGHT_DONE",
+          "release_tick": 84,
+          "room": "4-2",
+          "travel": 53.0,
+          "west_occupied": true
+        }
+      ],
+      "visits": [
+        {
+          "main_save_preserved": true,
+          "ok": true,
+          "outcome": "FIELD_WALK_DONE",
+          "receipt": "提燈已護送到門前 · 忠誠 +25",
+          "role": "mage",
+          "room": "3-2"
+        },
+        {
+          "main_save_preserved": true,
+          "ok": true,
+          "outcome": "FIELD_RELAY_DONE",
+          "receipt": "雙盤接力完成 · 忠誠 +25",
+          "role": "mage",
+          "room": "4-2"
+        }
+      ]
+    },
+    "iOS": {
+      "pack_sha256": "7903fd87344347f77c1f74db9c37ea2b8534bda302304d14c4b79543f1673c2e",
+      "four_solutions": [
+        {
+          "blocked": false,
+          "foe_travel": 0.0,
+          "loyalty": 25,
+          "method": "walk",
+          "outcome": "FIELD_WALK_DONE",
+          "release_tick": 269,
+          "room": "3-2",
+          "travel": 118.0,
+          "west_occupied": false
+        },
+        {
+          "blocked": true,
+          "foe_travel": 0.0,
+          "loyalty": 25,
+          "method": "call",
+          "outcome": "FIELD_CALL_DONE",
+          "release_tick": 369,
+          "room": "3-2",
+          "travel": 113.7,
+          "west_occupied": false
+        },
+        {
+          "blocked": false,
+          "foe_travel": 0.0,
+          "loyalty": 25,
+          "method": "relay",
+          "outcome": "FIELD_RELAY_DONE",
+          "release_tick": 199,
+          "room": "4-2",
+          "travel": 148.0,
+          "west_occupied": false
+        },
+        {
+          "blocked": false,
+          "foe_travel": 45.8,
+          "loyalty": 25,
+          "method": "lure",
+          "outcome": "FIELD_WEIGHT_DONE",
+          "release_tick": 84,
+          "room": "4-2",
+          "travel": 53.0,
+          "west_occupied": true
+        }
+      ],
+      "visits": [
+        {
+          "main_save_preserved": true,
+          "ok": true,
+          "outcome": "FIELD_WALK_DONE",
+          "receipt": "提燈已護送到門前 · 忠誠 +25",
+          "role": "mage",
+          "room": "3-2"
+        },
+        {
+          "main_save_preserved": true,
+          "ok": true,
+          "outcome": "FIELD_RELAY_DONE",
+          "receipt": "雙盤接力完成 · 忠誠 +25",
+          "role": "mage",
+          "room": "4-2"
+        }
+      ]
+    },
+    "web": {
+      "pack_sha256": "e13f79ec5264c60e3f61b95d7c2e4b5a2fdaf83ec6269090a831b5432de5961d",
+      "four_solutions": [
+        {
+          "blocked": false,
+          "foe_travel": 0.0,
+          "loyalty": 25,
+          "method": "walk",
+          "outcome": "FIELD_WALK_DONE",
+          "release_tick": 269,
+          "room": "3-2",
+          "travel": 118.0,
+          "west_occupied": false
+        },
+        {
+          "blocked": true,
+          "foe_travel": 0.0,
+          "loyalty": 25,
+          "method": "call",
+          "outcome": "FIELD_CALL_DONE",
+          "release_tick": 369,
+          "room": "3-2",
+          "travel": 113.7,
+          "west_occupied": false
+        },
+        {
+          "blocked": false,
+          "foe_travel": 0.0,
+          "loyalty": 25,
+          "method": "relay",
+          "outcome": "FIELD_RELAY_DONE",
+          "release_tick": 199,
+          "room": "4-2",
+          "travel": 148.0,
+          "west_occupied": false
+        },
+        {
+          "blocked": false,
+          "foe_travel": 45.8,
+          "loyalty": 25,
+          "method": "lure",
+          "outcome": "FIELD_WEIGHT_DONE",
+          "release_tick": 84,
+          "room": "4-2",
+          "travel": 53.0,
+          "west_occupied": true
+        }
+      ],
+      "visits": [
+        {
+          "main_save_preserved": true,
+          "ok": true,
+          "outcome": "FIELD_WALK_DONE",
+          "receipt": "提燈已護送到門前 · 忠誠 +25",
+          "role": "mage",
+          "room": "3-2"
+        },
+        {
+          "main_save_preserved": true,
+          "ok": true,
+          "outcome": "FIELD_RELAY_DONE",
+          "receipt": "雙盤接力完成 · 忠誠 +25",
+          "role": "mage",
+          "room": "4-2"
+        }
+      ]
+    }
+  },
+  "phone_devices": 0,
+  "first_time_players": 0,
+  "godot_tests": 1306
+}

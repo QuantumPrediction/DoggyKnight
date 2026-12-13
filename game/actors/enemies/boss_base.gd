@@ -228,7 +228,7 @@ func _tick_defeat() -> void:
 		sprite.position = _sprite_base_offset + Vector2(randf_range(-amp, amp), randf_range(-amp * 0.5, amp * 0.5)).round()
 		sprite.speed_scale = CombatFx.time_scale
 		var blink := int(t * 14.0) % 2 == 0
-		_set_flash(0.75 if blink else 0.15)
+		_set_flash(0.15 if ControlsConfig.reduce_flashes() else (0.75 if blink else 0.15))
 	_defeat_puff_left -= real_delta
 	if _defeat_puff_left <= 0.0:
 		_defeat_puff_left = 0.12

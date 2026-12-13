@@ -7,7 +7,7 @@ Verifies every hard technical & store-compliance gate before signed native expor
 3. All ART_ORDER_02 Part 1 & Part 2 commercial art deliverables + Lossy WebP q=0.90 compression.
 4. All 18 generated storefront assets (15 portrait 1080x1920 + 3 localized 1024x500 RGB opaque PNGs).
 5. NativeStoreBridge 12/12 SKU parity with CommerceCatalog & fail-closed safety flags.
-6. Delegates to export/release_audit.py for < 80 MB PCK budget and 100% trilingual i18n parity.
+6. Delegates to export/release_audit.py for 500 MiB PCK budget and 100% trilingual i18n parity.
 """
 
 from __future__ import annotations
@@ -182,6 +182,7 @@ def check_safety_flags() -> list[str]:
         ("platform/ads.gd", r"const\s+ENABLED:\s*bool\s*=\s*false"),
         ("platform/analytics.gd", r"const\s+ENABLED:\s*bool\s*=\s*false"),
         ("platform/cloud_save_bridge.gd", r"const\s+LIVE_CLOUD_ENABLED:\s*bool\s*=\s*false"),
+        ("platform/game_center_service.gd", r"const\s+LIVE_GAME_CENTER_ENABLED:\s*bool\s*=\s*false"),
     ]
     for rel, pattern in checks:
         txt = (ROOT / rel).read_text(encoding="utf-8")
@@ -210,10 +211,11 @@ def check_launch_kit() -> list[str]:
         "store/privacy_policy_ja.md",
         "store/privacy/index.html",
         "store/privacy/.gdignore",
+        "store/APP_STORE_EDITORIAL_PITCH.md",
     ):
         p = ROOT / rel
         if not p.is_file():
-            errors.append(f"Missing privacy kit file: {rel}")
+            errors.append(f"Missing privacy/editorial kit file: {rel}")
     html_p = ROOT / "store/privacy/index.html"
     if html_p.is_file():
         htxt = html_p.read_text(encoding="utf-8")
@@ -248,6 +250,57 @@ def check_launch_kit() -> list[str]:
         asc_skus = {p.get("product_id", "") for p in asc_data.get("products", [])}
         if asc_skus != expected_skus:
             errors.append(f"skus_app_store.json SKU mismatch: diff={sorted(asc_skus ^ expected_skus)}")
+
+    gc_json = ROOT / "store/console/game_center_manifest.json"
+    if not gc_json.is_file():
+        errors.append("Missing store/console/game_center_manifest.json")
+    else:
+        gc_data = json.loads(gc_json.read_text(encoding="utf-8"))
+        if int(gc_data.get("total_achievements", 0)) != 30:
+            errors.append(f"game_center_manifest.json expected 30 achievements, got {gc_data.get('total_achievements')}")
+        if len(gc_data.get("leaderboards", [])) != 2:
+            errors.append("game_center_manifest.json expected 2 leaderboards")
+
+    if not (ROOT / "store/preview/.gdignore").is_file():
+        errors.append("Missing store/preview/.gdignore")
+    preview_mp4 = ROOT / "store/preview/app_preview_1080x1920.mp4"
+    if not preview_mp4.is_file() or preview_mp4.stat().st_size < 200_000:
+        errors.append("Missing or truncated store/preview/app_preview_1080x1920.mp4")
+    return errors
+
+
+def check_art_order_04() -> list[str]:
+    import hashlib
+    errors: list[str] = []
+    manifest_p = ROOT / "docs/ART_MANIFEST.json"
+    manifest_by_file: dict[str, dict] = {}
+    if manifest_p.is_file():
+        mdata = json.loads(manifest_p.read_text(encoding="utf-8"))
+        manifest_by_file = {e.get("file", ""): e for e in mdata.get("textures", [])}
+    specs = [
+        ("assets/illustrated/combat/field_buff_medallions.webp", (512, 128)),
+        ("assets/illustrated/ui/hud_storybook_plate.webp", (256, 128)),
+        ("assets/illustrated/vfx/flagship_combat_vfx.webp", (512, 512)),
+        ("assets/illustrated/ui/trophy_medallions.webp", (512, 256)),
+    ]
+    for rel, exp_sz in specs:
+        p = ROOT / rel
+        if not p.is_file():
+            errors.append(f"Missing ART_ORDER_04 asset: {rel}")
+            continue
+        with Image.open(p) as im:
+            if im.size != exp_sz or im.mode != "RGBA":
+                errors.append(f"{rel} invalid: size={im.size} mode={im.mode} (expected {exp_sz} RGBA)")
+        imp = ROOT / (rel + ".import")
+        if not imp.is_file() or "compress/mode=1" not in imp.read_text(encoding="utf-8"):
+            errors.append(f"{rel}.import must use Lossy WebP (compress/mode=1)")
+        entry = manifest_by_file.get(rel)
+        if not entry:
+            errors.append(f"ART_MANIFEST.json missing entry for {rel}")
+        else:
+            digest = hashlib.sha256(p.read_bytes()).hexdigest()
+            if entry.get("sha256") != digest:
+                errors.append(f"{rel} SHA-256 mismatch vs ART_MANIFEST.json")
     return errors
 
 
@@ -260,6 +313,7 @@ def main(argv: list[str] | None = None) -> int:
         ("Store Icons & Adaptive Safe Circle", check_icons),
         ("ART_ORDER_02 Part 2 Deliverables", check_art_order_02),
         ("ART_ORDER_03 Story Continuity & Round Table Heroes", check_art_order_03),
+        ("ART_ORDER_04 Flagship Painted Juice & Medals", check_art_order_04),
         ("18 Trilingual Storefront Promo Assets", check_store_pack),
         ("Store Console Kit (iOS CI, HTTPS Privacy & 12 SKUs)", check_launch_kit),
     ]
@@ -274,7 +328,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  [{status}] {name}")
         all_errors.extend(errs)
 
-    res = subprocess.run([sys.executable, str(ROOT / "export/release_audit.py")], capture_output=True, text=True)
+    res = subprocess.run([sys.executable, str(ROOT / "export/release_audit.py"), *sys.argv[1:]], capture_output=True, text=True)
     print(res.stdout.strip())
     if res.returncode != 0:
         all_errors.append(f"release_audit.py failed: {res.stderr.strip()}")

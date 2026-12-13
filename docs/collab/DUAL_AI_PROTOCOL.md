@@ -1,22 +1,21 @@
-# Dual-AI Sovereign Studio Protocol (方案一：雙 AI 主權工作室協議)
+# Dual-AI Sovereign Studio Protocol → Single Sovereign Studio Takeover
 
-Effective: 2026-12-04 · Repository SSOT for `QuantumPrediction/DoggyKnight` (The Golden Knight / 《黃金騎士》).
+Effective: 2026-12-04 · **Updated 2026-12-13 (Owner Takeover Directive: Single Sovereign Studio — Antigravity owns BOTH Engineering & Art Production)**.
 
-This protocol establishes the owner-approved **Dual-AI Sovereign Studio (方案一)** workflow between **ChatGPT / Codex** and **Antigravity (with ASGA Governance)** using GitHub as the Single Source of Truth (SSOT).
+> **2026-12-13 Takeover Transition:** Per owner directive (*"Please proceed and takeover this project"*), **Antigravity (ASGA)** now assumes full end-to-end studio ownership across BOTH engineering (`core/`, `game/`, `ui/`, `platform/`, `export/`, `tests/`) AND art/content production (`assets/illustrated/**`, `docs/ART_MANIFEST.json`, `i18n/`, `store/`). All prior ChatGPT/Codex art deliverables (`ART_ORDER_01`–`03`, 75 verified textures) are preserved intact; `ART_ORDER_04` and subsequent art updates are produced, Lossy WebP `q=0.90` packed, SHA-256 registered, and live OpenGL audited directly by Antigravity.
 
----
+Historical Dual-AI split reference (2026-12-04 – 2026-12-12):
 
 ## 1. Studio Roles & Directory Ownership (Zero Git Conflicts)
 
 | Studio Role | Owner AI | Authoritative Write Directories | Core Responsibilities |
 | :--- | :--- | :--- | :--- |
-| **Art Director & Content / Web Preview Lead** | **ChatGPT / Codex** | `assets/illustrated/**` (new GPT Image paintings/atlases), `docs/ART_MANIFEST.json`, `docs/ART_PROMPTS.json`, `i18n/` (EN/JA/KO localization batches), web preview deployment | Execute `docs/collab/ART_ORDER_*.md` using the original gouache storybook OpenAI `image_gen` style; expand global localization (`en`, `ja`, `ko`); maintain browser playtest preview. |
-| **Lead Architect, Core/UI/Commerce Engineer & Live Render Auditor** | **Antigravity (ASGA)** | `core/`, `game/`, `ui/`, `platform/`, `export/`, `data/`, `tests/`, `tools/`, `docs/collab/`, `docs/validation/antigravity/` | Own gameplay/HUD/shop/economy architecture, native Android AAB & iOS Xcode pipeline, asset bloat pruning, and **live Godot 4.7.2 + OpenGL (Xvfb) rendered visual audits** at `360×640` and `390×844` (notched). |
-| **Game Producer** | **Repository Owner** | Final commercial decisions, merge approvals, store account/key custody | Approves monetization/scope decisions, dispatches `ART_ORDER_*.md` to ChatGPT, triggers Antigravity integration & visual sign-off, authorizes merges and store releases. |
+| **Full-Stack Game Director, Architect, Engineer & Art Director (Active 2026-12-13+)** | **Antigravity (ASGA)** | All project directories (`core/`, `game/`, `ui/`, `platform/`, `export/`, `data/`, `tests/`, `tools/`, `assets/illustrated/**`, `docs/ART_MANIFEST.json`, `i18n/`, `store/`) | Own end-to-end gameplay, HUD, commerce, native Android AAB & iOS Xcode pipeline, gouache storybook art production matching the existing style canon, and mandatory live Godot 4.7.2 OpenGL visual audits. |
+| **Game Producer** | **Repository Owner** | Final commercial decisions, merge approvals, store account/key custody | Approves monetization/scope decisions, merges Draft PRs, triggers Apple/Google signing & TestFlight/Play Console releases. |
 
-**Conflict Rule:**
-- Neither AI edits the other AI's authoritative directories inside the same active sprint unless explicitly coordinated in a contract under `docs/collab/` or `docs/requests/`.
-- Cross-cutting status files (`docs/PROJECT_STATE.md`, `docs/status/LINE_INT.md`) are updated at the end of each completed PR/handoff.
+**Safety Guardrails (Unchanged):**
+- Never auto-merge into `claude/sleepy-hawking-8cvkvl` or enable any of the 5 live SDK flags without explicit owner authorization.
+- Cross-cutting status files (`docs/PROJECT_STATE.md`, `docs/status/LINE_INT.md`) are updated at the end of every completed PR/handoff.
 
 ---
 

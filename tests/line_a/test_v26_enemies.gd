@@ -283,7 +283,9 @@ func test_foxfire_killed_while_warning_never_bursts_and_stops_after_chasing() ->
 	await wait_until(func() -> bool: return far.burst_away, 60)
 	assert_true(tell_pos.distance_to(far.global_position) < 0.5, "預警時不再移動(圈的位置固定)")
 	assert_eq(damaged.count, 0, "圈外不會受傷")
-	assert_almost_eq((load("res://game/actors/enemies/foxfire.tscn").instantiate() as FoxfireEnemy).max_chase_time, 4.0, 0.01, "預設追 4 秒")
+	var fresh := load("res://game/actors/enemies/foxfire.tscn").instantiate() as FoxfireEnemy
+	assert_almost_eq(fresh.max_chase_time, 4.0, 0.01, "預設追 4 秒")
+	fresh.free()
 
 
 # --- AV4 影狼 ---------------------------------------------------------------------------

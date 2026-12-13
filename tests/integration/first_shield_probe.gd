@@ -89,6 +89,7 @@ func _run() -> void:
 			FlowMain.State.RESULTS, FlowMain.State.FAILURE:
 				var result := flow.get_last_result()
 				rooms.append({"level": result.level_id, "won": result.victory, "kills": result.kills,
+					"guard_chances": int(result.get("guard_chances", 0)), "guard_followups": int(result.get("guard_followups", 0)),
 					"damage": result.damage_taken, "combat_s": result.time_sec, "tick": _tick()})
 				if flow.state == FlowMain.State.FAILURE:
 					if _downs >= 3:
@@ -115,7 +116,7 @@ func _run() -> void:
 		return
 	file.store_line(JSON.stringify({"hero": hero_class, "seed": rng_seed, "response": response,
 		"borrow": borrow, "route": route_choice, "first": first, "counts": counts, "contacts": contacts,
-		"rooms": rooms, "outcome": final_outcome,
+		"rooms": rooms, "outcome": final_outcome, "last_result": flow.get_last_result(),
 		"end_tick": _tick(), "dialogues_skipped": _dialogues, "downs": _downs,
 		"mode": GameState.difficulty, "actual_class": GameState.hero_class, "actual_route": GameState.run_route,
 		"early_archers": early_archers, "engine": Engine.get_version_info().string}))

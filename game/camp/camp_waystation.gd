@@ -53,21 +53,27 @@ static func station(button: Button, wide: bool, paper: bool) -> Label:
 	for key: StringName in [&"font_color", &"font_hover_color", &"font_pressed_color", &"font_hover_pressed_color", &"font_focus_color", &"font_disabled_color"]:
 		button.add_theme_color_override(key, foreground)
 	button.add_theme_font_override(&"font", DISPLAY)
-	var title_size := 8 if (not wide and button.text.length() > 4) else 11
+	var title_size := 11
+	if not wide and button.text.length() > 4:
+		title_size = 8
+	elif wide and button.text.length() > 10:
+		title_size = 9
+	elif wide and button.text.length() > 7:
+		title_size = 10
 	button.add_theme_font_size_override(&"font_size", title_size)
 	if not wide:
 		button.clip_text = true
 		button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	button.add_theme_constant_override(&"outline_size", 0)
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT if wide else HORIZONTAL_ALIGNMENT_CENTER
-	var detail := caption(&"Detail", 10 if wide else 7 if title_size < 11 else 9, secondary, HORIZONTAL_ALIGNMENT_RIGHT if wide else HORIZONTAL_ALIGNMENT_CENTER)
-	if not wide:
-		detail.clip_text = true
-		detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var detail_size := 10 if (wide and title_size >= 11) else (8 if wide and title_size <= 9 else (9 if wide else (7 if title_size < 11 else 9)))
+	var detail := caption(&"Detail", detail_size, secondary, HORIZONTAL_ALIGNMENT_RIGHT if wide else HORIZONTAL_ALIGNMENT_CENTER)
+	detail.clip_text = true
+	detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	button.add_child(detail)
 	detail.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	if wide:
-		detail.offset_left = 5
+		detail.offset_left = 70 if title_size <= 9 else 5
 		detail.offset_right = -7
 	else:
 		detail.anchor_top = 0.5

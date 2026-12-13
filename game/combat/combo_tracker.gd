@@ -101,8 +101,8 @@ func _celebrate(reward: float) -> void:
 			player.call(&"add_loyalty", reward)
 		if player.has_method(&"celebrate_combo"):
 			player.call(&"celebrate_combo", count)
-	CombatFx.sfx(&"combo", &"pickup")
-	CombatFx.haptic(feel.haptic_combo)
+	Sfx.play_combo_milestone(count)
+	CombatFx.haptic(&"combo_milestone" if count >= 10 else feel.haptic_combo)
 	milestone_reached.emit(count, reward)
 
 

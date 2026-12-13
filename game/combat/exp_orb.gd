@@ -134,6 +134,6 @@ func collect() -> void:
 	collected = true
 	remove_from_group(GROUP)
 	EventBus.exp_collected.emit(value)
-	Sfx.play(&"pickup")
+	Sfx.play_pickup_cascade()
 	PickupImpression.leave(self, false)
 	queue_free()

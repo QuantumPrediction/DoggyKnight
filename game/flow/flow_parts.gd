@@ -76,8 +76,11 @@ static func try_load(path: String) -> PackedScene:
 
 ## 場地:LevelData.arena_scene 有設定就用它;否則 game/combat/arena.tscn;再不然用替身。
 static func arena_for(level: LevelData, force_stand_in: bool = false) -> PackedScene:
-	if not force_stand_in and level != null and level.arena_scene != null:
-		return level.arena_scene
+	if not force_stand_in and level != null:
+		if level.arena_scene != null:
+			return level.arena_scene
+		if level.field_task != &"":
+			return preload("res://game/combat/field_arena.tscn")
 	return scene_for(ARENA, force_stand_in)
 
 

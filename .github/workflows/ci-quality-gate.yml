@@ -1,0 +1,71 @@
+name: Quality Gate (Godot 4.7.2 + Preflight + Web Tests)
+
+on:
+  pull_request:
+    branches:
+      - claude/sleepy-hawking-8cvkvl
+      - "antigravity/**"
+  push:
+    branches:
+      - claude/sleepy-hawking-8cvkvl
+      - "antigravity/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gate:
+    name: Godot 4.7.2 Import, Preflight (7 Gates), Core/Mobile/Preset & Web Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache Godot 4.7.2 binary
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: /tmp/godot-4.7.2
+          key: godot-4.7.2-stable-linux-x86_64
+
+      - name: Install Godot 4.7.2-stable
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/godot-4.7.2
+          curl -fsSL -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d /tmp/godot-4.7.2
+          rm -f /tmp/godot.zip
+          chmod +x /tmp/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64
+
+      - name: Import Godot project resources
+        run: /tmp/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --import
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python validation dependencies
+        run: python3 -m pip install --quiet pillow fonttools
+
+      - name: Run 7-Gate Native Mobile Launch Preflight
+        run: python3 export/preflight_mobile.py
+
+      - name: Run Godot Core, Export Preset & Mobile Flagship Suites
+        env:
+          GODOT: /tmp/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64
+          TEST_TIMEOUT: "300"
+        run: |
+          bash tools/run_tests.sh core
+          bash tools/run_tests.sh test_export_presets
+          bash tools/run_tests.sh mobile
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Web Transport & Playtest Regression Suite
+        run: node --test tests/web/*.test.cjs

@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cqbi5suvd2vhf"
+
+[deps]
+
+files=["res://i18n/field_tasks.zh_TW.translation", "res://i18n/field_tasks.en.translation", "res://i18n/field_tasks.ja.translation"]
+
+source_file="res://i18n/field_tasks.csv"
+dest_files=["res://i18n/field_tasks.zh_TW.translation", "res://i18n/field_tasks.en.translation", "res://i18n/field_tasks.ja.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

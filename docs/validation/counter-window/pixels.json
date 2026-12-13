@@ -1,0 +1,54 @@
+{
+  "far360": {
+    "resolution": [
+      360,
+      640
+    ],
+    "changed_bounds": [
+      8,
+      524,
+      148,
+      588
+    ],
+    "changed_pixels": 2790
+  },
+  "near360": {
+    "resolution": [
+      360,
+      640
+    ],
+    "changed_bounds": [
+      8,
+      524,
+      148,
+      588
+    ],
+    "changed_pixels": 2820
+  },
+  "far390": {
+    "resolution": [
+      390,
+      844
+    ],
+    "changed_bounds": [
+      8,
+      626,
+      148,
+      690
+    ],
+    "changed_pixels": 2793
+  },
+  "near390": {
+    "resolution": [
+      390,
+      844
+    ],
+    "changed_bounds": [
+      8,
+      626,
+      148,
+      690
+    ],
+    "changed_pixels": 2824
+  }
+}

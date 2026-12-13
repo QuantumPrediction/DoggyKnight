@@ -34,6 +34,7 @@ var reward_receipt: FieldRewardReceipt
 var double_victory_action: Callable
 var double_coins_button: Button
 var share_button: Button
+var receipt_button: Button
 var continue_button: Button
 var title_label: Label
 var level_label: Label
@@ -43,7 +44,13 @@ var level_value: Label
 var tricks_row: HFlowContainer
 var pairs_box: VBoxContainer
 var footer_label: Label
+var guard_recap: Label
 var journey_receipt: Label
+var recruit_action: Callable
+var recruit_button: Button
+var recruit_cancel: Button
+var _recruit_row: HBoxContainer
+var _confirming_recruit := false
 var stars_row: HBoxContainer
 var star_rects: Array[TextureRect] = []
 var goals_box: VBoxContainer
@@ -96,10 +103,29 @@ func _ready() -> void:
 
 	level_label = UiKit.label("", &"LabelSoft")
 	box.add_child(level_label)
+	guard_recap = UiKit.wrapped_label("", 0, &"LabelSoft")
+	guard_recap.name = "GuardRecap"
+	guard_recap.add_theme_font_size_override(&"font_size", 9)
+	box.add_child(guard_recap)
+
 	journey_receipt = UiKit.wrapped_label("", 0, &"LabelSoft")
 	journey_receipt.name = "JourneyReceipt"
 	journey_receipt.add_theme_font_size_override(&"font_size", 9)
 	box.add_child(journey_receipt)
+	_recruit_row = HBoxContainer.new()
+	box.add_child(_recruit_row)
+	recruit_cancel = UiKit.button(tr("UI_BACK"), &"ButtonAlt", Vector2(0, 26))
+	recruit_cancel.name = "CancelRecruit"
+	recruit_cancel.pressed.connect(func() -> void:
+		_confirming_recruit = false
+		_present_journey()
+		recruit_button.grab_focus(true))
+	_recruit_row.add_child(recruit_cancel)
+	recruit_button = UiKit.button("", &"ButtonAlt", Vector2(0, 26))
+	recruit_button.name = "RecruitHero"
+	recruit_button.pressed.connect(_recruit)
+	recruit_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_recruit_row.add_child(recruit_button)
 
 	# Goldie cheering beside the three stars
 	var hero_row := HBoxContainer.new()
@@ -195,6 +221,14 @@ func _ready() -> void:
 	_rest_button.pressed.connect(func() -> void: rest_pressed.emit())
 	_actions.add_child(_rest_button)
 	_rest_button.gui_input.connect(_read_report_key)
+	if PlayLog.first_visit:
+		receipt_button = UiKit.button(tr("UI_FIRST_RECEIPT"), &"ButtonAlt", Vector2(0, 24))
+		receipt_button.name = "ReceiptButton"
+		receipt_button.add_theme_font_size_override(&"font_size", 9)
+		receipt_button.pressed.connect(func() -> void:
+			preload("res://ui/pause/first_receipt.gd").present(self, "results"))
+		receipt_button.gui_input.connect(_read_report_key)
+		page.add_child(receipt_button)
 	page.add_child(_actions)
 
 	_ribbon = PanelContainer.new()
@@ -228,6 +262,7 @@ func _ready() -> void:
 ## 由 B 線呼叫,傳入這一關的結算資料。
 func setup(result: Dictionary) -> void:
 	_result = result
+	_confirming_recruit = false
 	if is_node_ready():
 		_apply()
 	if not _jingle_playing():
@@ -290,6 +325,11 @@ func has_stars() -> bool:
 func _apply() -> void:
 	var is_final: bool = _result.get("is_final", false)
 	reward_receipt.present(_result)
+	var guards := int(_result.get("guard_chances", 0))
+	var counters := int(_result.get("guard_followups", 0))
+	guard_recap.visible = guards > 0
+	if guards > 0:
+		guard_recap.text = tr("UI_GUARD_RECAP_USED") % [guards, counters] if counters > 0 else tr("UI_GUARD_RECAP_GIVEN") % guards
 	_scroll.scroll_vertical = 0
 	hard_badge.visible = StringName(str(_result.get("difficulty", "normal"))) == &"hard"
 	title_label.text = final_title(chapter_of(_result), is_game_complete(_result)) if is_final else tr("UI_LEVEL_CLEAR")
@@ -724,7 +764,9 @@ func _refresh_share_button() -> void:
 	if share_button == null:
 		return
 	var show_share := bool(_result.get("victory", false))
-	share_button.visible = show_share
+	share_button.visible = show_share and receipt_button == null
+	if receipt_button != null:
+		receipt_button.visible = show_share
 	share_button.disabled = _shared
 	share_button.text = tr("UI_RESULTS_SHARED") if _shared else tr("UI_RESULTS_SHARE")
 
@@ -1010,6 +1052,8 @@ func _layout() -> void:
 	# Keep both actions on screen, even when long trick lists and equipment drops need scrolling.
 	var border := _panel.get_theme_stylebox(&"panel").get_minimum_size().y
 	var reserved := ceilf(_ribbon.size.y * 0.5) + border + _actions.get_combined_minimum_size().y + 6.0
+	if receipt_button != null and receipt_button.visible:
+		reserved += receipt_button.get_combined_minimum_size().y + 2.0
 	if double_coins_button != null and double_coins_button.visible:
 		reserved += double_coins_button.get_combined_minimum_size().y + 2.0
 	if _itinerary.visible:
@@ -1050,13 +1094,47 @@ func _present_journey() -> void:
 	for milestone_reward: Dictionary in growth:
 		journey_receipt.text += "\n" + tr("UI_SHOP_RESULT_FUND") % [milestone_reward.stage, CommerceCatalog.reward_copy(milestone_reward.reward)]
 	var goal := str(_result.get("journey_goal", ""))
+	var id := StringName(_result.get("recruit_target", &""))
+	_recruit_row.hide()
+	recruit_cancel.visible = _confirming_recruit
+	if id != &"" and recruit_action.is_valid():
+		var cost := Characters.get_data(id).shards
+		var balance := int(GameState.profile.hero_shards)
+		goal = tr("UI_RECRUIT_BALANCE") % [Characters.display_name(id), balance, cost]
+		if balance < cost:
+			goal += "\n" + JourneyProgression.shard_clear_hint(GameState.profile, cost)
+		else:
+			recruit_button.text = tr("UI_RECRUIT_SPEND") % cost
+			if _confirming_recruit:
+				goal = tr("UI_RECRUIT_AFTER") % [Characters.display_name(id), balance, balance - cost]
+				recruit_button.text = tr("UI_CHAR_CONFIRM_UNLOCK")
+			_recruit_row.show()
 	if goal != "":
 		journey_receipt.text += ("\n" if journey_receipt.text != "" else "") + goal
 	if _result.get("save_pending", false):
 		show_save_error()
 	journey_receipt.visible = journey_receipt.text != ""
 
+func _recruit() -> void:
+	var id := StringName(_result.get("recruit_target", &""))
+	if not recruit_button.is_visible_in_tree() or id == &"" or not recruit_action.is_valid():
+		return
+	if not _confirming_recruit:
+		_confirming_recruit = true
+		_present_journey()
+		return
+	var result: Dictionary = recruit_action.call(id)
+	if result.get("ok", false):
+		_confirming_recruit = false
+		_result["recruit_target"] = &""
+		_result["journey_goal"] = tr("UI_RECRUIT_JOINED") % [Characters.display_name(id), int(result.balance)]
+		_present_journey()
+		continue_button.grab_focus(true)
+	elif result.get("reason") == "save_failed":
+		recruit_button.text = tr("UI_RECRUIT_RETRY") % Characters.get_data(id).shards
+
 func show_save_error() -> void:
+	_recruit_row.hide()
 	journey_receipt.text = tr("UI_JOURNEY_SAVE_PENDING")
 	journey_receipt.show()
 	continue_button.text = tr("UI_CHAR_RETRY_SAVE")

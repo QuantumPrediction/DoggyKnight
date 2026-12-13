@@ -88,3 +88,4 @@ damage_budget = 34
 story_before = ExtResource("5_before")
 story_after = ExtResource("6_after")
 music = &"field_4"
+field_task = &"plates"
