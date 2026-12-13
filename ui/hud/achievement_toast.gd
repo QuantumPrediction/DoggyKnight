@@ -13,6 +13,7 @@ var _heading: Label
 var _title: Label
 var _pts: Label
 var _queue: Array[Dictionary] = []
+var _category: String = "story"
 var _tween: Tween
 var _active: bool = false
 
@@ -94,6 +95,7 @@ func _show_next() -> void:
 		return
 	_active = true
 	var spec: Dictionary = _queue.pop_front()
+	_category = String(spec.get("cat", "story"))
 	_heading.text = "★ " + tr("UI_ACH_UNLOCKED")
 	_title.text = tr(String(spec.get("title_key", "")))
 	_pts.text = "+%d" % int(spec.get("pts", 0))
@@ -118,12 +120,4 @@ func _show_next() -> void:
 
 
 func _draw_medal() -> void:
-	var c := _badge.size * 0.5
-	_badge.draw_circle(c, 8.2, Color("204b44"), true, -1.0, true)
-	_badge.draw_arc(c, 8.2, 0.0, TAU, 28, Color("f2cb6d"), 1.6, true)
-	var pts := PackedVector2Array()
-	for i in 10:
-		var a := -PI * 0.5 + float(i) * PI * 0.2
-		var r := 5.2 if i % 2 == 0 else 2.4
-		pts.append(c + Vector2.from_angle(a) * r)
-	_badge.draw_colored_polygon(pts, Color("ffe799"))
+	FlagshipArt.draw_trophy_medal(_badge, _badge.size * 0.5, 8.2, _category, true)

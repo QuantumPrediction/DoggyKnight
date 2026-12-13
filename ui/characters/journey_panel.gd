@@ -811,6 +811,7 @@ func _render_trophies_tab() -> void:
 
 	for item in GameCenterService.ACHIEVEMENTS:
 		var aid := String(item.id)
+		var cat := String(item.get("cat", "story"))
 		var done := unlocked.has(aid)
 		var card := PanelContainer.new()
 		card.name = "Ach_" + aid
@@ -821,11 +822,22 @@ func _render_trophies_tab() -> void:
 		cstyle.set_corner_radius_all(3)
 		cstyle.set_content_margin_all(4)
 		card.add_theme_stylebox_override(&"panel", cstyle)
+		var hbox := HBoxContainer.new()
+		hbox.add_theme_constant_override(&"separation", 5)
+		card.add_child(hbox)
+		var medal := Control.new()
+		medal.name = "Medal"
+		medal.custom_minimum_size = Vector2(20, 20)
+		medal.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		medal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		medal.draw.connect(func() -> void:
+			FlagshipArt.draw_trophy_medal(medal, medal.size * 0.5, 8.6, cat, done))
+		hbox.add_child(medal)
 		var row := VBoxContainer.new()
+		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_theme_constant_override(&"separation", 1)
-		card.add_child(row)
-		var mark := "★" if done else "○"
-		var heading := UiKit.wrapped_label("%s %s · +%d" % [mark, tr(String(item.title_key)), int(item.pts)], 0, &"LabelLight")
+		hbox.add_child(row)
+		var heading := UiKit.wrapped_label("%s · +%d" % [tr(String(item.title_key)), int(item.pts)], 0, &"LabelLight")
 		heading.add_theme_font_size_override(&"font_size", 8)
 		heading.add_theme_color_override(&"font_color", Color("ffe7a0") if done else Color("c7d8d2"))
 		row.add_child(heading)
@@ -854,7 +866,17 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		close()
 	elif event is InputEventJoypadButton:
-		UiKit.forward_menu_pad(event, get_viewport())
+		var pad := event as InputEventJoypadButton
+		if pad.pressed and not pad.is_echo() and pad.button_index in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:
+			var idx := TAB_IDS.find(active_tab)
+			var step := 1 if pad.button_index == JOY_BUTTON_RIGHT_SHOULDER else -1
+			select_tab(TAB_IDS[posmod(idx + step, TAB_IDS.size())])
+			get_viewport().set_input_as_handled()
+		elif not pad.pressed and pad.button_index == JOY_BUTTON_B:
+			get_viewport().set_input_as_handled()
+			close()
+		else:
+			UiKit.forward_menu_pad(pad, get_viewport())
 
 
 func close() -> void:

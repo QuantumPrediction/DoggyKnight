@@ -295,6 +295,10 @@ func _run() -> void:
 	await _snap_audit("flagship_colorblind_toast_360x640.png")
 	await _free_scene(cb_scene)
 	ControlsConfig.set_colorblind_safe(false)
+	if "--audit-only" in OS.get_cmdline_user_args():
+		print("FLAGSHIP_AUDIT_ONLY_DONE")
+		get_tree().quit(0)
+		return
 
 	# -------------------------------------------------------------------------
 	# PART 2: 15 NATIVE 1080x1920 STOREFRONT SHOWCASE SOURCES (zh_TW / en / ja)

@@ -1,0 +1,43 @@
+name: Quality Gate (Preflight & Web Tests)
+
+on:
+  pull_request:
+    branches:
+      - claude/sleepy-hawking-8cvkvl
+      - "antigravity/**"
+  push:
+    branches:
+      - claude/sleepy-hawking-8cvkvl
+      - "antigravity/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight-and-web:
+    name: Mobile Preflight (6 Gates) & Web Transport Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python validation dependencies
+        run: python3 -m pip install --quiet pillow fonttools
+
+      - name: Run 6-Gate Native Mobile Launch Preflight
+        run: python3 export/preflight_mobile.py
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Web Transport & Playtest Regression Suite
+        run: node --test tests/web/*.test.cjs

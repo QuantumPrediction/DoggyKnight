@@ -459,14 +459,31 @@ func get_move_input() -> Vector2:
 	if _override_active:
 		return _override_vector
 	var keyboard := Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
+	var pad := _gamepad_move_vector()
+	var digital := keyboard if keyboard != Vector2.ZERO else pad
 	# 暫停或切換視窗後要先放開移動鍵,避免回到遊戲時意外衝進敵群。
 	if _keyboard_wait_for_release:
-		if keyboard == Vector2.ZERO:
+		if digital == Vector2.ZERO:
 			_keyboard_wait_for_release = false
-		keyboard = Vector2.ZERO
-	if keyboard != Vector2.ZERO:
-		return keyboard
+		digital = Vector2.ZERO
+	if digital != Vector2.ZERO:
+		return digital
 	return joystick.get_vector() if joystick != null else Vector2.ZERO
+
+
+func _gamepad_move_vector() -> Vector2:
+	var pads := Input.get_connected_joypads()
+	if pads.is_empty():
+		return Vector2.ZERO
+	var dev: int = pads[0]
+	var stick := Vector2(Input.get_joy_axis(dev, JOY_AXIS_LEFT_X), Input.get_joy_axis(dev, JOY_AXIS_LEFT_Y))
+	if stick.length() >= 0.22:
+		return stick.limit_length(1.0)
+	var dpad := Vector2(
+		float(Input.is_joy_button_pressed(dev, JOY_BUTTON_DPAD_RIGHT)) - float(Input.is_joy_button_pressed(dev, JOY_BUTTON_DPAD_LEFT)),
+		float(Input.is_joy_button_pressed(dev, JOY_BUTTON_DPAD_DOWN)) - float(Input.is_joy_button_pressed(dev, JOY_BUTTON_DPAD_UP))
+	)
+	return dpad.normalized() if dpad != Vector2.ZERO else Vector2.ZERO
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -480,6 +497,25 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if not get_tree().paused and key != null and key.pressed and not key.echo and (key.physical_keycode == KEY_SHIFT or key.physical_keycode == KEY_E):
 		if request_dash():
 			get_viewport().set_input_as_handled()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	var pad := event as InputEventJoypadButton
+	if pad == null or not pad.pressed or pad.is_echo() or get_tree().paused:
+		return
+	match pad.button_index:
+		JOY_BUTTON_B, JOY_BUTTON_LEFT_SHOULDER:
+			if request_dash():
+				get_viewport().set_input_as_handled()
+		JOY_BUTTON_X, JOY_BUTTON_RIGHT_SHOULDER:
+			get_viewport().set_input_as_handled()
+			EventBus.companion_guard_requested.emit()
+		JOY_BUTTON_Y, JOY_BUTTON_A:
+			get_viewport().set_input_as_handled()
+			EventBus.ultimate_requested.emit()
+		JOY_BUTTON_START:
+			get_viewport().set_input_as_handled()
+			AppLifecycle.simulate_back()
 
 
 func _notification(what: int) -> void:

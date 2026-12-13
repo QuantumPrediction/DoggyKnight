@@ -36,6 +36,15 @@ func _ready() -> void:
 	add_child(word_label)
 	visible = false
 
+const TIER_COLORS: Array[Color] = [
+	Color("fff2ce"),
+	Color("ffe394"),
+	Color("ffd15c"),
+	Color("ffb23f"),
+]
+var _pop_tween: Tween
+
+
 func set_count(c: int) -> void:
 	var prev := count
 	count = maxi(c, 0)
@@ -59,10 +68,17 @@ func set_count(c: int) -> void:
 	if tier > 0:
 		burst.texture = Art.mark(Art.BRONZE + tier - 1)
 	Art.fit_label(number_label, str(count), 32, 17 if tier else 21, 7)
-	number_label.add_theme_color_override(&"font_color", Color("fff2ce"))
+	number_label.add_theme_color_override(&"font_color", TIER_COLORS[clampi(tier, 0, TIER_COLORS.size() - 1)])
 	number_label.position = Vector2(28.5, (29 - number_label.size.y) * 0.5 + (1 if tier == 3 else 0))
+	number_label.pivot_offset = number_label.size * 0.5
 	Art.fit_label(word_label, tr("UI_COMBO"), 39, 9, 7)
 	word_label.position = Vector2(25, 26)
+	if count > prev and not ControlsConfig.reduce_flashes():
+		if _pop_tween != null and _pop_tween.is_valid():
+			_pop_tween.kill()
+		number_label.scale = Vector2(1.14, 1.14) if tier >= 2 else Vector2(1.08, 1.08)
+		_pop_tween = create_tween().set_ignore_time_scale(true)
+		_pop_tween.tween_property(number_label, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	if tier > _tier(prev):
 		if _pulse != null:
 			_pulse.kill()

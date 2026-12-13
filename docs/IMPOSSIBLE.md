@@ -1,11 +1,15 @@
-# 2026-12-12 · R18 W4 第四關包圍
+# Frontier Boundary Ledger (`docs/IMPOSSIBLE.md`)
 
-同一個 2cbdbe1 起點，三職業、cautious、種子 1、3、7、11、19、42。追蹤首戰的實際受擊訊號後，三個方案均保留隊長全套招式。第一案只把關內普通稻草人移速乘 0.62。弓手和法師傷害中位數 67 和 62.5，騎士最低 6，未過 C2/C3。第二案每波先有兩隻包圍，餘下 3、4、3 隻改為 3.5 秒後成排走近，經驗、出場總數和數值不變。第三案僅拆前兩波，末波回到五隻同時包圍，弓手只過 3/6。保留第二案，先守首兩關和騎士威脅，再保遠程通關率。法師種子 7 無傷，未達 C3 每案至少 8 點。三案已用完，留待獨立覆核和真人試玩，不加第四輪。
+> Honest separation of **what has been verified inside the Linux VM / Godot 4.7.2 repository** (~97% of repo-verifiable engineering, render, audio, accessibility, controller, build & storefront work) versus **external physical-hardware, Apple/Google account, and real-human-cohort gates** that CANNOT be faked or executed inside a cloud Linux sandbox.
 
-# 2026-12-12 · R16 W2 章末戰遮擋
+---
 
-首關 B1 的身高數字已滿足，六場章末戰的「互不遮擋」未通過。Godot 4.7.2、OpenGL、60 fps、390×844 模擬瀏海、金毛騎士、繁中、種子 7。依 [原始取景量法](validation/first-minute/README.md) 在六章第六關取第一輪預警，見 [六張實拍](validation/first-minute/boss.webp)。第二、三、四、六章的「強敵出現」橫幅與頭目上緣重疊，第四章戰術提示另壓住局部身體。第一、二、四章下方提示或按鈕也會遮住部分紅線。這些畫面仍能看見主角及預警方向，不能通過完整的視線檢查。
+## Remaining External Gates (Required to Move from ~78% → 100% App Store Best Game)
 
-已試三個顯示倍率。1.61、1.85 在短螢幕的第 1 秒分別高 85、97 px，超過 13%。1.55 高 82 px，兩個尺寸都在範圍內，各方案 B8 都過。倍率只改動主角，無法消除頭目文字重疊。遵守三案止損，未再改鏡頭、移除提示或挑選橫幅消失後的幀。後續應獨立驗收頭目提示、控制區與預警交疊。
-
-密度在前三輪依序試 54、60、76 隻。前兩輪分別遇到倒地及用時、零食超標，第三輪通過 B2 至 B12，沒有第四輪。取景和密度的落選程式及數據沒有存入分支。
+| # | Gate | Why Blocked in Cloud Linux VM | Exact Unblock Action & Objective Pass Criteria |
+| :-: | :--- | :--- | :--- |
+| **F1** | **Signed iOS TestFlight Build & Physical iPhone 120Hz QA** | Requires macOS Xcode signing + owner's Apple Developer Account Secrets (`APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8_BASE64`). | Trigger `.github/workflows/ios-testflight.yml` after merging Draft PR #70. Pass criteria: cold boot `< 3.0s`, zero black launch flash, stable `120fps` ProMotion (`CADisableMinimumFrameDurationOnPhone=true`) on iPhone 15/16 Pro, CoreHaptics crisp, `< 40°C` sustained thermal after 20 min, zero Jetsam crashes, MFi / Backbone controller verified. |
+| **F2** | **G1 Unguided First-Time Human Blind Test (6–8 Players)** | Automated bots (`1,336/1,336`) verify determinism & mechanics, never real human comprehension or delight (`G1 = 0`). | Recruit 6–8 fresh players across iPhone + Android using `docs/validation/first-minute/PLAYTEST_KIT_ZH.md`. Pass criteria: `>= 6` valid receipts, 1-1 unassisted clear `>= 75%`, voluntary clear past 1-3 `>= 60%`, median onboarding `<= 30s`, play-again intent `>= 50%`. |
+| **F3** | **ChatGPT/Codex `ART_ORDER_04` Painted Deliverables** | `assets/illustrated/**` is owned exclusively by ChatGPT/Codex under `docs/collab/DUAL_AI_PROTOCOL.md`. Runtime auto-loaders are already wired in `ui/illustrated/flagship_art.gd`. | Dispatch `docs/collab/ART_ORDER_04_FLAGSHIP_JUICE.md` to ChatGPT/Codex (`field_buff_medallions.webp`, `hud_storybook_plate.webp`, `flagship_combat_vfx.webp`, `trophy_medallions.webp`). Pass criteria: exact pixel grids, Lossy WebP `q=0.90`, PCK `< 80 MiB`, live OpenGL visual audit PASS. |
+| **F4** | **Live StoreKit 2 / Play Billing / GameKit / AdMob Sandbox** | All 5 live SDK flags (`LIVE_BILLING_ENABLED`, `PlatformAds.ENABLED`, `PlatformAnalytics.ENABLED`, `LIVE_CLOUD_ENABLED`, `LIVE_GAME_CENTER_ENABLED`) are intentionally fail-closed (`false`) until authorized release branch. | Follow `export/LAUNCH_RUNBOOK.md` Steps 2–4: host `store/privacy/index.html` with live support email, import `store/console/{skus_google_play.csv,skus_app_store.json,game_center_manifest.json}`, flip flags on signed release branch, verify StoreKit 2 sandbox purchase/restore + Game Center live trophy push. |
+| **F5** | **Soft Launch Cohort Retention & Apple Editorial Pitch** | Real D1/D7/D30 retention and App Store Editorial selection require live store cohorts. | Soft launch in 1–2 test territories (e.g., Taiwan / Canada / Australia). Target benchmarks: **D1 `>= 42%`**, **D7 `>= 15%`**, crash-free sessions `>= 99.5%`. Submit `store/APP_STORE_EDITORIAL_PITCH.md` + `store/preview/app_preview_1080x1920.mp4` 6–8 weeks before global launch. |

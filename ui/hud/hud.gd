@@ -228,13 +228,22 @@ func _show_warnings_through_controls() -> void:
 func _build() -> void:
 	_plate = NinePatchRect.new()
 	_plate.name = "Plate"
-	_plate.texture = preload("res://assets/ui/hud_plate.png")
-	_plate.patch_margin_left = 4
-	_plate.patch_margin_top = 4
-	_plate.patch_margin_right = 4
-	_plate.patch_margin_bottom = 4
+	var custom_plate := FlagshipArt.hud_plate_texture()
+	if custom_plate != null:
+		_plate.texture = custom_plate
+		_plate.patch_margin_left = 24
+		_plate.patch_margin_top = 24
+		_plate.patch_margin_right = 24
+		_plate.patch_margin_bottom = 24
+		_plate.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	else:
+		_plate.texture = preload("res://assets/ui/hud_plate.png")
+		_plate.patch_margin_left = 4
+		_plate.patch_margin_top = 4
+		_plate.patch_margin_right = 4
+		_plate.patch_margin_bottom = 4
+		_plate.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_plate.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(_plate)
 
 	level_badge = UiKit.texture_rect(preload("res://assets/ui/level_badge.png"))

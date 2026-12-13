@@ -1,11 +1,11 @@
-# Integration checkpoint — Flagship App Store Candidate (`v1.1.0-rc1` on `antigravity/appstore-flagship-v2`)
+# Integration checkpoint — Flagship App Store Candidate (`v1.1.0-rc2` on `antigravity/appstore-flagship-v2`, Draft PR #70)
 
-## 2026-12-13 · `1.1.0-rc1` · `antigravity/appstore-flagship-v2`（統一 PR #63–#69 + Sprint 14 旗艦打磨，Draft PR 待檢閱）
+## 2026-12-13 · `1.1.0-rc2` · `antigravity/appstore-flagship-v2`（統一 PR #63–#69 + Sprint 14–15 旗艦打磨，[Draft PR #70](https://github.com/QuantumPrediction/DoggyKnight/pull/70)）
 
-- **分支與基線**：基於 `refs/remotes/pr/69`（`int/first-testers` @ `f766c3d`，完整承接 `rc6`–`rc18` 54 筆提交與預設分支 `05d783e`），未合併、未啟用任何 live SDK，且 `assets/illustrated/**` 零改動。移除未引用之 30,931 行 `docs/validation/first-testers/{baseline,metrics}.json`。
-- **實作摘要**：120Hz ProMotion（`DisplayProfile` + `AppLifecycle` 冷啟動/前景套用）、語意化 CoreHaptics（`Haptics`）、fail-closed 30 成就 + 2 榜單 `GameCenterService` + 頂部 `AchievementToast` + `JourneyPanel`「榮譽」分頁、五聲音階經驗連響／連擊和聲／雙招共鳴爆裂／鎏金斬影／彈性暴擊跳字、Okabe-Ito 色覺友善網格預警（保持 4 參數覆寫相容 `VineWarning`）、精簡 HUD 與雙欄無障礙設定、12 道聖光拔劍、小螢幕 `HeroClassSelect` 無裁切排版、15 張零 PC 熱鍵多場景三語 `1080×1920` 宣傳卡、16.0 秒 `1080×1920` 30fps App Preview MP4（`2.72 MiB`）、`game_center_manifest.json`、`APP_STORE_EDITORIAL_PITCH.md` 與 `ART_ORDER_04_FLAGSHIP_JUICE.md`。
-- **實測驗證**：Godot 完整回歸 **`1,336 / 1,336 PASS`**（`0 failed, 0 broken files, 0 script errors`）、Web **`32 / 32 PASS`**、實機匯出 PCK **Android `76.22 MiB`（`79,921,360 B`）／iOS `76.22 MiB`（`79,921,424 B`）< `80 MiB`**、`preflight_mobile.py` **6/6 PASS**（`1,728 / 1,728` 三語鍵、`2,226` Noto CJK 字形 0 缺字、5 大 live SDK 旗標皆為 `false`）、OpenGL 實拍與預告片聯絡表目視驗收通過。既有 Godot 結束時殘留資源警告維持原狀。
-- **下一步具體行動**：擁有人審查並合併草稿 PR（並關閉已整併的 #63–#69）→ 填入 Apple Secrets 觸發 `iOS TestFlight` → 真機 iPhone 實測 + `G1` 真人盲測 → 派發 `ART_ORDER_04_FLAGSHIP_JUICE.md` 給 ChatGPT → 軟發售驗證留存與遞交 Apple 編輯自薦信。
+- **分支與基線**：基於 `refs/remotes/pr/69`（`int/first-testers` @ `f766c3d`，完整承接 `rc6`–`rc18` 54 筆提交與預設分支 `05d783e`），未合併、5 大 live SDK 旗標全為 `false`、`assets/illustrated/**` 零改動。移除未引用之 30,931 行 `baseline.json`/`metrics.json`。
+- **實作摘要（Sprint 14 + 15）**：120Hz ProMotion（`DisplayProfile` + `AppLifecycle` + iOS `CADisableMinimumFrameDurationOnPhone=true` 與翡翠綠冷啟動畫面）、語意化 CoreHaptics、fail-closed 30 成就 + 2 榜單 `GameCenterService` + 6 類琺瑯紋章獎章（`FlagshipArt` SSOT 自動接線 `ART_ORDER_04` 四大畫作）、Apple MFi／Backbone／DualSense 全戰鬥與選單手把操控（左類比／十字鍵／閃避／召盾／必殺／暫停／`L1-R1` 分頁）、五聲音階經驗連響／連擊熱度升溫與擊殺彈跳／頭目二階段狂暴震動／雙招共鳴爆裂／鎏金斬影／彈性暴擊跳字、Okabe-Ito 色覺友善網格預警（相容 `VineWarning`）、15 張零 PC 熱鍵三語 `1080×1920` 宣傳卡、16.0 秒 App Preview MP4（`2.72 MiB`）、自動化 PR CI Quality Gate（`.github/workflows/ci-quality-gate.yml`）與誠實邊界清單（`docs/IMPOSSIBLE.md`）。
+- **實測驗證**：Godot 完整回歸 **`1,341 / 1,341 PASS`**（`0 failed, 0 broken files, 0 script errors`）、Web **`32 / 32 PASS`**、實機匯出 PCK **Android `76.23 MiB`／iOS `76.23 MiB` < `80 MiB`** 且專案外獨立讀回雙雙 **`PACK_OK`**、真實 Android Debug APK（`129.21 MiB`）與 Gradle Release AAB（`123.90 MiB`，單 ABI `arm64-v8a` 預估 `98.47 MiB`）通過 `zipalign -c -P 16`、`check_16k.py`（`LOAD align 16384 -> OK`）與 `jarsigner -verify`（紀錄於 `android-16k-verification.json`）、`preflight_mobile.py` **6/6 PASS**（`1,728 / 1,728` 三語鍵、0 缺字、5 大 SDK fail-closed）、OpenGL 實拍與 6 類琺瑯獎章目視驗收通過。既有 Godot 結束時殘留資源警告維持原狀。
+- **下一步具體行動（`docs/IMPOSSIBLE.md` F1–F5）**：擁有人審查並合併 Draft PR #70（並關閉已整併的 #63–#69）→ 填入 Apple Secrets 觸發 `iOS TestFlight` → 真機 iPhone 120Hz／MFi 實測 + `G1` 6–8 人盲測 → 派發 `ART_ORDER_04_FLAGSHIP_JUICE.md` 給 ChatGPT → 軟發售驗證留存與遞交 Apple 編輯自薦信。
 
 ## 2026-12-12 · 1.0.0-rc18 · 未發布
 
