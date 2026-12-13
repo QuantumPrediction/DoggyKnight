@@ -50,28 +50,46 @@ def caption_for(idx: int) -> tuple[str, int]:
 
 
 def make_outro_frame() -> Image.Image:
+    # Warm royal forest-emerald vertical gradient so the transparent portrait window
+    # inside promo_frame_portrait.webp glows seamlessly with zero black band.
+    base = Image.new("RGBA", (1080, 1920), (14, 38, 35, 255))
+    bdraw = ImageDraw.Draw(base)
+    for y in range(1920):
+        t = abs(y - 960.0) / 960.0
+        r = int(24 * (1.0 - t) + 11 * t)
+        g = int(58 * (1.0 - t) + 30 * t)
+        b = int(52 * (1.0 - t) + 28 * t)
+        bdraw.line((0, y, 1080, y), fill=(r, g, b, 255))
     if FRAME_ART.exists():
-        bg = Image.open(FRAME_ART).convert("RGB").resize((1080, 1920), Image.Resampling.LANCZOS)
+        frame = Image.open(FRAME_ART).convert("RGBA").resize((1080, 1920), Image.Resampling.LANCZOS)
+        comp = Image.alpha_composite(base, frame)
     else:
-        bg = Image.new("RGB", (1080, 1920), (16, 40, 38))
-    # Darken center nicely so the emblem & title shine
-    overlay = Image.new("RGBA", (1080, 1920), (12, 32, 30, 185))
-    comp = Image.alpha_composite(bg.convert("RGBA"), overlay)
+        comp = base
     draw = ImageDraw.Draw(comp)
-    if ICON_ART.exists():
-        icon = Image.open(ICON_ART).convert("RGBA").resize((420, 420), Image.Resampling.LANCZOS)
-        # Rounded mask for App Store icon polish
-        mask = Image.new("L", (420, 420), 0)
-        ImageDraw.Draw(mask).rounded_rectangle((0, 0, 419, 419), radius=92, fill=255)
-        draw.rounded_rectangle((322, 492, 758, 928), radius=98, outline=(242, 202, 114, 255), width=8)
-        comp.paste(icon, (330, 500), mask)
-    f_title = load_font(FONT_SERIF, 78)
+    f_pill = load_font(FONT_SANS, 34)
+    f_title = load_font(FONT_SERIF, 74)
     f_sub = load_font(FONT_SANS, 44)
     f_tag = load_font(FONT_SANS, 34)
+    # Top header pill + title inside the gilded storybook header zone (y = 75..355)
+    pill_txt = "HAND-PAINTED STORYBOOK ARPG"
+    pb = draw.textbbox((0, 0), pill_txt, font=f_pill)
+    pw = pb[2] - pb[0]
+    px = (1080 - pw) // 2
+    draw.rounded_rectangle((px - 28, 88, px + pw + 28, 146), radius=29, fill=(242, 202, 114, 255))
+    draw.text((px, 95), pill_txt, font=f_pill, fill=(20, 44, 40, 255))
+    tb = draw.textbbox((0, 0), "THE GOLDEN KNIGHT", font=f_title)
+    tx = (1080 - (tb[2] - tb[0])) // 2
+    draw.text((tx + 4, 194), "THE GOLDEN KNIGHT", font=f_title, fill=(8, 20, 18, 230))
+    draw.text((tx, 190), "THE GOLDEN KNIGHT", font=f_title, fill=(255, 244, 206, 255))
+    if ICON_ART.exists():
+        icon = Image.open(ICON_ART).convert("RGBA").resize((460, 460), Image.Resampling.LANCZOS)
+        mask = Image.new("L", (460, 460), 0)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, 459, 459), radius=102, fill=255)
+        draw.rounded_rectangle((302, 572, 778, 1048), radius=108, outline=(242, 202, 114, 255), width=8)
+        comp.paste(icon, (310, 580), mask)
     for txt, font, y, col in [
-        ("THE GOLDEN KNIGHT", f_title, 1020, (255, 240, 196, 255)),
-        ("黃金騎士 · ゴールデンナイト", f_sub, 1135, (238, 206, 126, 255)),
-        ("★  APP STORE & GOOGLE PLAY  ★", f_tag, 1275, (214, 236, 224, 255)),
+        ("黃金騎士 · ゴールデンナイト", f_sub, 1140, (242, 210, 130, 255)),
+        ("★  APP STORE & GOOGLE PLAY  ★", f_tag, 1275, (218, 240, 228, 255)),
     ]:
         bbox = draw.textbbox((0, 0), txt, font=font)
         tw = bbox[2] - bbox[0]

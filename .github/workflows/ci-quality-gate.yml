@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   quality-gate:
-    name: Godot 4.7.2 Import, Preflight (6 Gates), Core/Mobile/Preset & Web Tests
+    name: Godot 4.7.2 Import, Preflight (7 Gates), Core/Mobile/Preset & Web Tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -50,7 +50,7 @@ jobs:
       - name: Install Python validation dependencies
         run: python3 -m pip install --quiet pillow fonttools
 
-      - name: Run 6-Gate Native Mobile Launch Preflight
+      - name: Run 7-Gate Native Mobile Launch Preflight
         run: python3 export/preflight_mobile.py
 
       - name: Run Godot Core, Export Preset & Mobile Flagship Suites

@@ -1179,9 +1179,13 @@ func _build() -> void:
 
 	_vigor_label = Waystation.caption(&"VigorLabel", 10, Waystation.CREAM, HORIZONTAL_ALIGNMENT_LEFT)
 	_vigor_label.text = tr("CAMP_VIGOR")
+	if Waystation.BODY.get_string_size(_vigor_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x > 34.0:
+		_vigor_label.add_theme_font_size_override(&"font_size", 8)
 	_stats.add_child(_vigor_label)
 	_satisfaction_label = Waystation.caption(&"SatisfactionLabel", 10, Waystation.CREAM, HORIZONTAL_ALIGNMENT_LEFT)
 	_satisfaction_label.text = tr("CAMP_SATISFACTION")
+	if Waystation.BODY.get_string_size(_satisfaction_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x > 34.0:
+		_satisfaction_label.add_theme_font_size_override(&"font_size", 8)
 	_stats.add_child(_satisfaction_label)
 	_vigor_amount = Waystation.caption(&"VigorValue", 10, Waystation.CREAM, HORIZONTAL_ALIGNMENT_RIGHT)
 	_stats.add_child(_vigor_amount)

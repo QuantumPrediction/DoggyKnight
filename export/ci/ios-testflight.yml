@@ -15,9 +15,9 @@ on:
   workflow_dispatch:
     inputs:
       short_version:
-        description: "CFBundleShortVersionString (e.g. 1.0.0)"
+        description: "CFBundleShortVersionString (e.g. 1.1.0)"
         required: false
-        default: "1.0.0"
+        default: "1.1.0"
         type: string
       bundle_identifier:
         description: "iOS Bundle Identifier (e.g. com.quantumprediction.doggyknight)"
@@ -30,7 +30,7 @@ on:
         default: true
         type: boolean
       allow_live_sdk:
-        description: "Allow live Billing/Ads/Analytics/Cloud SDK flags during preflight (release branch only)"
+        description: "Allow live Billing/Ads/Analytics/Cloud/GameCenter SDK flags during preflight (release branch only)"
         required: false
         default: false
         type: boolean
@@ -65,15 +65,6 @@ jobs:
 
       - uses: actions/checkout@v4
 
-      - name: Run Native Mobile Launch Preflight
-        run: |
-          python3 -m pip install --quiet pillow
-          PREFLIGHT_ARGS=()
-          if [ "${{ inputs.allow_live_sdk }}" = "true" ]; then
-            PREFLIGHT_ARGS+=("--allow-live-sdk")
-          fi
-          python3 export/preflight_mobile.py "${PREFLIGHT_ARGS[@]}"
-
       - name: Select newest Xcode (prefer Xcode 26+)
         run: |
           ls -d /Applications/Xcode*.app
@@ -95,6 +86,16 @@ jobs:
           mkdir -p "$HOME/Library/Application Support/Godot/export_templates/${TEMPLATES_DIR}"
           cp -R templates/* "$HOME/Library/Application Support/Godot/export_templates/${TEMPLATES_DIR}/"
           echo "GODOT=$RUNNER_TEMP/godot/Godot.app/Contents/MacOS/Godot" >> "$GITHUB_ENV"
+
+      - name: Import Godot project resources & Run 7-Gate Native Mobile Launch Preflight
+        run: |
+          "$GODOT" --headless --path . --import || true
+          python3 -m pip install --quiet pillow fonttools
+          PREFLIGHT_ARGS=()
+          if [ "${{ inputs.allow_live_sdk }}" = "true" ]; then
+            PREFLIGHT_ARGS+=("--allow-live-sdk")
+          fi
+          python3 export/preflight_mobile.py "${PREFLIGHT_ARGS[@]}"
 
       - name: Inject CI Team ID, Bundle ID, version and project-only export (ephemeral copy)
         env:
@@ -121,7 +122,6 @@ jobs:
 
       - name: Export Xcode project with Godot
         run: |
-          "$GODOT" --headless --path . --import || true
           mkdir -p build/ios
           "$GODOT" --headless --path . --export-release "iOS" build/ios/DoggyKnight.ipa
           ls -lh build/ios

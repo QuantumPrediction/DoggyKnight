@@ -295,6 +295,32 @@ func _run() -> void:
 	await _snap_audit("flagship_colorblind_toast_360x640.png")
 	await _free_scene(cb_scene)
 	ControlsConfig.set_colorblind_safe(false)
+
+	# 1e. ART_ORDER_04 Field Buff Medallions Live Audit (Healing Fountain + Elite/Boss Chests)
+	var fb_arena := preload("res://game/combat/arena.tscn").instantiate() as CombatArena
+	fb_arena.spawn_telegraph_time = 0.0
+	add_child(fb_arena)
+	fb_arena.set_background(load("res://assets/backgrounds/misty_lake.tscn") as PackedScene)
+	fb_arena.setup_stage_props(3, 1)
+	var fb_hud := preload("res://ui/hud/hud.tscn").instantiate() as Control
+	add_child(fb_hud)
+	var chest_s := preload("res://game/combat/chest.tscn").instantiate() as TreasureChest
+	chest_s.tier = 1
+	fb_arena.fx_layer.add_child(chest_s)
+	chest_s.global_position = Vector2(68, 178)
+	chest_s.set_physics_process(false)
+	chest_s.queue_redraw()
+	var chest_p := preload("res://game/combat/chest.tscn").instantiate() as TreasureChest
+	chest_p.tier = 2
+	fb_arena.fx_layer.add_child(chest_p)
+	chest_p.global_position = Vector2(114, 178)
+	chest_p.set_physics_process(false)
+	chest_p.queue_redraw()
+	await _snap_audit("flagship_field_buffs_360x640.png")
+	fb_hud.queue_free()
+	fb_arena.queue_free()
+	await get_tree().process_frame
+
 	if "--audit-only" in OS.get_cmdline_user_args():
 		print("FLAGSHIP_AUDIT_ONLY_DONE")
 		get_tree().quit(0)
