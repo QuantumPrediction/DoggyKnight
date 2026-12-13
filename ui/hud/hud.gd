@@ -231,11 +231,22 @@ func _build() -> void:
 	var custom_plate := FlagshipArt.hud_plate_texture()
 	if custom_plate != null:
 		_plate.texture = custom_plate
-		_plate.patch_margin_left = 24
-		_plate.patch_margin_top = 24
-		_plate.patch_margin_right = 24
-		_plate.patch_margin_bottom = 24
-		_plate.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		_plate.self_modulate = Color(1.0, 1.0, 1.0, 0.0)
+		var hi := NinePatchRect.new()
+		hi.name = "HiDpiPlate"
+		hi.texture = custom_plate
+		hi.patch_margin_left = 24
+		hi.patch_margin_top = 24
+		hi.patch_margin_right = 24
+		hi.patch_margin_bottom = 24
+		hi.position = Vector2(-2.0, -1.0)
+		hi.scale = Vector2(0.5, 0.5)
+		hi.self_modulate = Color(1.0, 1.0, 1.0, 0.94)
+		hi.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hi.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		_plate.add_child(hi)
+		_plate.resized.connect(func() -> void:
+			hi.size = (_plate.size + Vector2(4.0, 2.0)) * 2.0)
 	else:
 		_plate.texture = preload("res://assets/ui/hud_plate.png")
 		_plate.patch_margin_left = 4

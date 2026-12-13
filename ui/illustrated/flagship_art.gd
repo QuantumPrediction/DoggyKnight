@@ -40,6 +40,21 @@ static func _load_optional(path: String) -> Texture2D:
 	return null
 
 
+## Loads a Texture2D once and pins its refcount to `node`'s metadata so its GPU
+## RID remains alive while RenderingServer rasterizes queued `_draw()` calls,
+## and frees cleanly with zero exit leaks when `node` leaves the tree.
+static func retain_for(node: CanvasItem, path: String) -> Texture2D:
+	if node == null:
+		return _load_optional(path)
+	var key := StringName("_flagship_tex_" + path.get_file().get_basename())
+	if node.has_meta(key):
+		return node.get_meta(key) as Texture2D
+	var tex := _load_optional(path)
+	if tex != null:
+		node.set_meta(key, tex)
+	return tex
+
+
 static func _atlas_cell(path: String, col: int, row: int, cols: int, rows: int) -> AtlasTexture:
 	var tex := _load_optional(path)
 	if tex == null or cols <= 0 or rows <= 0:
@@ -60,14 +75,41 @@ static func hud_plate_texture() -> Texture2D:
 	return _load_optional(HUD_PLATE_PATH)
 
 
+static func field_buff_sheet() -> Texture2D:
+	return _load_optional(BUFF_MEDALLIONS_PATH)
+
+
+static func field_buff_region(kind: String) -> Rect2:
+	var slot := int(BUFF_SLOTS.get(kind, 0))
+	return Rect2(float(slot) * 128.0, 0.0, 128.0, 128.0)
+
+
 static func field_buff_icon(kind: String) -> AtlasTexture:
 	var slot := int(BUFF_SLOTS.get(kind, 0))
 	return _atlas_cell(BUFF_MEDALLIONS_PATH, slot, 0, 4, 1)
 
 
+static func combat_vfx_sheet() -> Texture2D:
+	return _load_optional(COMBAT_VFX_PATH)
+
+
+static func combat_vfx_region(kind: String) -> Rect2:
+	var cell: Vector2i = VFX_QUADRANTS.get(kind, Vector2i.ZERO)
+	return Rect2(float(cell.x) * 256.0, float(cell.y) * 256.0, 256.0, 256.0)
+
+
 static func combat_vfx_cell(kind: String) -> AtlasTexture:
 	var cell: Vector2i = VFX_QUADRANTS.get(kind, Vector2i.ZERO)
 	return _atlas_cell(COMBAT_VFX_PATH, cell.x, cell.y, 2, 2)
+
+
+static func trophy_medal_sheet() -> Texture2D:
+	return _load_optional(TROPHY_MEDALLIONS_PATH)
+
+
+static func trophy_medal_region(category: String) -> Rect2:
+	var slot := int(TROPHY_CATEGORY_SLOTS.get(category, 0))
+	return Rect2(float(slot % 4) * 128.0, float(slot / 4) * 128.0, 128.0, 128.0)
 
 
 static func trophy_medal_texture(category: String) -> AtlasTexture:
@@ -87,11 +129,11 @@ static func art_order_04_status() -> Dictionary:
 ## Draws a crisp storybook enamel trophy badge for any Game Center achievement category.
 ## Automatically renders ART_ORDER_04 painted `trophy_medallions.webp` when present.
 static func draw_trophy_medal(canvas: CanvasItem, center: Vector2, radius: float, category: String, unlocked: bool) -> void:
-	var painted := trophy_medal_texture(category)
-	if painted != null:
+	var sheet := retain_for(canvas, TROPHY_MEDALLIONS_PATH)
+	if sheet != null:
 		var rect := Rect2(center - Vector2.ONE * radius, Vector2.ONE * (radius * 2.0))
-		var tint := Color.WHITE if unlocked else Color(0.58, 0.62, 0.64, 0.72)
-		canvas.draw_texture_rect(painted, rect, false, tint)
+		var tint := Color.WHITE if unlocked else Color(0.54, 0.58, 0.60, 0.72)
+		canvas.draw_texture_rect_region(sheet, rect, trophy_medal_region(category), tint)
 		return
 
 	var pal: Dictionary = TROPHY_PALETTE.get(category, TROPHY_PALETTE["story"])

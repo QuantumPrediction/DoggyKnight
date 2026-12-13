@@ -186,6 +186,11 @@ func _draw() -> void:
 	var clear := Color(rim, 0.0)
 	var points := PackedVector2Array([base + Vector2(-2, 0), base + Vector2(-spread - 3, -h), base + Vector2(spread + 3, -h), base + Vector2(2, 0)])
 	draw_polygon(points, PackedColorArray([rim, clear, clear, rim]))
+	if not opened and tier >= 1:
+		var buff_sheet := FlagshipArt.retain_for(self, FlagshipArt.BUFF_MEDALLIONS_PATH)
+		if buff_sheet != null:
+			var bob := sin(_age * 3.5) * 1.6
+			draw_texture_rect_region(buff_sheet, Rect2(-5.5, -24.0 + bob, 11.0, 11.0), FlagshipArt.field_buff_region("power" if tier >= 2 else "shield"), Color(1.0, 1.0, 1.0, 0.94 * fade))
 	for i in tier + 1:
 		var t := fposmod(_age * 0.48 + i * 0.37, 1.0)
 		var star := Vector2(sin(t * PI + i * 2) * (2.0 + i), -14 - t * h)

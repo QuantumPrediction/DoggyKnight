@@ -46,6 +46,7 @@ func _ready() -> void:
 	_badge = Control.new()
 	_badge.custom_minimum_size = Vector2(18, 18)
 	_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_badge.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_badge.draw.connect(_draw_medal)
 	row.add_child(_badge)
 

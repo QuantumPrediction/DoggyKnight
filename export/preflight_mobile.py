@@ -269,6 +269,41 @@ def check_launch_kit() -> list[str]:
     return errors
 
 
+def check_art_order_04() -> list[str]:
+    import hashlib
+    errors: list[str] = []
+    manifest_p = ROOT / "docs/ART_MANIFEST.json"
+    manifest_by_file: dict[str, dict] = {}
+    if manifest_p.is_file():
+        mdata = json.loads(manifest_p.read_text(encoding="utf-8"))
+        manifest_by_file = {e.get("file", ""): e for e in mdata.get("textures", [])}
+    specs = [
+        ("assets/illustrated/combat/field_buff_medallions.webp", (512, 128)),
+        ("assets/illustrated/ui/hud_storybook_plate.webp", (256, 128)),
+        ("assets/illustrated/vfx/flagship_combat_vfx.webp", (512, 512)),
+        ("assets/illustrated/ui/trophy_medallions.webp", (512, 256)),
+    ]
+    for rel, exp_sz in specs:
+        p = ROOT / rel
+        if not p.is_file():
+            errors.append(f"Missing ART_ORDER_04 asset: {rel}")
+            continue
+        with Image.open(p) as im:
+            if im.size != exp_sz or im.mode != "RGBA":
+                errors.append(f"{rel} invalid: size={im.size} mode={im.mode} (expected {exp_sz} RGBA)")
+        imp = ROOT / (rel + ".import")
+        if not imp.is_file() or "compress/mode=1" not in imp.read_text(encoding="utf-8"):
+            errors.append(f"{rel}.import must use Lossy WebP (compress/mode=1)")
+        entry = manifest_by_file.get(rel)
+        if not entry:
+            errors.append(f"ART_MANIFEST.json missing entry for {rel}")
+        else:
+            digest = hashlib.sha256(p.read_bytes()).hexdigest()
+            if entry.get("sha256") != digest:
+                errors.append(f"{rel} SHA-256 mismatch vs ART_MANIFEST.json")
+    return errors
+
+
 def main(argv: list[str] | None = None) -> int:
     args = argv if argv is not None else sys.argv[1:]
     allow_live_sdk = "--allow-live-sdk" in args
@@ -278,6 +313,7 @@ def main(argv: list[str] | None = None) -> int:
         ("Store Icons & Adaptive Safe Circle", check_icons),
         ("ART_ORDER_02 Part 2 Deliverables", check_art_order_02),
         ("ART_ORDER_03 Story Continuity & Round Table Heroes", check_art_order_03),
+        ("ART_ORDER_04 Flagship Painted Juice & Medals", check_art_order_04),
         ("18 Trilingual Storefront Promo Assets", check_store_pack),
         ("Store Console Kit (iOS CI, HTTPS Privacy & 12 SKUs)", check_launch_kit),
     ]

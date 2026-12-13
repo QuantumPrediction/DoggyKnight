@@ -16,10 +16,13 @@ var sweep_time: float = 0.13
 var fade_time: float = 0.12
 
 var _age: float = 0.0
+var _vfx_sheet: Texture2D
 
 
 func _ready() -> void:
 	add_to_group(GROUP)
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_vfx_sheet = FlagshipArt.combat_vfx_sheet()
 
 
 func _process(delta: float) -> void:
@@ -64,6 +67,11 @@ func _draw() -> void:
 		poly.append(inner_pts[i])
 	if poly.size() >= 3:
 		draw_colored_polygon(poly, Color(warm_tint, 0.34 * alpha_scale))
+	if _vfx_sheet != null:
+		var diam := outer_radius * 2.15
+		draw_set_transform(Vector2.ZERO, facing_angle, Vector2(1.0, 1.0 if clockwise else -1.0))
+		draw_texture_rect_region(_vfx_sheet, Rect2(-diam * 0.5, -diam * 0.5, diam, diam), FlagshipArt.combat_vfx_region("slash"), Color(color.lightened(0.15), 0.72 * alpha_scale * head))
+		draw_set_transform(Vector2.ZERO)
 	if rim_pts.size() >= 2:
 		draw_polyline(rim_pts, Color(warm_tint, 0.55 * alpha_scale), 3.6, true)
 		draw_polyline_colors(rim_pts, rim_cols, 1.8, true)

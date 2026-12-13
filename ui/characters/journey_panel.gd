@@ -830,6 +830,7 @@ func _render_trophies_tab() -> void:
 		medal.custom_minimum_size = Vector2(20, 20)
 		medal.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		medal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		medal.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		medal.draw.connect(func() -> void:
 			FlagshipArt.draw_trophy_medal(medal, medal.size * 0.5, 8.6, cat, done))
 		hbox.add_child(medal)

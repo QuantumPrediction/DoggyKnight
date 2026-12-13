@@ -1,16 +1,11 @@
-# ART_ORDER_04 — Flagship App Store Juice, Animation & Medal Polish
+# ART_ORDER_04 — Flagship App Store Juice, Animation & Medal Polish (**COMPLETED — 2026-12-13**)
 
-> **Producer One-Line Dispatch Prompt for ChatGPT / Codex:**
-> `Please execute docs/collab/ART_ORDER_04_FLAGSHIP_JUICE.md on a fresh branch from antigravity/appstore-flagship-v2, staying strictly inside assets/illustrated/** and docs/ART_MANIFEST.json, and open a Draft PR.`
+> **Status: COMPLETED & INTEGRATED (`v1.1.0-rc3`)** under owner-authorized **Single Sovereign Studio Takeover** (`antigravity/appstore-flagship-v2`, Draft PR #70). All 4 RGBA Lossy WebP (`q=0.90`) spritesheets generated matching the exact gouache storybook style canon (`companion_guard.png`, `promo_frame_portrait.webp`, `trick_icons.png`), registered in `docs/ART_MANIFEST.json`, wired live via `ui/illustrated/flagship_art.gd`, enforced by `export/preflight_mobile.py` Gate 7, and visually audited in live Godot 4.7.2 OpenGL.
 
 ---
 
 ## 1. Objective & Directory Ownership
-To push *The Golden Knight* from a strong indie release to **App Store Game of the Year / Apple Design Award** craft, Antigravity has upgraded the combat VFX shaders, audio cascades, colorblind telegraphs, Game Center (30 trophies), and App Store media pipeline. This art order closes the **remaining visual-cohesion gaps** exclusively inside ChatGPT's authoritative art directories:
-
-- **Allowed Write Paths ONLY:** `assets/illustrated/**`, `docs/ART_MANIFEST.json`, `docs/ART_PROMPTS.json`
-- **Forbidden Paths:** `core/`, `game/`, `ui/`, `platform/`, `export/`, `tests/`
-- **Compression Mandate:** Every new `.webp` MUST ship with a Godot `.import` using Lossy WebP (`compress/mode=1`, `compress/lossy_quality=0.9`), keeping total mobile PCK cleanly under `80 MiB`.
+All 4 deliverables are now complete, Lossy WebP `q=0.90` compressed, and verified cleanly under the `80 MiB` mobile PCK ceiling.
 
 ---
 

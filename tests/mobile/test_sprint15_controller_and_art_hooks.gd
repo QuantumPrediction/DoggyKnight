@@ -24,12 +24,19 @@ func test_flagship_art_ssot_status_and_graceful_fallbacks() -> void:
 	var status := FlagshipArt.art_order_04_status()
 	assert_eq(status.size(), 4, "Tracks all 4 ART_ORDER_04 deliverables")
 	for key in ["field_buff_medallions", "hud_storybook_plate", "flagship_combat_vfx", "trophy_medallions"]:
-		assert_true(status.has(key), "Status includes %s" % key)
-	# Must return cleanly (null or Texture2D) without errors whether ART_ORDER_04 is delivered or pending.
-	var _plate := FlagshipArt.hud_plate_texture()
-	var _buff := FlagshipArt.field_buff_icon("power")
-	var _vfx := FlagshipArt.combat_vfx_cell("slash")
-	var _medal := FlagshipArt.trophy_medal_texture("boss")
+		assert_true(bool(status.get(key, false)), "ART_ORDER_04 delivered: %s" % key)
+	var plate := FlagshipArt.hud_plate_texture()
+	var buff := FlagshipArt.field_buff_icon("power")
+	var vfx := FlagshipArt.combat_vfx_cell("slash")
+	var medal := FlagshipArt.trophy_medal_texture("boss")
+	assert_not_null(plate, "HUD storybook plate texture loaded")
+	assert_not_null(buff, "Field buff medallion atlas loaded")
+	assert_not_null(vfx, "Combat VFX quadrant atlas loaded")
+	assert_not_null(medal, "Trophy medallion atlas loaded")
+	assert_eq(plate.get_size(), Vector2(256, 128))
+	assert_eq(buff.region.size, Vector2(128, 128))
+	assert_eq(vfx.region.size, Vector2(256, 256))
+	assert_eq(medal.region.size, Vector2(128, 128))
 	assert_eq(FlagshipArt.TROPHY_CATEGORY_SLOTS.size(), 6, "All 6 trophy categories mapped")
 
 

@@ -3,11 +3,13 @@ extends Node2D
 ## the accent disappears with the volley, including when a room is cancelled.
 var volley: TechniqueVolley
 var _synergy_chimed: bool = false
+var _vfx_sheet: Texture2D
 
 func _ready() -> void:
 	volley = get_parent() as TechniqueVolley
 	show_behind_parent = true
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_vfx_sheet = FlagshipArt.combat_vfx_sheet()
 
 func _process(_delta: float) -> void:
 	queue_redraw()
@@ -29,6 +31,9 @@ func _draw() -> void:
 			draw_polyline(fork, outer_col, 6.2 if pair_hit else 5.2, true)
 			draw_polyline(fork, core_col, 1.8 if pair_hit else 1.4, true)
 		_seal(b, Color("ffd45e") if pair_hit else Color("51dbff"), intensity, 26.0 if pair_hit else 23.0, 6)
+		if _vfx_sheet != null:
+			var bs := 44.0 if pair_hit else 36.0
+			draw_texture_rect_region(_vfx_sheet, Rect2(b - Vector2.ONE * (bs * 0.5), Vector2.ONE * bs), FlagshipArt.combat_vfx_region("lightning"), Color(1.0, 0.96 if pair_hit else 1.0, 0.82 if pair_hit else 1.0, 0.82 * intensity))
 		if pair_hit:
 			has_pair = true
 			_synergy_nova(b, intensity, Color("ffe27a"))
@@ -48,6 +53,9 @@ func _draw() -> void:
 		else:
 			var shock := clampf((age - star.due) / TechniqueVolley.STAR_FLASH, 0.0, 1.0)
 			var ring_r := 10.0 + shock * (28.0 if pair_star else 22.0)
+			if _vfx_sheet != null:
+				var cs := 42.0 + shock * 20.0
+				draw_texture_rect_region(_vfx_sheet, Rect2(at - Vector2.ONE * (cs * 0.5), Vector2.ONE * cs), FlagshipArt.combat_vfx_region("comet"), Color(1.0, 1.0, 1.0, (1.0 - shock) * 0.88))
 			draw_arc(at, ring_r, 0.0, TAU, 36, Color(1.0, 0.84, 0.36, (1.0 - shock) * 0.92), 3.4, true)
 			draw_arc(at, ring_r * 0.72, 0.0, TAU, 28, Color(1.0, 0.97, 0.82, (1.0 - shock) * 0.85), 1.6, true)
 			if pair_star:
@@ -56,6 +64,10 @@ func _draw() -> void:
 	if volley.travel_left > 0.0:
 		var at := to_local(volley.blade_at)
 		var axis := volley.heading.angle()
+		if _vfx_sheet != null:
+			draw_set_transform(at, axis + age * 7.5)
+			draw_texture_rect_region(_vfx_sheet, Rect2(-24.0, -24.0, 48.0, 48.0), FlagshipArt.combat_vfx_region("gale"), Color(1.0, 1.0, 1.0, 0.84))
+			draw_set_transform(Vector2.ZERO)
 		for i in 5:
 			var origin := at - volley.heading * minf(age * TechniqueVolley.DISC_SPEED, float(i) * 5.8)
 			var radius := 22.5 - i * 2.1

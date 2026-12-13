@@ -562,6 +562,34 @@
       "height": 640,
       "bytes": 151232,
       "sha256": "33902f49442531bdb3179e72b7cc20952473a7ca5b30666befba5e8de55f7f85"
+    },
+    {
+      "file": "assets/illustrated/combat/field_buff_medallions.webp",
+      "width": 512,
+      "height": 128,
+      "bytes": 32598,
+      "sha256": "b661d958a7d28a8b87309fc02d0fd009749db92061f6f8b6d429bd12e998d979"
+    },
+    {
+      "file": "assets/illustrated/ui/hud_storybook_plate.webp",
+      "width": 256,
+      "height": 128,
+      "bytes": 4090,
+      "sha256": "d1d0401ec2e632780cc10803a75a182f82ff3ea965ef620801b1560c1a21d12d"
+    },
+    {
+      "file": "assets/illustrated/vfx/flagship_combat_vfx.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 126674,
+      "sha256": "0573a91f607fdec0c9592d413ef9489e5dd8c8adc641d78c5e4052e8be123f8b"
+    },
+    {
+      "file": "assets/illustrated/ui/trophy_medallions.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 57624,
+      "sha256": "f6696a38f1a068fc5f737552666711287052ef12de5695358495ae984d4283f2"
     }
   ]
 }
