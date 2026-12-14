@@ -29,6 +29,7 @@ var windup := -1
 var cooldown := 0
 var last_hit := -100
 var last_defence := -100
+var last_received := 0
 var defended := false
 var damage := 0
 var main_target := 0
@@ -112,6 +113,7 @@ func _resolve_lane() -> void:
 		received = shield.guard_damage(INCOMING, TARGETS[0] - hero, facing)
 	defended = received < INCOMING
 	last_defence = ticks
+	last_received = received
 	record.taken += received
 	if defended:
 		record.blocks += 1

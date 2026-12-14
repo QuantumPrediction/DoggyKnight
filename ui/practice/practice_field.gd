@@ -189,8 +189,11 @@ func _hero() -> void:
 	var since := d.ticks - d.last_defence
 	if since < 30:
 		if d.defended:
-			_image(_flash, at + Vector2.UP * 12, 37, false, 0.7 * (1.0 - since / 30.0))
-		_float_text(at + Vector2(0, -26 - since * 0.4), tr("UI_DRILL_BLOCK") if d.defended else "−%d" % Round.INCOMING, SKY if d.defended else Color("ffd4b9"))
+			_image(_flash, at + Vector2.UP * 12, 37, false, 0.36 * (1.0 - since / 30.0))
+		# Outgoing damage floats above the dummies. Incoming damage stays in its own
+		# band below them, even when the player is standing on the target.
+		var position_y := clampf(at.y + 28.0 - since * 0.2, 30.0, 84.0)
+		_float_text(Vector2(at.x, position_y), "-%d" % d.last_received, SKY if d.defended else Color("ffd4b9"))
 
 func _draw() -> void:
 	if drill == null or not visible:
