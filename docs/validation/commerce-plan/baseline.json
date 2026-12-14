@@ -1,0 +1,49 @@
+{
+  "blocked": true,
+  "controls": [
+    {
+      "before": [10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
+      "countdown_ok": true,
+      "epics": 4,
+      "gap": 0,
+      "hits": [0, 0, 1, 0, 0, 0, 0, 1, 1, 1],
+      "initial_clears": 0
+    },
+    {
+      "before": [10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
+      "countdown_ok": true,
+      "epics": 1,
+      "gap": 0,
+      "hits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+      "initial_clears": 10
+    }
+  ],
+  "grid_cases": 63,
+  "grid_countdown_errors": 63,
+  "grid_example": {
+    "before": [10, 8, 6, 4, 2, 10, 8, 6, 4, 2],
+    "countdown_ok": false,
+    "epics": 0,
+    "gap": 1,
+    "hits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "initial_clears": 10
+  },
+  "grid_no_epic_start_gap": [
+    [6, 3],
+    [10, 1],
+    [12, 1],
+    [14, 1],
+    [16, 1],
+    [18, 1],
+    [20, 1]
+  ],
+  "one_clear_after_ninth": {
+    "before": [10, 9, 8, 7, 6, 5, 4, 3, 2, 10],
+    "countdown_ok": false,
+    "epics": 3,
+    "gap": 0,
+    "hits": [0, 0, 1, 0, 0, 0, 0, 1, 1, 0],
+    "initial_clears": 0
+  },
+  "single_cost": 40
+}
