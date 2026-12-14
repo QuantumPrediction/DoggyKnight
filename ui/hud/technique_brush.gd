@@ -9,7 +9,9 @@ func _ready() -> void:
 	volley = get_parent() as TechniqueVolley
 	show_behind_parent = true
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	_vfx_sheet = FlagshipArt.combat_vfx_sheet()
+	# Volleys expire between 3-hit triggers; retain the shared VFX sheet on the arena FX layer.
+	var holder: CanvasItem = volley.get_parent() as CanvasItem if volley != null else null
+	_vfx_sheet = FlagshipArt.retain_for(holder if holder != null else self, FlagshipArt.COMBAT_VFX_PATH)
 
 func _process(_delta: float) -> void:
 	queue_redraw()

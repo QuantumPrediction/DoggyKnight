@@ -1,11 +1,10 @@
-# Integration checkpoint · v1.1.0 follow-up · draft PR #71
+# Integration checkpoint · `v1.1.1` MERGED on `claude/sleepy-hawking-8cvkvl` (PR #71, 0 open PRs)
 
-## 2026-12-14 · v1.1.0 修復 · 整合交接
+## 2026-12-14 · `1.1.1` · PR #71 實機 OpenGL 42 組驗收＋`TechniqueBrush` 同源修復並合入主線
 
-- 已依擁有人批准將 `int/flagship-rewards-and-readability` 公開到 QuantumPrediction/DoggyKnight 並建立[草稿 PR #71](https://github.com/QuantumPrediction/DoggyKnight/pull/71)，基底為 `claude/sleepy-hawking-8cvkvl` 的 `5939f87`。遊戲提交 `f0e69cc` 的 Git tree 為 `323aeb23b3532399ecc0d6a45664a32f45e9a0ac`。後續驗收文件另提交。未合併、未部署，五個正式服務旗標仍關閉。
-- [工作單](../requests/20261214-INT-flagship-rewards.md)及[逐項驗證](../validation/flagship-rewards/README.md)。九個獎章均有實際觸發條件，新增 14 個測試。Godot 並行首跑 1,354/1,355（按鈕取樣失敗），獨立重跑 1,355/1,355，Web 32/32，預檢 7/7。Android 與 iOS PCK 均通過 36 關、四張旗艦圖和三項離線獎章驗證。[遊戲修復提交的 Quality Gate](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/49198370216)通過，獨立的營地渲染工作被跳過。
-- 18 局 1-4 各首次通過，前 3 關 54 筆不變。弓手峰值 77 → 53，傷害中位數 33 → 40.5。提示條三語兩尺寸各三次均為 899 幀。39,442 筆預警與舊投影一致。首關對原 v1.1.0 的 p99 中位數從 13.946 降至 5.653 ms。相對 rc18 的比值為 1.051，符合 1.10 倍門檻。
-- 下一步先用有圖形顯示的環境執行 `python3 tools/first_minute/flagship_checks.py --render /tmp/dk71-pixels`，再查另一部機器弓手 11、42 的首次分歧，追蹤退出資源。通過前保留草稿。現有試玩站不是此提交，勿發盲測邀請。
+- **分支與授權狀態**：依擁有人明確授權完成對 [PR #71](https://github.com/QuantumPrediction/DoggyKnight/pull/71)（`int/flagship-rewards-and-readability`）的 42 組 OpenGL 實拍驗收與 `TechniqueBrush` 場地特效層貼圖複用補強，升版 `1.1.1` 並合併至 `claude/sleepy-hawking-8cvkvl`（`0` 筆開放 PR；5 大 live SDK 旗標仍全數為 `false`）。
+- **本輪實測證據**：`flagship_checks.py --render`（Xvfb `:99` + Mesa OpenGL 4.5）**42 / 42 組全過**（`tactic_clip=0`、`tactic_overlap=0`、`max_px=0`、`warning.covered=0`、`1-4` 三語雙尺寸皆 `899` 幀，實圖存於 `docs/validation/flagship-rewards/pr71_1_4_{ja_tactic,en_warning}_390x844.png`）；Godot 完整回歸 **`1,356 / 1,356 PASS`**（含 `test_non_overlapping_technique_brushes_share_the_arena_sheet`）；Web **`32 / 32 PASS`**；雙平台實機 PCK **Android `80,188,148 B`（`76.47 MiB`）／iOS `80,188,196 B`（`76.47 MiB`）< `80 MiB`** 均通過 **`PACK_OK`＋`ART04_PCK_OK`＋`OFFLINE_REWARDS_PCK_OK`**；`preflight_mobile.py` **7 / 7 PASS**（`1,730 / 1,730` 三語鍵、0 缺字）；`--verbose` 查明偶發退出 8 物件／4 資源為 `title.ogg`＋`camp.ogg` 無頭 `AudioDriverDummy` 關機混音競態。
+- **下一步**：進入 Stage 1（填入 Apple Secrets 觸發 `ios-testflight.yml` 進行真機 iPhone 120Hz／觸控 QA、部署 `v1.1.1` 試玩包取代舊 `rc21` 並執行 G1 6–8 人盲測）與 Stage 2（`v1.2` 把戲／裝備深度擴張、狗狗語音與運鏡、iPad 全屏繪本排版）。
 
 ## 2026-12-13 · `1.1.0` · 單一主權工作室全面接管完成並合入主線（`claude/sleepy-hawking-8cvkvl`，統一 PR #63–#69 + Sprint 14–15 + `ART_ORDER_04` + 三語零重疊精修，[PR #70](https://github.com/QuantumPrediction/DoggyKnight/pull/70) 已依擁有人授權合併並關閉 `#63`–`#69`）
 

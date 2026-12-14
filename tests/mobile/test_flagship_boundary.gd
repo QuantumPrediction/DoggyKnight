@@ -85,3 +85,23 @@ func test_non_overlapping_sword_trails_share_the_arena_sheet() -> void:
 	layer.add_child(next)
 	assert_eq(next._vfx_sheet, original.get_ref())
 	layer.free()
+
+
+func test_non_overlapping_technique_brushes_share_the_arena_sheet() -> void:
+	const Brush := preload("res://ui/hud/technique_brush.gd")
+	var layer := Node2D.new()
+	add_child(layer)
+	var first := TechniqueVolley.new()
+	layer.add_child(first)
+	var brush1: Node2D = Brush.new()
+	first.add_child(brush1)
+	assert_not_null(brush1.get("_vfx_sheet"))
+	var original := weakref(brush1.get("_vfx_sheet")) as WeakRef
+	first.free()
+	assert_not_null(original.get_ref(), "The FX layer should hold the sheet between technique volleys")
+	var next := TechniqueVolley.new()
+	layer.add_child(next)
+	var brush2: Node2D = Brush.new()
+	next.add_child(brush2)
+	assert_eq(brush2.get("_vfx_sheet"), original.get_ref())
+	layer.free()
