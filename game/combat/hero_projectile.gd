@@ -160,7 +160,7 @@ func _hit(host: GoldiePlayer, enemy: Node2D, amount: int, contact: Vector2) -> v
 	hit_ids.append(enemy.get_instance_id())
 	hits += 1
 	var style := DamageNumber.Style.ULTIMATE if ultimate else DamageNumber.Style.NORMAL
-	host._strike(enemy, amount, host.tuning.knockback_speed * 0.35, style, true, contact)
+	host._strike(enemy, amount, host.tuning.knockback_speed * 0.35, style, true, contact, true, _dodge_counter)
 	host.last_swing_hits += 1
 	host.last_swing_damage = amount
 	if not ultimate:

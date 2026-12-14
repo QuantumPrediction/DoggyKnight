@@ -121,7 +121,10 @@ static func equip_skin(hero_id: StringName, skin_id: String, path: String = STAT
 	var cfg := _load_cfg(path)
 	var key := Characters.equipment_key(hero_id)
 	cfg.set_value("equipped", key, skin_id)
-	cfg.save(path)
+	if cfg.save(path) != OK:
+		return {"ok": false, "reason": "save_failed"}
+	if path == STATE_PATH and skin_id != "default":
+		GameCenterService.unlock("royal_wardrobe")
 	return {"ok": true, "hero": key, "skin_id": skin_id}
 
 
