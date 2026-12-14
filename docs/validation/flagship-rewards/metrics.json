@@ -1,0 +1,5465 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "base": "5939f8751c73e1b729e1cdb173597a977bda916a",
+  "game_revision": "f0e69cc47204e407f7e858f0f0d39819cfe019ac",
+  "historical_measurement": "5690b9074db9bd4efc87fc265ae1d8f341553260",
+  "baseline": [
+    {
+      "hero": "archer",
+      "seed": 1,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 53.6166666666649,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 5,
+          "max_vigor": 85,
+          "time_sec": 52.4499999999983,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 8,
+          "max_vigor": 85,
+          "time_sec": 58.3666666666646,
+          "kills": 33,
+          "hero_level": 7
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 46,
+          "max_vigor": 85,
+          "time_sec": 75.849999999997,
+          "kills": 36,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 12,
+          "max_vigor": 85,
+          "time_sec": 65.5833333333309,
+          "kills": 34,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 56.5499999999981,
+          "kills": 11,
+          "hero_level": 13
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 9,
+          "max_vigor": 85,
+          "time_sec": 50.9166666666651,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 48.3499999999985,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 60.5499999999978,
+          "kills": 25,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-4",
+          "victory": true,
+          "damage_taken": 18,
+          "max_vigor": 85,
+          "time_sec": 68.1499999999974,
+          "kills": 25,
+          "hero_level": 11
+        }
+      ]
+    },
+    {
+      "hero": "archer",
+      "seed": 3,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 26,
+          "max_vigor": 85,
+          "time_sec": 78.1833333333302,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 2,
+          "max_vigor": 85,
+          "time_sec": 43.7833333333321,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 58.3333333333313,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 9,
+          "max_vigor": 85,
+          "time_sec": 70.2999999999973,
+          "kills": 38,
+          "hero_level": 8
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 5,
+          "max_vigor": 85,
+          "time_sec": 60.7833333333312,
+          "kills": 34,
+          "hero_level": 10
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 34.4333333333327,
+          "kills": 7,
+          "hero_level": 12
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 55.5499999999981,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 8,
+          "max_vigor": 85,
+          "time_sec": 55.2833333333315,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 11,
+          "max_vigor": 85,
+          "time_sec": 62.2499999999977,
+          "kills": 25,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-4",
+          "victory": true,
+          "damage_taken": 31,
+          "max_vigor": 85,
+          "time_sec": 69.816666666664,
+          "kills": 25,
+          "hero_level": 12
+        }
+      ]
+    },
+    {
+      "hero": "archer",
+      "seed": 7,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 12,
+          "max_vigor": 85,
+          "time_sec": 57.4166666666647,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 20,
+          "max_vigor": 85,
+          "time_sec": 60.0666666666645,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 7,
+          "max_vigor": 85,
+          "time_sec": 58.9833333333313,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 28,
+          "max_vigor": 85,
+          "time_sec": 71.2666666666639,
+          "kills": 38,
+          "hero_level": 8
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 19,
+          "max_vigor": 85,
+          "time_sec": 66.3833333333309,
+          "kills": 34,
+          "hero_level": 10
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 35.1499999999993,
+          "kills": 3,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 54.6833333333315,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 51.766666666665,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 18,
+          "max_vigor": 85,
+          "time_sec": 59.9333333333312,
+          "kills": 25,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-4",
+          "victory": true,
+          "damage_taken": 62,
+          "max_vigor": 85,
+          "time_sec": 72.8333333333305,
+          "kills": 25,
+          "hero_level": 11
+        }
+      ]
+    },
+    {
+      "hero": "archer",
+      "seed": 11,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 12,
+          "max_vigor": 85,
+          "time_sec": 64.9499999999976,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 14,
+          "max_vigor": 85,
+          "time_sec": 73.5999999999971,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 59.0166666666646,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 38,
+          "max_vigor": 85,
+          "time_sec": 87.4833333333297,
+          "kills": 41,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 61.0166666666645,
+          "kills": 34,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 36.1999999999992,
+          "kills": 7,
+          "hero_level": 12
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 18,
+          "max_vigor": 85,
+          "time_sec": 51.6833333333317,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 55.8333333333314,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 27,
+          "max_vigor": 85,
+          "time_sec": 63.0999999999977,
+          "kills": 25,
+          "hero_level": 9
+        }
+      ]
+    },
+    {
+      "hero": "archer",
+      "seed": 19,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 4,
+          "max_vigor": 85,
+          "time_sec": 54.4833333333315,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 1,
+          "max_vigor": 85,
+          "time_sec": 48.5999999999985,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 10,
+          "max_vigor": 85,
+          "time_sec": 56.4166666666647,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 20,
+          "max_vigor": 85,
+          "time_sec": 61.9499999999978,
+          "kills": 32,
+          "hero_level": 8
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 28,
+          "max_vigor": 85,
+          "time_sec": 69.716666666664,
+          "kills": 34,
+          "hero_level": 10
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 48.8999999999985,
+          "kills": 11,
+          "hero_level": 12
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 18,
+          "max_vigor": 85,
+          "time_sec": 58.8166666666646,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 54.2999999999982,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 45,
+          "max_vigor": 85,
+          "time_sec": 64.0166666666643,
+          "kills": 25,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-4",
+          "victory": true,
+          "damage_taken": 61,
+          "max_vigor": 85,
+          "time_sec": 88.4333333333296,
+          "kills": 25,
+          "hero_level": 11
+        }
+      ]
+    },
+    {
+      "hero": "archer",
+      "seed": 42,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 52.116666666665,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 38.4999999999991,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 57.449999999998,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 77,
+          "max_vigor": 85,
+          "time_sec": 85.0666666666631,
+          "kills": 39,
+          "hero_level": 8
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 63.5499999999977,
+          "kills": 34,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 40.549999999999,
+          "kills": 7,
+          "hero_level": 12
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 53.1999999999983,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 54.8833333333315,
+          "kills": 19,
+          "hero_level": 7
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 56,
+          "max_vigor": 85,
+          "time_sec": 66.5333333333308,
+          "kills": 25,
+          "hero_level": 10
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-4",
+          "victory": false,
+          "damage_taken": 42,
+          "max_vigor": 85,
+          "time_sec": 16.816666666667,
+          "kills": 2,
+          "hero_level": 11
+        }
+      ]
+    },
+    {
+      "hero": "mage",
+      "seed": 1,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 10,
+          "max_vigor": 75,
+          "time_sec": 73.0666666666638,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 11,
+          "max_vigor": 75,
+          "time_sec": 53.5666666666649,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 25,
+          "max_vigor": 75,
+          "time_sec": 56.6333333333314,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 27,
+          "max_vigor": 75,
+          "time_sec": 68.8333333333307,
+          "kills": 39,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 55,
+          "max_vigor": 75,
+          "time_sec": 71.5666666666639,
+          "kills": 34,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 75,
+          "time_sec": 41.7499999999989,
+          "kills": 9,
+          "hero_level": 12
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 16,
+          "max_vigor": 75,
+          "time_sec": 58.349999999998,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 75,
+          "time_sec": 48.1333333333319,
+          "kills": 19,
+          "hero_level": 7
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": false,
+          "damage_taken": 77,
+          "max_vigor": 75,
+          "time_sec": 39.349999999999,
+          "kills": 9,
+          "hero_level": 8
+        },
+        {
+          "attempt": 2,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 55,
+          "max_vigor": 75,
+          "time_sec": 71.7333333333305,
+          "kills": 25,
+          "hero_level": 10
+        }
+      ]
+    },
+    {
+      "hero": "mage",
+      "seed": 3,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 8,
+          "max_vigor": 75,
+          "time_sec": 61.4666666666645,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 16,
+          "max_vigor": 75,
+          "time_sec": 50.8999999999984,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 16,
+          "max_vigor": 75,
+          "time_sec": 59.2833333333312,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 36,
+          "max_vigor": 75,
+          "time_sec": 74.3166666666637,
+          "kills": 40,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 3,
+          "max_vigor": 75,
+          "time_sec": 68.0499999999974,
+          "kills": 34,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 75,
+          "time_sec": 40.7333333333323,
+          "kills": 7,
+          "hero_level": 12
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 9,
+          "max_vigor": 75,
+          "time_sec": 56.1833333333314,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 75,
+          "time_sec": 61.5166666666645,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 44,
+          "max_vigor": 75,
+          "time_sec": 66.0666666666642,
+          "kills": 25,
+          "hero_level": 9
+        }
+      ]
+    },
+    {
+      "hero": "mage",
+      "seed": 7,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 4,
+          "max_vigor": 75,
+          "time_sec": 58.8333333333313,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 23,
+          "max_vigor": 75,
+          "time_sec": 64.433333333331,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 15,
+          "max_vigor": 75,
+          "time_sec": 59.3666666666646,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 75,
+          "time_sec": 60.7833333333312,
+          "kills": 35,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 40,
+          "max_vigor": 75,
+          "time_sec": 73.4833333333304,
+          "kills": 34,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 75,
+          "time_sec": 37.5499999999992,
+          "kills": 3,
+          "hero_level": 12
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 9,
+          "max_vigor": 75,
+          "time_sec": 56.5333333333314,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 11,
+          "max_vigor": 75,
+          "time_sec": 60.2499999999979,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": false,
+          "damage_taken": 85,
+          "max_vigor": 75,
+          "time_sec": 63.883333333331,
+          "kills": 20,
+          "hero_level": 8
+        },
+        {
+          "attempt": 2,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 22,
+          "max_vigor": 75,
+          "time_sec": 68.4166666666641,
+          "kills": 25,
+          "hero_level": 9
+        }
+      ]
+    },
+    {
+      "hero": "mage",
+      "seed": 11,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 12,
+          "max_vigor": 75,
+          "time_sec": 65.6666666666642,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 2,
+          "max_vigor": 75,
+          "time_sec": 45.9499999999987,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 75,
+          "time_sec": 58.2666666666646,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 40,
+          "max_vigor": 75,
+          "time_sec": 71.0666666666639,
+          "kills": 38,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 22,
+          "max_vigor": 75,
+          "time_sec": 72.6499999999972,
+          "kills": 34,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 75,
+          "time_sec": 37.4999999999992,
+          "kills": 7,
+          "hero_level": 12
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 27,
+          "max_vigor": 75,
+          "time_sec": 57.4666666666647,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 24,
+          "max_vigor": 75,
+          "time_sec": 67.8499999999974,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": false,
+          "damage_taken": 82,
+          "max_vigor": 75,
+          "time_sec": 51.316666666665,
+          "kills": 11,
+          "hero_level": 7
+        },
+        {
+          "attempt": 2,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 36,
+          "max_vigor": 75,
+          "time_sec": 77.5666666666636,
+          "kills": 25,
+          "hero_level": 9
+        }
+      ]
+    },
+    {
+      "hero": "mage",
+      "seed": 19,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 5,
+          "max_vigor": 75,
+          "time_sec": 61.1999999999978,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 24,
+          "max_vigor": 75,
+          "time_sec": 67.0999999999975,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 75,
+          "time_sec": 57.5333333333313,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 18,
+          "max_vigor": 75,
+          "time_sec": 65.1999999999976,
+          "kills": 35,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 12,
+          "max_vigor": 75,
+          "time_sec": 69.8833333333307,
+          "kills": 34,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 5,
+          "max_vigor": 75,
+          "time_sec": 58.8999999999979,
+          "kills": 9,
+          "hero_level": 12
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 75,
+          "time_sec": 54.2833333333315,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 26,
+          "max_vigor": 75,
+          "time_sec": 65.0833333333309,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": false,
+          "damage_taken": 104,
+          "max_vigor": 75,
+          "time_sec": 77.9499999999969,
+          "kills": 23,
+          "hero_level": 8
+        }
+      ]
+    },
+    {
+      "hero": "mage",
+      "seed": 42,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 19,
+          "max_vigor": 75,
+          "time_sec": 68.8833333333307,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 40,
+          "max_vigor": 75,
+          "time_sec": 84.8333333333298,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 17,
+          "max_vigor": 75,
+          "time_sec": 59.3499999999979,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 64,
+          "max_vigor": 75,
+          "time_sec": 67.1499999999975,
+          "kills": 39,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 6,
+          "max_vigor": 75,
+          "time_sec": 73.6666666666638,
+          "kills": 34,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 75,
+          "time_sec": 37.5499999999992,
+          "kills": 3,
+          "hero_level": 12
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 10,
+          "max_vigor": 75,
+          "time_sec": 56.3333333333314,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 8,
+          "max_vigor": 75,
+          "time_sec": 58.349999999998,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 76,
+          "max_vigor": 75,
+          "time_sec": 73.0833333333305,
+          "kills": 25,
+          "hero_level": 8
+        }
+      ]
+    },
+    {
+      "hero": "knight",
+      "seed": 1,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 100,
+          "time_sec": 51.2833333333317,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 2,
+          "max_vigor": 100,
+          "time_sec": 38.0833333333325,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 28,
+          "max_vigor": 100,
+          "time_sec": 59.4999999999979,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 25,
+          "max_vigor": 100,
+          "time_sec": 73.0666666666638,
+          "kills": 37,
+          "hero_level": 8
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 11,
+          "max_vigor": 100,
+          "time_sec": 74.7666666666637,
+          "kills": 34,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 7,
+          "max_vigor": 100,
+          "time_sec": 54.1499999999982,
+          "kills": 9,
+          "hero_level": 10
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 25,
+          "max_vigor": 100,
+          "time_sec": 57.399999999998,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 48,
+          "max_vigor": 100,
+          "time_sec": 65.2666666666642,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 45,
+          "max_vigor": 100,
+          "time_sec": 67.6499999999974,
+          "kills": 25,
+          "hero_level": 9
+        }
+      ]
+    },
+    {
+      "hero": "knight",
+      "seed": 3,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 100,
+          "time_sec": 53.4833333333316,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 1,
+          "max_vigor": 100,
+          "time_sec": 38.9499999999991,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 16,
+          "max_vigor": 100,
+          "time_sec": 68.9499999999974,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 17,
+          "max_vigor": 100,
+          "time_sec": 77.1166666666636,
+          "kills": 37,
+          "hero_level": 8
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 4,
+          "max_vigor": 100,
+          "time_sec": 68.866666666664,
+          "kills": 34,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 4,
+          "max_vigor": 100,
+          "time_sec": 41.4833333333323,
+          "kills": 7,
+          "hero_level": 10
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 44,
+          "max_vigor": 100,
+          "time_sec": 53.4666666666649,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 32,
+          "max_vigor": 100,
+          "time_sec": 54.8166666666648,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 28,
+          "max_vigor": 100,
+          "time_sec": 63.1166666666644,
+          "kills": 25,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-4",
+          "victory": true,
+          "damage_taken": 32,
+          "max_vigor": 100,
+          "time_sec": 67.2666666666641,
+          "kills": 25,
+          "hero_level": 11
+        }
+      ]
+    },
+    {
+      "hero": "knight",
+      "seed": 7,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 4,
+          "max_vigor": 100,
+          "time_sec": 50.7833333333317,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 1,
+          "max_vigor": 100,
+          "time_sec": 35.9833333333326,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 14,
+          "max_vigor": 100,
+          "time_sec": 63.9666666666643,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 15,
+          "max_vigor": 100,
+          "time_sec": 68.9999999999974,
+          "kills": 35,
+          "hero_level": 8
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 13,
+          "max_vigor": 100,
+          "time_sec": 68.4499999999974,
+          "kills": 34,
+          "hero_level": 10
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 10,
+          "max_vigor": 100,
+          "time_sec": 52.0499999999983,
+          "kills": 11,
+          "hero_level": 12
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 47,
+          "max_vigor": 100,
+          "time_sec": 52.266666666665,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 31,
+          "max_vigor": 100,
+          "time_sec": 63.133333333331,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 57,
+          "max_vigor": 100,
+          "time_sec": 61.1833333333311,
+          "kills": 25,
+          "hero_level": 8
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-4",
+          "victory": true,
+          "damage_taken": 37,
+          "max_vigor": 100,
+          "time_sec": 74.3166666666637,
+          "kills": 25,
+          "hero_level": 10
+        }
+      ]
+    },
+    {
+      "hero": "knight",
+      "seed": 11,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 100,
+          "time_sec": 52.9333333333316,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 8,
+          "max_vigor": 100,
+          "time_sec": 42.9833333333322,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 12,
+          "max_vigor": 100,
+          "time_sec": 63.033333333331,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 18,
+          "max_vigor": 100,
+          "time_sec": 72.9499999999971,
+          "kills": 38,
+          "hero_level": 8
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 11,
+          "max_vigor": 100,
+          "time_sec": 69.8499999999973,
+          "kills": 34,
+          "hero_level": 10
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 7,
+          "max_vigor": 100,
+          "time_sec": 63.4166666666643,
+          "kills": 13,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 43,
+          "max_vigor": 100,
+          "time_sec": 55.6666666666648,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 38,
+          "max_vigor": 100,
+          "time_sec": 66.5499999999975,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 90,
+          "max_vigor": 100,
+          "time_sec": 69.1499999999974,
+          "kills": 25,
+          "hero_level": 8
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-4",
+          "victory": false,
+          "damage_taken": 22,
+          "max_vigor": 100,
+          "time_sec": 10.8000000000001,
+          "kills": 2,
+          "hero_level": 9
+        }
+      ]
+    },
+    {
+      "hero": "knight",
+      "seed": 19,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 100,
+          "time_sec": 51.1833333333317,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 5,
+          "max_vigor": 100,
+          "time_sec": 44.5166666666654,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 20,
+          "max_vigor": 100,
+          "time_sec": 69.5333333333307,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 17,
+          "max_vigor": 100,
+          "time_sec": 74.3999999999971,
+          "kills": 35,
+          "hero_level": 8
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 4,
+          "max_vigor": 100,
+          "time_sec": 63.1999999999977,
+          "kills": 34,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 2,
+          "max_vigor": 100,
+          "time_sec": 55.3833333333315,
+          "kills": 9,
+          "hero_level": 10
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 16,
+          "max_vigor": 100,
+          "time_sec": 54.1499999999982,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 46,
+          "max_vigor": 100,
+          "time_sec": 58.599999999998,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 62,
+          "max_vigor": 100,
+          "time_sec": 64.7833333333309,
+          "kills": 25,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-4",
+          "victory": true,
+          "damage_taken": 68,
+          "max_vigor": 100,
+          "time_sec": 70.9166666666639,
+          "kills": 25,
+          "hero_level": 11
+        }
+      ]
+    },
+    {
+      "hero": "knight",
+      "seed": 42,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 100,
+          "time_sec": 50.1666666666651,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 7,
+          "max_vigor": 100,
+          "time_sec": 38.8499999999991,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 27,
+          "max_vigor": 100,
+          "time_sec": 62.4999999999977,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 19,
+          "max_vigor": 100,
+          "time_sec": 71.2833333333306,
+          "kills": 38,
+          "hero_level": 8
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 13,
+          "max_vigor": 100,
+          "time_sec": 68.6833333333307,
+          "kills": 34,
+          "hero_level": 10
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 7,
+          "max_vigor": 100,
+          "time_sec": 64.3499999999976,
+          "kills": 13,
+          "hero_level": 12
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 35,
+          "max_vigor": 100,
+          "time_sec": 52.5833333333316,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 11,
+          "max_vigor": 100,
+          "time_sec": 58.8499999999979,
+          "kills": 19,
+          "hero_level": 7
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 65,
+          "max_vigor": 100,
+          "time_sec": 70.6666666666639,
+          "kills": 25,
+          "hero_level": 9
+        }
+      ]
+    }
+  ],
+  "chapter": [
+    {
+      "hero": "archer",
+      "seed": 1,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 53.6166666666649,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 5,
+          "max_vigor": 85,
+          "time_sec": 52.4499999999983,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 8,
+          "max_vigor": 85,
+          "time_sec": 58.3666666666646,
+          "kills": 33,
+          "hero_level": 7
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 38,
+          "max_vigor": 85,
+          "time_sec": 71.0333333333306,
+          "kills": 38,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 16,
+          "max_vigor": 85,
+          "time_sec": 65.7999999999976,
+          "kills": 34,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 56.1833333333314,
+          "kills": 9,
+          "hero_level": 13
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 9,
+          "max_vigor": 85,
+          "time_sec": 51.566666666665,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 53.1999999999983,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 11,
+          "max_vigor": 85,
+          "time_sec": 63.3666666666644,
+          "kills": 25,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-4",
+          "victory": true,
+          "damage_taken": 39,
+          "max_vigor": 85,
+          "time_sec": 70.1499999999973,
+          "kills": 25,
+          "hero_level": 11
+        }
+      ]
+    },
+    {
+      "hero": "archer",
+      "seed": 3,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 26,
+          "max_vigor": 85,
+          "time_sec": 78.1833333333302,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 2,
+          "max_vigor": 85,
+          "time_sec": 43.7833333333321,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 58.3333333333313,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 51,
+          "max_vigor": 85,
+          "time_sec": 76.9999999999969,
+          "kills": 36,
+          "hero_level": 8
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 12,
+          "max_vigor": 85,
+          "time_sec": 75.7833333333303,
+          "kills": 34,
+          "hero_level": 10
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 39.3166666666657,
+          "kills": 9,
+          "hero_level": 12
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 57.0166666666647,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 8,
+          "max_vigor": 85,
+          "time_sec": 49.7833333333318,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 44,
+          "max_vigor": 85,
+          "time_sec": 68.5666666666641,
+          "kills": 25,
+          "hero_level": 9
+        }
+      ]
+    },
+    {
+      "hero": "archer",
+      "seed": 7,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 12,
+          "max_vigor": 85,
+          "time_sec": 57.4166666666647,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 20,
+          "max_vigor": 85,
+          "time_sec": 60.0666666666645,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 7,
+          "max_vigor": 85,
+          "time_sec": 58.9833333333313,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 36,
+          "max_vigor": 85,
+          "time_sec": 78.9499999999968,
+          "kills": 40,
+          "hero_level": 8
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 27,
+          "max_vigor": 85,
+          "time_sec": 68.2666666666641,
+          "kills": 34,
+          "hero_level": 10
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 35.1499999999993,
+          "kills": 3,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 26,
+          "max_vigor": 85,
+          "time_sec": 58.7833333333313,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 53.0833333333316,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 64,
+          "max_vigor": 85,
+          "time_sec": 69.6999999999973,
+          "kills": 25,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-4",
+          "victory": false,
+          "damage_taken": 26,
+          "max_vigor": 85,
+          "time_sec": 15.166666666667,
+          "kills": 4,
+          "hero_level": 9
+        }
+      ]
+    },
+    {
+      "hero": "archer",
+      "seed": 11,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 12,
+          "max_vigor": 85,
+          "time_sec": 64.9499999999976,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 14,
+          "max_vigor": 85,
+          "time_sec": 73.5999999999971,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 59.0166666666646,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 43,
+          "max_vigor": 85,
+          "time_sec": 86.416666666663,
+          "kills": 39,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 14,
+          "max_vigor": 85,
+          "time_sec": 65.5999999999976,
+          "kills": 34,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 38.2833333333324,
+          "kills": 7,
+          "hero_level": 12
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 17,
+          "max_vigor": 85,
+          "time_sec": 57.5333333333313,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 26,
+          "max_vigor": 85,
+          "time_sec": 52.0999999999983,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 27,
+          "max_vigor": 85,
+          "time_sec": 63.7666666666643,
+          "kills": 25,
+          "hero_level": 9
+        }
+      ]
+    },
+    {
+      "hero": "archer",
+      "seed": 19,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 4,
+          "max_vigor": 85,
+          "time_sec": 54.4833333333315,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 1,
+          "max_vigor": 85,
+          "time_sec": 48.5999999999985,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 10,
+          "max_vigor": 85,
+          "time_sec": 56.4166666666647,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 28,
+          "max_vigor": 85,
+          "time_sec": 70.5333333333306,
+          "kills": 35,
+          "hero_level": 8
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 24,
+          "max_vigor": 85,
+          "time_sec": 66.3833333333309,
+          "kills": 34,
+          "hero_level": 10
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 57.5666666666647,
+          "kills": 13,
+          "hero_level": 13
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 27,
+          "max_vigor": 85,
+          "time_sec": 58.249999999998,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 8,
+          "max_vigor": 85,
+          "time_sec": 51.3499999999984,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 56.4833333333314,
+          "kills": 25,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-4",
+          "victory": true,
+          "damage_taken": 42,
+          "max_vigor": 85,
+          "time_sec": 66.5333333333308,
+          "kills": 25,
+          "hero_level": 11
+        }
+      ]
+    },
+    {
+      "hero": "archer",
+      "seed": 42,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 52.116666666665,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 38.4999999999991,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 57.449999999998,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 53,
+          "max_vigor": 85,
+          "time_sec": 81.7666666666633,
+          "kills": 39,
+          "hero_level": 8
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 63.5499999999977,
+          "kills": 34,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 40.549999999999,
+          "kills": 7,
+          "hero_level": 12
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 53.1999999999983,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 85,
+          "time_sec": 54.8833333333315,
+          "kills": 19,
+          "hero_level": 7
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 56,
+          "max_vigor": 85,
+          "time_sec": 66.5333333333308,
+          "kills": 25,
+          "hero_level": 10
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-4",
+          "victory": false,
+          "damage_taken": 42,
+          "max_vigor": 85,
+          "time_sec": 16.816666666667,
+          "kills": 2,
+          "hero_level": 11
+        }
+      ]
+    },
+    {
+      "hero": "mage",
+      "seed": 1,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 10,
+          "max_vigor": 75,
+          "time_sec": 73.0666666666638,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 11,
+          "max_vigor": 75,
+          "time_sec": 53.5666666666649,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 25,
+          "max_vigor": 75,
+          "time_sec": 56.6333333333314,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 17,
+          "max_vigor": 75,
+          "time_sec": 70.8166666666639,
+          "kills": 38,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 8,
+          "max_vigor": 75,
+          "time_sec": 62.9666666666644,
+          "kills": 34,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 75,
+          "time_sec": 44.0499999999988,
+          "kills": 9,
+          "hero_level": 12
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 10,
+          "max_vigor": 75,
+          "time_sec": 54.7666666666648,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 8,
+          "max_vigor": 75,
+          "time_sec": 57.8333333333313,
+          "kills": 19,
+          "hero_level": 7
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 77,
+          "max_vigor": 75,
+          "time_sec": 69.1999999999974,
+          "kills": 25,
+          "hero_level": 10
+        }
+      ]
+    },
+    {
+      "hero": "mage",
+      "seed": 3,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 8,
+          "max_vigor": 75,
+          "time_sec": 61.4666666666645,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 16,
+          "max_vigor": 75,
+          "time_sec": 50.8999999999984,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 16,
+          "max_vigor": 75,
+          "time_sec": 59.2833333333312,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 26,
+          "max_vigor": 75,
+          "time_sec": 75.549999999997,
+          "kills": 41,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 75,
+          "time_sec": 61.9833333333311,
+          "kills": 34,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 75,
+          "time_sec": 40.799999999999,
+          "kills": 7,
+          "hero_level": 13
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 10,
+          "max_vigor": 75,
+          "time_sec": 55.4999999999981,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 75,
+          "time_sec": 55.6499999999981,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 25,
+          "max_vigor": 75,
+          "time_sec": 75.1166666666637,
+          "kills": 25,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-4",
+          "victory": true,
+          "damage_taken": 21,
+          "max_vigor": 75,
+          "time_sec": 71.1499999999972,
+          "kills": 25,
+          "hero_level": 12
+        }
+      ]
+    },
+    {
+      "hero": "mage",
+      "seed": 7,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 4,
+          "max_vigor": 75,
+          "time_sec": 58.8333333333313,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 23,
+          "max_vigor": 75,
+          "time_sec": 64.433333333331,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 15,
+          "max_vigor": 75,
+          "time_sec": 59.3666666666646,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 8,
+          "max_vigor": 75,
+          "time_sec": 68.866666666664,
+          "kills": 37,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 32,
+          "max_vigor": 75,
+          "time_sec": 76.149999999997,
+          "kills": 34,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 75,
+          "time_sec": 37.5499999999992,
+          "kills": 3,
+          "hero_level": 12
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 36,
+          "max_vigor": 75,
+          "time_sec": 63.983333333331,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 19,
+          "max_vigor": 75,
+          "time_sec": 61.0833333333311,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 45,
+          "max_vigor": 75,
+          "time_sec": 75.699999999997,
+          "kills": 25,
+          "hero_level": 9
+        }
+      ]
+    },
+    {
+      "hero": "mage",
+      "seed": 11,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 12,
+          "max_vigor": 75,
+          "time_sec": 65.6666666666642,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 2,
+          "max_vigor": 75,
+          "time_sec": 45.9499999999987,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 75,
+          "time_sec": 58.2666666666646,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 18,
+          "max_vigor": 75,
+          "time_sec": 72.4499999999972,
+          "kills": 38,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 6,
+          "max_vigor": 75,
+          "time_sec": 72.5333333333305,
+          "kills": 34,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 75,
+          "time_sec": 37.4999999999992,
+          "kills": 7,
+          "hero_level": 12
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 27,
+          "max_vigor": 75,
+          "time_sec": 57.699999999998,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 9,
+          "max_vigor": 75,
+          "time_sec": 59.3333333333312,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 69,
+          "max_vigor": 75,
+          "time_sec": 78.3999999999968,
+          "kills": 25,
+          "hero_level": 9
+        }
+      ]
+    },
+    {
+      "hero": "mage",
+      "seed": 19,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 5,
+          "max_vigor": 75,
+          "time_sec": 61.1999999999978,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 24,
+          "max_vigor": 75,
+          "time_sec": 67.0999999999975,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 75,
+          "time_sec": 57.5333333333313,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 45,
+          "max_vigor": 75,
+          "time_sec": 69.4499999999973,
+          "kills": 37,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 19,
+          "max_vigor": 75,
+          "time_sec": 73.5499999999971,
+          "kills": 34,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 75,
+          "time_sec": 46.1499999999987,
+          "kills": 5,
+          "hero_level": 12
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 18,
+          "max_vigor": 75,
+          "time_sec": 59.3999999999979,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 24,
+          "max_vigor": 75,
+          "time_sec": 65.1166666666643,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": false,
+          "damage_taken": 115,
+          "max_vigor": 75,
+          "time_sec": 71.0499999999973,
+          "kills": 17,
+          "hero_level": 8
+        }
+      ]
+    },
+    {
+      "hero": "mage",
+      "seed": 42,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 19,
+          "max_vigor": 75,
+          "time_sec": 68.8833333333307,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 40,
+          "max_vigor": 75,
+          "time_sec": 84.8333333333298,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 17,
+          "max_vigor": 75,
+          "time_sec": 59.3499999999979,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 26,
+          "max_vigor": 75,
+          "time_sec": 63.4166666666643,
+          "kills": 38,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 20,
+          "max_vigor": 75,
+          "time_sec": 67.2499999999975,
+          "kills": 34,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 75,
+          "time_sec": 37.5499999999992,
+          "kills": 3,
+          "hero_level": 12
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 16,
+          "max_vigor": 75,
+          "time_sec": 56.7666666666647,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 16,
+          "max_vigor": 75,
+          "time_sec": 55.6333333333315,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 91,
+          "max_vigor": 75,
+          "time_sec": 73.7333333333304,
+          "kills": 25,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-4",
+          "victory": false,
+          "damage_taken": 15,
+          "max_vigor": 75,
+          "time_sec": 13.5666666666669,
+          "kills": 3,
+          "hero_level": 9
+        }
+      ]
+    },
+    {
+      "hero": "knight",
+      "seed": 1,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 100,
+          "time_sec": 51.2833333333317,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 2,
+          "max_vigor": 100,
+          "time_sec": 38.0833333333325,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 28,
+          "max_vigor": 100,
+          "time_sec": 59.4999999999979,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 19,
+          "max_vigor": 100,
+          "time_sec": 70.3333333333306,
+          "kills": 35,
+          "hero_level": 8
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 16,
+          "max_vigor": 100,
+          "time_sec": 68.0166666666641,
+          "kills": 34,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 7,
+          "max_vigor": 100,
+          "time_sec": 53.2333333333316,
+          "kills": 9,
+          "hero_level": 10
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 10,
+          "max_vigor": 100,
+          "time_sec": 57.499999999998,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 41,
+          "max_vigor": 100,
+          "time_sec": 59.0333333333313,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 79,
+          "max_vigor": 100,
+          "time_sec": 60.3833333333312,
+          "kills": 25,
+          "hero_level": 8
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-4",
+          "victory": true,
+          "damage_taken": 28,
+          "max_vigor": 100,
+          "time_sec": 75.0333333333304,
+          "kills": 25,
+          "hero_level": 10
+        }
+      ]
+    },
+    {
+      "hero": "knight",
+      "seed": 3,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 100,
+          "time_sec": 53.4833333333316,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 1,
+          "max_vigor": 100,
+          "time_sec": 38.9499999999991,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 16,
+          "max_vigor": 100,
+          "time_sec": 68.9499999999974,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 14,
+          "max_vigor": 100,
+          "time_sec": 68.9999999999974,
+          "kills": 35,
+          "hero_level": 8
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 6,
+          "max_vigor": 100,
+          "time_sec": 68.816666666664,
+          "kills": 34,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 4,
+          "max_vigor": 100,
+          "time_sec": 42.8666666666655,
+          "kills": 9,
+          "hero_level": 10
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 14,
+          "max_vigor": 100,
+          "time_sec": 58.0833333333313,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 38,
+          "max_vigor": 100,
+          "time_sec": 60.1666666666645,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 44,
+          "max_vigor": 100,
+          "time_sec": 60.3166666666645,
+          "kills": 25,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-4",
+          "victory": true,
+          "damage_taken": 46,
+          "max_vigor": 100,
+          "time_sec": 57.6833333333313,
+          "kills": 25,
+          "hero_level": 10
+        }
+      ]
+    },
+    {
+      "hero": "knight",
+      "seed": 7,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 4,
+          "max_vigor": 100,
+          "time_sec": 50.7833333333317,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 1,
+          "max_vigor": 100,
+          "time_sec": 35.9833333333326,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 14,
+          "max_vigor": 100,
+          "time_sec": 63.9666666666643,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 10,
+          "max_vigor": 100,
+          "time_sec": 68.916666666664,
+          "kills": 38,
+          "hero_level": 8
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 9,
+          "max_vigor": 100,
+          "time_sec": 65.2499999999976,
+          "kills": 34,
+          "hero_level": 10
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 2,
+          "max_vigor": 100,
+          "time_sec": 45.533333333332,
+          "kills": 9,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 29,
+          "max_vigor": 100,
+          "time_sec": 57.949999999998,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 22,
+          "max_vigor": 100,
+          "time_sec": 66.9166666666642,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 90,
+          "max_vigor": 100,
+          "time_sec": 61.7499999999978,
+          "kills": 25,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-4",
+          "victory": true,
+          "damage_taken": 25,
+          "max_vigor": 100,
+          "time_sec": 74.7166666666637,
+          "kills": 25,
+          "hero_level": 11
+        }
+      ]
+    },
+    {
+      "hero": "knight",
+      "seed": 11,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 100,
+          "time_sec": 52.9333333333316,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 8,
+          "max_vigor": 100,
+          "time_sec": 42.9833333333322,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 12,
+          "max_vigor": 100,
+          "time_sec": 63.033333333331,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 29,
+          "max_vigor": 100,
+          "time_sec": 73.5333333333304,
+          "kills": 37,
+          "hero_level": 8
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 12,
+          "max_vigor": 100,
+          "time_sec": 69.0333333333307,
+          "kills": 34,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 7,
+          "max_vigor": 100,
+          "time_sec": 62.2333333333311,
+          "kills": 13,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 46,
+          "max_vigor": 100,
+          "time_sec": 55.3666666666648,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 28,
+          "max_vigor": 100,
+          "time_sec": 58.5666666666646,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 56,
+          "max_vigor": 100,
+          "time_sec": 63.3166666666644,
+          "kills": 25,
+          "hero_level": 9
+        }
+      ]
+    },
+    {
+      "hero": "knight",
+      "seed": 19,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 100,
+          "time_sec": 51.1833333333317,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 5,
+          "max_vigor": 100,
+          "time_sec": 44.5166666666654,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 20,
+          "max_vigor": 100,
+          "time_sec": 69.5333333333307,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 19,
+          "max_vigor": 100,
+          "time_sec": 72.0999999999972,
+          "kills": 37,
+          "hero_level": 8
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 9,
+          "max_vigor": 100,
+          "time_sec": 64.3166666666643,
+          "kills": 34,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 2,
+          "max_vigor": 100,
+          "time_sec": 60.2499999999979,
+          "kills": 11,
+          "hero_level": 11
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 7,
+          "max_vigor": 100,
+          "time_sec": 56.0499999999981,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 39,
+          "max_vigor": 100,
+          "time_sec": 67.4499999999975,
+          "kills": 19,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 42,
+          "max_vigor": 100,
+          "time_sec": 73.7833333333304,
+          "kills": 25,
+          "hero_level": 8
+        }
+      ]
+    },
+    {
+      "hero": "knight",
+      "seed": 42,
+      "exit": 1,
+      "outcome": "simulation_limit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "level_id": "1-1",
+          "victory": true,
+          "damage_taken": 0,
+          "max_vigor": 100,
+          "time_sec": 50.1666666666651,
+          "kills": 76,
+          "hero_level": 3
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-2",
+          "victory": true,
+          "damage_taken": 7,
+          "max_vigor": 100,
+          "time_sec": 38.8499999999991,
+          "kills": 60,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-3",
+          "victory": true,
+          "damage_taken": 27,
+          "max_vigor": 100,
+          "time_sec": 62.4999999999977,
+          "kills": 33,
+          "hero_level": 6
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-4",
+          "victory": true,
+          "damage_taken": 13,
+          "max_vigor": 100,
+          "time_sec": 67.5999999999975,
+          "kills": 35,
+          "hero_level": 8
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-5",
+          "victory": true,
+          "damage_taken": 19,
+          "max_vigor": 100,
+          "time_sec": 66.7999999999975,
+          "kills": 34,
+          "hero_level": 10
+        },
+        {
+          "attempt": 1,
+          "level_id": "1-6",
+          "victory": true,
+          "damage_taken": 6,
+          "max_vigor": 100,
+          "time_sec": 60.5999999999978,
+          "kills": 13,
+          "hero_level": 12
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-1",
+          "victory": true,
+          "damage_taken": 16,
+          "max_vigor": 100,
+          "time_sec": 57.5166666666647,
+          "kills": 20,
+          "hero_level": 4
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-2",
+          "victory": true,
+          "damage_taken": 35,
+          "max_vigor": 100,
+          "time_sec": 59.8166666666646,
+          "kills": 19,
+          "hero_level": 7
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-3",
+          "victory": true,
+          "damage_taken": 82,
+          "max_vigor": 100,
+          "time_sec": 65.8333333333309,
+          "kills": 25,
+          "hero_level": 9
+        },
+        {
+          "attempt": 1,
+          "level_id": "2-4",
+          "victory": true,
+          "damage_taken": 35,
+          "max_vigor": 100,
+          "time_sec": 69.6833333333307,
+          "kills": 25,
+          "hero_level": 12
+        }
+      ]
+    }
+  ],
+  "baseline_final_damage": [
+    {
+      "hero": "archer",
+      "seed": 1,
+      "by_wave_source": {
+        "1/scarecrow": 10,
+        "3/scarecrow": 36
+      },
+      "multipliers": [
+        0.85,
+        1.0
+      ],
+      "total": 46
+    },
+    {
+      "hero": "archer",
+      "seed": 3,
+      "by_wave_source": {
+        "3/scarecrow": 9
+      },
+      "multipliers": [
+        0.85
+      ],
+      "total": 9
+    },
+    {
+      "hero": "archer",
+      "seed": 7,
+      "by_wave_source": {
+        "1/scarecrow": 10,
+        "3/scarecrow": 9,
+        "3/summon": 9
+      },
+      "multipliers": [
+        0.85,
+        1.0
+      ],
+      "total": 28
+    },
+    {
+      "hero": "archer",
+      "seed": 11,
+      "by_wave_source": {
+        "1/scarecrow": 20,
+        "3/summon": 18
+      },
+      "multipliers": [
+        0.85,
+        1.0
+      ],
+      "total": 38
+    },
+    {
+      "hero": "archer",
+      "seed": 19,
+      "by_wave_source": {
+        "1/scarecrow": 20
+      },
+      "multipliers": [
+        1.0
+      ],
+      "total": 20
+    },
+    {
+      "hero": "archer",
+      "seed": 42,
+      "by_wave_source": {
+        "2/scarecrow": 18,
+        "3/scarecrow": 9,
+        "3/fork": 11,
+        "3/arrow": 16,
+        "3/scarecrow_captain": 14,
+        "3/summon": 9
+      },
+      "multipliers": [
+        0.85
+      ],
+      "total": 77
+    },
+    {
+      "hero": "mage",
+      "seed": 1,
+      "by_wave_source": {
+        "3/scarecrow": 9,
+        "3/summon": 18
+      },
+      "multipliers": [
+        0.85
+      ],
+      "total": 27
+    },
+    {
+      "hero": "mage",
+      "seed": 3,
+      "by_wave_source": {
+        "1/scarecrow": 10,
+        "3/scarecrow": 18,
+        "3/arrow": 8
+      },
+      "multipliers": [
+        0.85,
+        1.0
+      ],
+      "total": 36
+    },
+    {
+      "hero": "mage",
+      "seed": 7,
+      "by_wave_source": {},
+      "multipliers": [],
+      "total": 0
+    },
+    {
+      "hero": "mage",
+      "seed": 11,
+      "by_wave_source": {
+        "3/scarecrow": 18,
+        "3/arrow": 8,
+        "3/scarecrow_captain": 14
+      },
+      "multipliers": [
+        0.85
+      ],
+      "total": 40
+    },
+    {
+      "hero": "mage",
+      "seed": 19,
+      "by_wave_source": {
+        "1/scarecrow": 10,
+        "3/arrow": 8
+      },
+      "multipliers": [
+        0.85,
+        1.0
+      ],
+      "total": 18
+    },
+    {
+      "hero": "mage",
+      "seed": 42,
+      "by_wave_source": {
+        "1/scarecrow": 10,
+        "3/summon": 9,
+        "3/scarecrow": 45
+      },
+      "multipliers": [
+        0.85,
+        1.0
+      ],
+      "total": 64
+    },
+    {
+      "hero": "knight",
+      "seed": 1,
+      "by_wave_source": {
+        "1/arrow": 6,
+        "2/scarecrow": 4,
+        "3/scarecrow_captain": 9,
+        "3/scarecrow": 2,
+        "3/summon": 4
+      },
+      "multipliers": [
+        0.2,
+        0.3
+      ],
+      "total": 25
+    },
+    {
+      "hero": "knight",
+      "seed": 3,
+      "by_wave_source": {
+        "2/scarecrow": 7,
+        "3/summon": 2,
+        "3/scarecrow": 2,
+        "3/scarecrow_captain": 6
+      },
+      "multipliers": [
+        0.2
+      ],
+      "total": 17
+    },
+    {
+      "hero": "knight",
+      "seed": 7,
+      "by_wave_source": {
+        "1/scarecrow": 6,
+        "2/scarecrow": 2,
+        "3/arrow": 2,
+        "3/summon": 2,
+        "3/scarecrow_captain": 3
+      },
+      "multipliers": [
+        0.2,
+        0.3
+      ],
+      "total": 15
+    },
+    {
+      "hero": "knight",
+      "seed": 11,
+      "by_wave_source": {
+        "1/arrow": 6,
+        "3/scarecrow": 2,
+        "3/arrow": 3,
+        "3/summon": 4,
+        "3/scarecrow_captain": 3
+      },
+      "multipliers": [
+        0.2,
+        0.3
+      ],
+      "total": 18
+    },
+    {
+      "hero": "knight",
+      "seed": 19,
+      "by_wave_source": {
+        "1/scarecrow": 3,
+        "2/scarecrow": 7,
+        "3/scarecrow_captain": 3,
+        "3/scarecrow": 2,
+        "3/summon": 2
+      },
+      "multipliers": [
+        0.2,
+        0.3
+      ],
+      "total": 17
+    },
+    {
+      "hero": "knight",
+      "seed": 42,
+      "by_wave_source": {
+        "1/arrow": 3,
+        "2/scarecrow": 4,
+        "3/summon": 4,
+        "3/scarecrow_captain": 3,
+        "3/arrow": 3,
+        "3/fork": 2
+      },
+      "multipliers": [
+        0.2,
+        0.3
+      ],
+      "total": 19
+    }
+  ],
+  "archer_repeat": [
+    {
+      "build": "7293c9a",
+      "hero": "archer",
+      "seed": 11,
+      "attempts": [
+        {
+          "damage_taken": 38,
+          "time_sec": 87.4833333333297,
+          "victory": true
+        }
+      ]
+    },
+    {
+      "build": "7293c9a",
+      "hero": "archer",
+      "seed": 42,
+      "attempts": [
+        {
+          "damage_taken": 77,
+          "time_sec": 85.0666666666631,
+          "victory": true
+        }
+      ]
+    },
+    {
+      "build": "candidate",
+      "hero": "archer",
+      "seed": 11,
+      "attempts": [
+        {
+          "damage_taken": 43,
+          "time_sec": 86.416666666663,
+          "victory": true
+        }
+      ]
+    },
+    {
+      "build": "candidate",
+      "hero": "archer",
+      "seed": 42,
+      "attempts": [
+        {
+          "damage_taken": 53,
+          "time_sec": 81.7666666666633,
+          "victory": true
+        }
+      ]
+    }
+  ],
+  "previous_tactics": {
+    "1-4/390x844/zh_TW": 659,
+    "1-4/390x844/en": 659,
+    "1-4/390x844/ja": 640,
+    "1-4/360x640/zh_TW": 659,
+    "1-4/360x640/en": 659,
+    "1-4/360x640/ja": 638,
+    "1-6/390x844/zh_TW": 0,
+    "1-6/390x844/en": 0,
+    "1-6/390x844/ja": 0,
+    "1-6/360x640/zh_TW": 0,
+    "1-6/360x640/en": 0,
+    "1-6/360x640/ja": 0,
+    "2-6/390x844/zh_TW": 226,
+    "2-6/390x844/en": 226,
+    "2-6/390x844/ja": 226,
+    "2-6/360x640/zh_TW": 226,
+    "2-6/360x640/en": 226,
+    "2-6/360x640/ja": 226,
+    "3-6/390x844/zh_TW": 0,
+    "3-6/390x844/en": 0,
+    "3-6/390x844/ja": 0,
+    "3-6/360x640/zh_TW": 0,
+    "3-6/360x640/en": 0,
+    "3-6/360x640/ja": 0,
+    "4-6/390x844/zh_TW": 0,
+    "4-6/390x844/en": 0,
+    "4-6/390x844/ja": 0,
+    "4-6/360x640/zh_TW": 0,
+    "4-6/360x640/en": 0,
+    "4-6/360x640/ja": 0,
+    "5-6/390x844/zh_TW": 0,
+    "5-6/390x844/en": 0,
+    "5-6/390x844/ja": 0,
+    "5-6/360x640/zh_TW": 0,
+    "5-6/360x640/en": 0,
+    "5-6/360x640/ja": 0,
+    "6-6/390x844/zh_TW": 0,
+    "6-6/390x844/en": 0,
+    "6-6/390x844/ja": 0,
+    "6-6/360x640/zh_TW": 0,
+    "6-6/360x640/en": 0,
+    "6-6/360x640/ja": 0
+  },
+  "layout": [
+    {
+      "stage": "1-4",
+      "viewport": "390x844",
+      "locale": "zh_TW",
+      "tactic": [
+        899,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1552,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "1-4",
+      "viewport": "390x844",
+      "locale": "en",
+      "tactic": [
+        899,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1544,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "1-4",
+      "viewport": "390x844",
+      "locale": "ja",
+      "tactic": [
+        899,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1630,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "1-4",
+      "viewport": "360x640",
+      "locale": "zh_TW",
+      "tactic": [
+        899,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1513,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "1-4",
+      "viewport": "360x640",
+      "locale": "en",
+      "tactic": [
+        899,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1584,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "1-4",
+      "viewport": "360x640",
+      "locale": "ja",
+      "tactic": [
+        899,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1565,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "1-6",
+      "viewport": "390x844",
+      "locale": "zh_TW",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        51,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "1-6",
+      "viewport": "390x844",
+      "locale": "en",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        51,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "1-6",
+      "viewport": "390x844",
+      "locale": "ja",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        51,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "1-6",
+      "viewport": "360x640",
+      "locale": "zh_TW",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        51,
+        0
+      ],
+      "exit_warning": true
+    },
+    {
+      "stage": "1-6",
+      "viewport": "360x640",
+      "locale": "en",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        51,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "1-6",
+      "viewport": "360x640",
+      "locale": "ja",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        51,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "2-6",
+      "viewport": "390x844",
+      "locale": "zh_TW",
+      "tactic": [
+        226,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1105,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "2-6",
+      "viewport": "390x844",
+      "locale": "en",
+      "tactic": [
+        226,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1089,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "2-6",
+      "viewport": "390x844",
+      "locale": "ja",
+      "tactic": [
+        226,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1089,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "2-6",
+      "viewport": "360x640",
+      "locale": "zh_TW",
+      "tactic": [
+        226,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1089,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "2-6",
+      "viewport": "360x640",
+      "locale": "en",
+      "tactic": [
+        226,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1089,
+        0
+      ],
+      "exit_warning": true
+    },
+    {
+      "stage": "2-6",
+      "viewport": "360x640",
+      "locale": "ja",
+      "tactic": [
+        226,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1030,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "3-6",
+      "viewport": "390x844",
+      "locale": "zh_TW",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        327,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "3-6",
+      "viewport": "390x844",
+      "locale": "en",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        327,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "3-6",
+      "viewport": "390x844",
+      "locale": "ja",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        327,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "3-6",
+      "viewport": "360x640",
+      "locale": "zh_TW",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        327,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "3-6",
+      "viewport": "360x640",
+      "locale": "en",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        327,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "3-6",
+      "viewport": "360x640",
+      "locale": "ja",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        327,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "4-6",
+      "viewport": "390x844",
+      "locale": "zh_TW",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        132,
+        0
+      ],
+      "exit_warning": true
+    },
+    {
+      "stage": "4-6",
+      "viewport": "390x844",
+      "locale": "en",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        132,
+        0
+      ],
+      "exit_warning": true
+    },
+    {
+      "stage": "4-6",
+      "viewport": "390x844",
+      "locale": "ja",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        132,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "4-6",
+      "viewport": "360x640",
+      "locale": "zh_TW",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        132,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "4-6",
+      "viewport": "360x640",
+      "locale": "en",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        132,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "4-6",
+      "viewport": "360x640",
+      "locale": "ja",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        132,
+        0
+      ],
+      "exit_warning": true
+    },
+    {
+      "stage": "5-6",
+      "viewport": "390x844",
+      "locale": "zh_TW",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        201,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "5-6",
+      "viewport": "390x844",
+      "locale": "en",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        201,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "5-6",
+      "viewport": "390x844",
+      "locale": "ja",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        201,
+        0
+      ],
+      "exit_warning": true
+    },
+    {
+      "stage": "5-6",
+      "viewport": "360x640",
+      "locale": "zh_TW",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        201,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "5-6",
+      "viewport": "360x640",
+      "locale": "en",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        201,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "5-6",
+      "viewport": "360x640",
+      "locale": "ja",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        201,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "6-6",
+      "viewport": "390x844",
+      "locale": "zh_TW",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        123,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "6-6",
+      "viewport": "390x844",
+      "locale": "en",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        123,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "6-6",
+      "viewport": "390x844",
+      "locale": "ja",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        123,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "6-6",
+      "viewport": "360x640",
+      "locale": "zh_TW",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        123,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "6-6",
+      "viewport": "360x640",
+      "locale": "en",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        123,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "6-6",
+      "viewport": "360x640",
+      "locale": "ja",
+      "tactic": [
+        0,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        330,
+        123,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "1-4",
+      "viewport": "390x844",
+      "locale": "zh_TW",
+      "tactic": [
+        899,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1555,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "1-4",
+      "viewport": "390x844",
+      "locale": "en",
+      "tactic": [
+        899,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1545,
+        0
+      ],
+      "exit_warning": true
+    },
+    {
+      "stage": "1-4",
+      "viewport": "390x844",
+      "locale": "ja",
+      "tactic": [
+        899,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1593,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "1-4",
+      "viewport": "360x640",
+      "locale": "zh_TW",
+      "tactic": [
+        899,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1580,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "1-4",
+      "viewport": "360x640",
+      "locale": "en",
+      "tactic": [
+        899,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1488,
+        0
+      ],
+      "exit_warning": true
+    },
+    {
+      "stage": "1-4",
+      "viewport": "360x640",
+      "locale": "ja",
+      "tactic": [
+        899,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1570,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "1-4",
+      "viewport": "390x844",
+      "locale": "zh_TW",
+      "tactic": [
+        899,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1567,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "1-4",
+      "viewport": "390x844",
+      "locale": "en",
+      "tactic": [
+        899,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1545,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "1-4",
+      "viewport": "390x844",
+      "locale": "ja",
+      "tactic": [
+        899,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1592,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "1-4",
+      "viewport": "360x640",
+      "locale": "zh_TW",
+      "tactic": [
+        899,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1522,
+        0
+      ],
+      "exit_warning": true
+    },
+    {
+      "stage": "1-4",
+      "viewport": "360x640",
+      "locale": "en",
+      "tactic": [
+        899,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1483,
+        0
+      ],
+      "exit_warning": false
+    },
+    {
+      "stage": "1-4",
+      "viewport": "360x640",
+      "locale": "ja",
+      "tactic": [
+        899,
+        0,
+        0
+      ],
+      "entrance_overlap": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clipping": 0,
+      "projection": [
+        1200,
+        1519,
+        0
+      ],
+      "exit_warning": true
+    }
+  ],
+  "rendered_pixels": null,
+  "hardware": null,
+  "packs": {
+    "Android": {
+      "bytes": 80188580,
+      "sha256": "ac90554666b2ff2caa26dff5928a2b28fb493e51f1ca45ba7a5e33f1676dd5bf",
+      "checks": [
+        "PACK_OK: 6 chapters, 36 levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, 29 illustrated textures, production UI, 24 music layers match the source audio packets; tests excluded",
+        "ART04_PCK_OK",
+        "PET true satisfaction=30",
+        "RECRUIT lancelot_shiba true",
+        "RECRUIT tristan_corgi true",
+        "OFFLINE_REWARDS_PCK_OK"
+      ],
+      "verify_packed_game_exit_warning": false,
+      "verify_flagship_pack_exit_warning": false
+    },
+    "iOS": {
+      "bytes": 80188628,
+      "sha256": "7a9b8981e45e6b852640de647d7f476eede869710b8e86a338d4ed5e20f97f2c",
+      "checks": [
+        "PACK_OK: 6 chapters, 36 levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, 29 illustrated textures, production UI, 24 music layers match the source audio packets; tests excluded",
+        "ART04_PCK_OK",
+        "PET true satisfaction=30",
+        "RECRUIT lancelot_shiba true",
+        "RECRUIT tristan_corgi true",
+        "OFFLINE_REWARDS_PCK_OK"
+      ],
+      "verify_packed_game_exit_warning": false,
+      "verify_flagship_pack_exit_warning": false
+    }
+  },
+  "probe_revision": "50b3aba13c29b0a91c9e8d1354eacad24ae9eec5",
+  "note": "Geometry probes and repeat archers were measured before a texture lifetime change. Chapter matrix, full regression and packs were rerun after it. No pixel or hardware verification.",
+  "trace_p99_us": {
+    "rc18_vs_unoptimized_concurrent": {
+      "old": [
+        12363,
+        4962,
+        4965,
+        7487,
+        4583
+      ],
+      "new": [
+        16781,
+        14534,
+        16162,
+        13046,
+        13814
+      ],
+      "median_ratio": 2.927291037260826
+    },
+    "rc18_vs_unoptimized_repeat": {
+      "old": [
+        5172,
+        4553,
+        7073,
+        5001,
+        4967
+      ],
+      "new": [
+        13085,
+        13763,
+        13608,
+        14448,
+        13641
+      ],
+      "median_ratio": 2.7276544691061786
+    },
+    "v110_vs_final": {
+      "old": [
+        13457,
+        14686,
+        13946,
+        13102,
+        17345
+      ],
+      "new": [
+        5653,
+        7737,
+        8429,
+        5192,
+        5642
+      ],
+      "median_ratio": 0.4053492040728524
+    },
+    "rc18_vs_final": {
+      "old": [
+        5869,
+        5381,
+        5504,
+        9864,
+        10638
+      ],
+      "new": [
+        7232,
+        5424,
+        6167,
+        4705,
+        10716
+      ],
+      "median_ratio": 1.0507752598398363
+    }
+  },
+  "concurrent_tests": {
+    "passed": 1354,
+    "failed": 1,
+    "file": "tests/line_c/test_screens_polish.gd",
+    "test": "test_buttons_squash_when_pressed",
+    "observed_scale_y": 1.0,
+    "sample_seconds": 0.08,
+    "expected_scale_y": "[0.975,0.995)"
+  },
+  "tests": {
+    "godot_pass": 1355,
+    "web_pass": 32,
+    "preflight_pass": 7,
+    "regression_exit_warning": false,
+    "red_before_reward_fixes": 8,
+    "focused_pass": 14
+  }
+}
