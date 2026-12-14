@@ -207,6 +207,12 @@ static func _crop_tex(path: String, region: Rect2) -> Texture2D:
 	return atlas
 
 
+static func _codex_key(character: String) -> StringName:
+	# The original three paintings are indexed by class. Later heroes have their own art.
+	var legacy: Variant = Characters.LEGACY.find_key(character)
+	return StringName(character if legacy == null else str(legacy))
+
+
 func _product_icon(entry: Dictionary) -> Texture2D:
 	var id := str(entry.get("id", ""))
 	if GEMS_SHEET_SLOTS.has(id):
@@ -226,7 +232,7 @@ func _product_icon(entry: Dictionary) -> Texture2D:
 		if growth_tex != null:
 			return growth_tex
 	if entry.get("kind") == "hero":
-		var ch := StringName(entry.character)
+		var ch := _codex_key(entry.character)
 		var banner := HeroClassSelect._codex_banner(ch)
 		if banner != null:
 			var crop := AtlasTexture.new()
@@ -405,12 +411,12 @@ func _available(entry: Dictionary) -> bool:
 
 
 func render() -> void:
+	for index in _tabs.size():
+		_tabs[index].set_pressed_no_signal(["featured", "heroes", "growth", "currency"][index] == group)
 	# Keep the wallet and Back visible. A product sheet uses the space otherwise
 	# occupied by the category strip and the merchant illustration.
 	_tabs[0].get_parent().visible = selected_id.is_empty() and not _monthly_review
 	_layout()
-	for index in _tabs.size():
-		_tabs[index].set_pressed_no_signal(["featured", "heroes", "growth", "currency"][index] == group)
 	for child in _body.get_children():
 		_body.remove_child(child)
 		child.queue_free()
@@ -755,9 +761,10 @@ func _details(entry: Dictionary) -> void:
 		art.custom_minimum_size = Vector2(0, 56)
 		_body.add_child(art)
 	elif entry.kind == "hero":
-		var ch := StringName(entry.character)
+		var ch := _codex_key(entry.character)
 		var banner := HeroClassSelect._codex_banner(ch)
 		var portrait := UiKit.texture_rect(banner if banner != null else StoryArt.texture("characters/%s_portrait" % entry.character))
+		portrait.name = "ShopHeroPortrait"
 		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
@@ -806,6 +813,7 @@ func _details(entry: Dictionary) -> void:
 	else:
 		var buy := _button(_body, tr("UI_SHOP_BUY_MOCK") % _price(entry.id) if service.is_mock() else tr("UI_SHOP_UNAVAILABLE"), _request_confirmation)
 		buy.name = "ReviewPurchase"
+		buy.add_theme_color_override("font_disabled_color", Color("f8f0dc"))
 		buy.disabled = not _available(entry)
 	if entry.kind == "fund" and not confirming:
 		_milestones()

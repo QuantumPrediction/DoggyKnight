@@ -86,6 +86,21 @@ func test_owned_fund_and_earned_heroes_remove_overpriced_option_even_after_revie
 	assert_eq(shop.service.backend.pending_receipts().size(), 0)
 
 func test_free_progress_reports_either_currency_and_disappears_after_unlock() -> void:
+	_shop()
+	for entry in CommerceCatalog.RULES.products:
+		if entry.kind != "hero":
+			continue
+		shop.show_product(entry.id)
+		var portrait := shop.find_child("ShopHeroPortrait", true, false) as TextureRect
+		assert_not_null(portrait, entry.id)
+		if portrait != null:
+			var icon := shop._product_icon(entry) as AtlasTexture
+			assert_not_null(icon, entry.id)
+			var expected := HeroClassSelect._codex_banner(StringName(Characters.equipment_key(entry.character)))
+			assert_not_null(expected, entry.id)
+			assert_eq(portrait.texture, expected)
+			if icon != null:
+				assert_eq(icon.atlas, expected)
 	var profile := GameState.profile
 	var wallet := GameState.equipment
 	assert_eq(OfferValue.free_gap(profile, wallet, &"moon_sage"), {"coins": 50, "shards": 30})
