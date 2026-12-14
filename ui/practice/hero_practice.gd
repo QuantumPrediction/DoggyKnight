@@ -128,6 +128,7 @@ func _card(id: StringName, action: Callable, title := "") -> void:
 
 func intro() -> void:
 	candidate = &""
+	field.drill = null
 	results.clear()
 	order.clear()
 	replay_choice = &""
@@ -206,8 +207,10 @@ func _pick_replay(id: StringName) -> void:
 
 func _review() -> void:
 	_start_page(Page.REVIEW, tr("UI_DRILL_REVIEW"))
-	for r in results:
-		_note(Characters.display_name(r.id), 10, GOLD)
+	for i in results.size():
+		var r := results[i]
+		var hero := Characters.display_name(r.id)
+		_note(tr("UI_DRILL_REPLAYED") % hero if i == 2 else hero, 10, GOLD)
 		match r.id:
 			&"shield_warden": _note(tr("UI_DRILL_WARDEN_STATS") % [r.blocks, r.counters])
 			&"storm_weaver": _note(tr("UI_DRILL_STORM_STATS") % [r.charges, r.turns, r.multi, r.jumps], 8)

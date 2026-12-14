@@ -166,10 +166,10 @@ func meter() -> float:
 func cue() -> String:
 	if warning() and in_lane():
 		return "UI_DRILL_LANE"
+	if ticks - last_hit < 36 and last_hit >= last_defence and damage > base.stats.attack_damage:
+		return "UI_DRILL_COUNTER"
 	if ticks - last_defence < 42 and defended:
 		return "UI_DRILL_BLOCK"
-	if ticks - last_hit < 25 and damage > base.stats.attack_damage:
-		return "UI_DRILL_COUNTER"
 	if id == &"moon_sage":
 		return "UI_DRILL_RUNE"
 	if id == &"golden_knight":

@@ -135,9 +135,10 @@ func refresh() -> void:
 
 func _image(tex: Texture2D, at: Vector2, extent: float, mirror := false, alpha := 1.0) -> void:
 	var dim := tex.get_size() * extent / maxf(tex.get_width(), tex.get_height())
+	# Godot flips a negative width in place. Keep the centre on the collision point.
 	if mirror:
 		dim.x *= -1.0
-	draw_texture_rect(tex, Rect2(at - dim * 0.5, dim), false, Color(1, 1, 1, alpha))
+	draw_texture_rect(tex, Rect2(at - dim.abs() * 0.5, dim), false, Color(1, 1, 1, alpha))
 
 func _float_text(at: Vector2, copy: String, ink: Color) -> void:
 	var font := _cue.get_theme_font("font")

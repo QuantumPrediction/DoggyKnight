@@ -172,8 +172,9 @@ func _ready() -> void:
 		confirm_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		confirm_button.add_theme_font_size_override(&"font_size", 9)
 		departures.add_child(confirm_button)
-		reinforced_button = UiKit.button(tr("UI_REINFORCED_DEPART"), &"ButtonAlt", Vector2(0, 26))
+		reinforced_button = UiKit.button(tr("UI_REINFORCED_SHORT"), &"ButtonAlt", Vector2(0, 26))
 		reinforced_button.name = "ReinforcedButton"
+		reinforced_button.accessibility_name = tr("UI_REINFORCED_DEPART")
 		reinforced_button.tooltip_text = hint.text
 		reinforced_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		reinforced_button.add_theme_font_size_override(&"font_size", 9)

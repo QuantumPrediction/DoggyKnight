@@ -533,7 +533,7 @@ UI_TACTIC_ROLL_BUSY,動作完成後可翻滾,Roll after action,動作後に回�
 UI_TACTIC_WARNING_TRACKING,瞄準追蹤中,Enemy tracking,狙われている
 UI_TACTIC_WARNING_LOCKED,預警內，先移開,In warning—move!,危険！すぐ離れて
 UI_TACTIC_WARNING_OVERLAP,預警重疊，移開,Overlapping danger!,重複予兆！回避
-UI_REINFORCED_DEPART,挑戰更多敵人,Extra Foes,敵を増やす
+UI_REINFORCED_DEPART,挑戰更多敵人,Extra Foes Challenge,強敵増援チャレンジ
 UI_REINFORCED_HINT,挑戰時，首兩關各多 4 隻敵方稻草人。,Adds 4 extra scarecrows to stages 1-1 & 1-2.,序盤2ステージにかかし兵が4体ずつ増えます。
 COMPANION_SHIELD_ECHO,石中劍的盾影,Shield Echo of Excalibur,岩の剣の盾影
 UI_SHIELD_ECHO_OFF,"借盾試箭（可選）
@@ -1386,7 +1386,7 @@ UI_DRILL_TITLE,圓桌練習場,Practice yard,円卓の練習場
 UI_DRILL_EXPLAIN,選兩位騎士輪流上場。每位 45 秒。,Try a pair of heroes for 45 seconds each.,2人の英雄で各45秒ずつ練習しよう。
 UI_DRILL_SHIELD,金毛騎士與聖盾守衛,Knight & Warden,騎士と守護者
 UI_DRILL_STORM,月光賢者與風暴術士,Sage & Weaver,賢者と術師
-UI_DRILL_LOCAL,免費離線練習。不消耗每日試玩次數，也不改變冒險進度。,Free offline practice. No daily uses or story progress spent.,無料のオフライン練習。お試し回数と冒険の進行に影響しません。
+UI_DRILL_LOCAL,免費離線練習。不消耗每日試玩次數，也不改變冒險進度。,Free offline practice. Your daily trial and story progress stay intact.,無料のオフライン練習。お試し回数と冒険の進行に影響しません。
 UI_DRILL_FIRST,誰先上場？,Who goes first?,どちらから？
 UI_DRILL_RULE,同一組稻草人，兩場都不帶裝備。稻草人會一直留在場上。,Same training dummies. No gear. Targets stay up for both rounds.,同じかかしで装備なし。かかしは何度でも攻撃できます。
 UI_DRILL_PAUSE,暫停,Pause,停止
@@ -1403,14 +1403,14 @@ UI_DRILL_REPLAY,想再玩誰？,Play again?,もう一度遊ぶ？
 UI_DRILL_THINK,剛才哪個動作改變了結果？也可以到此為止。,Which move made a difference? You can also stop here.,どの動きで結果が変わった？ここで終えても大丈夫。
 UI_DRILL_STOP,不再重玩,No replay,ここで終了
 UI_DRILL_REVIEW,練習紀錄,Round results,練習記録
-UI_DRILL_WARDEN_STATS,格擋 %d 次 · 反擊 %d 次,%d blocks · %d counters,ガード %d回・反撃 %d回
-UI_DRILL_STORM_STATS,蓄滿 %d 次 · 轉向 %d 次 · 多目標 %d 次 · 跳雷 %d 次,%d charges · %d turns · %d multi-hits · %d jumps,充電 %d回・転向 %d回・複数命中 %d回・連鎖 %d回
-UI_DRILL_ARC_STATS,命中 %d 次 · 跳雷 %d 次,%d hits · %d jumps,命中 %d回・連鎖 %d回
-UI_DRILL_BASE_STATS,命中 %d 次 · 避開 %d 次,%d hits · %d dodges,命中 %d回・回避 %d回
+UI_DRILL_WARDEN_STATS,格擋 %d 次 · 反擊 %d 次,Blocks %d · Counters %d,ガード %d回・反撃 %d回
+UI_DRILL_STORM_STATS,蓄滿 %d 次 · 轉向 %d 次 · 多目標 %d 次 · 跳雷 %d 次,Charges %d · Turns %d · Multi-hits %d · Jumps %d,充電 %d回・転向 %d回・複数命中 %d回・連鎖 %d回
+UI_DRILL_ARC_STATS,命中 %d 次 · 跳雷 %d 次,Hits %d · Jumps %d,命中 %d回・連鎖 %d回
+UI_DRILL_BASE_STATS,命中 %d 次 · 避開 %d 次,Hits %d · Dodges %d,命中 %d回・回避 %d回
 UI_DRILL_VIEW,查看參考價格,View sample prices,参考価格を見る
 UI_DRILL_AGAIN,重新選組,New pairing,組み直す
 UI_DRILL_STUDY,價格意向調查,Price survey,価格アンケート
-UI_DRILL_NO_CHARGE,只作研究。選擇不會扣款、發貨或上傳。,Research only. No charge or unlock. Nothing is sent.,調査用です。課金・付与・送信はありません。
+UI_DRILL_NO_CHARGE,只作意向測試。不扣款、不發貨、不上傳。,Research only. No charge or unlock. Nothing is sent.,アンケートです。課金・付与・送信はありません。
 UI_DRILL_OWNED,已擁有,Owned,取得済み
 UI_DRILL_PACK,%d 金幣、%d 寶石、%s Lv.1。沒有英雄。,%d coins + %d gems + %s Lv.1. No hero.,%dコイン・%d宝石・%s Lv.1。英雄なし。
 UI_DRILL_FULL,永久解鎖這位英雄,Permanent hero unlock,この英雄を永久解放
@@ -1419,4 +1419,5 @@ UI_DRILL_PICK_PACK,我會選禮包,Prefer the pack,パックを選ぶ
 UI_DRILL_FREE,繼續免費玩,Stay free,無料で続ける
 UI_DRILL_DONE,本次選擇,Your choices,今回の選択
 UI_DRILL_REPLAYED,重玩 · %s,Replay · %s,再挑戦・%s
-UI_DRILL_PREFERENCE,意向 · %s,Preference · %s,希望・%s
+UI_DRILL_PREFERENCE,意向 · %s,Preference · %s,選択・%s
+UI_REINFORCED_SHORT,挑戰更多敵人,Extra Foes,敵を増やす

@@ -92,6 +92,7 @@ func _run() -> void:
 	await _snap("block")
 	_play(0.35, Vector2.ZERO)
 	await _snap("counter")
+	_check(yard.field._cue.text == tr("UI_DRILL_COUNTER"), "counter cue obscured")
 	_check(yard.field.drill.record.counters == 1, "missing counter")
 	_finish()
 	await _snap("half")
