@@ -1,8 +1,7 @@
 class_name MonthlyBlessing
 extends RefCounted
-## 30-Day Royal Monthly Blessing (high-value LTV pass):
-## Costs 300 Gems to activate for 30 days (pairs cleanly with $4.99 gems_360 pack without mutating v13 save schema).
-## Grants +50 Gems & +120 Coins once per UTC day (1,500 Gems + 3,600 Coins total = 5x return) plus +10% Offline Patrol Coins.
+## Legacy "days_left" stores claims, not elapsed days. Only a successful claim
+## spends one. ISO UTC day keys must advance even across a renewal.
 
 const STATE_PATH := "user://monthly_blessing.cfg"
 const SECTION := "blessing"
@@ -29,7 +28,7 @@ static func status(path: String = STATE_PATH, day_override: String = "") -> Dict
 	var days_left := clampi(int(cfg.get_value(SECTION, "days_left", 0)), 0, DURATION_DAYS * 3)
 	var last_claim := str(cfg.get_value(SECTION, "last_claim_day", ""))
 	var active := days_left > 0
-	var claimable := active and last_claim != today
+	var claimable := active and (last_claim.is_empty() or today > last_claim)
 	return {
 		"active": active,
 		"days_left": days_left,
@@ -68,10 +67,10 @@ static func prepare_activate(snapshot: Dictionary, path: String = STATE_PATH) ->
 	}
 
 
-static func commit_activate(res: Dictionary, path: String = STATE_PATH) -> void:
+static func commit_activate(res: Dictionary, path: String = STATE_PATH) -> bool:
 	var cfg := _load_cfg(path)
 	cfg.set_value(SECTION, "days_left", int(res.get("new_days_left", DURATION_DAYS)))
-	cfg.save(path)
+	return cfg.save(path) == OK
 
 
 static func activate(snapshot: Dictionary, path: String = STATE_PATH) -> Dictionary:
@@ -104,11 +103,11 @@ static func prepare_claim_daily(snapshot: Dictionary, path: String = STATE_PATH,
 	}
 
 
-static func commit_claim_daily(res: Dictionary, path: String = STATE_PATH) -> void:
+static func commit_claim_daily(res: Dictionary, path: String = STATE_PATH) -> bool:
 	var cfg := _load_cfg(path)
 	cfg.set_value(SECTION, "days_left", int(res.get("next_days_left", 0)))
 	cfg.set_value(SECTION, "last_claim_day", str(res.get("today", "")))
-	cfg.save(path)
+	return cfg.save(path) == OK
 
 
 static func claim_daily(snapshot: Dictionary, path: String = STATE_PATH, day_override: String = "") -> Dictionary:

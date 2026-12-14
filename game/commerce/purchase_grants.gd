@@ -42,7 +42,7 @@ static func apply(snapshot: Dictionary, receipt: Dictionary) -> Dictionary:
 	profile.commerce.last_receipt.merge({"transaction_id": id, "product_id": product_id})
 	return {"ok": true, "receipt": profile.commerce.last_receipt.duplicate(true), "fund_rewards": fund.rewards}
 
-static func add_reward(wallet: Dictionary, entry: Dictionary) -> Dictionary:
+static func preview_reward(wallet: Dictionary, entry: Dictionary) -> Dictionary:
 	var reward := {"coins": int(entry.get("coins", 0)), "gems": int(entry.get("gems", 0)), "shards": 0, "item": ""}
 	var item_id := str(entry.get("item", ""))
 	if not item_id.is_empty():
@@ -52,6 +52,12 @@ static func add_reward(wallet: Dictionary, entry: Dictionary) -> Dictionary:
 			reward.shards = CommerceCatalog.RULES.duplicate_gear_shards
 		else:
 			reward.item = item_id
+	return reward
+
+static func add_reward(wallet: Dictionary, entry: Dictionary) -> Dictionary:
+	var reward := preview_reward(wallet, entry)
+	if reward.has("reason"):
+		return reward
 	# Do not silently truncate a paid reward at the wallet cap.
 	for key in ["coins", "gems", "shards"]:
 		if int(wallet[key]) + int(reward[key]) > EquipmentInventory.LIMIT:

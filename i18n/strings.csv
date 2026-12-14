@@ -1159,8 +1159,8 @@ UI_QUEST_CLAIMED_MSG,任務完成！+%d 經驗 · %s,Quest complete! +%d XP · %
 UI_PASS_TITLE,圓桌騎士通行證 · 第 1 季,Knight's Pass · Season 1,円卓騎士パス・シーズン1
 UI_PASS_LEVEL,等級 %d/%d · 經驗 %d/%d,Tier %d/%d · XP %d/%d,ランク %d/%d・XP %d/%d
 UI_PASS_UNLOCK_GOLDEN,啟用黃金通行證（%d 寶石）,Unlock Golden Pass (%d Gems),ゴールドパス解放（%d ジェム）
-UI_PASS_GOLDEN_ACTIVE,黃金通行證已啟用 · 3 倍獎勵,Golden Pass Active · 3x Value,ゴールドパス有効・3倍報酬
-UI_PASS_GOLDEN_UNLOCKED_MSG,已啟用黃金通行證！可領取全部黃金階獎勵。,Golden Pass unlocked! Claim all Golden rewards.,ゴールドパス解放！全ゴールド報酬を受取可能。
+UI_PASS_GOLDEN_ACTIVE,黃金通行證已啟用,Golden Pass active,ゴールドパス有効
+UI_PASS_GOLDEN_UNLOCKED_MSG,已啟用黃金通行證，可逐階領取已達成的獎勵。,Golden Pass active. Claim rewards for tiers reached.,ゴールドパス有効。到達した階の特典を受け取れます。
 UI_PASS_TRACK_FREE,免費,Free,無料
 UI_PASS_TRACK_GOLDEN,黃金,Golden,金枠
 UI_PASS_TIER_LABEL,第 %d 階,Tier %d,第%d階
@@ -1216,6 +1216,42 @@ UI_PRIVACY_CLOUD_OFFLINE,本機離線存檔（雲端待機中）,Local Save (Clo
 UI_PRIVACY_CLOUD_LIVE,雲端存檔已連線,Cloud Save Active,クラウド保存有効
 UI_PRIVACY_CONSENT_SAVED_ON,已開啟匿名分析（離線模式僅記於本機）。,Analytics enabled (local buffer only while offline).,匿名分析をオンにしました（オフライン時は端末内のみ）。
 UI_PRIVACY_CONSENT_SAVED_OFF,已關閉匿名分析並清除本機紀錄。,Analytics disabled and local buffer cleared.,匿名分析をオフにし、端末内履歴を削除しました。
+UI_VALUE_BALANCE,花 %d 寶石 · 之後剩 %d,Spend %d Gems · %d left,%dジェム消費・残り%d
+UI_VALUE_SHORT,需要 %d 寶石 · 還差 %d,Cost %d Gems · Need %d more,%dジェム必要・あと%d
+UI_VALUE_READY,現在可以免費解鎖,Ready to unlock for free,今すぐ無料で解放可能
+UI_VALUE_EARN,還差 %d 金幣或 %d 角色碎片,%d more Coins or %d more Hero Shards,あと%dコインか騎士のかけら%d個
+UI_VALUE_LATER,可在選角頁用金幣或角色碎片解鎖。,Use Coins or Hero Shards in Hero Select.,騎士選択でコインやかけらを使えます。
+UI_VALUE_SINGLE,其餘角色分買 %s,Remaining heroes separately %s,残りの騎士を個別購入 %s
+UI_VALUE_FUND_ALT,其餘角色含成長基金 %s,Remaining heroes including Fund %s,残りの騎士と成長ファンド %s
+UI_VALUE_COMPARE,全角色組合 %s,All-Heroes Bundle %s,全騎士セット %s
+UI_VALUE_CHECK,按現有角色，分開取得更合適。,Separate offers cost no more for your roster.,個別購入でもセット以下の価格です。
+UI_VALUE_OWNED,角色已齊全,All heroes owned,全騎士を所持済み
+UI_VALUE_FUND_NEW,黎明騎士 · 啟用時解鎖,Dawn Knight · Unlocks on activation,ドーンナイト・購入時に解放
+UI_VALUE_FUND_HAVE,黎明騎士 · 已擁有,Dawn Knight · Already owned,ドーンナイト・所持済み
+UI_VALUE_FUND_READY,已達 %d 關 · 可補領 %d 寶石,%d cleared · %d Gems due,%dか所到達・%dジェム受取可能
+UI_VALUE_FUND_LATER,未達 %d 關 · 之後可得 %d 寶石,%d ahead · %d Gems later,未到達%dか所・今後%dジェム
+UI_VALUE_FUND_CLAIMED,已領 %d 關 · 共 %d 寶石,%d collected · %d Gems,%dか所受取済み・計%dジェム
+UI_VALUE_GEAR,裝備 %d 件 · 重複換 %d 星鐵,Gear %d · %d Iron for duplicates,装備%d点・重複分は星鉄%d個
+UI_VALUE_PACK,禮包內容 · 不包括角色,Pack contents · No heroes,パック内容・騎士なし
+UI_VALUE_PACK_OWNED,已擁有尋路葉盤，改領星鐵。,Owned Compass converts to Star-Iron.,所持済みの葉盤は星鉄に変換します。
+UI_VALUE_STORY,繼續冒險也可取得金幣、裝備和角色碎片。,Earn Coins and gear in battle. Recruit with Hero Shards.,冒険でコインや装備や騎士のかけらを入手できます。
+UI_VALUE_REPORT,查看初征禮包,View Starter Pack,初陣パックを見る
+UI_VALUE_MONTHLY,%d 次 · 每天領一次,Claim once a day · %d claims,1日1回・全%d回
+UI_VALUE_PER_CLAIM,每次 %d 寶石和 %d 金幣,%d Gems and %d Coins per claim,毎回%dジェムと%dコイン
+UI_VALUE_REMAIN,還可領 %d 次 · 共 %d 寶石,%d claims left · %d Gems in total,残り%d回・計%dジェム
+UI_VALUE_SKIP,當天沒領不扣次數。每天 UTC 0 時更新。,Missed days cost no claims. Resets at midnight UTC.,未受取日は回数を消費しません。毎日UTC 0時更新。
+UI_VALUE_MONTH_OK,啟用月卡,Activate,有効にする
+UI_VALUE_MONTH_CLAIM,今天可領 · 剩 %d 次,Claim today · %d left,本日受取可・残り%d回
+UI_VALUE_MONTH_DONE,下次再領 · 剩 %d 次,Next reset · %d left,次回更新後・残り%d回
+UI_VALUE_MONTH_NEW,還可領 %d 次。啟用時不會自動領取。,%d claims left. Claim manually after activation.,残り%d回。特典は手動で受け取れます。
+UI_VALUE_PATROL,生效時巡邏金幣增加 %d%%,Patrol Coins +%d%% while active,有効中は巡回コイン+%d%%
+UI_VALUE_GOLD,黃金軌 · 另行領取,Golden track · Claim separately,金枠・個別に受取
+UI_VALUE_GOLD_READY,啟用後可補領 %d 階 · %d 寶石,After unlock · %d tiers ready · %d Gems,解放後受取可能 %d階・%dジェム
+UI_VALUE_GOLD_ACTIVE,黃金軌可領 %d 階 · %d 寶石,Golden · %d tiers ready · %d Gems,金枠受取可能 %d階・%dジェム
+UI_VALUE_FREE,免費軌可領 %d 階 · %d 寶石,Free · %d tiers ready · %d Gems,無料枠受取可能 %d階・%dジェム
+UI_VALUE_GOLD_FUTURE,尚未達階 · 黃金軌另有 %d 寶石,Later golden tiers · %d Gems,未到達の金枠・%dジェム
+UI_VALUE_GOLD_OK,啟用黃金軌,Unlock,解放
+UI_VALUE_SAVE,未能保存。請檢查進度後再試。,Save failed. Check progress before retrying.,保存失敗。進行を確認してください。
 UI_MONTHLY_TITLE,王室月卡祝福,Royal Blessing,王室マンスリー
 UI_MONTHLY_DESC,日領 50 寶石＋120 金幣 · 巡邏+10%,50 Gems + 120 Coins/day · +10% Patrol,毎日50ジェム＋120コイン・巡回+10%
 UI_MONTHLY_TAG_5X,5 倍超值,5× Value,5倍お得
