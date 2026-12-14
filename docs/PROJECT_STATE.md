@@ -1,5 +1,13 @@
 # 《黃金騎士》目前進度
 
+## 2026-12-14 · v1.1.0 修復 · [草稿 PR #71](https://github.com/QuantumPrediction/DoggyKnight/pull/71) 待審
+
+`int/flagship-rewards-and-readability` 從 `5939f87` 分出，遊戲提交 `f0e69cc`。Antigravity 的 #70 是主線基準，本輪只公開修復分支與草稿。沒有合併、部署或改變付款設定。線上 rc21 無法代表本輪。下方 12 月 13 日的百分比和「0 筆」屬歷史紀錄。
+
+- 補齊九項本地成就，改由戰鬥端提交預警幾何，調整 1-4 第三波，解決揮劍特效圖反覆載入。同步三語文案與[盲測指引](validation/first-minute/PLAYTEST_KIT_ZH.md)。
+- 本機 Godot 並行首跑有一項按鈕動畫測試失敗，獨立重跑 1,355 項、Web 32 項和 7 項預檢通過。兩個 PCK 各約 76.47 MiB，已讀回。[遊戲修復提交的 Quality Gate](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/49198370216)通過。18 局首次通過第一章，前 54 筆無差異。請見[數據、限制與重現方法](validation/flagship-rewards/README.md)。
+- 暫緩合併。先執行 42 組實際畫面檢查及跨機重測，排查退出警告，再以核實過的候選包進行手機及真人驗收。正式服務仍關閉。
+
 ## 2026-12-13 · `1.1.0` · App Store 旗艦完整版合入主線（PR #70 合併至預設分支 `claude/sleepy-hawking-8cvkvl`，已關閉整併舊 PR #63–#69，0 筆未決堆疊 PR）
 
 依擁有人指令正式由雙 AI 分工轉為 **Antigravity 單一主權工作室全面接管**（統一掌管全端程式與 `assets/illustrated/**` 美術交付，詳見 [`docs/collab/DUAL_AI_PROTOCOL.md`](collab/DUAL_AI_PROTOCOL.md) 與 [`AGENTS.md`](../AGENTS.md)），完整保留既有 ChatGPT／Codex `ART_ORDER_01`–`03` 全部畫作，完成 `ART_ORDER_04` 全 4 張水粉繪本旗艦資產、三語營地排版修補與 iOS TestFlight CI 預檢修正，並依擁有人授權將 [PR #70](https://github.com/QuantumPrediction/DoggyKnight/pull/70) 合併至 `claude/sleepy-hawking-8cvkvl`、關閉已被整併之舊 PR `#63`–`#69`（**5 大 live SDK 旗標全數維持安全鎖閉 `false`**）：

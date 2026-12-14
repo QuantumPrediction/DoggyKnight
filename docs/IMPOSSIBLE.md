@@ -1,5 +1,15 @@
 # Frontier Boundary Ledger (`docs/IMPOSSIBLE.md`)
 
+## 2026-12-14 · v1.1.0 修復 · PR #71 尚未解除的限制
+
+較早的「100%」為當時的專案結論，無法證明本次變更已完成畫面與設備驗收。詳見[本輪證據](validation/flagship-rewards/README.md)。
+
+- X 伺服器無法建立監聽連線，Godot 的 headless 驅動只有 dummy。42 組版面與預警幾何可核對，按鈕上方的實際像素、手機觸控和簽署後表現尚未量度。不能借用 #70 截圖作本輪證據。
+- 並行測試有一次未見按鈕在 80 毫秒時縮放，需另查低幀率下的回饋。
+- 本機舊版弓手 11、42 各一次過關，無法重現外部 4/6。另需取得外部相同版本的逐幀紀錄，才可定位首個差異。54 次無畫面幾何量度中 10 次在退出時報資源未釋放，尚未根治。
+- 首輪相對 rc18 的 CPU p99 比值超過 1.10。已證實兩次揮劍之間會釋放特效貼圖，改由特效層持有。相對 rc18 的比值為 1.051，符合 1.10 倍門檻。
+- 試玩站 rc21 的原始建置與本輪基底分開。尚無本分支的公開試玩頁、iOS 簽署、實體裝置證據或真人回條。未改動商店、廣告、分析、雲端和 Game Center 的正式設定。
+
 > Honest separation of **what has been verified inside the Linux VM / Godot 4.7.2 repository** (**100% of repo-verifiable** engineering, hand-painted art `ART_ORDER_01`–`04`, live OpenGL rendering, trilingual UI layout, audio, accessibility, MFi controller, fresh `v1.1.0` 16 KB AAB/APK build, 7-gate CI & storefront trailer/cards, merged cleanly onto `claude/sleepy-hawking-8cvkvl` with 0 open stacked PRs) versus **external physical-hardware, Apple/Google account, and real-human-cohort gates** that CANNOT be faked or executed inside a cloud Linux sandbox.
 
 ---

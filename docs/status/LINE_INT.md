@@ -1,4 +1,11 @@
-# Integration checkpoint — Flagship App Store Release (`v1.1.0` MERGED on `claude/sleepy-hawking-8cvkvl`, PR #70, 0 open stacked PRs)
+# Integration checkpoint · v1.1.0 follow-up · draft PR #71
+
+## 2026-12-14 · v1.1.0 修復 · 整合交接
+
+- 已依擁有人批准將 `int/flagship-rewards-and-readability` 公開到 QuantumPrediction/DoggyKnight 並建立[草稿 PR #71](https://github.com/QuantumPrediction/DoggyKnight/pull/71)，基底為 `claude/sleepy-hawking-8cvkvl` 的 `5939f87`。遊戲提交 `f0e69cc` 的 Git tree 為 `323aeb23b3532399ecc0d6a45664a32f45e9a0ac`。後續驗收文件另提交。未合併、未部署，五個正式服務旗標仍關閉。
+- [工作單](../requests/20261214-INT-flagship-rewards.md)及[逐項驗證](../validation/flagship-rewards/README.md)。九個獎章均有實際觸發條件，新增 14 個測試。Godot 並行首跑 1,354/1,355（按鈕取樣失敗），獨立重跑 1,355/1,355，Web 32/32，預檢 7/7。Android 與 iOS PCK 均通過 36 關、四張旗艦圖和三項離線獎章驗證。[遊戲修復提交的 Quality Gate](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/49198370216)通過，獨立的營地渲染工作被跳過。
+- 18 局 1-4 各首次通過，前 3 關 54 筆不變。弓手峰值 77 → 53，傷害中位數 33 → 40.5。提示條三語兩尺寸各三次均為 899 幀。39,442 筆預警與舊投影一致。首關對原 v1.1.0 的 p99 中位數從 13.946 降至 5.653 ms。相對 rc18 的比值為 1.051，符合 1.10 倍門檻。
+- 下一步先用有圖形顯示的環境執行 `python3 tools/first_minute/flagship_checks.py --render /tmp/dk71-pixels`，再查另一部機器弓手 11、42 的首次分歧，追蹤退出資源。通過前保留草稿。現有試玩站不是此提交，勿發盲測邀請。
 
 ## 2026-12-13 · `1.1.0` · 單一主權工作室全面接管完成並合入主線（`claude/sleepy-hawking-8cvkvl`，統一 PR #63–#69 + Sprint 14–15 + `ART_ORDER_04` + 三語零重疊精修，[PR #70](https://github.com/QuantumPrediction/DoggyKnight/pull/70) 已依擁有人授權合併並關閉 `#63`–`#69`）
 
