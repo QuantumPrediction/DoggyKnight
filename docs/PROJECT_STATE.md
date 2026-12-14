@@ -1,5 +1,11 @@
 # 《黃金騎士》目前進度
 
+## 2026-12-14 · 戰鬥與付費驗證規劃完成，鍛造保底待修
+
+- 從預設分支 `claude/sleepy-hawking-8cvkvl` 的 `b328b67`（v1.1.1）開出 `int/commerce-and-combat-plan`。[六項工作單](requests/20261214-INT-commerce-and-combat-plan.md)及[玩家驗證表](validation/commerce-plan/PLAYTEST_ZH.md)見 `bbca2fcd`。僅新增規劃、離線診斷和交接紀錄，未變更遊戲、售價或發行版本。五項 live SDK 保持關閉。
+- [獨立鍛造測試](validation/commerce-plan/README.md)三次結果一致。63 條普通獎勵與單抽交錯的路徑均有倒數異常，其中 7 條十次單抽沒有史詩。現行回歸仍通過（Godot 1,356、Web 32、手機預檢 7），不能據此放行收費。
+- 下一步由 Antigravity 先分離鍛造與通關計數，驗證 v13 遷移及失敗重試，並行處理 1-4 危險時的矛盾提示。F1、F2、F4、F5 仍待實機、真人與平台證據。本輪未部署或啟動招募。
+
 ## 2026-12-14 · `1.1.1` · PR #71 實機 OpenGL 42 組驗收＋同源優化完成並合入主線（[PR #71](https://github.com/QuantumPrediction/DoggyKnight/pull/71) 合併至 `claude/sleepy-hawking-8cvkvl`，0 筆開放 PR）
 
 依擁有人授權完成對 ChatGPT Astra 6.3 草稿 PR #71（`int/flagship-rewards-and-readability`）的完整實機 OpenGL 42 組像素驗收與同源補強，並正式合併至預設分支 `claude/sleepy-hawking-8cvkvl`（**5 大 live SDK 旗標全數維持 `false`**）：

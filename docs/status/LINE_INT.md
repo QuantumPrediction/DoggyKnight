@@ -1,4 +1,10 @@
-# Integration checkpoint · `v1.1.1` MERGED on `claude/sleepy-hawking-8cvkvl` (PR #71, 0 open PRs)
+# Integration checkpoint · Golden Knight
+
+## 2026-12-14 · [INT] 戰鬥與首購規劃交接
+
+- 來源 `claude/sleepy-hawking-8cvkvl@b328b67` → `int/commerce-and-combat-plan`。交付提交 `bbca2fcd` 包括[實作次序及驗收](../requests/20261214-INT-commerce-and-combat-plan.md)、[離線證據](../validation/commerce-plan/baseline.json)和[盲測及付費指標](../validation/commerce-plan/PLAYTEST_ZH.md)。僅規劃及測試，遊戲維持 v1.1.1。
+- Godot 4.7.2 完整測試 1,356/1,356 通過，另重跑原有鍛造 3/3。Web 32/32、手機預檢 7/7 通過。種子 7 的首章六關重播與基準相同。合成交易僅作離線收支檢查，未開啟五項 live SDK 或執行發行。
+- [獨立測試](../validation/commerce-plan/README.md)三次均退出 1 且 `blocked=true`。對照 2/2 正常，第九抽後通關一次令倒數由 1 回到 10。交錯網格 63/63 倒數異常，7 條零史詩。先開 `int/forge-pity-isolation`，補上遷移與寫檔失敗回歸，要求 66 條路徑均通過。F1、F2、F4、F5 未執行。
 
 ## 2026-12-14 · `1.1.1` · PR #71 實機 OpenGL 42 組驗收＋`TechniqueBrush` 同源修復並合入主線
 
