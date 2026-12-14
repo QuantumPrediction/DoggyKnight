@@ -1,5 +1,14 @@
 # 《黃金騎士》目前進度
 
+## 2026-12-14 · `1.1.1` · PR #71 實機 OpenGL 42 組驗收＋同源優化完成並合入主線（[PR #71](https://github.com/QuantumPrediction/DoggyKnight/pull/71) 合併至 `claude/sleepy-hawking-8cvkvl`，0 筆開放 PR）
+
+依擁有人授權完成對 ChatGPT Astra 6.3 草稿 PR #71（`int/flagship-rewards-and-readability`）的完整實機 OpenGL 42 組像素驗收與同源補強，並正式合併至預設分支 `claude/sleepy-hawking-8cvkvl`（**5 大 live SDK 旗標全數維持 `false`**）：
+
+- **整合內容與同源補強**：完整吸收 PR #71 之 9 項離線成就觸發（全部 **30 / 30 成就＋2 榜單**皆具執行期實觸發）、`core/warning_frame.gd` HUD 解耦、1-4 稻草人隊長階段提示與第 3 波節奏調整、`SwingTrail` 場地特效層貼圖複用（CPU p99 降 59%）、三語商店文案對齊與新版盲測指引；並補齊同源短命節點 [`ui/hud/technique_brush.gd`](../ui/hud/technique_brush.gd) 改由場地 `fx_layer` 透過 `FlagshipArt.retain_for()` 持有 `COMBAT_VFX_PATH`（新增對應測試 `test_non_overlapping_technique_brushes_share_the_arena_sheet`）。
+- **42 組實機 OpenGL 像素驗收全過**：以 Xvfb `:99` + Mesa OpenGL 4.5 實跑 `flagship_checks.py --render` 全部 **42 / 42 組**（`zh_TW`/`en`/`ja` × `390×844`/`360×640` × 7 場頭目戰）：`tactic_clip = 0`、`tactic_overlap = 0`、`max_px_overlap = 0`、`clipped_frames = 0`、`warning.covered = 0`、`1-4` 三語雙尺寸皆穩定 `899` 幀，並存檔實圖 [`pr71_1_4_ja_tactic_390x844.png`](validation/flagship-rewards/pr71_1_4_ja_tactic_390x844.png) 與 [`pr71_1_4_en_warning_390x844.png`](validation/flagship-rewards/pr71_1_4_en_warning_390x844.png)。
+- **退出資源警告破案與全量驗證（`v1.1.1`）**：以 `--verbose` 實證 `8 ObjectDB / 4 resources` 偶發退出警告來自 `title.ogg`＋`camp.ogg` 於無頭 `AudioDriverDummy` 關機混音執行緒競態（非實機記憶體外洩）。最終實跑 **`tools/run_tests.sh`: `1,356 / 1,356 PASS`**（0 失敗、0 腳本錯誤）、**Web `32 / 32 PASS`**、雙平台實機 PCK **Android `76.47 MiB`（`80,188,148 B`）／iOS `76.47 MiB`（`80,188,196 B`）< `80 MiB`** 全通過 **`PACK_OK`＋`ART04_PCK_OK`＋`OFFLINE_REWARDS_PCK_OK`**、**`preflight_mobile.py` 7 / 7 PASS**（`1,730 / 1,730` 三語鍵、0 缺字）。
+- **誠實下階段**：倉儲與工程預檢已極完整，但距離「App Store 年度最佳遊戲」仍需外部實機 TestFlight QA（F1）、G1 6–8 人盲測（F2）、`v1.2` 構築深度與活繪本視聽躍遷（見深度評估報告）、以及軟發售留存與 5 大 SDK 通電（F4/F5）；現有線上試玩站仍為舊版 `rc21`。
+
 ## 2026-12-13 · `1.1.0` · App Store 旗艦完整版合入主線（PR #70 合併至預設分支 `claude/sleepy-hawking-8cvkvl`，已關閉整併舊 PR #63–#69，0 筆未決堆疊 PR）
 
 依擁有人指令正式由雙 AI 分工轉為 **Antigravity 單一主權工作室全面接管**（統一掌管全端程式與 `assets/illustrated/**` 美術交付，詳見 [`docs/collab/DUAL_AI_PROTOCOL.md`](collab/DUAL_AI_PROTOCOL.md) 與 [`AGENTS.md`](../AGENTS.md)），完整保留既有 ChatGPT／Codex `ART_ORDER_01`–`03` 全部畫作，完成 `ART_ORDER_04` 全 4 張水粉繪本旗艦資產、三語營地排版修補與 iOS TestFlight CI 預檢修正，並依擁有人授權將 [PR #70](https://github.com/QuantumPrediction/DoggyKnight/pull/70) 合併至 `claude/sleepy-hawking-8cvkvl`、關閉已被整併之舊 PR `#63`–`#69`（**5 大 live SDK 旗標全數維持安全鎖閉 `false`**）：

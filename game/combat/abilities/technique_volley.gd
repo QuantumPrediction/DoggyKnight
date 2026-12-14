@@ -101,6 +101,8 @@ func _hit(hero: GoldiePlayer, enemy: Node2D, multiplier: float) -> bool:
 
 func _confirm(hero: GoldiePlayer, pair: StringName) -> StringName:
 	var counts := hero.abilities.landed_pairs
+	if counts.is_empty():
+		GameCenterService.unlock("synergy_spark")
 	counts[pair] = counts.get(pair, 0) + 1
 	return pair
 

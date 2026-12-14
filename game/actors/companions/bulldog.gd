@@ -393,6 +393,7 @@ func _grant_rally_counter() -> void:
 	if rally_counter_given:
 		return
 	rally_counter_given = true
+	GameCenterService.unlock("shield_guard_hero")
 	EventBus.companion_counter_granted.emit(rally_rules.counter_bonus)
 	_say(tr("UI_GUARD_COUNTER"), 0.85)
 

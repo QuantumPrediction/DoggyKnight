@@ -154,6 +154,8 @@ func _ai(delta: float) -> void:
 func _publish_intent() -> void:
 	var intent: StringName = &""
 	match phase:
+		Phase.IDLE: intent = &"idle"
+		Phase.CHASE: intent = &"chase"
 		Phase.SWEEP_TELL: intent = &"sweep"
 		Phase.THROW_TELL: intent = &"throw"
 		Phase.THROW_WAIT: intent = &"returning"

@@ -78,8 +78,21 @@ func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	z_index = -1
 	add_to_group(&"combat_fx")
+	add_to_group(WarningFrame.GROUP)
 	if damage_warning:
 		add_to_group(&"attack_warnings")
+
+
+func contribute_warning(frame: WarningFrame) -> void:
+	if frame.count >= WarningFrame.LIMIT or not is_visible_in_tree() or get_viewport() != frame.viewport:
+		return
+	var view := frame.screen * get_global_transform_with_canvas()
+	var unit := view.x.length()
+	var axis := view.basis_xform(direction).normalized()
+	var line := shape == Shape.LINE
+	var angle := cos(half_angle) if shape == Shape.SECTOR else -1.0
+	frame.append(Vector4(view.origin.x, view.origin.y, axis.x, axis.y),
+			Vector4((length if line else radius) * unit, width * 0.5 * unit if line else 0.0, angle, 2.0 * unit))
 
 
 func _process(delta: float) -> void:

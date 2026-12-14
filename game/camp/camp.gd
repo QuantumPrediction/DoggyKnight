@@ -621,6 +621,8 @@ func pet_goldie() -> bool:
 		_flying_hearts.append({"from": _goldie.head_position() + Vector2(0, -10), "age": 0.0,
 				"gain": GameState.satisfaction - before})
 		_satisfaction_amount.text = "%d/%d" % [GameState.satisfaction, MinigameGrading.SATISFACTION_MAX]
+	if pet_count == 1:
+		GameCenterService.unlock("campfire_pats")
 	goldie_petted.emit(rewarded)
 	return rewarded
 

@@ -1,6 +1,13 @@
 # Frontier Boundary Ledger (`docs/IMPOSSIBLE.md`)
 
-> Honest separation of **what has been verified inside the Linux VM / Godot 4.7.2 repository** (**100% of repo-verifiable** engineering, hand-painted art `ART_ORDER_01`–`04`, live OpenGL rendering, trilingual UI layout, audio, accessibility, MFi controller, fresh `v1.1.0` 16 KB AAB/APK build, 7-gate CI & storefront trailer/cards, merged cleanly onto `claude/sleepy-hawking-8cvkvl` with 0 open stacked PRs) versus **external physical-hardware, Apple/Google account, and real-human-cohort gates** that CANNOT be faked or executed inside a cloud Linux sandbox.
+## 2026-12-14 · `v1.1.1`（PR #71 已合併）— 實機 OpenGL 42 組驗收與退出外洩定位後之誠實邊界
+
+- **已解除（`v1.1.1`）**：42 組實機 OpenGL 像素驗收（`flagship_checks.py --render` on Xvfb `:99` + Mesa OpenGL 4.5）全數通過（`tactic_clip=0`、`tactic_overlap=0`、`max_px=0`、`warning.covered=0`、`1-4` 三語雙尺寸皆 `899` 幀）；`TechniqueBrush` 同源場地特效層貼圖複用已補齊；`--verbose` 已定位偶發 `8 ObjectDB / 4 resources` 退出警告為 `title.ogg`＋`camp.ogg` 無頭 `AudioDriverDummy` 混音執行緒關機競態（非實機遊戲內記憶體外洩）；獨立重跑 `1,356 / 1,356` 無按鈕牆鐘競態失敗。
+- **尚未解除（外部硬體／試玩站／真人與 GOTY 深度邊界）**：
+  - 試玩站 `*.chatgpt.site` 仍為舊版 `rc21`，須部署對齊 `v1.1.1` 之測試包／TestFlight 後再執行 G1 真人盲測。
+  - 實體 iPhone 120Hz／CoreHaptics／MFi 手把／觸控手感、6–8 位真人盲測、5 大正式 SDK 沙盒、軟發售 D1/D7 留存與 App Store GOTY 所需之深度構築（`40+` 把戲／裝備套裝／狗狗語音／運鏡／iPad 全屏）仍待執行。
+
+> Honest separation of **what has been verified inside the Linux VM / Godot 4.7.2 repository** (`v1.1.1`: `1,356/1,356` Godot, `32/32` Web, `42/42` live OpenGL views, `7/7` preflight, `30/30` achievement triggers, `76.47 MiB` Android/iOS PCKs, `16 KB` Android AAB verified, merged cleanly onto `claude/sleepy-hawking-8cvkvl` with 0 open PRs) versus **external physical-hardware, Apple/Google account, real-human-cohort, and GOTY content-depth gates** that CANNOT be faked inside a cloud Linux sandbox.
 
 ---
 

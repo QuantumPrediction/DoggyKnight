@@ -383,15 +383,15 @@
       "localizations": {
         "zh-Hant": {
           "title": "並肩護陣",
-          "description": "呼叫同伴成功擋下致命攻擊"
+          "description": "用同伴護陣擋下攻擊或減輕傷害"
         },
         "en": {
           "title": "Shield Brothers",
-          "description": "Block an enemy strike with Companion Guard"
+          "description": "Block or reduce a hit with Companion Guard"
         },
         "ja": {
           "title": "円卓の盾護陣",
-          "description": "仲間の護陣で敵の攻撃を防ぎ切る"
+          "description": "仲間の護陣で攻撃を防ぐかダメージを減らす"
         }
       }
     },

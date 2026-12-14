@@ -686,7 +686,8 @@ func _swing() -> void:
 	var primary_id := primary.get_instance_id()
 	var bursts := 0
 	for enemy in hits:
-		_strike(enemy, damage, tuning.knockback_speed, style, bursts < feel.hit_bursts_per_swing)
+		_strike(enemy, damage, tuning.knockback_speed, style, bursts < feel.hit_bursts_per_swing,
+				Vector2.INF, true, circle_cut)
 		bursts += 1
 		if enemy.has_method(&"apply_hitstop"):
 			enemy.call(&"apply_hitstop", stop)
@@ -721,7 +722,7 @@ func _spawn_trail(attack_range: float, power: bool, circle_cut := false) -> void
 
 func _strike(enemy: Node2D, damage: int, knockback: float,
 		style: DamageNumber.Style = DamageNumber.Style.NORMAL, burst: bool = true, contact := Vector2.INF,
-		paint_impact := true) -> void:
+		paint_impact := true, riposte := false) -> void:
 	var spark_at := contact
 	if spark_at == Vector2.INF:
 		spark_at = enemy.global_position.move_toward(global_position, _radius_of(enemy) * 0.65)
@@ -731,6 +732,8 @@ func _strike(enemy: Node2D, damage: int, knockback: float,
 		enemy.call(&"hit", damage, global_position, knockback, style)
 	else:
 		enemy.call(&"take_damage", damage)
+	if riposte and is_instance_valid(body) and body.hp < before:
+		GameCenterService.unlock("perfect_dodge_counter")
 	if not paint_impact or (is_instance_valid(body) and body.hp >= before):
 		return
 	var spark := CombatFx.spawn(self, &"hit_spark", spark_at, randf() * TAU)

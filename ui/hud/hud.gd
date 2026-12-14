@@ -67,6 +67,7 @@ var character_label: Label
 var achievement_toast: AchievementToast
 
 var _warning_window := ShaderMaterial.new()
+var _warning_frame := WarningFrame.new()
 var _plate: NinePatchRect
 var _bar_icons: Array[TextureRect] = []
 var _banner_queue: Array[Dictionary] = []
@@ -196,29 +197,11 @@ void fragment() {
 
 
 func _show_warnings_through_controls() -> void:
-	var axes := PackedVector4Array()
-	var sizes := PackedVector4Array()
-	var screen := get_viewport().get_final_transform()
-	for mark in get_tree().get_nodes_in_group(&"combat_fx"):
-		if not (mark is AttackTelegraph and mark.is_visible_in_tree()):
-			continue
-		var view: Transform2D = screen * mark.get_global_transform_with_canvas()
-		var unit := view.x.length()
-		var axis := view.basis_xform(mark.direction).normalized()
-		var line: bool = mark.shape == AttackTelegraph.Shape.LINE
-		var angle := cos(mark.half_angle) if mark.shape == AttackTelegraph.Shape.SECTOR else -1.0
-		axes.append(Vector4(view.origin.x, view.origin.y, axis.x, axis.y))
-		sizes.append(Vector4(mark.length if line else mark.radius, mark.width * 0.5 if line else 0.0,
-				0.0, 2.0) * unit)
-		sizes[-1].z = angle
-		if sizes.size() == 16:
-			break
-	_warning_window.set_shader_parameter("count", sizes.size())
-	if not sizes.is_empty():
-		axes.resize(16)
-		sizes.resize(16)
-		_warning_window.set_shader_parameter("origin_axis", axes)
-		_warning_window.set_shader_parameter("extent", sizes)
+	_warning_frame.capture(get_viewport())
+	_warning_window.set_shader_parameter("count", _warning_frame.count)
+	if _warning_frame.count > 0:
+		_warning_window.set_shader_parameter("origin_axis", _warning_frame.axes)
+		_warning_window.set_shader_parameter("extent", _warning_frame.sizes)
 
 
 # --------------------------------------------------------------------------

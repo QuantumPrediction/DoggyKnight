@@ -527,7 +527,10 @@ func save_now() -> bool:
 		_capture_checkpoint()
 	elif not _has_unbanked_level() and not _checkpoint.is_empty():
 		_checkpoint["snacks"] = GameState.snacks
-	return save_store.write_data(_save_snapshot())
+	var saved := save_store.write_data(_save_snapshot())
+	if saved and _chapter_departure > 0:
+		_sync_owned_heroes()
+	return saved
 
 
 func _save_snapshot() -> Dictionary:
@@ -601,7 +604,14 @@ func _character_transaction(action: String, id: StringName, currency: String = "
 		GameState.profile = result.saved.profile
 		GameState.equipment = result.saved.equipment
 		result.erase("saved")
+		if action == "unlock":
+			_sync_owned_heroes()
 	return result
+
+
+func _sync_owned_heroes() -> void:
+	if save_store.get_script() != preload("res://game/flow/visit_save_store.gd"):
+		GameCenterService.sync_roster(GameState.chapters_cleared, GameState.profile)
 
 
 func _retention_transaction(action: String, state_path: String = RetentionRewards.STATE_PATH,
@@ -661,6 +671,12 @@ func _retention_transaction(action: String, state_path: String = RetentionReward
 		elif action.begins_with("rt_unlock:"):
 			var rt_path := state_path if state_path != RetentionRewards.STATE_PATH else RoundTableHeroes.STATE_PATH
 			RoundTableHeroes.commit_unlock(result, rt_path)
+			if not result.ok:
+				# The main save already paid for the unlock. Compensate if the side file failed.
+				GameState.equipment.gems += int(result.cost_gems)
+				if not save_store.write_data(_save_snapshot()):
+					result.reason = "refund_save_failed"
+				return result
 			if analytics != null:
 				analytics.log_event(&"rt_hero_unlock", {"hero_id": str(result.hero_id), "cost_gems": int(result.cost_gems)})
 	return result
@@ -727,6 +743,7 @@ func _load_save() -> void:
 	_run_character_id = Characters.valid_id(GameState.profile.story_run.get("character_id", String(_run_hero_class)))
 	GameState.select_character(_run_character_id)
 	GameState.chapters_cleared = data["chapters_cleared"]
+	_sync_owned_heroes()
 	_use_chapter(mini(int(data["chapter"]), max_selectable_chapter()))
 	_reached_level = clampi(data["level_index"], 0, maxi(0, chapter.level_count() - 1))
 	_camp_pending = data["camp_pending"] and _reached_level > 0 and chapter.has_camp_after(_reached_level - 1)
@@ -2266,6 +2283,8 @@ func _equipment_transaction(action: String, id: String, hero: String, slot: Stri
 	if result.ok and not save_now():
 		GameState.equipment = before
 		return {"ok": false, "message": tr("EQUIP_TX_SAVE_FAILED")}
+	if result.ok and action == "upgrade" and GameCenterService.forged_epic(id):
+		GameCenterService.unlock("epic_forge")
 	if result.ok and action in ["buy", "upgrade"]:
 		KnightPass.record_event(&"forge_action", 1)
 	return result
@@ -2306,15 +2325,17 @@ func _on_guard_lesson_dismissed() -> void:
 	GameState.guard_lesson_skipped = true
 
 # --- Phase 2: passive shop, isolated mock purchases and automatic fund rewards ---
-func _adopt_purchase_save(saved: Dictionary) -> void:
+func _adopt_purchase_save(saved: Dictionary, committed := true) -> void:
 	GameState.profile = saved.profile
 	GameState.equipment = saved.equipment
+	if committed:
+		_sync_owned_heroes()
 
 func _grant_growth_rewards() -> Array:
 	var candidate := {"profile": GameState.profile.duplicate(true), "equipment": GameState.equipment.duplicate(true)}
 	var result := PurchaseGrants.grant_growth(candidate)
 	if result.ok:
-		_adopt_purchase_save(candidate)
+		_adopt_purchase_save(candidate, false)
 		return result.rewards
 	return []
 

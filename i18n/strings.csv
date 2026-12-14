@@ -438,6 +438,8 @@ UI_GUARD_CALLED,我來守護！,I've got you!,僕が守る！
 UI_GUARD_COUNTER,換你反擊！,Counter now!,今だ反撃！
 UI_GUARD_HELP,呼喚貝德維爾。圈內減傷 35%；首次擋擊後 3 秒內下一擊 +25%。冷卻 10 秒。,Summon Bedivere: −35% damage inside ring; blocking boosts next hit +25% for 3s (10s CD).,ベディヴィア召喚：円内ダメージ−35%、初回ガード後3秒間、次撃+25%（待機10秒）。
 UI_GUARD_PAUSE_HELP,護陣：Q／盾牌 · 留在圈內,Guard: Q / Shield · Stay in ring,護衛：Q／盾ボタン · 円内にとどまる
+UI_CAPTAIN_IDLE,留意隊長的下一招,Watch the captain,次の技を見よう
+UI_CAPTAIN_CHASE,隊長追來 · 向側面閃,Chase · Sidestep,追跡中 · 横へ避けよう
 UI_CAPTAIN_SWEEP,橫掃將至 · 離開扇形,Sweep incoming · Leave arc,なぎ払い接近 · 扇形から離れて
 UI_CAPTAIN_THROW,乾草叉 · 向側面閃,Pitchfork · Sidestep,熊手投げ · 横へ避けよう
 UI_CAPTAIN_RETURNING,乾草叉會飛回 · 避開路線,Fork returning · Clear path,熊手が戻る · 軌道を外そう
@@ -1352,7 +1354,7 @@ UI_ACH_COMBO50_DESC,在單場戰鬥達成 50 連擊,Reach a 50-hit combo in batt
 UI_ACH_DODGE_TITLE,見切反擊,Razor Reflex,極限回避カウンター
 UI_ACH_DODGE_DESC,成功施展一次極限閃避反擊,Land a perfect-dodge counter strike,極限回避からの反撃を成功させる
 UI_ACH_GUARD_TITLE,並肩護陣,Shield Brothers,円卓の盾護陣
-UI_ACH_GUARD_DESC,呼叫同伴成功擋下致命攻擊,Block an enemy strike with Companion Guard,仲間の護陣で敵の攻撃を防ぎ切る
+UI_ACH_GUARD_DESC,用同伴護陣擋下攻擊或減輕傷害,Block or reduce a hit with Companion Guard,仲間の護陣で攻撃を防ぐかダメージを減らす
 UI_ACH_SYNERGY_TITLE,流派共鳴師,Arcane Tactician,流派シナジーの達人
 UI_ACH_SYNERGY_DESC,在實戰中觸發雙招式組合共鳴,Trigger a dual-technique combat synergy,実戦で二大技の連携共鳴を発動する
 UI_ACH_EVOLVE_TITLE,絕招覺醒,Master Evolution,奥義覚醒

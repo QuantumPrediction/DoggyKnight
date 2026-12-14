@@ -154,7 +154,7 @@ static func unlock(achievement_id: String, path: String = STATE_PATH, now_unix: 
 				_listeners.remove_at(i)
 				continue
 			cb.call(spec)
-	return {"ok": saved, "newly_unlocked": true, "spec": spec}
+	return {"ok": saved, "newly_unlocked": saved, "spec": spec}
 
 
 static func report_progress(achievement_id: String, percent: float, path: String = STATE_PATH) -> Dictionary:
@@ -224,9 +224,32 @@ static func summary(path: String = STATE_PATH) -> Dictionary:
 	}
 
 
+## Permanent roster access only. A daily trial never counts as ownership.
+static func sync_roster(chapters: int, profile: Dictionary, path: String = STATE_PATH,
+		rt_path: String = RoundTableHeroes.STATE_PATH) -> int:
+	var newly := 0
+	var all_round_table := true
+	for id: StringName in RoundTableHeroes.HERO_IDS:
+		if not RoundTableHeroes.is_unlocked(id, chapters, rt_path):
+			all_round_table = false
+			continue
+		var achievement: String = RoundTableHeroes.spec(id).achievement
+		if unlock(achievement, path).get("newly_unlocked", false):
+			newly += 1
+	if all_round_table and EntitlementResolver.resolve(profile).unlocked_characters.size() == Characters.IDS.size():
+		if unlock("full_roster", path).get("newly_unlocked", false):
+			newly += 1
+	return newly
+
+
+static func forged_epic(id: String) -> bool:
+	var item := EquipmentInventory.item(id)
+	return item.get("quality") == "epic" and item.get("slot") in ["weapon", "armor"]
+
+
 ## Deterministic profile backfill so returning players see earned trophies immediately.
 static func sync_from_state(chapters_cleared: int, endless_best: int, path: String = STATE_PATH) -> int:
-	var newly := 0
+	var newly := sync_roster(chapters_cleared, GameState.profile, path)
 	var chapter_ids := ["ch1_clear", "ch2_clear", "ch3_clear", "ch4_clear", "ch5_clear", "ch6_clear"]
 	var boss_ids := ["boss_black_knight", "boss_green_knight", "boss_morgana", "boss_kraken", "boss_twin_dragons"]
 	for i in mini(chapters_cleared, chapter_ids.size()):

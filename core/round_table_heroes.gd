@@ -14,6 +14,7 @@ const DEFAULT_PORTRAIT_RECT := Rect2(110, 6, 230, 126)
 const SPECS: Dictionary = {
 	&"lancelot_shiba": {
 		"id": &"lancelot_shiba",
+		"achievement": "recruit_lancelot",
 		"actor_code": "lancelot",
 		"companion_id": &"lancelot",
 		"archetype": &"knight",
@@ -33,6 +34,7 @@ const SPECS: Dictionary = {
 	},
 	&"tristan_corgi": {
 		"id": &"tristan_corgi",
+		"achievement": "recruit_tristan",
 		"actor_code": "tristan",
 		"companion_id": &"tristan",
 		"archetype": &"mage",
@@ -121,18 +123,20 @@ static func _read_state(state_path: String = STATE_PATH) -> Dictionary:
 	return {"active": raw_active if SPECS.has(raw_active) else &"", "unlocked": unlocked}
 
 
-static func _write_state(active: StringName, unlocked: Dictionary, state_path: String = STATE_PATH) -> void:
+static func _write_state(active: StringName, unlocked: Dictionary, state_path: String = STATE_PATH) -> bool:
 	var cfg := ConfigFile.new()
 	cfg.set_value("vanguard", "active_hero", String(active) if SPECS.has(active) else "")
 	for id in HERO_IDS:
 		cfg.set_value("unlocked", String(id), bool(unlocked.get(id, false)))
 	var abs_path := ProjectSettings.globalize_path(state_path)
 	DirAccess.make_dir_recursive_absolute(abs_path.get_base_dir())
-	cfg.save(state_path)
+	if cfg.save(state_path) != OK:
+		return false
 	if state_path == STATE_PATH:
 		_active_id = active if SPECS.has(active) else &""
 		_early_unlocked = unlocked.duplicate()
 		_state_loaded = true
+	return true
 
 
 static func spec(hero_id: StringName) -> Dictionary:
@@ -200,7 +204,10 @@ static func set_active_hero(hero_id: StringName, chapters_cleared: int = -1, sta
 	if not is_unlocked(hero_id, chapters_cleared, state_path):
 		return {"ok": false, "reason": "locked"}
 	var st := _read_state(state_path)
-	_write_state(hero_id, st.unlocked, state_path)
+	if not _write_state(hero_id, st.unlocked, state_path):
+		return {"ok": false, "reason": "save_failed"}
+	if state_path == STATE_PATH:
+		GameCenterService.sync_roster(chapters_cleared, GameState.profile)
 	return {"ok": true, "active": hero_id}
 
 
@@ -236,7 +243,12 @@ static func commit_unlock(res: Dictionary, state_path: String = STATE_PATH) -> v
 	var st := _read_state(state_path)
 	var unlocked: Dictionary = st.unlocked
 	unlocked[hero_id] = true
-	_write_state(hero_id, unlocked, state_path)
+	if not _write_state(hero_id, unlocked, state_path):
+		res.ok = false
+		res.reason = "save_failed"
+		return
+	if state_path == STATE_PATH:
+		GameCenterService.sync_roster(GameState.chapters_cleared, GameState.profile)
 
 
 static func unlock_early(snapshot: Dictionary, hero_id: StringName, chapters_cleared: int = -1,
@@ -244,6 +256,8 @@ static func unlock_early(snapshot: Dictionary, hero_id: StringName, chapters_cle
 	var res := prepare_unlock(snapshot, hero_id, chapters_cleared, state_path)
 	if bool(res.get("ok", false)):
 		commit_unlock(res, state_path)
+		if not res.ok:
+			snapshot.equipment.gems += int(res.cost_gems)
 	return res
 
 

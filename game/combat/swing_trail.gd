@@ -22,7 +22,9 @@ var _vfx_sheet: Texture2D
 func _ready() -> void:
 	add_to_group(GROUP)
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	_vfx_sheet = FlagshipArt.combat_vfx_sheet()
+	# Trails expire between swings. Keep the shared art on the arena FX layer
+	# so another strike can reuse it without extending its life past the room.
+	_vfx_sheet = FlagshipArt.retain_for(get_parent() as CanvasItem, FlagshipArt.COMBAT_VFX_PATH)
 
 
 func _process(delta: float) -> void:

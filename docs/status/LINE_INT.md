@@ -1,4 +1,10 @@
-# Integration checkpoint — Flagship App Store Release (`v1.1.0` MERGED on `claude/sleepy-hawking-8cvkvl`, PR #70, 0 open stacked PRs)
+# Integration checkpoint · `v1.1.1` MERGED on `claude/sleepy-hawking-8cvkvl` (PR #71, 0 open PRs)
+
+## 2026-12-14 · `1.1.1` · PR #71 實機 OpenGL 42 組驗收＋`TechniqueBrush` 同源修復並合入主線
+
+- **分支與授權狀態**：依擁有人明確授權完成對 [PR #71](https://github.com/QuantumPrediction/DoggyKnight/pull/71)（`int/flagship-rewards-and-readability`）的 42 組 OpenGL 實拍驗收與 `TechniqueBrush` 場地特效層貼圖複用補強，升版 `1.1.1` 並合併至 `claude/sleepy-hawking-8cvkvl`（`0` 筆開放 PR；5 大 live SDK 旗標仍全數為 `false`）。
+- **本輪實測證據**：`flagship_checks.py --render`（Xvfb `:99` + Mesa OpenGL 4.5）**42 / 42 組全過**（`tactic_clip=0`、`tactic_overlap=0`、`max_px=0`、`warning.covered=0`、`1-4` 三語雙尺寸皆 `899` 幀，實圖存於 `docs/validation/flagship-rewards/pr71_1_4_{ja_tactic,en_warning}_390x844.png`）；Godot 完整回歸 **`1,356 / 1,356 PASS`**（含 `test_non_overlapping_technique_brushes_share_the_arena_sheet`）；Web **`32 / 32 PASS`**；雙平台實機 PCK **Android `80,188,148 B`（`76.47 MiB`）／iOS `80,188,196 B`（`76.47 MiB`）< `80 MiB`** 均通過 **`PACK_OK`＋`ART04_PCK_OK`＋`OFFLINE_REWARDS_PCK_OK`**；`preflight_mobile.py` **7 / 7 PASS**（`1,730 / 1,730` 三語鍵、0 缺字）；`--verbose` 查明偶發退出 8 物件／4 資源為 `title.ogg`＋`camp.ogg` 無頭 `AudioDriverDummy` 關機混音競態。
+- **下一步**：進入 Stage 1（填入 Apple Secrets 觸發 `ios-testflight.yml` 進行真機 iPhone 120Hz／觸控 QA、部署 `v1.1.1` 試玩包取代舊 `rc21` 並執行 G1 6–8 人盲測）與 Stage 2（`v1.2` 把戲／裝備深度擴張、狗狗語音與運鏡、iPad 全屏繪本排版）。
 
 ## 2026-12-13 · `1.1.0` · 單一主權工作室全面接管完成並合入主線（`claude/sleepy-hawking-8cvkvl`，統一 PR #63–#69 + Sprint 14–15 + `ART_ORDER_04` + 三語零重疊精修，[PR #70](https://github.com/QuantumPrediction/DoggyKnight/pull/70) 已依擁有人授權合併並關閉 `#63`–`#69`）
 
