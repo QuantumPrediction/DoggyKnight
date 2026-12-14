@@ -1,6 +1,6 @@
 # Store Listing Draft — English (App Store & Google Play Global ASO)
 
-Status: Commercial v1.0 launch draft (reflects 6 Chapters, 36 Stages, 6 Playable Hero Dogs, Armory Forging, Camp Minigames, and 7-Day/Patrol rewards). Do not mention "Beta", "Demo", or "Free" in store copy.
+Draft for v1.1.0. Check every claim against the signed build before submission.
 
 ## Store Identity & Hard Character Limits
 
@@ -16,11 +16,11 @@ Status: Commercial v1.0 launch draft (reflects 6 Chapters, 36 Stages, 6 Playable
 
 ## App Store Promotional Text (<= 170 chars)
 
-> A stick-chasing Golden Retriever just pulled Excalibur from the stone! Lead 6 heroic dogs across 6 painted chapters, forge epic gear, and battle the Black Knight.
+> A stick-chasing Golden Retriever just pulled Excalibur from the stone! Recruit Lancelot and Tristan across six chapters, forge epic gear, and battle the Black Knight.
 
 ## App Store Keywords (<= 100 chars, comma-separated, no words duplicated from title)
 
-> dog,puppy,retriever,arthur,excalibur,camelot,roguelite,action,rpg,one-hand,cozy,storybook,knight,cat
+> dog,puppy,retriever,arthur,excalibur,camelot,roguelite,action,rpg,one-hand,cozy,storybook,shiba
 
 ## Full Description (Google Play <= 4,000 chars / App Store Description)
 
@@ -32,8 +32,8 @@ Status: Commercial v1.0 launch draft (reflects 6 Chapters, 36 Stages, 6 Playable
 > **SIX HAND-PAINTED CHAPTERS & 36 STAGES**
 > Journey from the Hill of Excalibur and sunlit wheatfields to Camelot's stone bridge, the Lady of the Lake's misty shrine, sunken pirate ruins, twin dragon peaks, and the final twilight of Avalon. Use battlefield hay bales, rune pillars, and healing fountains as tactical cover while mastering 6 memorable boss encounters.
 >
-> **SIX PLAYABLE HERO DOGS**
-> Unlock and master six distinct playstyles through adventure shards, coins, or daily trials:
+> **SIX HEROES AND TWO ROUND TABLE RECRUITS**
+> Start with the Golden Knight. Try a different fighting style in a daily trial or unlock heroes as you progress.
 > - **Golden Knight**: Balanced melee sweeps and Excalibur finisher.
 > - **Moon Sage**: Explosive arcane orbs for crowd control.
 > - **Forest Ranger**: Focus-aimed piercing arrows.
@@ -41,16 +41,18 @@ Status: Commercial v1.0 launch draft (reflects 6 Chapters, 36 Stages, 6 Playable
 > - **Storm Weaver**: Build static charge on the move to unleash chain lightning.
 > - **Dawn Knight**: Charge radiant melee strikes into ranged solar sword waves.
 >
+> Clear Chapter 2 to field Lancelot the Shiba. Finish Chapter 4 to bring Tristan the Corgi into battle.
+>
 > **CUTE TRICKS, EVOLUTIONS & ROYAL ARMORY**
 > Level up mid-run to combine playful doggy tricks—Sit, Wag, Fetch, Spin, Bark, Pounce—into evolved golden finishers. Between runs, visit the Royal Armory to forge and attune 18 weapons, armors, and legendary treasures across Earth, Water, Fire, and Wind resonances.
 >
 > **COZY FIRESIDE CAMP & DAILY REWARDS**
-> Rest by the campfire between stages: pet Goldie's head under shooting stars, chat with Merlin the Shih Tzu wizard, play three tactile camp minigames, and claim 7-Day Welcome Gifts plus Offline Royal Patrol supplies every time you return.
+> Rest by the campfire between stages: pet Goldie's head under shooting stars, chat with Merlin the Shih Tzu wizard, play three tactile camp minigames, and collect supplies from the Royal Patrol.
 >
 > **COZY, FAMILY-FRIENDLY ACTION (NO BLOOD)**
-> Dogs never get hurt—defeat simply means Goldie curls up for a quick nap! Enjoy original chamber-orchestra soundtracks, optional cloud-free local saves, and completely optional opt-in rewards with zero forced ads.
+> Dogs never get hurt—defeat simply means Goldie curls up for a quick nap! Listen to the original score and revisit your achievements in the journey journal.
 
 ## Category & Audience Compliance
 - **Category**: Games → Action / Adventure
 - **Target Audience**: **General Audience (13+)** — *Do NOT enroll in Apple Kids Category or Google Play Designed for Families.*
-- **In-App Purchases**: Optional cosmetic/progression packs, Starter Pack, Journey Growth Fund, Permanent Ad-Free Pass, and Royal Gem Packs. Royal Forge Chest epic odds (20%, guaranteed within 10 pulls) disclosed in-game.
+- Purchases and ad integrations are disabled in this build. Verify the final product list, prices and odds disclosures before submission.
