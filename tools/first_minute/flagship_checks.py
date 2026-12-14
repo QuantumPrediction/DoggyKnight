@@ -86,8 +86,7 @@ def verify(data):
 
 def check_commands(row):
     checked, conflicts, overflow, _ = row["commands"]
-    if row["stage"] in ("1-4", "2-6"):
-        require(checked > 0, ("missing warnings", row))
+    require(checked > 0, ("missing warnings", row))
     require(not conflicts and not overflow, ("danger instructions", row))
 
 
@@ -132,6 +131,8 @@ def main():
         require(len(rows) == 42, "missing view")
         for r in rows:
             check_commands(r)
+            if r["stage"] == "1-4":
+                require(r["tactic_frames"] >= 659, r)
             require(r["warning"] and r["warning"]["ink"] > 0 and not r["warning"]["covered"], r)
             require(not any(r["max_px"]) and not r["tactic_overlap"] and not r["tactic_clip"]
                     and not r["clipped_frames"], r)

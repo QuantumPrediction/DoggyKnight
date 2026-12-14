@@ -27,7 +27,8 @@ func _on_added(node: Node) -> void:
 func _run() -> void:
 	RenderingServer.render_loop_enabled = false
 	SafeArea.simulate_notch = get_window().size.x == 390
-	seed(7)
+	var clock := preload("res://tools/first_minute/capture_clock.gd").new()
+	clock.start(get_tree())
 	var flow := preload("res://game/flow/main.tscn").instantiate() as FlowMain
 	flow.rng_seed = 7
 	flow.use_stand_ins = false
@@ -62,12 +63,14 @@ func _run() -> void:
 	var was_casting := false
 	var hit_count := 0
 	var finish := -1
-	var check := {}
+	var check := {"toast_over_boss": 0}
 	var initial_hp := captain.hp
 	_last = Sfx._last_played.duplicate()
 	for tick in 1400:
 		frame = tick
 		await get_tree().process_frame
+		if flow.get_hud().boss_bar.visible and flow.get_hud().achievement_toast.is_showing():
+			check.toast_over_boss += 1
 		if flow.is_choice_open():
 			flow.get_trick_choice().call("choose", 0)
 		if is_instance_valid(captain) and captain.boss_phase == 2 and captain.phase == CaptainBoss.Phase.IDLE:
@@ -109,17 +112,16 @@ func _run() -> void:
 	if pass_checks:
 		pass_checks = check.flash != null and check.flash > 0 and (not _reduced or check.flash < 0.16)
 		pass_checks = pass_checks and (_out.is_empty() or _frames == 4 * BEFORE + 3 * 16 + 51)
-		for beat in ["normal", "third", "ultimate", "down"]:
+		pass_checks = pass_checks and check.toast_over_boss == 0 and check.boss_hp[1] == 0
+		var cues := {"normal": "hit", "third": "crit", "ultimate": "ultimate", "down": "hit"}
+		for beat: String in cues:
+			# Sfx throttles by wall time. Only require dispatch on the rendered pass.
+			if not _out.is_empty():
+				pass_checks = pass_checks and contacts[beat] in sounds.get(cues[beat], [])
 			pass_checks = pass_checks and numbers.any(func(item: Array) -> bool: return item[0] == contacts[beat])
 	print("REEL ", JSON.stringify({"contacts": contacts, "check": check, "numbers": numbers,
 			"audio": sounds, "reduced": _reduced, "frames_written": _frames, "ok": pass_checks}))
-	flow.queue_free()
-	Sfx.stop_all()
-	Music.stop(0.0)
-	# Let the dummy audio mixer drain after an accelerated fixed-step capture.
-	for i in 6:
-		await get_tree().process_frame
-		OS.delay_msec(25)
+	await clock.finish(get_tree(), flow)
 	get_tree().quit(0 if pass_checks else 1)
 
 

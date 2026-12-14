@@ -412,6 +412,9 @@ func _build() -> void:
 	achievement_toast = AchievementToast.new()
 	achievement_toast.name = "AchievementToast"
 	add_child(achievement_toast)
+	boss_bar.visibility_changed.connect(func() -> void:
+		if is_instance_valid(achievement_toast):
+			achievement_toast.set_blocked(boss_bar.visible))
 
 	cut_in = CutIn.new()
 	cut_in.name = "CutIn"

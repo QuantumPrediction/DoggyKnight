@@ -59,6 +59,7 @@ var guard_followups := 0
 var _companion_counter_pending: bool = false
 var _combat_readiness_key: String = ""
 var _tactics_key: String = ""
+var _published_warnings := Vector2i.ZERO
 
 var abilities: AbilitySet
 var loyalty: float = 0.0
@@ -204,6 +205,8 @@ func _physics_process(delta: float) -> void:
 	if _downed:
 		velocity = Vector2.ZERO
 		return
+	if EventBus.player_tactics_changed.has_connections():
+		_sync_late_warnings.call_deferred()
 	var ts := CombatFx.time_scale
 	delta *= ts
 	_dodge_counter_left = maxf(0.0, _dodge_counter_left - delta)
@@ -1852,10 +1855,22 @@ func _observe_guard_success_context(warning_padding: float) -> void:
 	EventBus.guard_success_context_observed.emit(nearby, joystick != null and joystick.is_active())
 
 
+# Enemy AI can create, lock or cancel a mark after the player's physics update.
+# Refresh the readout before drawing, without resolving counters or ticking combat.
+func _sync_late_warnings() -> void:
+	if not is_inside_tree() or is_queued_for_deletion() or _downed or celebrating:
+		return
+	if _published_warnings == Vector2i.ZERO and not get_tree().has_group(&"attack_warnings"):
+		return
+	if _published_warnings != AttackTelegraph.warning_counts(get_tree(), global_position, tuning.body_radius):
+		_publish_tactics()
+
+
 func _publish_tactics() -> void:
 	if not is_inside_tree() or is_queued_for_deletion() or abilities == null or loadout == null:
 		return
 	var status := tactics_status()
+	_published_warnings = Vector2i(status.warning_count, status.locked_warning_count)
 	var key := "%s:%s:%d:%s:%d:%d:%d:%s:%d:%d:%d:%s" % [status.hero, status.phase, roundi(float(status.focus) * 20.0),
 		status.roll, ceili(float(status.roll_left) * 10.0), ceili(float(status.roll_active_left) * 10.0), ceili(float(status.attack_left) * 10.0), float(status.focus) >= 1.0,
 		status.warning_count, status.locked_warning_count, ceili(float(status.dash_left) * 10.0), bool(status.dash_active)]

@@ -105,3 +105,44 @@ func test_popup_lifts_only_when_real_warning_pressure_is_lower_above_source() ->
 	for popup: DamageNumber in [safe, marked, covered]:
 		popup.free()
 	host.free()
+
+
+func test_follow_up_hit_uses_a_free_column_away_from_warnings() -> void:
+	var host := Node2D.new()
+	add_child(host)
+	var source := Vector2(87, 144)
+	var first := CombatFx.damage_number(host, 15, source, DamageNumber.Style.CRIT)
+	var mark := AttackTelegraph.make_circle(4)
+	host.add_child(mark)
+	mark.global_position = source + Vector2(18, -2)
+	var second := CombatFx.damage_number(host, 10, source)
+	assert_eq(first._offset, Vector2.ZERO)
+	assert_eq(second.global_position, source)
+	assert_true(second._offset.x < -12.0, "右邊是預警，第二個數字在左邊")
+	assert_eq(second._offset.y, 0.0)
+	host.free()
+
+
+func test_boss_header_defers_and_resumes_achievement_notifications() -> void:
+	var hud: Node = preload("res://ui/hud/hud.tscn").instantiate()
+	add_child(hud)
+	var toast: AchievementToast = hud.achievement_toast
+	var spec := GameCenterService.spec_for("excalibur_drawn")
+	var audio := GameState.sound_on
+	GameState.sound_on = false
+	hud.boss_bar.set_hp(100, 100)
+	toast.enqueue(spec)
+	assert_false(toast.is_showing())
+	hud.boss_bar.reset()
+	assert_true(toast.is_showing())
+	var original := toast._tween
+	hud.boss_bar.set_hp(60, 100)
+	toast.enqueue(spec)
+	assert_false(toast.is_showing())
+	assert_false(original.is_running())
+	hud.boss_bar.reset()
+	assert_true(toast.is_showing())
+	assert_true(original.is_running())
+	assert_eq(toast._queue.size(), 1)
+	GameState.sound_on = audio
+	hud.free()
