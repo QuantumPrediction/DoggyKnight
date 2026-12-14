@@ -315,14 +315,14 @@ func _render_pass_tab() -> void:
 	header_box.add_child(hcol)
 
 	var pass_banner := pass_banner_texture()
-	if pass_banner != null:
+	if pass_banner != null and not _review_gold:
 		var banner_rect := TextureRect.new()
 		banner_rect.name = "PassSeasonBanner"
 		banner_rect.texture = pass_banner
 		banner_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		banner_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		banner_rect.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-		banner_rect.custom_minimum_size = Vector2(0, 44)
+		banner_rect.custom_minimum_size = Vector2(0, 32 if UiKit.safe_rect().size.y < 350 else 44)
 		banner_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hcol.add_child(banner_rect)
 

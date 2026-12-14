@@ -405,6 +405,10 @@ func _available(entry: Dictionary) -> bool:
 
 
 func render() -> void:
+	# Keep the wallet and Back visible. A product sheet uses the space otherwise
+	# occupied by the category strip and the merchant illustration.
+	_tabs[0].get_parent().visible = selected_id.is_empty() and not _monthly_review
+	_layout()
 	for index in _tabs.size():
 		_tabs[index].set_pressed_no_signal(["featured", "heroes", "growth", "currency"][index] == group)
 	for child in _body.get_children():
@@ -771,19 +775,22 @@ func _details(entry: Dictionary) -> void:
 		pack.line(tr("UI_VALUE_STORY"))
 	elif entry.kind == "fund":
 		_fund_summary()
-	else:
+	elif entry.kind == "bundle":
+		_bundle_summary()
 		_note(_body, tr(entry.description))
-		if entry.kind == "currency":
-			_note(_body, CommerceCatalog.reward_copy(entry))
-	if entry.kind == "hero" and Characters.get_data(entry.character).access == &"earned":
+	elif entry.kind == "hero" and Characters.get_data(entry.character).access == &"earned":
 		var hero := Characters.get_data(entry.character)
 		var gap := OfferValue.free_gap(GameState.profile, GameState.equipment, StringName(entry.character))
 		if not gap.is_empty():
 			var choice := ValuePanel.new(_body, "FreePath", _gap_text(gap))
 			choice.line(tr("UI_CHAR_UNLOCK_COST") % [hero.coins, hero.shards])
 			choice.line(tr("UI_VALUE_LATER"))
-	if entry.kind == "bundle":
-		_bundle_summary()
+		else:
+			_note(_body, tr(entry.description))
+	else:
+		_note(_body, tr(entry.description))
+		if entry.kind == "currency":
+			_note(_body, CommerceCatalog.reward_copy(entry))
 	if entry.kind == "starter" and not CommerceCatalog.starter_eligible(GameState.profile):
 		_note(_body, tr("UI_SHOP_STARTER_LOCKED"))
 	var owned := CommerceCatalog.owned(GameState.profile, entry)
@@ -985,7 +992,8 @@ func _layout() -> void:
 		UiKit.place_backdrop(backdrop)
 	var safe := UiKit.safe_rect().grow(-5)
 	if _heading != null:
-		_heading.custom_minimum_size.y = clampf(floorf(safe.size.y * 0.27), 70.0, 102.0)
+		var showcase := clampf(floorf(safe.size.y * 0.27), 70.0, 102.0)
+		_heading.custom_minimum_size.y = showcase if selected_id.is_empty() and not _monthly_review else 32.0
 	_panel.position = safe.position
 	_panel.size = safe.size
 

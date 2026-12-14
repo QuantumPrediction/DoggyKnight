@@ -36,6 +36,11 @@ func _snap(tag: String, panel: Control, scroll: ScrollContainer = null) -> void:
 				continue
 			for child: Label in button.find_children("*", "Label", true, false):
 				_check(button.get_global_rect().grow(1).encloses(child.get_global_rect()), tag + " text " + child.text)
+		if not before:
+			var key := str({"terms": "ConfirmBlessing", "confirm": "ConfirmGold", "pass": "UnlockGoldenPassButton", "earned": "FreePath", "bundle": "RosterValue", "starter": "PackContents", "duplicate": "PackContents", "fund": "FundValue"}.get(tag, ""))
+			if not key.is_empty():
+				var terms := contents.find_child(key, true, false) as Control
+				_check(terms != null and scroll.get_global_rect().grow(1).encloses(terms.get_global_rect()), tag + " first screen " + key + " " + str(terms.get_global_rect() if terms != null else Rect2()))
 		print("VIEW ", tag, " ", scroll.size, " scroll_y=", scroll.scroll_vertical)
 	if not output.is_empty():
 		RenderingServer.force_draw(false, 0)
@@ -92,7 +97,8 @@ func _run() -> void:
 		GameState.equipment.owned["leaf_compass"] = 3
 		shop.show_product("starter_pack")
 		await _snap("duplicate", shop._panel, shop._scroll)
-		shop.show_product("moon_sage")
+		shop.show_product("hero_moon_sage")
+		_check(shop.find_child("FreePath", true, false) != null, "missing free hero route")
 		await _snap("earned", shop._panel, shop._scroll)
 	GameState.profile.ownership.earned.assign(["moon_sage", "forest_ranger"])
 	EntitlementResolver.reconcile(GameState.profile, {"status": "verified", "entitlements": {"growth_fund_owned": true}})

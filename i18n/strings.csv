@@ -1245,10 +1245,10 @@ UI_VALUE_MONTH_CLAIM,今天可領 · 剩 %d 次,Claim today · %d left,本日受
 UI_VALUE_MONTH_DONE,下次再領 · 剩 %d 次,Next reset · %d left,次回更新後・残り%d回
 UI_VALUE_MONTH_NEW,還可領 %d 次。啟用時不會自動領取。,%d claims left. Claim manually after activation.,残り%d回。特典は手動で受け取れます。
 UI_VALUE_PATROL,生效時巡邏金幣增加 %d%%,Patrol Coins +%d%% while active,有効中は巡回コイン+%d%%
-UI_VALUE_GOLD,黃金軌 · 另行領取,Golden track · Claim separately,金枠・個別に受取
-UI_VALUE_GOLD_READY,啟用後可補領 %d 階 · %d 寶石,After unlock · %d tiers ready · %d Gems,解放後受取可能 %d階・%dジェム
-UI_VALUE_GOLD_ACTIVE,黃金軌可領 %d 階 · %d 寶石,Golden · %d tiers ready · %d Gems,金枠受取可能 %d階・%dジェム
-UI_VALUE_FREE,免費軌可領 %d 階 · %d 寶石,Free · %d tiers ready · %d Gems,無料枠受取可能 %d階・%dジェム
+UI_VALUE_GOLD,黃金軌 · 另行領取,Gold · Manual claims,金枠・個別に受取
+UI_VALUE_GOLD_READY,啟用後可補領 %d 階 · %d 寶石,Unlock · %d tiers · %d Gems,解放後受取可能 %d階・%dジェム
+UI_VALUE_GOLD_ACTIVE,黃金軌可領 %d 階 · %d 寶石,Gold · %d ready · %d Gems,金枠受取可能 %d階・%dジェム
+UI_VALUE_FREE,免費軌可領 %d 階 · %d 寶石,Free · %d ready · %d Gems,無料枠受取可能 %d階・%dジェム
 UI_VALUE_GOLD_FUTURE,尚未達階 · 黃金軌另有 %d 寶石,Later golden tiers · %d Gems,未到達の金枠・%dジェム
 UI_VALUE_GOLD_OK,啟用黃金軌,Unlock,解放
 UI_VALUE_SAVE,未能保存。請檢查進度後再試。,Save failed. Check progress before retrying.,保存失敗。進行を確認してください。

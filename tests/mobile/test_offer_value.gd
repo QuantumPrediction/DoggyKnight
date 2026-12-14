@@ -313,3 +313,27 @@ func test_pass_transactions_in_mock_use_separate_paths_and_survive_reload() -> v
 	assert_false(flow._retention_transaction("pass_tier:golden:1", KnightPass.STATE_PATH).ok)
 	assert_eq(mock.read().equipment.gems, 95)
 	assert_eq(FileAccess.get_sha256(KnightPass.STATE_PATH) if FileAccess.file_exists(KnightPass.STATE_PATH) else "", normal)
+
+func test_supply_distinguishes_unavailable_opt_in_completion_and_ad_free_delivery() -> void:
+	var path := "user://offer-test-supply.cfg"
+	if FileAccess.file_exists(path):
+		DirAccess.remove_absolute(path)
+	var snap := SaveStore.defaults()
+	var day := "2026-12-14"
+	var start := int(snap.equipment.gems)
+	# No SDK or event upload. Exercise the service with explicit fixture responses.
+	assert_eq(RewardedAdService.claim_daily_supply(snap, false, false, path, day).reason, "unavailable")
+	assert_eq(RewardedAdService.claim_daily_supply(snap, true, false, path, day).reason, "ad_not_completed")
+	assert_eq(snap.equipment.gems, start)
+	var watched := RewardedAdService.claim_daily_supply(snap, true, true, path, day)
+	assert_true(watched.ok)
+	assert_false(watched.ad_free_skip)
+	assert_eq(watched.remaining, 1)
+	assert_true(EntitlementResolver.reconcile(snap.profile, {"status": "verified", "entitlements": {"ad_free": true}}))
+	var direct := RewardedAdService.claim_daily_supply(snap, false, false, path, day)
+	assert_true(direct.ok)
+	assert_true(direct.ad_free_skip)
+	assert_eq(direct.remaining, 0)
+	assert_eq(RewardedAdService.claim_daily_supply(snap, false, false, path, day).reason, "daily_cap_reached")
+	assert_eq(snap.equipment.gems, start + 2 * RewardedAdService.DAILY_SUPPLY_GEMS)
+	DirAccess.remove_absolute(path)
