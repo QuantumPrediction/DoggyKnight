@@ -17,15 +17,21 @@ func tick(delta: float, moving: bool) -> void:
 	was_moving = moving
 
 func incoming(amount: int, origin: Vector2) -> int:
-	if guard_left <= 0.0 or not origin.is_finite():
+	var previous := blocks
+	var result := guard_damage(amount, origin - host.global_position, host.facing)
+	if blocks != previous:
+		paint(host.global_position + host.facing * 9.0)
+	return result
+
+# Purely local to the character. Training has no player node or live EventBus.
+func guard_damage(amount: int, offset: Vector2, facing: Vector2) -> int:
+	if guard_left <= 0.0 or not offset.is_finite():
 		return amount
-	var direction := host.global_position.direction_to(origin)
-	if direction.dot(host.facing.normalized()) < 0.25:
+	if offset.normalized().dot(facing.normalized()) < 0.25:
 		return amount
 	guard_left = 0.0
 	counter_left = float(data.tuning.counter_window)
 	blocks += 1
-	paint(host.global_position + host.facing * 9.0)
 	return maxi(1, roundi(amount * (1.0 - float(data.tuning.guard_reduction))))
 
 func attack_multiplier() -> float:
