@@ -15,6 +15,7 @@ var _readiness: StringName = &"idle"
 var _charge_left: float = 0.0
 var _saw_counter: bool = false
 var _danger: bool = false
+var _captain_attack := false
 var _success_left: float = 0.0
 var _success_limit_left: float = 0.0
 var _clear_left: float = 0.0
@@ -205,8 +206,13 @@ func _on_resolved(result: StringName) -> void:
 
 func _on_intent(enemy_id: StringName, intent: StringName, _remaining: float) -> void:
 	if enemy_id == &"scarecrow_captain":
-		_danger = intent in [&"sweep", &"throw", &"returning", &"charge"]
+		_captain_attack = intent in [&"sweep", &"throw", &"returning"]
 		_refresh()
+
+
+func set_warning(active: bool) -> void:
+	_danger = active
+	_refresh()
 
 
 func _on_ended(_id: StringName) -> void:
@@ -225,7 +231,7 @@ func _refresh() -> void:
 		body_key = "UI_COACH_DONE_BODY"
 	elif _danger:
 		title_key = "UI_COACH_DANGER"
-		body_key = "UI_COACH_DANGER_BODY"
+		body_key = "UI_COACH_DANGER_BODY" if _captain_attack else "UI_EVADE_BODY"
 	elif _saw_counter and _charge_left > 0.0:
 		step = 2
 		title_key = "UI_COACH_COUNTER"

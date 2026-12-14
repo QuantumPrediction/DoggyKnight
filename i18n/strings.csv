@@ -530,9 +530,15 @@ UI_TACTIC_ROLL_STOP,停步後可再翻滾,Stop to reset roll,止まると再回�
 UI_TACTIC_ROLL_READY,起步可翻滾,Move to Roll,動き出しで回避
 UI_TACTIC_WAITING,等候下一波,Next wave soon,次の波を待機
 UI_TACTIC_ROLL_BUSY,動作完成後可翻滾,Roll after action,動作後に回避可
+UI_EVADE_SIDE,向側面閃,Sidestep,横へ避けよう
+UI_EVADE_ARC,離開扇形,Leave the arc,扇形から離れて
+UI_EVADE_PATH,避開路線,Clear the path,軌道を外そう
+UI_EVADE_ZONE,離開紅區,Leave red zone,赤い範囲の外へ
+UI_EVADE_RESUME,避開後再攻擊,Attack after dodging,回避してから攻撃
+UI_EVADE_BODY,先離開紅區，再找空檔反擊。,Leave the red zone before you strike.,赤い範囲を離れてから反撃しよう。
 UI_TACTIC_WARNING_TRACKING,瞄準追蹤中,Enemy tracking,狙われている
-UI_TACTIC_WARNING_LOCKED,預警內，先移開,In warning—move!,危険！すぐ離れて
-UI_TACTIC_WARNING_OVERLAP,預警重疊，移開,Overlapping danger!,重複予兆！回避
+UI_TACTIC_WARNING_LOCKED,預警內，先移開,Move clear!,危険！すぐ離れて
+UI_TACTIC_WARNING_OVERLAP,預警重疊，移開,Multiple threats!,重複予兆！回避
 UI_REINFORCED_DEPART,挑戰更多敵人,Extra Foes Challenge,強敵増援チャレンジ
 UI_REINFORCED_HINT,挑戰時，首兩關各多 4 隻敵方稻草人。,Adds 4 extra scarecrows to stages 1-1 & 1-2.,序盤2ステージにかかし兵が4体ずつ増えます。
 COMPANION_SHIELD_ECHO,石中劍的盾影,Shield Echo of Excalibur,岩の剣の盾影

@@ -62,6 +62,8 @@ var guard_coach: GuardCoach
 var companion_guard: CompanionGuardControl
 var dash_control: DashControl
 var boss_tactic: Label
+var _boss_hint := ""
+var _boss_intent: StringName
 var combat_readout: CombatReadout
 var character_label: Label
 var achievement_toast: AchievementToast
@@ -423,6 +425,8 @@ func _build() -> void:
 	guard_coach.name = "GuardCoach"
 	add_child(guard_coach)
 	guard_coach.visibility_changed.connect(relayout)
+	combat_readout.warning_changed.connect(_on_warning_changed)
+	_on_warning_changed(combat_readout.warning_active)
 
 
 ## 底板最下一行:零食(左)與無盡試煉的波數、最佳紀錄(右)。
@@ -764,7 +768,7 @@ func _on_level_started(level_id: StringName) -> void:
 	if _vigor_loss_tween != null:
 		_vigor_loss_tween.kill()
 	vigor_loss.hide()
-	boss_tactic.hide()
+	_clear_boss_tactic()
 	_refresh_resonance()
 	_banner_queue.clear()
 	_boss_banner_shown = false
@@ -899,7 +903,7 @@ func _on_boss_phase_changed(phase: int) -> void:
 
 func _on_level_completed(level_id: StringName) -> void:
 	boss_bar.spell_sign.suspend(true)
-	boss_tactic.hide()
+	_clear_boss_tactic()
 	var id := String(level_id)
 	var boss_map := {
 		"1-6": ["ch1_clear", "boss_black_knight"],
@@ -917,7 +921,7 @@ func _on_level_completed(level_id: StringName) -> void:
 
 func _on_level_failed(_level_id: StringName) -> void:
 	boss_bar.spell_sign.suspend(true)
-	boss_tactic.hide()
+	_clear_boss_tactic()
 	combo.set_count(0)
 	_banner_queue.clear()
 
@@ -1051,14 +1055,42 @@ func _on_boss_intent(enemy_id: StringName, intent: StringName, remaining: float)
 		return
 	if enemy_id not in [&"scarecrow_captain", &"green_knight"]:
 		return
-	boss_tactic.visible = intent != &"" and not _celebrating
-	if not boss_tactic.visible:
+	if intent == &"" or _celebrating:
+		_clear_boss_tactic()
 		relayout()
 		return
 	var prefix := "UI_GREEN_" if enemy_id == &"green_knight" else "UI_CAPTAIN_"
 	var key := prefix + String(intent).to_upper()
-	boss_tactic.text = tr(key) % remaining if enemy_id == &"scarecrow_captain" and intent == &"opening" else tr(key)
-	boss_tactic.add_theme_color_override("font_color", Color("abefda") if intent == &"opening" else Color("ffe3a7"))
+	_boss_intent = intent
+	_boss_hint = tr(key) % remaining if enemy_id == &"scarecrow_captain" and intent == &"opening" else tr(key)
+	var evade := ""
+	match intent:
+		&"throw", &"chase", &"windup", &"return": evade = "UI_EVADE_SIDE"
+		&"sweep": evade = "UI_EVADE_ARC"
+		&"returning": evade = "UI_EVADE_PATH"
+	combat_readout.set_boss_evasion(evade)
+	boss_tactic.show()
+	_refresh_boss_tactic()
+
+
+func _clear_boss_tactic() -> void:
+	boss_tactic.hide()
+	_boss_intent = &""
+	_boss_hint = ""
+	combat_readout.set_boss_evasion("")
+
+
+func _on_warning_changed(active: bool) -> void:
+	guard_coach.set_warning(active)
+	if _boss_intent in [&"opening", &"rally"] and boss_tactic.visible:
+		_refresh_boss_tactic()
+
+
+func _refresh_boss_tactic() -> void:
+	# A boss opening can coincide with another enemy's active attack.
+	var blocked := _boss_intent in [&"opening", &"rally"] and combat_readout.warning_active
+	boss_tactic.text = tr("UI_COACH_DANGER") if blocked else _boss_hint
+	boss_tactic.add_theme_color_override("font_color", Color("abefda") if _boss_intent == &"opening" and not blocked else Color("ffe3a7"))
 	relayout()
 
 

@@ -4,6 +4,42 @@ var ink := {}
 var tactic_frames := 0
 var tactic_max := 0
 var tactic_clip := 0
+var _cue: StringName
+var _tick := 0
+var _events := []
+var _checked := 0
+var _conflicts := 0
+var _overflow := 0
+
+
+func _intent(enemy: StringName, intent: StringName, _left: float) -> void:
+	if enemy in [&"scarecrow_captain", &"green_knight"] and intent != _cue:
+		_cue = intent
+		_events.append([_tick, enemy, intent])
+
+
+func _observe_commands(hud: Control) -> void:
+	var panel: CombatReadout = hud.combat_readout
+	var incoming := _cue in [&"throw", &"returning", &"chase", &"sweep", &"windup", &"return"]
+	var marked := int(panel.status.get("warning_count", 0)) > 0
+	if not (marked or incoming) or panel.status.get("phase", &"unavailable") == &"unavailable":
+		return
+	_checked += 1
+	var stale := not panel.is_visible_in_tree() or not panel.warning_active or panel.counter_active
+	for label: Label in [panel.action, panel.detail, panel.dodge]:
+		if label.text in [tr("UI_TACTIC_STOP_KNIGHT"), tr("UI_TACTIC_STOP_MAGE"), tr("UI_TACTIC_ROLL_STOP"),
+				tr("UI_TACTIC_OUT_OF_RANGE"), tr("UI_COUNTER_APPROACH"), tr("UI_COUNTER_STOP"),
+				tr("UI_CHAR_GUARD_STEP"), tr("UI_CHAR_DAWN_CHARGE")]:
+			stale = true
+		if label.get_rect().end.x > CombatReadout.WIDTH - 3 or label.get_minimum_size().x > label.size.x:
+			_overflow += 1
+	if marked and _cue in [&"opening", &"rally"] and hud.boss_tactic.visible and hud.boss_tactic.text != tr("UI_COACH_DANGER"):
+		stale = true
+	if stale:
+		if _conflicts == 0:
+			print("CONFLICT ", JSON.stringify([_tick, hud.boss_tactic.text, panel.action.text, panel.detail.text, panel.dodge.text]))
+		_conflicts += 1
+
 
 func observe_tactic(hud: Control, safe: Rect2) -> void:
 	var t := widget(hud.boss_tactic)
@@ -71,6 +107,8 @@ func run() -> void:
 	SafeArea.simulate_notch = get_window().size.x == 390
 	TranslationServer.set_locale(OS.get_environment("FIRST_LANG"))
 	seed(7)
+	EventBus.boss_intent_changed.connect(_intent)
+	EventBus.player_damaged.connect(func(amount: int) -> void: _events.append([_tick, "damage", amount]))
 	var flow := load("res://game/flow/main.tscn").instantiate() as FlowMain
 	flow.rng_seed = 7
 	flow.use_stand_ins = false
@@ -98,6 +136,8 @@ func run() -> void:
 		await get_tree().process_frame
 		if flow.is_choice_open():
 			flow.get_trick_choice().call("choose", 0)
+		_tick = i
+		_observe_commands(hud)
 		observe_tactic(hud, safe)
 		var active: bool = hud.banner.visible and hud.banner_label.text in expected
 		if active:
@@ -145,6 +185,7 @@ func run() -> void:
 				warning = true
 		if done and (warning or seen >= 420) and stage not in ["1-4", "2-6"]:
 			break
+	print("COMMANDS ", JSON.stringify([_checked, _conflicts, _overflow, _events]))
 	print("TACTIC ", JSON.stringify([tactic_frames, tactic_max, tactic_clip]))
 	print("VIS ", JSON.stringify([full, seen, shot, done, warning]))
 	get_tree().quit()

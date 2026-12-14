@@ -37,6 +37,7 @@ def parse_layout(task, log):
     frames = m.fields(log, "FRAME")
     require(frames and all(m.fields(log, "VIS")[0][1:4]), task)
     return dict(stage=stage, viewport=size, locale=lang,
+                commands=m.fields(log, "COMMANDS")[0],
                 tactic=m.fields(log, "TACTIC")[0],
                 entrance_overlap=[max(row[-1][i] for row in frames) for i in range(4)],
                 clipping=log.count("CLIP "), projection=m.fields(log, "PROJECTION")[0],
@@ -75,10 +76,19 @@ def verify(data):
         visible, overlap, clip = row["tactic"]
         require(visible >= (659 if key[0] == "1-4" else data["previous_tactics"]["/".join(key)]), key)
         require(not (overlap or clip or any(row["entrance_overlap"]) or row["clipping"]), key)
+        if "commands" in row:  # Historical geometry-only evidence predates the cue probe.
+            check_commands(row)
         samples, marks, mismatches = row["projection"]
         require(samples > 0 and marks > 0 and mismatches == 0, (key, row["projection"]))
     require(not any(expected.values()), expected)
     print("54 unchanged opening stages, 42 layout combinations, 54 geometry probes. Pixels untested.")
+
+
+def check_commands(row):
+    checked, conflicts, overflow, _ = row["commands"]
+    if row["stage"] in ("1-4", "2-6"):
+        require(checked > 0, ("missing warnings", row))
+    require(not conflicts and not overflow, ("danger instructions", row))
 
 
 def paired_perf(old):
@@ -121,6 +131,7 @@ def main():
         (dest / "render.json").write_text(json.dumps(rows, indent=2) + "\n")
         require(len(rows) == 42, "missing view")
         for r in rows:
+            check_commands(r)
             require(r["warning"] and r["warning"]["ink"] > 0 and not r["warning"]["covered"], r)
             require(not any(r["max_px"]) and not r["tactic_overlap"] and not r["tactic_clip"]
                     and not r["clipped_frames"], r)
