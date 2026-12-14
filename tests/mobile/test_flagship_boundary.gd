@@ -70,3 +70,18 @@ func test_captain_chase_and_idle_replace_opening_until_defeat() -> void:
 	EventBus.boss_intent_changed.disconnect(listen)
 	assert_eq(states, [&"opening", &"idle", &"chase", &""])
 	boss.free()
+
+
+func test_non_overlapping_sword_trails_share_the_arena_sheet() -> void:
+	var layer := Node2D.new()
+	add_child(layer)
+	var first := SwingTrail.new()
+	layer.add_child(first)
+	assert_not_null(first._vfx_sheet)
+	var original := weakref(first._vfx_sheet) as WeakRef
+	first.free()
+	assert_not_null(original.get_ref(), "The FX layer should hold the sheet between swings")
+	var next := SwingTrail.new()
+	layer.add_child(next)
+	assert_eq(next._vfx_sheet, original.get_ref())
+	layer.free()
