@@ -2,6 +2,14 @@
 
 ## 2026-12-14 · 戰鬥與付費驗證規劃完成，鍛造保底待修
 
+### 最新進度 · 戰鬥提示與命中演出已驗收，等待整合
+
+- [草稿 #74](https://github.com/QuantumPrediction/DoggyKnight/pull/74) 於 `int/combat-readability-motion`，由 `claude/sleepy-hawking-8cvkvl@cefffb93` 獨立開出。驗收版本 `c77b7265`。[鍛造 #73](https://github.com/QuantumPrediction/DoggyKnight/pull/73) 另行審閱，兩者未互相合入。
+- 頭目閃避及當幀腳下紅區優先，保留反擊倒數。成就通知讓出頭目欄，數字分開顯示，倒下白光移到角色及預警下層。[截圖、慢鏡與量測](validation/combat-readability/README.md)含正常及減閃兩組排演。42 組 OpenGL 三語雙尺寸檢查由 6,858/7,608 幀指令異常降至 0/7,554。1-4 提示維持 899 幀，三個職業首章 18 關重播與基準相符。
+- Godot 1,363/1,363、Web 32/32、手機預檢 7/7。未更新試玩站、發行版本或收費設定。下一步由 Antigravity 覆核 #74，依[玩家驗證表](validation/commerce-plan/PLAYTEST_ZH.md)在真機核對音效及無提示閃避，再做聖盾與風暴的隔離試玩。真人意願、留存和平台交易仍未驗證。
+
+### 原規劃紀錄
+
 - 從預設分支 `claude/sleepy-hawking-8cvkvl` 的 `b328b67`（v1.1.1）開出 `int/commerce-and-combat-plan`。[六項工作單](requests/20261214-INT-commerce-and-combat-plan.md)及[玩家驗證表](validation/commerce-plan/PLAYTEST_ZH.md)見 `bbca2fcd`。僅新增規劃、離線診斷和交接紀錄，未變更遊戲、售價或發行版本。五項 live SDK 保持關閉。
 - [獨立鍛造測試](validation/commerce-plan/README.md)三次結果一致。63 條普通獎勵與單抽交錯的路徑均有倒數異常，其中 7 條十次單抽沒有史詩。現行回歸仍通過（Godot 1,356、Web 32、手機預檢 7），不能據此放行收費。
 - 下一步由 Antigravity 先分離鍛造與通關計數，驗證 v13 遷移及失敗重試，並行處理 1-4 危險時的矛盾提示。F1、F2、F4、F5 仍待實機、真人與平台證據。本輪未部署或啟動招募。
