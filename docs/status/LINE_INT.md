@@ -3,6 +3,7 @@
 ## 2026-12-14 · [INT] 戰鬥與首購規劃交接
 
 - 來源 `claude/sleepy-hawking-8cvkvl@b328b67` → `int/commerce-and-combat-plan`。交付提交 `bbca2fcd` 包括[實作次序及驗收](../requests/20261214-INT-commerce-and-combat-plan.md)、[離線證據](../validation/commerce-plan/baseline.json)和[盲測及付費指標](../validation/commerce-plan/PLAYTEST_ZH.md)。僅規劃及測試，遊戲維持 v1.1.1。
+- **P3 · [#76](https://github.com/QuantumPrediction/DoggyKnight/pull/76)**　`cefffb93` → `int/offer-value`，受測程式 `b804fc21`。[交接](../validation/offer-value/README.md)及[數據](../validation/offer-value/metrics.json)含新舊版 120 張 OpenGL 取樣結果、32 組權益、1,024 組基金及兩種寶石確認。Godot 分組 1,369/1,369（含專項 13）、Web 32/32、手機預檢 7/7。本地試合 #73–75 的交叉測試 53/53。首次整批退出 137、按鈕計時波動與分組退出資源提示已列明。草稿未合併或發布。P4 先驗兩條外觀取得途徑、重複權益和復原。真人回購未實測。
 - Godot 4.7.2 完整測試 1,356/1,356 通過，另重跑原有鍛造 3/3。Web 32/32、手機預檢 7/7 通過。種子 7 的首章六關重播與基準相同。合成交易僅作離線收支檢查，未開啟五項 live SDK 或執行發行。
 - [獨立測試](../validation/commerce-plan/README.md)三次均退出 1 且 `blocked=true`。對照 2/2 正常，第九抽後通關一次令倒數由 1 回到 10。交錯網格 63/63 倒數異常，7 條零史詩。先開 `int/forge-pity-isolation`，補上遷移與寫檔失敗回歸，要求 66 條路徑均通過。F1、F2、F4、F5 未執行。
 
