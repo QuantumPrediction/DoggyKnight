@@ -15,3 +15,6 @@ extends Resource
 
 @export var pressure_fade: float = 1.8
 @export var crowd_full: float = 12.0
+## 頭目進入下一階段時,壓力伴奏立刻推到最滿並額外加大多少(dB)、持續幾秒後慢慢回落。
+@export var phase_swell_db: float = 3.0
+@export var phase_swell_time: float = 4.0

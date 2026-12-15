@@ -75,4 +75,5 @@ func test_ios_120hz_and_hd_manifest_integrity() -> void:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://docs/HD_ART_MANIFEST.json"))
 	assert_true(parsed is Dictionary, "HD_ART_MANIFEST.json must be valid JSON")
 	var assets: Array = (parsed as Dictionary).get("assets", [])
-	assert_eq(assets.size(), 13, "Batch 1 must ship 13 verified Ultra-HD assets")
+	var batch_one := assets.filter(func(asset: Dictionary) -> bool: return String(asset.get("batch", "")) == "planb_batch_1_v130")
+	assert_eq(batch_one.size(), 13, "Batch 1 must ship 13 verified Ultra-HD assets")

@@ -1,5 +1,49 @@
 # 《黃金騎士》目前進度
 
+## 2026-12-15 · `1.4.0` · 頭目「活畫」：去掉剪貼感（分支 `claude/keen-darwin-op0wyz`，接續 `d30a804`，[草稿 PR #81](https://github.com/QuantumPrediction/DoggyKnight/pull/81)）
+
+擁有人要求「重新設計那些 big boss 的 graphics，要精美，不要像一張圖畫中截圖出來的生硬感覺」。
+
+- **找到的原因**：四隻阿瓦隆頭目（紅龍、白龍、莫德雷德、稻草人隊長）的去背留著一整格薄霧，放進戰場就是看得見的方框；所有頭目站著時完全靜止、不吃場上的光；腳下是位置偏低的硬邊圓盤；噴出去的火被格子邊緣切成直線；胸口疊著對不上位置的像素光點。
+- **做了甚麼（只改「怎樣畫」；碰撞、出招時間、數值、存檔、`EventBus` 不變；原圖 0 張被改動）**：
+  - 重新去背 `bosses_avalon` 高清圖 16 格（[`tools/art/clean_boss_mattes.py`](../tools/art/clean_boss_mattes.py)，離線工具），半透明像素比例由 `0.44–0.60` 降到 `0.2` 以下；對話頭像也改用乾淨的高清格。
+  - 活畫著色器 [`boss_living.gdshader`](../ui/illustrated/boss_living.gdshader)＋[`BossPaint`](../ui/illustrated/boss_paint.gd)：披風、翅膀、尾巴、頭髮、觸手、羽毛逐部位擺動，身體呼吸，迎光邊／背光邊，腳邊壓暗，護目鏡／水晶／魔劍發光，被切掉的火焰淡出。部位資料在 [`data/bosses/living_paint.json`](../data/bosses/living_paint.json)（8 隻 × 4 個姿勢）。
+  - [`BossPresence`](../ui/illustrated/boss_presence.gd)：貼腳的柔邊陰影取代硬邊圓盤與像素影子；每隻頭目有自己的氣場與飄浮物（火星、落葉、魔光、泡泡、霜花、暗霧、稻草），分前後兩層。
+  - 「減少動態」開啟時不擺動、不呼吸、沒有飄浮物，只保留光影。
+- **實測（[`docs/validation/v140-boss-living-paint/README.md`](validation/v140-boss-living-paint/README.md)）**：Godot **`1,465` 項 0 失敗**（新增 10 項 `test_v140_boss_living_paint.gd`）、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **Android `125,730,476 B`／iOS `125,730,540 B`（`119.91 MiB`）< `500 MiB`**，隔離讀回新增 `BOSS_LIVING_PCK_OK`；5 張軟體 OpenGL 前後對比（`1170×2532`）。
+- **還不能宣稱**：這**不是重新繪製**——造型與每隻 4 個姿勢都和之前一樣，是同一張畫被修乾淨、動起來、放進光裡；擺動的觀感與手機上的幀率沒有實機驗證（F1）；只在草地戰場拍過。
+- **下一步／需要擁有人決定**：(1) 要有新姿勢或新造型的頭目仍需繪圖工具——是否提供繪圖服務金鑰（頭目圖會送到該服務），或交給有繪圖工具的工作階段；(2) TestFlight 真機看過後再調擺動幅度與速度；(3) PR #81 是否合併由擁有人決定。
+
+## 2026-12-15 · `1.4.0` · 戰鬥中角色的畫質與動作（分支 `claude/keen-darwin-op0wyz`，接續 `927271e`，[草稿 PR #81](https://github.com/QuantumPrediction/DoggyKnight/pull/81)）
+
+擁有人回饋「截圖很出色，但遊戲進行中的角色畫面水準低」，要求提升戰鬥中角色的畫質與動作流暢度。
+
+- **原因**：主角原圖每格只有約 130 像素高，在手機上被放大約 1.6 倍顯示，所以邊緣是糊的；姿勢之間直接跳格，身體沒有慣性。
+- **做了甚麼（只改「怎樣畫」；碰撞、戰鬥時間、數值、存檔、`EventBus` 不變；原圖 0 張被改動）**：
+  - 40 張戰鬥角色圖（三職業全部動作、六位角色的斜向／起身／醒來、圓桌出招、夥伴與小兵特寫、兩張頭目圖）重建成 2 倍高清版，放在 [`assets/illustrated/hd/sprites/`](../assets/illustrated/hd/sprites/)（共 `11.00 MiB`）；遊戲只在繪製時換成高清格（[`StoryArt.fine()`](../ui/illustrated/art_catalog.gd)）。
+  - 動作補間 [`ActorMotion`](../ui/illustrated/actor_motion.gd)：跑步前傾與踏步起伏、急停時身體跟隨、出招蓄力下壓與放出伸展、受擊壓扁、勝利雀躍；敵人與頭目出招前先縮一下。跑步姿勢之間加上一兩幀的交融。「減少動態」開啟時全部關閉。
+- **實測（[`docs/validation/v140-character-fidelity/README.md`](validation/v140-character-fidelity/README.md)）**：Godot **`1,455` 項 0 失敗**（新增 10 項）、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **Android `128,211,372 B`／iOS `128,211,436 B`（`122.27 MiB`）< `500 MiB`**，隔離讀回新增 `CHARACTER_HD_PCK_OK`；4 張軟體 OpenGL 前後對比（`1170×2532`）。
+- **還不能宣稱**：這**不是重新設計**——造型沒有變，是同一張畫變清晰、動作變順，和宣傳圖的華麗程度仍有差距；動作的實際觀感與低階 Android 機的記憶體表現沒有實機驗證（F1）。
+- **下一步／需要擁有人決定**：(1) 真正重繪角色需要繪圖工具——是否提供繪圖服務金鑰讓本工作階段重繪（角色圖會送到該服務），或交給有繪圖工具的工作階段；(2) 草稿 PR #81 已開；(3) TestFlight 真機確認觀感後再調整動作幅度。
+
+## 2026-12-15 · `1.4.0` · Phase 2 手感打磨第一批（分支 `claude/keen-darwin-op0wyz`，基準 `ac6a368`，尚未開 PR）
+
+擁有人選擇「先做 Phase 2 打磨」，並指示「[PR #80](https://github.com/QuantumPrediction/DoggyKnight/pull/80) 複驗通過才合併」。
+
+- **PR #80 已合併**：在 `1cc039e` 上獨立重跑全部檢查（Godot `1,429` 項 0 失敗、Web `32 / 32`、手機預檢 `8 / 8`、雙平台 PCK `104.47 MiB` 隔離讀回通過、5 個 live SDK 旗標皆 `false`）後，合併至 `claude/sleepy-hawking-8cvkvl` @ `ac6a368`。
+- **本批內容（只改演出與介面；戰鬥時間、數值、存檔、`EventBus`、`Sfx.IDS` 不變）**：
+  - 地面光暈 [`LightPools`](../game/combat/light_pools.gd)：揮劍、法術命中、完美閃避、護陣反擊、必殺技蓄力與斬下。
+  - 36 關各地天氣 [`BiomeWeather`](../ui/illustrated/biome_weather.gd)：花瓣、微塵、霧、螢火、海霧、泡泡、雪、蒸氣、火星、晶光；戰場中央自動變淡。
+  - 頭目轉階段演出（[`arena.gd`](../game/combat/arena.gd)＋[`PhaseVignette`](../game/combat/phase_vignette.gd)＋[`music.gd`](../ui/audio/music.gd)）：鏡頭輕推、四邊亮一圈、腳下光、配樂推升。**沒有**真的停頓戰鬥時間，重播結果不變。
+  - 六種地形腳步聲 [`Footsteps`](../ui/audio/footsteps.gd)（程式合成，約 28 KB，來源記於 [`docs/licenses.md`](licenses.md)）。
+  - 三種節奏震動（[`core/haptics.gd`](../core/haptics.gd)）：完美閃避、護陣反擊、必殺技蓄力。
+  - 戰敗畫面（[`failure.gd`](../ui/screens/failure.gd)）：矮螢幕與 iPad 上對策建議不必捲動、英文標題不再被裁、英文按單字換行。
+  - 手把：戰敗畫面的對策按鈕與選角畫面的圓桌英雄按鈕，十字鍵現在走得到（[`class_select.gd`](../ui/screens/class_select.gd)）。
+  - 版本號升為 `1.4.0`（`project.godot` 與 TestFlight 工作流程的預設值）。
+- **實測（[`docs/validation/v140-phase2-feel/README.md`](validation/v140-phase2-feel/README.md)）**：Godot **`1,445` 項 0 失敗**（新增 16 項 `test_v140_phase2_game_feel.gd`）、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **Android `109,582,176 B`／iOS `109,582,240 B`（`104.51 MiB`）< `500 MiB`**，隔離讀回通過 `PACK_OK`＋`PLANB_HD_PCK_OK`＋`PHASE2_FEEL_PCK_OK`；戰敗畫面排版三尺寸 × 三語 0 問題（修正前 `360×640` 有 35 個、iPad 有 15 個）；手把／旁白稽核 20 個畫面 0 問題；開場到可操作 `11.0` 秒（機器人節拍）；4 張軟體 OpenGL 實拍。
+- **還不能宣稱**：實機手感（震動、音量、120 Hz）、真人試玩數字、Plan B Batch 2–4 新畫作（此工作階段沒有繪圖工具，一張都沒畫）。見 [`docs/IMPOSSIBLE.md`](IMPOSSIBLE.md)。
+- **下一步／需要擁有人決定**：(1) 是否為本分支開草稿 PR；(2) Batch 2–4 的畫作由哪個有繪圖工具的工作階段製作；(3) 填入 4 組 Apple Secrets 後跑 TestFlight，在真機確認本批手感（F1）。
+
 ## 2026-12-15 · `1.3.0` · Plan B 全遊戲超高清升級 Batch 1／4（草稿 PR 分支 `feat/v130-planb-batch1-hd-visuals`，基準 `c75b0fb`，未合併）
 
 依擁有人拍板啟動 **Plan B 全遊戲超高清升級（`500 MiB` 容量上限，分批交付並附實機 OpenGL 前後對比）**，以獨立超高清層 [`assets/illustrated/hd/`](../assets/illustrated/hd/)＋[`HdArt`](../ui/illustrated/hd_art.gd) SSOT 完整保留先前 `ART_ORDER_01`–`04` 全量原畫與既有 SHA-256 契約，**5 大 live SDK 旗標維持 `false`**：

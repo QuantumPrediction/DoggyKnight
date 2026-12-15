@@ -99,6 +99,9 @@ func _physics_process(delta: float) -> void:
 		var touch := Geometry2D.get_closest_point_to_segment(at, from, to) if from != to else from
 		var contact := at.move_toward(touch, GoldiePlayer._radius_of(enemy))
 		_hit(host, enemy, damage if hits == 0 else maxi(1, roundi(damage * loadout.secondary_mult)), contact)
+		# v1.4:命中處的地面亮一下(法術的濺射範圍較大,箭矢只是一小點)。
+		CombatFx.light(host, at, maxf(14.0, loadout.splash_radius * 1.2), loadout.accent, 0.3,
+				0.9 if loadout.splash_radius > 0.0 else 0.45)
 		if loadout.splash_radius > 0.0:
 			CombatFx.ring(host, at, 3.0, loadout.splash_radius, 0.24, loadout.accent, 1.5)
 			var twin_seal := _dodge_counter and loadout.id == &"mage"

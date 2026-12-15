@@ -26,6 +26,11 @@ extends Node2D
 ## v2.4 玩法深度(DEV_PLAN 4.12、第 17 節):
 ## - AV2、AV3 掉落:敵人倒下時呼叫 drop_loot(enemy),依 Loot(data/enemies/loot_tuning.tres)
 ##   在拾取層放寶箱(spawn_chest)與零食(spawn_snack)。clear() 時一起移除。
+##
+## v1.4 手感打磨(Phase 2;全部只是演出,不改戰鬥時間與數值):
+## - 地面光暈:cast_light()(LightPools,在地面層,預警與角色之下)。
+## - 頭目進入下一階段:play_phase_beat()(鏡頭輕推、畫面四邊亮一圈、頭目腳下一圈光)。
+## - 腳步聲:stamp_paw() 同時播這一關地面的腳步聲(Footsteps)。
 
 const ENEMY_DATA_PATH := "res://data/enemies/%s.tres"
 const COMPANION_DATA_PATH := "res://data/companions/%s.tres"
@@ -70,6 +75,12 @@ var _slowmo_scale: float = 1.0
 var _slots: Dictionary = {}                       ## 進攻名額:敵人的 instance id → 種類(melee / ranged)
 var _effect_resources: Dictionary[String, Resource] = {}
 var paw_trail: PawTrail
+var light_pools: LightPools
+## 頭目階段轉場(v1.4):鏡頭推近的幅度與秒數、畫面邊緣亮多久。
+@export var phase_beat_zoom: float = 0.05
+@export var phase_beat_time: float = 0.42
+@export var phase_beat_vignette_time: float = 0.95
+var _beat_left: float = 0.0
 var _cinema_left: float = 0.0
 var _cinema_total: float = 1.2
 var _cinema_focus: Vector2 = Vector2.ZERO
@@ -95,8 +106,15 @@ func _ready() -> void:
 	camera.make_current()
 	paw_trail = PawTrail.new()
 	ground_layer.add_child(paw_trail)
+	light_pools = LightPools.new()
+	ground_layer.add_child(light_pools)
 	if player != null:
 		player.position = Layout.PLAYER_START
+
+
+func _enter_tree() -> void:
+	if not EventBus.boss_phase_changed.is_connected(_on_boss_phase_changed):
+		EventBus.boss_phase_changed.connect(_on_boss_phase_changed)
 
 
 func _process(delta: float) -> void:
@@ -108,6 +126,8 @@ func _exit_tree() -> void:
 	# 慢動作只屬於這個場地;離開時一定回到正常速度。
 	CombatFx.time_scale = 1.0
 	_effect_resources.clear()
+	if EventBus.boss_phase_changed.is_connected(_on_boss_phase_changed):
+		EventBus.boss_phase_changed.disconnect(_on_boss_phase_changed)
 
 
 ## Repeated bursts reuse their assets until this arena leaves the tree.
@@ -190,17 +210,21 @@ func clear() -> void:
 			if child == paw_trail:
 				paw_trail.clear_prints()
 				continue
+			if child == light_pools:
+				light_pools.clear_pools()
+				continue
 			for group: StringName in [ExpOrb.GROUP, TreasureChest.GROUP, Snack.SNACK_GROUP]:
 				if child.is_in_group(group):
 					child.remove_from_group(group)
 			child.queue_free()
 	for child in get_children():
-		if child is ScreenTint:
+		if child is ScreenTint or child is PhaseVignette:
 			child.queue_free()
 	if combo != null:
 		combo.reset()
 	_slots.clear()
 	_cinema_left = 0.0
+	_beat_left = 0.0
 	if camera != null:
 		camera.zoom = Vector2.ONE
 		camera.position = SafeArea.GAME_CENTER
@@ -504,6 +528,43 @@ func is_boss_cinema_active() -> bool:
 func stamp_paw(world_pos: Vector2, heading: Vector2) -> void:
 	if paw_trail != null and is_instance_valid(paw_trail):
 		paw_trail.stamp(world_pos, heading, GameState.chapter)
+	Footsteps.step()
+
+
+## 在地面亮起一圈柔和的光(v1.4)。「減少閃光」開啟時不亮,傳回 false。
+func cast_light(world_pos: Vector2, radius: float, color: Color, life: float = 0.35, strength: float = 1.0) -> bool:
+	if light_pools == null or not is_instance_valid(light_pools):
+		return false
+	return light_pools.cast(world_pos, radius, color, life, strength)
+
+
+## 頭目進入第二(或第三)階段的轉場(v1.4)。只是演出:鏡頭輕推、畫面四邊亮一圈、頭目腳下一圈光。
+## 不改 CombatFx.time_scale,所以戰鬥的時間、數值與重播結果完全不變。
+func play_phase_beat(phase: int) -> void:
+	if phase < 2:
+		return
+	_beat_left = maxf(0.05, phase_beat_time)
+	var glow := Color(0.92, 0.42, 0.98) if GameState.chapter == 6 else Color(1.0, 0.5, 0.28)
+	if ControlsConfig.reduce_flashes():
+		return
+	var vignette := PhaseVignette.new()
+	vignette.color = glow
+	vignette.duration = phase_beat_vignette_time
+	add_child(vignette)
+	for node in get_enemies():
+		var boss := node as BossBase
+		if boss != null and is_instance_valid(boss) and not boss.is_queued_for_deletion():
+			cast_light(boss.global_position, 54.0, glow, 0.9, 0.9)
+	if light_pools != null and light_pools.active_count() == 0:
+		cast_light(SafeArea.GAME_CENTER, 60.0, glow, 0.9, 0.6)
+
+
+func is_phase_beat_active() -> bool:
+	return _beat_left > 0.0
+
+
+func _on_boss_phase_changed(phase: int) -> void:
+	play_phase_beat(phase)
 
 
 func _update_camera(delta: float) -> void:
@@ -516,14 +577,24 @@ func _update_camera(delta: float) -> void:
 		_shake_time += delta * feel.shake_frequency
 		var amount := feel.max_shake_offset * pow(trauma, feel.trauma_power)
 		offset += Vector2(_noise.get_noise_2d(_shake_time, 0.0), _noise.get_noise_2d(0.0, _shake_time + 100.0)) * 2.0 * amount
+	var beat_zoom := 0.0
+	if _beat_left > 0.0:
+		_beat_left = maxf(0.0, _beat_left - delta)
+		if not ControlsConfig.reduce_motion():
+			# 很快推近、慢慢放開(像被震了一下)。
+			var beat_t := 1.0 - _beat_left / maxf(phase_beat_time, 0.001)
+			beat_zoom = phase_beat_zoom * sin(pow(beat_t, 0.45) * PI)
 	if _cinema_left > 0.0:
 		_cinema_left = maxf(0.0, _cinema_left - delta)
 		var progress := 1.0 - (_cinema_left / maxf(_cinema_total, 0.001))
 		var pulse := sin(progress * PI)
 		var eased := pulse * pulse
-		var zoom_val := 1.0 + 0.14 * eased
+		var zoom_val := 1.0 + 0.14 * eased + beat_zoom
 		camera.zoom = Vector2(zoom_val, zoom_val)
 		camera.position = SafeArea.GAME_CENTER + _cinema_focus * eased
+	elif beat_zoom > 0.0:
+		camera.zoom = Vector2.ONE * (1.0 + beat_zoom)
+		camera.position = SafeArea.GAME_CENTER
 	elif camera != null and (camera.zoom != Vector2.ONE or camera.position != SafeArea.GAME_CENTER):
 		camera.zoom = Vector2.ONE
 		camera.position = SafeArea.GAME_CENTER

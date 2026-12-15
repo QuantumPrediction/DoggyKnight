@@ -127,6 +127,8 @@ static func texture(id: String) -> Texture2D:
 			if hd_title != null:
 				_textures[id] = hd_title
 				return hd_title
+		if id.begins_with("motion/"):
+			HdArt.sprite_sheet(id)      # 連同高清版一起預先載入,第一次出招才不會卡一下
 		var webp := ROOT + id + ".webp"
 		var png := ROOT + id + ".png"
 		var path := webp if (id.begins_with("characters/") or ResourceLoader.exists(webp)) else png
@@ -162,8 +164,35 @@ static func cell(id: String, column: int, row: int, columns: int = 4, rows: int 
 		elif FIXED_CUTS.has(id):
 			tex.region = FIXED_CUTS[id].get(Vector2i(column, row), tex.region)
 		tex.filter_clip = true
+		# 有 2 倍高清版時記下來;真正要畫的時候才用 fine() 取出高清的那一格。
+		# 這一格本身仍指向原圖:格子大小、掛點、腳底基準線與既有合約都不變。
+		if HdArt.has_sprite_sheet(id):
+			tex.set_meta(&"fine_id", id)
 		cells[key] = tex
 	return cells[key] as Texture2D
+
+
+## 繪製用:有高清版就傳回高清的那一格,否則傳回原圖。畫進同一個矩形,位置完全相同。
+## 高清圖在第一次要畫的時候才載入(戰鬥角色另外在進場時預先載入),只看縮圖的畫面不會多佔記憶體。
+static func fine(tex: Texture2D) -> Texture2D:
+	if tex == null or not tex.has_meta(&"fine_id"):
+		return tex
+	if not HdArt.sprites_enabled:
+		return tex
+	if not tex.has_meta(&"fine"):
+		var cell_tex := tex as AtlasTexture
+		var sharp_sheet := HdArt.sprite_sheet(String(tex.get_meta(&"fine_id")))
+		if cell_tex == null or cell_tex.atlas == null or sharp_sheet == null:
+			tex.remove_meta(&"fine_id")
+			return tex
+		var grow := sharp_sheet.get_size() / cell_tex.atlas.get_size()
+		var sharp := AtlasTexture.new()
+		sharp.atlas = sharp_sheet
+		sharp.region = Rect2(cell_tex.region.position * grow, cell_tex.region.size * grow)
+		sharp.filter_clip = true
+		tex.set_meta(&"fine", sharp)
+	return tex.get_meta(&"fine") as Texture2D
+
 
 static func actor(code: String, pose: int = 0) -> Texture2D:
 	if code == "camp_goldie" or code == "scarecrow_archer":

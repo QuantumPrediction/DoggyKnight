@@ -725,7 +725,8 @@ func _apply_animation() -> void:
 	if absf(facing.x) > 0.05:
 		sprite.flip_h = facing.x < 0.0
 	if _light != null:
-		_light.visible = state == State.ACTIVE and sprite.visible
+		# 活畫的頭目已經把眼睛、水晶的光畫在圖上(BossPaint),舊的像素光暈位置對不上,就不再顯示。
+		_light.visible = state == State.ACTIVE and sprite.visible and not has_meta(&"painted_light")
 		_light.position = sprite.position + Vector2(-light_offset.x if sprite.flip_h else light_offset.x, light_offset.y)
 	_play(&"hurt" if _hurt_left > 0.0 else anim_state)
 
@@ -812,7 +813,9 @@ func _draw() -> void:
 		for i in dashes:
 			var a := _age * 1.6 + TAU * float(i) / float(dashes)
 			draw_arc(Vector2.ZERO, w + 7.0 + pulse, a, a + 0.32, 3, Color(ELITE_SPARK, 0.7 + 0.3 * pulse), 2.0)
-	draw_circle(Vector2.ZERO, w, Color(0, 0, 0, 0.22))
+	# 頭目另有柔邊陰影(BossPresence),這裡就不再畫硬邊的圓。
+	if not has_meta(&"soft_shadow"):
+		draw_circle(Vector2.ZERO, w, Color(0, 0, 0, 0.22))
 	draw_set_transform(Vector2.ZERO)
 	if aura:
 		# 往上飄的火星。

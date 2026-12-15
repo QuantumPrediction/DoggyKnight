@@ -10,6 +10,9 @@ const LEGACY_CORE_HERO_SIZE := Vector2(720.0, 240.0)
 const LEGACY_PHASE_HERO_SIZE := Vector2(512.0, 256.0)
 
 static var _cache: Dictionary = {}
+static var _known: Dictionary = {}
+## 對照用:設成 false 之後建立的角色格子不帶高清版(前後對比截圖與測試使用)。
+static var sprites_enabled: bool = true
 
 
 static func _load_hd(rel_path: String) -> Texture2D:
@@ -50,6 +53,23 @@ static func hero_codex(hero_id: StringName) -> Texture2D:
 	return _load_hd("heroes/%s.webp" % key)
 
 
+## 戰鬥角色的 2 倍高清圖(v1.4)。id 例如 "motion/knight";沒有高清版時傳回 null。
+## 高清圖的每一格剛好是原圖的整數倍,所以原圖的格子、掛點與腳底基準線全部沿用。
+static func sprite_sheet(id: String) -> Texture2D:
+	if id.is_empty() or not sprites_enabled:
+		return null
+	return _load_hd("sprites/%s.webp" % id)
+
+
+## 有沒有這張圖的高清版(只查檔案在不在,不載入)。
+static func has_sprite_sheet(id: String) -> bool:
+	if id.is_empty():
+		return false
+	if not _known.has(id):
+		_known[id] = ResourceLoader.exists(HD_ROOT + "sprites/%s.webp" % id)
+	return bool(_known[id])
+
+
 static func scale_region(legacy_region: Rect2, legacy_size: Vector2, texture: Texture2D) -> Rect2:
 	if texture == null or legacy_size.x <= 0.0 or legacy_size.y <= 0.0:
 		return legacy_region
@@ -69,3 +89,4 @@ static func scale_region(legacy_region: Rect2, legacy_size: Vector2, texture: Te
 
 static func clear_cache() -> void:
 	_cache.clear()
+	_known.clear()

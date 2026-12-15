@@ -29,6 +29,23 @@ var _frame_driven := false
 var _frame_dirty := true
 var _last_flip_h := false
 var _last_flip_v := false
+## v1.4 動作補間:彈簧式的前傾、起伏與壓縮伸展(ActorMotion),以及跑步姿勢之間的交融。
+var _motion: ActorMotion
+var _body: CharacterBody2D
+var _anchor := Vector2.ZERO
+var _motion_anim: StringName = &""
+var _motion_windup := false
+var _mix_tex: Texture2D
+var _mix_rect := Rect2()
+var _mix := 0.0
+## v1.4 頭目活畫:披風、翅膀、尾巴自己擺動,加上場上的光與落地陰影(BossPaint、BossPresence)。
+var _living: BossPaint
+## 每個姿勢的最後一小段才融入下一個姿勢(一兩幀):只是把「跳格」磨圓,不會拖出殘影。
+## 側面跑步一圈有 8 個姿勢,上下與斜向一圈只有 4 拍,所以後者的交融段比例要減半。
+const STRIDE_MIX_START := 0.7
+const SLOW_STRIDE_MIX_START := 0.85
+const ACTION_ANIMS: Array[StringName] = [&"attack", &"guard", &"slam", &"cast", &"play", &"throw", &"breath",
+	&"roar", &"slash", &"heal", &"zap", &"ink", &"summon"]
 
 func _ready() -> void:
 	sprite = get_parent() as AnimatedSprite2D
@@ -87,6 +104,22 @@ func _ready() -> void:
 	# These actors use discrete SpriteFrames. Directional walkers, waking dogs,
 	# mutable chest tiers and hero poses also depend on live gameplay state.
 	_frame_driven = _walker == null and (_bridge == null or _bridge.phantom) and actor_code not in ["goldie", "camp_goldie", "chest"] and not sprite is OneShotFx
+	_body = sprite.get_parent() as CharacterBody2D
+	if _body != null and actor_code != "chest" and not sprite is OneShotFx:
+		_motion = ActorMotion.new()
+		_motion_anim = sprite.animation
+	if _body is EnemyBase and BossPaint.has_profile(actor_code):
+		_living = BossPaint.new(actor_code)
+		use_parent_material = false
+		material = _living.material
+		_body.set_meta(&"painted_light", true)
+		# 記號要到本體下一次更新動畫才生效;已經亮著的像素光點現在就收起來。
+		var pixel_glow := _body.get_node_or_null(^"Light") as CanvasItem
+		if pixel_glow != null:
+			pixel_glow.visible = false
+		# 氣場與柔邊陰影只給真正的頭目;分身與殘影只有活畫,不搶戲。
+		if _body is BossBase and _body.get(&"phantom") != true:
+			BossPresence.attach(_body, sprite, BossPaint.profile(actor_code).get("aura", {}))
 	if _frame_driven:
 		sprite.frame_changed.connect(_invalidate_frame)
 		sprite.animation_changed.connect(_invalidate_frame)
@@ -104,6 +137,63 @@ func _process(delta: float) -> void:
 		var opacity := 1.0 - 0.43 * cover if offset.y >= 0.0 else 1.0
 		modulate.a = move_toward(modulate.a, opacity, delta * 4.0)
 	_update()
+	_move(delta)
+	if _living != null:
+		_living.tick(delta * CombatFx.time_scale, sprite.material as ShaderMaterial, ControlsConfig.reduce_motion())
+
+
+## 動作補間:依目前的速度、步伐與動畫,推動彈簧;姿態有變就重畫。不改任何戰鬥狀態。
+func _move(delta: float) -> void:
+	if _motion == null or sprite == null:
+		return
+	if ControlsConfig.reduce_motion() or not is_instance_valid(_body):
+		if not _motion.is_still():
+			_motion.reset()
+			queue_redraw()
+		_motion_anim = sprite.animation
+		_motion_windup = false
+		return
+	var anim := sprite.animation
+	var side := -1.0 if scale.x < 0.0 else 1.0
+	var windup := _player != null and anim == &"attack" and sprite.frame == 0 and not sprite.is_playing()
+	if _player != null and _player.illustrated_revive_phase() >= 0.0:
+		_motion.aim(0.0, -1.0)
+	elif windup:
+		_motion.wind_up(side)
+	else:
+		var cycle := -1.0
+		if _player != null:
+			if _player.stride_moving:
+				cycle = _player.stride_cycle
+		elif anim == &"run" and _body.velocity.length_squared() > 1.0 and sprite.sprite_frames != null:
+			var count := maxi(1, sprite.sprite_frames.get_frame_count(anim))
+			cycle = (sprite.frame + sprite.frame_progress) / count
+		var moving := cycle >= 0.0 or (_player != null and _player.is_dashing())
+		_motion.aim(_body.velocity.x if moving else 0.0, cycle, _player != null and _player.is_dashing())
+	if _motion_windup and not windup and anim == &"attack":
+		_motion.release(side)
+	elif anim != _motion_anim:
+		if anim == &"hurt":
+			_motion.kick(ActorMotion.HURT_KICK)
+		elif anim == &"victory":
+			_motion.kick(ActorMotion.CHEER_KICK)
+		elif anim in ACTION_ANIMS:
+			if _player != null:
+				if not windup:
+					_motion.release(side)
+			else:
+				_motion.kick(ActorMotion.FOE_ACTION_KICK)
+	_motion_anim = anim
+	_motion_windup = windup
+	if _motion.step(delta * CombatFx.time_scale):
+		queue_redraw()
+
+
+## 目前的變形矩陣(沒有動作補間時是單位矩陣)。
+func motion_matrix() -> Transform2D:
+	if _motion == null:
+		return Transform2D.IDENTITY
+	return _motion.matrix(_anchor, -1.0 if scale.x < 0.0 else 1.0)
 
 func _hero_leveled_up(level: int) -> void:
 	if _worn.set_hero_level(level):
@@ -135,6 +225,10 @@ func _update() -> void:
 	_wake_next = null
 	_revive_blend = 0.0
 	_revive_next = null
+	var previous_mix := _mix
+	var mix_next: Texture2D = null
+	_mix = 0.0
+	var blend_strides := not ControlsConfig.reduce_motion()
 	var painted_rt_attack := false
 	var active_rt := RoundTableHeroes.active_hero() if _player != null else &""
 	if _player != null and active_rt != &"":
@@ -160,9 +254,14 @@ func _update() -> void:
 		var cycle := _player.stride_cycle if travel else (sprite.frame + sprite.frame_progress) / count
 		revive_phase = _player.illustrated_revive_phase()
 		if diagonal:
-			var step: int = [0, 1, 2, 1][clampi(floori(cycle * 4.0), 0, 3)] if moving else 1
-			var column := step + (3 if _run_view == RunView.REAR_DIAGONAL else 0)
+			var beat := clampi(floori(cycle * 4.0), 0, 3)
+			var step: int = [0, 1, 2, 1][beat] if moving else 1
+			var rear := 3 if _run_view == RunView.REAR_DIAGONAL else 0
+			var column := step + rear
 			texture = StoryArt.cell("motion/diagonal_" + String(id), column, 0, 6, 1)
+			if moving and blend_strides:
+				mix_next = StoryArt.cell("motion/diagonal_" + String(id), int([0, 1, 2, 1][(beat + 1) % 4]) + rear, 0, 6, 1)
+				_mix = _stride_mix(cycle * 4.0, SLOW_STRIDE_MIX_START)
 			flip = heading.x < 0.0
 		elif Characters.IDS.find(id) >= 3:
 			premium_pose = StoryArt.character_motion_pose(sprite, heading)
@@ -170,13 +269,20 @@ func _update() -> void:
 			flip = (premium_pose < 8 or premium_pose == 15) and heading.x < 0.0
 		elif _run_view != RunView.SIDE:
 			if moving:
-				texture = StoryArt.cell("motion/vertical_" + String(role), clampi(floori(cycle * 4.0), 0, 3), _run_view - 1, 4, 2)
+				var pace := clampi(floori(cycle * 4.0), 0, 3)
+				texture = StoryArt.cell("motion/vertical_" + String(role), pace, _run_view - 1, 4, 2)
+				if blend_strides:
+					mix_next = StoryArt.cell("motion/vertical_" + String(role), (pace + 1) % 4, _run_view - 1, 4, 2)
+					_mix = _stride_mix(cycle * 4.0, SLOW_STRIDE_MIX_START)
 			else:
 				texture = StoryArt.cell("motion/settle_" + String(role), int(_player.stride_settle_left <= 0.0), _run_view - 1, 2, 2)
 			flip = false
 		elif travel:
 			if moving:
 				texture = StoryArt.hero_stride(role, floori(cycle * 8.0))
+				if blend_strides:
+					mix_next = StoryArt.hero_stride(role, (floori(cycle * 8.0) + 1) % 8)
+					_mix = _stride_mix(cycle * 8.0, STRIDE_MIX_START)
 			elif _player.stride_settle_left > 0.0:
 				var foot := floori(cycle * 2.0 + 0.5) % 2
 				texture = StoryArt.hero_stride(role, 4 * foot)
@@ -243,12 +349,24 @@ func _update() -> void:
 		_revive_next_rect = second.rect
 		_revive_next_mirror = bool(second.flip) != flip
 		_revive_blend = smoothstep(0.45, 1.0, phase - index)
+	var mix_rect := Rect2()
+	if mix_next == null or mix_next == texture or revive_phase >= 0.0:
+		_mix = 0.0
+		mix_next = null
+	else:
+		mix_rect = _paint_rect(mix_next, origin, size, -1, true)
+		mix_rect.position += sprite.offset
 	if _player != null:
 		var sole := at.y + size.y * (1.0 if active_rt != &"" else StoryArt.HERO_SOLE_Y / StoryArt.HERO_TILE.y)
 		var anchor := Vector2(at.x + size.x * 0.5, sole)
 		rect = _enlarge(rect, anchor)
 		if _revive_next != null:
 			_revive_next_rect = _enlarge(_revive_next_rect, anchor)
+		if mix_next != null:
+			mix_rect = _enlarge(mix_rect, anchor)
+		_anchor = anchor
+	else:
+		_anchor = Vector2(at.x + size.x * 0.5, at.y + size.y * 0.96)
 	var breath := 1.0
 	if actor_code == "goldie" and revive_phase < 0.0 and sprite.animation in [&"idle", &"sleep"]:
 		breath += 0.012 * sin(TAU * (sprite.frame + sprite.frame_progress) / count)
@@ -257,11 +375,20 @@ func _update() -> void:
 	position.y = (at.y + size.y * StoryArt.HERO_SOLE_Y / StoryArt.HERO_TILE.y) * (1.0 - breath) * (-1.0 if sprite.flip_v else 1.0)
 	sprite.self_modulate.a = 0.0 if texture != null else 1.0
 	var charging := _charge != null and sprite.animation == &"attack" and sprite.frame == 0 and not sprite.is_playing()
-	if charging != _charging or texture != _tex or rect != _rect or previous_blend != _wake_blend or previous_revive_blend != _revive_blend:
+	if charging != _charging or texture != _tex or rect != _rect or previous_blend != _wake_blend or previous_revive_blend != _revive_blend \
+			or previous_mix != _mix or mix_next != _mix_tex:
 		_charging = charging
 		_tex = texture
 		_rect = rect
+		_mix_tex = mix_next
+		_mix_rect = mix_rect
 		queue_redraw()
+
+
+## 步伐相位(整數部分是第幾個姿勢)換成交融程度:姿勢的前段不動,後段才慢慢換成下一個。
+static func _stride_mix(phase: float, start: float) -> float:
+	var within := phase - floorf(phase)
+	return smoothstep(start, 1.0, within)
 
 
 func _enlarge(rect: Rect2, anchor: Vector2) -> Rect2:
@@ -341,21 +468,33 @@ func _drawing(count: int) -> Texture2D:
 
 func _draw() -> void:
 	if _tex != null:
+		var rig := motion_matrix()
 		if _revive_next != null:
-			_draw_combat_paint(_tex, _rect, 1.0 - _revive_blend, false)
+			_draw_combat_paint(_tex, _rect, 1.0 - _revive_blend, false, rig)
 			if _revive_blend > 0.0:
-				_draw_combat_paint(_revive_next, _revive_next_rect, _revive_blend, _revive_next_mirror)
+				_draw_combat_paint(_revive_next, _revive_next_rect, _revive_blend, _revive_next_mirror, rig)
 		elif _wake_blend > 0.0 and _wake_next != null:
-			draw_texture_rect(_tex, _rect, false, Color(1, 1, 1, 1.0 - _wake_blend))
-			draw_texture_rect(_wake_next, _rect, false, Color(1, 1, 1, _wake_blend))
+			draw_texture_rect(StoryArt.fine(_tex), _rect, false, Color(1, 1, 1, 1.0 - _wake_blend))
+			draw_texture_rect(StoryArt.fine(_wake_next), _rect, false, Color(1, 1, 1, _wake_blend))
+		elif _mix > 0.0 and _mix_tex != null:
+			# 兩段式交融:前半段舊姿勢不透明、新姿勢淡入;後半段新姿勢不透明、舊姿勢淡出。
+			# 身體重疊的地方永遠有一張是不透明的,所以不會變成半透明。
+			_draw_combat_paint(_tex, _rect, minf(1.0, 2.0 * (1.0 - _mix)), false, rig)
+			_draw_combat_paint(_mix_tex, _mix_rect, minf(1.0, 2.0 * _mix), false, rig)
 		elif _worn != null:
-			_worn.draw_hero(self, _tex, _rect)
+			_worn.draw_hero(self, _tex, _rect, Color.WHITE, rig)
 			if _charging:
+				draw_set_transform_matrix(rig)
 				_draw_charge()
+				draw_set_transform_matrix(Transform2D.IDENTITY)
 		elif _stroke != null:
 			_draw_strike()
+		elif _living != null:
+			_living.draw(self, _tex, _rect, rig)
 		else:
-			draw_texture_rect(_tex, _rect, false)
+			draw_set_transform_matrix(rig)
+			draw_texture_rect(StoryArt.fine(_tex), _rect, false)
+			draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
 func _draw_charge() -> void:
@@ -384,12 +523,12 @@ func _draw_strike() -> void:
 	draw_texture_rect(_tex, _rect, false, Color(1, 1, 1, 1.0 - strength * 0.72))
 
 
-func _draw_combat_paint(texture: Texture2D, rect: Rect2, opacity: float, mirrored: bool) -> void:
+func _draw_combat_paint(texture: Texture2D, rect: Rect2, opacity: float, mirrored: bool, rig := Transform2D.IDENTITY) -> void:
 	var tint := Color(1, 1, 1, opacity)
-	var basis := Transform2D(Vector2(-1, 0), Vector2(0, 1), Vector2.ZERO) if mirrored else Transform2D.IDENTITY
+	var basis := rig * (Transform2D(Vector2(-1, 0), Vector2(0, 1), Vector2.ZERO) if mirrored else Transform2D.IDENTITY)
 	if _worn != null:
 		_worn.draw_hero(self, texture, rect, tint, basis)
 	else:
 		draw_set_transform_matrix(basis)
-		draw_texture_rect(texture, rect, false, tint)
+		draw_texture_rect(StoryArt.fine(texture), rect, false, tint)
 		draw_set_transform_matrix(Transform2D.IDENTITY)

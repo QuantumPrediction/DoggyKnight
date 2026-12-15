@@ -400,9 +400,10 @@ func _trigger_perfect_dodge() -> void:
 	_publish_combat_readiness()
 	CombatFx.ring(self, global_position, 4.0, 26.0, 0.34, Color("ffe38a"), 2.0, true)
 	CombatFx.ring(self, global_position, 2.0, 16.0, 0.24, Color("99f3ff"), 1.2, true)
+	CombatFx.light(self, global_position, 30.0, Color("99f3ff"), 0.4, 0.8)
 	CombatFx.sfx(&"evolve", &"crit")
 	CanineVoice.play(&"alert", &"", -5.5)
-	CombatFx.haptic(&"medium")
+	Haptics.play_pattern(&"perfect_dodge")
 	_maybe_trigger_wind_tempest_step()
 	_maybe_trigger_water_renewal()
 	if is_inside_tree():
@@ -749,6 +750,10 @@ func _spawn_trail(attack_range: float, power: bool, circle_cut := false) -> void
 	trail.fade_time = feel.trail_fade_time
 	CombatFx.layer_for(self).add_child(trail)
 	trail.global_position = global_position + Vector2(0, -2)
+	# v1.4:刀光掃過的地面亮一下(回馬圓斬在腳下,平常在前方)。
+	var light_at := global_position if circle_cut else global_position + facing.normalized() * attack_range * 0.55
+	CombatFx.light(self, light_at, attack_range * (1.15 if circle_cut else 0.9), trail.color, 0.3,
+			0.9 if power else 0.55)
 
 
 func _strike(enemy: Node2D, damage: int, knockback: float,
@@ -839,6 +844,10 @@ func use_ultimate() -> bool:
 	if sparks != null and ControlsConfig.reduce_flashes():
 		sparks.hide()
 	_ult_left = windup
+	if windup > 0.0:
+		# 蓄力:腳下的光慢慢聚起來,手上四拍漸強(斬下那一刻另有 heavy)。
+		CombatFx.light(self, global_position, 34.0, Color("ffe38a"), windup + 0.22, 0.7)
+		Haptics.play_pattern(&"ultimate_charge", windup / 0.32)
 	_emit_loyalty()
 	EventBus.ultimate_used.emit()
 	_trigger_round_table_companion_rally()
@@ -947,6 +956,7 @@ func _ultimate_strike() -> void:
 	Sfx.play(&"ultimate")
 	CanineVoice.play(&"attack", &"", -4.5)
 	CombatFx.haptic(feel.haptic_ultimate)
+	CombatFx.light(self, burst_at, tuning.ultimate_radius * 1.15, Color("ffd980"), 0.75, 1.0)
 	if not ControlsConfig.reduce_flashes():
 		CombatFx.trauma(self, feel.trauma_ultimate)
 	if loadout.id == &"knight":
@@ -1801,6 +1811,8 @@ func _on_companion_counter(bonus: float) -> void:
 		_companion_counter_pending = true
 		_publish_combat_readiness()
 		CombatFx.ring(self, global_position, 3.0, 18.0, 0.3, Color("edce75"), 1.5)
+		CombatFx.light(self, global_position, 26.0, Color("edce75"), 0.4, 0.7)
+		Haptics.play_pattern(&"guard_counter")
 
 
 # Charge feedback uses the same combat clock and consumption points as damage.

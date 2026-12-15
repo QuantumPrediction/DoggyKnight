@@ -120,6 +120,16 @@ static func ring(host: Node, at: Vector2, from_radius: float, to_radius: float, 
 	return fx
 
 
+## 在世界座標 at 的地面亮起一圈柔和的光(v1.4;揮劍、法術、命中、必殺技)。
+## 只是演出;不在場地內、或「減少閃光」開啟時不做任何事,傳回 false。
+static func light(host: Node, at: Vector2, radius: float, color: Color, life: float = 0.35,
+		strength: float = 1.0) -> bool:
+	var arena := find_arena(host)
+	if arena == null or not arena.has_method(&"cast_light"):
+		return false
+	return bool(arena.call(&"cast_light", at, radius, color, life, strength))
+
+
 # --- 一次性粒子(DEV_PLAN 4.10) -----------------------------------------------------
 
 ## 在世界座標 at 噴一次 assets/fx/particles/<名稱>.tscn。

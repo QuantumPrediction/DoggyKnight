@@ -213,6 +213,11 @@ func _ready() -> void:
 
 func _bind_focus() -> void:
 	var order: Array[Button] = choices.duplicate()
+	# 圓桌英雄的按鈕也要能用手把的十字鍵走到(v1.4)。
+	if _rt_row != null and _rt_row.visible:
+		for rt_button in _rt_buttons:
+			if is_instance_valid(rt_button) and rt_button.is_inside_tree() and not rt_button.disabled:
+				order.append(rt_button)
 	if _wardrobe_box != null and _wardrobe_box.visible:
 		order.append_array(_wardrobe_buttons)
 	if access_panel != null:

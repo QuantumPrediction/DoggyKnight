@@ -427,6 +427,98 @@ func _check() -> void:
 			quit(1)
 			return
 	print("PLANB_HD_PCK_OK: 13/13 Batch 1 Ultra-HD assets verified in packed mobile PCK")
+	# v1.4 Phase 2:六種地面的腳步聲、地面光暈、天氣層與節奏震動都要在手機包裡。
+	# 這幾支腳本會用到 autoload(GameState、Sfx),所以在這裡才載入,不能在檔案開頭直接寫類別名稱。
+	var footsteps := load("res://ui/audio/footsteps.gd") as GDScript
+	var light_pools := load("res://game/combat/light_pools.gd") as GDScript
+	var weather := load("res://ui/illustrated/biome_weather.gd") as GDScript
+	var haptics := load("res://core/haptics.gd") as GDScript
+	if footsteps == null or light_pools == null or weather == null or haptics == null:
+		push_error("Phase 2 game-feel scripts are missing from PCK")
+		quit(1)
+		return
+	var surfaces: Array = footsteps.get_script_constant_map().get("SURFACES", [])
+	if surfaces.size() != 6:
+		push_error("Expected 6 footstep surfaces in PCK, found %d" % surfaces.size())
+		quit(1)
+		return
+	for surface: StringName in surfaces:
+		if footsteps.call(&"stream_for", surface) == null:
+			push_error("Missing footstep foley in PCK: %s" % surface)
+			quit(1)
+			return
+	var worlds: Array = (load("res://ui/illustrated/art_catalog.gd") as GDScript).get_script_constant_map().get("WORLDS", [])
+	var stages_checked := 0
+	for stage_row: Array in worlds:
+		for stage_id: String in stage_row:
+			stages_checked += 1
+			if not surfaces.has(footsteps.call(&"surface_for", stage_id)):
+				push_error("Stage without a footstep surface: " + stage_id)
+				quit(1)
+				return
+	var weather_consts := weather.get_script_constant_map()
+	var weather_kinds: Dictionary = weather_consts.get("Kind", {})
+	var weather_counts: Dictionary = weather_consts.get("COUNTS", {})
+	var patterns: Dictionary = haptics.get_script_constant_map().get("PATTERNS", {})
+	if stages_checked != 36 or light_pools.call(&"glow_texture") == null or weather_kinds.size() != 10 \
+			or weather_counts.size() != weather_kinds.size() or patterns.size() != 3:
+		push_error("Phase 2 game-feel layer is incomplete in PCK")
+		quit(1)
+		return
+	print("PHASE2_FEEL_PCK_OK: 6 footstep surfaces across 36 stages, light pools, 10 weather kinds and 3 haptic patterns verified")
+	# v1.4:戰鬥角色的 2 倍高清圖。每一張都要在手機包裡,而且剛好是原圖的 2 倍,格子才對得上。
+	var art_catalog := load("res://ui/illustrated/art_catalog.gd") as GDScript
+	var hd_art := load("res://ui/illustrated/hd_art.gd") as GDScript
+	var sharp_ids: Array[String] = ["bosses_royal", "bosses_avalon"]
+	for sheet: String in ["knight", "mage", "archer", "stride_knight", "stride_mage", "stride_archer",
+			"vertical_knight", "vertical_mage", "vertical_archer", "settle_knight", "settle_mage", "settle_archer",
+			"reactions", "diagonal_bulldog", "diagonal_scarecrow", "diagonal_scarecrow_archer",
+			"scarecrow_swing", "archer_draw", "bridge_knight", "round_table_strikes"]:
+		sharp_ids.append("motion/" + sheet)
+	for character: String in ["golden_knight", "moon_sage", "forest_ranger", "dawn_knight", "shield_warden", "storm_weaver"]:
+		for move: String in ["diagonal_", "revive_", "wake_"]:
+			sharp_ids.append("motion/" + move + character)
+	for sharp_id: String in sharp_ids:
+		var plain := art_catalog.call(&"texture", sharp_id) as Texture2D
+		var sharp := hd_art.call(&"sprite_sheet", sharp_id) as Texture2D
+		if plain == null or sharp == null or sharp.get_size() != plain.get_size() * 2.0:
+			push_error("Missing or mis-sized HD combat sprite sheet in PCK: " + sharp_id)
+			quit(1)
+			return
+	var hero_cell := art_catalog.call(&"cell", "motion/knight", 0, 0, 3, 3) as Texture2D
+	var sharp_cell := art_catalog.call(&"fine", hero_cell) as AtlasTexture
+	if sharp_cell == null or sharp_cell == hero_cell or sharp_cell.region.size != (hero_cell as AtlasTexture).region.size * 2.0 \
+			or load("res://ui/illustrated/actor_motion.gd") == null:
+		push_error("HD combat sprites or the motion rig are not wired up in PCK")
+		quit(1)
+		return
+	print("CHARACTER_HD_PCK_OK: %d combat sprite sheets at exactly 2x, sharp cells and motion rig verified" % sharp_ids.size())
+	# v1.4:頭目「活畫」。部位資料、著色器與氣場都要在手機包裡,而且每隻頭目四個姿勢都有資料。
+	var boss_paint := load("res://ui/illustrated/boss_paint.gd") as GDScript
+	var boss_presence := load("res://ui/illustrated/boss_presence.gd") as GDScript
+	var living_shader := load("res://ui/illustrated/boss_living.gdshader") as Shader
+	if boss_paint == null or boss_presence == null or living_shader == null:
+		push_error("Boss living-paint scripts or shader are missing from PCK")
+		quit(1)
+		return
+	var living: Dictionary = boss_paint.call(&"data")
+	var living_bosses: Dictionary = living.get("bosses", {})
+	var living_poses := 0
+	for boss_code: String in ["black_knight", "green_knight", "morgana", "kraken", "red_dragon", "white_dragon", "mordred", "scarecrow_captain"]:
+		var boss_profile: Dictionary = living_bosses.get(boss_code, {})
+		var boss_poses: Array = boss_profile.get("poses", [])
+		var boss_cell := art_catalog.call(&"actor", boss_code, 0) as Texture2D
+		if boss_poses.size() != 4 or not boss_profile.has("aura") or boss_cell == null or art_catalog.call(&"fine", boss_cell) == boss_cell:
+			push_error("Boss living-paint data is incomplete in PCK: " + boss_code)
+			quit(1)
+			return
+		for boss_pose: Dictionary in boss_poses:
+			if (boss_pose.get("bones", []) as Array).is_empty():
+				push_error("Boss pose without a moving part in PCK: " + boss_code)
+				quit(1)
+				return
+			living_poses += 1
+	print("BOSS_LIVING_PCK_OK: %d bosses, %d poses with sway data, living-paint shader and presence layer verified" % [living_bosses.size(), living_poses])
 	print("PACK_OK: 6 chapters, %d levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, %d illustrated textures, production UI, %d music layers match the source audio packets; tests excluded" % [checked, art_count, score_layers])
 	pause.queue_free()
 	await process_frame
