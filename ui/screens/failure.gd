@@ -58,6 +58,10 @@ var _coach_card: PanelContainer
 var _coach_reason: Label
 var _coach_button: Button
 var _coach_kind: StringName = &""
+var _cover_face: Control
+var _cover_lines: VBoxContainer
+var _advisor_first: bool = false
+const COVER_MIN_HEIGHT := 40.0
 var _coach_target: StringName = &""
 
 
@@ -141,7 +145,9 @@ func _text(parent: Control, id: String, wording: String, points: int, color: Col
 	label.add_theme_font_size_override(&"font_size", points)
 	label.add_theme_color_override(&"font_color", color)
 	if wrap:
-		label.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+		# 英文在單字之間換行;中文與日文可以在任何字之間換行。
+		var is_latin := TranslationServer.get_locale().to_lower().begins_with("en")
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if is_latin else TextServer.AUTOWRAP_ARBITRARY
 	parent.add_child(label)
 	return label
 
@@ -162,6 +168,7 @@ func _build_cover() -> void:
 	face.clip_contents = true
 	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_cover.add_child(face)
+	_cover_face = face
 	_cover_art = TextureRect.new()
 	_cover_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_cover_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
@@ -189,6 +196,7 @@ func _build_cover() -> void:
 	lines.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	lines.offset_left = 4
 	lines.anchor_right = 0.73
+	_cover_lines = lines
 	_location = _text(lines, "RestLocation", "", 8, Color("f5d195"), true)
 	title_label = _text(lines, "RestingTitle", tr("UI_LEVEL_FAILED"), 12, Color("fff0cc"), true)
 	title_label.add_theme_font_override(&"font", DISPLAY_FACE)
@@ -196,6 +204,7 @@ func _build_cover() -> void:
 
 func _build_notes() -> void:
 	_scroll = ScrollContainer.new()
+	_scroll.follow_focus = true
 	_scroll.name = "RestNotes"
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
@@ -463,7 +472,10 @@ func _build_power_and_coach() -> void:
 	_coach_button = UiKit.button("", &"", Vector2(0, 22))
 	_coach_button.name = "AdvisorActionButton"
 	_coach_button.add_theme_font_size_override(&"font_size", 8)
-	_coach_button.focus_mode = Control.FOCUS_NONE
+	# 手把也要按得到這顆按鈕(v1.4):焦點順序在 _input 裡,排在最上面。
+	_coach_button.focus_mode = Control.FOCUS_ALL
+	_coach_button.focus_neighbor_left = NodePath(".")
+	_coach_button.focus_neighbor_right = NodePath(".")
 	_coach_button.pressed.connect(func() -> void:
 		if _coach_kind != &"":
 			advisor_action_pressed.emit(_coach_kind, _coach_target))
@@ -541,6 +553,8 @@ func _input(event: InputEvent) -> void:
 				order.push_front(revive_button)
 			if free_revive_button.visible and not free_revive_button.disabled:
 				order.push_front(free_revive_button)
+			if _coach_button != null and _coach_button.is_visible_in_tree() and not _coach_button.disabled:
+				order.push_front(_coach_button)
 			var index := order.find(view.gui_get_focus_owner())
 			order[posmod(index + (1 if down else -1), order.size())].grab_focus(true)
 			_confirm = null
@@ -563,12 +577,32 @@ func _layout() -> void:
 	if not is_inside_tree() or not is_instance_valid(_scroll):
 		return
 	var area := SafeArea.get_safe_rect()
+	# 標題換成兩行時(例如英文),封面跟著長高,不裁掉第二行。
+	if is_instance_valid(_cover_face) and is_instance_valid(_cover_lines):
+		_cover_face.custom_minimum_size.y = maxf(COVER_MIN_HEIGHT, _cover_lines.get_combined_minimum_size().y + 2.0)
 	var fixed := _panel.get_combined_minimum_size().y - _scroll.custom_minimum_size.y
 	var available := maxf(1.0, area.size.y - 8.0 - fixed)
+	_place_advisor(_notes.get_combined_minimum_size().y > available + 0.5)
 	_scroll.custom_minimum_size.y = minf(_notes.get_combined_minimum_size().y, available)
 	_panel.size = _panel.get_combined_minimum_size()
 	_panel.position = UiKit.center_in(area, _panel.size)
 	_stars.position = area.get_center()
+
+## 矮螢幕(小手機、平板)放不下全部內容時,把「戰力評估 + 對策建議」移到最上面,
+## 不必捲動就看得到;放得下時維持原本的順序(成績在上)。
+func _place_advisor(first: bool) -> void:
+	if _power_box == null or _coach_card == null or first == _advisor_first:
+		return
+	if not first and not is_instance_valid(_waves):
+		return
+	_advisor_first = first
+	if first:
+		_notes.move_child(_power_box, 0)
+		_notes.move_child(_coach_card, 1)
+	else:
+		_notes.move_child(_power_box, _waves.get_index() + 1)
+		_notes.move_child(_coach_card, _power_box.get_index() + 1)
+
 
 ## 這一章可以抽的提示編號。
 static func tips_for_chapter(chapter: int) -> Array[int]:

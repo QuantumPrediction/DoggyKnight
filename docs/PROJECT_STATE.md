@@ -1,5 +1,23 @@
 # 《黃金騎士》目前進度
 
+## 2026-12-15 · `1.4.0` · Phase 2 手感打磨第一批（分支 `claude/keen-darwin-op0wyz`，基準 `ac6a368`，尚未開 PR）
+
+擁有人選擇「先做 Phase 2 打磨」，並指示「[PR #80](https://github.com/QuantumPrediction/DoggyKnight/pull/80) 複驗通過才合併」。
+
+- **PR #80 已合併**：在 `1cc039e` 上獨立重跑全部檢查（Godot `1,429` 項 0 失敗、Web `32 / 32`、手機預檢 `8 / 8`、雙平台 PCK `104.47 MiB` 隔離讀回通過、5 個 live SDK 旗標皆 `false`）後，合併至 `claude/sleepy-hawking-8cvkvl` @ `ac6a368`。
+- **本批內容（只改演出與介面；戰鬥時間、數值、存檔、`EventBus`、`Sfx.IDS` 不變）**：
+  - 地面光暈 [`LightPools`](../game/combat/light_pools.gd)：揮劍、法術命中、完美閃避、護陣反擊、必殺技蓄力與斬下。
+  - 36 關各地天氣 [`BiomeWeather`](../ui/illustrated/biome_weather.gd)：花瓣、微塵、霧、螢火、海霧、泡泡、雪、蒸氣、火星、晶光；戰場中央自動變淡。
+  - 頭目轉階段演出（[`arena.gd`](../game/combat/arena.gd)＋[`PhaseVignette`](../game/combat/phase_vignette.gd)＋[`music.gd`](../ui/audio/music.gd)）：鏡頭輕推、四邊亮一圈、腳下光、配樂推升。**沒有**真的停頓戰鬥時間，重播結果不變。
+  - 六種地形腳步聲 [`Footsteps`](../ui/audio/footsteps.gd)（程式合成，約 28 KB，來源記於 [`docs/licenses.md`](licenses.md)）。
+  - 三種節奏震動（[`core/haptics.gd`](../core/haptics.gd)）：完美閃避、護陣反擊、必殺技蓄力。
+  - 戰敗畫面（[`failure.gd`](../ui/screens/failure.gd)）：矮螢幕與 iPad 上對策建議不必捲動、英文標題不再被裁、英文按單字換行。
+  - 手把：戰敗畫面的對策按鈕與選角畫面的圓桌英雄按鈕，十字鍵現在走得到（[`class_select.gd`](../ui/screens/class_select.gd)）。
+  - 版本號升為 `1.4.0`（`project.godot` 與 TestFlight 工作流程的預設值）。
+- **實測（[`docs/validation/v140-phase2-feel/README.md`](validation/v140-phase2-feel/README.md)）**：Godot **`1,445` 項 0 失敗**（新增 16 項 `test_v140_phase2_game_feel.gd`）、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **Android `109,582,176 B`／iOS `109,582,240 B`（`104.51 MiB`）< `500 MiB`**，隔離讀回通過 `PACK_OK`＋`PLANB_HD_PCK_OK`＋`PHASE2_FEEL_PCK_OK`；戰敗畫面排版三尺寸 × 三語 0 問題（修正前 `360×640` 有 35 個、iPad 有 15 個）；手把／旁白稽核 20 個畫面 0 問題；開場到可操作 `11.0` 秒（機器人節拍）；4 張軟體 OpenGL 實拍。
+- **還不能宣稱**：實機手感（震動、音量、120 Hz）、真人試玩數字、Plan B Batch 2–4 新畫作（此工作階段沒有繪圖工具，一張都沒畫）。見 [`docs/IMPOSSIBLE.md`](IMPOSSIBLE.md)。
+- **下一步／需要擁有人決定**：(1) 是否為本分支開草稿 PR；(2) Batch 2–4 的畫作由哪個有繪圖工具的工作階段製作；(3) 填入 4 組 Apple Secrets 後跑 TestFlight，在真機確認本批手感（F1）。
+
 ## 2026-12-15 · `1.3.0` · Plan B 全遊戲超高清升級 Batch 1／4（草稿 PR 分支 `feat/v130-planb-batch1-hd-visuals`，基準 `c75b0fb`，未合併）
 
 依擁有人拍板啟動 **Plan B 全遊戲超高清升級（`500 MiB` 容量上限，分批交付並附實機 OpenGL 前後對比）**，以獨立超高清層 [`assets/illustrated/hd/`](../assets/illustrated/hd/)＋[`HdArt`](../ui/illustrated/hd_art.gd) SSOT 完整保留先前 `ART_ORDER_01`–`04` 全量原畫與既有 SHA-256 契約，**5 大 live SDK 旗標維持 `false`**：

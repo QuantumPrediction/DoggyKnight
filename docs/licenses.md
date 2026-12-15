@@ -179,3 +179,7 @@ GPT Image 參照本作三套角色原畫，為各職業繪製正面與背面落�
 ## 王室補給商店（2026-12-04）
 
 `assets/illustrated/shop/royal_outfitter.webp` 是本作以 GPT Image 製作的原創森林商店背景。交付版僅轉為 WebP，不裁切、不調色、不加入文字。[提示詞、原稿與交付圖指紋](validation/mobile-phase2/art.md)。
+
+## 分地形腳步聲（2026-12-15，v1.4.0）
+
+`assets/sfx/steps/step_{grass,stone,wood,sand,snow,water}.wav` 六個腳步聲由本專案的 `tools/audio/make_footsteps.py` 以固定種子的雜訊與衰減正弦波合成（22,050 Hz 單聲道，共約 28 KB），沒有使用任何錄音或第三方取樣，屬本專案原創。重新執行該腳本會產生相同的檔案。

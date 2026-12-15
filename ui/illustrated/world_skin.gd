@@ -31,6 +31,7 @@ func _ready() -> void:
 	if StoryArt.WORLDS[chapter - 1][level] in WOODS:
 		_oak = StoryArt.texture("combat/oak")
 	_install_atmosphere()
+	_install_weather()
 	get_viewport().size_changed.connect(_build_field)
 	if EventBus != null:
 		if not EventBus.ultimate_used.is_connected(_on_ultimate_used):
@@ -63,6 +64,16 @@ func _install_atmosphere() -> void:
 	_mat.set_shader_parameter(&"combat_glow", 0.0)
 	_mat.set_shader_parameter(&"reduce_motion", 1.0 if ControlsConfig.reduce_motion() else 0.0)
 	material = _mat
+
+
+# v1.4:每一關自己的天氣層(花瓣、光塵、霧、氣泡、雪、餘燼等)與腳步聲的地面。
+func _install_weather() -> void:
+	var stage := String(StoryArt.WORLDS[chapter - 1][level])
+	var weather := BiomeWeather.new()
+	weather.chapter = chapter
+	weather.stage = stage
+	add_child(weather)
+	Footsteps.set_stage(stage)
 
 
 func _on_ultimate_used() -> void:
@@ -142,28 +153,6 @@ func _draw() -> void:
 		return
 	draw_mesh(_field, _texture.atlas)
 	if _oak != null:
-		var sway := sin(_time * 0.82) * 1.4
+		var sway := 0.0 if ControlsConfig.reduce_motion() else sin(_time * 0.82) * 1.4
 		draw_texture_rect(_oak, Rect2(-26, 22 + sway, 49, 73.5), false)
 		draw_texture_rect(_oak, Rect2(162, 267 - sway, -42, -63), false, Color("c0d5bf"))
-	var tint := StoryArt.CHAPTER_COLORS[chapter - 1]
-	# Soft luminous chapter motes along outer margins; never obscure combat telegraphs.
-	var mote_count := 18
-	for i in mote_count:
-		var speed_x := 1.6 if chapter != 5 else 4.2
-		var speed_y := 8.5 if chapter == 5 else (-2.6 if chapter == 6 else -1.8)
-		var x := fmod(float(i * 37 + 13) + _time * speed_x + sin(_time * 0.9 + float(i)) * 2.5, 208.0) - 14.0
-		var y := fmod(float(i * 53 + 7) + _time * speed_y + 4000.0, 352.0) - 16.0
-		var pulse := sin(_time * 1.8 + float(i) * 1.3) * 0.5 + 0.5
-		var alpha := 0.14 + 0.24 * pulse
-		var pos := Vector2(x, y)
-		if chapter == 5:
-			draw_circle(pos, 0.9, Color(0.82, 0.94, 1.0, alpha * 0.35), true, -1, true)
-			draw_circle(pos, 0.5, Color(0.95, 0.99, 1.0, alpha), true, -1, true)
-		elif chapter == 6:
-			var ember := Color(1.0, 0.62, 0.28, alpha)
-			draw_circle(pos, 1.1, Color(1.0, 0.45, 0.18, alpha * 0.32), true, -1, true)
-			draw_circle(pos, 0.48, ember, true, -1, true)
-		else:
-			draw_circle(pos, 1.05, Color(tint, alpha * 0.30), true, -1, true)
-			draw_circle(pos, 0.42, Color(1.0, 0.97, 0.86, alpha * 0.95), true, -1, true)
-

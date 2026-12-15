@@ -1,4 +1,13 @@
-# Integration checkpoint · `v1.3.0` Plan B Batch 1 Draft PR on `feat/v130-planb-batch1-hd-visuals` (base `claude/sleepy-hawking-8cvkvl` @ `c75b0fb`)
+# Integration checkpoint · `v1.4.0` Phase 2 game-feel polish (batch 1) on `claude/keen-darwin-op0wyz` (base `claude/sleepy-hawking-8cvkvl` @ `ac6a368`, PR #80 merged)
+
+## 2026-12-15 · `1.4.0` · Phase 2 手感打磨第一批（未開 PR）
+
+- **已完成**：獨立複驗後合併 [PR #80](https://github.com/QuantumPrediction/DoggyKnight/pull/80)（`ac6a368`）；地面光暈、36 關天氣、頭目轉階段演出與配樂推升、六種腳步聲、三種節奏震動、戰敗畫面三項排版修正、手把走不到的三顆按鈕修正、手把／旁白稽核工具、版本號 `1.4.0`。5 個 live SDK 旗標維持 `false`。
+- **實測**：Godot **`1,445` 項 0 失敗**（新增 16 項 `test_v140_phase2_game_feel.gd`）、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **Android `109,582,176 B`／iOS `109,582,240 B`（`104.51 MiB`）< `500 MiB`**，隔離讀回通過 `PACK_OK`＋`PLANB_HD_PCK_OK`＋`PHASE2_FEEL_PCK_OK`；戰敗畫面排版三尺寸 × 三語 0 問題（修正前 `360×640` 有 35 個、iPad 有 15 個）；手把／旁白稽核 20 個畫面 0 問題；開場到可操作 `11.0` 秒（機器人節拍）；4 張軟體 OpenGL 實拍。 詳見 [`docs/validation/v140-phase2-feel/README.md`](../validation/v140-phase2-feel/README.md)。
+- **進行中**：無。
+- **被甚麼卡住**：Plan B Batch 2–4 需要繪圖工具（此工作階段沒有）；實機手感需要 TestFlight（F1）。
+- **下一步**：真機確認本批手感後再微調強度與音量；有繪圖工具時接續 Batch 2（第 2–3 章戰場）。
+- **需要擁有人決定**：是否為 `claude/keen-darwin-op0wyz` 開草稿 PR；Batch 2–4 畫作的製作方式；何時填 Apple Secrets 跑 TestFlight。
 
 ## 2026-12-15 · `1.3.0` · Plan B 全遊戲超高清升級 Batch 1／4（草稿 PR 待審，未合併）
 

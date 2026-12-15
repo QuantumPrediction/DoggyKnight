@@ -427,6 +427,45 @@ func _check() -> void:
 			quit(1)
 			return
 	print("PLANB_HD_PCK_OK: 13/13 Batch 1 Ultra-HD assets verified in packed mobile PCK")
+	# v1.4 Phase 2:六種地面的腳步聲、地面光暈、天氣層與節奏震動都要在手機包裡。
+	# 這幾支腳本會用到 autoload(GameState、Sfx),所以在這裡才載入,不能在檔案開頭直接寫類別名稱。
+	var footsteps := load("res://ui/audio/footsteps.gd") as GDScript
+	var light_pools := load("res://game/combat/light_pools.gd") as GDScript
+	var weather := load("res://ui/illustrated/biome_weather.gd") as GDScript
+	var haptics := load("res://core/haptics.gd") as GDScript
+	if footsteps == null or light_pools == null or weather == null or haptics == null:
+		push_error("Phase 2 game-feel scripts are missing from PCK")
+		quit(1)
+		return
+	var surfaces: Array = footsteps.get_script_constant_map().get("SURFACES", [])
+	if surfaces.size() != 6:
+		push_error("Expected 6 footstep surfaces in PCK, found %d" % surfaces.size())
+		quit(1)
+		return
+	for surface: StringName in surfaces:
+		if footsteps.call(&"stream_for", surface) == null:
+			push_error("Missing footstep foley in PCK: %s" % surface)
+			quit(1)
+			return
+	var worlds: Array = (load("res://ui/illustrated/art_catalog.gd") as GDScript).get_script_constant_map().get("WORLDS", [])
+	var stages_checked := 0
+	for stage_row: Array in worlds:
+		for stage_id: String in stage_row:
+			stages_checked += 1
+			if not surfaces.has(footsteps.call(&"surface_for", stage_id)):
+				push_error("Stage without a footstep surface: " + stage_id)
+				quit(1)
+				return
+	var weather_consts := weather.get_script_constant_map()
+	var weather_kinds: Dictionary = weather_consts.get("Kind", {})
+	var weather_counts: Dictionary = weather_consts.get("COUNTS", {})
+	var patterns: Dictionary = haptics.get_script_constant_map().get("PATTERNS", {})
+	if stages_checked != 36 or light_pools.call(&"glow_texture") == null or weather_kinds.size() != 10 \
+			or weather_counts.size() != weather_kinds.size() or patterns.size() != 3:
+		push_error("Phase 2 game-feel layer is incomplete in PCK")
+		quit(1)
+		return
+	print("PHASE2_FEEL_PCK_OK: 6 footstep surfaces across 36 stages, light pools, 10 weather kinds and 3 haptic patterns verified")
 	print("PACK_OK: 6 chapters, %d levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, %d illustrated textures, production UI, %d music layers match the source audio packets; tests excluded" % [checked, art_count, score_layers])
 	pause.queue_free()
 	await process_frame

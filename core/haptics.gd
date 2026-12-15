@@ -32,11 +32,25 @@ const AMPLITUDE: Dictionary = {
 }
 const MIN_INTERVAL_MS: int = 60
 
+## 節奏震動(v1.4):由幾拍組成的短節奏。每一拍是 [延遲毫秒, 長度毫秒, 強度 0 至 1]。
+## 用法:Haptics.play_pattern(&"perfect_dodge")。
+## perfect_dodge = 清脆的兩下(完美閃避);guard_counter = 一輕一重(護陣換來反擊);
+## ultimate_charge = 四拍漸強(必殺技蓄力;斬下那一刻另有 heavy)。
+const PATTERNS: Dictionary = {
+	&"perfect_dodge": [[0, 10, 0.5], [75, 16, 0.95]],
+	&"guard_counter": [[0, 14, 0.6], [90, 20, 1.0]],
+	&"ultimate_charge": [[0, 10, 0.25], [80, 12, 0.42], [160, 14, 0.62], [240, 18, 0.85]],
+}
+
 ## 測試用:記錄最後一次有效的震動與次數(桌面上不會真的震動)。
 static var last_kind: StringName = &""
 static var last_amplitude: float = 0.0
 static var play_count: int = 0
 static var _last_ms: int = -100000
+## 測試用:最後一次開始的節奏、已經震了幾拍。
+static var last_pattern: StringName = &""
+static var pattern_beats: int = 0
+static var _pattern_serial: int = 0
 
 
 static func play(kind: StringName) -> void:
@@ -62,9 +76,44 @@ static func play_scaled(kind: StringName, intensity_scale: float) -> void:
 		Input.vibrate_handheld(dur, amp)
 
 
+## 播放一段節奏震動。pace 是節奏的快慢倍數(2 = 拍子之間的間隔加倍)。
+## 新的節奏開始時,上一段還沒震的拍子會取消。遵守 GameState.haptics_on。
+## 節奏不計入一般震動的合併間隔:緊接著的 play()(例如必殺技斬下的 heavy)照樣會震。
+static func play_pattern(kind: StringName, pace: float = 1.0) -> void:
+	if not GameState.haptics_on:
+		return
+	if not PATTERNS.has(kind):
+		push_warning("Haptics: unknown pattern %s" % kind)
+		return
+	_pattern_serial += 1
+	var serial := _pattern_serial
+	last_pattern = kind
+	var stretch := clampf(pace, 0.25, 4.0)
+	var tree := Engine.get_main_loop() as SceneTree
+	for beat: Array in PATTERNS[kind]:
+		var delay := float(beat[0]) * 0.001 * stretch
+		if delay <= 0.0:
+			_beat(serial, int(beat[1]), float(beat[2]))
+		elif tree != null:
+			# 用真實時間計時:暫停與慢動作都不會拖慢節奏。
+			tree.create_timer(delay, true, false, true).timeout.connect(
+					_beat.bind(serial, int(beat[1]), float(beat[2])))
+
+
+static func _beat(serial: int, duration_ms: int, amplitude: float) -> void:
+	if serial != _pattern_serial or not GameState.haptics_on:
+		return
+	pattern_beats += 1
+	if OS.has_feature("mobile"):
+		Input.vibrate_handheld(maxi(6, duration_ms), clampf(amplitude, 0.1, 1.0))
+
+
 ## 測試用:清除合併計時,讓下一次呼叫一定有效。
 static func reset_for_tests() -> void:
 	_last_ms = -100000
 	last_kind = &""
 	last_amplitude = 0.0
 	play_count = 0
+	_pattern_serial += 1        # 取消還沒震的拍子
+	last_pattern = &""
+	pattern_beats = 0

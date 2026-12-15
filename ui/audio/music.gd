@@ -33,6 +33,9 @@ var _phase: int = 1
 var _sense_timer: float = 0.0
 var _pressure_fade: float = 1.8
 var _crowd_full: float = 12.0
+var _swell_db: float = 3.0
+var _swell_time: float = 4.0
+var _swell_left: float = 0.0
 var _tweens: Array[Tween] = [null, null]
 var _active: int = 0
 var _ducked: bool = false
@@ -53,7 +56,7 @@ func _ready() -> void:
 		rhythm.volume_db = SILENT_DB
 		add_child(rhythm)
 		_rhythm.append(rhythm)
-	EventBus.boss_phase_changed.connect(func(phase: int) -> void: _phase = phase)
+	EventBus.boss_phase_changed.connect(_on_boss_phase_changed)
 
 
 func _exit_tree() -> void:
@@ -71,6 +74,7 @@ func play(track: StringName, fade: float = -1.0) -> void:
 	current = track
 	_phase = 1
 	_pressure = 0.0
+	_swell_left = 0.0
 	if not GameState.music_on:
 		return
 	var stream := _stream(track)
@@ -235,13 +239,36 @@ func _load_config() -> void:
 		track_trim_db = trims
 	_pressure_fade = float(cfg.get("pressure_fade"))
 	_crowd_full = float(cfg.get("crowd_full"))
+	_swell_db = float(cfg.get("phase_swell_db"))
+	_swell_time = float(cfg.get("phase_swell_time"))
 
 
 func _is_battle(track: StringName) -> bool:
 	return String(track).begins_with("field") or String(track).begins_with("boss")
 
 
+## 頭目進入下一階段:壓力伴奏立刻推到最滿,再多加一點音量,幾秒後回落(只在戰鬥曲)。
+func _on_boss_phase_changed(phase: int) -> void:
+	var rising := phase > _phase and phase >= 2
+	_phase = phase
+	if rising and _is_battle(current):
+		_swell_left = _swell_time
+		_pressure = 1.0
+
+
+## 推升還剩多少(1 = 剛開始,0 = 沒有)。
+func swell_level() -> float:
+	return clampf(_swell_left / maxf(_swell_time, 0.001), 0.0, 1.0)
+
+
+## 推升時壓力伴奏額外加大的音量(dB)。
+func swell_db() -> float:
+	return _swell_db
+
+
 func _process(delta: float) -> void:
+	if _swell_left > 0.0 and not get_tree().paused:
+		_swell_left = maxf(0.0, _swell_left - delta)
 	if _rhythm.is_empty() or not _rhythm[_active].playing or not _is_battle(current):
 		return
 	# Periodic sensing, not a per-frame scan of every combat node.
@@ -250,9 +277,13 @@ func _process(delta: float) -> void:
 		_sense_timer = 0.3
 		var count := get_tree().get_nodes_in_group(&"enemy").size()
 		var ratio := float(GameState.vigor) / maxf(1.0, GameState.player_stats.max_vigor)
-		set_pressure(pressure_for(count, ratio, String(current).begins_with("boss"), _phase))
-	var target := SILENT_DB if _pressure < 0.03 else _target_db(current) - 12.0 + 9.0 * _pressure
-	_rhythm[_active].volume_db = move_toward(_rhythm[_active].volume_db, target, delta * 36.0 / maxf(_pressure_fade, 0.1))
+		set_pressure(maxf(pressure_for(count, ratio, String(current).begins_with("boss"), _phase),
+				1.0 if _swell_left > 0.0 else 0.0))
+	var swell := swell_level()
+	var target := SILENT_DB if _pressure < 0.03 else _target_db(current) - 12.0 + 9.0 * _pressure + _swell_db * swell
+	# 推升時跟得快(約三分之一秒到位),平常照設定的速度慢慢變化。
+	var rate := 36.0 / maxf(_pressure_fade, 0.1) * (1.0 + 5.0 * swell)
+	_rhythm[_active].volume_db = move_toward(_rhythm[_active].volume_db, target, delta * rate)
 
 
 func pressure_for(enemies: int, vigor_ratio: float, boss: bool, phase: int) -> float:
