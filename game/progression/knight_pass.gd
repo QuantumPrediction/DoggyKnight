@@ -257,7 +257,7 @@ static func prepare_claim_quest(snapshot: Dictionary, quest_id: String, path: St
 	}
 
 
-static func commit_claim_quest(res: Dictionary, path: String = STATE_PATH) -> void:
+static func commit_claim_quest(res: Dictionary, path: String = STATE_PATH) -> bool:
 	var cfg := _load_cfg(path)
 	_ensure_rotations(cfg, str(res.day), str(res.week))
 	var scope := str(res.scope)
@@ -268,7 +268,7 @@ static func commit_claim_quest(res: Dictionary, path: String = STATE_PATH) -> vo
 	cfg.set_value(scope, "claimed", claimed)
 	var xp := clampi(int(cfg.get_value("season", "xp", 0)) + int(res.xp), 0, MAX_TIER * XP_PER_TIER)
 	cfg.set_value("season", "xp", xp)
-	cfg.save(path)
+	return cfg.save(path) == OK
 
 
 static func claim_quest(snapshot: Dictionary, quest_id: String, path: String = STATE_PATH,
@@ -297,11 +297,11 @@ static func prepare_unlock_golden(snapshot: Dictionary, path: String = STATE_PAT
 	}
 
 
-static func commit_unlock_golden(res: Dictionary, path: String = STATE_PATH) -> void:
+static func commit_unlock_golden(res: Dictionary, path: String = STATE_PATH) -> bool:
 	var cfg := _load_cfg(path)
 	_ensure_rotations(cfg, str(res.day), str(res.week))
 	cfg.set_value("season", "golden", true)
-	cfg.save(path)
+	return cfg.save(path) == OK
 
 
 static func unlock_golden(snapshot: Dictionary, path: String = STATE_PATH,
@@ -339,8 +339,7 @@ static func prepare_claim_tier(snapshot: Dictionary, tier: int, track: String, p
 	}
 
 
-static func commit_claim_tier(res: Dictionary, path: String = STATE_PATH,
-		wardrobe_path: String = WardrobeService.STATE_PATH) -> void:
+static func mark_tier(res: Dictionary, path: String) -> bool:
 	var cfg := _load_cfg(path)
 	_ensure_rotations(cfg, str(res.day), str(res.week))
 	var key := "free_claimed" if str(res.track) == "free" else "golden_claimed"
@@ -349,7 +348,16 @@ static func commit_claim_tier(res: Dictionary, path: String = STATE_PATH,
 	if not list.has(tier):
 		list.append(tier)
 	cfg.set_value("season", key, list)
-	cfg.save(path)
+	return cfg.save(path) == OK
+
+
+static func commit_claim_tier(res: Dictionary, path: String = STATE_PATH,
+		wardrobe_path: String = WardrobeService.STATE_PATH) -> void:
+	if mark_tier(res, path):
+		grant_tier_skin(res, wardrobe_path)
+
+
+static func grant_tier_skin(res: Dictionary, wardrobe_path: String) -> void:
 	var skin := str((res.get("reward", {}) as Dictionary).get("skin", ""))
 	if not skin.is_empty():
 		WardrobeService.grant_skin(skin, wardrobe_path)

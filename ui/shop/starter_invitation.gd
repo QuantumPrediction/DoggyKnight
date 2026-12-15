@@ -25,7 +25,7 @@ func _ready() -> void:
 		art.custom_minimum_size = Vector2(0, 56)
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		page.add_child(art)
-	var content := UiKit.wrapped_label(tr("UI_SHOP_STARTER_INVITE_DETAIL"), 145, &"LabelSoft")
+	var content := UiKit.wrapped_label(tr("UI_VALUE_PACK") + "\n" + CommerceCatalog.reward_copy(PurchaseGrants.preview_reward(GameState.equipment, CommerceCatalog.product("starter_pack"))) + "\n" + tr("UI_VALUE_STORY"), 145, &"LabelSoft")
 	content.add_theme_font_size_override(&"font_size", 9)
 	page.add_child(content)
 	var open := UiKit.button(tr("UI_SHOP_VIEW_STARTER"), &"", Vector2(0, 26))
@@ -37,7 +37,7 @@ func _ready() -> void:
 	skip.pressed.connect(func() -> void: dismissed.emit())
 	page.add_child(skip)
 	UiKit.focus_ring([open, skip])
-	open.grab_focus()
+	skip.grab_focus()
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 

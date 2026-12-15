@@ -66,6 +66,7 @@ var _departing_class: StringName = &""
 var _departing_character: StringName = &""
 var character_action: Callable
 var retention_action: Callable
+var journey_pass_path := KnightPass.STATE_PATH
 var character_mock_allowed: bool = false
 var _journey: JourneyPanel
 var _journey_button: Button
@@ -821,16 +822,19 @@ func show_access_error(message: String) -> void:
 
 func _refresh_journey_badge() -> void:
 	if _journey_button != null:
-		var ready := RetentionRewards.has_any_claimable(GameState.chapters_cleared) or KnightPass.has_any_claimable() or EndlessSeason.has_claimable()
+		var ready := RetentionRewards.has_any_claimable(GameState.chapters_cleared) or KnightPass.has_any_claimable(journey_pass_path) or EndlessSeason.has_claimable()
 		_journey_button.theme_type_variation = &"" if ready else &"ButtonAlt"
 	if _pass_button != null:
-		_pass_button.theme_type_variation = &"" if KnightPass.has_any_claimable() else &"ButtonAlt"
+		_pass_button.theme_type_variation = &"" if KnightPass.has_any_claimable(journey_pass_path) else &"ButtonAlt"
 
 
 func _open_journey(initial_tab: String = "rewards") -> void:
 	if is_instance_valid(_journey):
 		return
 	_journey = JourneyPanel.new()
+	_journey.pass_state_path = journey_pass_path
+	if journey_pass_path == CommerceMockSaveStore.PASS_PATH:
+		_journey.wardrobe_state_path = CommerceMockSaveStore.WARDROBE_PATH
 	_journey.active_tab = initial_tab
 	_journey.retention_action = retention_action
 	_journey.closed.connect(func() -> void:

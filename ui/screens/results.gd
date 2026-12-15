@@ -34,6 +34,7 @@ var reward_receipt: FieldRewardReceipt
 var double_victory_action: Callable
 var double_coins_button: Button
 var share_button: Button
+var _starter_link: Button
 var receipt_button: Button
 var continue_button: Button
 var title_label: Label
@@ -758,6 +759,26 @@ static func export_share_card_live(host: Node, result: Dictionary, out_path: Str
 		bytes = f.get_length()
 		f.close()
 	return {"ok": true, "path": abs_target, "user_path": target, "size": SHARE_CARD_SIZE, "bytes": bytes}
+
+
+func offer_starter(open: Callable) -> void:
+	if is_instance_valid(_starter_link):
+		return
+	# Append to the report without intercepting Continue or moving focus.
+	_starter_link = UiKit.button(tr("UI_VALUE_REPORT"), &"ButtonAlt", Vector2(0, 24))
+	_starter_link.name = "ReportStarter"
+	_starter_link.add_theme_font_size_override("font_size", 9)
+	_starter_link.pressed.connect(open)
+	_report.add_child(_starter_link)
+	_layout.call_deferred()
+
+
+func retire_starter() -> void:
+	if is_instance_valid(_starter_link):
+		_starter_link.disabled = true
+		_starter_link.hide()
+		continue_button.grab_focus()
+		_layout.call_deferred()
 
 
 func _refresh_share_button() -> void:

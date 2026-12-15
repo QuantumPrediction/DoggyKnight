@@ -1,0 +1,224 @@
+{
+  "temporary_integration": {
+    "tree": "2fde32c78d15dec71e62b66c85ede521923adf89",
+    "other_heads": [
+      "e40440e4",
+      "5936bee4",
+      "4cdcd7da"
+    ],
+    "passed": {
+      "test_hero_practice": 9,
+      "test_shop_ui": 6,
+      "test_warning_readout": 10,
+      "test_forge_exchange": 15,
+      "test_offer_value": 13
+    },
+    "warning_readout_exit_resources": 2
+  },
+  "baseline": "cefffb9319be3224880470b7627952d0d1197860",
+  "candidate": "b804fc21f1a317a8ea6fdb664594389b27a7b430",
+  "tree": "cd2c780b836eddc55cd287fc8057c73d69e5129c",
+  "scope": "Offline fixtures only. No platform transactions, participant data or billing changes.",
+  "results": {
+    "godot": "4.7.2",
+    "groups": {
+      "core": {
+        "files": 11,
+        "passed": 69
+      },
+      "equipment": {
+        "files": 10,
+        "passed": 67
+      },
+      "integration": {
+        "files": 11,
+        "passed": 61
+      },
+      "line_a": {
+        "files": 30,
+        "passed": 315
+      },
+      "line_b": {
+        "files": 28,
+        "passed": 248
+      },
+      "line_c": {
+        "files": 31,
+        "passed": 230
+      },
+      "line_d": {
+        "files": 18,
+        "passed": 203
+      },
+      "mobile": {
+        "files": 29,
+        "passed": 162
+      },
+      "routes": {
+        "files": 3,
+        "passed": 14
+      }
+    },
+    "files": 171,
+    "passed": 1369,
+    "failed": 0,
+    "broken": 0,
+    "script_errors": 0,
+    "exit_diagnostics": [
+      {
+        "suite": "equipment",
+        "messages": [
+          "WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 3 resources still in use at exit (run with --verbose for details)."
+        ]
+      },
+      {
+        "suite": "integration",
+        "messages": [
+          "WARNING: 24 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 9 resources still in use at exit (run with --verbose for details)."
+        ]
+      },
+      {
+        "suite": "line_c",
+        "messages": [
+          "WARNING: 3 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+        ]
+      },
+      {
+        "suite": "routes",
+        "messages": [
+          "WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 5 resources still in use at exit (run with --verbose for details)."
+        ]
+      }
+    ],
+    "focused_included": 13,
+    "web": 32,
+    "preflight": 7,
+    "estimate_pck_mb": 77.01,
+    "prior_attempt": {
+      "revision": "f5eb97be2d07fdbc7647fde40ee33cf571f8a312",
+      "exit": 137,
+      "incomplete": true,
+      "timing_failure": "test_buttons_squash_when_pressed"
+    }
+  },
+  "commerce": {
+    "ownership_masks": 32,
+    "nonempty_separate_no_more_expensive": 17,
+    "two_hero_cents": 798,
+    "bundle_cents": 1199,
+    "milestone_masks": 1024,
+    "fund_gems": 1000,
+    "starter_gear_duplicate_iron": 8,
+    "monthly": {
+      "start": 360,
+      "cost": 300,
+      "claim_gems": 50,
+      "claim_coins": 120,
+      "budget_after_claims": [
+        {
+          "claims": 5,
+          "wallet": 310,
+          "coins_added": 600,
+          "after_reserving_renewal_and_gold": -270
+        },
+        {
+          "claims": 15,
+          "wallet": 810,
+          "coins_added": 1800,
+          "after_reserving_renewal_and_gold": 230
+        },
+        {
+          "claims": 30,
+          "wallet": 1560,
+          "coins_added": 3600,
+          "after_reserving_renewal_and_gold": 980
+        }
+      ],
+      "after_renewal_and_gold": 980,
+      "what_if_after_ten_pull_and_sakura": 380
+    },
+    "pass": {
+      "tiers_checked": [
+        0,
+        30
+      ],
+      "gold_cost": 280,
+      "first_cover_tier": 20,
+      "gold_at_20": 300,
+      "gold_at_30": 525,
+      "extra_after_cost": 245,
+      "free_at_30": 210
+    }
+  },
+  "screens": {
+    "run": 49253899639,
+    "digest": "6a0b6ae835b014ccece83e112f3db16c1bcd3a3966612492fd2fcfc95a2b1026",
+    "renderer": "Mesa llvmpipe OpenGL 4.5",
+    "languages": [
+      "zh_TW",
+      "en",
+      "ja"
+    ],
+    "dimensions": [
+      "360x640",
+      "390x844 + simulated notch"
+    ],
+    "baseline_png": 36,
+    "candidate_png": 84,
+    "unique_png": 120,
+    "published_samples": [
+      {
+        "file": "before-bundle.webp",
+        "webp_sha256": "f6f635977ac0f8dd682710c0f70491f068138b97da6117739455096646182ff7",
+        "png_path": "baseline/zh_TW-360x640/bundle.png",
+        "png_sha256": "6cefb34ed77bd7a6648f9881801925534e432d7018fd18d322a203c213f382bc"
+      },
+      {
+        "file": "bundle.webp",
+        "webp_sha256": "8c522a92eebf0ab486f8161ae204f63df02b911642138af3afcd4b8351ed75f9",
+        "png_path": "candidate/zh_TW-360x640/bundle.png",
+        "png_sha256": "0fb894b63ca98f4b90f7c529b734f858c7caae2a9abda90458a2b926a60d48a5"
+      },
+      {
+        "file": "earned.webp",
+        "webp_sha256": "0c2fd72b06c881297f309e6525c0377b2e7857634e34b8cc9609ae5caf47302e",
+        "png_path": "candidate/zh_TW-390x844/earned.png",
+        "png_sha256": "14565a3e6efc027d7578568c6e8c7006629f93876a53416fc32a8f0d9ba4a13c"
+      },
+      {
+        "file": "starter.webp",
+        "webp_sha256": "27516755296d82fc03fd6ec60b079a5d2bb4873b6ae78656e5f685ffbae1f12a",
+        "png_path": "candidate/zh_TW-390x844/duplicate.png",
+        "png_sha256": "6123945a9d77d096d751fac38767d2b2d0199ba6661b2930f09a2eadbedd83fd"
+      },
+      {
+        "file": "fund.webp",
+        "webp_sha256": "ecc389f9c2900e8282d04d719f94f018eb21b5af730d18e46c316e05bc914374",
+        "png_path": "candidate/zh_TW-390x844/fund.png",
+        "png_sha256": "a8fddd54229c2124a4ba99a67690a13b02ff2ff9537488efcba43a9f7e234c1a"
+      },
+      {
+        "file": "monthly.webp",
+        "webp_sha256": "6479795b8c8bcc514d2383e0cc53949eeb6a354eb38f06de783eca4645a8e4e7",
+        "png_path": "candidate/zh_TW-360x640/terms.png",
+        "png_sha256": "35e6a92523f67837610c63ec68dfa708d67cd2435a05b2a8932cd2c3f145c86e"
+      },
+      {
+        "file": "pass.webp",
+        "webp_sha256": "4bfd5c526663d320efd12758b5368ecff7fe2d995836a786c1acdfb544384eca",
+        "png_path": "candidate/zh_TW-360x640/confirm.png",
+        "png_sha256": "4694d5047b159dfcbb83434af2f3cc08ee178dfa98d2729b10edc851e12a862f"
+      },
+      {
+        "file": "en-pass.webp",
+        "webp_sha256": "1a869345466b9aeff7ec71b3634c401adc610e03e7183282efb38fa5cf526937",
+        "png_path": "candidate/en-360x640/confirm.png",
+        "png_sha256": "b28fa43afbc5ade3ae852dca97a8b1dfbe1d600c9570ff5290a462d8952fd9a4"
+      }
+    ]
+  }
+}

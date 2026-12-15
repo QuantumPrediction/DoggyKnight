@@ -17,6 +17,7 @@
 ### 原規劃紀錄
 
 - 從預設分支 `claude/sleepy-hawking-8cvkvl` 的 `b328b67`（v1.1.1）開出 `int/commerce-and-combat-plan`。[六項工作單](requests/20261214-INT-commerce-and-combat-plan.md)及[玩家驗證表](validation/commerce-plan/PLAYTEST_ZH.md)見 `bbca2fcd`。僅新增規劃、離線診斷和交接紀錄，未變更遊戲、售價或發行版本。五項 live SDK 保持關閉。
+- **P3 後續 · [草稿 #76](https://github.com/QuantumPrediction/DoggyKnight/pull/76)**　`int/offer-value` 從 `cefffb93` 獨立開出。[商品與扣款驗證](validation/offer-value/README.md)涵蓋戰後自選、免費解鎖、角色比價、基金補發、月卡與通行證確認。`b804fc21` 留存三語兩尺寸 OpenGL 對照。九組測試共 1,369 項通過，分組退出資源提示及首次整批中止見紀錄。沒有合併、部署或啟用付款。下一步 P4 先核對外觀雙重取得、跨檔恢復與實際預覽。
 - [獨立鍛造測試](validation/commerce-plan/README.md)三次結果一致。63 條普通獎勵與單抽交錯的路徑均有倒數異常，其中 7 條十次單抽沒有史詩。現行回歸仍通過（Godot 1,356、Web 32、手機預檢 7），不能據此放行收費。
 - 下一步由 Antigravity 先分離鍛造與通關計數，驗證 v13 遷移及失敗重試，並行處理 1-4 危險時的矛盾提示。F1、F2、F4、F5 仍待實機、真人與平台證據。本輪未部署或啟動招募。
 
