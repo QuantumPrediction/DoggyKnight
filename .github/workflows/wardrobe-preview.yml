@@ -82,6 +82,16 @@ jobs:
             cp "docs/validation/dual-ai-foundation/frames/$frame" "$out/"
           done
           test "$(find "$out" -name '*.png' | wc -l)" -ge 55
+      - name: Validate the first-visit DK1 slip with the staged 1-3 results
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          export FIRST_OUT="$RUNNER_TEMP/fitting/receipt"
+          mkdir -p "$FIRST_OUT"
+          XDG_DATA_HOME="$(mktemp -d)" xvfb-run -a -s '-screen 0 1280x1024x24 -nolisten tcp' godot --path . --fixed-fps 60 --audio-driver Dummy --rendering-driver opengl3 --resolution 390x844 res://tools/playtest/receipt_bot.tscn -- --speed=1 --seed=7 --class=knight --chapter=1 --route=0 --build=route --guard=reactive --policy=escape --max-sim-seconds=450 --max-downs=3 --visit=first 2>&1 | tee "$FIRST_OUT/run.log"
+          if grep -E 'SCRIPT ERROR|SHADER ERROR' "$FIRST_OUT/run.log"; then exit 1; fi
+          test "$(find "$FIRST_OUT" -name '*.png' | wc -l)" -eq 6
+          python3 tools/playtest/test_receipt.py "$FIRST_OUT" | tee "$FIRST_OUT/checks.log"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
