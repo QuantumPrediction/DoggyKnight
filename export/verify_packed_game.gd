@@ -466,6 +466,33 @@ func _check() -> void:
 		quit(1)
 		return
 	print("PHASE2_FEEL_PCK_OK: 6 footstep surfaces across 36 stages, light pools, 10 weather kinds and 3 haptic patterns verified")
+	# v1.4:戰鬥角色的 2 倍高清圖。每一張都要在手機包裡,而且剛好是原圖的 2 倍,格子才對得上。
+	var art_catalog := load("res://ui/illustrated/art_catalog.gd") as GDScript
+	var hd_art := load("res://ui/illustrated/hd_art.gd") as GDScript
+	var sharp_ids: Array[String] = ["bosses_royal", "bosses_avalon"]
+	for sheet: String in ["knight", "mage", "archer", "stride_knight", "stride_mage", "stride_archer",
+			"vertical_knight", "vertical_mage", "vertical_archer", "settle_knight", "settle_mage", "settle_archer",
+			"reactions", "diagonal_bulldog", "diagonal_scarecrow", "diagonal_scarecrow_archer",
+			"scarecrow_swing", "archer_draw", "bridge_knight", "round_table_strikes"]:
+		sharp_ids.append("motion/" + sheet)
+	for character: String in ["golden_knight", "moon_sage", "forest_ranger", "dawn_knight", "shield_warden", "storm_weaver"]:
+		for move: String in ["diagonal_", "revive_", "wake_"]:
+			sharp_ids.append("motion/" + move + character)
+	for sharp_id: String in sharp_ids:
+		var plain := art_catalog.call(&"texture", sharp_id) as Texture2D
+		var sharp := hd_art.call(&"sprite_sheet", sharp_id) as Texture2D
+		if plain == null or sharp == null or sharp.get_size() != plain.get_size() * 2.0:
+			push_error("Missing or mis-sized HD combat sprite sheet in PCK: " + sharp_id)
+			quit(1)
+			return
+	var hero_cell := art_catalog.call(&"cell", "motion/knight", 0, 0, 3, 3) as Texture2D
+	var sharp_cell := art_catalog.call(&"fine", hero_cell) as AtlasTexture
+	if sharp_cell == null or sharp_cell == hero_cell or sharp_cell.region.size != (hero_cell as AtlasTexture).region.size * 2.0 \
+			or load("res://ui/illustrated/actor_motion.gd") == null:
+		push_error("HD combat sprites or the motion rig are not wired up in PCK")
+		quit(1)
+		return
+	print("CHARACTER_HD_PCK_OK: %d combat sprite sheets at exactly 2x, sharp cells and motion rig verified" % sharp_ids.size())
 	print("PACK_OK: 6 chapters, %d levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, %d illustrated textures, production UI, %d music layers match the source audio packets; tests excluded" % [checked, art_count, score_layers])
 	pause.queue_free()
 	await process_frame

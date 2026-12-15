@@ -1,4 +1,13 @@
-# Integration checkpoint · `v1.4.0` Phase 2 game-feel polish (batch 1) on `claude/keen-darwin-op0wyz` (base `claude/sleepy-hawking-8cvkvl` @ `ac6a368`, PR #80 merged)
+# Integration checkpoint · `v1.4.0` in-combat character fidelity & motion on `claude/keen-darwin-op0wyz` (after Phase 2 batch 1 `927271e`, PR #80 merged)
+
+## 2026-12-15 · `1.4.0` · 戰鬥中角色的畫質與動作（未開 PR）
+
+- **已完成**：40 張戰鬥角色圖重建成 2 倍高清版（`assets/illustrated/hd/sprites/`，`11.00 MiB`，原圖未動，清單記於 `docs/HD_ART_MANIFEST.json`）；遊戲繪製時改用高清格；新增動作補間（前傾、起伏、急停跟隨、出招蓄放、受擊與勝利、敵人出招預備）與跑步姿勢交融；重建工具 `tools/art/`、近照工具 `tools/capture_character_closeup.tscn`；資料包檢查新增 `CHARACTER_HD_PCK_OK`。5 個 live SDK 旗標維持 `false`。
+- **實測**：Godot **`1,455` 項 0 失敗**（新增 10 項 `test_v140_character_motion.gd`）、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **`122.27 MiB` < `500 MiB`**，隔離讀回通過；4 張前後對比。詳見 [`docs/validation/v140-character-fidelity/README.md`](../validation/v140-character-fidelity/README.md)。
+- **進行中**：無。
+- **被甚麼卡住**：把角色重繪成宣傳圖的造型需要繪圖工具（此工作階段沒有）；動作觀感與低階機記憶體需要實機（F1）。
+- **下一步**：真機看過後調整 `ActorMotion` 的幅度常數；有新畫作時沿用同一套對位與高清流程整合。
+- **需要擁有人決定**：角色重繪的做法（提供繪圖服務金鑰，或交給有繪圖工具的工作階段）；是否為 `claude/keen-darwin-op0wyz` 開草稿 PR；何時跑 TestFlight。
 
 ## 2026-12-15 · `1.4.0` · Phase 2 手感打磨第一批（未開 PR）
 

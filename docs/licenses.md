@@ -183,3 +183,12 @@ GPT Image 參照本作三套角色原畫，為各職業繪製正面與背面落�
 ## 分地形腳步聲（2026-12-15，v1.4.0）
 
 `assets/sfx/steps/step_{grass,stone,wood,sand,snow,water}.wav` 六個腳步聲由本專案的 `tools/audio/make_footsteps.py` 以固定種子的雜訊與衰減正弦波合成（22,050 Hz 單聲道，共約 28 KB），沒有使用任何錄音或第三方取樣，屬本專案原創。重新執行該腳本會產生相同的檔案。
+
+## 戰鬥角色 2 倍高清圖（2026-12-15，v1.4.0）
+
+`assets/illustrated/hd/sprites/` 之下的角色圖，是把本專案既有的角色插畫（`assets/illustrated/motion/*`、`bosses_royal.png`、`bosses_avalon.png`）用 `tools/art/upscale_sprites.py` 重建成 2 倍解析度的版本：沒有新畫任何圖，也沒有加入任何第三方圖像；原圖保留不動。每一張的來源、尺寸與 SHA-256 記在 [`HD_ART_MANIFEST.json`](HD_ART_MANIFEST.json)（`planb_batch_4_v140_sprites`）。
+
+重建工具只在開發機上使用，不隨遊戲出貨，也沒有放進 repo：
+
+- [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)（`realesrgan-x4plus` 模型，取自官方 `v0.2.5.0` 發行檔），BSD 3-Clause License，Copyright (c) 2021 Xintao Wang。
+- [ncnn](https://github.com/Tencent/ncnn)（推論程式庫，PyPI `ncnn`），BSD 3-Clause License，Copyright (C) 2017 THL A29 Limited, a Tencent company。
