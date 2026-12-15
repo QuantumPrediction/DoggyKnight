@@ -74,7 +74,16 @@ static func _squash(b: Control, to: Vector2, time: float) -> void:
 	if not b.is_inside_tree():
 		return
 	b.pivot_offset = (b.size * 0.5).floor()
+	# A second press can arrive while the previous release is still animating.
+	if b.has_meta(&"press_tween"):
+		var previous := b.get_meta(&"press_tween") as Tween
+		if previous != null and previous.is_valid():
+			previous.kill()
+	# Give tactile feedback in the input frame, even on a slow first draw.
+	if to.x < 1.0:
+		b.scale = b.scale.min(Vector2.ONE.lerp(to, 0.5))
 	var t := b.create_tween()
+	b.set_meta(&"press_tween", t)
 	t.tween_property(b, "scale", to, time)
 
 
