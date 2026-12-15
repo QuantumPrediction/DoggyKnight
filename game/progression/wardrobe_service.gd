@@ -172,6 +172,9 @@ static var _skin_portraits_loaded: bool = false
 static func custom_art_texture(skin_id: String) -> Texture2D:
 	if skin_id == "default":
 		return null
+	var hd := HdArt.skin(skin_id)
+	if hd != null:
+		return hd
 	var full_path := "%s/%s.webp" % [SKIN_ART_DIR, skin_id]
 	return load(full_path) as Texture2D if ResourceLoader.exists(full_path) else null
 
@@ -196,6 +199,6 @@ static func portrait_texture(skin_id: String) -> Texture2D:
 		return null
 	var atlas := AtlasTexture.new()
 	atlas.atlas = sheet
-	atlas.region = portrait_region(skin_id)
+	atlas.region = HdArt.scale_region(portrait_region(skin_id), HdArt.LEGACY_SKIN_SIZE, sheet)
 	atlas.filter_clip = true
 	return atlas

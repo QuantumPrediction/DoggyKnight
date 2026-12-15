@@ -44,7 +44,7 @@ func _ready() -> void:
 	_root = Control.new()
 	_root.name = "Page"
 	_root.size = SafeArea.GAME_SIZE
-	_root.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_root.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	add_child(_root)
 	_root.draw.connect(_draw_binding)
 

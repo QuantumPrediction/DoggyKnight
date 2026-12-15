@@ -48,9 +48,9 @@ func _ready() -> void:
 		art.texture = HeroClassSelect._codex_banner(StringName(Characters.equipment_key(_hero)))
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	art.texture_filter = TEXTURE_FILTER_LINEAR
+	art.texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	art.mouse_filter = MOUSE_FILTER_IGNORE
-	art.custom_minimum_size.y = 62
+	art.custom_minimum_size.y = 72
 	body.add_child(art)
 	var row := HBoxContainer.new()
 	row.name = "Compare"

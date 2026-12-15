@@ -1,0 +1,158 @@
+{
+  "schema": "golden_knight.hd_art_manifest.v1",
+  "version": "1.3.0",
+  "budget_mib": 500,
+  "batch_status": {
+    "batch_1_v130": "delivered (Title + Ch.1 6/6 Arenas + Ch.6 Throne Hall + Ch.1 Climax Story + 3/3 Skins + Knight Splash + Global Mipmaps/120Hz/2D Volumetric Lighting)",
+    "batch_2_v131": "planned (Ch.2-3 Arenas & Story + Remaining Heroes + Camp 2K)",
+    "batch_3_v132": "planned (Ch.4-6 Remaining Arenas & Story)",
+    "batch_4_v133": "planned (2x HD Character/Boss Motion Sheets & Storefront Refresh)"
+  },
+  "total_assets": 13,
+  "total_source_mib": 7.6,
+  "assets": [
+    {
+      "file": "assets/illustrated/hd/title_art.webp",
+      "category": "title",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "1024x1536",
+      "pixel_multiplier": 1.32,
+      "bytes": 837506,
+      "sha256": "74322ba46ba726351a4d0fbfde17790acf63ac3bf534c4c48e112d178166b236",
+      "batch": "planb_batch_1_v130"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/sword_stone.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.94,
+      "bytes": 668594,
+      "sha256": "374f07cf171317d8b8fa555d7e1d870ef92d34f15ce17826c18332ff45b3a6c0",
+      "batch": "planb_batch_1_v130"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/wheat_field.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.94,
+      "bytes": 683624,
+      "sha256": "893e14dab848cefd48cdb8b43bf9541fd2ac3889f238736bf61924937ee6576e",
+      "batch": "planb_batch_1_v130"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/meadow.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.94,
+      "bytes": 706158,
+      "sha256": "be57dcb162df551b25a2f14b502d091a666a7d93ed8386d81551b2fd920d8fea",
+      "batch": "planb_batch_1_v130"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/farm_fence.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.94,
+      "bytes": 673816,
+      "sha256": "d80f599a5e60ed0db7c59893de021e84452931667eb877d48a32211bc98767e4",
+      "batch": "planb_batch_1_v130"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/crow_forest.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.94,
+      "bytes": 714458,
+      "sha256": "7067a39c7d6688bfef22a94cb595207fb9d01c151446449f83894ed933b6225d",
+      "batch": "planb_batch_1_v130"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/bridge.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.94,
+      "bytes": 668838,
+      "sha256": "e27dddfec8607cd4c831e694c94aae2dda1c05b65c2152ce54dc04e8df6ae56d",
+      "batch": "planb_batch_1_v130"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/throne_hall.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.94,
+      "bytes": 678532,
+      "sha256": "685de3681e79d9ffa05a4ac4d7f83a46c15029ee4bf5898034a4f4cf5e78982c",
+      "batch": "planb_batch_1_v130"
+    },
+    {
+      "file": "assets/illustrated/hd/story/ending_3.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x443",
+      "pixel_multiplier": 6.9,
+      "bytes": 641102,
+      "sha256": "0e9de892cbfd7304b6ed63ef7ed6d1d1afad480d92f66b53c66732510ebaeb86",
+      "batch": "planb_batch_1_v130"
+    },
+    {
+      "file": "assets/illustrated/hd/skins/royal_coronation.webp",
+      "category": "skin",
+      "width": 1536,
+      "height": 768,
+      "legacy_dimensions": "512x256",
+      "pixel_multiplier": 9.0,
+      "bytes": 371178,
+      "sha256": "7e375bd1d9c3ad7f90842d5be934d7e3ac3359f4e708861b8f14f34a47c69e63",
+      "batch": "planb_batch_1_v130"
+    },
+    {
+      "file": "assets/illustrated/hd/skins/sakura_samurai.webp",
+      "category": "skin",
+      "width": 1536,
+      "height": 768,
+      "legacy_dimensions": "512x256",
+      "pixel_multiplier": 9.0,
+      "bytes": 404266,
+      "sha256": "cce1ed2ce7e42378ebe63934f90cdaf6af0cdda182731583c331f8cbbec7fe65",
+      "batch": "planb_batch_1_v130"
+    },
+    {
+      "file": "assets/illustrated/hd/skins/starlight_astral.webp",
+      "category": "skin",
+      "width": 1536,
+      "height": 768,
+      "legacy_dimensions": "512x256",
+      "pixel_multiplier": 9.0,
+      "bytes": 350984,
+      "sha256": "c994b8e1c9e33604d159cbc8d17a1b8715d58cdeb0149d4328d0bcdce9af0dff",
+      "batch": "planb_batch_1_v130"
+    },
+    {
+      "file": "assets/illustrated/hd/heroes/knight.webp",
+      "category": "hero",
+      "width": 1440,
+      "height": 810,
+      "legacy_dimensions": "720x240",
+      "pixel_multiplier": 6.75,
+      "bytes": 570358,
+      "sha256": "4a06735d6eaeb3413717c1405c72d1513b49a1ea66282e3bc870b8cbc5f28997",
+      "batch": "planb_batch_1_v130"
+    }
+  ]
+}

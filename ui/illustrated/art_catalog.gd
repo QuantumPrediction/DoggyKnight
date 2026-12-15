@@ -122,6 +122,11 @@ static var _cells: Dictionary = {}
 
 static func texture(id: String) -> Texture2D:
 	if not _textures.has(id):
+		if id == "title_art":
+			var hd_title := HdArt.title_art()
+			if hd_title != null:
+				_textures[id] = hd_title
+				return hd_title
 		var webp := ROOT + id + ".webp"
 		var png := ROOT + id + ".png"
 		var path := webp if (id.begins_with("characters/") or ResourceLoader.exists(webp)) else png
@@ -176,7 +181,21 @@ static func actor(code: String, pose: int = 0) -> Texture2D:
 	return cell(entry[0], clampi(pose, 0, 3), entry[1])
 
 static func world(chapter: int, level: int) -> Texture2D:
-	return cell("chapter_%d" % clampi(chapter, 1, 6), level % 3, level / 3, 3, 2)
+	var c := clampi(chapter, 1, 6)
+	var rooms: Array = WORLDS[c - 1]
+	var l := clampi(level, 0, rooms.size() - 1)
+	var hd_key := "hd_world:%d:%d" % [c, l]
+	if _cells.has(hd_key):
+		return _cells[hd_key] as Texture2D
+	var hd_sheet := HdArt.arena(String(rooms[l]))
+	if hd_sheet != null:
+		var wrapped := AtlasTexture.new()
+		wrapped.atlas = hd_sheet
+		wrapped.region = Rect2(Vector2.ZERO, hd_sheet.get_size())
+		wrapped.filter_clip = true
+		_cells[hd_key] = wrapped
+		return wrapped
+	return cell("chapter_%d" % c, l % 3, l / 3, 3, 2)
 
 const HUD_EMBLEMS: Dictionary = {
 	"icon_heart": 0, "level_shield": 1, "icon_exp": 2, "icon_paw": 3,
@@ -201,6 +220,9 @@ static func world_id(id: String) -> Vector2i:
 	return Vector2i.ZERO
 
 static func story(id: String) -> Texture2D:
+	var hd_panel := HdArt.story(id)
+	if hd_panel != null:
+		return hd_panel
 	for c in STORY.size():
 		var index: int = STORY[c].find(id)
 		if index >= 0:

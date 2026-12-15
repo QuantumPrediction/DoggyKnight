@@ -401,7 +401,13 @@ BOSS_MORDRED_SHIELD,劍鞘的守護！,Scabbard's Ward!,鞘の守り！
 BOSS_MORDRED_FLEE,哼！下次再分勝負！,Hmph! Next time!,ふん、次こそ決着だ！
 UI_TUTORIAL_MOVE_PC,WASD／方向鍵移動,WASD / Arrows to move,WASD／矢印キーで移動
 UI_TUTORIAL_ATTACK_PC,放開移動鍵！自動揮劍,Release move to auto-swing!,キーを離して自動攻撃！
-UI_DESKTOP_CONTROLS,WASD／方向鍵移動放開移動鍵：自動攻擊Space 必殺技 · Esc 暫停,WASD / Arrows: MoveRelease: Auto-AttackSpace: Finisher · Esc: Pause,WASD／矢印：移動離す：自動攻撃Space：必殺技 · Esc：一時停止
+UI_DESKTOP_CONTROLS,"WASD／方向鍵移動
+放開移動鍵：自動攻擊
+Space 必殺技 · Esc 暫停","WASD / Arrows: Move
+Release: Auto-Attack
+Space: Finisher · Esc: Pause","WASD／矢印：移動
+離す：自動攻撃
+Space：必殺技 · Esc：一時停止"
 UI_CLASS_SELECT,選擇出征職業,Choose Your Knight,出撃する騎士を選ぶ
 UI_CLASS_KNIGHT,騎士,Knight,騎士
 UI_CLASS_MAGE,法師,Mage,魔導士
@@ -536,8 +542,14 @@ UI_TACTIC_WARNING_OVERLAP,預警重疊，移開,Multiple threats!,重複予兆�
 UI_REINFORCED_DEPART,挑戰更多敵人,Extra Foes Challenge,強敵増援チャレンジ
 UI_REINFORCED_HINT,挑戰時，首兩關各多 4 隻敵方稻草人。,Adds 4 extra scarecrows to stages 1-1 & 1-2.,序盤2ステージにかかし兵が4体ずつ増えます。
 COMPANION_SHIELD_ECHO,石中劍的盾影,Shield Echo of Excalibur,岩の剣の盾影
-UI_SHIELD_ECHO_OFF,借盾試箭（可選）下波盾犬同行，迎戰一名弓手,Borrow Shield Echo (Optional)Shield pup joins against an archer,盾影を借りる（任意）盾犬と弓兵に挑む
-UI_SHIELD_ECHO_ON,已借盾影　選路線出發面向弓手，見箭線就按護陣,Shield Echo Ready · Pick StyleFace archer & Guard arrow lines,盾影あり　スタイルを選んで出撃矢筋を見たら護衛！
+UI_SHIELD_ECHO_OFF,"借盾試箭（可選）
+下波盾犬同行，迎戰一名弓手","Borrow Shield Echo (Optional)
+Shield pup joins against an archer","盾影を借りる（任意）
+盾犬と弓兵に挑む"
+UI_SHIELD_ECHO_ON,"已借盾影　選路線出發
+面向弓手，見箭線就按護陣","Shield Echo Ready · Pick Style
+Face archer & Guard arrow lines","盾影あり　スタイルを選んで出撃
+矢筋を見たら護衛！"
 UI_SHIELD_ECHO_COUNTER_HINT,擋下後靠近敵人，再停步反擊,"Block, close in, then stop to counter",防いだら近づき、止まって反撃
 UI_CAMPAIGN_DEPART,前往%s,To %s,%sへ進む
 UI_CAMPAIGN_EPILOGUE,翻開終幕,Open Epilogue,エピローグへ
@@ -645,7 +657,10 @@ UI_RECOVERY_RETRY_ROOM,重回本關起點,Retry Stage,ステージ最初から
 UI_RECOVERY_RETRY_TRIAL,從第一波再戰,Restart from Wave 1,第1波から再挑戦
 UI_RECOVERY_ULT_TIP,連擊能更快集滿忠誠，使出%s。,Combos fill Loyalty faster to unleash %s.,連撃できずなが速く溜まり、%sを使えます。
 UI_RECOVERY_RETRY_WALLET,重試本關 · 零食 %d,Retry Stage · %d Snacks,やり直す · おやつ %d
-UI_DESK_CONTROL_KEYS,WASD 或方向鍵移動 · 停步出招空白鍵必殺 · Esc 返回,WASD / Arrows move · Stop to strikeSpace Finisher · Esc Back,WASD／矢印で移動 · 止まって攻撃Space 必殺技 · Esc 戻る
+UI_DESK_CONTROL_KEYS,"WASD 或方向鍵移動 · 停步出招
+空白鍵必殺 · Esc 返回","WASD / Arrows move · Stop to strike
+Space Finisher · Esc Back","WASD／矢印で移動 · 止まって攻撃
+Space 必殺技 · Esc 戻る"
 UI_DESK_CONTROL_TOUCH,拖曳移動 · 放手出招,Drag to move · Release to strike,ドラッグで移動 · 離して攻撃
 UI_DESK_CONTROL_PAD,方向鍵選項 · A 確認 · B 返回,D-Pad select · A Confirm · B Back,方向キー選択 · A 決定 · B 戻る
 UI_DESK_GUARD_KEYS,Q 呼喚護陣 · 留在盾圈內,Q Call Guard · Stay in shield ring,Q で護衛召喚 · 盾の円内へ
@@ -660,8 +675,14 @@ UI_DESK_LISTENING,正在試聽,Playing cue…,試聴中…
 UI_DESK_BACK_PAUSE,回到暫停,Back to Pause,一時停止へ戻る
 UI_DESK_BACK_DEPARTURE,回到出征選單,Back to departure,出撃メニューへ
 UI_DESK_CHAPTER_STARS,本章已得 %d / %d 星,Chapter stars %d / %d,この章の星 %d / %d
-UI_DESK_HARD_TERMS,小怪活力 ×%s · 頭目 ×%s傷害 ×%s · 預警時長 %d%%,Enemy HP ×%s · Boss ×%sDamage ×%s · Warning %d%%,雑魚元気 ×%s · ボス ×%s被ダメ ×%s · 予兆時間 %d%%
-UI_DESK_CLEAR_TERMS,過關獎勵金幣 ×%s · 零食 ×%s,Clear rewardsGold ×%s · Treats ×%s,クリア報酬コイン ×%s · おやつ ×%s
+UI_DESK_HARD_TERMS,"小怪活力 ×%s · 頭目 ×%s
+傷害 ×%s · 預警時長 %d%%","Enemy HP ×%s · Boss ×%s
+Damage ×%s · Warning %d%%","雑魚元気 ×%s · ボス ×%s
+被ダメ ×%s · 予兆時間 %d%%"
+UI_DESK_CLEAR_TERMS,"過關獎勵
+金幣 ×%s · 零食 ×%s","Clear rewards
+Gold ×%s · Treats ×%s","クリア報酬
+コイン ×%s · おやつ ×%s"
 UI_DESK_HOMECOMING,歸途 · 阿瓦隆,Homeward · Avalon,帰路 · アヴァロン
 UI_DESK_HOMECOMING_ALT,藍披風金毛與持盾同伴望向湖畔城堡,Goldie in a blue cape and shield ally gazing at the lakeside castle,青いマントのゴールデンと盾の仲間が湖畔の城を見つめる
 UI_DESK_STOP_ROLL,暫停捲動,Pause Scroll,スクロール停止
@@ -670,7 +691,10 @@ UI_DESK_TO_TEAM,回到製作團隊,Jump to Credits,制作チームへ
 UI_DESK_TO_LICENSES,跳至授權,Jump to Licenses,ライセンスへ
 UI_DESK_CREDIT_KEYS,翻頁鍵或手把肩鍵翻頁,Page Up/Down or bumpers to turn page,Pageキーや肩ボタンでページ送り
 UI_TRIAL_FIRST_CLEAR,首次紀錄！清除 %d 波,First Record! %d Waves Cleared,初記録！%d 波クリア
-UI_JOURNAL_ARCHER_CAPTION,稻草人弓兵,ScarecrowArcher,かかし弓兵
+UI_JOURNAL_ARCHER_CAPTION,"稻草人
+弓兵","Scarecrow
+Archer","かかし
+弓兵"
 CAMP_PLAY_PAUSE,暫停活動,Pause activity,一時停止
 CAMP_PLAY_RESUME,繼續活動,Resume,再開する
 CAMP_PLAY_SECONDS,%d 秒,%d s,%d 秒
@@ -715,7 +739,10 @@ UI_CHAR_REPEAT_GAP,差 %d 碎片：重過已完成關卡 %d 次即可。,Need %d
 UI_CHAR_SHARD_READY,碎片已足夠，可永久解鎖。,Enough shards to unlock permanently!,かけらが揃いました！永久解放できます。
 UI_CHAR_TARGET,設為旅途目標,Set Journey Goal,旅の目標にする
 UI_CHAR_TARGET_SET,目前旅途目標,Active Goal,現在の目標
-UI_CHAR_UNLOCK_CONFIRM,解鎖 %s花費 %d %s，之後餘下 %d。,Unlock %sSpend %d %s (%d remaining).,%s を解放%d %s を消費します（残り %d）。
+UI_CHAR_UNLOCK_CONFIRM,"解鎖 %s
+花費 %d %s，之後餘下 %d。","Unlock %s
+Spend %d %s (%d remaining).","%s を解放
+%d %s を消費します（残り %d）。"
 UI_CHAR_COINS,金幣,Coins,コイン
 UI_CHAR_SHARDS,角色碎片,Hero Shards,騎士のかけら
 UI_CHAR_CONFIRM_UNLOCK,確認解鎖,Confirm Unlock,解放を確定
@@ -758,7 +785,10 @@ UI_JOURNEY_REWARDS,首次完成一關：%d 碎片；再次通關：%d 碎片。,
 UI_JOURNEY_NO_EXPIRY,足跡、碎片和熟練度會一直保留；按自己的步調冒險。,"Progress, shards, and mastery never expire.",足跡・かけら・熟練度は永久保存。マイペースに進めよう。
 UI_JOURNEY_CHAPTER_RECORD,第 %d 章 · %d / %d 關完成,Chapter %d · %d / %d Cleared,第%d章 · %d / %d ステージ完了
 UI_JOURNEY_ROSTER,騎士足跡,Knight Roster,騎士の記録
-UI_JOURNEY_RESULT,角色碎片 +%d%s · 熟練度累積 %d 關,Hero Shards +%d%s · %d Cleared,騎士のかけら +%d%s · 累計 %d ステージ
+UI_JOURNEY_RESULT,"角色碎片 +%d
+%s · 熟練度累積 %d 關","Hero Shards +%d
+%s · %d Cleared","騎士のかけら +%d
+%s · 累計 %d ステージ"
 UI_JOURNEY_RANK_UP,取得稱號：%s,Title Earned: %s,称号獲得：%s
 UI_JOURNEY_FAILURE,已取得的碎片與通關足跡會保留。,Collected shards and progress are saved.,獲得したかけらと進行記録はそのまま残ります。
 UI_JOURNEY_RANK_0,初上旅途,Novice Pup,旅立ちの子犬
@@ -1040,17 +1070,35 @@ UI_ARMORY_ACTIVATE_PREFIX,啟動 ,Activate ,発動
 UI_ARMORY_LOSE_PREFIX,失去 ,Lose ,解除 
 UI_ARMORY_SET_PROGRESS,%s %d/2 · %s,%s %d/2 · %s,%s %d/2 · %s
 UI_ARMORY_SET_NEED_ONE,再一件啟動,1 more to activate,あと1部位で発動
-UI_ARMORY_ASK_BUY,%s支付 %d %s，取得 Lv.1。,%sPay %d %s for Lv.1.,%s%d %s を支払い、Lv.1 を取得します。
-UI_ARMORY_ASK_FORGE,鍛造至 Lv.%d支付 %d 金幣%s，必定成功。,Forge to Lv.%dPay %d Coins%s (100%% success).,Lv.%d へ鍛造%d コイン%s を消費（100%%成功）。
-UI_ARMORY_ASK_ATTUNE,%s → %s刻印免費，保留等級；共用此物品的職業一起改變。,"%s → %s RuneFree, keeps level; updates shared classes.",%s → %s刻印無料・レベル維持。共用騎士にも反映されます。
-UI_ARMORY_ASK_BALANCE,%s餘額 %d → %d,%s Balance %d → %d,%s残高 %d → %d
+UI_ARMORY_ASK_BUY,"%s
+支付 %d %s，取得 Lv.1。","%s
+Pay %d %s for Lv.1.","%s
+%d %s を支払い、Lv.1 を取得します。"
+UI_ARMORY_ASK_FORGE,"鍛造至 Lv.%d
+支付 %d 金幣%s，必定成功。","Forge to Lv.%d
+Pay %d Coins%s (100%% success).","Lv.%d へ鍛造
+%d コイン%s を消費（100%%成功）。"
+UI_ARMORY_ASK_ATTUNE,"%s → %s刻印
+免費，保留等級；共用此物品的職業一起改變。","%s → %s Rune
+Free, keeps level; updates shared classes.","%s → %s刻印
+無料・レベル維持。共用騎士にも反映されます。"
+UI_ARMORY_ASK_BALANCE,"
+%s餘額 %d → %d","
+%s Balance %d → %d","
+%s残高 %d → %d"
 UI_ARMORY_ASK_SHARD_BAL, · 星鐵 %d → %d, · Iron %d → %d, · 星鉄 %d → %d
 UI_ARMORY_SAVE_FAIL,無法儲存，請稍後再試。,Save failed. Please try again.,保存できませんでした。しばらくしてからお試しください。
 UI_ARMORY_NEXT_STAGE_TAG, · 下一關生效, · Applies next stage, · 次ステージで反映
 UI_ARMORY_HELP_TITLE,工坊手札,Armory Guide,工房ガイド
-UI_ARMORY_HELP_1,地・水・火・風武器與護甲各有刻印；兩件同屬性啟動共鳴，混搭保留單件效果。寶物維持原本套裝。刻印免費，所有職業共用同一物品的刻印；普通與史詩都能選四種元素。,Earth · Water · Fire · WindWeapons & Armor hold element runes; matching both activates Resonance. Relics keep set bonuses. Runes are free and shared across classes.,地・水・火・風武器と防具に無料刻印でき、同属性で共鳴が発動します。秘宝は固有セットを維持。刻印は全騎士で共有されます。
+UI_ARMORY_HELP_1,"地・水・火・風
+武器與護甲各有刻印；兩件同屬性啟動共鳴，混搭保留單件效果。寶物維持原本套裝。刻印免費，所有職業共用同一物品的刻印；普通與史詩都能選四種元素。","Earth · Water · Fire · Wind
+Weapons & Armor hold element runes; matching both activates Resonance. Relics keep set bonuses. Runes are free and shared across classes.","地・水・火・風
+武器と防具に無料刻印でき、同属性で共鳴が発動します。秘宝は固有セットを維持。刻印は全騎士で共有されます。"
 UI_ARMORY_HELP_2,元素效果不隨鍛造等級倍增；與原有套裝相加。護盾減傷最多 60%、清波治療最多 8%、必殺治療最多 15%。反擊與蓄勢取當次最強加成，不連乘。,"Element effects stack additively with sets. Caps: Shield DR 60%, Wave Heal 8%, Ultimate Heal 15%.",属性効果はセットと加算。上限：盾軽減60%、波回復8%、必殺回復15%。
-UI_ARMORY_HELP_3,普通上限 Lv.5 · 史詩上限 Lv.9鍛造必定成功。星鐵來自頭目；重複史詩換 8 星鐵。,Common max Lv.5 · Epic max Lv.9Forging never fails. Earn Star Iron from bosses; duplicate Epics convert to 8 Star Iron.,通常上限 Lv.5 · エピック上限 Lv.9鍛造は失敗しません。星鉄はボス報酬、重複エピックは星鉄8個に変換。
+UI_ARMORY_HELP_3,"普通上限 Lv.5 · 史詩上限 Lv.9
+鍛造必定成功。星鐵來自頭目；重複史詩換 8 星鐵。","Common max Lv.5 · Epic max Lv.9
+Forging never fails. Earn Star Iron from bosses; duplicate Epics convert to 8 Star Iron.","通常上限 Lv.5 · エピック上限 Lv.9
+鍛造は失敗しません。星鉄はボス報酬、重複エピックは星鉄8個に変換。"
 UI_ARMORY_HELP_4,頭目每次 20% 掉史詩。連續 4 次未掉，第 5 次必得。物品從當章及較早章池等機率抽取。,Bosses have a 20% Epic drop chance with a 5-kill pity guarantee from unlocked chapter pools.,ボスは20%でエピック装備をドロップ。4連続未獲得なら5回目で確定入手。
 UI_ARMORY_HELP_5,每章首次擊敗頭目得 20 寶石。商場明碼選購，沒有付費抽獎。本版尚未開放真實付款。,First boss clear per chapter grants 20 Gems. Direct-price armory with no paid gacha. Real payments are disabled in this build.,各章の初回ボス撃破で20ジェム獲得。明朗価格の工房で、本ビルドは実課金無効です。
 UI_ARMORY_HELP_6,配裝在下一關生效；續玩或重試保留當關檢查點的裝備。未過關的成長與零食會回復到檢查點。,Loadout changes apply next stage; retries keep stage checkpoint gear and restore unspent snacks.,装備変更は次のステージで反映。再挑戦時はチェックポイントの装備とおやつを復元します。
@@ -1157,11 +1205,26 @@ UI_RESULTS_SHARE_FMT,★《黃金騎士》%s %s｜%s（%s）｜%s 通關・擊�
 UI_CUTIN_ROUND_TABLE,圓桌合擊！%s,ROUND TABLE! %s,円卓合撃！%s
 UI_FORGE_ODDS_BTN,機率與保底說明,Drop Rates & Pity,提供割合・天井
 UI_FORGE_ODDS_TITLE,王室鍛造機率與保底公開,Royal Forge Drop Rates,王室鍛造の提供割合
-UI_FORGE_ODDS_BODY,史詩裝備基礎機率：20%%／抽10 抽保底必出史詩（尚餘 %d 抽）重複史詩自動轉換：35 星鐵＋250 金幣非史詩獎勵：16–24 星鐵＋240–360 金幣,Epic gear base rate: 20%% per pullGuaranteed Epic every 10 pulls (%d left)Duplicate Epic converts to 35 Star Iron + 250 CoinsNon-Epic: 16-24 Star Iron + 240-360 Coins,エピック装備基礎確率：20%%／回10回天井でエピック確定（残り%d回）重複エピック変換：星鉄35＋コイン250通常報酬：星鉄16–24＋コイン240–360
+UI_FORGE_ODDS_BODY,"史詩裝備基礎機率：20%%／抽
+10 抽保底必出史詩（尚餘 %d 抽）
+重複史詩自動轉換：35 星鐵＋250 金幣
+非史詩獎勵：16–24 星鐵＋240–360 金幣","Epic gear base rate: 20%% per pull
+Guaranteed Epic every 10 pulls (%d left)
+Duplicate Epic converts to 35 Star Iron + 250 Coins
+Non-Epic: 16-24 Star Iron + 240-360 Coins","エピック装備基礎確率：20%%／回
+10回天井でエピック確定（残り%d回）
+重複エピック変換：星鉄35＋コイン250
+通常報酬：星鉄16–24＋コイン240–360"
 UI_PRIVACY_ANALYTICS_ON,匿名分析：開,Analytics: On,匿名分析：オン
 UI_PRIVACY_ANALYTICS_OFF,匿名分析：關,Analytics: Off,匿名分析：オフ
 UI_PRIVACY_POLICY_BTN,隱私與合規,Privacy Info,プライバシー
-UI_PRIVACY_POLICY_BODY,分級：13+ 一般大眾（不向兒童蒐集資料）隱私：匿名分析預設關閉，隨時可關閉並清除本機紀錄存檔：%s,Rating: 13+ General Audience (no child data)Privacy: Anonymous analytics off by default; revoking clears local logsSave: %s,対象：13歳以上一般向け（児童データ非収集）規約：匿名分析は初期オフ、解除で端末内履歴を即時削除保存：%s
+UI_PRIVACY_POLICY_BODY,"分級：13+ 一般大眾（不向兒童蒐集資料）
+隱私：匿名分析預設關閉，隨時可關閉並清除本機紀錄
+存檔：%s","Rating: 13+ General Audience (no child data)
+Privacy: Anonymous analytics off by default; revoking clears local logs
+Save: %s","対象：13歳以上一般向け（児童データ非収集）
+規約：匿名分析は初期オフ、解除で端末内履歴を即時削除
+保存：%s"
 UI_PRIVACY_CLOUD_OFFLINE,本機離線存檔（雲端待機中）,Local Save (Cloud Standby),端末保存（クラウド待機中）
 UI_PRIVACY_CLOUD_LIVE,雲端存檔已連線,Cloud Save Active,クラウド保存有効
 UI_PRIVACY_CONSENT_SAVED_ON,已開啟匿名分析（離線模式僅記於本機）。,Analytics enabled (local buffer only while offline).,匿名分析をオンにしました（オフライン時は端末内のみ）。

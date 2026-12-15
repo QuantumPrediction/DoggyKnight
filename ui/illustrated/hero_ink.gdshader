@@ -29,9 +29,9 @@ void fragment() {
 		vec3 dye = mix(cloth.rgb * (0.28 + light * 1.7), vec3(1.0,0.96,0.86), smoothstep(0.52,0.92,light));
 		paint.rgb = mix(paint.rgb, dye, mask * 0.96);
 	}
-	paint.rgb = mix(paint.rgb, vec3(1.0, 0.86, 0.52), 0.44 * max(0.0, paint.a - above));
-	float edge = 0.82 * max(above, below) * (1.0 - paint.a);
+	paint.rgb = mix(paint.rgb, vec3(1.0, 0.90, 0.58), 0.52 * max(0.0, paint.a - above));
+	float edge = 0.86 * max(above, below) * (1.0 - paint.a);
 	float alpha = paint.a + edge;
-	vec3 color = (paint.rgb * paint.a + vec3(0.13, 0.075, 0.09) * edge) / max(0.001, alpha);
+	vec3 color = (paint.rgb * paint.a + vec3(0.11, 0.065, 0.08) * edge) / max(0.001, alpha);
 	COLOR = vec4(color, alpha) * ink_tint;
 }

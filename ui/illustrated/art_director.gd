@@ -59,3 +59,4 @@ func _install(ref: WeakRef) -> void:
 func _exit_tree() -> void:
 	StoryArt._cells.clear()
 	StoryArt._textures.clear()
+	HdArt.clear_cache()

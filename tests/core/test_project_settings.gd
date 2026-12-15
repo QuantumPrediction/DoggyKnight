@@ -65,8 +65,8 @@ func test_layout_constants() -> void:
 
 
 func test_mobile_power_and_ios_settings() -> void:
-	assert_eq(_setting("application/run/max_fps"), 60, "高更新率手機鎖 60 FPS")
-	assert_eq(_setting("display/window/ios/allow_high_refresh_rate"), false)
+	assert_eq(_setting("application/run/max_fps"), 60, "預設鎖 60 FPS 控電")
+	assert_eq(_setting("display/window/ios/allow_high_refresh_rate"), true, "允許 iOS 120Hz ProMotion 供設定頁切換")
 	assert_eq(_setting("audio/general/ios/session_category"), 0, "Ambient:靜音鍵打開時不發聲")
 	assert_eq(_setting("display/window/ios/hide_status_bar"), true)
 	assert_eq(_setting("display/window/ios/hide_home_indicator"), true)

@@ -1,13 +1,21 @@
 # 《黃金騎士》目前進度
 
-## 2026-12-15 · `1.2.1` · 六章漸進難度曲線 × 付費轉換閉環（草稿 PR 分支 `antigravity/v1.2.1-difficulty-and-conversion`，基準 `87e9a0a`，未合併）
+## 2026-12-15 · `1.3.0` · Plan B 全遊戲超高清升級 Batch 1／4（草稿 PR 分支 `feat/v130-planb-batch1-hd-visuals`，基準 `c75b0fb`，未合併）
 
-依擁有人核准實作「技術能通關、付費變爽遊」漸進難度曲線與 3 大轉換閉環（**5 大 live SDK 旗標全數維持 `false`**，第 1 章 `1.00× / 1.00×` 與 v13 存檔 100% 鎖定不動）：
+依擁有人拍板啟動 **Plan B 全遊戲超高清升級（`500 MiB` 容量上限，分批交付並附實機 OpenGL 前後對比）**，以獨立超高清層 [`assets/illustrated/hd/`](../assets/illustrated/hd/)＋[`HdArt`](../ui/illustrated/hd_art.gd) SSOT 完整保留先前 `ART_ORDER_01`–`04` 全量原畫與既有 SHA-256 契約，**5 大 live SDK 旗標維持 `false`**：
+
+- **全域渲染與顯示引擎升級**：全部 169 張既有繪本＋13 張新 Plan B 超高清資源啟用 `mipmaps/generate=true` 並於 [`WorldSkin`](../ui/illustrated/world_skin.gd)、[`TextureSurface`](../ui/illustrated/texture_surface.gd)、[`ActorSkin`](../ui/illustrated/actor_skin.gd)、[`ChapterJournal`](../ui/illustrated/art_gallery.gd)、[`DialogueBox`](../ui/dialogue/dialogue_box.gd)、[`OutfitFitting`](../ui/characters/outfit_fitting.gd)、[`HeroClassSelect`](../ui/screens/class_select.gd) 全面啟用 `TEXTURE_FILTER_LINEAR_WITH_MIPMAPS`；新增 6 章節專屬 2D 體積光束／動態必殺＆頭目氛圍著色器 [`arena_atmosphere.gdshader`](../ui/illustrated/arena_atmosphere.gdshader)（含可讀性中區保護與分層粒子）、升級 [`hero_ink.gdshader`](../ui/illustrated/hero_ink.gdshader) 暖金輪廓光，並開啟 `window/ios/allow_high_refresh_rate=true`（預設仍維持 `max_fps=60` 控電，設定頁可實切真 120Hz ProMotion）。
+- **Batch 1 實裝 13 張超高清原畫（[`docs/HD_ART_MANIFEST.json`](HD_ART_MANIFEST.json)，Git 總增量僅 `7.60 MiB`）**：主標題 `title_art.webp`（`1080×1920`）、**第一章全 6／6 戰場**（`sword_stone`、`wheat_field`、`meadow`、`farm_fence`、`crow_forest`、`bridge`）＋第六章頭目戰場 `throne_hall`（`1080×1920`，較舊 `321×814` 單關切片提升 **`7.9×`** 像素並與 `Layout.ARENA_RECT` 牆線精準對齊）、第一章高潮繪本 `ending_3.webp`（`1344×1008`，**`6.9×`**）、**全 3／3 付費時裝**（`royal_coronation`、`sakura_samurai`、`starlight_astral`，`1536×768`，**`9.0×`** 且修復試穿窗桂冠裁切）與騎士圖鑑立繪 `knight.webp`（`1440×810`，**`6.8×`**）。同步修復先前 `v1.2.1` 寫入 `i18n/strings.csv` 時遺失換行的 17 筆多行譯文（`UI_SHIELD_ECHO_OFF/ON` 等）。
+- **實測驗證（[`docs/validation/v130-planb-batch1/README.md`](validation/v130-planb-batch1/README.md)）**：Godot 全 8 測試目錄全數 0 失敗（含 4 項 `test_v130_planb_hd_visuals.gd`）、Web **`32 / 32 PASS`**、`preflight_mobile.py` **`8 / 8 PASS`**（新增 Plan B `HD_ART_MANIFEST` 閘門，三語 `1,934 / 1,934` 鍵）、雙平台實機 PCK **Android `104.47 MiB`（`109,548,676 B`）／iOS `104.47 MiB`（`109,548,740 B`）< `500 MiB`** 雙雙通過外部隔離 `PLANB_HD_PCK_OK`＋`PACK_OK`＋`JOURNAL_OK`；5 組 `540×960` 實機 OpenGL 前後並排對比圖存檔於 `docs/validation/v130-planb-batch1/compare_*.png`。
+- **下一步**：待擁有人檢閱 Batch 1 前後對比圖並指示合併；待生圖配額重置後依序推進 **Batch 2（第 2–3 章 12 戰場＋12 劇情＋其餘英雄／營地 2K）**、**Batch 3（第 4–6 章其餘戰場與劇情）**、**Batch 4（2× 高解析角色／頭目動態圖集＋商店 18 圖翻新）**。
+
+## 2026-12-15 · `1.2.1` · 六章漸進難度曲線 × 付費轉換閉環（[PR #79](https://github.com/QuantumPrediction/DoggyKnight/pull/79) 已合併至 `claude/sleepy-hawking-8cvkvl` @ `c75b0fb`）
+
+依擁有人核准實作並合併「技術能通關、付費變爽遊」漸進難度曲線與 3 大轉換閉環（**5 大 live SDK 旗標全數維持 `false`**，第 1 章 `1.00× / 1.00×` 與 v13 存檔 100% 鎖定不動）：
 
 - **漸進難度倍率**：[`data/enemies/difficulty_scaling.tres`](../data/enemies/difficulty_scaling.tres)（同步 `difficulty_scaling.gd`）將第 2–6 章調升為 `HP [1.0, 1.35, 1.8, 2.35, 3.0, 3.75]`、`DMG [1.0, 1.25, 1.45, 1.68, 1.92, 2.18]`，第 1 章維持 `1.00×` 零漂移。
 - **戰力診斷與已賺獎池閉環**：新增 [`game/commerce/conversion_advisor.gd`](../game/commerce/conversion_advisor.gd) SSOT（複用 `OfferValue.fund()`／`pass_track()`），於戰敗復盤首屏免捲動位置顯示「戰力評估進度條＋對策英雄 45 秒試玩／成長基金領取／軍械工坊」一鍵入口（[`failure.gd`](../ui/screens/failure.gd)＋[`flow_main.gd`](../game/flow/flow_main.gd)＋[`hero_practice.gd`](../ui/practice/hero_practice.gd)），並於主畫面「王室商店」鈕顯示 `+%d` 寶石金徽（[`title.gd`](../ui/screens/title.gd)）及商店置頂 `PiggyBankCard`（[`shop_panel.gd`](../ui/shop/shop_panel.gd)）。
-- **實測驗證（[`docs/validation/v121-difficulty-conversion/README.md`](validation/v121-difficulty-conversion/README.md)）**：Godot 8 大測試目錄全數 0 失敗（含 6 項 `test_v121_difficulty_and_conversion.gd`；整批單跑曾遇 1 次既知按鈕動畫計時波動）、Web **`32 / 32 PASS`**、`preflight_mobile.py` **`7 / 7 PASS`**（三語 **`1,934 / 1,934`** 鍵、0 缺字）、雙平台實機 PCK **Android `76.6886 MiB`／iOS `76.6886 MiB` < `80 MiB`** 通過四探針隔離讀回、3 張 `390×844` OpenGL 實圖目視通過。
-- **下一步**：待擁有人確認授權合併 `v1.2.1` 草稿 PR 至主線後，再接續填入 4 組 Apple Secrets 啟動 `iOS TestFlight`（預設 `1.2.1`）。
+- **實測驗證（[`docs/validation/v121-difficulty-conversion/README.md`](validation/v121-difficulty-conversion/README.md)）**：Godot 8 大測試目錄全數 0 失敗（含 6 項 `test_v121_difficulty_and_conversion.gd`）、Web **`32 / 32 PASS`**、`preflight_mobile.py` **`7 / 7 PASS`**、雙平台實機 PCK **Android／iOS `76.69 MiB`** 通過四探針隔離讀回、3 張 `390×844` OpenGL 實圖目視通過，並已合併至 `c75b0fb`。
 
 ## 2026-12-15 · `1.2.0` · Stage 2「靈魂與深度躍遷」＋ PR #72–#77 完整合流並合入主線（[PR #78](https://github.com/QuantumPrediction/DoggyKnight/pull/78) 合併至 `claude/sleepy-hawking-8cvkvl`，0 筆開放 PR）
 
