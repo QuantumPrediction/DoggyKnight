@@ -1,5 +1,12 @@
 # Integration checkpoint · Golden Knight
 
+## 2026-12-14 · [INT] 鍛造保底與存檔隔離
+
+- 從 `claude/sleepy-hawking-8cvkvl@cefffb9`（#72）切出 `int/forge-pity-isolation`。修復 `0c627d3` 使用 `equipment.forge` v1，扣款、倒數、亂數與獎勵同筆保存。v13 沿用原顯示餘數，無歷史補發。拒絕覆寫損壞或未知版本標記。
+- [驗收及命令](../validation/commerce-plan/P0_ZH.md)涵蓋十個起點、備份、重啟、寫檔中斷、失效按鈕及模擬收據重送。63 條倒數異常和 7 條零史詩降至零，三輪各 66/66。固定種子普通抽 18,008/90,000，保底 10,000/10,000。
+- Godot 4.7.2 全套 1,369/1,369，另跑 mobile 162/162、鍛造 15/15、無畫面商店 15/15、Web 32/32、手機預檢 7/7。WebGL 三語兩尺寸檢視 30 幀。桌面 X 顯示服務無法啟動，原生 OpenGL 待補。
+- 維持 v1.1.1 草稿及 SDK 關閉。下步在隔離資料目錄跑 `tools/visual_audit_capture.tscn` 和 `docs/validation/commerce-plan/forge_ui.tscn`，實機核對復原及中斷，另案解決 1-4 危險與停步提示衝突。未合併或部署。
+
 ## 2026-12-14 · [INT] 戰鬥與首購規劃交接
 
 - 來源 `claude/sleepy-hawking-8cvkvl@b328b67` → `int/commerce-and-combat-plan`。交付提交 `bbca2fcd` 包括[實作次序及驗收](../requests/20261214-INT-commerce-and-combat-plan.md)、[離線證據](../validation/commerce-plan/baseline.json)和[盲測及付費指標](../validation/commerce-plan/PLAYTEST_ZH.md)。僅規劃及測試，遊戲維持 v1.1.1。

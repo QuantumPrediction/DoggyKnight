@@ -6,6 +6,8 @@ const SLOTS: Array[String] = ["weapon", "armor", "treasure_a", "treasure_b"]
 const HEROES: Array[String] = ["knight", "mage", "archer", "shield_warden", "storm_weaver", "dawn_knight"]
 const ELEMENTS: Array[String] = ["earth", "water", "fire", "wind"]
 const LIMIT: int = 9999999
+const FORGE_INTERVAL := 10
+const FORGE_VERSION := 1
 
 # The shipped catalog is shared by combat and the armory. Only index definitions;
 # player ownership, attunements and upgrade levels can change on every transaction.
@@ -29,19 +31,44 @@ static func cap(entry: Dictionary) -> int:
 
 static func defaults() -> Dictionary:
 	return {"coins": RULES.starting_coins, "gems": 0, "shards": 0, "owned": {}, "elements": {},
-		"loadouts": {}, "boss_misses": 0, "first_boss": {}, "reward_serial": 0, "last_reward": {}}
+		"loadouts": {}, "boss_misses": 0, "first_boss": {}, "reward_serial": 0, "last_reward": {},
+		"forge": {"version": FORGE_VERSION, "position": 0, "rng": ""}}
 
 static func number(value: Variant, fallback: int = 0, maximum: int = LIMIT) -> int:
 	if not (value is int or value is float) or not is_finite(float(value)):
 		return fallback
 	return clampi(int(value), 0, maximum)
 
-static func sanitize(raw: Variant) -> Dictionary:
+# A missing block in a v13 save predates independent pity. Never re-derive
+# progress from ordinary rewards once a versioned block has been written.
+static func valid_forge(value: Variant) -> bool:
+	if not value is Dictionary:
+		return false
+	var version: Variant = value.get("version")
+	if not (version is int or version is float) or version != FORGE_VERSION:
+		return false
+	var pos: Variant = value.get("position")
+	if not (pos is int or pos is float) or not is_finite(pos) or pos < 0 or pos >= FORGE_INTERVAL or pos != int(pos):
+		return false
+	var state: Variant = value.get("rng")
+	return state is String and (state == "" or (state.is_valid_int() and str(int(state)) == state))
+
+
+static func sanitize(raw: Variant, save_version: int = 0) -> Dictionary:
 	var result := defaults()
 	if not raw is Dictionary:
 		return result
 	for key in ["coins", "gems", "shards", "boss_misses", "reward_serial"]:
 		result[key] = number(raw.get(key, result[key]))
+	if raw.has("forge"):
+		if valid_forge(raw.forge):
+			result.forge.position = int(raw.forge.position)
+			result.forge.rng = raw.forge.rng
+		else:
+			# Deny a write or exchange instead of resetting a damaged/newer block.
+			result.forge = {}
+	elif save_version == 13:
+		result.forge.position = result.reward_serial % FORGE_INTERVAL
 	result.boss_misses = mini(result.boss_misses, RULES.boss_pity - 1)
 	var owned: Variant = raw.get("owned", {})
 	if owned is Dictionary:

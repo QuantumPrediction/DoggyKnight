@@ -527,7 +527,7 @@ func _run() -> void:
 	# Royal Shop ForgeLootReveal unboxing showcase card (pinned at top of Currency tab!)
 	LocaleService.apply_locale("zh_TW", false)
 	GameState.equipment.gems = 620
-	GameState.equipment.reward_serial = 9 # Next pull guarantees Epic Pity!
+	GameState.equipment.forge.position = 9 # Next pull guarantees Epic Pity!
 	var shop_reveal := ShopPanel.new()
 	shop_reveal.service = service
 	add_child(shop_reveal)

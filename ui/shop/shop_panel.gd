@@ -10,6 +10,7 @@ var selected_id := ""
 var confirming := false
 var _busy := false
 var _last_forge_reveal: Dictionary = {}
+var _render_revision := 0
 var _show_forge_odds := false
 var monthly_path: String = MonthlyBlessing.STATE_PATH
 var monthly_day_override: String = ""
@@ -395,6 +396,7 @@ func _available(entry: Dictionary) -> bool:
 
 
 func render() -> void:
+	_render_revision += 1
 	for index in _tabs.size():
 		_tabs[index].set_pressed_no_signal(["featured", "heroes", "growth", "currency"][index] == group)
 	for child in _body.get_children():
@@ -525,6 +527,9 @@ func _forge_exchange_section() -> void:
 		var supply_icon := _sheet_cell(GEMS_SHEET_PATH, 0, 2, 2)
 		var supply_card := _card_button(_body, "DailyGemSupply", tr("UI_AD_DAILY_SUPPLY"), tr(detail_key) % [left, cap], pill_text, tr("UI_SHOP_TAG_RECOMMENDED") if left > 0 else "", supply_icon if supply_icon != null else StoryArt.ui_icon("icon_exp"), left > 0, left <= 0, _claim_daily_supply)
 		supply_card.disabled = left <= 0
+	if not EquipmentInventory.valid_forge(GameState.equipment.get("forge")):
+		_note(_body, tr("UI_FORGE_SAVE_FAILED"))
+		return
 	var heading_row := HBoxContainer.new()
 	heading_row.add_theme_constant_override(&"separation", 4)
 	_body.add_child(heading_row)
@@ -549,7 +554,7 @@ func _forge_exchange_section() -> void:
 		var price_text := tr(cost_key) % int(entry.cost)
 		var tag := tr(str(entry.badge))
 		var affordable := ForgeExchange.can_afford(snap, entry.id)
-		var card := _card_button(_body, "Forge_" + entry.id, tr(entry.title), tr(entry.detail), price_text, tag, _product_icon(entry), entry.id == "forge_chest_10", false, _redeem_forge.bind(entry.id))
+		var card := _card_button(_body, "Forge_" + entry.id, tr(entry.title), tr(entry.detail), price_text, tag, _product_icon(entry), entry.id == "forge_chest_10", false, _redeem_forge.bind(entry.id, _render_revision))
 		card.modulate = Color.WHITE if affordable else Color(0.82, 0.86, 0.86, 0.92)
 
 
@@ -621,7 +626,7 @@ func _build_forge_reveal_card(reveal: Dictionary) -> void:
 
 	var title_lbl := _note(title_col, tr("UI_FORGE_REVEAL_TITLE"), 9)
 	title_lbl.add_theme_color_override(&"font_color", Color("ffe7a2"))
-	if epic_hits > 0:
+	if int(reveal.get("pity_hits", 0)) > 0:
 		var pity_lbl := _note(title_col, tr("UI_FORGE_REVEAL_PITY"), 7)
 		pity_lbl.add_theme_color_override(&"font_color", Color("ffb86c"))
 
@@ -662,22 +667,21 @@ func _claim_daily_supply() -> void:
 		_feedback.text = message(result)
 
 
-func _redeem_forge(offer_id: String) -> void:
-	if _busy:
+func _redeem_forge(offer_id: String, revision: int = -1) -> void:
+	# A queued second signal from a retired card is not a new purchase.
+	if _busy or (revision != -1 and revision != _render_revision):
 		return
-	var current: Dictionary = service.snapshot.call() if service != null and service.snapshot.is_valid() else {"profile": GameState.profile, "equipment": GameState.equipment}
-	if not ForgeExchange.can_afford(current, offer_id):
-		_feedback.text = tr("UI_FORGE_INSUFFICIENT")
+	if service == null or service.store == null or not service.snapshot.is_valid() or not service.adopt.is_valid():
+		_feedback.text = tr("UI_FORGE_SAVE_FAILED")
 		return
-	var result: Dictionary
-	if service != null and service.store != null and service.snapshot.is_valid() and service.adopt.is_valid():
-		result = SaveService.new(service.store).commit(current, func(candidate: Dictionary) -> Dictionary:
-			return ForgeExchange.transact(candidate, offer_id))
-		if result.get("ok", false):
-			service.adopt.call(result.saved)
-			result.erase("saved")
-	else:
-		result = ForgeExchange.transact(current, offer_id)
+	_busy = true
+	var current: Dictionary = service.snapshot.call()
+	var result := SaveService.new(service.store).commit(current, func(candidate: Dictionary) -> Dictionary:
+		return ForgeExchange.transact(candidate, offer_id))
+	if result.get("ok", false):
+		service.adopt.call(result.saved)
+		result.erase("saved")
+	_busy = false
 	if result.get("ok", false):
 		KnightPass.record_event(&"forge_action", 1)
 		_last_forge_reveal = result.duplicate(true)
@@ -698,7 +702,11 @@ func _redeem_forge(offer_id: String) -> void:
 		_scroll.scroll_vertical = 0
 		render()
 	else:
-		_feedback.text = message(result)
+		match result.get("reason", ""):
+			"insufficient_balance": _feedback.text = tr("UI_FORGE_INSUFFICIENT")
+			"save_failed": _feedback.text = tr("UI_FORGE_SAVE_FAILED")
+			"wallet_full": _feedback.text = tr("UI_FORGE_WALLET_FULL")
+			_: _feedback.text = message(result)
 
 
 func show_product(id: String) -> void:

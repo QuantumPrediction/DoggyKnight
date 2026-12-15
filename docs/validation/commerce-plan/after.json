@@ -1,0 +1,169 @@
+{
+  "base": "cefffb9319be3224880470b7627952d0d1197860",
+  "implementation": "0c627d32c8f3bae71f500cd0d878d69240f1a39a",
+  "engine": "Godot 4.7.2.stable.official.ed1daf0bf",
+  "probe_sha256": "05f8ec85979cd0081c3e4eb467c2aa689961024bbe8350101471ecf231d1b03d",
+  "baseline_reproduced": true,
+  "probe_runs": [
+    {
+      "blocked": false,
+      "controls": [
+        {
+          "before": [10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
+          "countdown_ok": true,
+          "epics": 2,
+          "gap": 0,
+          "hits": [0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+          "initial_clears": 0
+        },
+        {
+          "before": [10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
+          "countdown_ok": true,
+          "epics": 2,
+          "gap": 0,
+          "hits": [0, 1, 0, 0, 0, 0, 0, 0, 0, 1],
+          "initial_clears": 10
+        }
+      ],
+      "grid_cases": 63,
+      "grid_countdown_errors": 0,
+      "grid_example": {
+        "before": [10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
+        "countdown_ok": true,
+        "epics": 5,
+        "gap": 1,
+        "hits": [1, 0, 1, 0, 0, 0, 1, 1, 0, 1],
+        "initial_clears": 10
+      },
+      "grid_no_epic_start_gap": [],
+      "one_clear_after_ninth": {
+        "before": [10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
+        "countdown_ok": true,
+        "epics": 5,
+        "gap": 0,
+        "hits": [1, 0, 0, 1, 1, 1, 0, 0, 0, 1],
+        "initial_clears": 0
+      },
+      "single_cost": 40
+    },
+    {
+      "blocked": false,
+      "controls": [
+        {
+          "before": [10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
+          "countdown_ok": true,
+          "epics": 3,
+          "gap": 0,
+          "hits": [0, 0, 0, 0, 1, 0, 1, 0, 0, 1],
+          "initial_clears": 0
+        },
+        {
+          "before": [10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
+          "countdown_ok": true,
+          "epics": 3,
+          "gap": 0,
+          "hits": [0, 0, 0, 1, 0, 0, 0, 0, 1, 1],
+          "initial_clears": 10
+        }
+      ],
+      "grid_cases": 63,
+      "grid_countdown_errors": 0,
+      "grid_example": {
+        "before": [10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
+        "countdown_ok": true,
+        "epics": 2,
+        "gap": 1,
+        "hits": [0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
+        "initial_clears": 10
+      },
+      "grid_no_epic_start_gap": [],
+      "one_clear_after_ninth": {
+        "before": [10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
+        "countdown_ok": true,
+        "epics": 2,
+        "gap": 0,
+        "hits": [0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
+        "initial_clears": 0
+      },
+      "single_cost": 40
+    },
+    {
+      "blocked": false,
+      "controls": [
+        {
+          "before": [10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
+          "countdown_ok": true,
+          "epics": 1,
+          "gap": 0,
+          "hits": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+          "initial_clears": 0
+        },
+        {
+          "before": [10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
+          "countdown_ok": true,
+          "epics": 3,
+          "gap": 0,
+          "hits": [0, 0, 1, 0, 0, 0, 0, 1, 0, 1],
+          "initial_clears": 10
+        }
+      ],
+      "grid_cases": 63,
+      "grid_countdown_errors": 0,
+      "grid_example": {
+        "before": [10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
+        "countdown_ok": true,
+        "epics": 2,
+        "gap": 1,
+        "hits": [0, 1, 0, 0, 0, 0, 0, 0, 0, 1],
+        "initial_clears": 10
+      },
+      "grid_no_epic_start_gap": [],
+      "one_clear_after_ninth": {
+        "before": [10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
+        "countdown_ok": true,
+        "epics": 2,
+        "gap": 0,
+        "hits": [0, 0, 0, 0, 0, 0, 0, 0, 1, 1],
+        "initial_clears": 0
+      },
+      "single_cost": 40
+    }
+  ],
+  "rates": {
+    "seeds": [1, 10000],
+    "draws_per_seed": 10,
+    "guaranteed_draws": 10000,
+    "guaranteed_epics": 10000,
+    "ordinary_draws": 90000,
+    "ordinary_epics": 18008
+  },
+  "webgl2_mock_shop": {
+    "screens_inspected": 30,
+    "viewports": [
+      "360x640",
+      "390x844 simulated notch"
+    ],
+    "locales": [
+      "zh_TW",
+      "en",
+      "ja"
+    ],
+    "initial_gems": 800,
+    "observed_columns": [
+      "gems_after",
+      "pulls_to_pity_after"
+    ],
+    "observed_per_locale_and_size": {
+      "success": [760, 10],
+      "early": [760, 7],
+      "full": [800, 1],
+      "fail": [800, 1],
+      "odds": [800, 1]
+    },
+    "qa_pck_sha256": "1814bbacbcef38bb1b2c227eb31e65fc2a0a0e4dc688ffe3bff43e535012da28",
+    "web_engine_sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
+  },
+  "desktop_gl_review": "pending",
+  "physical_device_review": "pending",
+  "real_transactions": 0
+}

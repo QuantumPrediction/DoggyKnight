@@ -1,5 +1,11 @@
 # 《黃金騎士》目前進度
 
+## 2026-12-14 · [INT] 鍛造保底修復候選，桌面驗收待補
+
+- 規劃 [#72](https://github.com/QuantumPrediction/DoggyKnight/pull/72) 已在預設分支 `claude/sleepy-hawking-8cvkvl@cefffb9`。本輪 `int/forge-pity-isolation` 的[程式 0c627d3](https://github.com/QuantumPrediction/DoggyKnight/commit/0c627d32c8f3bae71f500cd0d878d69240f1a39a)分離通關及抽取進度，保留 v13 顯示倒數，修正重複扣款風險及提前命中誤報保底。
+- [驗收記錄](validation/commerce-plan/P0_ZH.md)與[原始結果](validation/commerce-plan/after.json)顯示三輪各 66 條路徑通過。Godot 1,369/1,369、Web 32/32、手機預檢 7/7 通過。三語兩尺寸共 30 幀為 WebGL 模擬商店，桌面 OpenGL 尚待覆核。
+- 保留草稿，未合併、部署、收費或補發。壞標記會保護原檔並阻止寫入，須驗證復原方案。下一步跑原生視覺驗收與實機存檔中斷測試，戰鬥線另修 1-4 危險提示。F1、F2、F4、F5 尚缺實機、真人及平台證據。
+
 ## 2026-12-14 · 戰鬥與付費驗證規劃完成，鍛造保底待修
 
 - 從預設分支 `claude/sleepy-hawking-8cvkvl` 的 `b328b67`（v1.1.1）開出 `int/commerce-and-combat-plan`。[六項工作單](requests/20261214-INT-commerce-and-combat-plan.md)及[玩家驗證表](validation/commerce-plan/PLAYTEST_ZH.md)見 `bbca2fcd`。僅新增規劃、離線診斷和交接紀錄，未變更遊戲、售價或發行版本。五項 live SDK 保持關閉。

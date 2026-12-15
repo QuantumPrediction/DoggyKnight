@@ -898,6 +898,8 @@ UI_FORGE_COST_GEMS,%d 寶石,%d Gems,%d ジェム
 UI_FORGE_COST_HERO_SHARDS,%d 碎片,%d Shards,%d かけら
 UI_FORGE_SUCCESS,鍛造補給完成：%s,Forge complete: %s,鍛造補給完了：%s
 UI_FORGE_NEW_GEAR,獲得新史詩裝備：%s,New Epic Gear: %s,新エピック装備獲得：%s
+UI_FORGE_SAVE_FAILED,無法儲存鍛造進度，未扣款。,Could not save forge progress. Nothing spent.,鍛造を保存できません。消費はありません。
+UI_FORGE_WALLET_FULL,餘額將超出上限，未扣款。,Wallet limit reached. Nothing spent.,所持上限を超えるため消費はありません。
 UI_FORGE_INSUFFICIENT,餘額不足，可繼續冒險收集。,Not enough currency. Keep adventuring!,残高が足りません。冒険で集めよう！
 UI_SETTING_LANGUAGE,語言：%s,Language: %s,言語：%s
 UI_AD_DAILY_SUPPLY,王室免費寶石補給,Royal Daily Gem Supply,王室デイリー無料ジェム
