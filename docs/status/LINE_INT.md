@@ -1,4 +1,11 @@
-# Integration checkpoint · `v1.2.0` MERGED on `claude/sleepy-hawking-8cvkvl` (PR #78, absorbing PR #72–#77, 0 open PRs)
+# Integration checkpoint · `v1.2.1` Draft PR on `antigravity/v1.2.1-difficulty-and-conversion` (base `claude/sleepy-hawking-8cvkvl` @ `87e9a0a`)
+
+## 2026-12-15 · `1.2.1` · 六章漸進難度曲線 × 付費轉換閉環（草稿 PR 待審，未合併）
+
+- **分支與授權狀態**：分支 `antigravity/v1.2.1-difficulty-and-conversion` 基於已合併 `v1.2.0`（`87e9a0a`）建構，**維持 Draft 未合併、5 大 live SDK 旗標全數維持 `false`**。
+- **核心交付**：Ch.2–Ch.6 漸進倍率（`HP 1.35→3.75×`、`DMG 1.25→2.18×`，Ch.1 鎖定 `1.00×`）、[`ConversionAdvisor`](../../game/commerce/conversion_advisor.gd) SSOT、戰敗首屏戰力條＋一鍵試玩聖盾／風暴 45 秒／商店／工坊、首頁 `ShopPiggyBadge`（`+%d`）與商店 `PiggyBankCard`，19 組三語鍵並重建字型（`1,934 / 1,934`、0 缺字）。
+- **實測證據**：Godot 全 8 測試目錄 0 失敗（含 6 項 `test_v121_difficulty_and_conversion`）、Web **`32 / 32 PASS`**、`preflight_mobile.py` **`7 / 7 PASS`**、雙平台實機 PCK **Android `80,413,808 B`（`76.69 MiB`）／iOS `80,413,856 B`（`76.69 MiB`）< `80 MiB`** 通過四探針隔離讀回、3 張 `390×844` OpenGL 實圖存檔於 [`docs/validation/v121-difficulty-conversion/`](../validation/v121-difficulty-conversion/README.md)。
+- **下一步**：待擁有人審核授權合併後，填入 4 組 Apple Secrets 觸發 `ios-testflight.yml`（預設 `1.2.1`）。
 
 ## 2026-12-15 · `1.2.0` · Stage 2「靈魂與深度躍遷」＋ ChatGPT PR #72–#77 完整合流並合入主線（[PR #78](https://github.com/QuantumPrediction/DoggyKnight/pull/78) 已合併）
 

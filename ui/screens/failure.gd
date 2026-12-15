@@ -5,6 +5,7 @@ signal retry_pressed
 signal title_pressed
 signal revive_pressed
 signal free_revive_pressed
+signal advisor_action_pressed(kind: StringName, target_id: StringName)
 
 const EndlessRecordFolio := preload("res://ui/screens/endless_record.gd")
 const FieldArt := preload("res://ui/illustrated/campaign_field_art.gd")
@@ -50,6 +51,14 @@ var _tip: Control
 var _stars: CPUParticles2D
 var _confirm: InputEvent
 var _confirm_button: Button
+var _power_box: PanelContainer
+var _power_label: Label
+var _power_bar: ProgressBar
+var _coach_card: PanelContainer
+var _coach_reason: Label
+var _coach_button: Button
+var _coach_kind: StringName = &""
+var _coach_target: StringName = &""
 
 
 func _ready() -> void:
@@ -69,10 +78,10 @@ func _ready() -> void:
 	progress_note.name = "JourneyProgressKept"
 	progress_note.add_theme_font_size_override(&"font_size", 9)
 	_notes.add_child(progress_note)
-	var growth_nudge := UiKit.wrapped_label("", 0, &"LabelLight")
+	var growth_nudge := UiKit.wrapped_label("", 0, &"LabelSoft")
 	growth_nudge.name = "GrowthNudge"
 	growth_nudge.add_theme_font_size_override(&"font_size", 8)
-	growth_nudge.add_theme_color_override(&"font_color", Color("ffe09e"))
+	growth_nudge.add_theme_color_override(&"font_color", Color("6e4718"))
 	growth_nudge.visible = false
 	_notes.add_child(growth_nudge)
 	var bottom_pad := Control.new()
@@ -224,6 +233,7 @@ func _build_notes() -> void:
 	kills_value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_waves = _text(_notes, "StoryWaves", "", 9, Color("655d50"))
 	_waves.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_build_power_and_coach()
 	_tip = _tip_row()
 	_notes.add_child(_tip)
 
@@ -397,10 +407,97 @@ func _apply() -> void:
 		else:
 			nudge.text = ""
 			nudge.visible = false
+	_apply_advisor(endless)
 	_confirm = null
 	_scroll.scroll_vertical = 0
 	_layout()
 	_layout.call_deferred()
+
+
+func _build_power_and_coach() -> void:
+	_power_box = PanelContainer.new()
+	_power_box.name = "PowerDiagnosisBox"
+	var pstyle := StyleBoxFlat.new()
+	pstyle.bg_color = Color("1b3335")
+	pstyle.border_color = Color("7b8f82")
+	pstyle.set_border_width_all(1)
+	pstyle.set_corner_radius_all(3)
+	pstyle.set_content_margin_all(4)
+	_power_box.add_theme_stylebox_override(&"panel", pstyle)
+	_power_box.visible = false
+	_notes.add_child(_power_box)
+	var pv := VBoxContainer.new()
+	pv.add_theme_constant_override(&"separation", 2)
+	_power_box.add_child(pv)
+	_power_label = _text(pv, "PowerReadiness", "", 8, Color("f6e7c5"), true)
+	_power_bar = ProgressBar.new()
+	_power_bar.name = "PowerMeter"
+	_power_bar.show_percentage = false
+	_power_bar.custom_minimum_size.y = 4
+	_power_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = Color("102122")
+	bg.set_corner_radius_all(1)
+	var fg := StyleBoxFlat.new()
+	fg.bg_color = Color("e5b557")
+	fg.set_corner_radius_all(1)
+	_power_bar.add_theme_stylebox_override(&"background", bg)
+	_power_bar.add_theme_stylebox_override(&"fill", fg)
+	pv.add_child(_power_bar)
+
+	_coach_card = PanelContainer.new()
+	_coach_card.name = "TacticalCoachCard"
+	var cstyle := StyleBoxFlat.new()
+	cstyle.bg_color = Color("2a2034")
+	cstyle.border_color = Color("e0b25c")
+	cstyle.set_border_width_all(1)
+	cstyle.set_corner_radius_all(3)
+	cstyle.set_content_margin_all(4)
+	_coach_card.add_theme_stylebox_override(&"panel", cstyle)
+	_coach_card.visible = false
+	_notes.add_child(_coach_card)
+	var cv := VBoxContainer.new()
+	cv.add_theme_constant_override(&"separation", 3)
+	_coach_card.add_child(cv)
+	_coach_reason = _text(cv, "CoachReason", "", 8, Color("ffe7b5"), true)
+	_coach_button = UiKit.button("", &"", Vector2(0, 22))
+	_coach_button.name = "AdvisorActionButton"
+	_coach_button.add_theme_font_size_override(&"font_size", 8)
+	_coach_button.focus_mode = Control.FOCUS_NONE
+	_coach_button.pressed.connect(func() -> void:
+		if _coach_kind != &"":
+			advisor_action_pressed.emit(_coach_kind, _coach_target))
+	cv.add_child(_coach_button)
+
+
+func _apply_advisor(endless: bool) -> void:
+	if _power_box == null or _coach_card == null:
+		return
+	if endless or KingdomTrials.is_trial_active():
+		_power_box.visible = false
+		_coach_card.visible = false
+		return
+	var rx := ConversionAdvisor.defeat_prescription(_result, GameState.profile, GameState.equipment, GameState.meta_upgrades)
+	if rx.is_empty():
+		_power_box.visible = false
+		_coach_card.visible = false
+		return
+	var ratio := int(rx.get("ratio_pct", 100))
+	_power_label.text = tr("UI_ADVISOR_POWER_READOUT") % [int(rx.player_power), int(rx.recommended_power), ratio]
+	_power_bar.max_value = 100.0
+	_power_bar.value = clampf(float(ratio), 0.0, 100.0)
+	var fill := _power_bar.get_theme_stylebox(&"fill") as StyleBoxFlat
+	if fill != null:
+		fill.bg_color = Color("64c989") if ratio >= 95 else (Color("e8b956") if ratio >= 75 else Color("e57863"))
+	_power_box.visible = true
+	_coach_kind = StringName(rx.get("action_kind", &""))
+	_coach_target = StringName(rx.get("target_id", &""))
+	if _coach_kind != &"" and not str(rx.get("cta", "")).is_empty():
+		_coach_reason.text = str(rx.get("reason", ""))
+		_coach_button.text = str(rx.get("cta", ""))
+		_coach_card.visible = true
+	else:
+		_coach_card.visible = false
 
 
 func _on_free_revive() -> void:

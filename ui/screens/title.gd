@@ -72,6 +72,9 @@ var character_mock_allowed: bool = false
 var _journey: JourneyPanel
 var _journey_button: Button
 var _pass_button: Button
+var _shop_button: Button
+var _shop_badge: PanelContainer
+var _shop_badge_label: Label
 
 var continue_button: Button
 var new_game_button: Button
@@ -237,6 +240,35 @@ func _ready() -> void:
 			else:
 				settings_pressed.emit())
 		commerce_row.add_child(button)
+		if id == "SHOP":
+			_shop_button = button
+			_shop_badge = PanelContainer.new()
+			_shop_badge.name = "ShopPiggyBadge"
+			_shop_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var bstyle := StyleBoxFlat.new()
+			bstyle.bg_color = Color("d97a26")
+			bstyle.border_color = Color("fff0b8")
+			bstyle.set_border_width_all(1)
+			bstyle.set_corner_radius_all(4)
+			bstyle.content_margin_left = 3
+			bstyle.content_margin_right = 3
+			bstyle.content_margin_top = 0
+			bstyle.content_margin_bottom = 0
+			_shop_badge.add_theme_stylebox_override(&"panel", bstyle)
+			_shop_badge_label = Label.new()
+			_shop_badge_label.add_theme_font_size_override(&"font_size", 6)
+			_shop_badge_label.add_theme_color_override(&"font_color", Color("fff9e6"))
+			_shop_badge_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_shop_badge.add_child(_shop_badge_label)
+			_shop_badge.anchor_left = 1.0
+			_shop_badge.anchor_right = 1.0
+			_shop_badge.anchor_top = 0.0
+			_shop_badge.anchor_bottom = 0.0
+			_shop_badge.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+			_shop_badge.offset_top = -5
+			_shop_badge.offset_right = 2
+			_shop_badge.visible = false
+			button.add_child(_shop_badge)
 		if id == "PASS":
 			_pass_button = button
 
@@ -827,11 +859,23 @@ func show_access_error(message: String) -> void:
 
 
 func _refresh_journey_badge() -> void:
+	var piggy := ConversionAdvisor.piggy_bank_summary(GameState.profile, GameState.equipment, journey_pass_path)
 	if _journey_button != null:
 		var ready := RetentionRewards.has_any_claimable(GameState.chapters_cleared) or KnightPass.has_any_claimable(journey_pass_path) or EndlessSeason.has_claimable()
 		_journey_button.theme_type_variation = &"" if ready else &"ButtonAlt"
 	if _pass_button != null:
-		_pass_button.theme_type_variation = &"" if KnightPass.has_any_claimable(journey_pass_path) else &"ButtonAlt"
+		var pass_hot := KnightPass.has_any_claimable(journey_pass_path) or int(piggy.locked_pass_gems) >= 60
+		_pass_button.theme_type_variation = &"" if pass_hot else &"ButtonAlt"
+	if _shop_button != null:
+		var locked_gems := int(piggy.locked_fund_gems)
+		var shop_hot := locked_gems > 0 or bool(piggy.starter_ready)
+		_shop_button.theme_type_variation = &"" if shop_hot else &"ButtonAlt"
+		if _shop_badge != null and _shop_badge_label != null:
+			if locked_gems > 0:
+				_shop_badge_label.text = "+%d" % locked_gems
+				_shop_badge.visible = true
+			else:
+				_shop_badge.visible = false
 
 
 func _open_journey(initial_tab: String = "rewards") -> void:
