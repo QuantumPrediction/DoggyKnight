@@ -136,6 +136,13 @@ func _ready() -> void:
 	var frames := load("res://assets/sprites/goldie/goldie_frames.tres") as SpriteFrames
 	var anim := &"victory" if frames != null and frames.has_animation(&"victory") else &"idle"
 	_goldie = UiKit.sprite_box("res://assets/sprites/goldie/goldie_frames.tres", anim, 2)
+	var outfit := WardrobeLedger.worn(GameState.current_character())
+	if outfit != "default":
+		var victory_size := _goldie.custom_minimum_size
+		_goldie.free()
+		_goldie = OutfitPose.new(GameState.current_character(), outfit, true)
+		_goldie.custom_minimum_size = victory_size
+		_goldie.name = "VictoryOutfit"
 	hero_row.add_child(_goldie)
 	stars_row = HBoxContainer.new()
 	stars_row.name = "Stars"
@@ -409,7 +416,7 @@ func _apply() -> void:
 
 static func build_share_text(result: Dictionary, hero_id: StringName = &"", skin_id: String = "") -> String:
 	var hero := Characters.valid_id(hero_id) if hero_id != &"" else GameState.current_character()
-	var resolved_skin := skin_id if not skin_id.is_empty() else WardrobeService.equipped_skin(hero)
+	var resolved_skin := skin_id if not skin_id.is_empty() else WardrobeLedger.worn(hero)
 	var skin_data := WardrobeService.skin_data(resolved_skin)
 	var skin_name := String(TranslationServer.translate(str(skin_data.get("name_key", "UI_SKIN_DEFAULT"))))
 	var level_key := String(result.get("level_name", ""))
@@ -464,7 +471,7 @@ static func _draw_frame_rect(img: Image, rect: Rect2i, border: int, color: Color
 static func export_share_card_png(result: Dictionary, out_path: String = "",
 		hero_id: StringName = &"", skin_id: String = "") -> Dictionary:
 	var hero := Characters.valid_id(hero_id) if hero_id != &"" else GameState.current_character()
-	var resolved_skin := skin_id if not skin_id.is_empty() else WardrobeService.equipped_skin(hero)
+	var resolved_skin := skin_id if not skin_id.is_empty() else WardrobeLedger.worn(hero)
 	var accent := WardrobeService.accent_color(resolved_skin)
 	var star_count := clampi(int(result.get("stars", 3)), 0, 3)
 	var stage_slug := String(result.get("level_id", "victory")).replace("/", "_").replace(":", "_")
@@ -553,7 +560,7 @@ static func export_share_card_live(host: Node, result: Dictionary, out_path: Str
 	if host == null or not host.is_inside_tree() or DisplayServer.get_name() == "headless":
 		return export_share_card_png(result, out_path, hero_id, skin_id)
 	var hero := Characters.valid_id(hero_id) if hero_id != &"" else GameState.current_character()
-	var resolved_skin := skin_id if not skin_id.is_empty() else WardrobeService.equipped_skin(hero)
+	var resolved_skin := skin_id if not skin_id.is_empty() else WardrobeLedger.worn(hero)
 	var skin_data := WardrobeService.skin_data(resolved_skin)
 	var skin_name := String(TranslationServer.translate(str(skin_data.get("name_key", "UI_SKIN_DEFAULT"))))
 	var level_key := String(result.get("level_name", ""))

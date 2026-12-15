@@ -1185,8 +1185,13 @@ UI_SKIN_SAKURA,櫻花武士,Sakura,桜侍マント
 UI_SKIN_SAKURA_DESC,緋櫻紋章織錦披風，微風中泛起櫻色光澤。,Crimson sakura crest mantle with blossom sheen.,緋桜紋の錦マント。華やかな桜色の輝き。
 UI_SKIN_ASTRAL,星辰王冠,Astral,星屑の王冠
 UI_SKIN_ASTRAL_DESC,阿瓦隆星穹聖袍，黃金通行證 30 階終極榮耀。,Avalon celestial mantle; Golden Pass Tier 30 prize.,アヴァロン星穹の聖衣。金パス30階の大賞。
-UI_SKIN_HINT_PASS_FREE,通行證免費 15 階可免費解鎖,Free at Pass Tier 15,パス無料15階で獲得可
-UI_SKIN_HINT_PASS_GOLD,黃金通行證 30 階專屬解鎖,Golden Pass Tier 30,金パス30階で獲得可
+UI_SKIN_HINT_PASS_FREE,%d 寶石直購或免費軌第 15 階取得,%d Gems or free track tier 15,%dジェムまたは無料枠15階で入手
+UI_SKIN_HINT_PASS_GOLD,%d 寶石直購或黃金軌第 30 階取得,%d Gems or golden track tier 30,%dジェムまたは金枠30階で入手
+UI_FIT_PREVIEW,試穿,Try on,試着
+UI_FIT_NO_STATS,只改外觀，不影響戰力。,Appearance only · No stat changes,見た目のみ。能力は変わりません。
+UI_FIT_OWNED,已擁有 · 換裝免費,Owned · Equip for free,所持済み・着替え無料
+UI_FIT_DUPLICATE,已有同款時只領該階其他獎勵，不退寶石。,Owned? Other tier rewards only. No Gem refund.,所持済みなら他の階報酬のみ。ジェム返還なし。
+UI_FIT_BUY,解鎖並穿戴,Buy & equip,解放して着替え
 UI_SKIN_EQUIPPED,穿戴中,Equipped,装備中
 UI_SKIN_EQUIP,換上,Equip,着替え
 UI_SKIN_UNLOCK_GEMS,%d 寶石解鎖,Unlock (%d Gems),%d ジェム解放

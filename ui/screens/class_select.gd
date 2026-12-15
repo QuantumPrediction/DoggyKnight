@@ -26,6 +26,7 @@ var confirm_button: Button
 var cancel_button: Button
 var practice_button: Button
 var practice: HeroPractice
+var fitting: OutfitFitting
 var offer_reinforcements: bool = false
 var reinforced_button: Button
 var choices: Array[Button] = []
@@ -210,6 +211,8 @@ func _ready() -> void:
 
 func _bind_focus() -> void:
 	var order: Array[Button] = choices.duplicate()
+	if _wardrobe_box != null and _wardrobe_box.visible:
+		order.append_array(_wardrobe_buttons)
 	if access_panel != null:
 		for node in access_panel.find_children("*", "Button", true, false):
 			var button := node as Button
@@ -236,7 +239,7 @@ func _bind_focus() -> void:
 	cancel_button.focus_neighbor_bottom = cancel_button.get_path_to(choices[0])
 
 func open_practice() -> void:
-	if is_instance_valid(practice) or not is_visible_in_tree():
+	if is_instance_valid(practice) or is_instance_valid(fitting) or not is_visible_in_tree():
 		return
 	access_panel.cancel_confirmation()
 	_panel.hide()
@@ -253,6 +256,14 @@ func _close_practice() -> void:
 	practice_button.grab_focus()
 
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(fitting):
+		if event.is_action(&"back") or event.is_action(&"ui_cancel") or (event is InputEventJoypadButton and event.button_index == JOY_BUTTON_B):
+			get_viewport().set_input_as_handled()
+			if event.is_released():
+				fitting.close()
+		elif event is InputEventJoypadButton:
+			UiKit.forward_menu_pad(event, get_viewport())
+		return
 	if is_instance_valid(practice):
 		return
 	if not is_visible_in_tree() or is_queued_for_deletion():
@@ -376,10 +387,10 @@ func select(id: StringName) -> void:
 		access_panel.visible = true
 		_wardrobe_box.visible = true
 		var banner := _codex_banner(selected)
-		var eq_skin := WardrobeService.equipped_skin(selected, wardrobe_state_path)
+		var eq_skin := WardrobeLedger.worn(selected, wardrobe_state_path)
 		var custom_tex := WardrobeService.custom_art_texture(eq_skin)
 		_portrait.texture = custom_tex if custom_tex != null else (banner if banner != null else StoryArt.texture("characters/%s_portrait" % selected))
-		_portrait.modulate = Color.WHITE if custom_tex != null else WardrobeService.visual_tint(selected, wardrobe_state_path)
+		_portrait.modulate = Color.WHITE if custom_tex != null else WardrobeService.skin_data(eq_skin).tint
 		_description.text = tr(character.description_key if character.description_key != "" else data.description)
 		_tactic.text = Characters.tactic(selected) if character.tactic_key != "" else tr(data.tactic)
 		_vigor.text = str(data.stats.max_vigor)
@@ -397,7 +408,7 @@ func select(id: StringName) -> void:
 	for i in choices.size():
 		var card := choices[i] as CharacterCard
 		var tab_id := SELECTION_IDS[i]
-		var tab_skin := WardrobeService.equipped_skin(tab_id, wardrobe_state_path)
+		var tab_skin := WardrobeLedger.worn(tab_id, wardrobe_state_path)
 		var skin_portrait := WardrobeService.portrait_texture(tab_skin)
 		if skin_portrait != null:
 			card.set_portrait(skin_portrait)
@@ -467,10 +478,10 @@ func _refresh_wardrobe() -> void:
 		_wardrobe_row.remove_child(child)
 		child.queue_free()
 	_wardrobe_buttons.clear()
-	var equipped := WardrobeService.equipped_skin(selected, wardrobe_state_path)
+	var equipped := WardrobeLedger.worn(selected, wardrobe_state_path)
 	for entry in WardrobeService.SKINS:
 		var sid := str(entry.id)
-		var is_owned := WardrobeService.owns(sid, wardrobe_state_path)
+		var is_owned := WardrobeLedger.owns(sid, wardrobe_state_path)
 		var is_equipped := sid == equipped
 		var caption := tr(str(entry.name_key))
 		if is_equipped:
@@ -483,6 +494,7 @@ func _refresh_wardrobe() -> void:
 		btn.clip_text = true
 		btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		btn.add_theme_font_size_override(&"font_size", 6)
+		btn.accessibility_name = tr("UI_FIT_PREVIEW") + " · " + caption
 		btn.pressed.connect(_on_skin_pressed.bind(sid))
 		_wardrobe_row.add_child(btn)
 		_wardrobe_buttons.append(btn)
@@ -490,35 +502,42 @@ func _refresh_wardrobe() -> void:
 	_wardrobe_note.text = tr(str(cur.desc_key))
 
 
-func _on_skin_pressed(skin_id: String) -> void:
-	var sdata := WardrobeService.skin_data(skin_id)
-	var sname := tr(str(sdata.name_key))
-	if WardrobeService.owns(skin_id, wardrobe_state_path):
-		var eq_res: Dictionary
-		if transact.is_valid():
-			eq_res = transact.call("skin_equip", StringName("%s:%s" % [selected, skin_id]), wardrobe_state_path)
-		else:
-			eq_res = WardrobeService.equip_skin(selected, skin_id, wardrobe_state_path)
-		if eq_res.get("ok", false):
-			UiKit.play_sfx(&"clear")
-			select(selected)
-			_wardrobe_note.text = tr("UI_SKIN_EQUIPPED_MSG") % sname
+func _on_skin_pressed(sid: String) -> void:
+	if is_instance_valid(fitting) or is_instance_valid(practice) or not _panel.is_visible_in_tree():
 		return
-	var unlock_res: Dictionary
-	if transact.is_valid():
-		unlock_res = transact.call("skin_unlock", StringName(skin_id), wardrobe_state_path)
-	else:
-		var snap := {"profile": GameState.profile, "equipment": GameState.equipment}
-		unlock_res = WardrobeService.unlock_skin(snap, skin_id, wardrobe_state_path)
-	if unlock_res.get("ok", false):
-		WardrobeService.equip_skin(selected, skin_id, wardrobe_state_path)
-		UiKit.play_sfx(&"evolve")
-		select(selected)
-		_wardrobe_note.text = tr("UI_SKIN_UNLOCKED_MSG") % sname
-	else:
-		var hint_key := str(sdata.pass_hint_key)
-		var base_msg := ShopPanel.message(unlock_res)
-		_wardrobe_note.text = "%s · %s" % [base_msg, tr(hint_key)] if not hint_key.is_empty() else base_msg
+	access_panel.cancel_confirmation()
+	_panel.hide()
+	fitting = OutfitFitting.new(selected, sid, wardrobe_state_path)
+	fitting.dismissed.connect(_dismiss_fitting.bind(sid))
+	fitting.confirmed.connect(_confirm_fitting.bind(sid, selected))
+	add_child(fitting)
+
+
+func _dismiss_fitting(sid: String) -> void:
+	fitting.hide()
+	fitting.queue_free()
+	remove_child(fitting)
+	fitting = null
+	_panel.show()
+	_bind_focus()
+	var chip := _wardrobe_row.get_node_or_null("Skin_" + sid) as Button
+	if chip != null:
+		chip.grab_focus()
+
+
+func _confirm_fitting(buy: bool, sid: String, hero: StringName) -> void:
+	if not is_instance_valid(fitting) or hero != selected or not transact.is_valid():
+		if is_instance_valid(fitting):
+			fitting.show_error("unavailable")
+		return
+	var result: Dictionary = transact.call("skin_unlock" if buy else "skin_equip", StringName("%s:%s" % [hero, sid]), wardrobe_state_path)
+	if not result.get("ok", false):
+		fitting.show_error(str(result.get("reason", "failed")))
+		return
+	UiKit.play_sfx(&"evolve" if buy else &"clear")
+	select(selected)
+	_dismiss_fitting(sid)
+	_wardrobe_note.text = tr("UI_SKIN_UNLOCKED_MSG" if buy else "UI_SKIN_EQUIPPED_MSG") % tr(WardrobeService.skin_data(sid).name_key)
 
 
 func _layout() -> void:
