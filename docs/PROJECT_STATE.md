@@ -1,5 +1,16 @@
 # 《黃金騎士》目前進度
 
+## 2026-12-15 · `1.4.0` · 試作：立體 Q 版公仔的戰鬥外觀（預設關閉；分支 `claude/keen-darwin-op0wyz`，尚未開 PR）
+
+擁有人指示：「戰鬥畫面和戰鬥角色的外觀，應該參照」[Starglade](https://kevintngo.github.io/starglade-astra/)。
+
+- **看過參考遊戲**：抓原始碼在本機開啟、進到對戰畫面。它的角色是即時算圖的立體 Q 版公仔＋卡通光影與描邊，會真的轉身、動作連續，腳下有光環、頭頂有血條。它的 repo 沒有授權，**素材與程式一律沒有取用**，只借做法。
+- **做了試作（預設關閉）**：[`game/stage3d/`](../game/stage3d/) 用程式拼出立體公仔（[`ChibiFigure`](../game/stage3d/chibi_figure.gd)、[`ChibiMesh`](../game/stage3d/chibi_mesh.gd)、兩個著色器），每個角色即時算成圖貼回原本的 2D 戰場（[`ChibiActor`](../game/stage3d/chibi_actor.gd)）。**玩法、判定、數值、存檔、`EventBus` 都沒有動。**
+- **第一批 10 個角色**：金毛主角三個職業、鬥牛犬、蘭斯洛特、崔斯坦、高文、稻草人、稻草人弓兵、烏鴉；配方在 [`data/stage3d/chibi.json`](../data/stage3d/chibi.json)。另加腳下隊伍色光環與小怪頭頂分格血條。
+- **實測（[`docs/validation/v140-stage3d-slice/README.md`](validation/v140-stage3d-slice/README.md)）**：Godot **`1,490` 項 0 失敗**（新增 8 項）、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **Android `129,133,392 B`／iOS `129,133,456 B`（`123.15 MiB`）< `500 MiB`**，隔離讀回新增 `STAGE3D_PCK_OK`；軟體 OpenGL 實拍（`1170×2532`）改前改後與三個職業的戰鬥畫面。
+- **還不能宣稱**：精細度不如參考遊戲（幾何形狀拼的玩具公仔）；只有 10 個角色，其餘 30 多種小怪與 12 隻頭目仍是繪本圖，混在一起畫風不一致，所以**不能對玩家開放**；戰場背景、特效、介面都沒有改成參考的樣子；手機效能與真人觀感未驗證（F1）。
+- **下一步／需要擁有人決定**：(1) 看過實拍後，要不要照這個方向把全部角色做成公仔（工作量大，會分批）；(2) 還是維持繪本圖、只借光環與血條這類呈現；(3) 介面（搖桿、技能鍵）要不要也往參考的樣式改。
+
 ## 2026-12-15 · `1.4.0` · 邊境討伐：四個新頭目關卡（分支 `claude/keen-darwin-op0wyz`，接續已合併的 [PR #81](https://github.com/QuantumPrediction/DoggyKnight/pull/81) `98e26dd`；這一批尚未開 PR）
 
 擁有人要求「請你合併，並設計多四關關卡的頭目」。

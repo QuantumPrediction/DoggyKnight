@@ -1,0 +1,25 @@
+{
+ "_note": "立體 Q 版公仔的造型配方。plan 決定骨架(dog/scarecrow/bird),其餘是顏色、比例與配件。px 是公仔在戰場上的高度(邏輯像素)。",
+ "view": {"pitch_deg": 25.0, "idle_turn_deg": 38.0, "turn_speed": 11.0, "supersample": 1.0, "ring": 1, "plates": 1},
+ "figures": {
+  "goldie:knight": {"plan": "dog", "px": 44, "fur": "#eab45c", "fur_light": "#fae6b4", "fur_dark": "#cf8f3c", "ears": "flop", "tail": "plume",
+   "outfit": "plate", "metal": "#bcc8d6", "trim": "#e6b63e", "cloth": "#3f66b0", "leather": "#7c4b2a", "cape": "#3d63b4", "weapon": "sword"},
+  "goldie:mage": {"plan": "dog", "px": 44, "fur": "#eab45c", "fur_light": "#fae6b4", "fur_dark": "#cf8f3c", "ears": "flop", "tail": "plume",
+   "outfit": "robe", "trim": "#e6c25a", "cloth": "#2f7f78", "leather": "#7c4b2a", "cape": "#2a6f6c", "cape_length": 0.36, "weapon": "staff", "gem": "#ffb43a"},
+  "goldie:archer": {"plan": "dog", "px": 44, "fur": "#eab45c", "fur_light": "#fae6b4", "fur_dark": "#cf8f3c", "ears": "flop", "tail": "plume",
+   "outfit": "ranger", "trim": "#e6c25a", "cloth": "#4f7a3a", "leather": "#8a5a34", "belt": "#5a3520", "cape": "#47702f", "cape_length": 0.36, "weapon": "bow", "bow": "#a8743c"},
+  "bulldog": {"plan": "dog", "px": 40, "build": 1.22, "head": 1.02, "snout": 0.8, "fur": "#f3ead8", "fur_light": "#ffffff", "fur_dark": "#b9743c", "blaze": "#ffffff",
+   "ears": "fold", "tail": "stub", "smile": false, "tuft": false, "outfit": "plate", "metal": "#c5ced8", "trim": "#e6b63e", "cloth": "#3f5fae", "leather": "#6f4a30",
+   "weapon": "", "offhand": "shield"},
+  "lancelot": {"plan": "dog", "px": 38, "snout": 1.05, "fur": "#e8964a", "fur_light": "#fff3dc", "fur_dark": "#d07f38", "ears": "prick", "tail": "curl", "tuft": false,
+   "outfit": "plate", "metal": "#d4dbe4", "trim": "#e6b63e", "cloth": "#3f66b0", "leather": "#7c4b2a", "cape": "#3d63b4", "cape_length": 0.36, "hat": "helm", "plume": "#3d63b4", "weapon": "lance"},
+  "tristan": {"plan": "dog", "px": 34, "snout": 1.0, "fur": "#e9a152", "fur_light": "#fff6e4", "fur_dark": "#d98a3e", "ears": "prick", "tail": "stub", "tuft": false,
+   "outfit": "robe", "trim": "#e6c25a", "cloth": "#f3ead6", "leather": "#8a5a34", "cape": "#7fa9c9", "cape_length": 0.34, "hat": "cap", "plume": "#f4ead2", "weapon": "", "offhand": "harp", "gloves": false},
+  "gawain": {"plan": "dog", "px": 44, "build": 1.25, "head": 1.04, "snout": 0.95, "fur": "#8a5a38", "fur_light": "#fdf6ea", "fur_dark": "#6a4026", "blaze": "#fdf6ea",
+   "ears": "flop", "tail": "plume", "smile": false, "tuft": false, "outfit": "ranger", "trim": "#e6c25a", "cloth": "#f2ead8", "leather": "#8a6a34", "belt": "#5a3520",
+   "cape": "#e8902c", "weapon": "hammer", "metal": "#b9bfc6"},
+  "scarecrow": {"plan": "scarecrow", "px": 42, "straw": "#e2b24a", "sack": "#eabb5c", "coat": "#3d4f86", "patch": "#b8442e", "hat": "#5a4a8e", "wood": "#7a5232", "weapon": "fork"},
+  "scarecrow_archer": {"plan": "scarecrow", "px": 42, "straw": "#e2b24a", "sack": "#eabb5c", "coat": "#4a6a44", "patch": "#b8442e", "hat": "#3f5a3a", "wood": "#7a5232", "weapon": "bow", "bow": "#8a5a34"},
+  "crow": {"plan": "bird", "px": 34, "feather": "#2f2c5e", "feather_light": "#48438c", "beak": "#3a3340", "trim": "#e2b23c", "eye": "#ffc93a"}
+ }
+}
