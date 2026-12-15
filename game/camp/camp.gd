@@ -609,6 +609,7 @@ func pet_goldie() -> bool:
 	pet_count += 1
 	_goldie.pet()
 	Sfx.play(&"pet")
+	CanineVoice.play(&"pet", &"", -6.0)
 	Haptics.play(&"light")
 	_spawn_particles(config.heart_particles, _goldie.head_position() + Vector2(0, -6))
 	var rewarded := pet_rewards < config.pet_rewards_per_visit and config.pet_satisfaction_gain > 0 \
@@ -623,6 +624,7 @@ func pet_goldie() -> bool:
 		_satisfaction_amount.text = "%d/%d" % [GameState.satisfaction, MinigameGrading.SATISFACTION_MAX]
 	if pet_count == 1:
 		GameCenterService.unlock("campfire_pats")
+		refresh_trophy_hall()
 	goldie_petted.emit(rewarded)
 	return rewarded
 
@@ -636,6 +638,7 @@ func tap_bulldog() -> bool:
 	_bark_left = config.bulldog_bark_sec
 	_bulldog_hop = 0.3
 	Sfx.play(&"bark")
+	CanineVoice.play(&"attack", &"bulldog", -5.0)
 	Haptics.play(&"light")
 	return true
 
@@ -674,6 +677,7 @@ func tap_lancelot() -> String:
 	lancelot_taps += 1
 	_lancelot.poke()
 	Sfx.play(config.lancelot_sfx)
+	CanineVoice.play(&"alert", &"lancelot_shiba", -5.5)
 	Haptics.play(&"light")
 	_merlin_bubble.show_text(tr(key), _lancelot.speech_anchor(), config.merlin_bubble_sec)
 	lancelot_spoke.emit(key)
@@ -694,6 +698,8 @@ func tap_friend(id: StringName) -> String:
 	friend.poke()
 	if friend.data.sfx != &"":
 		Sfx.play(friend.data.sfx, 0.0, friend.data.sfx_pitch)
+	if id == &"tristan":
+		CanineVoice.play(&"cheer", &"tristan_corgi", -5.5)
 	Haptics.play(&"light")
 	var key := _next_line(id, PackedStringArray(friend.data.lines))
 	if key != "":
@@ -1520,6 +1526,7 @@ func _draw_front() -> void:
 	var top := _sky.top_y - 16.0
 	var weather := Rect2(0, top, SafeArea.get_screen_size().x, maxf(_menu_rest.y - 4.0 - top, 1.0))
 	CampChapterScenes.draw_front(_front, GameState.chapter, _time, weather, palette)
+	_draw_living_trophy_hall()
 	# 鬥牛犬的「汪!」
 	if _bark_left > 0.0 and is_bulldog_visible() and _company == null:
 		var at := (_bulldog_spot + Vector2(10, -34)).round()
@@ -1530,6 +1537,51 @@ func _draw_front() -> void:
 		_front.draw_rect(Rect2(at + Vector2(-7, 7), Vector2(1, 2)), MinigameUi.WHITE)
 		var font := _title.get_theme_font(&"font")
 		_front.draw_string(font, at + Vector2(-12, 5), tr("CAMP_BULLDOG_BARK"), HORIZONTAL_ALIGNMENT_CENTER, 24, MinigameUi.FONT_S, MinigameUi.INK)
+
+
+var _trophy_hall_cats: Array[String] = []
+var _trophy_hall_loaded: bool = false
+
+
+## Returns the unlocked trophy categories earned so far to display physically in the Campfire Hub.
+func living_trophy_categories(gc_path: String = GameCenterService.STATE_PATH) -> Array[String]:
+	var st := GameCenterService.load_state(gc_path)
+	var unlocked: Dictionary = st.get("unlocked", {})
+	var cats: Array[String] = []
+	for item in GameCenterService.ACHIEVEMENTS:
+		if unlocked.has(String(item.id)):
+			var cat := String(item.get("cat", "story"))
+			if not cats.has(cat):
+				cats.append(cat)
+	return cats
+
+
+func refresh_trophy_hall(gc_path: String = GameCenterService.STATE_PATH) -> void:
+	_trophy_hall_cats = living_trophy_categories(gc_path)
+	_trophy_hall_loaded = true
+
+
+func _draw_living_trophy_hall() -> void:
+	if _company != null or _header == null:
+		return
+	if not _trophy_hall_loaded:
+		refresh_trophy_hall()
+	if _trophy_hall_cats.is_empty():
+		return
+	var safe := SafeArea.get_safe_rect()
+	var count := mini(_trophy_hall_cats.size(), 6)
+	var spacing := 14.0
+	var rack_w := float(count) * spacing + 10.0
+	var rack_x := floorf(safe.end.x - rack_w - 6.0)
+	var rack_y := floorf(_header.position.y + _header.size.y + 4.0)
+	var shelf := Rect2(Vector2(rack_x, rack_y), Vector2(rack_w, 16.0))
+	_front.draw_rect(shelf.grow(1.0), Color("e2b968", 0.72))
+	_front.draw_rect(shelf, Color("13292c", 0.86))
+	var shimmer := 0.5 + 0.5 * sin(_time * 2.8)
+	for i in count:
+		var center := Vector2(rack_x + 12.0 + float(i) * spacing, rack_y + 8.0)
+		_front.draw_circle(center, 6.2, Color(1.0, 0.86, 0.45, 0.14 + 0.10 * shimmer))
+		FlagshipArt.draw_trophy_medal(_front, center, 5.4, _trophy_hall_cats[i], true)
 
 
 func _draw_stats() -> void:

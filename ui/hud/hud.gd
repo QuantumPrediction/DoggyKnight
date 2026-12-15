@@ -483,12 +483,13 @@ func relayout() -> void:
 
 ## 依安全區與遊戲區排列所有元件(畫面座標,邏輯像素)。測試可直接呼叫。
 func apply_layout(safe: Rect2, game: Rect2) -> void:
-	var top_left := (safe.position + Vector2(MARGIN, MARGIN)).floor()
+	var pad_x := MARGIN + DisplayProfile.tablet_hud_inset(safe)
+	var top_left := (safe.position + Vector2(pad_x, MARGIN)).floor()
 	level_badge.position = top_left
 	level_label.size = level_badge.size
 
 	pause_button.size = pause_button.custom_minimum_size
-	pause_button.position = Vector2(floorf(safe.end.x - MARGIN - pause_button.size.x), top_left.y)
+	pause_button.position = Vector2(floorf(safe.end.x - pad_x - pause_button.size.x), top_left.y)
 	resonance_icon.position = pause_button.position + Vector2(0, 28)
 	resonance_label.size = resonance_label.get_minimum_size()
 	resonance_label.position = pause_button.position + Vector2(12, 28)

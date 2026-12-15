@@ -139,6 +139,10 @@ var _dodge_counter_left := 0.0
 var _dash_bubble: SpeechBubble
 var lance_pierce_hits: int = 0
 var ballad_ult_heals: int = 0
+var synergy_triggers: Dictionary = {}
+var _elem_proc_cd: float = 0.0
+var _volt_magnet_orbs: int = 0
+var _sanctuary_star_hits: int = 0
 
 
 func _rt_spec() -> Dictionary:
@@ -207,6 +211,7 @@ func _physics_process(delta: float) -> void:
 	var ts := CombatFx.time_scale
 	delta *= ts
 	_dodge_counter_left = maxf(0.0, _dodge_counter_left - delta)
+	_elem_proc_cd = maxf(0.0, _elem_proc_cd - delta)
 	_tick_feedback(delta)
 	if _ult_left >= 0.0:
 		_tick_ultimate(delta)
@@ -226,7 +231,8 @@ func _physics_process(delta: float) -> void:
 	var stats := GameState.player_stats
 	if _dash_left > 0.0:
 		_dash_left = maxf(0.0, _dash_left - delta)
-		var dash_speed := stats.move_speed * abilities.speed_mult() * float(_rt_spec().get("move_speed_mult", 1.0)) * DASH_SPEED_MULT
+		var speed_bonus := 1.0 + float(KingdomTrials.active_modifiers().get("speed_mult", 0.0)) if KingdomTrials.is_trial_active() else 1.0
+		var dash_speed := stats.move_speed * abilities.speed_mult() * float(_rt_spec().get("move_speed_mult", 1.0)) * speed_bonus * DASH_SPEED_MULT
 		velocity = _dash_dir * dash_speed
 		var real_dash_v := velocity
 		var dash_start := CombatMath.clamp_to_bounds(global_position, _arena_margin)
@@ -300,6 +306,11 @@ func take_damage(amount: int, origin: Vector2 = Vector2.INF) -> void:
 	var guard := abilities.damage_taken_mult()
 	if guard != 1.0:
 		final = maxi(1, roundi(float(final) * guard))
+	if KingdomTrials.is_trial_active():
+		var tmods := KingdomTrials.active_modifiers()
+		var tscale := clampf(1.0 - float(tmods.get("damage_reduction", 0.0)) + float(tmods.get("damage_taken_mult", 0.0)), 0.55, 1.5)
+		if not is_equal_approx(tscale, 1.0):
+			final = maxi(1, roundi(float(final) * tscale))
 	final = equipment_combat.incoming(final)
 	final = character_behavior.incoming(final, origin)
 	for companion in get_tree().get_nodes_in_group(&"companion"):
@@ -308,6 +319,7 @@ func take_damage(amount: int, origin: Vector2 = Vector2.INF) -> void:
 			break # A guard field never stacks with another companion's field.
 	if equipment_combat.trigger_control():
 		_push_enemies(equipment_combat.rules.control_radius, 0.0, equipment_combat.rules.control_time * float(equipment_combat.effects.get("control", 1.0)))
+	_maybe_trigger_earth_thorns()
 	if GameState.vigor - final <= 0 and abilities.play_dead.try_save():
 		_save_by_playing_dead()
 		return
@@ -335,6 +347,8 @@ func dash_cooldown_total() -> float:
 	var cd := maxf(1.0, DASH_COOLDOWN - DASH_ROLL_CD_REDUCTION * float(stacks))
 	if GameState.mode == &"endless":
 		cd *= float(EndlessSeason.active_mutator().get("dash_cd_mult", 1.0))
+	if KingdomTrials.is_trial_active():
+		cd *= float(KingdomTrials.active_modifiers().get("dodge_cd_mult", 1.0))
 	return cd
 
 
@@ -377,7 +391,8 @@ func _trigger_perfect_dodge() -> void:
 	_perfect_dodge_triggered = true
 	perfect_dodge_count += 1
 	_perfect_dodge_flash = 0.28
-	add_loyalty(PERFECT_DODGE_LOYALTY)
+	var extra_loy := float(KingdomTrials.active_modifiers().get("perfect_dodge_loyalty", 0.0)) if KingdomTrials.is_trial_active() else 0.0
+	add_loyalty(PERFECT_DODGE_LOYALTY + extra_loy)
 	equipment_combat.charge(PERFECT_DODGE_COUNTER_BONUS)
 	# Earned by evading an incoming hit. Gear and companion charges cannot renew it.
 	if RoundTableHeroes.active_hero() == &"" and character_behavior.data.id == Characters.valid_id(loadout.id):
@@ -386,7 +401,10 @@ func _trigger_perfect_dodge() -> void:
 	CombatFx.ring(self, global_position, 4.0, 26.0, 0.34, Color("ffe38a"), 2.0, true)
 	CombatFx.ring(self, global_position, 2.0, 16.0, 0.24, Color("99f3ff"), 1.2, true)
 	CombatFx.sfx(&"evolve", &"crit")
+	CanineVoice.play(&"alert", &"", -5.5)
 	CombatFx.haptic(&"medium")
+	_maybe_trigger_wind_tempest_step()
+	_maybe_trigger_water_renewal()
 	if is_inside_tree():
 		if _dash_bubble != null and is_instance_valid(_dash_bubble):
 			_dash_bubble.queue_free()
@@ -637,13 +655,22 @@ func _swing() -> void:
 				hits.append(foe)
 				lance_pierce_hits += 1
 	var mult := abilities.on_swing_landed() if not hits.is_empty() else 1.0
+	var did_crit := false
 	if not hits.is_empty() and rng.randf() < crit_chance():
-		mult *= ability_tuning.crit_multiplier
+		var extra_cdmg := float(KingdomTrials.active_modifiers().get("crit_damage_bonus", 0.0)) if KingdomTrials.is_trial_active() else 0.0
+		mult *= ability_tuning.crit_multiplier + extra_cdmg
 		crit_count += 1
+		did_crit = true
 	if not hits.is_empty():
 		mult *= _consume_attack_charge()
 	if not hits.is_empty():
 		mult *= character_behavior.attack_multiplier()
+	if not hits.is_empty() and KingdomTrials.is_trial_active():
+		var tmods := KingdomTrials.active_modifiers()
+		var tmult := 1.0 + float(tmods.get("damage_mult", 0.0))
+		if hits.any(func(n: Node2D) -> bool: return n is BossBase):
+			tmult += float(tmods.get("boss_damage_mult", 0.0))
+		mult *= tmult
 	var damage := CombatMath.player_damage(stats, GameState.next_level_bonus, mult)
 	swing_count += 1
 	last_swing_hits = hits.size()
@@ -693,6 +720,10 @@ func _swing() -> void:
 			enemy.call(&"apply_hitstop", stop)
 	abilities.primary_impact(self, contact, primary_id, facing)
 	character_behavior.on_contact(contact, primary_id)
+	if did_crit:
+		_maybe_trigger_fire_solar_flare(contact)
+	if power and RoyalSynergies.has_synergy(GameState.active_tricks, &"comet_quake"):
+		_trigger_synergy_proc(&"comet_quake", contact, Color("ffba6b"), 32.0, 0.55)
 	add_loyalty(tuning.loyalty_per_hit * hits.size())
 	_hitstop_left = stop
 	sprite.speed_scale = 0.0
@@ -761,7 +792,9 @@ func loyalty_gain_mult() -> float:
 	var upgrades := GameState.meta_upgrades
 	var level: int = int(upgrades.get(&"loyalty", upgrades.get("loyalty", 0)))
 	var season_bonus := float(EndlessSeason.active_mutator().get("loyalty_bonus", 0.0)) if GameState.mode == &"endless" else 0.0
-	return 1.0 + tuning.loyalty_meta_bonus_per_level * float(maxi(0, level)) + float(equipment_combat.effects.get("loyalty", 0.0)) + season_bonus
+	var kit_bonus := RoyalSynergies.FULL_KIT_LOYALTY_BONUS if RoyalSynergies.has_full_kit_seal(GameState.run_equipment, GameState.equipment_identity()) else 0.0
+	var trial_bonus := float(KingdomTrials.active_modifiers().get("loyalty_mult", 0.0)) if KingdomTrials.is_trial_active() else 0.0
+	return 1.0 + tuning.loyalty_meta_bonus_per_level * float(maxi(0, level)) + float(equipment_combat.effects.get("loyalty", 0.0)) + season_bonus + kit_bonus + trial_bonus
 
 
 func can_use_ultimate() -> bool:
@@ -892,6 +925,12 @@ func _ultimate_strike() -> void:
 	var ult_mult := tuning.ultimate_damage_mult
 	if GameState.mode == &"endless":
 		ult_mult *= float(EndlessSeason.active_mutator().get("ult_damage_mult", 1.0))
+	if KingdomTrials.is_trial_active():
+		var tmods := KingdomTrials.active_modifiers()
+		ult_mult *= 1.0 + float(tmods.get("ult_damage_mult", 0.0))
+		var t_ult_heal := int(tmods.get("ult_heal_flat", 0))
+		if t_ult_heal > 0:
+			heal(t_ult_heal)
 	var rt := _rt_spec()
 	var rt_ult_heal := int(rt.get("ult_heal", 0))
 	if rt_ult_heal > 0:
@@ -906,6 +945,7 @@ func _ultimate_strike() -> void:
 		burst_at = _class_ultimate()
 		targets.clear()
 	Sfx.play(&"ultimate")
+	CanineVoice.play(&"attack", &"", -4.5)
 	CombatFx.haptic(feel.haptic_ultimate)
 	if not ControlsConfig.reduce_flashes():
 		CombatFx.trauma(self, feel.trauma_ultimate)
@@ -972,10 +1012,14 @@ func ability_visual(kind: StringName, radius: float) -> void:
 				var dir := Vector2.from_angle(TAU * float(i) / 4.0 + PI / 4.0)
 				CombatFx.spawn(self, &"slash", global_position + dir * radius * 0.6, dir.angle() + PI / 2.0)
 			CombatFx.sfx(&"whoosh", &"swing")
+			if RoyalSynergies.has_synergy(GameState.active_tricks, &"storm_orbit"):
+				_trigger_synergy_proc(&"storm_orbit", global_position, Color("76d7ff"), radius + 14.0, 0.50)
 		&"bark":
 			_hop_left = HOP_TIME
 			CombatFx.ring(self, global_position, 4.0, radius, 0.35, Color(1.0, 0.92, 0.45, 0.9), 2.0)
 			CombatFx.ring(self, global_position, 2.0, radius * 0.6, 0.25, Color(1.0, 0.92, 0.45, 0.7), 1.0)
+			if RoyalSynergies.has_synergy(GameState.active_tricks, &"solar_howl"):
+				_trigger_synergy_proc(&"solar_howl", global_position, Color("ffe078"), radius + 10.0, 0.58)
 		&"lion_roar":
 			# 獅王吼:比吠叫大一倍的三圈金色聲波、地上的震波、鏡頭震動。
 			_hop_left = HOP_TIME * 1.4
@@ -988,8 +1032,12 @@ func ability_visual(kind: StringName, radius: float) -> void:
 			CombatFx.particles(self, &"shockwave", global_position, true, true)
 			CombatFx.trauma(self, feel.trauma_player_hit * 0.8)
 			CombatFx.haptic(&"medium")
+			if RoyalSynergies.has_synergy(GameState.active_tricks, &"solar_howl"):
+				_trigger_synergy_proc(&"solar_howl", global_position, Color("ffe078"), radius + 12.0, 0.68)
 		&"tornado":
 			CombatFx.ring(self, global_position, radius * 0.5, radius, 0.2, Color(0.8, 0.97, 1.0, 0.6), 1.0)
+			if RoyalSynergies.has_synergy(GameState.active_tricks, &"storm_orbit"):
+				_trigger_synergy_proc(&"storm_orbit", global_position, Color("76d7ff"), radius + 16.0, 0.42)
 		&"meteor":
 			# 流星撲擊落地:橘色衝擊閃光與圓圈、震波、塵土、鏡頭震動。
 			CombatFx.ring(self, global_position, 2.0, radius, 0.18, Color(1.0, 0.55, 0.2, 0.55), 1.0, true, true)
@@ -1022,7 +1070,9 @@ func ability_projectile(kind: StringName, damage: int) -> void:
 ## 嗅嗅(sniff)的暴擊率:每層 sniff_crit_chance(數 GameState.active_tricks)。
 func crit_chance() -> float:
 	var season_crit := float(EndlessSeason.active_mutator().get("crit_bonus", 0.0)) if GameState.mode == &"endless" else 0.0
-	return ability_tuning.sniff_crit_chance * float(GameState.active_tricks.count(&"sniff")) + season_crit
+	var kit_crit := RoyalSynergies.FULL_KIT_CRIT_BONUS if RoyalSynergies.has_full_kit_seal(GameState.run_equipment, GameState.equipment_identity()) else 0.0
+	var trial_crit := float(KingdomTrials.active_modifiers().get("crit_bonus", 0.0)) if KingdomTrials.is_trial_active() else 0.0
+	return ability_tuning.sniff_crit_chance * float(GameState.active_tricks.count(&"sniff")) + season_crit + kit_crit + trial_crit
 
 
 func _on_trick_chosen(trick_id: StringName) -> void:
@@ -1064,6 +1114,8 @@ func _on_enemy_died(_enemy_id: StringName, _position: Vector2, _exp_value: int) 
 		# 暴衝開始:腳下一圈風、揚起塵土。
 		CombatFx.ring(self, global_position, 3.0, 14.0, 0.25, Color(0.6, 0.95, 1.0, 0.9), 1.0, true)
 		CombatFx.particles(self, &"footstep_dust", global_position + Vector2(0, _frame_size.y * 0.4), true)
+		if RoyalSynergies.has_synergy(GameState.active_tricks, &"tempest_trail"):
+			_trigger_synergy_proc(&"tempest_trail", global_position, Color("8df5d8"), 42.0, 0.50)
 
 
 # --- v2.4 新能力的動作(撲擊、打滾、裝死、旋風) ---------------------------------------
@@ -1127,6 +1179,8 @@ func _land_pounce() -> void:
 	_pounce_ability = null
 	if ability != null:
 		ability.on_land()
+	if RoyalSynergies.has_synergy(GameState.active_tricks, &"thunder_pounce"):
+		_trigger_synergy_proc(&"thunder_pounce", global_position, Color("6fe6ff"), 44.0, 0.62)
 	var target := _pounce_target
 	_pounce_target = null
 	if _is_valid_target(target):
@@ -1154,6 +1208,8 @@ func _begin_roll(direction: Vector2) -> void:
 	sprite.scale = Vector2(1.1, 0.9)
 	CombatFx.particles(self, &"footstep_dust", global_position + Vector2(-direction.x * 4.0, _frame_size.y * 0.4), true)
 	CombatFx.sfx(&"whoosh", &"swing", -4.0)
+	if RoyalSynergies.has_synergy(GameState.active_tricks, &"cyclone_counter"):
+		_trigger_synergy_proc(&"cyclone_counter", global_position, Color("7ff2c9"), 38.0, 0.52)
 
 
 ## 裝死(play_dead):這一下本來會睡著,改為剩 1 活力。先倒下裝死一下,再跳起來(無敵、震開敵人)。
@@ -1269,6 +1325,7 @@ func celebrate() -> void:
 	_cancel_windup()
 	_cheer_left = 0.0
 	_cheer_count = 0
+	CanineVoice.play(&"cheer", &"", -4.5)
 	CombatFx.particles(self, &"heart", global_position + Vector2(0, -_frame_size.y * 0.6), false, true)
 
 
@@ -1297,6 +1354,13 @@ func _on_exp_collected(_amount: int) -> void:
 	if now - _last_pickup_haptic >= feel.pickup_haptic_interval:
 		_last_pickup_haptic = now
 		CombatFx.haptic(feel.haptic_pickup)
+	if RoyalSynergies.has_synergy(GameState.active_tricks, &"volt_magnet"):
+		_volt_magnet_orbs += 1
+		if _volt_magnet_orbs >= 5:
+			_volt_magnet_orbs = 0
+			var foe := _nearest_enemy(72.0)
+			if foe != null:
+				_trigger_synergy_proc(&"volt_magnet", foe.global_position, Color("85e8ff"), 26.0, 0.55)
 
 
 # --- 找敵人 ---------------------------------------------------------------------
@@ -1473,6 +1537,9 @@ func _update_visuals(delta: float, ground_step: Vector2) -> void:
 			_footstep_timer = tuning.footstep_interval
 			if stride_moving or _spin_left > 0.0:
 				CombatFx.particles(self, &"footstep_dust", global_position + Vector2(-facing.x * 3.0, _frame_size.y * 0.4), true)
+				var arena := get_tree().get_first_node_in_group(CombatArena.ARENA_GROUP)
+				if arena != null and arena.has_method(&"stamp_paw"):
+					arena.call(&"stamp_paw", global_position, facing)
 	elif celebrating:
 		_cheer(delta)
 	else:
@@ -1526,6 +1593,7 @@ func _go_down() -> void:
 	if joystick != null:
 		joystick.enabled = false
 	_play(&"sleep")
+	CanineVoice.play(&"sleepy", &"", -5.0)
 	_dizzy = CombatFx.attach(self, &"dizzy_stars", Vector2(0, -_frame_size.y * 0.55))
 	EventBus.player_downed.emit()
 
@@ -1720,6 +1788,10 @@ func _on_equipment_block(at: Vector2) -> void:
 
 func _on_equipment_wave(_index: int) -> void:
 	heal(roundi(GameState.player_stats.max_vigor * minf(0.08, float(equipment_combat.effects.get("wave_heal", 0.0)))))
+	if KingdomTrials.is_trial_active():
+		var flat := int(KingdomTrials.active_modifiers().get("wave_heal_flat", 0))
+		if flat > 0:
+			heal(flat)
 
 
 func _on_companion_counter(bonus: float) -> void:
@@ -1879,3 +1951,102 @@ func _publish_tactics() -> void:
 	if key != _tactics_key:
 		_tactics_key = key
 		EventBus.player_tactics_changed.emit(status)
+
+
+# --- v1.2 Royal Synergies & Elemental Resonance Combat Procs ---
+
+func _record_synergy(id: StringName) -> void:
+	synergy_triggers[id] = int(synergy_triggers.get(id, 0)) + 1
+	GameCenterService.unlock("synergy_spark")
+	KingdomTrials.record_discovered_synergy(id)
+
+
+func _trigger_synergy_proc(id: StringName, origin: Vector2, color: Color, radius: float, dmg_mult: float) -> void:
+	if _downed or not is_inside_tree():
+		return
+	var syn_scale := 1.0 + (float(KingdomTrials.active_modifiers().get("synergy_mult", 0.0)) if KingdomTrials.is_trial_active() else 0.0)
+	var dmg := ability_base_damage(dmg_mult * syn_scale)
+	var hit_any := false
+	for node in get_tree().get_nodes_in_group(ENEMY_GROUP):
+		var enemy := node as Node2D
+		if _is_valid_target(enemy) and origin.distance_to(enemy.global_position) - _radius_of(enemy) <= radius:
+			ability_hit(enemy, dmg, 0.0, false)
+			hit_any = true
+	if hit_any or id == &"cyclone_counter" or id == &"tempest_trail":
+		_record_synergy(id)
+		if not ControlsConfig.reduce_flashes():
+			CombatFx.ring(self, origin, 4.0, radius, 0.30, color, 1.6, true)
+
+
+func trigger_sanctuary_star() -> void:
+	_sanctuary_star_hits += 1
+	if _sanctuary_star_hits >= 3:
+		_sanctuary_star_hits = 0
+		heal(2)
+		_record_synergy(&"sanctuary_star")
+		if not ControlsConfig.reduce_flashes():
+			CombatFx.ring(self, global_position, 3.0, 22.0, 0.32, Color("ffd980"), 1.3, true)
+
+
+func trigger_tailwind_blessing() -> void:
+	add_loyalty(3.0)
+	_record_synergy(&"tailwind_blessing")
+
+
+func _maybe_trigger_earth_thorns() -> void:
+	var proc := RoyalSynergies.active_element_proc(GameState.run_equipment, GameState.equipment_identity())
+	var thorns_flat := int(KingdomTrials.active_modifiers().get("thorns_flat", 0)) if KingdomTrials.is_trial_active() else 0
+	if proc.get("element", "") != "earth" and thorns_flat <= 0:
+		return
+	if _elem_proc_cd > 0.0 or not is_inside_tree():
+		return
+	_elem_proc_cd = float(proc.get("cooldown", 2.0))
+	var radius := float(proc.get("radius", 42.0))
+	var dmg := maxi(thorns_flat, ability_base_damage(float(proc.get("damage_mult", 0.55))) if proc.get("element", "") == "earth" else thorns_flat)
+	for enemy in _enemies_in_radius(radius):
+		ability_hit(enemy, dmg, 40.0, false)
+	if proc.get("element", "") == "earth":
+		synergy_triggers[&"bastion_thorns"] = int(synergy_triggers.get(&"bastion_thorns", 0)) + 1
+	if not ControlsConfig.reduce_flashes():
+		CombatFx.ring(self, global_position, 5.0, radius, 0.32, Color("d4a46a"), 1.8, true)
+
+
+func _maybe_trigger_water_renewal() -> void:
+	var proc := RoyalSynergies.active_element_proc(GameState.run_equipment, GameState.equipment_identity())
+	if proc.get("element", "") != "water":
+		return
+	var amount := maxi(1, roundi(float(GameState.player_stats.max_vigor) * float(proc.get("heal_ratio", 0.04))))
+	heal(amount)
+	synergy_triggers[&"tidal_renewal"] = int(synergy_triggers.get(&"tidal_renewal", 0)) + 1
+	if is_inside_tree() and not ControlsConfig.reduce_flashes():
+		CombatFx.ring(self, global_position, 4.0, float(proc.get("radius", 40.0)), 0.36, Color("7ad7ff"), 1.5, true)
+
+
+func _maybe_trigger_fire_solar_flare(at: Vector2) -> void:
+	var proc := RoyalSynergies.active_element_proc(GameState.run_equipment, GameState.equipment_identity())
+	if proc.get("element", "") != "fire" or _elem_proc_cd > 0.0 or not is_inside_tree():
+		return
+	_elem_proc_cd = float(proc.get("cooldown", 1.6))
+	var radius := float(proc.get("radius", 34.0))
+	var dmg := ability_base_damage(float(proc.get("damage_mult", 0.45)))
+	for node in get_tree().get_nodes_in_group(ENEMY_GROUP):
+		var enemy := node as Node2D
+		if _is_valid_target(enemy) and at.distance_to(enemy.global_position) - _radius_of(enemy) <= radius:
+			ability_hit(enemy, dmg, 0.0, false)
+	synergy_triggers[&"solar_flare"] = int(synergy_triggers.get(&"solar_flare", 0)) + 1
+	if not ControlsConfig.reduce_flashes():
+		CombatFx.ring(self, at, 3.0, radius, 0.28, Color("ff8c52"), 1.7, true)
+
+
+func _maybe_trigger_wind_tempest_step() -> void:
+	var proc := RoyalSynergies.active_element_proc(GameState.run_equipment, GameState.equipment_identity())
+	if proc.get("element", "") != "wind":
+		return
+	_dash_cooldown *= (1.0 - float(proc.get("dash_cd_refund", 0.45)))
+	var radius := float(proc.get("radius", 42.0))
+	var dmg := ability_base_damage(float(proc.get("damage_mult", 0.40)))
+	for enemy in _enemies_in_radius(radius):
+		ability_hit(enemy, dmg, 55.0, false)
+	synergy_triggers[&"tempest_step"] = int(synergy_triggers.get(&"tempest_step", 0)) + 1
+	if is_inside_tree() and not ControlsConfig.reduce_flashes():
+		CombatFx.ring(self, global_position, 4.0, radius, 0.30, Color("82f2ce"), 1.6, true)

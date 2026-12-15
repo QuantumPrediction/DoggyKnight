@@ -36,6 +36,7 @@ signal endless_pressed
 signal training_pressed
 signal shop_pressed
 signal settings_pressed
+signal trial_pressed(mode: StringName)
 
 const SMALL_BUTTON: Vector2 = Vector2(62, 26)
 
@@ -850,6 +851,9 @@ func _open_journey(initial_tab: String = "rewards") -> void:
 		_journey.close()
 		_open_class_select(false)
 		_class_select.select(id))
+	_journey.trial_requested.connect(func(mode: StringName) -> void:
+		_journey.close()
+		trial_pressed.emit(mode))
 	add_child(_journey)
 
 func close_journey() -> bool:

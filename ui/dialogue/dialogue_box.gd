@@ -60,6 +60,10 @@ var _page: NinePatchRect
 var _old_picture: TextureRect
 var _reaction: Tween
 var _picture: TextureRect
+var _picture_clip: Control
+var _motes_layer: Control
+var _kb_elapsed: float = 0.0
+var _kb_dir: Vector2 = Vector2(1.0, -0.5)
 var _panel: NinePatchRect
 var _text: Label
 var _next: TextureRect
@@ -243,8 +247,33 @@ func _react(expression: StringName, popped: bool) -> void:
 
 
 func _show_illustration(texture: Texture2D) -> void:
+	var changed := _picture.texture != texture
 	_picture.texture = texture
 	_picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if texture != null and texture.get_width() > _picture.size.x else CanvasItem.TEXTURE_FILTER_NEAREST
+	if changed:
+		_kb_elapsed = 0.0
+		var dirs := [Vector2(1.0, -0.45), Vector2(-1.0, -0.35), Vector2(0.75, 0.45), Vector2(-0.8, 0.4)]
+		_kb_dir = dirs[posmod(_index, dirs.size())]
+		_apply_ken_burns()
+
+
+func _apply_ken_burns() -> void:
+	if _picture == null:
+		return
+	_picture.pivot_offset = _picture.size * 0.5
+	if _illustration == null or ControlsConfig.reduce_motion() or (_old_picture != null and _old_picture.visible):
+		_picture.scale = Vector2.ONE
+		_picture.position = Vector2.ZERO
+		return
+	var t := clampf(_kb_elapsed / 9.0, 0.0, 1.0)
+	var smooth := t * t * (3.0 - 2.0 * t)
+	var zoom := 1.0 + 0.055 * smooth
+	_picture.scale = Vector2(zoom, zoom)
+	_picture.position = (_kb_dir * 3.2 * smooth).round()
+
+
+func ken_burns_scale() -> float:
+	return _picture.scale.x if _picture != null else 1.0
 
 
 func _turn_page(to: Texture2D) -> void:
@@ -253,6 +282,8 @@ func _turn_page(to: Texture2D) -> void:
 		_page_tween.kill()
 	_old_picture.texture = _picture.texture
 	_old_picture.texture_filter = _picture.texture_filter
+	_old_picture.scale = Vector2.ONE
+	_old_picture.position = Vector2.ZERO
 	_old_picture.show()
 	_show_illustration(to)
 	_picture.modulate.a = 0.0
@@ -266,6 +297,8 @@ func _reset_page() -> void:
 		_page_tween.kill()
 	_old_picture.hide()
 	_picture.modulate.a = 1.0
+	_picture.scale = Vector2.ONE
+	_picture.position = Vector2.ZERO
 
 
 func _process(delta: float) -> void:
@@ -273,6 +306,12 @@ func _process(delta: float) -> void:
 	if not _active:
 		return
 	_since_line += delta
+	if _illustration != null:
+		if _old_picture == null or not _old_picture.visible:
+			_kb_elapsed += delta
+		_apply_ken_burns()
+		if _motes_layer != null:
+			_motes_layer.queue_redraw()
 	if _text.visible_characters >= 0 and _text.visible_characters < _total_chars:
 		if _pause_left > 0.0:
 			_pause_left -= delta
@@ -398,17 +437,31 @@ func _build() -> void:
 	_page = _nine(PANEL_TEX, 8)
 	_page.size = PAGE_SIZE
 	_book.add_child(_page)
+	_picture_clip = Control.new()
+	_picture_clip.name = "IllustrationViewport"
+	_picture_clip.position = Vector2(8, 8)
+	_picture_clip.size = Vector2(160, 120)
+	_picture_clip.clip_contents = true
+	_picture_clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_book.add_child(_picture_clip)
 	_old_picture = UiKit.texture_rect(null)
 	_old_picture.name = "PreviousIllustration"
-	_old_picture.position = Vector2(8, 8)
+	_old_picture.position = Vector2.ZERO
 	_old_picture.size = Vector2(160, 120)
 	_old_picture.hide()
-	_book.add_child(_old_picture)
+	_picture_clip.add_child(_old_picture)
 	_picture = UiKit.texture_rect(null)
 	_picture.name = "Illustration"
-	_picture.position = Vector2(8, 8)
+	_picture.position = Vector2.ZERO
 	_picture.size = Vector2(160, 120)
-	_book.add_child(_picture)
+	_picture_clip.add_child(_picture)
+	_motes_layer = Control.new()
+	_motes_layer.name = "StorybookMotes"
+	_motes_layer.position = Vector2.ZERO
+	_motes_layer.size = Vector2(160, 120)
+	_motes_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_motes_layer.draw.connect(_draw_storybook_motes)
+	_picture_clip.add_child(_motes_layer)
 	var frame := UiKit.texture_rect(PAGE_FRAME_TEX)
 	frame.position = Vector2(4, 4)
 	_book.add_child(frame)
@@ -465,6 +518,18 @@ func _build() -> void:
 	_root.add_child(_skip)
 
 
+func _draw_storybook_motes() -> void:
+	if _motes_layer == null or _illustration == null or ControlsConfig.reduce_motion():
+		return
+	var sz := _motes_layer.size
+	for i in 8:
+		var fi := float(i)
+		var x := fposmod(fi * 23.7 + _time * (3.2 + float(i % 3) * 1.1) + sin(_time * 0.9 + fi) * 4.0, sz.x)
+		var y := fposmod(fi * 17.3 - _time * (2.6 + float(i % 2) * 0.9), sz.y)
+		var alpha := 0.20 + 0.28 * (0.5 + 0.5 * sin(_time * 2.4 + fi * 1.9))
+		_motes_layer.draw_circle(Vector2(x, y), 1.1 if i % 2 == 0 else 0.75, Color(1.0, 0.95, 0.76, alpha))
+
+
 func _nine(tex: Texture2D, margin: int) -> NinePatchRect:
 	var n := NinePatchRect.new()
 	n.texture = tex
@@ -487,7 +552,8 @@ func _layout() -> void:
 	var safe := SafeArea.get_safe_rect()
 	var screen := SafeArea.get_screen_size()
 	var bottom := minf(safe.end.y, screen.y)
-	var w := floorf(minf(PANEL_MAX_W, safe.size.x - 4.0))
+	var max_w := 216.0 if DisplayProfile.is_tablet_aspect(screen) else PANEL_MAX_W
+	var w := floorf(minf(max_w, safe.size.x - 4.0))
 	var x := floorf(safe.get_center().x - w * 0.5)
 	_text.size.x = maxf(1, w - 18)
 	var lines := maxi(TEXT_LINES, _text.get_line_count())

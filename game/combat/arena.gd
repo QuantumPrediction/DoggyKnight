@@ -69,6 +69,10 @@ var _slowmo_total: float = 0.0
 var _slowmo_scale: float = 1.0
 var _slots: Dictionary = {}                       ## 進攻名額:敵人的 instance id → 種類(melee / ranged)
 var _effect_resources: Dictionary[String, Resource] = {}
+var paw_trail: PawTrail
+var _cinema_left: float = 0.0
+var _cinema_total: float = 1.2
+var _cinema_focus: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
@@ -89,6 +93,8 @@ func _ready() -> void:
 	_build_walls()
 	camera.position = SafeArea.GAME_CENTER
 	camera.make_current()
+	paw_trail = PawTrail.new()
+	ground_layer.add_child(paw_trail)
 	if player != null:
 		player.position = Layout.PLAYER_START
 
@@ -181,6 +187,9 @@ func clear() -> void:
 		node.queue_free()
 	for layer: Node in [pickups, ground_layer, fx_layer]:
 		for child in layer.get_children():
+			if child == paw_trail:
+				paw_trail.clear_prints()
+				continue
 			for group: StringName in [ExpOrb.GROUP, TreasureChest.GROUP, Snack.SNACK_GROUP]:
 				if child.is_in_group(group):
 					child.remove_from_group(group)
@@ -191,6 +200,10 @@ func clear() -> void:
 	if combo != null:
 		combo.reset()
 	_slots.clear()
+	_cinema_left = 0.0
+	if camera != null:
+		camera.zoom = Vector2.ONE
+		camera.position = SafeArea.GAME_CENTER
 	slow_motion(1.0, 0.0)
 
 
@@ -472,6 +485,27 @@ func _update_slow_motion(delta: float) -> void:
 	CombatFx.time_scale = lerpf(1.0, _slowmo_scale, ramp)
 
 
+## 1.2s dramatic storybook camera zoom & gentle focus framing on boss arrival (respects Reduce Motion).
+func play_boss_entrance_cinema(boss_pos: Vector2, duration: float = 1.2) -> bool:
+	if ControlsConfig.reduce_motion() or camera == null:
+		return false
+	_cinema_total = maxf(0.3, duration)
+	_cinema_left = _cinema_total
+	var delta_vec := boss_pos - SafeArea.GAME_CENTER
+	_cinema_focus = delta_vec.limit_length(18.0)
+	add_trauma(0.28)
+	return true
+
+
+func is_boss_cinema_active() -> bool:
+	return _cinema_left > 0.0
+
+
+func stamp_paw(world_pos: Vector2, heading: Vector2) -> void:
+	if paw_trail != null and is_instance_valid(paw_trail):
+		paw_trail.stamp(world_pos, heading, GameState.chapter)
+
+
 func _update_camera(delta: float) -> void:
 	trauma = maxf(0.0, trauma - feel.trauma_decay * delta)
 	_nudge *= exp(-feel.nudge_return_rate * delta)
@@ -482,6 +516,17 @@ func _update_camera(delta: float) -> void:
 		_shake_time += delta * feel.shake_frequency
 		var amount := feel.max_shake_offset * pow(trauma, feel.trauma_power)
 		offset += Vector2(_noise.get_noise_2d(_shake_time, 0.0), _noise.get_noise_2d(0.0, _shake_time + 100.0)) * 2.0 * amount
+	if _cinema_left > 0.0:
+		_cinema_left = maxf(0.0, _cinema_left - delta)
+		var progress := 1.0 - (_cinema_left / maxf(_cinema_total, 0.001))
+		var pulse := sin(progress * PI)
+		var eased := pulse * pulse
+		var zoom_val := 1.0 + 0.14 * eased
+		camera.zoom = Vector2(zoom_val, zoom_val)
+		camera.position = SafeArea.GAME_CENTER + _cinema_focus * eased
+	elif camera != null and (camera.zoom != Vector2.ONE or camera.position != SafeArea.GAME_CENTER):
+		camera.zoom = Vector2.ONE
+		camera.position = SafeArea.GAME_CENTER
 	camera.offset = offset.round()
 
 
