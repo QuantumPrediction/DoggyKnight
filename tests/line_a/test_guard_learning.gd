@@ -434,3 +434,114 @@ func test_counter_actions_fit_the_existing_mobile_panel_in_three_locales() -> vo
 				assert_false(row.text.contains("UI_"))
 				assert_true(row.position.x + row.get_minimum_size().x <= CombatReadout.WIDTH - 3, row.text)
 	TranslationServer.set_locale(original_locale)
+
+
+func test_captain_intent_before_body_contact_and_opening_during_another_warning() -> void:
+	prepare()
+	charge_by_block()
+	var readout: CombatReadout = hud.combat_readout
+	var status := player.tactics_status()
+	status.phase = &"out_of_range"
+	status.roll = &"moving"
+	status.counter_key = "UI_COUNTER_STOP"
+	readout._on_status(status)
+	assert_true(readout.counter_active)
+	EventBus.boss_intent_changed.emit(&"scarecrow_captain", &"throw", 0.6)
+	assert_true(readout.warning_active, "follow the visible fork before it touches the body")
+	assert_eq(readout.status.warning_count, 0, "no fabricated combat overlap")
+	assert_false(readout.counter_active)
+	assert_eq(readout.action.text, tr("UI_EVADE_SIDE"))
+	assert_eq(readout.detail.text, tr("UI_EVADE_PATH"))
+	assert_ne(readout.dodge.text, tr("UI_TACTIC_ROLL_STOP"))
+	status.warning_count = 2
+	readout._on_status(status)
+	EventBus.boss_intent_changed.emit(&"scarecrow_captain", &"opening", 0.7)
+	assert_eq(hud.boss_tactic.text, tr("UI_COACH_DANGER"))
+	assert_eq(hud.guard_coach.heading.text, tr("UI_COACH_DANGER"))
+	assert_eq(readout.action.text, tr("UI_TACTIC_WARNING_OVERLAP"))
+	EventBus.boss_intent_changed.emit(&"scarecrow_captain", &"opening", 0.4)
+	status.warning_count = 0
+	readout._on_status(status)
+	assert_eq(hud.boss_tactic.text, tr("UI_CAPTAIN_OPENING") % 0.4)
+	assert_eq(readout.action.text, tr("UI_COUNTER_STOP"))
+	assert_true(readout.counter_active)
+	assert_false(readout.warning_active)
+
+
+func test_danger_rows_fit_and_never_request_stopping_in_any_locale() -> void:
+	prepare()
+	var readout: CombatReadout = hud.combat_readout
+	var status := player.tactics_status()
+	var language := TranslationServer.get_locale()
+	var bundled := (load("res://assets/fonts/StorySans.otf") as FontFile).get_supported_chars()
+	for locale in ["zh_TW", "en", "ja"]:
+		TranslationServer.set_locale(locale)
+		for intent in [&"throw", &"sweep", &"returning", &"chase"]:
+			EventBus.boss_intent_changed.emit(&"scarecrow_captain", intent, 0.3)
+			for counts in [Vector2i.ZERO, Vector2i(1, 0), Vector2i(1, 1), Vector2i(2, 1)]:
+				status.warning_count = counts.x
+				status.locked_warning_count = counts.y
+				status.character = {"key": "UI_CHAR_GUARD_STEP", "fraction": 0.42}
+				status.roll = &"moving"
+				readout._on_status(status)
+				assert_true(readout.warning_active)
+				assert_ne(readout.detail.text, tr("UI_CHAR_GUARD_STEP"))
+				assert_ne(readout.dodge.text, tr("UI_TACTIC_ROLL_STOP"))
+				assert_almost_eq(readout.meter, 0.42)
+				for label: Label in [readout.action, readout.detail, readout.dodge]:
+					assert_false(label.text.contains("UI_"), label.text)
+					assert_true(label.position.x + label.get_minimum_size().x <= CombatReadout.WIDTH - (14 if label == readout.action else 4), label.text)
+					for ch in label.text:
+						assert_true(bundled.contains(ch), "missing glyph " + ch)
+	TranslationServer.set_locale(language)
+
+
+func test_local_danger_interrupts_charge_and_recovers_latest_state_without_stale_hints() -> void:
+	prepare(&"archer")
+	var readout: CombatReadout = hud.combat_readout
+	var status := player.tactics_status()
+	status.focus = 0.5
+	status.warning_count = 1
+	status.roll = &"cooldown"
+	status.roll_left = 0.7
+	readout._on_status(status)
+	assert_eq(readout.action.text, tr("UI_TACTIC_WARNING_TRACKING"))
+	assert_ne(readout.detail.text, tr("UI_TACTIC_FOCUS") % 50)
+	assert_true(readout.dodge.text.contains("0.7"))
+	status.locked_warning_count = 1
+	status.character = {"key": "UI_CHAR_DAWN_CHARGE", "fraction": 0.6}
+	readout._on_status(status)
+	assert_eq(readout.action.text, tr("UI_TACTIC_WARNING_LOCKED"))
+	assert_ne(readout.detail.text, tr("UI_CHAR_DAWN_CHARGE"))
+	status.warning_count = 0
+	status.locked_warning_count = 0
+	readout._on_status(status)
+	assert_eq(readout.detail.text, tr("UI_CHAR_DAWN_CHARGE"))
+	EventBus.boss_intent_changed.emit(&"scarecrow_captain", &"sweep", 0.3)
+	EventBus.boss_intent_changed.emit(&"scarecrow_captain", &"", 0.0)
+	assert_false(readout.warning_active)
+	assert_eq(readout.detail.text, tr("UI_CHAR_DAWN_CHARGE"))
+
+
+func test_lash_return_preempts_counter_and_downing_does_not_restore_old_instructions() -> void:
+	prepare(&"mage")
+	var readout: CombatReadout = hud.combat_readout
+	var status := player.tactics_status()
+	status.counter_key = "UI_COUNTER_APPROACH"
+	status.counter_left = 2.0
+	readout._on_status(status)
+	EventBus.boss_appeared.emit(&"green_knight")
+	for intent in [&"windup", &"return"]:
+		EventBus.boss_intent_changed.emit(&"green_knight", intent, 0.0)
+		assert_true(readout.warning_active)
+		assert_false(readout.counter_active)
+		assert_eq(readout.action.text, tr("UI_EVADE_SIDE"))
+	EventBus.player_downed.emit()
+	EventBus.boss_intent_changed.emit(&"green_knight", &"opening", 0.0)
+	assert_false(readout.visible)
+	readout.resume_after_revive()
+	status.counter_key = ""
+	readout._on_status(status)
+	assert_false(readout.warning_active)
+	assert_false(readout.counter_active)
+	assert_eq(readout.detail.text, tr("UI_TACTIC_STOP_MAGE"))
