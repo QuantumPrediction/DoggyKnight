@@ -5,7 +5,7 @@
 - **分支與授權狀態**：分支 `feat/v130-planb-batch1-hd-visuals` 基於已合併 `v1.2.1`（`c75b0fb`）建構，**維持 Draft 未合併、5 大 live SDK 旗標維持 `false`**，保留全部 `ART_ORDER_01`–`04` 原畫不動。
 - **核心交付**：全域 169＋13 張繪本資源開啟 `Mipmaps`＋`LINEAR_WITH_MIPMAPS`、新增 2D 體積光束著色器 [`arena_atmosphere.gdshader`](../../ui/illustrated/arena_atmosphere.gdshader)＋[`WorldSkin`](../../ui/illustrated/world_skin.gd) 動態必殺／頭目光脈衝、強化 [`hero_ink.gdshader`](../../ui/illustrated/hero_ink.gdshader) 輪廓光、啟用 iOS 原生 120Hz `allow_high_refresh_rate=true`；實裝 [`HdArt`](../../ui/illustrated/hd_art.gd) SSOT 與 13 張 Plan B 超高清 WebP（`docs/HD_ART_MANIFEST.json`，Git 總增量 `7.60 MiB`：主標題＋第 1 章全 6/6 戰場＋第 6 章王座大廳＋`ending_3` 繪本＋全 3/3 付費時裝＋騎士圖鑑）；順手修復 `i18n/strings.csv` 17 筆遭壓平之多行譯文。
 - **實測證據**：Godot 全 8 測試目錄 0 失敗（含 4 項 `test_v130_planb_hd_visuals.gd`）、Web **`32 / 32 PASS`**、`preflight_mobile.py` **`8 / 8 PASS`**、雙平台實機 PCK **Android `104.47 MiB`／iOS `104.47 MiB` < `500 MiB`** 通過外部隔離 `PLANB_HD_PCK_OK`＋`PACK_OK`＋`JOURNAL_OK`、5 組 `540×960` OpenGL 前後對比圖存檔於 [`docs/validation/v130-planb-batch1/`](../validation/v130-planb-batch1/README.md)。
-- **下一步**：待擁有人檢閱 Batch 1 前後實拍並授權合併；待生圖配額重置後推進 Batch 2（Ch.2–3 戰場／劇情＋其餘英雄／營地 2K）、Batch 3（Ch.4–6）、Batch 4（2× 動態圖集＋商店 18 圖）。
+- **下一步與接棒**：完整接棒與 App Store 最佳遊戲總計畫見 [`docs/handoff/CLAUDE_FABLE_5_2_HIGH_MASTER_HANDOFF.md`](../handoff/CLAUDE_FABLE_5_2_HIGH_MASTER_HANDOFF.md)（含 Batch 2–4 精確檔案清單、Phase 2 v1.4.0 打磨與 F1–F5 上架流程，供 Claude Fable 5.2 High 無縫接手）。
 
 ## 2026-12-15 · `1.2.1` · 六章漸進難度曲線 × 付費轉換閉環（[PR #79](https://github.com/QuantumPrediction/DoggyKnight/pull/79) 已合併至 `claude/sleepy-hawking-8cvkvl` @ `c75b0fb`）
 
