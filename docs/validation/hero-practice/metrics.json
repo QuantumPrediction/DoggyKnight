@@ -1,0 +1,134 @@
+{
+  "revision": "afdadfeb63cda5ab293ef8e62990629f167f94d5",
+  "checks": [
+    {
+      "locale": "zh_TW",
+      "dimensions": "360x640",
+      "notch": false,
+      "files": 19,
+      "failures": 0
+    },
+    {
+      "locale": "ja",
+      "dimensions": "360x640",
+      "notch": false,
+      "files": 19,
+      "failures": 0
+    },
+    {
+      "locale": "en",
+      "dimensions": "360x640",
+      "notch": false,
+      "files": 19,
+      "failures": 0
+    },
+    {
+      "locale": "zh_TW",
+      "dimensions": "390x844",
+      "notch": true,
+      "files": 19,
+      "failures": 0
+    },
+    {
+      "locale": "ja",
+      "dimensions": "390x844",
+      "notch": true,
+      "files": 19,
+      "failures": 0
+    },
+    {
+      "locale": "en",
+      "dimensions": "390x844",
+      "notch": true,
+      "files": 19,
+      "failures": 0
+    }
+  ],
+  "screens": [
+    "picker",
+    "intro",
+    "shield",
+    "warning",
+    "block",
+    "counter",
+    "half",
+    "golden",
+    "replay",
+    "result",
+    "price",
+    "receipt",
+    "storm",
+    "rune",
+    "charged",
+    "chain",
+    "paused",
+    "replayed",
+    "price-storm"
+  ],
+  "base": "cefffb9319be3224880470b7627952d0d1197860",
+  "tree": "4c3c1d8ab7b4de7e8f79dae4d9fa55815b3ee40b",
+  "engine": "Godot 4.7.2-stable",
+  "platform": "Linux Xvfb Mesa llvmpipe OpenGL 4.5",
+  "github": {
+    "pr": 75,
+    "run": 49246871675,
+    "quality": 49246871696,
+    "artifact_id": 16732116443,
+    "artifact_sha256": "c5a2239d7566d3c3bddbbe73a078f48c8b2c4bf43299ee3a49caa078ee6efc37",
+    "bytes": 36010176
+  },
+  "tests": {
+    "standalone_passed": 1365,
+    "failed": 0,
+    "broken": 0,
+    "practice_included": 9,
+    "node": 32,
+    "mobile_preflight": 7
+  },
+  "captures": 114,
+  "first_capture_revision": "cb5d22f3df946fe09db72b222e78f28cd2fb4cbc",
+  "first_capture_run": 49244503579,
+  "last_changes": [
+    "incoming_damage_label",
+    "guard_flash_alpha",
+    "damage_assertions"
+  ],
+  "scope": {
+    "participants": 0,
+    "physical_phones": 0,
+    "live_payments": false,
+    "production_deployment": false,
+    "campaign_balance_test": false
+  },
+  "scene": "res://tools/hero_practice/capture.tscn",
+  "simulated_seconds_per_turn": 45,
+  "observer_slots_per_pair": 8,
+  "voluntary_replay_threshold_per_8": 4,
+  "understanding_threshold_per_8": 6,
+  "images": {
+    "before-chain.webp": {
+      "webp_sha256": "e1ba7b5899ad2d0806eaf7990df3412163e313cc85a82e228e796666c7b44aa6",
+      "source_png_sha256": "8968f8d8347739c693915f980ca18ce7930c70f05d633f598c3e0fa4c156d011"
+    },
+    "block.webp": {
+      "webp_sha256": "0b33226a650b52518f2a2230d21ec1c036d04cc11d7fb2b4e272c2a90de67fff",
+      "source_png_sha256": "09c55998956194f9f19cfd74486227b8d3c631d2f78cf51b58d8d8db1ae27868"
+    },
+    "chain.webp": {
+      "webp_sha256": "19256a16cdfcf56da8c07d13e0b5528609f8360154930fe06f608981ccb6a91a",
+      "source_png_sha256": "47a201becd0911393710cfb6dbcb23d11d7574252340bb041ee7000737e53f2a"
+    },
+    "counter.webp": {
+      "webp_sha256": "0b4f601cc645d685bf25a908d70da8fa0385e3ca92d6edb7d9897dee3269935d",
+      "source_png_sha256": "d9693ed5c9f387b47be4eac3785ddd2ba374020e043bbb0ec777ef3a56e7c499"
+    },
+    "price.webp": {
+      "webp_sha256": "038e76242559a53563069d81b60fecb37c517608bb949374485e34202aea1d70",
+      "source_png_sha256": "558fec9e7b150b70deaa64c0625d4f5b2995c15490b7927e162b703f2001ed9a"
+    },
+    "replay.webp": {
+      "webp_sha256": "86a870df470a3a7cbcde34e598a9dae45d9c6ea5b64aefc9069b6137348807cf",
+      "source_png_sha256": "bffc140160e4967da92667f5a8bfa79e4df4c9491ddc95c9a1988cf89b8353f5"
+    }
+  }
+}

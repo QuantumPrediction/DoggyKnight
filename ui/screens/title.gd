@@ -790,6 +790,9 @@ func _confirm_class(id: StringName, reinforced: bool = false) -> void:
 func close_class_select() -> bool:
 	if not is_instance_valid(_class_select):
 		return false
+	if is_instance_valid(_class_select.practice):
+		_class_select.practice.back()
+		return true
 	_class_select.hide()
 	_class_select.queue_free()
 	_class_select = null

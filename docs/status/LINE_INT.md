@@ -21,6 +21,12 @@
 - Godot 4.7.2 完整測試 1,356/1,356 通過，另重跑原有鍛造 3/3。Web 32/32、手機預檢 7/7 通過。種子 7 的首章六關重播與基準相同。合成交易僅作離線收支檢查，未開啟五項 live SDK 或執行發行。
 - [獨立測試](../validation/commerce-plan/README.md)三次均退出 1 且 `blocked=true`。對照 2/2 正常，第九抽後通關一次令倒數由 1 回到 10。交錯網格 63/63 倒數異常，7 條零史詩。先開 `int/forge-pity-isolation`，補上遷移與寫檔失敗回歸，要求 66 條路徑均通過。F1、F2、F4、F5 未執行。
 
+## 2026-12-14 · [INT] 雙英雄隔離試玩交接
+
+- [草稿 #75](https://github.com/QuantumPrediction/DoggyKnight/pull/75) 在 `int/hero-practice`，基於 `claude/sleepy-hawking-8cvkvl@cefffb93`，程式驗收版 `afdadfeb`。沒有併入 #73 或 #74。選角頁「免費練習」提供金毛騎士與聖盾守衛、月光賢者與風暴術士各 45 秒的配對比較。
+- [畫面、重現及限制](../validation/hero-practice/README.md) · [驗收紀錄](../validation/hero-practice/metrics.json)。獨立草稿 Godot 1,365/1,365、Web 32/32、手機預檢 7/7。三語兩尺寸的桌面 OpenGL 共 114 張。跨草稿試跑曾有按鈕動畫計時失敗，整合狀態另見 PR。
+- 下一步由 Antigravity 覆核版本及真機觸控，先封存首局 A，再依[觀察表](../validation/hero-practice/observer.csv)做 B。先測聖盾，見價前記錄理解和自選重玩。樣本仍為零，未招募、部署、啟動付款或上傳答案。
+
 ## 2026-12-14 · `1.1.1` · PR #71 實機 OpenGL 42 組驗收＋`TechniqueBrush` 同源修復並合入主線
 
 - **分支與授權狀態**：依擁有人明確授權完成對 [PR #71](https://github.com/QuantumPrediction/DoggyKnight/pull/71)（`int/flagship-rewards-and-readability`）的 42 組 OpenGL 實拍驗收與 `TechniqueBrush` 場地特效層貼圖複用補強，升版 `1.1.1` 並合併至 `claude/sleepy-hawking-8cvkvl`（`0` 筆開放 PR；5 大 live SDK 旗標仍全數為 `false`）。

@@ -761,7 +761,7 @@ UI_CHAR_CLOCK_CHANGED,裝置時間有變動；原有試玩仍可繼續。,Device
 UI_CHAR_TRIAL_USED,今天已使用一局試玩。,Today's trial has been used.,本日のお試しは使用済みです。
 UI_CHAR_TRIAL_AVAILABLE,今日還有一局試玩名額。,1 free trial available today.,本日のお試しが1回残っています。
 UI_CHAR_RESET_IN,下一次更新：%02d 小時 %02d 分鐘,Resets in %02dh %02dm,次の更新まで：%02d時間 %02d分
-UI_CHAR_START_TRIAL,開始一局試玩,Start Trial Run,お試し出撃する
+UI_CHAR_START_TRIAL,開始一局試玩,Trial Run,お試し出撃
 UI_CHAR_TRIAL_COMPLETE,這一章試玩已完成。可選擇已擁有的角色繼續旅途。,Chapter trial complete. Pick an owned hero to continue.,この章のお試しは完了しました。所持騎士で続けられます。
 UI_CHAR_BUNDLE_ACCESS,包含於成長基金或全角色包，可於王室商店解鎖。,Included in Growth Fund or All-Heroes Bundle in the Royal Shop.,成長ファンドまたは全騎士パック（王室ショップ）で解放可能。
 UI_CHAR_VISIT_NOTICE,六角獨立試玩 · 不影響冒險存檔,Roster Preview · Normal save untouched,6騎士独立プレビュー · 通常セーブに影響しません
@@ -1389,3 +1389,43 @@ UI_ACH_EW20_TITLE,二十波圓桌名將,Trial Champion,二十波の円卓名将
 UI_ACH_EW20_DESC,在無盡試煉突破第 20 波,Clear Wave 20 in Endless Trials,エンドレス試練で第20波を突破する
 UI_ACH_EW50_TITLE,永恆試煉傳奇,Eternal Legend,永遠の試練伝説
 UI_ACH_EW50_DESC,在無盡試煉突破第 50 波,Clear Wave 50 in Endless Trials,エンドレス試練で第50波を突破する
+UI_DRILL_OPEN,免費練習,Practice,無料練習
+UI_DRILL_TITLE,圓桌練習場,Practice yard,円卓の練習場
+UI_DRILL_EXPLAIN,選兩位騎士輪流上場。每位 45 秒。,Try a pair of heroes for 45 seconds each.,2人の英雄で各45秒ずつ練習しよう。
+UI_DRILL_SHIELD,金毛騎士與聖盾守衛,Knight & Warden,騎士と守護者
+UI_DRILL_STORM,月光賢者與風暴術士,Sage & Weaver,賢者と術師
+UI_DRILL_LOCAL,免費離線練習。不消耗每日試玩次數，也不改變冒險進度。,Free offline practice. Your daily trial and story progress stay intact.,無料のオフライン練習。お試し回数と冒険の進行に影響しません。
+UI_DRILL_FIRST,誰先上場？,Who goes first?,どちらから？
+UI_DRILL_RULE,同一組稻草人，兩場都不帶裝備。稻草人會一直留在場上。,Same training dummies. No gear. Targets stay up for both rounds.,同じかかしで装備なし。かかしは何度でも攻撃できます。
+UI_DRILL_PAUSE,暫停,Pause,停止
+UI_DRILL_MOVE,拖動移動，放手攻擊,Drag to move · Release to attack,ドラッグで移動・離して攻撃
+UI_DRILL_LANE,紅線來了，留意腳下,Watch the red lane,赤い線に注意
+UI_DRILL_SWING,靠近稻草人後停步,Stop near a dummy,かかしのそばで止まろう
+UI_DRILL_BLOCK,格擋成功,Blocked,ガード成功
+UI_DRILL_COUNTER,反擊命中,Counter hit,反撃成功
+UI_DRILL_RUNE,連雷符 · 每三擊跳雷,Arc Rune · Every third hit,連雷符・3撃ごとに連鎖
+UI_DRILL_EXIT,離開練習,Leave practice,練習をやめる
+UI_DRILL_HALF,第一場完成,First round done,1戦目終了
+UI_DRILL_SAME,換一位英雄，試試相同的 45 秒。,Same 45 seconds. Try the other hero.,もう1人で同じ45秒に挑戦。
+UI_DRILL_REPLAY,想再玩誰？,Play again?,もう一度遊ぶ？
+UI_DRILL_THINK,剛才哪個動作改變了結果？也可以到此為止。,Which move made a difference? You can also stop here.,どの動きで結果が変わった？ここで終えても大丈夫。
+UI_DRILL_STOP,不再重玩,No replay,ここで終了
+UI_DRILL_REVIEW,練習紀錄,Round results,練習記録
+UI_DRILL_WARDEN_STATS,格擋 %d 次 · 反擊 %d 次,Blocks %d · Counters %d,ガード %d回・反撃 %d回
+UI_DRILL_STORM_STATS,蓄滿 %d 次 · 轉向 %d 次 · 多目標 %d 次 · 跳雷 %d 次,Charges %d · Turns %d · Multi-hits %d · Jumps %d,充電 %d回・転向 %d回・複数命中 %d回・連鎖 %d回
+UI_DRILL_ARC_STATS,命中 %d 次 · 跳雷 %d 次,Hits %d · Jumps %d,命中 %d回・連鎖 %d回
+UI_DRILL_BASE_STATS,命中 %d 次 · 避開 %d 次,Hits %d · Dodges %d,命中 %d回・回避 %d回
+UI_DRILL_VIEW,查看參考價格,View sample prices,参考価格を見る
+UI_DRILL_AGAIN,重新選組,New pairing,組み直す
+UI_DRILL_STUDY,價格意向調查,Price survey,価格アンケート
+UI_DRILL_NO_CHARGE,只作意向測試。不扣款、不發貨、不上傳。,Research only. No charge or unlock. Nothing is sent.,アンケートです。課金・付与・送信はありません。
+UI_DRILL_OWNED,已擁有,Owned,取得済み
+UI_DRILL_PACK,%d 金幣、%d 寶石、%s Lv.1。沒有英雄。,%d coins + %d gems + %s Lv.1. No hero.,%dコイン・%d宝石・%s Lv.1。英雄なし。
+UI_DRILL_FULL,永久解鎖這位英雄,Permanent hero unlock,この英雄を永久解放
+UI_DRILL_PICK_HERO,我會選英雄,Prefer the hero,英雄を選ぶ
+UI_DRILL_PICK_PACK,我會選禮包,Prefer the pack,パックを選ぶ
+UI_DRILL_FREE,繼續免費玩,Stay free,無料で続ける
+UI_DRILL_DONE,本次選擇,Your choices,今回の選択
+UI_DRILL_REPLAYED,重玩 · %s,Replay · %s,再挑戦・%s
+UI_DRILL_PREFERENCE,意向 · %s,Preference · %s,選択・%s
+UI_REINFORCED_SHORT,挑戰更多敵人,Extra Foes,敵を増やす

@@ -24,6 +24,8 @@ var access_panel: CharacterAccessPanel
 var _goal: Label
 var confirm_button: Button
 var cancel_button: Button
+var practice_button: Button
+var practice: HeroPractice
 var offer_reinforcements: bool = false
 var reinforced_button: Button
 var choices: Array[Button] = []
@@ -63,7 +65,9 @@ func _ready() -> void:
 	var page := VBoxContainer.new()
 	page.add_theme_constant_override(&"separation", 3)
 	_panel.add_child(page)
-	page.add_child(UiKit.label(tr("UI_CLASS_SELECT"), &"LabelHeading"))
+	var title := UiKit.label(tr("UI_CLASS_SELECT"), &"LabelHeading")
+	title.add_theme_font_size_override("font_size", 14)
+	page.add_child(title)
 	var row := GridContainer.new()
 	row.columns = 3
 	row.add_theme_constant_override(&"h_separation", 4)
@@ -136,6 +140,10 @@ func _ready() -> void:
 	_vigor = _fact_value(tr("UI_CLASS_VIGOR"))
 	_range = _fact_value(tr("UI_CLASS_RANGE"))
 	_ultimate = _fact_value(tr("UI_CLASS_FINISHER"))
+	# Longer translations can otherwise push the entire footer past the right edge.
+	_ultimate.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_ultimate.custom_minimum_size.x = 47
+	_ultimate.get_parent().get_parent().size_flags_stretch_ratio = 1.5
 	_goal = UiKit.wrapped_label("", 0, &"LabelSoft")
 	_goal.name = "JourneyGoal"
 	_goal.add_theme_font_size_override(&"font_size", 9)
@@ -148,6 +156,8 @@ func _ready() -> void:
 	notes.add_child(access_panel)
 	confirm_button = UiKit.button(tr("UI_CLASS_DEPART"), &"", Vector2(0, 26))
 	confirm_button.pressed.connect(func() -> void:
+		if is_instance_valid(practice):
+			return
 		var active_rt := RoundTableHeroes.active_hero(rt_state_path)
 		if (active_rt != &"" and RoundTableHeroes.is_unlocked(active_rt, GameState.chapters_cleared, rt_state_path)) or RunAccess.can_start(GameState.profile, Characters.valid_id(selected)):
 			confirmed.emit(selected))
@@ -160,14 +170,17 @@ func _ready() -> void:
 		departures.add_theme_constant_override(&"separation", 4)
 		page.add_child(departures)
 		confirm_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		confirm_button.add_theme_font_size_override(&"font_size", 10)
+		confirm_button.add_theme_font_size_override(&"font_size", 9)
 		departures.add_child(confirm_button)
-		reinforced_button = UiKit.button(tr("UI_REINFORCED_DEPART"), &"ButtonAlt", Vector2(0, 26))
+		reinforced_button = UiKit.button(tr("UI_REINFORCED_SHORT"), &"ButtonAlt", Vector2(0, 26))
 		reinforced_button.name = "ReinforcedButton"
+		reinforced_button.accessibility_name = tr("UI_REINFORCED_DEPART")
 		reinforced_button.tooltip_text = hint.text
 		reinforced_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		reinforced_button.add_theme_font_size_override(&"font_size", 10)
+		reinforced_button.add_theme_font_size_override(&"font_size", 9)
 		reinforced_button.pressed.connect(func() -> void:
+			if is_instance_valid(practice):
+				return
 			var active_rt := RoundTableHeroes.active_hero(rt_state_path)
 			if (active_rt != &"" and RoundTableHeroes.is_unlocked(active_rt, GameState.chapters_cleared, rt_state_path)) or RunAccess.can_start(GameState.profile, Characters.valid_id(selected)):
 				reinforced_confirmed.emit(selected))
@@ -176,7 +189,17 @@ func _ready() -> void:
 		page.add_child(confirm_button)
 	cancel_button = UiKit.button(tr("UI_BACK"), &"ButtonAlt", Vector2(0, 24))
 	cancel_button.pressed.connect(func() -> void: cancelled.emit())
-	page.add_child(cancel_button)
+	var footer := HBoxContainer.new()
+	footer.add_theme_constant_override("separation", 4)
+	page.add_child(footer)
+	cancel_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	footer.add_child(cancel_button)
+	practice_button = UiKit.button(tr("UI_DRILL_OPEN"), &"ButtonAlt", Vector2(0, 24))
+	practice_button.name = "Practice"
+	practice_button.add_theme_font_size_override("font_size", 9)
+	practice_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	practice_button.pressed.connect(open_practice)
+	footer.add_child(practice_button)
 	_bind_focus()
 	var initial_rt := RoundTableHeroes.active_hero(rt_state_path)
 	select(initial_rt if initial_rt != &"" else StringName(GameState.equipment_identity()))
@@ -196,6 +219,7 @@ func _bind_focus() -> void:
 		order.append(confirm_button)
 	if reinforced_button != null and not reinforced_button.disabled:
 		order.append(reinforced_button)
+	order.append(practice_button)
 	order.append(cancel_button)
 	for i in order.size():
 		var button := order[i]
@@ -211,7 +235,26 @@ func _bind_focus() -> void:
 		tab.focus_neighbor_bottom = tab.get_path_to(choices[i + 3] if i < 3 else order[6])
 	cancel_button.focus_neighbor_bottom = cancel_button.get_path_to(choices[0])
 
+func open_practice() -> void:
+	if is_instance_valid(practice) or not is_visible_in_tree():
+		return
+	access_panel.cancel_confirmation()
+	_panel.hide()
+	practice = HeroPractice.new()
+	practice.name = "HeroPractice"
+	practice.closed.connect(_close_practice)
+	add_child(practice)
+
+func _close_practice() -> void:
+	practice.queue_free()
+	practice = null
+	_panel.show()
+	_bind_focus()
+	practice_button.grab_focus()
+
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(practice):
+		return
 	if not is_visible_in_tree() or is_queued_for_deletion():
 		return
 	var pad := event as InputEventJoypadButton
@@ -486,7 +529,7 @@ func _layout() -> void:
 	_facts.add_theme_constant_override(&"separation", 3 if spacious else 2)
 	for value in [_vigor, _range, _ultimate]:
 		var contents := value.get_parent() as BoxContainer
-		contents.vertical = spacious
+		contents.vertical = true
 		contents.add_theme_constant_override(&"separation", 1 if spacious else 2)
 		var cell := contents.get_parent() as PanelContainer
 		cell.add_theme_stylebox_override(&"panel", _fact_paper if spacious else _compact_paper)
