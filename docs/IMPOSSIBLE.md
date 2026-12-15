@@ -1,9 +1,9 @@
 # Frontier Boundary Ledger (`docs/IMPOSSIBLE.md`)
 
-## 2026-12-15 · `v1.2.0`（Draft PR `antigravity/v1.2-soul-and-depth`）— Stage 2 靈魂與深度躍遷完成後之誠實邊界
+## 2026-12-15 · `v1.2.0`（PR #78 已合併至主線 `claude/sleepy-hawking-8cvkvl`，含 PR #72–#77）— Stage 2 靈魂與深度躍遷完成後之誠實邊界
 
-- **已解除（`v1.2.0` 倉儲內 GOTY 內容／靈魂／平板缺口）**：
-  - 構築深度：新增 10 種跨把戲／三招共鳴（合計 `13` 種）、4 元素共鳴實戰觸發＋4 格滿裝大騎士印、18 件王室聖遺物、每日固定種子試煉與六大頭目連戰（`1,368/1,368` Godot、`32/32` Web、`7/7` preflight、雙平台 PCK `76.59 MiB < 80 MiB` 通過 `V12_SOUL_PCK_OK`）。
+- **已解除（`v1.2.0` 倉儲內 GOTY 內容／靈魂／商業安全／平板缺口）**：
+  - 商業與對戰打磨（PR #72–#77）＋構築深度：鍛造十抽保底隔離、統一閃避反擊提示、雙英雄免費練習場、商品進度比價與衣櫃試穿防重扣；新增 10 種跨把戲／三招共鳴（合計 `13` 種）、4 元素共鳴實戰觸發＋4 格滿裝大騎士印、18 件王室聖遺物、每日固定種子試煉與六大頭目連戰（`1,419/1,419` Godot、`32/32` Web、`7/7` preflight、三語 `1,915/1,915` 鍵、雙平台 PCK `76.67 MiB < 80 MiB` 通過 `V12_SOUL_PCK_OK`）。
   - 活繪本靈魂與 iPad 排版：8 品種狗狗情感語音（5 支 WAV 共 `59.9 KB`）、頭目 1.2s 進場電影運鏡、2.5D 繪本 Ken Burns 與微塵、戰場染色腳印軌跡、營地活體榮譽牆、iPad 全景置中繪本排版與 `CloudSaveBridge.merge_sidecars()` 單調衝突合併，6 張實機 OpenGL 實圖目視通過。
 - **仍無法於雲端 Linux 沙盒偽造（剩餘外部關卡 F1／F2／F4／F5）**：
   - 實體 iPhone/iPad 真機 TestFlight QA（120Hz、CoreHaptics、發熱、MFi 手把、觸控體感）與 `*.chatgpt.site` 試玩站版本對齊。

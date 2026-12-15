@@ -1,8 +1,8 @@
 # 《黃金騎士》目前進度
 
-## 2026-12-15 · `1.2.0` · Stage 2「靈魂與深度躍遷」＋ ChatGPT PR #72–#77 完整合流（草稿 [PR #78](https://github.com/QuantumPrediction/DoggyKnight/pull/78) 分支 `antigravity/v1.2-soul-and-depth`，未合併）
+## 2026-12-15 · `1.2.0` · Stage 2「靈魂與深度躍遷」＋ PR #72–#77 完整合流並合入主線（[PR #78](https://github.com/QuantumPrediction/DoggyKnight/pull/78) 合併至 `claude/sleepy-hawking-8cvkvl`，0 筆開放 PR）
 
-依擁有人授權將 Stage 2（`v1.2.0` 三大支柱）與 ChatGPT 已交付之 [#72–#76](https://github.com/QuantumPrediction/DoggyKnight/pull/76)（`854c89b`）及草稿 [#77](https://github.com/QuantumPrediction/DoggyKnight/pull/77)（`int/wardrobe-preview` @ `2041f3f`）完整整併於單一分支，**5 大 live SDK 旗標全數維持 `false`**，v13 主存檔、`core/game_state.gd`、`Sfx.IDS` 與 18 件 `EquipmentInventory.bonuses()` 基礎數值 100% 鎖定不動：
+依擁有人明確授權將 Stage 2（`v1.2.0` 三大支柱）與已合入之 [#72–#77](https://github.com/QuantumPrediction/DoggyKnight/pull/77)（`5c7e4f9`）完整整併並合併至預設分支 `claude/sleepy-hawking-8cvkvl`，**5 大 live SDK 旗標全數維持 `false`**，v13 主存檔、`core/game_state.gd`、`Sfx.IDS` 與 18 件 `EquipmentInventory.bonuses()` 基礎數值 100% 鎖定不動：
 
 - **整合 ChatGPT PR #72–#77 全量成果**：鍛造十抽保底隔離與失效卡防重扣（#73）、統一戰鬥閃避／反擊提示與數字分離（#74）、圓桌免費雙英雄練習場與離線比價（#75）、戰後自選新手包／進度比價／月卡與通行證扣款確認（#76），以及衣櫃同動作試穿、戰鬥外觀繪製、主檔原子扣款穿戴與重複通行證權益保障（#77）。
 - **Pillar A — 構築深度與長期重玩**：[`game/progression/royal_synergies.gd`](../game/progression/royal_synergies.gd)（10 種跨把戲／三招實戰共鳴→合計 `13` 種、4 元素共鳴實戰觸發、4 格滿裝大騎士印與 18 件王室聖遺物）＋[`game/progression/kingdom_trials.gd`](../game/progression/kingdom_trials.gd)（每日固定種子試煉＋六大頭目連戰，獨立存於 `user://kingdom_trials.cfg`），接線至 [`ui/characters/journey_panel.gd`](../ui/characters/journey_panel.gd) 第 5 頁籤「試煉／Trials」與 [`game/flow/flow_main.gd`](../game/flow/flow_main.gd)。
@@ -12,7 +12,7 @@
   - Godot 完整回歸 **`1,419 / 1,419 PASS`**（含 PR #73–#77 全部專項測試與 12 項 `test_v12_soul_and_depth.gd`，0 失敗、0 損壞檔案）；Web **`32 / 32 PASS`**；`preflight_mobile.py` **`7 / 7 PASS`**（三語 **`1,915 / 1,915`** 鍵、重建 Noto CJK `StorySans`/`StorySerif` 2,255 字碼 0 缺字、5 大 live SDK 旗標全數 `false`）。
   - 雙平台實機匯出 PCK：**Android `80,390,624 B`（`76.6665 MiB`）／iOS `80,390,672 B`（`76.6665 MiB`）< `80 MiB`**（`+3.33 MiB` 餘裕），均在專案外隔離環境通過 **`PACK_OK`＋`ART04_PCK_OK`＋`OFFLINE_REWARDS_PCK_OK`＋`V12_SOUL_PCK_OK`**。
   - Xvfb `:99` + Mesa OpenGL 4.5 實拍並目視驗收 6 張 `v1.2` 實圖（`docs/validation/v12-soul-and-depth/`）＋完整保留 PR #74–#77 全部 OpenGL 實拍驗收紀錄。
-- **下一步具體行動**：待擁有人確認授權合併 [PR #78](https://github.com/QuantumPrediction/DoggyKnight/pull/78)（合併後即可關閉已整併之草稿 #77）→ 填入 4 組 Apple Secrets 觸發 `iOS TestFlight`（預設 `1.2.0`）進入實體 iPhone/iPad 真機 QA（F1）與 G1 6–8 人盲測（F2）。
+- **下一步具體行動**：於 GitHub Repo Settings 填入 4 組 Apple Secrets（`APPLE_TEAM_ID`、`ASC_KEY_ID`、`ASC_ISSUER_ID`、`ASC_KEY_P8_BASE64`）→ 在主線 `claude/sleepy-hawking-8cvkvl` 觸發 `iOS TestFlight`（預設 `1.2.0`）進入實體 iPhone/iPad 真機 QA（F1）與 G1 6–8 人盲測（F2）。
 
 ## 2026-12-15 · [INT] 整合首購前五項及外觀驗收
 

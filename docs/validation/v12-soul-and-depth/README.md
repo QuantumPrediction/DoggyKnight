@@ -2,7 +2,7 @@
 
 2026-12-15 · 分支 `antigravity/v1.2-soul-and-depth`（完整整併主線 `#72–#76` @ `854c89b`、草稿 `#77` @ `2041f3f` 與 `v1.2.0` 三大支柱）· Godot `4.7.2.stable.official.ed1daf0bf`
 
-**狀態：Draft PR #78 待審核（未合併、未開啟 5 大 live SDK 旗標、未變更線上試玩站）。**
+**狀態：PR #78 已依擁有人授權合併至主線 `claude/sleepy-hawking-8cvkvl`（5 大 live SDK 旗標全數維持 `false`，未變更線上試玩站）。**
 
 ---
 

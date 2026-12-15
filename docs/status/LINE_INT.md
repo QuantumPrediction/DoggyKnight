@@ -1,11 +1,11 @@
-# Integration checkpoint · `v1.2.0` Unified Draft PR #78 (`antigravity/v1.2-soul-and-depth`, absorbing PR #72–#77)
+# Integration checkpoint · `v1.2.0` MERGED on `claude/sleepy-hawking-8cvkvl` (PR #78, absorbing PR #72–#77, 0 open PRs)
 
-## 2026-12-15 · `1.2.0` · Stage 2「靈魂與深度躍遷」＋ ChatGPT PR #72–#77 完整合流（草稿 PR #78，未合併）
+## 2026-12-15 · `1.2.0` · Stage 2「靈魂與深度躍遷」＋ ChatGPT PR #72–#77 完整合流並合入主線（[PR #78](https://github.com/QuantumPrediction/DoggyKnight/pull/78) 已合併）
 
-- **分支與授權狀態**：分支 `antigravity/v1.2-soul-and-depth` 完整合流主線 `#72–#76`（`854c89b`）、ChatGPT 草稿 `#77`（`int/wardrobe-preview` @ `2041f3f`）與 Antigravity `v1.2.0` 三大支柱；**不自動合併、不開啟 5 大 live SDK 旗標**（全數維持 `false`）。
+- **分支與授權狀態**：依擁有人明確授權將 `antigravity/v1.2-soul-and-depth`（完整合流已合併之 `#72–#77` @ `5c7e4f9` 與 Antigravity `v1.2.0` 三大支柱）合併至 `claude/sleepy-hawking-8cvkvl`（`0` 筆開放 PR；**5 大 live SDK 旗標仍全數維持 `false`**）。
 - **核心交付**：完整保留 PR #73–#77（鍛造十抽保底、統一閃避反擊提示、雙英雄免費練習場、商品進度比價與月卡／通行證扣款確認、衣櫃同動作試穿與防重複扣款）＋`v1.2.0` 三大支柱（13 種實戰共鳴、4 元素實戰觸發＋4 格滿裝大騎士印、18 件聖遺物、每日固定種子試煉＋六大頭目連戰、8 品種狗狗語音、頭目 1.2s 電影運鏡、2.5D Ken Burns 繪本、戰場染色腳印、營地活體榮譽牆、iPad 全景置中繪本排版與 `CloudSaveBridge.merge_sidecars()`）。
 - **全量實測證據**：Godot 完整回歸 **`1,419 / 1,419 PASS`**（0 失敗、0 損壞檔案）；Web **`32 / 32 PASS`**；`preflight_mobile.py` **`7 / 7 PASS`**（三語 **`1,915 / 1,915`** 鍵、重建字型 0 缺字、5 大 SDK 旗標全數 `false`）；雙平台實機 PCK **Android `80,390,624 B`（`76.6665 MiB`）／iOS `80,390,672 B`（`76.6665 MiB`）< `80 MiB`** 雙雙通過外部隔離 **`PACK_OK`＋`ART04_PCK_OK`＋`OFFLINE_REWARDS_PCK_OK`＋`V12_SOUL_PCK_OK`**；詳見 [`docs/validation/v12-soul-and-depth/README.md`](../validation/v12-soul-and-depth/README.md)。
-- **下一步**：擁有人授權合併 PR #78 至 `claude/sleepy-hawking-8cvkvl`（同時可關閉已完整吸收的草稿 #77），接著填入 4 組 Apple Secrets 觸發 `ios-testflight.yml`（預設 `1.2.0`）進入實體真機 QA（F1）與 G1 6–8 人盲測（F2）。
+- **下一步**：於 GitHub Repo Settings 填入 4 組 Apple Secrets，直接在主線 `claude/sleepy-hawking-8cvkvl` 觸發 `ios-testflight.yml`（預設 `1.2.0`）進入實體真機 QA（F1）與 G1 6–8 人盲測（F2）。
 
 ## 2026-12-15 · [INT] 整合首購前五項及外觀驗收
 
