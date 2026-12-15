@@ -1,5 +1,12 @@
 # 《黃金騎士》目前進度
 
+## 2026-12-15 · [INT] 整合首購前五項及外觀驗收
+
+- 預設分支 `claude/sleepy-hawking-8cvkvl` 依序合入 [#73 鍛造](https://github.com/QuantumPrediction/DoggyKnight/pull/73) `e3a44bf3`、[#74 戰鬥](https://github.com/QuantumPrediction/DoggyKnight/pull/74) `8a47b5c6`、[#75 英雄練習](https://github.com/QuantumPrediction/DoggyKnight/pull/75) `17826cff`、[#76 商品價值](https://github.com/QuantumPrediction/DoggyKnight/pull/76) `854c89ba`。較早的草稿狀態均為歷史記錄。
+- [#77](https://github.com/QuantumPrediction/DoggyKnight/pull/77) 從 `854c89ba` 切出 `int/wardrobe-preview`，驗收程式 [043ae2f2](https://github.com/QuantumPrediction/DoggyKnight/commit/043ae2f21f68ee7897914763c30ee1aca2e56d78)。玩家可先比較同角色動作，確認價格及通行證路線。主檔同步保存寶石、持有及各英雄穿戴，遇到異常權益保留原檔。詳見[試穿、戰鬥與回條](validation/wardrobe/README.md)。
+- [第 5 項](requests/20261214-INT-commerce-and-combat-plan.md)的程式通過 Godot 1,407/1,407、Web 32/32、手機預檢 7/7。OpenGL 專項 70 張、全遊戲巡檢 61 張、首局回條 6 張。三語兩尺寸驗收，八條戰鬥軌跡相同。保留既有 v1.1.1，未更新網站、下載包、簽署或啟用收費。
+- **下一步為第 6 項**。維持暫停招募。先核對獲准試玩包及 SHA-256，在 iPhone 和 Android 驗證 1-3 回條、換機還原及寫入中斷。再依[無提示首局流程](validation/commerce-plan/PLAYTEST_ZH.md)驗 6–8 名新玩家，之後才用[外觀記錄表](validation/wardrobe/observer.csv)觀察戰鬥辨識及 D7。F1、F2、F4、F5 尚未完成。沒有付費率或收入證據。
+
 ## 2026-12-14 · [INT] 鍛造保底修復候選，桌面驗收待補
 
 - 規劃 [#72](https://github.com/QuantumPrediction/DoggyKnight/pull/72) 已在預設分支 `claude/sleepy-hawking-8cvkvl@cefffb9`。本輪 `int/forge-pity-isolation` 的[程式 0c627d3](https://github.com/QuantumPrediction/DoggyKnight/commit/0c627d32c8f3bae71f500cd0d878d69240f1a39a)分離通關及抽取進度，保留 v13 顯示倒數，修正重複扣款風險及提前命中誤報保底。
