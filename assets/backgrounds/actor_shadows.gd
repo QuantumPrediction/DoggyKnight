@@ -34,6 +34,9 @@ func _draw() -> void:
 			var body := node as Node2D
 			if body == null or not body.is_visible_in_tree():
 				continue
+			# 頭目自己有柔邊陰影(BossPresence),這裡不再疊一個硬邊的。
+			if body.has_meta(&"soft_shadow"):
+				continue
 			_shadow_for(body)
 
 

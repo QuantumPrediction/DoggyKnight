@@ -38,6 +38,8 @@ var _motion_windup := false
 var _mix_tex: Texture2D
 var _mix_rect := Rect2()
 var _mix := 0.0
+## v1.4 頭目活畫:披風、翅膀、尾巴自己擺動,加上場上的光與落地陰影(BossPaint、BossPresence)。
+var _living: BossPaint
 ## 每個姿勢的最後一小段才融入下一個姿勢(一兩幀):只是把「跳格」磨圓,不會拖出殘影。
 ## 側面跑步一圈有 8 個姿勢,上下與斜向一圈只有 4 拍,所以後者的交融段比例要減半。
 const STRIDE_MIX_START := 0.7
@@ -106,6 +108,18 @@ func _ready() -> void:
 	if _body != null and actor_code != "chest" and not sprite is OneShotFx:
 		_motion = ActorMotion.new()
 		_motion_anim = sprite.animation
+	if _body is EnemyBase and BossPaint.has_profile(actor_code):
+		_living = BossPaint.new(actor_code)
+		use_parent_material = false
+		material = _living.material
+		_body.set_meta(&"painted_light", true)
+		# 記號要到本體下一次更新動畫才生效;已經亮著的像素光點現在就收起來。
+		var pixel_glow := _body.get_node_or_null(^"Light") as CanvasItem
+		if pixel_glow != null:
+			pixel_glow.visible = false
+		# 氣場與柔邊陰影只給真正的頭目;分身與殘影只有活畫,不搶戲。
+		if _body is BossBase and _body.get(&"phantom") != true:
+			BossPresence.attach(_body, sprite, BossPaint.profile(actor_code).get("aura", {}))
 	if _frame_driven:
 		sprite.frame_changed.connect(_invalidate_frame)
 		sprite.animation_changed.connect(_invalidate_frame)
@@ -124,6 +138,8 @@ func _process(delta: float) -> void:
 		modulate.a = move_toward(modulate.a, opacity, delta * 4.0)
 	_update()
 	_move(delta)
+	if _living != null:
+		_living.tick(delta * CombatFx.time_scale, sprite.material as ShaderMaterial, ControlsConfig.reduce_motion())
 
 
 ## 動作補間:依目前的速度、步伐與動畫,推動彈簧;姿態有變就重畫。不改任何戰鬥狀態。
@@ -473,6 +489,8 @@ func _draw() -> void:
 				draw_set_transform_matrix(Transform2D.IDENTITY)
 		elif _stroke != null:
 			_draw_strike()
+		elif _living != null:
+			_living.draw(self, _tex, _rect, rig)
 		else:
 			draw_set_transform_matrix(rig)
 			draw_texture_rect(StoryArt.fine(_tex), _rect, false)

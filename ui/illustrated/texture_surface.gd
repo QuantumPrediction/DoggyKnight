@@ -120,7 +120,7 @@ func _draw() -> void:
 			draw_style_box(_box(Color("e6d5af"), Color("96754b")), rect)
 			if _tex != null:
 				# Authored full-body portraits keep weapons and breed silhouettes readable.
-				draw_texture_rect(_tex, rect.grow(-2), false, Color("271d40") if _code == "morgana" else Color.WHITE)
+				draw_texture_rect(StoryArt.fine(_tex), rect.grow(-2), false, Color("271d40") if _code == "morgana" else Color.WHITE)
 		"frame":
 			var dark := _code in ["hud_plate", "panel_dark", "name_plate", "ribbon", "ribbon_gold"]
 			var paper := Color("f0dfb9")

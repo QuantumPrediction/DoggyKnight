@@ -18,6 +18,11 @@ HD = ROOT / "assets/illustrated/hd/sprites"
 LEGACY = ROOT / "assets/illustrated"
 MANIFEST = ROOT / "docs/HD_ART_MANIFEST.json"
 BATCH = "planb_batch_4_v140_sprites"
+METHOD = "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py)"
+# 這些圖在放大之後再重新去背(清掉舊去背留下的整格霧邊),畫本身沒有重畫。
+REMATTED = {
+    "bosses_avalon": "; alpha re-matted per cell, ISNet-anime x old alpha + ML foreground estimate (tools/art/clean_boss_mattes.py)",
+}
 PARAMS = {
     "compress/mode": "1",
     "compress/lossy_quality": "0.95",
@@ -66,7 +71,7 @@ def main() -> int:
             "sha256": hashlib.sha256(blob).hexdigest(),
             "batch": BATCH,
             "source": str(legacy.relative_to(ROOT)),
-            "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py)",
+            "method": METHOD + REMATTED.get(path.stem, ""),
         })
     data["assets"] = kept + added
     data["total_assets"] = len(data["assets"])

@@ -1,13 +1,22 @@
-# Integration checkpoint · `v1.4.0` in-combat character fidelity & motion on `claude/keen-darwin-op0wyz` (after Phase 2 batch 1 `927271e`, PR #80 merged)
+# Integration checkpoint · `v1.4.0` boss living paint on `claude/keen-darwin-op0wyz` (after character fidelity `d30a804`, draft PR #81)
 
-## 2026-12-15 · `1.4.0` · 戰鬥中角色的畫質與動作（未開 PR）
+## 2026-12-15 · `1.4.0` · 頭目「活畫」：去掉剪貼感（草稿 PR #81）
+
+- **已完成**：`bosses_avalon` 高清圖 16 格重新去背（原圖未動，清單已更新）；活畫著色器與 `BossPaint`（部位擺動、呼吸、迎光／背光邊、腳邊壓暗、發光點、邊緣淡出，資料在 `data/bosses/living_paint.json`）；`BossPresence`（柔邊陰影、氣場、前後兩層飄浮物）；對話頭像改用乾淨的高清格；頭目近照工具 `tools/capture_boss_gallery.tscn`；資料包檢查新增 `BOSS_LIVING_PCK_OK`。5 個 live SDK 旗標維持 `false`。
+- **實測**：Godot **`1,465` 項 0 失敗**（新增 10 項 `test_v140_boss_living_paint.gd`）、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **Android `125,730,476 B`／iOS `125,730,540 B`（`119.91 MiB`）< `500 MiB`**，隔離讀回新增 `BOSS_LIVING_PCK_OK`；5 張軟體 OpenGL 前後對比（`1170×2532`）。 詳見 [`docs/validation/v140-boss-living-paint/README.md`](../validation/v140-boss-living-paint/README.md)。
+- **進行中**：無。
+- **被甚麼卡住**：新姿勢或新造型的頭目需要繪圖工具（此工作階段沒有）；擺動觀感與手機幀率需要實機（F1）。
+- **下一步**：真機看過後調整 `data/bosses/living_paint.json` 的幅度與速度；需要時為雪地、熔岩、海邊戰場各配腳邊壓暗的顏色。
+- **需要擁有人決定**：頭目重繪的做法（提供繪圖服務金鑰，或交給有繪圖工具的工作階段）；PR #81 何時合併；何時跑 TestFlight。
+
+## 2026-12-15 · `1.4.0` · 戰鬥中角色的畫質與動作（草稿 PR #81）
 
 - **已完成**：40 張戰鬥角色圖重建成 2 倍高清版（`assets/illustrated/hd/sprites/`，`11.00 MiB`，原圖未動，清單記於 `docs/HD_ART_MANIFEST.json`）；遊戲繪製時改用高清格；新增動作補間（前傾、起伏、急停跟隨、出招蓄放、受擊與勝利、敵人出招預備）與跑步姿勢交融；重建工具 `tools/art/`、近照工具 `tools/capture_character_closeup.tscn`；資料包檢查新增 `CHARACTER_HD_PCK_OK`。5 個 live SDK 旗標維持 `false`。
 - **實測**：Godot **`1,455` 項 0 失敗**（新增 10 項 `test_v140_character_motion.gd`）、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **`122.27 MiB` < `500 MiB`**，隔離讀回通過；4 張前後對比。詳見 [`docs/validation/v140-character-fidelity/README.md`](../validation/v140-character-fidelity/README.md)。
 - **進行中**：無。
 - **被甚麼卡住**：把角色重繪成宣傳圖的造型需要繪圖工具（此工作階段沒有）；動作觀感與低階機記憶體需要實機（F1）。
 - **下一步**：真機看過後調整 `ActorMotion` 的幅度常數；有新畫作時沿用同一套對位與高清流程整合。
-- **需要擁有人決定**：角色重繪的做法（提供繪圖服務金鑰，或交給有繪圖工具的工作階段）；是否為 `claude/keen-darwin-op0wyz` 開草稿 PR；何時跑 TestFlight。
+- **需要擁有人決定**：角色重繪的做法（提供繪圖服務金鑰，或交給有繪圖工具的工作階段）；何時跑 TestFlight。
 
 ## 2026-12-15 · `1.4.0` · Phase 2 手感打磨第一批（未開 PR）
 

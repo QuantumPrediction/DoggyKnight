@@ -82,7 +82,10 @@ func test_bosses_draw_from_their_sharp_sheets_only_when_painted() -> void:
 		var cell := StoryArt.actor(code, 0) as AtlasTexture
 		assert_not_null(cell, "%s 有圖" % code)
 		assert_true(cell.atlas.resource_path.ends_with(".png"), "%s 的格子仍指向原圖(畫冊縮圖等照舊)" % code)
-		assert_false(cell.has_meta(&"fine"), "還沒畫之前不載入高清圖")
+		# 別的測試可能已經畫過這一格;清掉之後重新取格子,確認「取格子」本身不會載入高清圖。
+		if cell.has_meta(&"fine"):
+			cell.remove_meta(&"fine")
+		assert_false((StoryArt.actor(code, 0) as AtlasTexture).has_meta(&"fine"), "還沒畫之前不載入高清圖")
 		var sharp := StoryArt.fine(cell) as AtlasTexture
 		assert_true(sharp != cell and sharp.atlas.resource_path.begins_with("res://assets/illustrated/hd/sprites/bosses_"), "%s 繪製時用高清圖" % code)
 		assert_eq(sharp.region, Rect2(cell.region.position * 2.0, cell.region.size * 2.0), "%s 高清格對準同一個姿勢" % code)

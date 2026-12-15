@@ -10,7 +10,7 @@
     "batch_4_v140_sprites": "delivered (40 combat character sheets rebuilt at 2x from the existing paintings; no new illustration, see docs/validation/v140-character-fidelity/README.md)"
   },
   "total_assets": 53,
-  "total_source_mib": 18.6,
+  "total_source_mib": 17.09,
   "assets": [
     {
       "file": "assets/illustrated/hd/title_art.webp",
@@ -162,11 +162,11 @@
       "height": 2482,
       "legacy_dimensions": "1268x1241",
       "pixel_multiplier": 4.0,
-      "bytes": 2554098,
-      "sha256": "eb4b4c95f16bb7f66a1b58a41ca5889d4186ef00e1b2dfdfaeb2ea108fd69ebb",
+      "bytes": 975322,
+      "sha256": "738243aafc919f5df826a668ce79795740a624f1dade82ddb7f59c12e11b0ca5",
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/bosses_avalon.png",
-      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py)"
+      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py); alpha re-matted per cell, ISNet-anime x old alpha + ML foreground estimate (tools/art/clean_boss_mattes.py)"
     },
     {
       "file": "assets/illustrated/hd/sprites/bosses_royal.webp",

@@ -192,3 +192,13 @@ GPT Image 參照本作三套角色原畫，為各職業繪製正面與背面落�
 
 - [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)（`realesrgan-x4plus` 模型，取自官方 `v0.2.5.0` 發行檔），BSD 3-Clause License，Copyright (c) 2021 Xintao Wang。
 - [ncnn](https://github.com/Tencent/ncnn)（推論程式庫，PyPI `ncnn`），BSD 3-Clause License，Copyright (C) 2017 THL A29 Limited, a Tencent company。
+
+### 頭目高清圖重新去背（2026-12-15，v1.4.0）
+
+`assets/illustrated/hd/sprites/bosses_avalon.webp` 另外用 `tools/art/clean_boss_mattes.py` 重新去背（清掉舊去背留下的整格薄霧）。只改透明度與邊緣顏色，沒有新畫任何圖，也沒有加入任何第三方圖像；原圖 `assets/illustrated/bosses_avalon.png` 保留不動。
+
+去背工具同樣只在開發機上使用，不隨遊戲出貨，也沒有放進 repo：
+
+- ISNet 動漫去背模型 `isnet-anime.onnx`（[SkyTNT/anime-segmentation](https://github.com/SkyTNT/anime-segmentation)，Apache License 2.0；模型檔取自 [rembg](https://github.com/danielgatis/rembg) 專案的發行檔，rembg 為 MIT License，Copyright (c) 2020 Daniel Gatis）。
+- [PyMatting](https://github.com/pymatting/pymatting)（邊緣顏色估算，PyPI `pymatting`），MIT License，Copyright (c) 2020 PyMatting。
+- [ONNX Runtime](https://github.com/microsoft/onnxruntime)（推論程式庫，PyPI `onnxruntime`），MIT License，Copyright (c) Microsoft Corporation。

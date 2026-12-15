@@ -493,6 +493,32 @@ func _check() -> void:
 		quit(1)
 		return
 	print("CHARACTER_HD_PCK_OK: %d combat sprite sheets at exactly 2x, sharp cells and motion rig verified" % sharp_ids.size())
+	# v1.4:頭目「活畫」。部位資料、著色器與氣場都要在手機包裡,而且每隻頭目四個姿勢都有資料。
+	var boss_paint := load("res://ui/illustrated/boss_paint.gd") as GDScript
+	var boss_presence := load("res://ui/illustrated/boss_presence.gd") as GDScript
+	var living_shader := load("res://ui/illustrated/boss_living.gdshader") as Shader
+	if boss_paint == null or boss_presence == null or living_shader == null:
+		push_error("Boss living-paint scripts or shader are missing from PCK")
+		quit(1)
+		return
+	var living: Dictionary = boss_paint.call(&"data")
+	var living_bosses: Dictionary = living.get("bosses", {})
+	var living_poses := 0
+	for boss_code: String in ["black_knight", "green_knight", "morgana", "kraken", "red_dragon", "white_dragon", "mordred", "scarecrow_captain"]:
+		var boss_profile: Dictionary = living_bosses.get(boss_code, {})
+		var boss_poses: Array = boss_profile.get("poses", [])
+		var boss_cell := art_catalog.call(&"actor", boss_code, 0) as Texture2D
+		if boss_poses.size() != 4 or not boss_profile.has("aura") or boss_cell == null or art_catalog.call(&"fine", boss_cell) == boss_cell:
+			push_error("Boss living-paint data is incomplete in PCK: " + boss_code)
+			quit(1)
+			return
+		for boss_pose: Dictionary in boss_poses:
+			if (boss_pose.get("bones", []) as Array).is_empty():
+				push_error("Boss pose without a moving part in PCK: " + boss_code)
+				quit(1)
+				return
+			living_poses += 1
+	print("BOSS_LIVING_PCK_OK: %d bosses, %d poses with sway data, living-paint shader and presence layer verified" % [living_bosses.size(), living_poses])
 	print("PACK_OK: 6 chapters, %d levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, %d illustrated textures, production UI, %d music layers match the source audio packets; tests excluded" % [checked, art_count, score_layers])
 	pause.queue_free()
 	await process_frame
