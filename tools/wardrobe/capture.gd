@@ -49,6 +49,10 @@ func _shop() -> void:
 	var picker := HeroClassSelect.new()
 	add_child(picker)
 	await _wait(8)
+	var notes := picker.find_child("FieldNotes", true, false) as ScrollContainer
+	for chip in picker._wardrobe_buttons:
+		_check(notes.get_global_rect().grow(1).encloses(chip.get_global_rect()), "price " + str(chip.name) + str(chip.get_global_rect()) + str(notes.get_global_rect()))
+		_check(chip.size.y >= 24 and not chip.clip_text, "full name " + str(chip.name))
 	_snap("picker")
 	for item in ["royal_coronation", "sakura_samurai", "starlight_astral"]:
 		var button := picker.find_child("Skin_" + item, true, false) as Button
@@ -67,6 +71,28 @@ func _shop() -> void:
 		await _wait(3)
 		_check(GameState.equipment.gems == 360 and not GameState.profile.has("wardrobe"), "preview mutated profile")
 	picker.queue_free()
+	await _wait(3)
+	GameState.profile.wardrobe = WardrobeLedger.clean({"owned": ["starlight_astral"]})
+	var book := JourneyPanel.new()
+	book.active_tab = "pass"
+	book.pass_state_path = "user://fitting-pass.cfg"
+	KnightPass.grant_xp(KnightPass.XP_PER_TIER * 30, book.pass_state_path)
+	add_child(book)
+	await _wait(10)
+	(book.find_child("UnlockGoldenPassButton", true, false) as Button).pressed.emit()
+	await _wait(10)
+	var visible_area := book._scroll.get_global_rect().grow(0.6)
+	var terms := book.find_child("PassValue", true, false) as Control
+	var note: Label
+	for label: Label in terms.find_children("*", "Label", true, false):
+		if label.text.contains(tr("UI_FIT_DUPLICATE")):
+			note = label
+	_check(note != null and visible_area.encloses(note.get_global_rect()), "notice above confirmation")
+	_check(visible_area.encloses(book._gold_confirm.get_global_rect()), "gold confirmation visible")
+	_check((book.find_child("CancelGold", true, false) as Button).has_focus(), "default cancel")
+	_check(GameState.equipment.gems == 360, "pass preview mutated wallet")
+	_snap("pass")
+	book.queue_free()
 	await _wait(3)
 
 

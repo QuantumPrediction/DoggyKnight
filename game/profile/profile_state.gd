@@ -55,7 +55,7 @@ static func sanitize(raw: Variant) -> Dictionary:
 		out.store.characters = ids(cached.get("characters", []))
 		out.store.verified_at = number(cached.get("verified_at", 0), 4102444800)
 	if raw.has("wardrobe"):
-		out.wardrobe = WardrobeLedger.clean(raw.wardrobe)
+		out.wardrobe = WardrobeLedger.from_save(raw.wardrobe)
 	out.commerce = CommerceState.sanitize(raw.get("commerce", {}))
 	var grants: Variant = raw.get("reward_grants", {})
 	if grants is Dictionary:

@@ -946,12 +946,14 @@ func _start_show() -> void:
 	else:
 		_panel.scale = Vector2(0.85, 0.85)
 		_anim_tween.tween_property(_panel, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	var time_sec := float(_result.get("time_sec", 0.0))
-	var kills := int(_result.get("kills", 0))
-	_anim_tween.parallel().tween_method(func(v: float) -> void: time_value.text = UiKit.format_time(v),
-			0.0, time_sec, COUNT_TIME).set_delay(0.1)
-	_anim_tween.parallel().tween_method(func(v: float) -> void: kills_value.text = str(int(round(v))),
-			0.0, float(kills), COUNT_TIME).set_delay(0.1)
+	# Legacy summaries have no star reveal. Keep their final numbers visible.
+	if has_stars():
+		var time_sec := float(_result.get("time_sec", 0.0))
+		var kills := int(_result.get("kills", 0))
+		_anim_tween.parallel().tween_method(func(v: float) -> void: time_value.text = UiKit.format_time(v),
+				0.0, time_sec, COUNT_TIME).set_delay(0.1)
+		_anim_tween.parallel().tween_method(func(v: float) -> void: kills_value.text = str(int(round(v))),
+				0.0, float(kills), COUNT_TIME).set_delay(0.1)
 	# 星星與新紀錄另用一條時間線,和數字遞增同時進行
 	var seq := create_tween()
 	seq.tween_interval(0.3)

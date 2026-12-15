@@ -1,7 +1,7 @@
 class_name WardrobeService
 extends RefCounted
 ## Commercial non-pay-to-win cosmetic wardrobe system for all 6 Golden Knight heroes.
-## Persists cleanly in user://wardrobe.cfg (zero v13 save schema breakage) and auto-wires
+## Provides the legacy file adapter for migration, plus the shared catalogue and
 ## bespoke painted skin sheets from ART_ORDER_02 (res://assets/illustrated/skins/<id>.webp)
 ## while rendering royal mantle tint & aura accents immediately.
 

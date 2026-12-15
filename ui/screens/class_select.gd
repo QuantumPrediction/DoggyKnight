@@ -43,7 +43,7 @@ var _compact_paper := StyleBoxEmpty.new()
 var wardrobe_state_path: String = WardrobeService.STATE_PATH
 var rt_state_path: String = RoundTableHeroes.STATE_PATH
 var _wardrobe_box: VBoxContainer
-var _wardrobe_row: HBoxContainer
+var _wardrobe_row: GridContainer
 var _wardrobe_note: Label
 var _wardrobe_buttons: Array[Button] = []
 var _rt_row: HBoxContainer
@@ -114,9 +114,11 @@ func _ready() -> void:
 	_wardrobe_box.name = "WardrobeSection"
 	_wardrobe_box.add_theme_constant_override(&"separation", 1)
 	notes.add_child(_wardrobe_box)
-	_wardrobe_row = HBoxContainer.new()
+	_wardrobe_row = GridContainer.new()
+	_wardrobe_row.columns = 2
 	_wardrobe_row.name = "WardrobeChips"
-	_wardrobe_row.add_theme_constant_override(&"separation", 2)
+	_wardrobe_row.add_theme_constant_override(&"h_separation", 4)
+	_wardrobe_row.add_theme_constant_override(&"v_separation", 4)
 	_wardrobe_box.add_child(_wardrobe_row)
 	_wardrobe_note = UiKit.wrapped_label("", 0, &"LabelSoft")
 	_wardrobe_note.name = "WardrobeNote"
@@ -485,15 +487,19 @@ func _refresh_wardrobe() -> void:
 		var is_equipped := sid == equipped
 		var caption := tr(str(entry.name_key))
 		if is_equipped:
-			caption = "✓ " + caption
-		elif not is_owned and int(entry.gems) > 0:
-			caption = "%s %d" % [caption, int(entry.gems)]
-		var btn := UiKit.button(caption, &"" if is_equipped else &"ButtonAlt", Vector2(0, 20))
+			caption = "✓ " + caption + "\n" + tr("UI_SKIN_EQUIPPED")
+		else:
+			caption += "\n" + (tr("UI_SKIN_EQUIP") if is_owned else tr("UI_SHOP_GEMS") % int(entry.gems))
+		var btn := UiKit.button(caption, &"" if is_equipped else &"ButtonAlt", Vector2(0, 25))
 		btn.name = "Skin_" + sid
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		btn.clip_text = true
-		btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		btn.add_theme_font_size_override(&"font_size", 6)
+		btn.add_theme_font_size_override(&"font_size", 7)
+		btn.add_theme_constant_override("line_spacing", 0)
+		for state in [&"normal", &"hover", &"pressed", &"hover_pressed"]:
+			var style := UiKit.THEME.get_stylebox(state, &"Button" if is_equipped else &"ButtonAlt").duplicate() as StyleBox
+			style.content_margin_top = 1
+			style.content_margin_bottom = 1
+			btn.add_theme_stylebox_override(state, style)
 		btn.accessibility_name = tr("UI_FIT_PREVIEW") + " · " + caption
 		btn.pressed.connect(_on_skin_pressed.bind(sid))
 		_wardrobe_row.add_child(btn)
@@ -545,6 +551,7 @@ func _layout() -> void:
 	var safe := UiKit.safe_rect()
 	# On notched screens the same three facts fit on a single line below the tactic.
 	var spacious := safe.size.y >= 310.0
+	_portrait.custom_minimum_size.y = 34 if safe.size.y >= 348.0 else 26
 	_facts.add_theme_constant_override(&"separation", 3 if spacious else 2)
 	for value in [_vigor, _range, _ultimate]:
 		var contents := value.get_parent() as BoxContainer

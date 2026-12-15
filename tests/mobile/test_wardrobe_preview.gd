@@ -30,6 +30,8 @@ func after_each() -> void:
 func _open() -> void:
 	flow = load(MAIN_SCENE).instantiate() as FlowMain
 	flow.save_store = mock
+	music_log = MusicRecorder.new()
+	flow.music = music_log
 	add_child(flow)
 	await wait_frames(2)
 	GameState.equipment.gems = 600
@@ -220,3 +222,22 @@ func test_six_heroes_have_matching_motion_and_independent_equipment() -> void:
 			assert_true(WardrobeLedger.change(data, hero, sid, false).ok)
 			original[Characters.equipment_key(hero)] = sid
 			assert_eq(original, data.profile.wardrobe.equipped)
+
+
+func test_corrupt_saved_ownership_never_turns_into_another_purchase() -> void:
+	var store := SaveStore.new(SAVE_PATH)
+	var data := SaveStore.defaults()
+	data.equipment.gems = 600
+	for broken in [null, {"owned": "bad"}, {"owned": ["default", "future_costume"], "season": KnightPass.SEASON_ID, "claimed": [], "equipped": {}}]:
+		data.profile.wardrobe = broken
+		var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+		file.store_string(JSON.stringify(data))
+		file.close()
+		var before := FileAccess.get_sha256(SAVE_PATH)
+		var loaded := store.read()
+		assert_true(loaded.profile.wardrobe.has("blocked"))
+		assert_false(WardrobeLedger.import_legacy(loaded.profile, W, PASS))
+		assert_false(WardrobeLedger.change(loaded, &"knight", SKY, true).ok)
+		assert_eq(loaded.equipment.gems, 600)
+		assert_false(store.write_data(loaded))
+		assert_eq(FileAccess.get_sha256(SAVE_PATH), before)

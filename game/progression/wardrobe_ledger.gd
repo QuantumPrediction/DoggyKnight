@@ -25,9 +25,27 @@ static func clean(raw: Variant) -> Dictionary:
 	return out
 
 
+# Never rewrite an unreadable ownership list as an empty wardrobe.
+static func from_save(raw: Variant) -> Dictionary:
+	var book := clean(raw)
+	if not raw is Dictionary or raw.has("blocked") or not raw.get("owned") is Array \
+			or not raw.get("equipped") is Dictionary or not raw.get("claimed") is Array \
+			or not raw.get("season") is String or "default" not in raw.owned:
+		book.blocked = true
+		return book
+	for item in raw.owned:
+		if item not in book.owned:
+			book.blocked = true
+	if raw.season == KnightPass.SEASON_ID:
+		for item in raw.claimed:
+			if item not in book.claimed:
+				book.blocked = true
+	return book
+
+
 static func import_legacy(profile: Dictionary, path: String, pass_path: String) -> bool:
 	if profile.has("wardrobe"):
-		return true
+		return not profile.wardrobe.has("blocked")
 	var cfg := ConfigFile.new()
 	if DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(path)):
 		return false
@@ -86,7 +104,7 @@ static func worn(hero: StringName, path: String = WardrobeService.STATE_PATH) ->
 
 
 static func change(snapshot: Dictionary, hero: StringName, sid: String, buy: bool) -> Dictionary:
-	if not snapshot.profile.has("wardrobe"):
+	if not snapshot.profile.has("wardrobe") or snapshot.profile.wardrobe.has("blocked"):
 		return {"ok": false, "reason": "save_failed"}
 	if hero not in Characters.IDS and not Characters.LEGACY.has(String(hero)):
 		return {"ok": false, "reason": "invalid"}
@@ -111,7 +129,7 @@ static func change(snapshot: Dictionary, hero: StringName, sid: String, buy: boo
 static func include_tier(candidate: Dictionary, result: Dictionary) -> Dictionary:
 	if not result.get("ok", false) or result.reward.skin.is_empty():
 		return result
-	if not candidate.profile.has("wardrobe"):
+	if not candidate.profile.has("wardrobe") or candidate.profile.wardrobe.has("blocked"):
 		return {"ok": false, "reason": "save_failed"}
 	var book: Dictionary = candidate.profile.wardrobe
 	var sid: String = result.reward.skin
