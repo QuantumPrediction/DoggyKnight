@@ -32,7 +32,7 @@ var _last_flip_v := false
 
 func _ready() -> void:
 	sprite = get_parent() as AnimatedSprite2D
-	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	use_parent_material = true
 	if actor_code == "goldie":
 		_player = sprite.get_parent() as GoldiePlayer

@@ -12,7 +12,7 @@ var _ultimate_role: StringName
 
 func _ready() -> void:
 	_source = get_parent() as Control
-	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visibility_changed.connect(_sync_visibility)
 	_sync_visibility()

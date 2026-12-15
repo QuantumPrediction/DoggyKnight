@@ -289,6 +289,9 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 
 static func _codex_banner(id: StringName) -> Texture2D:
+	var hd := HdArt.hero_codex(id)
+	if hd != null:
+		return hd
 	if ACTION_ART.has(id):
 		return ACTION_ART[id]
 	var path := "res://assets/illustrated/class_codex/%s.webp" % id
@@ -317,13 +320,18 @@ static func _portrait_crop(id: StringName) -> Rect2:
 	return _phase1_crops.get(id, Rect2(80, 4, 240, 132))
 
 
+static func _scaled_portrait_crop(id: StringName, banner: Texture2D) -> Rect2:
+	var base := HdArt.LEGACY_CORE_HERO_SIZE if ACTION_ART.has(id) else HdArt.LEGACY_PHASE_HERO_SIZE
+	return HdArt.scale_region(_portrait_crop(id), base, banner)
+
+
 func _class_tab(id: StringName) -> Button:
 	var painting: Texture2D
 	var banner := _codex_banner(id)
 	if banner != null:
 		var crop := AtlasTexture.new()
 		crop.atlas = banner
-		crop.region = _portrait_crop(id)
+		crop.region = _scaled_portrait_crop(id, banner)
 		crop.filter_clip = true
 		painting = crop
 	else:
@@ -392,6 +400,7 @@ func select(id: StringName) -> void:
 		var eq_skin := WardrobeLedger.worn(selected, wardrobe_state_path)
 		var custom_tex := WardrobeService.custom_art_texture(eq_skin)
 		_portrait.texture = custom_tex if custom_tex != null else (banner if banner != null else StoryArt.texture("characters/%s_portrait" % selected))
+		_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		_portrait.modulate = Color.WHITE if custom_tex != null else WardrobeService.skin_data(eq_skin).tint
 		_description.text = tr(character.description_key if character.description_key != "" else data.description)
 		_tactic.text = Characters.tactic(selected) if character.tactic_key != "" else tr(data.tactic)
@@ -419,7 +428,7 @@ func select(id: StringName) -> void:
 			if tab_banner != null:
 				var atlas := AtlasTexture.new()
 				atlas.atlas = tab_banner
-				atlas.region = _portrait_crop(tab_id)
+				atlas.region = _scaled_portrait_crop(tab_id, tab_banner)
 				atlas.filter_clip = true
 				card.set_portrait(atlas)
 		card.refresh(active_rt == &"" and tab_id == selected)

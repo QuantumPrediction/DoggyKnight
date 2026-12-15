@@ -1,11 +1,17 @@
-# Integration checkpoint · `v1.2.1` Draft PR on `antigravity/v1.2.1-difficulty-and-conversion` (base `claude/sleepy-hawking-8cvkvl` @ `87e9a0a`)
+# Integration checkpoint · `v1.3.0` Plan B Batch 1 Draft PR on `feat/v130-planb-batch1-hd-visuals` (base `claude/sleepy-hawking-8cvkvl` @ `c75b0fb`)
 
-## 2026-12-15 · `1.2.1` · 六章漸進難度曲線 × 付費轉換閉環（草稿 PR 待審，未合併）
+## 2026-12-15 · `1.3.0` · Plan B 全遊戲超高清升級 Batch 1／4（草稿 PR 待審，未合併）
 
-- **分支與授權狀態**：分支 `antigravity/v1.2.1-difficulty-and-conversion` 基於已合併 `v1.2.0`（`87e9a0a`）建構，**維持 Draft 未合併、5 大 live SDK 旗標全數維持 `false`**。
+- **分支與授權狀態**：分支 `feat/v130-planb-batch1-hd-visuals` 基於已合併 `v1.2.1`（`c75b0fb`）建構，**維持 Draft 未合併、5 大 live SDK 旗標維持 `false`**，保留全部 `ART_ORDER_01`–`04` 原畫不動。
+- **核心交付**：全域 169＋13 張繪本資源開啟 `Mipmaps`＋`LINEAR_WITH_MIPMAPS`、新增 2D 體積光束著色器 [`arena_atmosphere.gdshader`](../../ui/illustrated/arena_atmosphere.gdshader)＋[`WorldSkin`](../../ui/illustrated/world_skin.gd) 動態必殺／頭目光脈衝、強化 [`hero_ink.gdshader`](../../ui/illustrated/hero_ink.gdshader) 輪廓光、啟用 iOS 原生 120Hz `allow_high_refresh_rate=true`；實裝 [`HdArt`](../../ui/illustrated/hd_art.gd) SSOT 與 13 張 Plan B 超高清 WebP（`docs/HD_ART_MANIFEST.json`，Git 總增量 `7.60 MiB`：主標題＋第 1 章全 6/6 戰場＋第 6 章王座大廳＋`ending_3` 繪本＋全 3/3 付費時裝＋騎士圖鑑）；順手修復 `i18n/strings.csv` 17 筆遭壓平之多行譯文。
+- **實測證據**：Godot 全 8 測試目錄 0 失敗（含 4 項 `test_v130_planb_hd_visuals.gd`）、Web **`32 / 32 PASS`**、`preflight_mobile.py` **`8 / 8 PASS`**、雙平台實機 PCK **Android `104.47 MiB`／iOS `104.47 MiB` < `500 MiB`** 通過外部隔離 `PLANB_HD_PCK_OK`＋`PACK_OK`＋`JOURNAL_OK`、5 組 `540×960` OpenGL 前後對比圖存檔於 [`docs/validation/v130-planb-batch1/`](../validation/v130-planb-batch1/README.md)。
+- **下一步與接棒**：完整接棒與 App Store 最佳遊戲總計畫見 [`docs/handoff/CLAUDE_FABLE_5_2_HIGH_MASTER_HANDOFF.md`](../handoff/CLAUDE_FABLE_5_2_HIGH_MASTER_HANDOFF.md)（含 Batch 2–4 精確檔案清單、Phase 2 v1.4.0 打磨與 F1–F5 上架流程，供 Claude Fable 5.2 High 無縫接手）。
+
+## 2026-12-15 · `1.2.1` · 六章漸進難度曲線 × 付費轉換閉環（[PR #79](https://github.com/QuantumPrediction/DoggyKnight/pull/79) 已合併至 `claude/sleepy-hawking-8cvkvl` @ `c75b0fb`）
+
+- **分支與授權狀態**：已依擁有人授權合併至 `claude/sleepy-hawking-8cvkvl`（`c75b0fb`，**5 大 live SDK 旗標全數維持 `false`**）。
 - **核心交付**：Ch.2–Ch.6 漸進倍率（`HP 1.35→3.75×`、`DMG 1.25→2.18×`，Ch.1 鎖定 `1.00×`）、[`ConversionAdvisor`](../../game/commerce/conversion_advisor.gd) SSOT、戰敗首屏戰力條＋一鍵試玩聖盾／風暴 45 秒／商店／工坊、首頁 `ShopPiggyBadge`（`+%d`）與商店 `PiggyBankCard`，19 組三語鍵並重建字型（`1,934 / 1,934`、0 缺字）。
-- **實測證據**：Godot 全 8 測試目錄 0 失敗（含 6 項 `test_v121_difficulty_and_conversion`）、Web **`32 / 32 PASS`**、`preflight_mobile.py` **`7 / 7 PASS`**、雙平台實機 PCK **Android `80,413,808 B`（`76.69 MiB`）／iOS `80,413,856 B`（`76.69 MiB`）< `80 MiB`** 通過四探針隔離讀回、3 張 `390×844` OpenGL 實圖存檔於 [`docs/validation/v121-difficulty-conversion/`](../validation/v121-difficulty-conversion/README.md)。
-- **下一步**：待擁有人審核授權合併後，填入 4 組 Apple Secrets 觸發 `ios-testflight.yml`（預設 `1.2.1`）。
+- **實測證據**：Godot 全 8 測試目錄 0 失敗（含 6 項 `test_v121_difficulty_and_conversion`）、Web **`32 / 32 PASS`**、`preflight_mobile.py` **`7 / 7 PASS`**、雙平台實機 PCK **Android／iOS `76.69 MiB`** 通過四探針隔離讀回、3 張 `390×844` OpenGL 實圖存檔於 [`docs/validation/v121-difficulty-conversion/`](../validation/v121-difficulty-conversion/README.md)。
 
 ## 2026-12-15 · `1.2.0` · Stage 2「靈魂與深度躍遷」＋ ChatGPT PR #72–#77 完整合流並合入主線（[PR #78](https://github.com/QuantumPrediction/DoggyKnight/pull/78) 已合併）
 

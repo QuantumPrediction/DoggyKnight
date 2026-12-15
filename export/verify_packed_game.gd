@@ -405,6 +405,28 @@ func _check() -> void:
 		push_error("Desktop pause menu exceeds the base game viewport")
 		quit(1)
 		return
+	var planb_hd_specs := {
+		"res://assets/illustrated/hd/title_art.webp": Vector2(1080, 1920),
+		"res://assets/illustrated/hd/arenas/sword_stone.webp": Vector2(1080, 1920),
+		"res://assets/illustrated/hd/arenas/wheat_field.webp": Vector2(1080, 1920),
+		"res://assets/illustrated/hd/arenas/meadow.webp": Vector2(1080, 1920),
+		"res://assets/illustrated/hd/arenas/farm_fence.webp": Vector2(1080, 1920),
+		"res://assets/illustrated/hd/arenas/crow_forest.webp": Vector2(1080, 1920),
+		"res://assets/illustrated/hd/arenas/bridge.webp": Vector2(1080, 1920),
+		"res://assets/illustrated/hd/arenas/throne_hall.webp": Vector2(1080, 1920),
+		"res://assets/illustrated/hd/story/ending_3.webp": Vector2(1344, 1008),
+		"res://assets/illustrated/hd/skins/royal_coronation.webp": Vector2(1536, 768),
+		"res://assets/illustrated/hd/skins/sakura_samurai.webp": Vector2(1536, 768),
+		"res://assets/illustrated/hd/skins/starlight_astral.webp": Vector2(1536, 768),
+		"res://assets/illustrated/hd/heroes/knight.webp": Vector2(1440, 810),
+	}
+	for hd_path: String in planb_hd_specs:
+		var hd_tex := load(hd_path) as Texture2D
+		if hd_tex == null or hd_tex.get_size() != planb_hd_specs[hd_path]:
+			push_error("Missing or mis-sized Plan B HD asset in PCK: " + hd_path)
+			quit(1)
+			return
+	print("PLANB_HD_PCK_OK: 13/13 Batch 1 Ultra-HD assets verified in packed mobile PCK")
 	print("PACK_OK: 6 chapters, %d levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, %d illustrated textures, production UI, %d music layers match the source audio packets; tests excluded" % [checked, art_count, score_layers])
 	pause.queue_free()
 	await process_frame

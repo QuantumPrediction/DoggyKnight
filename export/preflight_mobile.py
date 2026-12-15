@@ -304,6 +304,39 @@ def check_art_order_04() -> list[str]:
     return errors
 
 
+def check_planb_hd_art() -> list[str]:
+    import hashlib
+    errors: list[str] = []
+    manifest_p = ROOT / "docs/HD_ART_MANIFEST.json"
+    if not manifest_p.is_file():
+        return ["Missing docs/HD_ART_MANIFEST.json"]
+    data = json.loads(manifest_p.read_text(encoding="utf-8"))
+    assets = data.get("assets", [])
+    if not assets:
+        return ["docs/HD_ART_MANIFEST.json has no assets"]
+    for entry in assets:
+        rel = entry.get("file", "")
+        p = ROOT / rel
+        if not p.is_file():
+            errors.append(f"Missing Plan B HD asset: {rel}")
+            continue
+        exp_sz = (int(entry["width"]), int(entry["height"]))
+        with Image.open(p) as im:
+            if im.size != exp_sz:
+                errors.append(f"{rel} size={im.size}, expected {exp_sz}")
+        digest = hashlib.sha256(p.read_bytes()).hexdigest()
+        if entry.get("sha256") != digest:
+            errors.append(f"{rel} SHA-256 mismatch vs HD_ART_MANIFEST.json")
+        imp = ROOT / (rel + ".import")
+        if not imp.is_file():
+            errors.append(f"Missing .import for Plan B HD asset: {rel}")
+        else:
+            txt = imp.read_text(encoding="utf-8")
+            if "mipmaps/generate=true" not in txt:
+                errors.append(f"{rel}.import must enable mipmaps/generate=true")
+    return errors
+
+
 def main(argv: list[str] | None = None) -> int:
     args = argv if argv is not None else sys.argv[1:]
     allow_live_sdk = "--allow-live-sdk" in args
@@ -314,6 +347,7 @@ def main(argv: list[str] | None = None) -> int:
         ("ART_ORDER_02 Part 2 Deliverables", check_art_order_02),
         ("ART_ORDER_03 Story Continuity & Round Table Heroes", check_art_order_03),
         ("ART_ORDER_04 Flagship Painted Juice & Medals", check_art_order_04),
+        ("Plan B Ultra-HD Storybook Tier (HD_ART_MANIFEST)", check_planb_hd_art),
         ("18 Trilingual Storefront Promo Assets", check_store_pack),
         ("Store Console Kit (iOS CI, HTTPS Privacy & 12 SKUs)", check_launch_kit),
     ]

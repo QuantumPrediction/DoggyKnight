@@ -249,7 +249,7 @@ func _react(expression: StringName, popped: bool) -> void:
 func _show_illustration(texture: Texture2D) -> void:
 	var changed := _picture.texture != texture
 	_picture.texture = texture
-	_picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if texture != null and texture.get_width() > _picture.size.x else CanvasItem.TEXTURE_FILTER_NEAREST
+	_picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS if texture != null and texture.get_width() > _picture.size.x else CanvasItem.TEXTURE_FILTER_NEAREST
 	if changed:
 		_kb_elapsed = 0.0
 		var dirs := [Vector2(1.0, -0.45), Vector2(-1.0, -0.35), Vector2(0.75, 0.45), Vector2(-0.8, 0.4)]
