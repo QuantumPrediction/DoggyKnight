@@ -355,6 +355,8 @@ func _render_pass_tab() -> void:
 	info.line(tr("UI_VALUE_GOLD_ACTIVE" if st.golden else "UI_VALUE_GOLD_READY") % [gold.ready_count, gold.ready])
 	info.line(tr("UI_VALUE_GOLD_FUTURE") % gold.later)
 	info.line(tr("UI_VALUE_FREE") % [free.ready_count, free.ready], Color("b0e6d8"))
+	if _review_gold and WardrobeLedger.owns("starlight_astral", wardrobe_state_path):
+		info.line(tr("UI_SKIN_ASTRAL") + " · " + tr("UI_FIT_DUPLICATE"))
 	if not bool(st.golden):
 		if _review_gold:
 			var confirmation := HBoxContainer.new()
@@ -439,6 +441,8 @@ func _add_pass_track_cell(parent: Container, tier: int, track: String, unlocked:
 	parent.add_child(cell)
 
 	var label_txt := _pass_reward_text(reward)
+	if not claimed and not reward.skin.is_empty() and WardrobeLedger.owns(reward.skin, wardrobe_state_path):
+		label_txt += "\n" + tr("UI_FIT_DUPLICATE")
 	var track_name := tr("UI_PASS_TRACK_FREE") if track == "free" else tr("UI_PASS_TRACK_GOLDEN")
 	var desc := UiKit.wrapped_label("%s: %s" % [track_name, label_txt], 0, &"LabelLight")
 	desc.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -805,12 +809,15 @@ func _unlock_golden_pass() -> void:
 func _claim_pass_tier(tier: int, track: String) -> void:
 	var result := _execute_retention("pass_tier:%s:%d" % [track, tier])
 	if result.get("ok", false):
-		var has_skin := not str(result.get("reward", {}).get("skin", "")).is_empty()
+		var has_skin := not bool(result.get("duplicate_skin", false)) and not str(result.get("reward", {}).get("skin", "")).is_empty()
 		if has_skin:
 			UiKit.play_fanfare(&"epic")
 		else:
 			UiKit.play_sfx(&"evolve")
-		_feedback.text = tr("UI_PASS_CLAIMED_MSG") % [int(result.tier), _pass_reward_text(result.reward)]
+		var receipt: Dictionary = result.reward.duplicate()
+		if result.get("duplicate_skin", false):
+			receipt.skin = ""
+		_feedback.text = tr("UI_PASS_CLAIMED_MSG") % [int(result.tier), _pass_reward_text(receipt)]
 		_feedback.visible = true
 		_render_body()
 	else:

@@ -1,7 +1,7 @@
 class_name WardrobeService
 extends RefCounted
 ## Commercial non-pay-to-win cosmetic wardrobe system for all 6 Golden Knight heroes.
-## Persists cleanly in user://wardrobe.cfg (zero v13 save schema breakage) and auto-wires
+## Provides the legacy file adapter for migration, plus the shared catalogue and
 ## bespoke painted skin sheets from ART_ORDER_02 (res://assets/illustrated/skins/<id>.webp)
 ## while rendering royal mantle tint & aura accents immediately.
 
@@ -143,14 +143,15 @@ static func prepare_unlock(snapshot: Dictionary, skin_id: String, path: String =
 	return {"ok": true, "kind": "skin_unlock", "skin_id": skin_id, "cost_gems": cost}
 
 
-static func commit_unlock(res: Dictionary, path: String = STATE_PATH) -> void:
-	grant_skin(str(res.skin_id), path)
+static func commit_unlock(res: Dictionary, path: String = STATE_PATH) -> bool:
+	return grant_skin(str(res.skin_id), path)
 
 
 static func unlock_skin(snapshot: Dictionary, skin_id: String, path: String = STATE_PATH) -> Dictionary:
 	var res := prepare_unlock(snapshot, skin_id, path)
-	if res.get("ok", false):
-		commit_unlock(res, path)
+	if res.get("ok", false) and not commit_unlock(res, path):
+		snapshot.equipment.gems += int(res.cost_gems)
+		return {"ok": false, "reason": "save_failed"}
 	return res
 
 

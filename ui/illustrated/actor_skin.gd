@@ -1,6 +1,5 @@
 extends Node2D
 ## Original SpriteFrames still own the timing, completion signal and combat dimensions.
-const HERO_INK := preload("res://ui/illustrated/hero_ink.gdshader")
 const HERO_ZOOM := 1.55
 var actor_code: String = ""
 var _charge: Texture2D
@@ -42,11 +41,11 @@ func _ready() -> void:
 		StoryArt.texture("motion/diagonal_" + String(GameState.current_character()))
 		if _player != null:
 			use_parent_material = false
-			var ink := ShaderMaterial.new()
-			ink.shader = HERO_INK
-			material = ink
+			var sid := WardrobeLedger.worn(GameState.current_character(), _player.wardrobe_path)
+			material = OutfitPaint.ink(sid)
 			_charge = StoryArt.class_light(role, StoryArt.Light.CHARGE)
 			_worn = WornGear.new()
+			_worn.outfit = sid
 			_worn.configure(StringName(GameState.equipment_identity()), GameState.run_equipment, GameState.hero_level)
 			if _worn.rank > 0 or _worn.armor_grade > 0 or _worn.weapon_grade > 0:
 				texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS

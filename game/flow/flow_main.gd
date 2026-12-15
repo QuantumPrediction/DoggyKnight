@@ -565,26 +565,25 @@ func _character_transaction(action: String, id: StringName, currency: String = "
 	if state != State.TITLE or _switching:
 		return {"ok": false, "reason": "unavailable"}
 	var service := SaveService.new(save_store)
-	if action == "skin_equip":
+	if action in ["skin_equip", "skin_unlock"]:
 		var parts := String(id).split(":")
 		if parts.size() != 2:
 			return {"ok": false, "reason": "invalid"}
-		var w_path := currency if not currency.is_empty() else WardrobeService.STATE_PATH
-		var eq_res := WardrobeService.equip_skin(StringName(parts[0]), parts[1], w_path)
-		if eq_res.get("ok", false) and analytics != null:
-			analytics.log_event(&"skin_equip", {"hero": parts[0], "skin_id": parts[1]})
-		return eq_res
-	if action == "skin_unlock":
-		var w_path := currency if not currency.is_empty() else WardrobeService.STATE_PATH
 		var skin_res := service.commit(_save_snapshot(), func(candidate: Dictionary) -> Dictionary:
-			return WardrobeService.prepare_unlock(candidate, String(id), w_path))
+			if not _attach_wardrobe(candidate.profile):
+				return {"ok": false, "reason": "save_failed"}
+			return WardrobeLedger.change(candidate, StringName(parts[0]), parts[1], action == "skin_unlock"))
 		if skin_res.get("ok", false):
 			GameState.profile = skin_res.saved.profile
 			GameState.equipment = skin_res.saved.equipment
 			skin_res.erase("saved")
-			WardrobeService.commit_unlock(skin_res, w_path)
+			if not save_store is CommerceMockSaveStore and parts[1] != "default":
+				GameCenterService.unlock("royal_wardrobe")
 			if analytics != null:
-				analytics.log_event(&"skin_unlock", {"skin_id": String(id), "cost_gems": int(skin_res.cost_gems)})
+				if action == "skin_equip":
+					analytics.log_event(&"skin_equip", {"hero": parts[0], "skin_id": parts[1]})
+				else:
+					analytics.log_event(&"skin_unlock", {"skin_id": parts[1], "cost_gems": int(skin_res.cost_gems)})
 		return skin_res
 	var result := service.commit(_save_snapshot(), func(candidate: Dictionary) -> Dictionary:
 		var profile: Dictionary = candidate.profile
@@ -614,6 +613,11 @@ func _sync_owned_heroes() -> void:
 		GameCenterService.sync_roster(GameState.chapters_cleared, GameState.profile)
 
 
+func _attach_wardrobe(profile: Dictionary) -> bool:
+	var source := CommerceMockSaveStore.WARDROBE_PATH if save_store is CommerceMockSaveStore else WardrobeService.STATE_PATH
+	return WardrobeLedger.import_legacy(profile, source, _pass_path())
+
+
 func _pass_path() -> String:
 	return CommerceMockSaveStore.PASS_PATH if save_store is CommerceMockSaveStore else KnightPass.STATE_PATH
 
@@ -638,7 +642,10 @@ func _retention_transaction(action: String, state_path: String = RetentionReward
 		if action.begins_with("pass_tier:"):
 			var parts := action.split(":")
 			if parts.size() == 3:
-				return KnightPass.prepare_claim_tier(candidate, int(parts[2]), parts[1], path, day_override, "", now_unix)
+				var tier := KnightPass.prepare_claim_tier(candidate, int(parts[2]), parts[1], path, day_override, "", now_unix)
+				if tier.get("ok", false) and not tier.reward.skin.is_empty() and not _attach_wardrobe(candidate.profile):
+					return {"ok": false, "reason": "save_failed"}
+				return WardrobeLedger.include_tier(candidate, tier)
 		if action.begins_with("endless_milestone:"):
 			var wave := int(action.substr(18))
 			return EndlessSeason.prepare_claim_milestone(candidate, wave, path, "", now_unix)
@@ -671,7 +678,6 @@ func _retention_transaction(action: String, state_path: String = RetentionReward
 			if analytics != null:
 				analytics.log_event(&"pass_golden_unlock", {"cost_gems": int(result.cost_gems)})
 		elif action.begins_with("pass_tier:"):
-			KnightPass.grant_tier_skin(result, CommerceMockSaveStore.WARDROBE_PATH if simulated else WardrobeService.STATE_PATH)
 			if analytics != null:
 				analytics.log_event(&"pass_tier_claim", {"tier": int(result.tier), "track": str(result.track)})
 		elif action.begins_with("endless_milestone:"):
@@ -739,6 +745,8 @@ func _begin_profile_run(mode: String, number: int) -> bool:
 func _load_save() -> void:
 	var data := save_store.read()
 	GameState.profile = ProfileState.sanitize(data.get("profile", {}))
+	if not _attach_wardrobe(GameState.profile):
+		push_warning("Cannot import legacy wardrobe. Outfit purchases will require a readable source.")
 	GameState.select_character(GameState.profile.selected_character)
 	GameState.guard_lesson_done = bool(data.get("guard_lesson_done", false))
 	GameState.equipment = EquipmentInventory.sanitize(data.get("equipment", {}))

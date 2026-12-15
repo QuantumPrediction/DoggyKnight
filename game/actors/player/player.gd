@@ -159,10 +159,7 @@ func _ready() -> void:
 	loadout = HeroClasses.get_data(GameState.hero_class)
 	character_behavior = CharacterBehavior.create(self, GameState.current_character())
 	sprite = $Sprite as AnimatedSprite2D
-	_equipped_skin_id = WardrobeService.equipped_skin(GameState.current_character(), wardrobe_path)
-	var skin_tint := WardrobeService.visual_tint(GameState.current_character(), wardrobe_path)
-	if skin_tint != Color.WHITE:
-		sprite.modulate = skin_tint
+	_equipped_skin_id = WardrobeLedger.worn(GameState.current_character(), wardrobe_path)
 	var frames := sprite.sprite_frames
 	_stride_length = loadout.stats.move_speed * frames.get_frame_count(&"run") / frames.get_animation_speed(&"run")
 	joystick = get_node_or_null(^"JoystickLayer/Joystick") as TouchJoystick

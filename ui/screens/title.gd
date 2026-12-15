@@ -758,6 +758,8 @@ func _open_class_select(endless: bool) -> void:
 	_class_select = HeroClassSelect.new()
 	_class_select.name = "ClassSelect"
 	_class_select.transact = character_action
+	if journey_pass_path == CommerceMockSaveStore.PASS_PATH:
+		_class_select.wardrobe_state_path = CommerceMockSaveStore.WARDROBE_PATH
 	_class_select.mock_allowed = character_mock_allowed
 	_class_select.offer_reinforcements = not endless and chosen_chapter() == 1
 	_class_select.reinforced_confirmed.connect(_confirm_class.bind(true))
@@ -791,6 +793,9 @@ func _confirm_class(id: StringName, reinforced: bool = false) -> void:
 func close_class_select() -> bool:
 	if not is_instance_valid(_class_select):
 		return false
+	if is_instance_valid(_class_select.fitting):
+		_class_select.fitting.close()
+		return true
 	if is_instance_valid(_class_select.practice):
 		_class_select.practice.back()
 		return true
