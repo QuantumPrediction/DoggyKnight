@@ -1,9 +1,10 @@
 class_name ForgeExchange
 extends RefCounted
 ## Authoritative in-game gem and hero-shard sink (Royal Forge Chests & supply exchanges).
-## Breaks the 1,500-gem ceiling and dead hero-shard surplus using existing v13 save fields.
+## Only chest pulls advance the fixed cycle. Normal clears have their own serial.
 
-const PITY_INTERVAL: int = 10
+const PITY_INTERVAL: int = EquipmentInventory.FORGE_INTERVAL
+const BASE_EPIC_RATE := 0.20
 const DUPLICATE_EPIC_SHARDS: int = 35
 const DUPLICATE_EPIC_COINS: int = 250
 
@@ -72,9 +73,9 @@ static func offer(id: String) -> Dictionary:
 
 
 static func pulls_to_pity(equipment: Dictionary) -> int:
-	var serial := maxi(0, int(equipment.get("reward_serial", 0)))
-	var rem := PITY_INTERVAL - (serial % PITY_INTERVAL)
-	return rem if rem > 0 else PITY_INTERVAL
+	if not EquipmentInventory.valid_forge(equipment.get("forge")):
+		return 0
+	return PITY_INTERVAL - int(equipment.forge.position)
 
 
 static func can_afford(snapshot: Dictionary, id: String) -> bool:
@@ -98,6 +99,8 @@ static func transact(snapshot: Dictionary, id: String) -> Dictionary:
 	var profile: Dictionary = snapshot.get("profile", {})
 	if equipment.is_empty() or profile.is_empty():
 		return {"ok": false, "reason": "invalid_product"}
+	if not EquipmentInventory.valid_forge(equipment.get("forge")):
+		return {"ok": false, "reason": "save_failed"}
 	if not can_afford(snapshot, id):
 		return {"ok": false, "reason": "insufficient_balance"}
 	match entry.kind:
@@ -147,19 +150,26 @@ static func _apply_refine(profile: Dictionary, equipment: Dictionary, entry: Dic
 static func _apply_chest(equipment: Dictionary, entry: Dictionary) -> Dictionary:
 	var pulls := int(entry.get("pulls", 1))
 	var epics := _epic_pool()
-	var serial := maxi(0, int(equipment.get("reward_serial", 0)))
+	if epics.is_empty():
+		return {"ok": false, "reason": "invalid_product"}
+	var position := int(equipment.forge.position)
+	# Keep a separate offline random stream. Its 64-bit state survives JSON
+	# as a decimal string. Only commit the new state once the wallet fits.
+	var rng := RandomNumberGenerator.new()
+	if equipment.forge.rng != "":
+		rng.state = int(equipment.forge.rng)
 	var total_coins := 0
 	var total_shards := 0
 	var new_items: Array[String] = []
 	var owned_copy: Dictionary = equipment.owned.duplicate()
 	var epic_hits := 0
+	var pity_hits := 0
 	for _i in pulls:
-		serial += 1
-		var is_pity := (serial % PITY_INTERVAL) == 0
-		var rng := RandomNumberGenerator.new()
-		rng.seed = int(serial * 2654435761 + 97)
-		var is_epic := is_pity or rng.randf() < 0.20
-		if is_epic and not epics.is_empty():
+		position = (position + 1) % PITY_INTERVAL
+		var guaranteed := position == 0
+		if guaranteed:
+			pity_hits += 1
+		if guaranteed or rng.randf() < BASE_EPIC_RATE:
 			epic_hits += 1
 			var unowned := epics.filter(func(e: Dictionary) -> bool: return not owned_copy.has(e.id))
 			var chosen: Dictionary = unowned[rng.randi_range(0, unowned.size() - 1)] if not unowned.is_empty() else epics[rng.randi_range(0, epics.size() - 1)]
@@ -177,7 +187,8 @@ static func _apply_chest(equipment: Dictionary, entry: Dictionary) -> Dictionary
 	if int(equipment.shards) + total_shards > EquipmentInventory.LIMIT or int(equipment.coins) + total_coins > EquipmentInventory.LIMIT:
 		return {"ok": false, "reason": "wallet_full"}
 	equipment.gems = int(equipment.gems) - int(entry.cost)
-	equipment.reward_serial = serial
+	equipment.forge.position = position
+	equipment.forge.rng = str(rng.state)
 	equipment.shards = int(equipment.shards) + total_shards
 	equipment.coins = int(equipment.coins) + total_coins
 	for item_id in new_items:
@@ -192,6 +203,7 @@ static func _apply_chest(equipment: Dictionary, entry: Dictionary) -> Dictionary
 		"shards": total_shards,
 		"items": new_items,
 		"epic_hits": epic_hits,
+		"pity_hits": pity_hits,
 		"pulls": pulls,
 	}
 

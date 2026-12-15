@@ -5,6 +5,8 @@ extends Node2D
 const ARC := preload("res://assets/illustrated/techniques/arc_rune.webp")
 const DISC := preload("res://assets/illustrated/techniques/gale_disc.webp")
 const STAR_BRUSH := preload("res://assets/illustrated/techniques/starfall_stroke.webp")
+const ARC_REACH := 36.0
+const ARC_DAMAGE := 0.42
 const ARC_LIFE := 0.16
 const DISC_SPEED := 170.0
 const STAR_DELAY := 0.34
@@ -116,7 +118,7 @@ func _confirm(hero: GoldiePlayer, pair: StringName) -> StringName:
 
 func _chain(hero: GoldiePlayer, origin: Vector2, excluded: Array[int], hops: int, from_star := false) -> void:
 	for hop in hops:
-		var candidates := _near(hero, origin, 36.0 + 4.0 * (ranks.x - 1), excluded)
+		var candidates := _near(hero, origin, ARC_REACH + 4.0 * (ranks.x - 1), excluded)
 		if candidates.is_empty():
 			break
 		var enemy := candidates[0]
@@ -124,7 +126,7 @@ func _chain(hero: GoldiePlayer, origin: Vector2, excluded: Array[int], hops: int
 		excluded.append(enemy.get_instance_id())
 		var arc := {"from": origin, "to": at, "until": age + ARC_LIFE, "pair": &""}
 		arcs.append(arc)
-		var mult := (0.42 + 0.13 * (ranks.x - 1)) * (1.0 if hop == 0 else 0.75)
+		var mult := (ARC_DAMAGE + 0.13 * (ranks.x - 1)) * (1.0 if hop == 0 else 0.75)
 		if _hit(hero, enemy, mult):
 			if from_star:
 				arc.pair = _confirm(hero, &"arc_star")

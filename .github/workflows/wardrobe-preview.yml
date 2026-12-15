@@ -1,0 +1,101 @@
+name: Wardrobe preview (Godot OpenGL)
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'game/**'
+      - 'ui/**'
+      - 'i18n/**'
+      - 'tools/wardrobe/**'
+      - '.github/workflows/wardrobe-preview.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wardrobe-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  opengl:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'int/wardrobe-preview'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+          persist-credentials: false
+      - name: Install the pinned engine and offscreen display
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri libglx-mesa0 unzip
+          engine=Godot_v4.7.2-stable_linux.x86_64
+          curl -fsSL --proto '=https' "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/$engine.zip" -o "$RUNNER_TEMP/godot.zip"
+          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $RUNNER_TEMP/godot.zip" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          mv "$RUNNER_TEMP/$engine" "$RUNNER_TEMP/godot"
+          echo "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e  $RUNNER_TEMP/godot" | sha256sum --check
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Check fitting, four looks and identical combat traces
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/fitting"
+          mkdir -p "$out"
+          git rev-parse HEAD > "$out/head.txt"
+          for run in 1 2; do
+            godot --headless --path . --import > "$RUNNER_TEMP/import.log" 2>&1 || { cat "$RUNNER_TEMP/import.log"; exit 1; }
+          done
+          if grep -E -A2 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/import.log"; then exit 1; fi
+          XDG_DATA_HOME="$(mktemp -d)" godot --headless --path . res://tests/framework/test_runner.tscn -- --filter=test_wardrobe_preview 2>&1 | tee "$out/checks.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|FAIL    ' "$out/checks.log"; then exit 1; fi
+          for dim in 360x640 390x844; do
+            for tag in zh_TW en ja default royal_coronation sakura_samurai starlight_astral; do
+              case "$tag" in
+                zh_TW|en|ja) skin=""; count=5;;
+                *) skin="$tag"; count=5;;
+              esac
+              export FIT_OUT="$out/$tag-$dim" FIT_DIM="$dim" FIT_LANG="$tag" FIT_SKIN="$skin"
+              mkdir -p "$FIT_OUT"
+              XDG_DATA_HOME="$(mktemp -d)" xvfb-run -a -s '-screen 0 1280x1024x24 -nolisten tcp' godot --path . --rendering-driver opengl3 --resolution "$dim" --fixed-fps 60 --max-fps 0 --audio-driver Dummy res://tools/wardrobe/capture.tscn 2>&1 | tee "$FIT_OUT/run.log"
+              grep -q "shots=$count .* failures=0" "$FIT_OUT/run.log"
+              if grep -E 'SCRIPT ERROR|SHADER ERROR|FIT_FAIL|ERROR:' "$FIT_OUT/run.log"; then exit 1; fi
+              if [[ -n "$skin" ]]; then grep -q '^PARITY ' "$FIT_OUT/run.log"; fi
+            done
+            test "$(grep -h '^PARITY ' "$out"/*-"$dim"/run.log | sort -u | wc -l)" -eq 1
+          done
+          test "$(find "$out" -name '*.png' | wc -l)" -eq 70
+      - name: Inspect the existing full visual audit with isolated data
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/fitting/audit"
+          mkdir -p "$out"
+          XDG_DATA_HOME="$(mktemp -d)" xvfb-run -a -s '-screen 0 1280x1024x24 -nolisten tcp' godot --path . --rendering-driver opengl3 --audio-driver Dummy res://tools/visual_audit_capture.tscn 2>&1 | tee "$out/run.log"
+          if grep -E 'SCRIPT ERROR|SHADER ERROR|err=[1-9]' "$out/run.log"; then exit 1; fi
+          grep '^CAPTURED ' "$out/run.log" | cut -d' ' -f2 | while read -r frame; do
+            cp "docs/validation/dual-ai-foundation/frames/$frame" "$out/"
+          done
+          test "$(find "$out" -name '*.png' | wc -l)" -ge 55
+      - name: Validate the first-visit DK1 slip with the staged 1-3 results
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          export FIRST_OUT="$RUNNER_TEMP/fitting/receipt"
+          mkdir -p "$FIRST_OUT"
+          XDG_DATA_HOME="$(mktemp -d)" xvfb-run -a -s '-screen 0 1280x1024x24 -nolisten tcp' godot --path . --fixed-fps 60 --audio-driver Dummy --rendering-driver opengl3 --resolution 390x844 res://tools/playtest/receipt_bot.tscn -- --speed=1 --seed=7 --class=knight --chapter=1 --route=0 --build=route --guard=reactive --policy=escape --max-sim-seconds=450 --max-downs=3 --visit=first 2>&1 | tee "$FIRST_OUT/run.log"
+          if grep -E 'SCRIPT ERROR|SHADER ERROR' "$FIRST_OUT/run.log"; then exit 1; fi
+          test "$(find "$FIRST_OUT" -name '*.png' | wc -l)" -eq 6
+          python3 tools/playtest/test_receipt.py "$FIRST_OUT" | tee "$FIRST_OUT/checks.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: wardrobe-preview-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/fitting
+          if-no-files-found: error
+          retention-days: 7

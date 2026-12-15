@@ -14,6 +14,7 @@ var config: CampConfig
 var happy_left: float = 0.0
 var show_hint: bool = false
 
+var _outfit := "default"
 var _rig: Node2D
 var _body: AnimatedSprite2D
 var _tail: AnimatedSprite2D
@@ -36,6 +37,7 @@ func _init(p_config: CampConfig = null) -> void:
 func _ready() -> void:
 	if config == null:
 		config = CampConfig.new()
+	_outfit = WardrobeLedger.worn(GameState.current_character())
 	_rng.seed = 11
 	scale = Vector2.ONE * config.goldie_scale
 	_rig = Node2D.new()
@@ -170,6 +172,13 @@ func _play(anim: StringName) -> void:
 func _draw_overlay() -> void:
 	var inv := 1.0 / maxf(scale.x, 0.01)
 	var head := (head_position() - position) * inv
+	if _outfit != "default":
+		# The companion rests without armour. The collar follows the wake animation.
+		var facing := -1.0 if config.goldie_flip else 1.0
+		var collar := head + Vector2(-3.0 * facing, 2.2)
+		var band := Color(OutfitPaint.fabric(_outfit), 0.94)
+		_overlay.draw_line(collar - Vector2(2.6 * facing, 3.4), collar + Vector2(1.6 * facing, 2.5), band, 2.2, true)
+		OutfitPaint.emblem(_overlay, _outfit, collar, 2.4)
 	if happy_left > 0.0:
 		var t := 1.0 - happy_left / maxf(config.pet_react_sec, 0.01)
 		# A small painted glint sits beyond the ear, leaving the expression visible.

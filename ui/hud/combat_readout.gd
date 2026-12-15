@@ -1,6 +1,10 @@
 class_name CombatReadout
 extends Control
-## Combat clocks come exclusively from the current player's EventBus snapshots.
+## Boss instructions can precede contact. Never add them to the player's physical mark count.
+signal warning_changed(active: bool)
+var _evasion := ""
+var _downed := false
+
 const WIDTH := 70.0
 const HEIGHT := 32.0
 const METER_Y := 20.0
@@ -48,7 +52,18 @@ func _label(at: Vector2, font_size: int = 6, row_height: float = 8.0) -> Label:
 
 func _on_status(value: Dictionary) -> void:
 	status = value.duplicate()
-	var unavailable: bool = _ended or status.phase == &"unavailable"
+	_render()
+
+
+func set_boss_evasion(key: String) -> void:
+	if _evasion != key:
+		_evasion = key
+		if not status.is_empty():
+			_render()
+
+
+func _render() -> void:
+	var unavailable: bool = _ended or _downed or status.phase == &"unavailable"
 	if unavailable:
 		visible = false
 		return
@@ -60,11 +75,14 @@ func _on_status(value: Dictionary) -> void:
 	if status.phase in [&"windup", &"ready"]:
 		key += "_" + hero.to_upper()
 	var warning_count := int(status.get("warning_count", 0))
-	warning_active = warning_count > 0
+	var was_warning := warning_active
+	warning_active = warning_count > 0 or not _evasion.is_empty()
 	if warning_count > 1:
 		key = "UI_TACTIC_WARNING_OVERLAP"
-	elif warning_active:
+	elif warning_count > 0:
 		key = "UI_TACTIC_WARNING_LOCKED" if int(status.get("locked_warning_count", 0)) > 0 else "UI_TACTIC_WARNING_TRACKING"
+	elif warning_active:
+		key = _evasion
 	action.add_theme_color_override("font_color", Color("ffe0ae") if warning_active else Color("fff0cf"))
 	_panel.border_color = Color("edb779") if warning_active else Color("cfa65ecc")
 	_panel.set_border_width_all(2 if warning_active else 1)
@@ -79,6 +97,11 @@ func _on_status(value: Dictionary) -> void:
 	if not character.is_empty():
 		detail.text = tr(character.key)
 		meter = clampf(float(character.fraction), 0.0, 1.0)
+	# Preserve clocks and passive information, but never coach a stop, guard or
+	# attack during an evade. A completed archer focus / ready skill is informative.
+	var passive: bool = character.get("key", "") in ["UI_CHAR_STORM_READY", "UI_CHAR_COUNTER_READY", "UI_CHAR_DAWN_ACTIVE"]
+	if warning_active and not passive and not (character.is_empty() and status.hero == &"archer" and meter >= 1.0):
+		detail.text = tr("UI_EVADE_PATH" if _evasion == "UI_EVADE_SIDE" and warning_count <= 1 else "UI_EVADE_ZONE")
 	var counter_key := String(status.get("counter_key", ""))
 	var show_counter := not warning_active and not counter_key.is_empty()
 	if counter_active != show_counter:
@@ -101,18 +124,24 @@ func _on_status(value: Dictionary) -> void:
 		&"moving": dodge.text = tr("UI_TACTIC_ROLL_STOP")
 		&"busy": dodge.text = tr("UI_TACTIC_ROLL_BUSY")
 		_: dodge.text = tr("UI_TACTIC_ROLL_READY")
+	if warning_active and status.roll in [&"absent", &"moving"]:
+		dodge.text = tr("UI_EVADE_RESUME")
 	visible = not ControlsConfig.compact_hud() or warning_active or counter_active
 	queue_redraw()
+	if was_warning != warning_active:
+		warning_changed.emit(warning_active)
 
 func _on_ended(_id: StringName) -> void:
 	_ended = true
 	hide()
 
 func _on_downed() -> void:
+	_downed = true
 	hide()
 
 func resume_after_revive() -> void:
 	_ended = false
+	_downed = false
 	EventBus.player_combat_status_requested.emit()
 
 func _draw() -> void:

@@ -10,6 +10,7 @@ var selected_id := ""
 var confirming := false
 var _busy := false
 var _last_forge_reveal: Dictionary = {}
+var _render_revision := 0
 var _show_forge_odds := false
 var monthly_path: String = MonthlyBlessing.STATE_PATH
 var monthly_day_override: String = ""
@@ -34,16 +35,13 @@ const BADGES_SHEET_SLOTS := {
 	"monthly_pass": 0, "all_heroes": 1, "remove_ads": 2,
 	"forge_chest_1": 3, "forge_chest_10": 3,
 }
-const VALUE_TAGS := {
-	"starter_pack": "UI_SHOP_TAG_STARTER",
-	"growth_fund": "UI_SHOP_TAG_RECOMMENDED",
-	"all_heroes": "UI_SHOP_TAG_BUNDLE",
-	"gems_800": "UI_SHOP_TAG_POPULAR",
-	"gems_1800": "UI_SHOP_TAG_BEST_VALUE",
-}
+var _monthly_review := false
+var _monthly_action: Button
 
 
 func _ready() -> void:
+	if service.is_mock() and monthly_path == MonthlyBlessing.STATE_PATH:
+		monthly_path = CommerceMockSaveStore.MONTHLY_PATH
 	UiKit.setup_root(self)
 	set_anchors_preset(Control.PRESET_TOP_LEFT)
 	var art := UiKit.backdrop(ART)
@@ -176,7 +174,9 @@ func _button(parent: Node, copy: String, action: Callable) -> Button:
 	var button := UiKit.button(copy, &"ButtonAlt", Vector2(0, 24))
 	button.add_theme_font_size_override(&"font_size", 9)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	button.pressed.connect(action)
+	button.pressed.connect(func() -> void:
+		if button.is_inside_tree() and not button.disabled and not button.is_queued_for_deletion():
+			action.call())
 	parent.add_child(button)
 	return button
 
@@ -208,6 +208,12 @@ static func _crop_tex(path: String, region: Rect2) -> Texture2D:
 	return atlas
 
 
+static func _codex_key(character: String) -> StringName:
+	# The original three paintings are indexed by class. Later heroes have their own art.
+	var legacy: Variant = Characters.LEGACY.find_key(character)
+	return StringName(character if legacy == null else str(legacy))
+
+
 func _product_icon(entry: Dictionary) -> Texture2D:
 	var id := str(entry.get("id", ""))
 	if GEMS_SHEET_SLOTS.has(id):
@@ -227,7 +233,7 @@ func _product_icon(entry: Dictionary) -> Texture2D:
 		if growth_tex != null:
 			return growth_tex
 	if entry.get("kind") == "hero":
-		var ch := StringName(entry.character)
+		var ch := _codex_key(entry.character)
 		var banner := HeroClassSelect._codex_banner(ch)
 		if banner != null:
 			var crop := AtlasTexture.new()
@@ -253,8 +259,10 @@ func _card_button(parent: Node, card_name: String, title_text: String, subtitle_
 	button.name = card_name
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.custom_minimum_size.y = 40
-	button.accessibility_name = "%s · %s" % [title_text, price_text]
-	button.pressed.connect(action)
+	button.accessibility_name = "%s · %s · %s" % [title_text, subtitle_text, price_text]
+	button.pressed.connect(func() -> void:
+		if button.is_inside_tree() and not button.disabled and not button.is_queued_for_deletion():
+			action.call())
 
 	var normal := StyleBoxFlat.new()
 	normal.bg_color = Color("1a3c3c") if highlighted else Color("143133")
@@ -304,7 +312,7 @@ func _card_button(parent: Node, card_name: String, title_text: String, subtitle_
 
 	var info := VBoxContainer.new()
 	info.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	info.clip_contents = true
+	info.clip_contents = false
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	info.add_theme_constant_override(&"separation", 0)
@@ -319,7 +327,7 @@ func _card_button(parent: Node, card_name: String, title_text: String, subtitle_
 	var title_lbl := UiKit.label(title_text, &"LabelLight", HORIZONTAL_ALIGNMENT_LEFT)
 	title_lbl.add_theme_font_size_override(&"font_size", 8)
 	title_lbl.add_theme_color_override(&"font_color", Color("fff1d0"))
-	title_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	title_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(title_lbl)
 
@@ -340,9 +348,9 @@ func _card_button(parent: Node, card_name: String, title_text: String, subtitle_
 
 	if not subtitle_text.is_empty():
 		var sub := UiKit.label(subtitle_text, &"LabelLight", HORIZONTAL_ALIGNMENT_LEFT)
-		sub.add_theme_font_size_override(&"font_size", 6)
+		sub.add_theme_font_size_override(&"font_size", 7)
 		sub.add_theme_color_override(&"font_color", Color("bed4c8"))
-		sub.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		sub.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		info.add_child(sub)
 
@@ -366,6 +374,9 @@ func _card_button(parent: Node, card_name: String, title_text: String, subtitle_
 	pill.add_theme_stylebox_override(&"normal", pill_style)
 	row.add_child(pill)
 
+	# A translated two-line label must increase the hit area, never cover the next card.
+	row.minimum_size_changed.connect(func() -> void:
+		button.custom_minimum_size.y = maxf(40, row.get_combined_minimum_size().y + 6))
 	parent.add_child(button)
 	return button
 
@@ -377,6 +388,8 @@ func select_group(id: String) -> void:
 		_last_forge_reveal = {}
 		_show_forge_odds = false
 	group = id
+	_monthly_review = false
+	_feedback.text = ""
 	selected_id = ""
 	confirming = false
 	_scroll.scroll_vertical = 0
@@ -391,12 +404,21 @@ func _price(id: String) -> String:
 
 
 func _available(entry: Dictionary) -> bool:
-	return service.is_mock() and not CommerceCatalog.owned(GameState.profile, entry) and (entry.kind != "starter" or CommerceCatalog.starter_eligible(GameState.profile))
+	if entry.is_empty() or not service.is_mock() or CommerceCatalog.owned(GameState.profile, entry):
+		return false
+	if entry.kind == "bundle" and OfferValue.roster(GameState.profile).prefer_separate:
+		return false
+	return entry.kind != "starter" or CommerceCatalog.starter_eligible(GameState.profile)
 
 
 func render() -> void:
+	_render_revision += 1
 	for index in _tabs.size():
 		_tabs[index].set_pressed_no_signal(["featured", "heroes", "growth", "currency"][index] == group)
+	# Keep the wallet and Back visible. A product sheet uses the space otherwise
+	# occupied by the category strip and the merchant illustration.
+	_tabs[0].get_parent().visible = selected_id.is_empty() and not _monthly_review
+	_layout()
 	for child in _body.get_children():
 		_body.remove_child(child)
 		child.queue_free()
@@ -406,7 +428,10 @@ func render() -> void:
 		int(GameState.equipment.shards),
 		int(GameState.profile.hero_shards),
 	]
-	if selected_id != "":
+	_monthly_action = null
+	if _monthly_review:
+		_review_blessing()
+	elif selected_id != "":
 		_details(CommerceCatalog.product(selected_id))
 	else:
 		if group == "currency" and not _last_forge_reveal.is_empty():
@@ -430,10 +455,18 @@ func render() -> void:
 			var summary := CommerceCatalog.reward_copy(entry)
 			if summary.is_empty():
 				summary = tr(entry.description)
-			var tag_key := str(VALUE_TAGS.get(entry.id, ""))
-			var tag := tr(tag_key) if not tag_key.is_empty() else ""
-			var highlighted := not tag.is_empty() and not is_owned
-			_card_button(_body, "Product_" + entry.id, CommerceCatalog.title(entry), summary, badge, tag, _product_icon(entry), highlighted, is_owned, show_product.bind(entry.id))
+			if entry.kind == "starter" and not is_owned:
+				summary = CommerceCatalog.reward_copy(PurchaseGrants.preview_reward(GameState.equipment, entry))
+			if entry.kind == "bundle" and not is_owned and OfferValue.roster(GameState.profile).prefer_separate:
+				summary = tr("UI_VALUE_CHECK")
+			if entry.kind == "hero" and not is_owned:
+				var gap := OfferValue.free_gap(GameState.profile, GameState.equipment, StringName(entry.character))
+				if not gap.is_empty():
+					summary = _gap_text(gap)
+			if entry.kind == "fund":
+				var ready: Dictionary = OfferValue.fund(GameState.profile, GameState.equipment).ready
+				summary = tr("UI_VALUE_FUND_READY") % [ready.count, ready.gems]
+			_card_button(_body, "Product_" + entry.id, CommerceCatalog.title(entry), summary, badge, "", _product_icon(entry), false, is_owned, show_product.bind(entry.id))
 		if group == "growth":
 			_build_monthly_blessing_card()
 			_milestones()
@@ -450,69 +483,76 @@ func render() -> void:
 func _build_monthly_blessing_card() -> void:
 	var st := MonthlyBlessing.status(monthly_path, monthly_day_override)
 	var active := bool(st.active)
-	var claimable := bool(st.claimable)
-	var title_txt := tr("UI_MONTHLY_TITLE")
-	var detail_txt: String
-	var pill_txt: String
-	var tag_txt: String
-	if not active:
-		detail_txt = tr("UI_MONTHLY_DESC")
-		pill_txt = tr("UI_FORGE_COST_GEMS") % MonthlyBlessing.COST_GEMS
-		tag_txt = tr("UI_MONTHLY_TAG_5X")
-	elif claimable:
-		detail_txt = tr("UI_MONTHLY_ACTIVE_CLAIM") % int(st.days_left)
-		pill_txt = tr("UI_MONTHLY_CLAIM_BTN")
-		tag_txt = tr("UI_SHOP_TAG_RECOMMENDED")
-	else:
-		detail_txt = tr("UI_MONTHLY_ACTIVE_DONE") % int(st.days_left)
-		pill_txt = tr("UI_AD_CLAIMED_TODAY")
-		tag_txt = ""
-	var icon := _sheet_cell(BADGES_SHEET_PATH, int(BADGES_SHEET_SLOTS["monthly_pass"]), 2, 2)
-	var card := _card_button(_body, "MonthlyBlessingCard", title_txt, detail_txt, pill_txt, tag_txt, icon if icon != null else StoryArt.ui_icon("icon_exp"), not active or claimable, active and not claimable, _action_monthly_blessing)
-	card.disabled = active and not claimable
+	var ready := bool(st.claimable)
+	var copy := tr("UI_VALUE_MONTHLY") % MonthlyBlessing.DURATION_DAYS
+	var price := tr("UI_FORGE_COST_GEMS") % MonthlyBlessing.COST_GEMS
+	if active:
+		copy = tr("UI_VALUE_MONTH_CLAIM" if ready else "UI_VALUE_MONTH_DONE") % int(st.days_left)
+		price = tr("UI_MONTHLY_CLAIM_BTN") if ready else tr("UI_SHOP_OWNED")
+	var icon := _sheet_cell(BADGES_SHEET_PATH, int(BADGES_SHEET_SLOTS.monthly_pass), 2, 2)
+	_monthly_action = _card_button(_body, "MonthlyBlessingCard", tr("UI_MONTHLY_TITLE"), copy, price,
+			"", icon, ready, active and not ready, _open_blessing.bind(ready))
+	if active:
+		var remaining := int(st.days_left)
+		_note(_body, tr("UI_VALUE_REMAIN") % [remaining, remaining * MonthlyBlessing.DAILY_GEMS])
+		_note(_body, tr("UI_VALUE_PATROL") % MonthlyBlessing.PATROL_BONUS_PCT)
+		_monthly_action.disabled = not ready
 
 
-func _action_monthly_blessing() -> void:
-	if _busy:
+func _open_blessing(claim: bool) -> void:
+	if _busy or _monthly_review or not is_instance_valid(_monthly_action):
+		return
+	if claim:
+		_action_monthly_blessing(true)
+		return
+	_monthly_review = true
+	_scroll.scroll_vertical = 0
+	render()
+
+
+func _review_blessing() -> void:
+	var card := ValuePanel.balance(_body, "BlessingTerms", tr("UI_MONTHLY_TITLE"),
+			MonthlyBlessing.COST_GEMS, int(GameState.equipment.gems))
+	card.line(tr("UI_VALUE_MONTHLY") % MonthlyBlessing.DURATION_DAYS)
+	card.line(tr("UI_VALUE_PER_CLAIM") % [MonthlyBlessing.DAILY_GEMS, MonthlyBlessing.DAILY_COINS])
+	card.line(tr("UI_VALUE_PATROL") % MonthlyBlessing.PATROL_BONUS_PCT)
+	card.line(tr("UI_VALUE_SKIP"))
+	var row := HBoxContainer.new()
+	_body.add_child(row)
+	var cancel := _button(row, tr("UI_SHOP_CANCEL"), back)
+	cancel.name = "CancelBlessing"
+	_monthly_action = _button(row, tr("UI_VALUE_MONTH_OK"), _action_monthly_blessing.bind(false))
+	_monthly_action.name = "ConfirmBlessing"
+	_monthly_action.disabled = int(GameState.equipment.gems) < MonthlyBlessing.COST_GEMS
+	cancel.grab_focus()
+
+
+func _action_monthly_blessing(claim: bool) -> void:
+	if _busy or not is_instance_valid(_monthly_action) or _monthly_action.disabled or claim == _monthly_review:
 		return
 	var st := MonthlyBlessing.status(monthly_path, monthly_day_override)
-	var current: Dictionary = service.snapshot.call() if service != null and service.snapshot.is_valid() else {"profile": GameState.profile, "equipment": GameState.equipment}
-	var result: Dictionary
-	if not bool(st.active):
-		if int(current.equipment.get("gems", 0)) < MonthlyBlessing.COST_GEMS:
-			_feedback.text = tr("UI_MONTHLY_INSUFFICIENT") % MonthlyBlessing.COST_GEMS
-			return
-		if service != null and service.store != null and service.snapshot.is_valid() and service.adopt.is_valid():
-			result = SaveService.new(service.store).commit(current, func(candidate: Dictionary) -> Dictionary:
-				return MonthlyBlessing.prepare_activate(candidate, monthly_path))
-			if result.get("ok", false):
-				MonthlyBlessing.commit_activate(result, monthly_path)
-				service.adopt.call(result.saved)
-				result.erase("saved")
-		else:
-			result = MonthlyBlessing.activate(current, monthly_path)
-		if result.get("ok", false):
-			UiKit.play_fanfare(&"epic")
-			_feedback.text = tr("UI_MONTHLY_ACTIVATED")
-			render()
-		else:
-			_feedback.text = message(result)
-	elif bool(st.claimable):
-		if service != null and service.store != null and service.snapshot.is_valid() and service.adopt.is_valid():
-			result = SaveService.new(service.store).commit(current, func(candidate: Dictionary) -> Dictionary:
-				return MonthlyBlessing.prepare_claim_daily(candidate, monthly_path, monthly_day_override))
-			if result.get("ok", false):
-				MonthlyBlessing.commit_claim_daily(result, monthly_path)
-				service.adopt.call(result.saved)
-				result.erase("saved")
-		else:
-			result = MonthlyBlessing.claim_daily(current, monthly_path, monthly_day_override)
-		if result.get("ok", false):
-			UiKit.play_fanfare(&"forge")
-			_feedback.text = tr("UI_MONTHLY_CLAIMED") % [int(result.gems), int(result.coins)]
-			render()
-		else:
-			_feedback.text = message(result)
+	if bool(st.active) != claim or (claim and not st.claimable):
+		_monthly_review = false
+		render()
+		return
+	if service.store == null or not service.snapshot.is_valid() or not service.adopt.is_valid():
+		_feedback.text = tr("UI_VALUE_SAVE")
+		return
+	_busy = true
+	var result := ClaimCheckout.commit(SaveService.new(service.store), service.snapshot.call(), monthly_path,
+		func(candidate: Dictionary, draft: String) -> Dictionary:
+			if claim:
+				return MonthlyBlessing.prepare_claim_daily(candidate, draft, monthly_day_override)
+			return MonthlyBlessing.prepare_activate(candidate, draft))
+	if result.get("ok", false):
+		service.adopt.call(result.saved)
+		_monthly_review = false
+		UiKit.play_fanfare(&"forge" if claim else &"epic")
+		_feedback.text = tr("UI_MONTHLY_CLAIMED") % [result.gems, result.coins] if claim else tr("UI_VALUE_MONTH_NEW") % result.new_days_left
+		render()
+	else:
+		_feedback.text = tr("UI_VALUE_SAVE") if result.reason == "save_failed" else message(result)
+	_busy = false
 
 
 func _forge_exchange_section() -> void:
@@ -525,6 +565,9 @@ func _forge_exchange_section() -> void:
 		var supply_icon := _sheet_cell(GEMS_SHEET_PATH, 0, 2, 2)
 		var supply_card := _card_button(_body, "DailyGemSupply", tr("UI_AD_DAILY_SUPPLY"), tr(detail_key) % [left, cap], pill_text, tr("UI_SHOP_TAG_RECOMMENDED") if left > 0 else "", supply_icon if supply_icon != null else StoryArt.ui_icon("icon_exp"), left > 0, left <= 0, _claim_daily_supply)
 		supply_card.disabled = left <= 0
+	if not EquipmentInventory.valid_forge(GameState.equipment.get("forge")):
+		_note(_body, tr("UI_FORGE_SAVE_FAILED"))
+		return
 	var heading_row := HBoxContainer.new()
 	heading_row.add_theme_constant_override(&"separation", 4)
 	_body.add_child(heading_row)
@@ -549,7 +592,7 @@ func _forge_exchange_section() -> void:
 		var price_text := tr(cost_key) % int(entry.cost)
 		var tag := tr(str(entry.badge))
 		var affordable := ForgeExchange.can_afford(snap, entry.id)
-		var card := _card_button(_body, "Forge_" + entry.id, tr(entry.title), tr(entry.detail), price_text, tag, _product_icon(entry), entry.id == "forge_chest_10", false, _redeem_forge.bind(entry.id))
+		var card := _card_button(_body, "Forge_" + entry.id, tr(entry.title), tr(entry.detail), price_text, tag, _product_icon(entry), entry.id == "forge_chest_10", false, _redeem_forge.bind(entry.id, _render_revision))
 		card.modulate = Color.WHITE if affordable else Color(0.82, 0.86, 0.86, 0.92)
 
 
@@ -621,7 +664,7 @@ func _build_forge_reveal_card(reveal: Dictionary) -> void:
 
 	var title_lbl := _note(title_col, tr("UI_FORGE_REVEAL_TITLE"), 9)
 	title_lbl.add_theme_color_override(&"font_color", Color("ffe7a2"))
-	if epic_hits > 0:
+	if int(reveal.get("pity_hits", 0)) > 0:
 		var pity_lbl := _note(title_col, tr("UI_FORGE_REVEAL_PITY"), 7)
 		pity_lbl.add_theme_color_override(&"font_color", Color("ffb86c"))
 
@@ -662,24 +705,23 @@ func _claim_daily_supply() -> void:
 		_feedback.text = message(result)
 
 
-func _redeem_forge(offer_id: String) -> void:
-	if _busy:
+func _redeem_forge(offer_id: String, revision: int = -1) -> void:
+	# A queued second signal from a retired card is not a new purchase.
+	if _busy or (revision != -1 and revision != _render_revision):
 		return
-	var current: Dictionary = service.snapshot.call() if service != null and service.snapshot.is_valid() else {"profile": GameState.profile, "equipment": GameState.equipment}
-	if not ForgeExchange.can_afford(current, offer_id):
-		_feedback.text = tr("UI_FORGE_INSUFFICIENT")
+	if service == null or service.store == null or not service.snapshot.is_valid() or not service.adopt.is_valid():
+		_feedback.text = tr("UI_FORGE_SAVE_FAILED")
 		return
-	var result: Dictionary
-	if service != null and service.store != null and service.snapshot.is_valid() and service.adopt.is_valid():
-		result = SaveService.new(service.store).commit(current, func(candidate: Dictionary) -> Dictionary:
-			return ForgeExchange.transact(candidate, offer_id))
-		if result.get("ok", false):
-			service.adopt.call(result.saved)
-			result.erase("saved")
-	else:
-		result = ForgeExchange.transact(current, offer_id)
+	_busy = true
+	var current: Dictionary = service.snapshot.call()
+	var result := SaveService.new(service.store).commit(current, func(candidate: Dictionary) -> Dictionary:
+		return ForgeExchange.transact(candidate, offer_id))
 	if result.get("ok", false):
-		KnightPass.record_event(&"forge_action", 1)
+		service.adopt.call(result.saved)
+		result.erase("saved")
+	_busy = false
+	if result.get("ok", false):
+		KnightPass.record_event(&"forge_action", 1, CommerceMockSaveStore.PASS_PATH if service.is_mock() else KnightPass.STATE_PATH)
 		_last_forge_reveal = result.duplicate(true)
 		var items: Array = result.get("items", [])
 		var fanfare_kind := &"epic" if (int(result.get("epic_hits", 0)) > 0 or not items.is_empty()) else &"forge"
@@ -698,7 +740,11 @@ func _redeem_forge(offer_id: String) -> void:
 		_scroll.scroll_vertical = 0
 		render()
 	else:
-		_feedback.text = message(result)
+		match result.get("reason", ""):
+			"insufficient_balance": _feedback.text = tr("UI_FORGE_INSUFFICIENT")
+			"save_failed": _feedback.text = tr("UI_FORGE_SAVE_FAILED")
+			"wallet_full": _feedback.text = tr("UI_FORGE_WALLET_FULL")
+			_: _feedback.text = message(result)
 
 
 func show_product(id: String) -> void:
@@ -706,6 +752,8 @@ func show_product(id: String) -> void:
 		return
 	service.recordProductView(id)
 	selected_id = id
+	_monthly_review = false
+	_feedback.text = ""
 	confirming = false
 	_scroll.scroll_vertical = 0
 	render()
@@ -721,30 +769,43 @@ func _details(entry: Dictionary) -> void:
 		art.custom_minimum_size = Vector2(0, 56)
 		_body.add_child(art)
 	elif entry.kind == "hero":
-		var ch := StringName(entry.character)
+		var ch := _codex_key(entry.character)
 		var banner := HeroClassSelect._codex_banner(ch)
 		var portrait := UiKit.texture_rect(banner if banner != null else StoryArt.texture("characters/%s_portrait" % entry.character))
+		portrait.name = "ShopHeroPortrait"
 		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		portrait.custom_minimum_size = Vector2(0, 52)
 		_body.add_child(portrait)
-	_note(_body, tr(entry.description))
-	var content := CommerceCatalog.reward_copy(entry)
-	if not content.is_empty():
-		_note(_body, content)
-	if entry.kind == "starter" or entry.kind == "fund":
-		_note(_body, tr("UI_SHOP_DUPLICATE_GEAR") % CommerceCatalog.RULES.duplicate_gear_shards, 8)
-	if entry.kind == "hero" and Characters.get_data(entry.character).access == &"earned":
+	if entry.kind == "starter":
+		var pack := ValuePanel.new(_body, "PackContents", tr("UI_VALUE_PACK"))
+		if CommerceCatalog.owned(GameState.profile, entry):
+			pack.line(CommerceCatalog.reward_copy(entry))
+		else:
+			var reward := PurchaseGrants.preview_reward(GameState.equipment, entry)
+			pack.line(CommerceCatalog.reward_copy(reward))
+			if reward.shards:
+				pack.line(tr("UI_VALUE_PACK_OWNED"))
+		pack.line(tr("UI_VALUE_STORY"))
+	elif entry.kind == "fund":
+		_fund_summary()
+	elif entry.kind == "bundle":
+		_bundle_summary()
+		_note(_body, tr(entry.description))
+	elif entry.kind == "hero" and Characters.get_data(entry.character).access == &"earned":
 		var hero := Characters.get_data(entry.character)
-		_note(_body, tr("UI_CHAR_UNLOCK_COST") % [hero.coins, hero.shards])
-	if entry.kind == "bundle":
-		var names: Array[String] = []
-		for id in Characters.IDS:
-			if not EntitlementResolver.owns(GameState.profile, id):
-				names.append(Characters.display_name(id))
-		_note(_body, tr("UI_SHOP_NEW_HEROES") % "、".join(names))
-		_note(_body, tr("UI_SHOP_BUNDLE_NO_PRORATE"), 8)
+		var gap := OfferValue.free_gap(GameState.profile, GameState.equipment, StringName(entry.character))
+		if not gap.is_empty():
+			var choice := ValuePanel.new(_body, "FreePath", _gap_text(gap))
+			choice.line(tr("UI_CHAR_UNLOCK_COST") % [hero.coins, hero.shards])
+			choice.line(tr("UI_VALUE_LATER"))
+		else:
+			_note(_body, tr(entry.description))
+	else:
+		_note(_body, tr(entry.description))
+		if entry.kind == "currency":
+			_note(_body, CommerceCatalog.reward_copy(entry))
 	if entry.kind == "starter" and not CommerceCatalog.starter_eligible(GameState.profile):
 		_note(_body, tr("UI_SHOP_STARTER_LOCKED"))
 	var owned := CommerceCatalog.owned(GameState.profile, entry)
@@ -756,13 +817,52 @@ func _details(entry: Dictionary) -> void:
 		cancel.name = "CancelPurchase"
 		var confirm := _button(_body, tr("UI_SHOP_CONFIRM_MOCK"), _purchase)
 		confirm.name = "ConfirmPurchase"
-		cancel.grab_focus.call_deferred()
+		cancel.grab_focus()
 	else:
 		var buy := _button(_body, tr("UI_SHOP_BUY_MOCK") % _price(entry.id) if service.is_mock() else tr("UI_SHOP_UNAVAILABLE"), _request_confirmation)
 		buy.name = "ReviewPurchase"
+		buy.add_theme_color_override("font_disabled_color", Color("f8f0dc"))
 		buy.disabled = not _available(entry)
 	if entry.kind == "fund" and not confirming:
 		_milestones()
+
+
+func _gap_text(gap: Dictionary) -> String:
+	if gap.coins == 0 or gap.shards == 0:
+		return tr("UI_VALUE_READY")
+	return tr("UI_VALUE_EARN") % [gap.coins, gap.shards]
+
+
+func _bundle_summary() -> void:
+	var quote := OfferValue.roster(GameState.profile)
+	var names: Array[String] = []
+	for hero: String in quote.missing:
+		names.append(Characters.display_name(hero))
+	if names.is_empty():
+		_note(_body, tr("UI_VALUE_OWNED"))
+		return
+	var card := ValuePanel.new(_body, "RosterValue", tr("UI_SHOP_NEW_HEROES") % " · ".join(names))
+	if service.is_mock() and quote.comparable:
+		card.line(tr("UI_VALUE_COMPARE") % _price("all_heroes"))
+		var price := "US$%.2f" % (float(quote.alternative) / 100.0)
+		card.line(tr("UI_VALUE_FUND_ALT" if quote.includes_fund else "UI_VALUE_SINGLE") % price)
+	if quote.prefer_separate:
+		card.line(tr("UI_VALUE_CHECK"), Color("ffde91"))
+	card.line(tr("UI_SHOP_BUNDLE_NO_PRORATE"))
+
+
+func _fund_summary() -> void:
+	var rows := OfferValue.fund(GameState.profile, GameState.equipment)
+	var owns := EntitlementResolver.owns(GameState.profile, &"dawn_knight")
+	var card := ValuePanel.new(_body, "FundValue", tr("UI_VALUE_FUND_HAVE" if owns else "UI_VALUE_FUND_NEW"))
+	for key: String in ["ready", "later", "claimed"]:
+		var row: Dictionary = rows[key]
+		if key == "claimed" and row.count == 0:
+			continue
+		card.line(tr("UI_VALUE_FUND_" + key.to_upper()) % [row.count, row.gems])
+		if row.items or row.shards:
+			card.line(tr("UI_VALUE_GEAR") % [row.items, row.shards], Color("bcdbd4"))
+	_note(_body, tr("UI_SHOP_DUPLICATE_GEAR") % CommerceCatalog.RULES.duplicate_gear_shards, 8)
 
 
 func _milestones() -> void:
@@ -824,6 +924,9 @@ func _set_busy(value: bool) -> void:
 func _purchase() -> void:
 	if _busy or not confirming:
 		return
+	if not _available(CommerceCatalog.product(selected_id)):
+		_cancel_confirmation()
+		return
 	confirming = false
 	_set_busy(true)
 	var result := await service.purchaseProduct(selected_id)
@@ -876,7 +979,10 @@ static func message(result: Dictionary) -> String:
 func back() -> void:
 	if _busy:
 		return
-	if confirming:
+	if _monthly_review:
+		_monthly_review = false
+		render()
+	elif confirming:
 		_cancel_confirmation()
 	elif not selected_id.is_empty():
 		selected_id = ""
@@ -902,7 +1008,8 @@ func _layout() -> void:
 		UiKit.place_backdrop(backdrop)
 	var safe := UiKit.safe_rect().grow(-5)
 	if _heading != null:
-		_heading.custom_minimum_size.y = clampf(floorf(safe.size.y * 0.27), 70.0, 102.0)
+		var showcase := clampf(floorf(safe.size.y * 0.27), 70.0, 102.0)
+		_heading.custom_minimum_size.y = showcase if selected_id.is_empty() and not _monthly_review else 32.0
 	_panel.position = safe.position
 	_panel.size = safe.size
 

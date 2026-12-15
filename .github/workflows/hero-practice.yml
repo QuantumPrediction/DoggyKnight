@@ -1,0 +1,74 @@
+name: Hero practice (Godot OpenGL)
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'game/practice/**'
+      - 'game/characters/**'
+      - 'ui/practice/**'
+      - 'ui/screens/class_select.gd'
+      - 'ui/screens/title.gd'
+      - 'tools/hero_practice/**'
+      - '.github/workflows/hero-practice.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hero-practice-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  opengl:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'int/hero-practice'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Install the pinned engine and offscreen display
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri libglx-mesa0 unzip
+          engine=Godot_v4.7.2-stable_linux.x86_64
+          curl -fsSL --proto '=https' "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/$engine.zip" -o "$RUNNER_TEMP/godot.zip"
+          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $RUNNER_TEMP/godot.zip" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          mv "$RUNNER_TEMP/$engine" "$RUNNER_TEMP/godot"
+          echo "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e  $RUNNER_TEMP/godot" | sha256sum --check
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Verify offline hero trials, both orders and six rendered profiles
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/practice"
+          export XDG_DATA_HOME="$RUNNER_TEMP/practice-test-data"
+          mkdir -p "$out" "$XDG_DATA_HOME"
+          git rev-parse HEAD > "$out/head.txt"
+          for pass in 1 2; do
+            godot --headless --path . --import > "$RUNNER_TEMP/import.log" 2>&1 || { cat "$RUNNER_TEMP/import.log"; exit 1; }
+          done
+          if grep -E -A2 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/import.log"; then exit 1; fi
+
+          godot --headless --path . res://tests/framework/test_runner.tscn -- --filter=test_hero_practice 2>&1 | tee "$out/rounds.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|FAIL    ' "$out/rounds.log"; then exit 1; fi
+          for dim in 360x640 390x844; do
+            for lang in zh_TW en ja; do
+              export PRACTICE_SIZE="$dim" FIRST_LANG="$lang" FIRST_OUT="$out/$lang-$dim"
+              mkdir -p "$FIRST_OUT"
+              XDG_DATA_HOME="$(mktemp -d)" xvfb-run -a -s '-screen 0 1280x1024x24 -nolisten tcp' godot --path . --rendering-driver opengl3 --resolution "$dim" --fixed-fps 60 --max-fps 0 --audio-driver Dummy res://tools/hero_practice/capture.tscn 2>&1 | tee "$FIRST_OUT/run.log"
+              grep -q 'shots=19 failed=0' "$FIRST_OUT/run.log"
+              if grep -E 'SCRIPT ERROR|PRACTICE_FAIL' "$FIRST_OUT/run.log"; then exit 1; fi
+            done
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: practice-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/practice
+          if-no-files-found: error
+          retention-days: 7

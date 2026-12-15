@@ -16,6 +16,7 @@ var _queue: Array[Dictionary] = []
 var _category: String = "story"
 var _tween: Tween
 var _active: bool = false
+var _blocked := false
 
 
 func _ready() -> void:
@@ -81,7 +82,23 @@ func enqueue(spec: Dictionary) -> void:
 	if spec.is_empty():
 		return
 	_queue.append(spec)
-	if not _active:
+	if not _active and not _blocked:
+		_show_next()
+
+
+## A boss can arrive while a reward is already fading in. Preserve its remaining
+## display time and any later rewards without replaying the first fanfare.
+func set_blocked(blocked: bool) -> void:
+	if _blocked == blocked:
+		return
+	_blocked = blocked
+	if _active and _tween != null and _tween.is_valid():
+		visible = not blocked
+		if blocked:
+			_tween.pause()
+		else:
+			_tween.play()
+	elif not blocked:
 		_show_next()
 
 

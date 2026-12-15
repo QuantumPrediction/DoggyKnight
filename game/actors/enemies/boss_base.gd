@@ -201,8 +201,9 @@ func die() -> void:
 	_drop_summons()
 	CombatFx.haptic(feel.haptic_boss_defeat)
 	CombatFx.trauma(self, feel.trauma_boss_defeat * defeat_impact)
-	CombatFx.tint(self, Color(1, 1, 1, feel.boss_flash_alpha * defeat_impact), feel.boss_flash_time, 0.0,
-			feel.boss_flash_time, 50)
+	# Keep the farewell light behind the red zone, silhouettes and final damage.
+	var wash := minf(0.24, feel.boss_flash_alpha * defeat_impact)
+	CombatFx.tint(self, Color(1, 1, 1, wash), feel.boss_flash_time, 0.0, feel.boss_flash_time, -2)
 	if defeat_slowmo_scale > 0.0:
 		CombatFx.slow_motion(self, feel.boss_slowmo_scale, feel.boss_slowmo_time * defeat_slowmo_scale)
 	CombatFx.sfx(&"crit", &"hit")

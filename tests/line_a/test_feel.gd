@@ -137,6 +137,12 @@ func test_boss_defeat_holds_about_a_second_with_slow_motion() -> void:
 	var boss := spawn(&"black_knight", Vector2(90, 120)) as BlackKnightBoss
 	var hp_changes := watch_signal(EventBus.boss_hp_changed)
 	boss.take_damage(9999)
+	var lit := false
+	for child in arena.get_children():
+		if child is ScreenTint and child.color.get_luminance() > 0.9:
+			lit = true
+			assert_true(child.color.a <= 0.24 and child.z_index < -1, "倒下白光留在預警與角色下方")
+	assert_true(lit)
 	assert_eq(hp_changes.last_args(), [0, boss.max_hp], "生命歸零也發 boss_hp_changed")
 	assert_true(arena.is_slow_motion(), "慢動作")
 	assert_true(CombatFx.time_scale < 1.0)

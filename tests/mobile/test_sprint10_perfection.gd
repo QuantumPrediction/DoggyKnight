@@ -213,6 +213,11 @@ func test_failure_growth_nudge_and_shop_monthly_blessing_ui() -> void:
 	assert_not_null(m_btn, "MonthlyBlessingCard renders in Growth tab")
 	m_btn.pressed.emit()
 	await wait_frames(2)
+	assert_eq(int(GameState.equipment.gems), 360, "Review never spends gems")
+	var confirm := shop.find_child("ConfirmBlessing", true, false) as Button
+	assert_not_null(confirm)
+	confirm.pressed.emit()
+	await wait_frames(2)
 	assert_eq(int(GameState.equipment.gems), 60, "Monthly Blessing activation deducts 300 Gems")
 	assert_true(MonthlyBlessing.is_active(TEST_MONTHLY_PATH))
 	store.delete()

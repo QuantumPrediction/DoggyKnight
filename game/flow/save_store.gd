@@ -106,6 +106,12 @@ func write(level_index: int, snacks: int, sound_on: bool) -> bool:
 ## 寫入存檔。data 缺的欄位用預設值;不認識的欄位不寫。成功傳回 true。
 func write_data(data: Dictionary) -> bool:
 	var clean := sanitize(data)
+	if clean.profile.has("wardrobe") and clean.profile.wardrobe.has("blocked"):
+		push_warning("SaveStore: unreadable wardrobe, original save kept")
+		return false
+	if clean.equipment.forge.is_empty():
+		push_warning("SaveStore: invalid forge progress, original save kept")
+		return false
 	var out := {"version": VERSION}
 	out.merge(clean)
 	var text := JSON.stringify(out, "\t")
@@ -210,7 +216,7 @@ static func sanitize(raw: Dictionary) -> Dictionary:
 		departure = 0
 	return {
 		"profile": ProfileMigrations.from_save(raw),
-		"equipment": EquipmentInventory.sanitize(raw.get("equipment", {})),
+		"equipment": EquipmentInventory.sanitize(raw.get("equipment", {}), _int_field(raw, "version", 0)),
 		"checkpoint": checkpoint,
 		"hero_class": String(HeroClasses.valid_id(raw.get("hero_class", "knight"))),
 		"level_index": level_index,

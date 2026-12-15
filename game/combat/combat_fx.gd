@@ -199,7 +199,7 @@ static func damage_number(host: Node, value: int, at: Vector2, style: DamageNumb
 	number.style = style
 	number.feel = tuning
 	layer_for(host).add_child(number)
-	number.place_at(at)
+	number.place_at(at, _numbers)
 	_numbers.append(number)
 	return number
 

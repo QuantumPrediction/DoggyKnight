@@ -179,6 +179,15 @@ static func pass_status(path: String = STATE_PATH, day_override: String = "",
 	var golden := bool(cfg.get_value("season", "golden", false))
 	var free_claimed: Array = cfg.get_value("season", "free_claimed", [])
 	var golden_claimed: Array = cfg.get_value("season", "golden_claimed", [])
+	# A restored profile may be newer than the optional pass file.
+	if path in [STATE_PATH, CommerceMockSaveStore.PASS_PATH] and GameState.profile.has("wardrobe"):
+		var receipts: Array = GameState.profile.wardrobe.claimed
+		if not receipts.is_empty():
+			for t in range(1, MAX_TIER + 1):
+				if free_reward_for_tier(t).skin in receipts and t not in free_claimed:
+					free_claimed.append(t)
+				if golden_reward_for_tier(t).skin in receipts and t not in golden_claimed:
+					golden_claimed.append(t)
 	var claimable_tiers: Array[Dictionary] = []
 	for t in range(1, tier + 1):
 		if not free_claimed.has(t):
@@ -257,7 +266,7 @@ static func prepare_claim_quest(snapshot: Dictionary, quest_id: String, path: St
 	}
 
 
-static func commit_claim_quest(res: Dictionary, path: String = STATE_PATH) -> void:
+static func commit_claim_quest(res: Dictionary, path: String = STATE_PATH) -> bool:
 	var cfg := _load_cfg(path)
 	_ensure_rotations(cfg, str(res.day), str(res.week))
 	var scope := str(res.scope)
@@ -268,7 +277,7 @@ static func commit_claim_quest(res: Dictionary, path: String = STATE_PATH) -> vo
 	cfg.set_value(scope, "claimed", claimed)
 	var xp := clampi(int(cfg.get_value("season", "xp", 0)) + int(res.xp), 0, MAX_TIER * XP_PER_TIER)
 	cfg.set_value("season", "xp", xp)
-	cfg.save(path)
+	return cfg.save(path) == OK
 
 
 static func claim_quest(snapshot: Dictionary, quest_id: String, path: String = STATE_PATH,
@@ -297,11 +306,11 @@ static func prepare_unlock_golden(snapshot: Dictionary, path: String = STATE_PAT
 	}
 
 
-static func commit_unlock_golden(res: Dictionary, path: String = STATE_PATH) -> void:
+static func commit_unlock_golden(res: Dictionary, path: String = STATE_PATH) -> bool:
 	var cfg := _load_cfg(path)
 	_ensure_rotations(cfg, str(res.day), str(res.week))
 	cfg.set_value("season", "golden", true)
-	cfg.save(path)
+	return cfg.save(path) == OK
 
 
 static func unlock_golden(snapshot: Dictionary, path: String = STATE_PATH,
@@ -339,8 +348,7 @@ static func prepare_claim_tier(snapshot: Dictionary, tier: int, track: String, p
 	}
 
 
-static func commit_claim_tier(res: Dictionary, path: String = STATE_PATH,
-		wardrobe_path: String = WardrobeService.STATE_PATH) -> void:
+static func mark_tier(res: Dictionary, path: String) -> bool:
 	var cfg := _load_cfg(path)
 	_ensure_rotations(cfg, str(res.day), str(res.week))
 	var key := "free_claimed" if str(res.track) == "free" else "golden_claimed"
@@ -349,18 +357,43 @@ static func commit_claim_tier(res: Dictionary, path: String = STATE_PATH,
 	if not list.has(tier):
 		list.append(tier)
 	cfg.set_value("season", key, list)
-	cfg.save(path)
-	var skin := str((res.get("reward", {}) as Dictionary).get("skin", ""))
+	return cfg.save(path) == OK
+
+
+# Only standalone panels use this adapter. FlowMain commits the outfit with the wallet.
+static func commit_claim_tier(res: Dictionary, path: String = STATE_PATH,
+		wardrobe_path: String = WardrobeService.STATE_PATH) -> bool:
+	var previous := ConfigFile.new()
+	if FileAccess.file_exists(path) and previous.load(path) != OK:
+		return false
+	var skin := str(res.reward.skin)
 	if not skin.is_empty():
-		WardrobeService.grant_skin(skin, wardrobe_path)
+		var cfg := ConfigFile.new()
+		if DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(wardrobe_path)):
+			return false
+		if FileAccess.file_exists(wardrobe_path) and cfg.load(wardrobe_path) != OK:
+			return false
+		if not cfg.get_value("wardrobe", "owned", []) is Array:
+			return false
+		res.duplicate_skin = WardrobeService.owns(skin, wardrobe_path)
+	if not mark_tier(res, path):
+		return false
+	if not skin.is_empty() and not res.duplicate_skin and not WardrobeService.grant_skin(skin, wardrobe_path):
+		if previous.save(path) != OK:
+			push_error("Cannot restore pass after standalone outfit write failed")
+		return false
+	return true
 
 
 static func claim_tier(snapshot: Dictionary, tier: int, track: String, path: String = STATE_PATH,
 		wardrobe_path: String = WardrobeService.STATE_PATH, day_override: String = "",
 		week_override: String = "", now_unix: int = 0) -> Dictionary:
-	var res := prepare_claim_tier(snapshot, tier, track, path, day_override, week_override, now_unix)
+	var candidate := snapshot.duplicate(true)
+	var res := prepare_claim_tier(candidate, tier, track, path, day_override, week_override, now_unix)
 	if res.get("ok", false):
-		commit_claim_tier(res, path, wardrobe_path)
+		if not commit_claim_tier(res, path, wardrobe_path):
+			return {"ok": false, "reason": "save_failed"}
+		snapshot.merge(candidate, true)
 	return res
 
 

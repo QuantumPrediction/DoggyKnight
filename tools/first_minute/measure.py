@@ -210,7 +210,7 @@ def entrance(task):
         ink = np.abs(b-c).max(axis=2) > 8
         sample = dict(ink=int(ink.sum()), covered=int((hud & ink).sum()))
     visible, h1, clip = fields(log, "TACTIC")[0]
-    return dict(tactic_frames=visible, tactic_overlap=h1, tactic_clip=clip, stage=stage, viewport=size, locale=lang, frames=len(rows), max_px=maximum,
+    return dict(commands=fields(log, "COMMANDS")[0], tactic_frames=visible, tactic_overlap=h1, tactic_clip=clip, stage=stage, viewport=size, locale=lang, frames=len(rows), max_px=maximum,
                 full_seconds=ticks/60, clipped_frames=log.count("CLIP "), warning=sample)
 
 

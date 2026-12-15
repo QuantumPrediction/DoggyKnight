@@ -1,17 +1,52 @@
 # 《黃金騎士》目前進度
 
-## 2026-12-15 · `1.2.0` · Stage 2「靈魂與深度躍遷（Soul & Depth Leap）」完成（草稿 PR 分支 `antigravity/v1.2-soul-and-depth`，基準 `claude/sleepy-hawking-8cvkvl` @ `b328b67`，未合併）
+## 2026-12-15 · `1.2.0` · Stage 2「靈魂與深度躍遷」＋ ChatGPT PR #72–#77 完整合流（草稿 [PR #78](https://github.com/QuantumPrediction/DoggyKnight/pull/78) 分支 `antigravity/v1.2-soul-and-depth`，未合併）
 
-依擁有人授權全面啟動 Stage 2（`v1.2.0`），針對 App Store GOTY 差距補齊三大核心支柱（**5 大 live SDK 旗標全數維持 `false`**，v13 主存檔、`core/game_state.gd`、`Sfx.IDS` 與 18 件 `EquipmentInventory.bonuses()` 基礎數值 100% 鎖定不動）：
+依擁有人授權將 Stage 2（`v1.2.0` 三大支柱）與 ChatGPT 已交付之 [#72–#76](https://github.com/QuantumPrediction/DoggyKnight/pull/76)（`854c89b`）及草稿 [#77](https://github.com/QuantumPrediction/DoggyKnight/pull/77)（`int/wardrobe-preview` @ `2041f3f`）完整整併於單一分支，**5 大 live SDK 旗標全數維持 `false`**，v13 主存檔、`core/game_state.gd`、`Sfx.IDS` 與 18 件 `EquipmentInventory.bonuses()` 基礎數值 100% 鎖定不動：
 
-- **Pillar A — 構築深度與長期重玩**：新增 [`game/progression/royal_synergies.gd`](../game/progression/royal_synergies.gd)（**10 種跨把戲／三招實戰共鳴**→合計 `13` 種、**4 種元素共鳴實戰觸發**含大地磐石反震／水系極限閃避潮汐甦生／烈焰日曜爆炎／疾風步韻、**4 格滿裝大騎士印**與 **18 件王室聖遺物**）與 [`game/progression/kingdom_trials.gd`](../game/progression/kingdom_trials.gd)（**每日固定種子試煉**含 6 碼種子／8 種雙詞綴／四階勳章連勝＋**六大頭目連戰**含戰間 35% 回血賜遺物與最速 PB，獨立存於 `user://kingdom_trials.cfg`），接線至 [`ui/characters/journey_panel.gd`](../ui/characters/journey_panel.gd) 第 5 頁籤「試煉／Trials」（保留 `Rewards | Quests | Pass | Trophies | Trials` 手把肩鍵順序）與 [`game/flow/flow_main.gd`](../game/flow/flow_main.gd)。
-- **Pillar B — 活繪本靈魂演出**：新增 **8 品種狗狗情感語音引擎**（[`ui/audio/canine_voice.gd`](../ui/audio/canine_voice.gd)＋5 支共振峰 WAV 共 `59.9 KB`，獨立 `_voice_rng` 零 RNG 漂移）、**頭目進場 1.2 秒電影運鏡變焦**（`arena.gd`＋`boss_base.gd`）、**2.5D 繪本 Ken Burns 緩移縮放與金色微塵**（`dialogue_box.gd`，尊重 `ControlsConfig.reduce_motion()`）、**物件池式戰場生物群系染色腳印軌跡**（[`game/combat/paw_trail.gd`](../game/combat/paw_trail.gd)），以及**營地活體榮譽牆**（`camp.gd` 展示已解鎖彩釉勳章）。
-- **Pillar C — Apple 旗艦平板與雲端收斂**：新增 [`core/display_profile.gd`](../core/display_profile.gd) `storybook_panel_rect()`／`tablet_hud_inset()` 接線 iPad 置中繪本比例（手機像素 0 偏差）、[`platform/cloud_save_bridge.gd`](../platform/cloud_save_bridge.gd) `merge_sidecars()` 單調衝突合併，並同步將 `.github/workflows/ios-testflight.yml`（及 `export/ci/ios-testflight.yml`）預設 `short_version` 升至 `1.2.0`。
+- **整合 ChatGPT PR #72–#77 全量成果**：鍛造十抽保底隔離與失效卡防重扣（#73）、統一戰鬥閃避／反擊提示與數字分離（#74）、圓桌免費雙英雄練習場與離線比價（#75）、戰後自選新手包／進度比價／月卡與通行證扣款確認（#76），以及衣櫃同動作試穿、戰鬥外觀繪製、主檔原子扣款穿戴與重複通行證權益保障（#77）。
+- **Pillar A — 構築深度與長期重玩**：[`game/progression/royal_synergies.gd`](../game/progression/royal_synergies.gd)（10 種跨把戲／三招實戰共鳴→合計 `13` 種、4 元素共鳴實戰觸發、4 格滿裝大騎士印與 18 件王室聖遺物）＋[`game/progression/kingdom_trials.gd`](../game/progression/kingdom_trials.gd)（每日固定種子試煉＋六大頭目連戰，獨立存於 `user://kingdom_trials.cfg`），接線至 [`ui/characters/journey_panel.gd`](../ui/characters/journey_panel.gd) 第 5 頁籤「試煉／Trials」與 [`game/flow/flow_main.gd`](../game/flow/flow_main.gd)。
+- **Pillar B — 活繪本靈魂演出**：8 品種狗狗情感語音引擎（[`ui/audio/canine_voice.gd`](../ui/audio/canine_voice.gd)＋5 支共振峰 WAV 共 `59.9 KB`，獨立 `_voice_rng`）、頭目進場 1.2s 電影運鏡（`arena.gd`＋`boss_base.gd`）、2.5D 繪本 Ken Burns 與金色微塵（`dialogue_box.gd`）、物件池染色腳印軌跡（[`game/combat/paw_trail.gd`](../game/combat/paw_trail.gd)）、營地活體榮譽牆（`camp.gd`）。
+- **Pillar C — Apple 旗艦平板與雲端收斂**：[`core/display_profile.gd`](../core/display_profile.gd) iPad 全景置中繪本比例（手機像素 0 偏差）、[`platform/cloud_save_bridge.gd`](../platform/cloud_save_bridge.gd) `merge_sidecars()` 單調衝突合併，並同步將 `.github/workflows/ios-testflight.yml`（及 `export/ci/ios-testflight.yml`）預設版本升至 `1.2.0`。
 - **全量實測驗證（[`docs/validation/v12-soul-and-depth/README.md`](validation/v12-soul-and-depth/README.md)）**：
-  - Godot 完整回歸 **`1,368 / 1,368 PASS`**（含 12 項 `test_v12_soul_and_depth.gd`，0 失敗、0 損壞檔案）；Web **`32 / 32 PASS`**；`preflight_mobile.py` **`7 / 7 PASS`**（三語 **`1,826 / 1,826`** 鍵、重建 `StorySans`/`StorySerif` 0 缺字、5 大 SDK 旗標皆為 `false`）。
-  - 雙平台實機匯出 PCK：**Android `80,311,552 B`（`76.5911 MiB`）／iOS `80,311,600 B`（`76.5911 MiB`）< `80 MiB`**（`+3.41 MiB` 餘裕），均在專案外隔離環境通過 **`PACK_OK`＋`ART04_PCK_OK`＋`OFFLINE_REWARDS_PCK_OK`＋`V12_SOUL_PCK_OK`**。
-  - Xvfb `:99` + Mesa OpenGL 4.5 實拍並目視驗收 6 張實圖存於 `docs/validation/v12-soul-and-depth/`（iPhone 英文／日文 5 頁籤零截斷、營地榮譽牆、頭目運鏡腳印、iPad `1024×768` 旅途手記與軍械工坊）。
-- **下一步具體行動**：待擁有人審核草稿 PR 並授權合併後，填入 4 組 Apple Secrets 觸發 `iOS TestFlight`（`v1.2.0`）進入實體 iPhone/iPad 真機 QA（F1）與 G1 6–8 人盲測（F2）。
+  - Godot 完整回歸 **`1,419 / 1,419 PASS`**（含 PR #73–#77 全部專項測試與 12 項 `test_v12_soul_and_depth.gd`，0 失敗、0 損壞檔案）；Web **`32 / 32 PASS`**；`preflight_mobile.py` **`7 / 7 PASS`**（三語 **`1,915 / 1,915`** 鍵、重建 Noto CJK `StorySans`/`StorySerif` 2,255 字碼 0 缺字、5 大 live SDK 旗標全數 `false`）。
+  - 雙平台實機匯出 PCK：**Android `80,390,624 B`（`76.6665 MiB`）／iOS `80,390,672 B`（`76.6665 MiB`）< `80 MiB`**（`+3.33 MiB` 餘裕），均在專案外隔離環境通過 **`PACK_OK`＋`ART04_PCK_OK`＋`OFFLINE_REWARDS_PCK_OK`＋`V12_SOUL_PCK_OK`**。
+  - Xvfb `:99` + Mesa OpenGL 4.5 實拍並目視驗收 6 張 `v1.2` 實圖（`docs/validation/v12-soul-and-depth/`）＋完整保留 PR #74–#77 全部 OpenGL 實拍驗收紀錄。
+- **下一步具體行動**：待擁有人確認授權合併 [PR #78](https://github.com/QuantumPrediction/DoggyKnight/pull/78)（合併後即可關閉已整併之草稿 #77）→ 填入 4 組 Apple Secrets 觸發 `iOS TestFlight`（預設 `1.2.0`）進入實體 iPhone/iPad 真機 QA（F1）與 G1 6–8 人盲測（F2）。
+
+## 2026-12-15 · [INT] 整合首購前五項及外觀驗收
+
+- 預設分支 `claude/sleepy-hawking-8cvkvl` 依序合入 [#73 鍛造](https://github.com/QuantumPrediction/DoggyKnight/pull/73) `e3a44bf3`、[#74 戰鬥](https://github.com/QuantumPrediction/DoggyKnight/pull/74) `8a47b5c6`、[#75 英雄練習](https://github.com/QuantumPrediction/DoggyKnight/pull/75) `17826cff`、[#76 商品價值](https://github.com/QuantumPrediction/DoggyKnight/pull/76) `854c89ba`。較早的草稿狀態均為歷史記錄。
+- [#77](https://github.com/QuantumPrediction/DoggyKnight/pull/77) 從 `854c89ba` 切出 `int/wardrobe-preview`，驗收程式 [043ae2f2](https://github.com/QuantumPrediction/DoggyKnight/commit/043ae2f21f68ee7897914763c30ee1aca2e56d78)。玩家可先比較同角色動作，確認價格及通行證路線。主檔同步保存寶石、持有及各英雄穿戴，遇到異常權益保留原檔。詳見[試穿、戰鬥與回條](validation/wardrobe/README.md)。
+- [第 5 項](requests/20261214-INT-commerce-and-combat-plan.md)的程式通過 Godot 1,407/1,407、Web 32/32、手機預檢 7/7。OpenGL 專項 70 張、全遊戲巡檢 61 張、首局回條 6 張。三語兩尺寸驗收，八條戰鬥軌跡相同。保留既有 v1.1.1，未更新網站、下載包、簽署或啟用收費。
+- **下一步為第 6 項**。維持暫停招募。先核對獲准試玩包及 SHA-256，在 iPhone 和 Android 驗證 1-3 回條、換機還原及寫入中斷。再依[無提示首局流程](validation/commerce-plan/PLAYTEST_ZH.md)驗 6–8 名新玩家，之後才用[外觀記錄表](validation/wardrobe/observer.csv)觀察戰鬥辨識及 D7。F1、F2、F4、F5 尚未完成。沒有付費率或收入證據。
+
+## 2026-12-14 · [INT] 鍛造保底修復候選，桌面驗收待補
+
+- 規劃 [#72](https://github.com/QuantumPrediction/DoggyKnight/pull/72) 已在預設分支 `claude/sleepy-hawking-8cvkvl@cefffb9`。本輪 `int/forge-pity-isolation` 的[程式 0c627d3](https://github.com/QuantumPrediction/DoggyKnight/commit/0c627d32c8f3bae71f500cd0d878d69240f1a39a)分離通關及抽取進度，保留 v13 顯示倒數，修正重複扣款風險及提前命中誤報保底。
+- [驗收記錄](validation/commerce-plan/P0_ZH.md)與[原始結果](validation/commerce-plan/after.json)顯示三輪各 66 條路徑通過。Godot 1,369/1,369、Web 32/32、手機預檢 7/7 通過。三語兩尺寸共 30 幀為 WebGL 模擬商店，桌面 OpenGL 尚待覆核。
+- 保留草稿，未合併、部署、收費或補發。壞標記會保護原檔並阻止寫入，須驗證復原方案。下一步跑原生視覺驗收與實機存檔中斷測試，戰鬥線另修 1-4 危險提示。F1、F2、F4、F5 尚缺實機、真人及平台證據。
+
+## 2026-12-14 · 戰鬥與付費驗證規劃完成，鍛造保底待修
+
+### 最新進度 · 戰鬥提示與命中演出已驗收，等待整合
+
+- [草稿 #74](https://github.com/QuantumPrediction/DoggyKnight/pull/74) 於 `int/combat-readability-motion`，由 `claude/sleepy-hawking-8cvkvl@cefffb93` 獨立開出。驗收版本 `c77b7265`。[鍛造 #73](https://github.com/QuantumPrediction/DoggyKnight/pull/73) 另行審閱，兩者未互相合入。
+- 頭目閃避及當幀腳下紅區優先，保留反擊倒數。成就通知讓出頭目欄，數字分開顯示，倒下白光移到角色及預警下層。[截圖、慢鏡與量測](validation/combat-readability/README.md)含正常及減閃兩組排演。42 組 OpenGL 三語雙尺寸檢查由 6,858/7,608 幀指令異常降至 0/7,554。1-4 提示維持 899 幀，三個職業首章 18 關重播與基準相符。
+- Godot 1,363/1,363、Web 32/32、手機預檢 7/7。未更新試玩站、發行版本或收費設定。下一步由 Antigravity 覆核 #74，依[玩家驗證表](validation/commerce-plan/PLAYTEST_ZH.md)在真機核對音效及無提示閃避，再做聖盾與風暴的隔離試玩。真人意願、留存和平台交易仍未驗證。
+
+### 原規劃紀錄
+
+- 從預設分支 `claude/sleepy-hawking-8cvkvl` 的 `b328b67`（v1.1.1）開出 `int/commerce-and-combat-plan`。[六項工作單](requests/20261214-INT-commerce-and-combat-plan.md)及[玩家驗證表](validation/commerce-plan/PLAYTEST_ZH.md)見 `bbca2fcd`。僅新增規劃、離線診斷和交接紀錄，未變更遊戲、售價或發行版本。五項 live SDK 保持關閉。
+- **P3 後續 · [草稿 #76](https://github.com/QuantumPrediction/DoggyKnight/pull/76)**　`int/offer-value` 從 `cefffb93` 獨立開出。[商品與扣款驗證](validation/offer-value/README.md)涵蓋戰後自選、免費解鎖、角色比價、基金補發、月卡與通行證確認。`b804fc21` 留存三語兩尺寸 OpenGL 對照。九組測試共 1,369 項通過，分組退出資源提示及首次整批中止見紀錄。沒有合併、部署或啟用付款。下一步 P4 先核對外觀雙重取得、跨檔恢復與實際預覽。
+- [獨立鍛造測試](validation/commerce-plan/README.md)三次結果一致。63 條普通獎勵與單抽交錯的路徑均有倒數異常，其中 7 條十次單抽沒有史詩。現行回歸仍通過（Godot 1,356、Web 32、手機預檢 7），不能據此放行收費。
+- 下一步由 Antigravity 先分離鍛造與通關計數，驗證 v13 遷移及失敗重試，並行處理 1-4 危險時的矛盾提示。F1、F2、F4、F5 仍待實機、真人與平台證據。本輪未部署或啟動招募。
+
+## 2026-12-14 · 圓桌練習場已完成離線驗收
+
+- [草稿 #75](https://github.com/QuantumPrediction/DoggyKnight/pull/75) 在 `int/hero-practice`，基於 `claude/sleepy-hawking-8cvkvl@cefffb93`，程式驗收版 `afdadfeb`。沒有併入 #73 或 #74。選角頁「免費練習」提供金毛騎士與聖盾守衛、月光賢者與風暴術士各 45 秒的配對比較。
+- [畫面、重現及限制](validation/hero-practice/README.md) · [驗收紀錄](validation/hero-practice/metrics.json)。獨立草稿 Godot 1,365/1,365、Web 32/32、手機預檢 7/7。三語兩尺寸的桌面 OpenGL 共 114 張。跨草稿試跑曾有按鈕動畫計時失敗，整合狀態另見 PR。
+- 下一步由 Antigravity 覆核版本及真機觸控，先封存首局 A，再依[觀察表](validation/hero-practice/observer.csv)做 B。先測聖盾，見價前記錄理解和自選重玩。樣本仍為零，未招募、部署、啟動付款或上傳答案。
 
 ## 2026-12-14 · `1.1.1` · PR #71 實機 OpenGL 42 組驗收＋同源優化完成並合入主線（[PR #71](https://github.com/QuantumPrediction/DoggyKnight/pull/71) 合併至 `claude/sleepy-hawking-8cvkvl`，0 筆開放 PR）
 

@@ -34,6 +34,7 @@ var reward_receipt: FieldRewardReceipt
 var double_victory_action: Callable
 var double_coins_button: Button
 var share_button: Button
+var _starter_link: Button
 var receipt_button: Button
 var continue_button: Button
 var title_label: Label
@@ -135,6 +136,13 @@ func _ready() -> void:
 	var frames := load("res://assets/sprites/goldie/goldie_frames.tres") as SpriteFrames
 	var anim := &"victory" if frames != null and frames.has_animation(&"victory") else &"idle"
 	_goldie = UiKit.sprite_box("res://assets/sprites/goldie/goldie_frames.tres", anim, 2)
+	var outfit := WardrobeLedger.worn(GameState.current_character())
+	if outfit != "default":
+		var victory_size := _goldie.custom_minimum_size
+		_goldie.free()
+		_goldie = OutfitPose.new(GameState.current_character(), outfit, true)
+		_goldie.custom_minimum_size = victory_size
+		_goldie.name = "VictoryOutfit"
 	hero_row.add_child(_goldie)
 	stars_row = HBoxContainer.new()
 	stars_row.name = "Stars"
@@ -408,7 +416,7 @@ func _apply() -> void:
 
 static func build_share_text(result: Dictionary, hero_id: StringName = &"", skin_id: String = "") -> String:
 	var hero := Characters.valid_id(hero_id) if hero_id != &"" else GameState.current_character()
-	var resolved_skin := skin_id if not skin_id.is_empty() else WardrobeService.equipped_skin(hero)
+	var resolved_skin := skin_id if not skin_id.is_empty() else WardrobeLedger.worn(hero)
 	var skin_data := WardrobeService.skin_data(resolved_skin)
 	var skin_name := String(TranslationServer.translate(str(skin_data.get("name_key", "UI_SKIN_DEFAULT"))))
 	var level_key := String(result.get("level_name", ""))
@@ -463,7 +471,7 @@ static func _draw_frame_rect(img: Image, rect: Rect2i, border: int, color: Color
 static func export_share_card_png(result: Dictionary, out_path: String = "",
 		hero_id: StringName = &"", skin_id: String = "") -> Dictionary:
 	var hero := Characters.valid_id(hero_id) if hero_id != &"" else GameState.current_character()
-	var resolved_skin := skin_id if not skin_id.is_empty() else WardrobeService.equipped_skin(hero)
+	var resolved_skin := skin_id if not skin_id.is_empty() else WardrobeLedger.worn(hero)
 	var accent := WardrobeService.accent_color(resolved_skin)
 	var star_count := clampi(int(result.get("stars", 3)), 0, 3)
 	var stage_slug := String(result.get("level_id", "victory")).replace("/", "_").replace(":", "_")
@@ -552,7 +560,7 @@ static func export_share_card_live(host: Node, result: Dictionary, out_path: Str
 	if host == null or not host.is_inside_tree() or DisplayServer.get_name() == "headless":
 		return export_share_card_png(result, out_path, hero_id, skin_id)
 	var hero := Characters.valid_id(hero_id) if hero_id != &"" else GameState.current_character()
-	var resolved_skin := skin_id if not skin_id.is_empty() else WardrobeService.equipped_skin(hero)
+	var resolved_skin := skin_id if not skin_id.is_empty() else WardrobeLedger.worn(hero)
 	var skin_data := WardrobeService.skin_data(resolved_skin)
 	var skin_name := String(TranslationServer.translate(str(skin_data.get("name_key", "UI_SKIN_DEFAULT"))))
 	var level_key := String(result.get("level_name", ""))
@@ -760,6 +768,26 @@ static func export_share_card_live(host: Node, result: Dictionary, out_path: Str
 	return {"ok": true, "path": abs_target, "user_path": target, "size": SHARE_CARD_SIZE, "bytes": bytes}
 
 
+func offer_starter(open: Callable) -> void:
+	if is_instance_valid(_starter_link):
+		return
+	# Append to the report without intercepting Continue or moving focus.
+	_starter_link = UiKit.button(tr("UI_VALUE_REPORT"), &"ButtonAlt", Vector2(0, 24))
+	_starter_link.name = "ReportStarter"
+	_starter_link.add_theme_font_size_override("font_size", 9)
+	_starter_link.pressed.connect(open)
+	_report.add_child(_starter_link)
+	_layout.call_deferred()
+
+
+func retire_starter() -> void:
+	if is_instance_valid(_starter_link):
+		_starter_link.disabled = true
+		_starter_link.hide()
+		continue_button.grab_focus()
+		_layout.call_deferred()
+
+
 func _refresh_share_button() -> void:
 	if share_button == null:
 		return
@@ -918,12 +946,14 @@ func _start_show() -> void:
 	else:
 		_panel.scale = Vector2(0.85, 0.85)
 		_anim_tween.tween_property(_panel, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	var time_sec := float(_result.get("time_sec", 0.0))
-	var kills := int(_result.get("kills", 0))
-	_anim_tween.parallel().tween_method(func(v: float) -> void: time_value.text = UiKit.format_time(v),
-			0.0, time_sec, COUNT_TIME).set_delay(0.1)
-	_anim_tween.parallel().tween_method(func(v: float) -> void: kills_value.text = str(int(round(v))),
-			0.0, float(kills), COUNT_TIME).set_delay(0.1)
+	# Legacy summaries have no star reveal. Keep their final numbers visible.
+	if has_stars():
+		var time_sec := float(_result.get("time_sec", 0.0))
+		var kills := int(_result.get("kills", 0))
+		_anim_tween.parallel().tween_method(func(v: float) -> void: time_value.text = UiKit.format_time(v),
+				0.0, time_sec, COUNT_TIME).set_delay(0.1)
+		_anim_tween.parallel().tween_method(func(v: float) -> void: kills_value.text = str(int(round(v))),
+				0.0, float(kills), COUNT_TIME).set_delay(0.1)
 	# 星星與新紀錄另用一條時間線,和數字遞增同時進行
 	var seq := create_tween()
 	seq.tween_interval(0.3)

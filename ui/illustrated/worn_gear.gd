@@ -22,6 +22,7 @@ const WEAPON_SPAN := {
 	"archer": [0, 13, 18, 25, 31, 43],
 }
 
+var outfit := "default"
 var hero: String = "knight"
 var character_id: StringName = &"golden_knight"
 var armor_row: int = -1
@@ -80,7 +81,7 @@ func draw_hero(canvas: CanvasItem, painting: Texture2D, bounds: Rect2,
 		canvas.draw_texture_rect(painting, bounds, false, tint)
 		canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 		return
-	if armor_grade == 0 and weapon_grade == 0 and rank == 0:
+	if outfit == "default" and armor_grade == 0 and weapon_grade == 0 and rank == 0:
 		canvas.draw_texture_rect(painting, bounds, false, tint)
 		canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 		return
@@ -99,6 +100,8 @@ func draw_hero(canvas: CanvasItem, painting: Texture2D, bounds: Rect2,
 	canvas.draw_set_transform_matrix(to_canvas)
 	if armor_grade > 0:
 		_draw_shoulder(canvas, shoulder, tint)
+	if outfit != "default":
+		OutfitPaint.emblem(canvas, outfit, shoulder, 11.0, tint.a)
 	if rank > 0:
 		var ribbon := Vector2.ONE * (26.0 if rank == 1 else 34.0)
 		var clasp := shoulder + Vector2(-14.0, 4.0)

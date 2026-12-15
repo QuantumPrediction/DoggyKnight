@@ -179,3 +179,21 @@ func test_roll_ready_instruction_uses_glyphs_in_the_bundled_face() -> void:
 	var bundled := font.get_supported_chars()
 	for ch: String in tr("UI_TACTIC_ROLL_READY"):
 		assert_true(bundled.contains(ch), "Roll-ready glyph must ship with the game: " + ch)
+
+func test_late_warning_appears_and_cancels_before_the_next_player_tick() -> void:
+	# This enemy commits after the player updates. No second player tick before display.
+	var vigor := GameState.vigor
+	player._physics_process(1.0 / 60.0)
+	var mark := AttackTelegraph.make_circle(14)
+	arena.add_child(mark)
+	mark.global_position = player.global_position
+	await wait_frames(2)
+	assert_eq(readout.status.warning_count, 1)
+	assert_true(readout.warning_active)
+	assert_eq(readout.action.text, tr("UI_TACTIC_WARNING_LOCKED"))
+	player._physics_process(1.0 / 60.0)
+	mark.queue_free()
+	await wait_frames(2)
+	assert_eq(readout.status.warning_count, 0)
+	assert_false(readout.warning_active)
+	assert_eq(GameState.vigor, vigor)

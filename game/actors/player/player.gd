@@ -59,6 +59,7 @@ var guard_followups := 0
 var _companion_counter_pending: bool = false
 var _combat_readiness_key: String = ""
 var _tactics_key: String = ""
+var _published_warnings := Vector2i.ZERO
 
 var abilities: AbilitySet
 var loyalty: float = 0.0
@@ -162,10 +163,7 @@ func _ready() -> void:
 	loadout = HeroClasses.get_data(GameState.hero_class)
 	character_behavior = CharacterBehavior.create(self, GameState.current_character())
 	sprite = $Sprite as AnimatedSprite2D
-	_equipped_skin_id = WardrobeService.equipped_skin(GameState.current_character(), wardrobe_path)
-	var skin_tint := WardrobeService.visual_tint(GameState.current_character(), wardrobe_path)
-	if skin_tint != Color.WHITE:
-		sprite.modulate = skin_tint
+	_equipped_skin_id = WardrobeLedger.worn(GameState.current_character(), wardrobe_path)
 	var frames := sprite.sprite_frames
 	_stride_length = loadout.stats.move_speed * frames.get_frame_count(&"run") / frames.get_animation_speed(&"run")
 	joystick = get_node_or_null(^"JoystickLayer/Joystick") as TouchJoystick
@@ -208,6 +206,8 @@ func _physics_process(delta: float) -> void:
 	if _downed:
 		velocity = Vector2.ZERO
 		return
+	if EventBus.player_tactics_changed.has_connections():
+		_sync_late_warnings.call_deferred()
 	var ts := CombatFx.time_scale
 	delta *= ts
 	_dodge_counter_left = maxf(0.0, _dodge_counter_left - delta)
@@ -1924,10 +1924,22 @@ func _observe_guard_success_context(warning_padding: float) -> void:
 	EventBus.guard_success_context_observed.emit(nearby, joystick != null and joystick.is_active())
 
 
+# Enemy AI can create, lock or cancel a mark after the player's physics update.
+# Refresh the readout before drawing, without resolving counters or ticking combat.
+func _sync_late_warnings() -> void:
+	if not is_inside_tree() or is_queued_for_deletion() or _downed or celebrating:
+		return
+	if _published_warnings == Vector2i.ZERO and not get_tree().has_group(&"attack_warnings"):
+		return
+	if _published_warnings != AttackTelegraph.warning_counts(get_tree(), global_position, tuning.body_radius):
+		_publish_tactics()
+
+
 func _publish_tactics() -> void:
 	if not is_inside_tree() or is_queued_for_deletion() or abilities == null or loadout == null:
 		return
 	var status := tactics_status()
+	_published_warnings = Vector2i(status.warning_count, status.locked_warning_count)
 	var key := "%s:%s:%d:%s:%d:%d:%d:%s:%d:%d:%d:%s" % [status.hero, status.phase, roundi(float(status.focus) * 20.0),
 		status.roll, ceili(float(status.roll_left) * 10.0), ceili(float(status.roll_active_left) * 10.0), ceili(float(status.attack_left) * 10.0), float(status.focus) >= 1.0,
 		status.warning_count, status.locked_warning_count, ceili(float(status.dash_left) * 10.0), bool(status.dash_active)]

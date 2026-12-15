@@ -24,6 +24,9 @@ var access_panel: CharacterAccessPanel
 var _goal: Label
 var confirm_button: Button
 var cancel_button: Button
+var practice_button: Button
+var practice: HeroPractice
+var fitting: OutfitFitting
 var offer_reinforcements: bool = false
 var reinforced_button: Button
 var choices: Array[Button] = []
@@ -40,7 +43,7 @@ var _compact_paper := StyleBoxEmpty.new()
 var wardrobe_state_path: String = WardrobeService.STATE_PATH
 var rt_state_path: String = RoundTableHeroes.STATE_PATH
 var _wardrobe_box: VBoxContainer
-var _wardrobe_row: HBoxContainer
+var _wardrobe_row: GridContainer
 var _wardrobe_note: Label
 var _wardrobe_buttons: Array[Button] = []
 var _rt_row: HBoxContainer
@@ -63,7 +66,9 @@ func _ready() -> void:
 	var page := VBoxContainer.new()
 	page.add_theme_constant_override(&"separation", 3)
 	_panel.add_child(page)
-	page.add_child(UiKit.label(tr("UI_CLASS_SELECT"), &"LabelHeading"))
+	var title := UiKit.label(tr("UI_CLASS_SELECT"), &"LabelHeading")
+	title.add_theme_font_size_override("font_size", 14)
+	page.add_child(title)
 	var row := GridContainer.new()
 	row.columns = 3
 	row.add_theme_constant_override(&"h_separation", 4)
@@ -109,9 +114,11 @@ func _ready() -> void:
 	_wardrobe_box.name = "WardrobeSection"
 	_wardrobe_box.add_theme_constant_override(&"separation", 1)
 	notes.add_child(_wardrobe_box)
-	_wardrobe_row = HBoxContainer.new()
+	_wardrobe_row = GridContainer.new()
+	_wardrobe_row.columns = 2
 	_wardrobe_row.name = "WardrobeChips"
-	_wardrobe_row.add_theme_constant_override(&"separation", 2)
+	_wardrobe_row.add_theme_constant_override(&"h_separation", 4)
+	_wardrobe_row.add_theme_constant_override(&"v_separation", 4)
 	_wardrobe_box.add_child(_wardrobe_row)
 	_wardrobe_note = UiKit.wrapped_label("", 0, &"LabelSoft")
 	_wardrobe_note.name = "WardrobeNote"
@@ -136,6 +143,10 @@ func _ready() -> void:
 	_vigor = _fact_value(tr("UI_CLASS_VIGOR"))
 	_range = _fact_value(tr("UI_CLASS_RANGE"))
 	_ultimate = _fact_value(tr("UI_CLASS_FINISHER"))
+	# Longer translations can otherwise push the entire footer past the right edge.
+	_ultimate.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_ultimate.custom_minimum_size.x = 47
+	_ultimate.get_parent().get_parent().size_flags_stretch_ratio = 1.5
 	_goal = UiKit.wrapped_label("", 0, &"LabelSoft")
 	_goal.name = "JourneyGoal"
 	_goal.add_theme_font_size_override(&"font_size", 9)
@@ -148,6 +159,8 @@ func _ready() -> void:
 	notes.add_child(access_panel)
 	confirm_button = UiKit.button(tr("UI_CLASS_DEPART"), &"", Vector2(0, 26))
 	confirm_button.pressed.connect(func() -> void:
+		if is_instance_valid(practice):
+			return
 		var active_rt := RoundTableHeroes.active_hero(rt_state_path)
 		if (active_rt != &"" and RoundTableHeroes.is_unlocked(active_rt, GameState.chapters_cleared, rt_state_path)) or RunAccess.can_start(GameState.profile, Characters.valid_id(selected)):
 			confirmed.emit(selected))
@@ -160,14 +173,17 @@ func _ready() -> void:
 		departures.add_theme_constant_override(&"separation", 4)
 		page.add_child(departures)
 		confirm_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		confirm_button.add_theme_font_size_override(&"font_size", 10)
+		confirm_button.add_theme_font_size_override(&"font_size", 9)
 		departures.add_child(confirm_button)
-		reinforced_button = UiKit.button(tr("UI_REINFORCED_DEPART"), &"ButtonAlt", Vector2(0, 26))
+		reinforced_button = UiKit.button(tr("UI_REINFORCED_SHORT"), &"ButtonAlt", Vector2(0, 26))
 		reinforced_button.name = "ReinforcedButton"
+		reinforced_button.accessibility_name = tr("UI_REINFORCED_DEPART")
 		reinforced_button.tooltip_text = hint.text
 		reinforced_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		reinforced_button.add_theme_font_size_override(&"font_size", 10)
+		reinforced_button.add_theme_font_size_override(&"font_size", 9)
 		reinforced_button.pressed.connect(func() -> void:
+			if is_instance_valid(practice):
+				return
 			var active_rt := RoundTableHeroes.active_hero(rt_state_path)
 			if (active_rt != &"" and RoundTableHeroes.is_unlocked(active_rt, GameState.chapters_cleared, rt_state_path)) or RunAccess.can_start(GameState.profile, Characters.valid_id(selected)):
 				reinforced_confirmed.emit(selected))
@@ -176,7 +192,17 @@ func _ready() -> void:
 		page.add_child(confirm_button)
 	cancel_button = UiKit.button(tr("UI_BACK"), &"ButtonAlt", Vector2(0, 24))
 	cancel_button.pressed.connect(func() -> void: cancelled.emit())
-	page.add_child(cancel_button)
+	var footer := HBoxContainer.new()
+	footer.add_theme_constant_override("separation", 4)
+	page.add_child(footer)
+	cancel_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	footer.add_child(cancel_button)
+	practice_button = UiKit.button(tr("UI_DRILL_OPEN"), &"ButtonAlt", Vector2(0, 24))
+	practice_button.name = "Practice"
+	practice_button.add_theme_font_size_override("font_size", 9)
+	practice_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	practice_button.pressed.connect(open_practice)
+	footer.add_child(practice_button)
 	_bind_focus()
 	var initial_rt := RoundTableHeroes.active_hero(rt_state_path)
 	select(initial_rt if initial_rt != &"" else StringName(GameState.equipment_identity()))
@@ -187,6 +213,8 @@ func _ready() -> void:
 
 func _bind_focus() -> void:
 	var order: Array[Button] = choices.duplicate()
+	if _wardrobe_box != null and _wardrobe_box.visible:
+		order.append_array(_wardrobe_buttons)
 	if access_panel != null:
 		for node in access_panel.find_children("*", "Button", true, false):
 			var button := node as Button
@@ -196,6 +224,7 @@ func _bind_focus() -> void:
 		order.append(confirm_button)
 	if reinforced_button != null and not reinforced_button.disabled:
 		order.append(reinforced_button)
+	order.append(practice_button)
 	order.append(cancel_button)
 	for i in order.size():
 		var button := order[i]
@@ -211,7 +240,34 @@ func _bind_focus() -> void:
 		tab.focus_neighbor_bottom = tab.get_path_to(choices[i + 3] if i < 3 else order[6])
 	cancel_button.focus_neighbor_bottom = cancel_button.get_path_to(choices[0])
 
+func open_practice() -> void:
+	if is_instance_valid(practice) or is_instance_valid(fitting) or not is_visible_in_tree():
+		return
+	access_panel.cancel_confirmation()
+	_panel.hide()
+	practice = HeroPractice.new()
+	practice.name = "HeroPractice"
+	practice.closed.connect(_close_practice)
+	add_child(practice)
+
+func _close_practice() -> void:
+	practice.queue_free()
+	practice = null
+	_panel.show()
+	_bind_focus()
+	practice_button.grab_focus()
+
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(fitting):
+		if event.is_action(&"back") or event.is_action(&"ui_cancel") or (event is InputEventJoypadButton and event.button_index == JOY_BUTTON_B):
+			get_viewport().set_input_as_handled()
+			if event.is_released():
+				fitting.close()
+		elif event is InputEventJoypadButton:
+			UiKit.forward_menu_pad(event, get_viewport())
+		return
+	if is_instance_valid(practice):
+		return
 	if not is_visible_in_tree() or is_queued_for_deletion():
 		return
 	var pad := event as InputEventJoypadButton
@@ -333,10 +389,10 @@ func select(id: StringName) -> void:
 		access_panel.visible = true
 		_wardrobe_box.visible = true
 		var banner := _codex_banner(selected)
-		var eq_skin := WardrobeService.equipped_skin(selected, wardrobe_state_path)
+		var eq_skin := WardrobeLedger.worn(selected, wardrobe_state_path)
 		var custom_tex := WardrobeService.custom_art_texture(eq_skin)
 		_portrait.texture = custom_tex if custom_tex != null else (banner if banner != null else StoryArt.texture("characters/%s_portrait" % selected))
-		_portrait.modulate = Color.WHITE if custom_tex != null else WardrobeService.visual_tint(selected, wardrobe_state_path)
+		_portrait.modulate = Color.WHITE if custom_tex != null else WardrobeService.skin_data(eq_skin).tint
 		_description.text = tr(character.description_key if character.description_key != "" else data.description)
 		_tactic.text = Characters.tactic(selected) if character.tactic_key != "" else tr(data.tactic)
 		_vigor.text = str(data.stats.max_vigor)
@@ -354,7 +410,7 @@ func select(id: StringName) -> void:
 	for i in choices.size():
 		var card := choices[i] as CharacterCard
 		var tab_id := SELECTION_IDS[i]
-		var tab_skin := WardrobeService.equipped_skin(tab_id, wardrobe_state_path)
+		var tab_skin := WardrobeLedger.worn(tab_id, wardrobe_state_path)
 		var skin_portrait := WardrobeService.portrait_texture(tab_skin)
 		if skin_portrait != null:
 			card.set_portrait(skin_portrait)
@@ -424,22 +480,27 @@ func _refresh_wardrobe() -> void:
 		_wardrobe_row.remove_child(child)
 		child.queue_free()
 	_wardrobe_buttons.clear()
-	var equipped := WardrobeService.equipped_skin(selected, wardrobe_state_path)
+	var equipped := WardrobeLedger.worn(selected, wardrobe_state_path)
 	for entry in WardrobeService.SKINS:
 		var sid := str(entry.id)
-		var is_owned := WardrobeService.owns(sid, wardrobe_state_path)
+		var is_owned := WardrobeLedger.owns(sid, wardrobe_state_path)
 		var is_equipped := sid == equipped
 		var caption := tr(str(entry.name_key))
 		if is_equipped:
-			caption = "✓ " + caption
-		elif not is_owned and int(entry.gems) > 0:
-			caption = "%s %d" % [caption, int(entry.gems)]
-		var btn := UiKit.button(caption, &"" if is_equipped else &"ButtonAlt", Vector2(0, 20))
+			caption = "✓ " + caption + "\n" + tr("UI_SKIN_EQUIPPED")
+		else:
+			caption += "\n" + (tr("UI_SKIN_EQUIP") if is_owned else tr("UI_SHOP_GEMS") % int(entry.gems))
+		var btn := UiKit.button(caption, &"" if is_equipped else &"ButtonAlt", Vector2(0, 25))
 		btn.name = "Skin_" + sid
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		btn.clip_text = true
-		btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		btn.add_theme_font_size_override(&"font_size", 6)
+		btn.add_theme_font_size_override(&"font_size", 7)
+		btn.add_theme_constant_override("line_spacing", 0)
+		for state in [&"normal", &"hover", &"pressed", &"hover_pressed"]:
+			var style := UiKit.THEME.get_stylebox(state, &"Button" if is_equipped else &"ButtonAlt").duplicate() as StyleBox
+			style.content_margin_top = 1
+			style.content_margin_bottom = 1
+			btn.add_theme_stylebox_override(state, style)
+		btn.accessibility_name = tr("UI_FIT_PREVIEW") + " · " + caption
 		btn.pressed.connect(_on_skin_pressed.bind(sid))
 		_wardrobe_row.add_child(btn)
 		_wardrobe_buttons.append(btn)
@@ -447,35 +508,42 @@ func _refresh_wardrobe() -> void:
 	_wardrobe_note.text = tr(str(cur.desc_key))
 
 
-func _on_skin_pressed(skin_id: String) -> void:
-	var sdata := WardrobeService.skin_data(skin_id)
-	var sname := tr(str(sdata.name_key))
-	if WardrobeService.owns(skin_id, wardrobe_state_path):
-		var eq_res: Dictionary
-		if transact.is_valid():
-			eq_res = transact.call("skin_equip", StringName("%s:%s" % [selected, skin_id]), wardrobe_state_path)
-		else:
-			eq_res = WardrobeService.equip_skin(selected, skin_id, wardrobe_state_path)
-		if eq_res.get("ok", false):
-			UiKit.play_sfx(&"clear")
-			select(selected)
-			_wardrobe_note.text = tr("UI_SKIN_EQUIPPED_MSG") % sname
+func _on_skin_pressed(sid: String) -> void:
+	if is_instance_valid(fitting) or is_instance_valid(practice) or not _panel.is_visible_in_tree():
 		return
-	var unlock_res: Dictionary
-	if transact.is_valid():
-		unlock_res = transact.call("skin_unlock", StringName(skin_id), wardrobe_state_path)
-	else:
-		var snap := {"profile": GameState.profile, "equipment": GameState.equipment}
-		unlock_res = WardrobeService.unlock_skin(snap, skin_id, wardrobe_state_path)
-	if unlock_res.get("ok", false):
-		WardrobeService.equip_skin(selected, skin_id, wardrobe_state_path)
-		UiKit.play_sfx(&"evolve")
-		select(selected)
-		_wardrobe_note.text = tr("UI_SKIN_UNLOCKED_MSG") % sname
-	else:
-		var hint_key := str(sdata.pass_hint_key)
-		var base_msg := ShopPanel.message(unlock_res)
-		_wardrobe_note.text = "%s · %s" % [base_msg, tr(hint_key)] if not hint_key.is_empty() else base_msg
+	access_panel.cancel_confirmation()
+	_panel.hide()
+	fitting = OutfitFitting.new(selected, sid, wardrobe_state_path)
+	fitting.dismissed.connect(_dismiss_fitting.bind(sid))
+	fitting.confirmed.connect(_confirm_fitting.bind(sid, selected))
+	add_child(fitting)
+
+
+func _dismiss_fitting(sid: String) -> void:
+	fitting.hide()
+	fitting.queue_free()
+	remove_child(fitting)
+	fitting = null
+	_panel.show()
+	_bind_focus()
+	var chip := _wardrobe_row.get_node_or_null("Skin_" + sid) as Button
+	if chip != null:
+		chip.grab_focus()
+
+
+func _confirm_fitting(buy: bool, sid: String, hero: StringName) -> void:
+	if not is_instance_valid(fitting) or hero != selected or not transact.is_valid():
+		if is_instance_valid(fitting):
+			fitting.show_error("unavailable")
+		return
+	var result: Dictionary = transact.call("skin_unlock" if buy else "skin_equip", StringName("%s:%s" % [hero, sid]), wardrobe_state_path)
+	if not result.get("ok", false):
+		fitting.show_error(str(result.get("reason", "failed")))
+		return
+	UiKit.play_sfx(&"evolve" if buy else &"clear")
+	select(selected)
+	_dismiss_fitting(sid)
+	_wardrobe_note.text = tr("UI_SKIN_UNLOCKED_MSG" if buy else "UI_SKIN_EQUIPPED_MSG") % tr(WardrobeService.skin_data(sid).name_key)
 
 
 func _layout() -> void:
@@ -483,10 +551,11 @@ func _layout() -> void:
 	var safe := UiKit.safe_rect()
 	# On notched screens the same three facts fit on a single line below the tactic.
 	var spacious := safe.size.y >= 310.0
+	_portrait.custom_minimum_size.y = 34 if safe.size.y >= 348.0 else 26
 	_facts.add_theme_constant_override(&"separation", 3 if spacious else 2)
 	for value in [_vigor, _range, _ultimate]:
 		var contents := value.get_parent() as BoxContainer
-		contents.vertical = spacious
+		contents.vertical = true
 		contents.add_theme_constant_override(&"separation", 1 if spacious else 2)
 		var cell := contents.get_parent() as PanelContainer
 		cell.add_theme_stylebox_override(&"panel", _fact_paper if spacious else _compact_paper)

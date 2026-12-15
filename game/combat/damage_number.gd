@@ -51,7 +51,7 @@ func _ready() -> void:
 
 
 ## Keep the source position for ownership. Choose the initial ink position once, without RNG.
-func place_at(anchor: Vector2) -> void:
+func place_at(anchor: Vector2, others: Array[Node] = []) -> void:
 	global_position = anchor
 	var ink_radius := maxf(-_origin.x, _font_size * 0.4) + 1.0
 	var center := anchor + Vector2(0, _origin.y - _font_size * 0.4)
@@ -61,6 +61,28 @@ func place_at(anchor: Vector2) -> void:
 	var nearby := AttackTelegraph.warning_counts(get_tree(), center, ink_radius).x
 	if nearby > 0 and AttackTelegraph.warning_counts(get_tree(), center + Vector2.UP * lift, ink_radius).x < nearby:
 		_offset.y = -lift
+	# Leave warning avoidance in charge. For overlapping hits, try one adjacent
+	# column on each side without changing the source, drift, life or RNG stream.
+	if nearby > 0 or others.is_empty() or _clear_of_numbers(center, others):
+		return
+	var gap := ceilf(ink_radius * 2.0 + 5.0)
+	for dx: float in [gap, -gap]:
+		var candidate := center + Vector2(dx, 0)
+		if not Layout.ARENA_RECT.grow(-ink_radius).has_point(candidate):
+			continue
+		if _clear_of_numbers(candidate, others) and AttackTelegraph.warning_counts(get_tree(), candidate, ink_radius).x == 0:
+			_offset.x = dx
+			return
+
+
+func _clear_of_numbers(at: Vector2, others: Array[Node]) -> bool:
+	for other: DamageNumber in others:
+		if other.get_parent() != get_parent():
+			continue
+		var pos := other.global_position + other._offset + Vector2(0, other._origin.y - other._font_size * 0.4)
+		if absf(pos.y - at.y) < maxf(_font_size, other._font_size) + 2.0 and absf(pos.x - at.x) < 2.0 - _origin.x - other._origin.x:
+			return false
+	return true
 
 
 func _process(delta: float) -> void:

@@ -34,6 +34,7 @@ var meteor: MeteorPounceAbility
 var techniques: Array[TrickAbility] = []
 ## Per arena player. A revive reuses this instance, a full retry creates a new one.
 var landed_pairs: Dictionary[StringName, int] = {}
+const TECHNIQUE_PERIOD := 3
 var _technique_hits := 0
 var _all: Array[TrickAbility] = []
 
@@ -158,7 +159,7 @@ func primary_impact(hero: GoldiePlayer, at: Vector2, primary_id: int, direction:
 	if levels == Vector3i.ZERO:
 		return
 	_technique_hits += 1
-	if _technique_hits < 3:
+	if _technique_hits < TECHNIQUE_PERIOD:
 		return
 	_technique_hits = 0
 	for ability in techniques:

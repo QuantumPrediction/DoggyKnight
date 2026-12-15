@@ -530,9 +530,15 @@ UI_TACTIC_ROLL_STOP,停步後可再翻滾,Stop to reset roll,止まると再回�
 UI_TACTIC_ROLL_READY,起步可翻滾,Move to Roll,動き出しで回避
 UI_TACTIC_WAITING,等候下一波,Next wave soon,次の波を待機
 UI_TACTIC_ROLL_BUSY,動作完成後可翻滾,Roll after action,動作後に回避可
+UI_EVADE_SIDE,向側面閃,Sidestep,横へ避けよう
+UI_EVADE_ARC,離開扇形,Leave the arc,扇形から離れて
+UI_EVADE_PATH,避開路線,Clear the path,軌道を外そう
+UI_EVADE_ZONE,離開紅區,Leave red zone,赤い範囲の外へ
+UI_EVADE_RESUME,避開後再攻擊,Attack after dodging,回避してから攻撃
+UI_EVADE_BODY,先離開紅區，再找空檔反擊。,Leave the red zone before you strike.,赤い範囲を離れてから反撃しよう。
 UI_TACTIC_WARNING_TRACKING,瞄準追蹤中,Enemy tracking,狙われている
-UI_TACTIC_WARNING_LOCKED,預警內，先移開,In warning—move!,危険！すぐ離れて
-UI_TACTIC_WARNING_OVERLAP,預警重疊，移開,Overlapping danger!,重複予兆！回避
+UI_TACTIC_WARNING_LOCKED,預警內，先移開,Move clear!,危険！すぐ離れて
+UI_TACTIC_WARNING_OVERLAP,預警重疊，移開,Multiple threats!,重複予兆！回避
 UI_REINFORCED_DEPART,挑戰更多敵人,Extra Foes Challenge,強敵増援チャレンジ
 UI_REINFORCED_HINT,挑戰時，首兩關各多 4 隻敵方稻草人。,Adds 4 extra scarecrows to stages 1-1 & 1-2.,序盤2ステージにかかし兵が4体ずつ増えます。
 COMPANION_SHIELD_ECHO,石中劍的盾影,Shield Echo of Excalibur,岩の剣の盾影
@@ -755,7 +761,7 @@ UI_CHAR_CLOCK_CHANGED,裝置時間有變動；原有試玩仍可繼續。,Device
 UI_CHAR_TRIAL_USED,今天已使用一局試玩。,Today's trial has been used.,本日のお試しは使用済みです。
 UI_CHAR_TRIAL_AVAILABLE,今日還有一局試玩名額。,1 free trial available today.,本日のお試しが1回残っています。
 UI_CHAR_RESET_IN,下一次更新：%02d 小時 %02d 分鐘,Resets in %02dh %02dm,次の更新まで：%02d時間 %02d分
-UI_CHAR_START_TRIAL,開始一局試玩,Start Trial Run,お試し出撃する
+UI_CHAR_START_TRIAL,開始一局試玩,Trial Run,お試し出撃
 UI_CHAR_TRIAL_COMPLETE,這一章試玩已完成。可選擇已擁有的角色繼續旅途。,Chapter trial complete. Pick an owned hero to continue.,この章のお試しは完了しました。所持騎士で続けられます。
 UI_CHAR_BUNDLE_ACCESS,包含於成長基金或全角色包，可於王室商店解鎖。,Included in Growth Fund or All-Heroes Bundle in the Royal Shop.,成長ファンドまたは全騎士パック（王室ショップ）で解放可能。
 UI_CHAR_VISIT_NOTICE,六角獨立試玩 · 不影響冒險存檔,Roster Preview · Normal save untouched,6騎士独立プレビュー · 通常セーブに影響しません
@@ -898,6 +904,8 @@ UI_FORGE_COST_GEMS,%d 寶石,%d Gems,%d ジェム
 UI_FORGE_COST_HERO_SHARDS,%d 碎片,%d Shards,%d かけら
 UI_FORGE_SUCCESS,鍛造補給完成：%s,Forge complete: %s,鍛造補給完了：%s
 UI_FORGE_NEW_GEAR,獲得新史詩裝備：%s,New Epic Gear: %s,新エピック装備獲得：%s
+UI_FORGE_SAVE_FAILED,無法儲存鍛造進度，未扣款。,Could not save forge progress. Nothing spent.,鍛造を保存できません。消費はありません。
+UI_FORGE_WALLET_FULL,餘額將超出上限，未扣款。,Wallet limit reached. Nothing spent.,所持上限を超えるため消費はありません。
 UI_FORGE_INSUFFICIENT,餘額不足，可繼續冒險收集。,Not enough currency. Keep adventuring!,残高が足りません。冒険で集めよう！
 UI_SETTING_LANGUAGE,語言：%s,Language: %s,言語：%s
 UI_AD_DAILY_SUPPLY,王室免費寶石補給,Royal Daily Gem Supply,王室デイリー無料ジェム
@@ -1159,8 +1167,8 @@ UI_QUEST_CLAIMED_MSG,任務完成！+%d 經驗 · %s,Quest complete! +%d XP · %
 UI_PASS_TITLE,圓桌騎士通行證 · 第 1 季,Knight's Pass · Season 1,円卓騎士パス・シーズン1
 UI_PASS_LEVEL,等級 %d/%d · 經驗 %d/%d,Tier %d/%d · XP %d/%d,ランク %d/%d・XP %d/%d
 UI_PASS_UNLOCK_GOLDEN,啟用黃金通行證（%d 寶石）,Unlock Golden Pass (%d Gems),ゴールドパス解放（%d ジェム）
-UI_PASS_GOLDEN_ACTIVE,黃金通行證已啟用 · 3 倍獎勵,Golden Pass Active · 3x Value,ゴールドパス有効・3倍報酬
-UI_PASS_GOLDEN_UNLOCKED_MSG,已啟用黃金通行證！可領取全部黃金階獎勵。,Golden Pass unlocked! Claim all Golden rewards.,ゴールドパス解放！全ゴールド報酬を受取可能。
+UI_PASS_GOLDEN_ACTIVE,黃金通行證已啟用,Golden Pass active,ゴールドパス有効
+UI_PASS_GOLDEN_UNLOCKED_MSG,已啟用黃金通行證，可逐階領取已達成的獎勵。,Golden Pass active. Claim rewards for tiers reached.,ゴールドパス有効。到達した階の特典を受け取れます。
 UI_PASS_TRACK_FREE,免費,Free,無料
 UI_PASS_TRACK_GOLDEN,黃金,Golden,金枠
 UI_PASS_TIER_LABEL,第 %d 階,Tier %d,第%d階
@@ -1177,8 +1185,13 @@ UI_SKIN_SAKURA,櫻花武士,Sakura,桜侍マント
 UI_SKIN_SAKURA_DESC,緋櫻紋章織錦披風，微風中泛起櫻色光澤。,Crimson sakura crest mantle with blossom sheen.,緋桜紋の錦マント。華やかな桜色の輝き。
 UI_SKIN_ASTRAL,星辰王冠,Astral,星屑の王冠
 UI_SKIN_ASTRAL_DESC,阿瓦隆星穹聖袍，黃金通行證 30 階終極榮耀。,Avalon celestial mantle; Golden Pass Tier 30 prize.,アヴァロン星穹の聖衣。金パス30階の大賞。
-UI_SKIN_HINT_PASS_FREE,通行證免費 15 階可免費解鎖,Free at Pass Tier 15,パス無料15階で獲得可
-UI_SKIN_HINT_PASS_GOLD,黃金通行證 30 階專屬解鎖,Golden Pass Tier 30,金パス30階で獲得可
+UI_SKIN_HINT_PASS_FREE,%d 寶石直購或免費軌第 15 階取得,%d Gems or free track tier 15,%dジェムまたは無料枠15階で入手
+UI_SKIN_HINT_PASS_GOLD,%d 寶石直購或黃金軌第 30 階取得,%d Gems or golden track tier 30,%dジェムまたは金枠30階で入手
+UI_FIT_PREVIEW,試穿,Try on,試着
+UI_FIT_NO_STATS,只改外觀，不影響戰力。,Appearance only · No stat changes,見た目のみ。能力は変わりません。
+UI_FIT_OWNED,已擁有 · 換裝免費,Owned · Equip for free,所持済み・着替え無料
+UI_FIT_DUPLICATE,已有同款時只領該階其他獎勵，不退寶石。,Owned? Other tier rewards only. No Gem refund.,所持済みなら他の階報酬のみ。ジェム返還なし。
+UI_FIT_BUY,解鎖並穿戴,Buy & equip,解放して着替え
 UI_SKIN_EQUIPPED,穿戴中,Equipped,装備中
 UI_SKIN_EQUIP,換上,Equip,着替え
 UI_SKIN_UNLOCK_GEMS,%d 寶石解鎖,Unlock (%d Gems),%d ジェム解放
@@ -1216,6 +1229,42 @@ UI_PRIVACY_CLOUD_OFFLINE,本機離線存檔（雲端待機中）,Local Save (Clo
 UI_PRIVACY_CLOUD_LIVE,雲端存檔已連線,Cloud Save Active,クラウド保存有効
 UI_PRIVACY_CONSENT_SAVED_ON,已開啟匿名分析（離線模式僅記於本機）。,Analytics enabled (local buffer only while offline).,匿名分析をオンにしました（オフライン時は端末内のみ）。
 UI_PRIVACY_CONSENT_SAVED_OFF,已關閉匿名分析並清除本機紀錄。,Analytics disabled and local buffer cleared.,匿名分析をオフにし、端末内履歴を削除しました。
+UI_VALUE_BALANCE,花 %d 寶石 · 之後剩 %d,Spend %d Gems · %d left,%dジェム消費・残り%d
+UI_VALUE_SHORT,需要 %d 寶石 · 還差 %d,Cost %d Gems · Need %d more,%dジェム必要・あと%d
+UI_VALUE_READY,現在可以免費解鎖,Ready to unlock for free,今すぐ無料で解放可能
+UI_VALUE_EARN,還差 %d 金幣或 %d 角色碎片,%d more Coins or %d more Hero Shards,あと%dコインか騎士のかけら%d個
+UI_VALUE_LATER,可在選角頁用金幣或角色碎片解鎖。,Use Coins or Hero Shards in Hero Select.,騎士選択でコインやかけらを使えます。
+UI_VALUE_SINGLE,其餘角色分買 %s,Remaining heroes separately %s,残りの騎士を個別購入 %s
+UI_VALUE_FUND_ALT,其餘角色含成長基金 %s,Remaining heroes including Fund %s,残りの騎士と成長ファンド %s
+UI_VALUE_COMPARE,全角色組合 %s,All-Heroes Bundle %s,全騎士セット %s
+UI_VALUE_CHECK,按現有角色，分開取得更合適。,Separate offers cost no more for your roster.,個別購入でもセット以下の価格です。
+UI_VALUE_OWNED,角色已齊全,All heroes owned,全騎士を所持済み
+UI_VALUE_FUND_NEW,黎明騎士 · 啟用時解鎖,Dawn Knight · Unlocks on activation,ドーンナイト・購入時に解放
+UI_VALUE_FUND_HAVE,黎明騎士 · 已擁有,Dawn Knight · Already owned,ドーンナイト・所持済み
+UI_VALUE_FUND_READY,已達 %d 關 · 可補領 %d 寶石,%d cleared · %d Gems due,%dか所到達・%dジェム受取可能
+UI_VALUE_FUND_LATER,未達 %d 關 · 之後可得 %d 寶石,%d ahead · %d Gems later,未到達%dか所・今後%dジェム
+UI_VALUE_FUND_CLAIMED,已領 %d 關 · 共 %d 寶石,%d collected · %d Gems,%dか所受取済み・計%dジェム
+UI_VALUE_GEAR,裝備 %d 件 · 重複換 %d 星鐵,Gear %d · %d Iron for duplicates,装備%d点・重複分は星鉄%d個
+UI_VALUE_PACK,禮包內容 · 不包括角色,Pack contents · No heroes,パック内容・騎士なし
+UI_VALUE_PACK_OWNED,已擁有尋路葉盤，改領星鐵。,Owned Compass converts to Star-Iron.,所持済みの葉盤は星鉄に変換します。
+UI_VALUE_STORY,繼續冒險也可取得金幣、裝備和角色碎片。,Earn Coins and gear in battle. Recruit with Hero Shards.,冒険でコインや装備や騎士のかけらを入手できます。
+UI_VALUE_REPORT,查看初征禮包,View Starter Pack,初陣パックを見る
+UI_VALUE_MONTHLY,%d 次 · 每天領一次,Claim once a day · %d claims,1日1回・全%d回
+UI_VALUE_PER_CLAIM,每次 %d 寶石和 %d 金幣,%d Gems and %d Coins per claim,毎回%dジェムと%dコイン
+UI_VALUE_REMAIN,還可領 %d 次 · 共 %d 寶石,%d claims left · %d Gems in total,残り%d回・計%dジェム
+UI_VALUE_SKIP,當天沒領不扣次數。每天 UTC 0 時更新。,Missed days cost no claims. Resets at midnight UTC.,未受取日は回数を消費しません。毎日UTC 0時更新。
+UI_VALUE_MONTH_OK,啟用月卡,Activate,有効にする
+UI_VALUE_MONTH_CLAIM,今天可領 · 剩 %d 次,Claim today · %d left,本日受取可・残り%d回
+UI_VALUE_MONTH_DONE,下次再領 · 剩 %d 次,Next reset · %d left,次回更新後・残り%d回
+UI_VALUE_MONTH_NEW,還可領 %d 次。啟用時不會自動領取。,%d claims left. Claim manually after activation.,残り%d回。特典は手動で受け取れます。
+UI_VALUE_PATROL,生效時巡邏金幣增加 %d%%,Patrol Coins +%d%% while active,有効中は巡回コイン+%d%%
+UI_VALUE_GOLD,黃金軌 · 另行領取,Gold · Manual claims,金枠・個別に受取
+UI_VALUE_GOLD_READY,啟用後可補領 %d 階 · %d 寶石,Unlock · %d tiers · %d Gems,解放後受取可能 %d階・%dジェム
+UI_VALUE_GOLD_ACTIVE,黃金軌可領 %d 階 · %d 寶石,Gold · %d ready · %d Gems,金枠受取可能 %d階・%dジェム
+UI_VALUE_FREE,免費軌可領 %d 階 · %d 寶石,Free · %d ready · %d Gems,無料枠受取可能 %d階・%dジェム
+UI_VALUE_GOLD_FUTURE,尚未達階 · 黃金軌另有 %d 寶石,Later golden tiers · %d Gems,未到達の金枠・%dジェム
+UI_VALUE_GOLD_OK,啟用黃金軌,Unlock,解放
+UI_VALUE_SAVE,未能保存。請檢查進度後再試。,Save failed. Check progress before retrying.,保存失敗。進行を確認してください。
 UI_MONTHLY_TITLE,王室月卡祝福,Royal Blessing,王室マンスリー
 UI_MONTHLY_DESC,日領 50 寶石＋120 金幣 · 巡邏+10%,50 Gems + 120 Coins/day · +10% Patrol,毎日50ジェム＋120コイン・巡回+10%
 UI_MONTHLY_TAG_5X,5 倍超值,5× Value,5倍お得
@@ -1477,3 +1526,43 @@ RELIC_PAW_CHARM_NAME,黃金肉球護符,Golden Paw Charm,黄金の肉球お守�
 RELIC_PAW_CHARM_DESC,忠誠 +16%、移速 +6%,"+16% Loyalty Gain, +6% Speed",忠誠+16%、移動速度+6%
 RELIC_CAMELOT_CROWN_NAME,卡美洛王冠,Crown of Camelot,キャメロットの王冠
 RELIC_CAMELOT_CROWN_DESC,攻擊 +10%、必殺 +18%、減傷 6%,"+10% Attack, +18% Ult, 6% Reduction",攻撃+10%、必殺+18%、被ダメ-6%
+UI_DRILL_OPEN,免費練習,Practice,無料練習
+UI_DRILL_TITLE,圓桌練習場,Practice yard,円卓の練習場
+UI_DRILL_EXPLAIN,選兩位騎士輪流上場。每位 45 秒。,Try a pair of heroes for 45 seconds each.,2人の英雄で各45秒ずつ練習しよう。
+UI_DRILL_SHIELD,金毛騎士與聖盾守衛,Knight & Warden,騎士と守護者
+UI_DRILL_STORM,月光賢者與風暴術士,Sage & Weaver,賢者と術師
+UI_DRILL_LOCAL,免費離線練習。不消耗每日試玩次數，也不改變冒險進度。,Free offline practice. Your daily trial and story progress stay intact.,無料のオフライン練習。お試し回数と冒険の進行に影響しません。
+UI_DRILL_FIRST,誰先上場？,Who goes first?,どちらから？
+UI_DRILL_RULE,同一組稻草人，兩場都不帶裝備。稻草人會一直留在場上。,Same training dummies. No gear. Targets stay up for both rounds.,同じかかしで装備なし。かかしは何度でも攻撃できます。
+UI_DRILL_PAUSE,暫停,Pause,停止
+UI_DRILL_MOVE,拖動移動，放手攻擊,Drag to move · Release to attack,ドラッグで移動・離して攻撃
+UI_DRILL_LANE,紅線來了，留意腳下,Watch the red lane,赤い線に注意
+UI_DRILL_SWING,靠近稻草人後停步,Stop near a dummy,かかしのそばで止まろう
+UI_DRILL_BLOCK,格擋成功,Blocked,ガード成功
+UI_DRILL_COUNTER,反擊命中,Counter hit,反撃成功
+UI_DRILL_RUNE,連雷符 · 每三擊跳雷,Arc Rune · Every third hit,連雷符・3撃ごとに連鎖
+UI_DRILL_EXIT,離開練習,Leave practice,練習をやめる
+UI_DRILL_HALF,第一場完成,First round done,1戦目終了
+UI_DRILL_SAME,換一位英雄，試試相同的 45 秒。,Same 45 seconds. Try the other hero.,もう1人で同じ45秒に挑戦。
+UI_DRILL_REPLAY,想再玩誰？,Play again?,もう一度遊ぶ？
+UI_DRILL_THINK,剛才哪個動作改變了結果？也可以到此為止。,Which move made a difference? You can also stop here.,どの動きで結果が変わった？ここで終えても大丈夫。
+UI_DRILL_STOP,不再重玩,No replay,ここで終了
+UI_DRILL_REVIEW,練習紀錄,Round results,練習記録
+UI_DRILL_WARDEN_STATS,格擋 %d 次 · 反擊 %d 次,Blocks %d · Counters %d,ガード %d回・反撃 %d回
+UI_DRILL_STORM_STATS,蓄滿 %d 次 · 轉向 %d 次 · 多目標 %d 次 · 跳雷 %d 次,Charges %d · Turns %d · Multi-hits %d · Jumps %d,充電 %d回・転向 %d回・複数命中 %d回・連鎖 %d回
+UI_DRILL_ARC_STATS,命中 %d 次 · 跳雷 %d 次,Hits %d · Jumps %d,命中 %d回・連鎖 %d回
+UI_DRILL_BASE_STATS,命中 %d 次 · 避開 %d 次,Hits %d · Dodges %d,命中 %d回・回避 %d回
+UI_DRILL_VIEW,查看參考價格,View sample prices,参考価格を見る
+UI_DRILL_AGAIN,重新選組,New pairing,組み直す
+UI_DRILL_STUDY,價格意向調查,Price survey,価格アンケート
+UI_DRILL_NO_CHARGE,只作意向測試。不扣款、不發貨、不上傳。,Research only. No charge or unlock. Nothing is sent.,アンケートです。課金・付与・送信はありません。
+UI_DRILL_OWNED,已擁有,Owned,取得済み
+UI_DRILL_PACK,%d 金幣、%d 寶石、%s Lv.1。沒有英雄。,%d coins + %d gems + %s Lv.1. No hero.,%dコイン・%d宝石・%s Lv.1。英雄なし。
+UI_DRILL_FULL,永久解鎖這位英雄,Permanent hero unlock,この英雄を永久解放
+UI_DRILL_PICK_HERO,我會選英雄,Prefer the hero,英雄を選ぶ
+UI_DRILL_PICK_PACK,我會選禮包,Prefer the pack,パックを選ぶ
+UI_DRILL_FREE,繼續免費玩,Stay free,無料で続ける
+UI_DRILL_DONE,本次選擇,Your choices,今回の選択
+UI_DRILL_REPLAYED,重玩 · %s,Replay · %s,再挑戦・%s
+UI_DRILL_PREFERENCE,意向 · %s,Preference · %s,選択・%s
+UI_REINFORCED_SHORT,挑戰更多敵人,Extra Foes,敵を増やす

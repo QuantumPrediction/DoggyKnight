@@ -565,26 +565,25 @@ func _character_transaction(action: String, id: StringName, currency: String = "
 	if state != State.TITLE or _switching:
 		return {"ok": false, "reason": "unavailable"}
 	var service := SaveService.new(save_store)
-	if action == "skin_equip":
+	if action in ["skin_equip", "skin_unlock"]:
 		var parts := String(id).split(":")
 		if parts.size() != 2:
 			return {"ok": false, "reason": "invalid"}
-		var w_path := currency if not currency.is_empty() else WardrobeService.STATE_PATH
-		var eq_res := WardrobeService.equip_skin(StringName(parts[0]), parts[1], w_path)
-		if eq_res.get("ok", false) and analytics != null:
-			analytics.log_event(&"skin_equip", {"hero": parts[0], "skin_id": parts[1]})
-		return eq_res
-	if action == "skin_unlock":
-		var w_path := currency if not currency.is_empty() else WardrobeService.STATE_PATH
 		var skin_res := service.commit(_save_snapshot(), func(candidate: Dictionary) -> Dictionary:
-			return WardrobeService.prepare_unlock(candidate, String(id), w_path))
+			if not _attach_wardrobe(candidate.profile):
+				return {"ok": false, "reason": "save_failed"}
+			return WardrobeLedger.change(candidate, StringName(parts[0]), parts[1], action == "skin_unlock"))
 		if skin_res.get("ok", false):
 			GameState.profile = skin_res.saved.profile
 			GameState.equipment = skin_res.saved.equipment
 			skin_res.erase("saved")
-			WardrobeService.commit_unlock(skin_res, w_path)
+			if not save_store is CommerceMockSaveStore and parts[1] != "default":
+				GameCenterService.unlock("royal_wardrobe")
 			if analytics != null:
-				analytics.log_event(&"skin_unlock", {"skin_id": String(id), "cost_gems": int(skin_res.cost_gems)})
+				if action == "skin_equip":
+					analytics.log_event(&"skin_equip", {"hero": parts[0], "skin_id": parts[1]})
+				else:
+					analytics.log_event(&"skin_unlock", {"skin_id": parts[1], "cost_gems": int(skin_res.cost_gems)})
 		return skin_res
 	var result := service.commit(_save_snapshot(), func(candidate: Dictionary) -> Dictionary:
 		var profile: Dictionary = candidate.profile
@@ -614,32 +613,52 @@ func _sync_owned_heroes() -> void:
 		GameCenterService.sync_roster(GameState.chapters_cleared, GameState.profile)
 
 
+func _attach_wardrobe(profile: Dictionary) -> bool:
+	var source := CommerceMockSaveStore.WARDROBE_PATH if save_store is CommerceMockSaveStore else WardrobeService.STATE_PATH
+	return WardrobeLedger.import_legacy(profile, source, _pass_path())
+
+
+func _pass_path() -> String:
+	return CommerceMockSaveStore.PASS_PATH if save_store is CommerceMockSaveStore else KnightPass.STATE_PATH
+
+
 func _retention_transaction(action: String, state_path: String = RetentionRewards.STATE_PATH,
 		day_override: String = "", now_unix: int = 0) -> Dictionary:
 	if state != State.TITLE or _switching:
 		return {"ok": false, "reason": "unavailable"}
+	var simulated := save_store is CommerceMockSaveStore
+	if simulated and (action.begins_with("quest:") or action.begins_with("pass_")):
+		state_path = _pass_path()
 	var service := SaveService.new(save_store)
-	var result := service.commit(_save_snapshot(), func(candidate: Dictionary) -> Dictionary:
+	var change := func(candidate: Dictionary, path: String) -> Dictionary:
 		if action == "checkin":
-			return RetentionRewards.prepare_checkin(candidate, state_path, day_override)
+			return RetentionRewards.prepare_checkin(candidate, path, day_override)
 		if action == "patrol":
-			return RetentionRewards.prepare_patrol(candidate, GameState.chapters_cleared, state_path, now_unix)
+			return RetentionRewards.prepare_patrol(candidate, GameState.chapters_cleared, path, now_unix, CommerceMockSaveStore.MONTHLY_PATH if simulated else MonthlyBlessing.STATE_PATH)
 		if action.begins_with("quest:"):
-			return KnightPass.prepare_claim_quest(candidate, action.substr(6), state_path, day_override, "", now_unix)
+			return KnightPass.prepare_claim_quest(candidate, action.substr(6), path, day_override, "", now_unix)
 		if action == "pass_golden":
-			return KnightPass.prepare_unlock_golden(candidate, state_path, day_override, "", now_unix)
+			return KnightPass.prepare_unlock_golden(candidate, path, day_override, "", now_unix)
 		if action.begins_with("pass_tier:"):
 			var parts := action.split(":")
 			if parts.size() == 3:
-				return KnightPass.prepare_claim_tier(candidate, int(parts[2]), parts[1], state_path, day_override, "", now_unix)
+				var tier := KnightPass.prepare_claim_tier(candidate, int(parts[2]), parts[1], path, day_override, "", now_unix)
+				if tier.get("ok", false) and not tier.reward.skin.is_empty() and not _attach_wardrobe(candidate.profile):
+					return {"ok": false, "reason": "save_failed"}
+				return WardrobeLedger.include_tier(candidate, tier)
 		if action.begins_with("endless_milestone:"):
 			var wave := int(action.substr(18))
-			return EndlessSeason.prepare_claim_milestone(candidate, wave, state_path, "", now_unix)
+			return EndlessSeason.prepare_claim_milestone(candidate, wave, path, "", now_unix)
 		if action.begins_with("rt_unlock:"):
 			var rt_id := StringName(action.substr(10))
-			var rt_path := state_path if state_path != RetentionRewards.STATE_PATH else RoundTableHeroes.STATE_PATH
+			var rt_path := path if path != RetentionRewards.STATE_PATH else RoundTableHeroes.STATE_PATH
 			return RoundTableHeroes.prepare_unlock(candidate, rt_id, GameState.chapters_cleared, rt_path)
-		return {"ok": false, "reason": "invalid"})
+		return {"ok": false, "reason": "invalid"}
+	var result: Dictionary
+	if action.begins_with("quest:") or action.begins_with("pass_"):
+		result = ClaimCheckout.commit(service, _save_snapshot(), state_path, change)
+	else:
+		result = service.commit(_save_snapshot(), change.bind(state_path))
 	if result.get("ok", false):
 		GameState.profile = result.saved.profile
 		GameState.equipment = result.saved.equipment
@@ -653,15 +672,12 @@ func _retention_transaction(action: String, state_path: String = RetentionReward
 			if analytics != null:
 				analytics.log_event(&"retention_claim", {"kind": "patrol"})
 		elif action.begins_with("quest:"):
-			KnightPass.commit_claim_quest(result, state_path)
 			if analytics != null:
 				analytics.log_event(&"quest_claim", {"quest_id": str(result.quest_id), "xp": int(result.xp)})
 		elif action == "pass_golden":
-			KnightPass.commit_unlock_golden(result, state_path)
 			if analytics != null:
 				analytics.log_event(&"pass_golden_unlock", {"cost_gems": int(result.cost_gems)})
 		elif action.begins_with("pass_tier:"):
-			KnightPass.commit_claim_tier(result, state_path)
 			if analytics != null:
 				analytics.log_event(&"pass_tier_claim", {"tier": int(result.tier), "track": str(result.track)})
 		elif action.begins_with("endless_milestone:"):
@@ -692,12 +708,12 @@ func _on_quest_enemy_died(_enemy_id: StringName, _pos: Vector2, _exp_val: int) -
 
 func _flush_quest_kills() -> void:
 	if _pending_quest_kills > 0:
-		KnightPass.record_event(&"enemy_defeat", _pending_quest_kills)
+		KnightPass.record_event(&"enemy_defeat", _pending_quest_kills, _pass_path())
 		_pending_quest_kills = 0
 
 
 func _on_quest_minigame_finished(_id: StringName, _score: int, _grade: int) -> void:
-	KnightPass.record_event(&"camp_minigame", 1)
+	KnightPass.record_event(&"camp_minigame", 1, _pass_path())
 
 
 func _begin_profile_run(mode: String, number: int) -> bool:
@@ -729,6 +745,8 @@ func _begin_profile_run(mode: String, number: int) -> bool:
 func _load_save() -> void:
 	var data := save_store.read()
 	GameState.profile = ProfileState.sanitize(data.get("profile", {}))
+	if not _attach_wardrobe(GameState.profile):
+		push_warning("Cannot import legacy wardrobe. Outfit purchases will require a readable source.")
 	GameState.select_character(GameState.profile.selected_character)
 	GameState.guard_lesson_done = bool(data.get("guard_lesson_done", false))
 	GameState.equipment = EquipmentInventory.sanitize(data.get("equipment", {}))
@@ -795,6 +813,8 @@ func show_title() -> void:
 	_screen = _add_ui(FlowParts.TITLE, _screen_layer)
 	if PlayLog.first_visit and "new_game_button" in _screen:
 		_screen.new_game_button.pressed.connect(PlayLog.begin_visit)
+	if _screen != null and "journey_pass_path" in _screen:
+		_screen.journey_pass_path = _pass_path()
 	FlowParts.call_if_present(_screen, &"setup", [has_save()])
 	FlowParts.call_if_present(_screen, &"set_character_action", [_character_transaction])
 	FlowParts.call_if_present(_screen, &"set_retention_action", [_retention_transaction])
@@ -1069,9 +1089,9 @@ func _on_level_cleared() -> void:
 	if chapter.is_last(_level_index):
 		GameState.chapter_cleared = true    # 打完一章(第一章:解鎖困難模式與無盡試煉;立即存檔)
 		GameState.chapters_cleared = maxi(GameState.chapters_cleared, _run_chapter)   # 解鎖下一章
-		KnightPass.record_event(&"boss_defeat", 1)
+		KnightPass.record_event(&"boss_defeat", 1, _pass_path())
 	_flush_quest_kills()
-	KnightPass.record_event(&"stage_clear", 1)
+	KnightPass.record_event(&"stage_clear", 1, _pass_path())
 	if analytics != null:
 		analytics.log_event(&"stage_complete", _stage_fields())
 	_clear_record = _record_stars(level)
@@ -2457,7 +2477,7 @@ func _equipment_transaction(action: String, id: String, hero: String, slot: Stri
 	if result.ok and action == "upgrade" and GameCenterService.forged_epic(id):
 		GameCenterService.unlock("epic_forge")
 	if result.ok and action in ["buy", "upgrade"]:
-		KnightPass.record_event(&"forge_action", 1)
+		KnightPass.record_event(&"forge_action", 1, _pass_path())
 	return result
 
 
@@ -2593,13 +2613,23 @@ func _mock_next_milestone() -> void:
 func _queue_starter_invitation() -> void:
 	var result_screen := _screen
 	await get_tree().create_timer(CommerceCatalog.RULES.starter_offer_delay_seconds).timeout
-	if is_inside_tree() and is_instance_valid(result_screen) and result_screen == _screen:
-		_maybe_starter_invitation()
+	if not is_inside_tree() or not is_instance_valid(result_screen) or result_screen != _screen:
+		return
+	if _starter_available() and result_screen.has_method("offer_starter"):
+		result_screen.offer_starter(func() -> void:
+			if is_instance_valid(result_screen) and result_screen == _screen:
+				_maybe_starter_invitation())
+
+func _starter_available() -> bool:
+	var profile := GameState.profile
+	return (state == State.RESULTS and not _switching and _commerce_panel == null
+			and not _clear_record.get("save_pending", false)
+			and profile.commerce.completed_play_seconds >= CommerceCatalog.RULES.starter_offer_min_seconds
+			and not profile.commerce.starter_offer_seen and CommerceCatalog.starter_eligible(profile)
+			and not CommerceCatalog.owned(profile, CommerceCatalog.product("starter_pack")))
 
 func _maybe_starter_invitation() -> void:
-	if GameState.profile.commerce.completed_play_seconds < CommerceCatalog.RULES.starter_offer_min_seconds:
-		return
-	if state != State.RESULTS or _commerce_panel != null or _clear_record.get("save_pending", false) or not CommerceCatalog.starter_eligible(GameState.profile) or GameState.profile.commerce.starter_offer_seen or CommerceCatalog.owned(GameState.profile, CommerceCatalog.product("starter_pack")):
+	if not _starter_available():
 		return
 	var result := SaveService.new(save_store).commit(_save_snapshot(), func(candidate: Dictionary) -> Dictionary:
 		candidate.profile.commerce.starter_offer_seen = true
@@ -2607,6 +2637,8 @@ func _maybe_starter_invitation() -> void:
 	if not result.get("ok", false):
 		return
 	_adopt_purchase_save(result.saved)
+	if is_instance_valid(_screen) and _screen.has_method("retire_starter"):
+		_screen.retire_starter()
 	var invitation := StarterInvitation.new()
 	invitation.dismissed.connect(_close_commerce)
 	invitation.shop_requested.connect(func() -> void:

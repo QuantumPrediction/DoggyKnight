@@ -1,12 +1,15 @@
-# 《黃金騎士》`v1.2.0` — Soul & Depth Leap 驗收紀錄
+# 《黃金騎士》`v1.2.0` — Soul & Depth Leap ＋ PR #72–#77 完整合流驗收紀錄
 
-2026-12-15 · 分支 `antigravity/v1.2-soul-and-depth`（基準 `claude/sleepy-hawking-8cvkvl` @ `b328b67`）· Godot `4.7.2.stable.official.ed1daf0bf`
+2026-12-15 · 分支 `antigravity/v1.2-soul-and-depth`（完整整併主線 `#72–#76` @ `854c89b`、草稿 `#77` @ `2041f3f` 與 `v1.2.0` 三大支柱）· Godot `4.7.2.stable.official.ed1daf0bf`
 
-**狀態：Draft PR 待審核（未合併、未開啟 5 大 live SDK 旗標、未變更線上試玩站）。**
+**狀態：Draft PR #78 待審核（未合併、未開啟 5 大 live SDK 旗標、未變更線上試玩站）。**
 
 ---
 
-## 一、三大支柱實作清單
+## 一、三大支柱與 PR #72–#77 合流實作清單
+
+### 整合 ChatGPT PR #72–#77 全量成果
+- 鍛造十抽保底隔離與失效商品卡防重扣（#73）、統一戰鬥閃避／反擊提示與數字分離（#74）、圓桌免費雙英雄練習場（#75）、戰後自選新手包／商品進度比價／月卡與通行證扣款確認（#76），以及衣櫃同動作試穿、戰鬥外觀繪製、主檔原子扣款穿戴與重複通行證權益保障（#77）。
 
 ### Pillar A — 構築深度與長期重玩（Build Depth & Replayability）
 - **10 種全新跨把戲與三招共鳴（[`game/progression/royal_synergies.gd`](../../../game/progression/royal_synergies.gd)，與既有 3 組雙招連攜合計 `13` 種實戰共鳴）**：
@@ -32,17 +35,17 @@
 
 ---
 
-## 二、全量實測驗證數據
+## 二、合流後全量實測驗證數據
 
 | 驗證項目 | 實測結果 | 備註 |
 | :--- | :--- | :--- |
-| **Godot 完整回歸（`tools/run_tests.sh`）** | **`1,368 / 1,368 PASS`** ✅ | 含 12 項新增 `test_v12_soul_and_depth.gd`；0 失敗、0 損壞檔案、0 腳本錯誤 |
+| **Godot 完整回歸（`tools/run_tests.sh`）** | **`1,419 / 1,419 PASS`** ✅ | 含 PR #73–#77 全部專項測試＋12 項 `test_v12_soul_and_depth.gd`；0 失敗、0 損壞 |
 | **Web 傳輸與試玩回歸（`tests/web/*.test.cjs`）** | **`32 / 32 PASS`** ✅ | 無跳過 |
-| **原生手機上架預檢（`preflight_mobile.py`）** | **`7 / 7 PASS`** ✅ | 5 大 live SDK 旗標全數 `false`；估算 PCK `77.12 MiB` |
-| **三語本地化與字型（`zh_TW`／`en`／`ja`）** | **`1,826 / 1,826`** ✅ | `1,415` 介面鍵（新增 96 鍵）＋`411` 劇情鍵；`StorySans`/`StorySerif` 重建 2,255 字碼、**0 缺字** |
-| **實機匯出 Android PCK** | **`80,311,552 B`（`76.5911 MiB`）** ✅ | `< 80 MiB` 上限（尚餘 `+3.41 MiB`），外部隔離讀回 `PACK_OK`＋`ART04_PCK_OK`＋`OFFLINE_REWARDS_PCK_OK`＋`V12_SOUL_PCK_OK` |
-| **實機匯出 iOS PCK** | **`80,311,600 B`（`76.5911 MiB`）** ✅ | `< 80 MiB` 上限（尚餘 `+3.41 MiB`），外部隔離讀回四項探針全通過 |
-| **實機 OpenGL 目視審計（Xvfb `:99` + Mesa 4.5）** | **6 張實圖存檔通過** ✅ | 涵蓋 `390×844` iPhone（EN／JA／營地榮譽牆／頭目運鏡腳印）與 `1024×768` iPad（旅途手記／軍械工坊） |
+| **原生手機上架預檢（`preflight_mobile.py`）** | **`7 / 7 PASS`** ✅ | 5 大 live SDK 旗標全數 `false`；估算 PCK `77.21 MiB` |
+| **三語本地化與字型（`zh_TW`／`en`／`ja`）** | **`1,915 / 1,915`** ✅ | `1,504` 介面鍵＋`411` 劇情鍵；`StorySans`/`StorySerif` 重建 2,255 字碼、**0 缺字** |
+| **實機匯出 Android PCK** | **`80,390,624 B`（`76.6665 MiB`）** ✅ | `< 80 MiB` 上限（尚餘 `+3.33 MiB`），外部隔離讀回 `PACK_OK`＋`ART04_PCK_OK`＋`OFFLINE_REWARDS_PCK_OK`＋`V12_SOUL_PCK_OK` |
+| **實機匯出 iOS PCK** | **`80,390,672 B`（`76.6665 MiB`）** ✅ | `< 80 MiB` 上限（尚餘 `+3.33 MiB`），外部隔離讀回四項探針全通過 |
+| **實機 OpenGL 目視審計（Xvfb `:99` + Mesa 4.5）** | **6 張 `v1.2` 實圖＋PR #74–#77 紀錄全保留** ✅ | 涵蓋 `390×844` iPhone（EN／JA／營地榮譽牆／頭目運鏡腳印）與 `1024×768` iPad（旅途手記／軍械工坊） |
 
 ---
 

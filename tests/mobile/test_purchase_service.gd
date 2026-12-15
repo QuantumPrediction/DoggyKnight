@@ -260,3 +260,21 @@ func test_overlapping_calls_are_rejected_until_purchase_finishes() -> void:
 	await wait_frames(6)
 	assert_eq(saved.equipment.gems, 120)
 	assert_false(service.is_busy())
+
+
+func test_replayed_mock_receipt_and_restore_cannot_undo_a_committed_forge() -> void:
+	saved.equipment.forge.position = 9
+	var purchase := await service.purchaseProduct("gems_120")
+	assert_true(purchase.ok)
+	var receipt := provider.customer_info()
+	receipt.merge({"transaction_id": purchase.receipt.transaction_id, "product_id": "gems_120"})
+	var tx := SaveService.new(store).commit(saved, ForgeExchange.transact.bind("forge_chest_1"))
+	assert_eq(tx.epic_hits, 1)
+	saved = tx.saved
+	var after: Dictionary = saved.equipment.duplicate(true)
+	assert_eq(after.gems, 80)
+	assert_eq(ForgeExchange.pulls_to_pity(after), 10)
+	assert_true(service._deliver(receipt).get("duplicate", false))
+	assert_true((await service.restorePurchases()).ok)
+	assert_eq(store.read().equipment, after)
+	assert_eq(saved.equipment, after)

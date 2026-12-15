@@ -80,7 +80,7 @@ func test_sfx_play_fanfare_respects_sound_toggle() -> void:
 func test_shop_forge_loot_reveal_card_and_pity_highlight() -> void:
 	LocaleService.apply_locale("en", false)
 	GameState.equipment.gems = 400
-	GameState.equipment.reward_serial = 9 # Pull #10 triggers Epic Pity!
+	GameState.equipment.forge.position = 9 # Pull #10 triggers Epic Pity!
 	var store := CommerceMockSaveStore.new()
 	store.delete()
 	var service := PurchaseService.new(

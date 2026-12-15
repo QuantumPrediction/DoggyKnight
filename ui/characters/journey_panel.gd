@@ -16,6 +16,8 @@ var day_override: String = ""
 var week_override: String = ""
 var now_unix_override: int = 0
 var active_tab: String = "rewards"
+var _review_gold := false
+var _gold_confirm: Button
 
 var _panel: PanelContainer
 var _tabs_row: HBoxContainer
@@ -95,6 +97,7 @@ func _ready() -> void:
 func select_tab(tab_id: String) -> void:
 	if not TAB_IDS.has(tab_id):
 		return
+	_review_gold = false
 	active_tab = tab_id
 	_scroll.scroll_vertical = 0
 	_render_body()
@@ -129,6 +132,7 @@ func _refresh_tab_styles() -> void:
 
 func _render_body() -> void:
 	_refresh_tab_styles()
+	_gold_confirm = null
 	for child in _notes.get_children():
 		_notes.remove_child(child)
 		child.queue_free()
@@ -157,7 +161,10 @@ func _render_body() -> void:
 		button.focus_previous = button.get_path_to(_cards[posmod(i - 1, _cards.size())])
 		button.focus_neighbor_bottom = button.focus_next
 		button.focus_neighbor_top = button.focus_previous
-	_back.grab_focus()
+	if _review_gold and is_instance_valid(_gold_confirm):
+		_gold_confirm.get_parent().get_child(0).grab_focus()
+	else:
+		_back.grab_focus()
 
 
 func _render_rewards_tab() -> void:
@@ -331,14 +338,14 @@ func _render_pass_tab() -> void:
 	header_box.add_child(hcol)
 
 	var pass_banner := pass_banner_texture()
-	if pass_banner != null:
+	if pass_banner != null and not _review_gold:
 		var banner_rect := TextureRect.new()
 		banner_rect.name = "PassSeasonBanner"
 		banner_rect.texture = pass_banner
 		banner_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		banner_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		banner_rect.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-		banner_rect.custom_minimum_size = Vector2(0, 44)
+		banner_rect.custom_minimum_size = Vector2(0, 32 if UiKit.safe_rect().size.y < 350 else 44)
 		banner_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hcol.add_child(banner_rect)
 
@@ -360,18 +367,46 @@ func _render_pass_tab() -> void:
 	_style_progress_bar(xp_bar, Color("f3ca70"))
 	hcol.add_child(xp_bar)
 
+	var free := OfferValue.pass_track(st, false)
+	var gold := OfferValue.pass_track(st, true)
+	var info: ValuePanel
 	if bool(st.golden):
-		var active_lbl := UiKit.wrapped_label(tr("UI_PASS_GOLDEN_ACTIVE"), 0, &"LabelLight")
-		active_lbl.add_theme_font_size_override(&"font_size", 8)
-		active_lbl.add_theme_color_override(&"font_color", Color("f7d478"))
-		hcol.add_child(active_lbl)
+		_review_gold = false
+		info = ValuePanel.new(hcol, "PassValue", tr("UI_PASS_GOLDEN_ACTIVE"))
 	else:
-		var unlock_btn := UiKit.button(tr("UI_PASS_UNLOCK_GOLDEN") % int(st.golden_cost_gems), &"", Vector2(0, 24))
-		unlock_btn.name = "UnlockGoldenPassButton"
-		unlock_btn.add_theme_font_size_override(&"font_size", 8)
-		unlock_btn.pressed.connect(_unlock_golden_pass)
-		hcol.add_child(unlock_btn)
-		_cards.append(unlock_btn)
+		info = ValuePanel.balance(hcol, "PassValue", tr("UI_VALUE_GOLD"), int(st.golden_cost_gems), int(GameState.equipment.gems))
+	info.line(tr("UI_VALUE_GOLD_ACTIVE" if st.golden else "UI_VALUE_GOLD_READY") % [gold.ready_count, gold.ready])
+	info.line(tr("UI_VALUE_GOLD_FUTURE") % gold.later)
+	info.line(tr("UI_VALUE_FREE") % [free.ready_count, free.ready], Color("b0e6d8"))
+	if _review_gold and WardrobeLedger.owns("starlight_astral", wardrobe_state_path):
+		info.line(tr("UI_SKIN_ASTRAL") + " · " + tr("UI_FIT_DUPLICATE"))
+	if not bool(st.golden):
+		if _review_gold:
+			var confirmation := HBoxContainer.new()
+			hcol.add_child(confirmation)
+			var cancel := UiKit.button(tr("UI_SHOP_CANCEL"), &"ButtonAlt", Vector2(0, 24))
+			cancel.name = "CancelGold"
+			cancel.pressed.connect(_toggle_gold.bind(false))
+			_gold_confirm = UiKit.button(tr("UI_VALUE_GOLD_OK"), &"", Vector2(0, 24))
+			_gold_confirm.name = "ConfirmGold"
+			var source := _gold_confirm
+			source.pressed.connect(func() -> void:
+				if source == _gold_confirm and source.is_inside_tree():
+					_unlock_golden_pass())
+			for button: Button in [cancel, _gold_confirm]:
+				button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				button.add_theme_font_size_override("font_size", 8)
+				confirmation.add_child(button)
+				_cards.append(button)
+		else:
+			var unlock_btn := UiKit.button(tr("UI_PASS_UNLOCK_GOLDEN") % int(st.golden_cost_gems), &"", Vector2(0, 24))
+			unlock_btn.name = "UnlockGoldenPassButton"
+			unlock_btn.add_theme_font_size_override(&"font_size", 8)
+			unlock_btn.disabled = int(GameState.equipment.gems) < int(st.golden_cost_gems)
+			unlock_btn.pressed.connect(_toggle_gold.bind(true))
+			hcol.add_child(unlock_btn)
+			if not unlock_btn.disabled:
+				_cards.append(unlock_btn)
 
 	# Show unlocked + upcoming tiers (compact overview highlighting key milestones up to tier 30).
 	var show_tiers: Array[int] = [1, 2, 3, 5, 10, 15, 20, 25, 30]
@@ -429,6 +464,8 @@ func _add_pass_track_cell(parent: Container, tier: int, track: String, unlocked:
 	parent.add_child(cell)
 
 	var label_txt := _pass_reward_text(reward)
+	if not claimed and not reward.skin.is_empty() and WardrobeLedger.owns(reward.skin, wardrobe_state_path):
+		label_txt += "\n" + tr("UI_FIT_DUPLICATE")
 	var track_name := tr("UI_PASS_TRACK_FREE") if track == "free" else tr("UI_PASS_TRACK_GOLDEN")
 	var desc := UiKit.wrapped_label("%s: %s" % [track_name, label_txt], 0, &"LabelLight")
 	desc.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -470,7 +507,7 @@ func _card_style(bg: Color, border: Color, border_w: int = 1, pad: int = 4) -> S
 
 
 func _build_patrol_card() -> void:
-	var status := RetentionRewards.patrol_status(GameState.chapters_cleared, state_path, now_unix_override)
+	var status := RetentionRewards.patrol_status(GameState.chapters_cleared, state_path, now_unix_override, CommerceMockSaveStore.MONTHLY_PATH if pass_state_path == CommerceMockSaveStore.PASS_PATH else MonthlyBlessing.STATE_PATH)
 	var box := PanelContainer.new()
 	box.name = "PatrolCard"
 	box.add_theme_stylebox_override(&"panel", _card_style(Color("123134"), Color("d8ae62") if status.claimable else Color("6f8d84"), 1, 5))
@@ -770,27 +807,40 @@ func _claim_quest(quest_id: String) -> void:
 		_feedback.visible = true
 
 
+func _toggle_gold(review: bool) -> void:
+	if active_tab != "pass":
+		return
+	_review_gold = review
+	_render_body()
+
+
 func _unlock_golden_pass() -> void:
+	if not _review_gold or not is_instance_valid(_gold_confirm) or _gold_confirm.disabled or active_tab != "pass":
+		return
+	_gold_confirm.disabled = true
+	_review_gold = false
 	var result := _execute_retention("pass_golden")
 	if result.get("ok", false):
 		UiKit.play_fanfare(&"epic")
 		_feedback.text = tr("UI_PASS_GOLDEN_UNLOCKED_MSG")
-		_feedback.visible = true
-		_render_body()
 	else:
 		_feedback.text = ShopPanel.message(result)
-		_feedback.visible = true
+	_feedback.visible = true
+	_render_body()
 
 
 func _claim_pass_tier(tier: int, track: String) -> void:
 	var result := _execute_retention("pass_tier:%s:%d" % [track, tier])
 	if result.get("ok", false):
-		var has_skin := not str(result.get("reward", {}).get("skin", "")).is_empty()
+		var has_skin := not bool(result.get("duplicate_skin", false)) and not str(result.get("reward", {}).get("skin", "")).is_empty()
 		if has_skin:
 			UiKit.play_fanfare(&"epic")
 		else:
 			UiKit.play_sfx(&"evolve")
-		_feedback.text = tr("UI_PASS_CLAIMED_MSG") % [int(result.tier), _pass_reward_text(result.reward)]
+		var receipt: Dictionary = result.reward.duplicate()
+		if result.get("duplicate_skin", false):
+			receipt.skin = ""
+		_feedback.text = tr("UI_PASS_CLAIMED_MSG") % [int(result.tier), _pass_reward_text(receipt)]
 		_feedback.visible = true
 		_render_body()
 	else:
@@ -991,6 +1041,9 @@ func _input(event: InputEvent) -> void:
 
 
 func close() -> void:
+	if _review_gold:
+		_toggle_gold(false)
+		return
 	if is_queued_for_deletion():
 		return
 	closed.emit()
