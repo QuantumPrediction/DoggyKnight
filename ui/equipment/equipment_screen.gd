@@ -210,7 +210,7 @@ func _choose_filter(id: String) -> void:
 
 func _layout() -> void:
 	size = SafeArea.get_screen_size()
-	var safe := SafeArea.get_safe_rect().grow(-6)
+	var safe := DisplayProfile.storybook_panel_rect(SafeArea.get_safe_rect(), 6.0, 232.0)
 	_root.position = safe.position
 	_root.size = safe.size
 
@@ -819,6 +819,11 @@ func _resonance_summary(parent: VBoxContainer, profile: Dictionary) -> void:
 		(row.get_child(1) as Label).text = tr("UI_ARMORY_RESONANCE_ACTIVE") % str(data.title)
 		parent.add_child(row)
 		parent.add_child(_label(str(data.resonance_text), 7, ElementArt.color(active)))
+		var proc := RoyalSynergies.active_element_proc(profile, hero)
+		if not proc.is_empty():
+			parent.add_child(_label("★ %s — %s" % [tr(str(proc.title_key)), tr(str(proc.desc_key))], 7, GOLD))
+	if RoyalSynergies.has_full_kit_seal(profile, hero):
+		parent.add_child(_label("✦ %s" % tr("UI_ARMORY_FULL_KIT_SEAL"), 7, GREEN))
 
 func _open_elements() -> void:
 	if int(GameState.equipment.owned.get(selected, 0)) <= 0:

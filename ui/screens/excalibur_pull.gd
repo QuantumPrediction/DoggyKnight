@@ -111,9 +111,9 @@ func _ready() -> void:
 
 func _layout() -> void:
 	size = SafeArea.get_screen_size()
-	var safe := UiKit.safe_rect().grow(-6)
-	var w := minf(168.0, safe.size.x)
-	var h := minf(276.0, safe.size.y)
+	var safe := DisplayProfile.storybook_panel_rect(UiKit.safe_rect(), 6.0, 212.0)
+	var w := minf(200.0 if DisplayProfile.is_tablet_aspect(SafeArea.get_screen_size()) else 168.0, safe.size.x)
+	var h := minf(284.0 if DisplayProfile.is_tablet_aspect(SafeArea.get_screen_size()) else 276.0, safe.size.y)
 	_panel.position = Vector2(floorf(safe.get_center().x - w * 0.5), floorf(safe.get_center().y - h * 0.5))
 	_panel.size = Vector2(w, h)
 
@@ -180,6 +180,7 @@ func _complete_pull() -> void:
 	_pull_button.text = tr("UI_EXCALIBUR_PULL_DONE")
 	_pull_button.disabled = true
 	UiKit.play_fanfare(&"epic")
+	CanineVoice.play(&"cheer", &"", -3.5)
 	Haptics.play(&"excalibur_burst")
 	GameCenterService.unlock("excalibur_drawn", achievement_state_path)
 	_flash.color.a = 0.0 if ControlsConfig.reduce_flashes() else 0.78

@@ -13,6 +13,7 @@ static var _reduce_flashes := false
 static var _colorblind_safe := false
 static var _compact_hud := false
 static var _high_refresh := true
+static var _reduce_motion := false
 static var _dash_listeners: Array[Callable] = []
 
 
@@ -44,6 +45,7 @@ static func _load(path: String = CONFIG_PATH) -> Dictionary:
 			"left_handed": false,
 			"double_tap_ult": false,
 			"reduce_flashes": false,
+			"reduce_motion": false,
 			"colorblind_safe": false,
 			"compact_hud": false,
 			"high_refresh": true,
@@ -51,6 +53,7 @@ static func _load(path: String = CONFIG_PATH) -> Dictionary:
 	return {
 		"left_handed": bool(cfg.get_value(SECTION, "left_handed", false)),
 		"reduce_flashes": bool(cfg.get_value(SECTION, "reduce_flashes", false)),
+		"reduce_motion": bool(cfg.get_value(SECTION, "reduce_motion", false)),
 		"double_tap_ult": bool(cfg.get_value(SECTION, "double_tap_ult", false)),
 		"colorblind_safe": bool(cfg.get_value(SECTION, "colorblind_safe", false)),
 		"compact_hud": bool(cfg.get_value(SECTION, "compact_hud", false)),
@@ -63,6 +66,7 @@ static func _ensure_cache() -> void:
 		return
 	var data := _load(CONFIG_PATH)
 	_reduce_flashes = bool(data.reduce_flashes)
+	_reduce_motion = bool(data.reduce_motion)
 	_left_handed = bool(data.left_handed)
 	_double_tap_ult = bool(data.double_tap_ult)
 	_colorblind_safe = bool(data.colorblind_safe)
@@ -121,6 +125,26 @@ static func set_reduce_flashes(enabled: bool, path: String = CONFIG_PATH) -> boo
 	if path == CONFIG_PATH:
 		_ensure_cache()
 		_reduce_flashes = enabled
+	return true
+
+
+static func reduce_motion(path: String = CONFIG_PATH) -> bool:
+	if path == CONFIG_PATH:
+		_ensure_cache()
+		return _reduce_motion or _reduce_flashes
+	var data := _load(path)
+	return bool(data.reduce_motion) or bool(data.reduce_flashes)
+
+
+static func set_reduce_motion(enabled: bool, path: String = CONFIG_PATH) -> bool:
+	var cfg := ConfigFile.new()
+	cfg.load(path)
+	cfg.set_value(SECTION, "reduce_motion", enabled)
+	if cfg.save(path) != OK:
+		return false
+	if path == CONFIG_PATH:
+		_ensure_cache()
+		_reduce_motion = enabled
 	return true
 
 
@@ -184,6 +208,7 @@ static func set_high_refresh(enabled: bool, path: String = CONFIG_PATH) -> bool:
 static func reset_cache() -> void:
 	_cache_loaded = false
 	_reduce_flashes = false
+	_reduce_motion = false
 	_left_handed = false
 	_double_tap_ult = false
 	_colorblind_safe = false

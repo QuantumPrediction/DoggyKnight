@@ -1,5 +1,14 @@
 # Frontier Boundary Ledger (`docs/IMPOSSIBLE.md`)
 
+## 2026-12-15 · `v1.2.0`（Draft PR `antigravity/v1.2-soul-and-depth`）— Stage 2 靈魂與深度躍遷完成後之誠實邊界
+
+- **已解除（`v1.2.0` 倉儲內 GOTY 內容／靈魂／平板缺口）**：
+  - 構築深度：新增 10 種跨把戲／三招共鳴（合計 `13` 種）、4 元素共鳴實戰觸發＋4 格滿裝大騎士印、18 件王室聖遺物、每日固定種子試煉與六大頭目連戰（`1,368/1,368` Godot、`32/32` Web、`7/7` preflight、雙平台 PCK `76.59 MiB < 80 MiB` 通過 `V12_SOUL_PCK_OK`）。
+  - 活繪本靈魂與 iPad 排版：8 品種狗狗情感語音（5 支 WAV 共 `59.9 KB`）、頭目 1.2s 進場電影運鏡、2.5D 繪本 Ken Burns 與微塵、戰場染色腳印軌跡、營地活體榮譽牆、iPad 全景置中繪本排版與 `CloudSaveBridge.merge_sidecars()` 單調衝突合併，6 張實機 OpenGL 實圖目視通過。
+- **仍無法於雲端 Linux 沙盒偽造（剩餘外部關卡 F1／F2／F4／F5）**：
+  - 實體 iPhone/iPad 真機 TestFlight QA（120Hz、CoreHaptics、發熱、MFi 手把、觸控體感）與 `*.chatgpt.site` 試玩站版本對齊。
+  - G1 6–8 位首次玩家真人盲測、5 大正式 SDK 沙盒通電、軟發售 D1/D7 留存與 Apple 編輯推薦審核。
+
 ## 2026-12-14 · `v1.1.1`（PR #71 已合併）— 實機 OpenGL 42 組驗收與退出外洩定位後之誠實邊界
 
 - **已解除（`v1.1.1`）**：42 組實機 OpenGL 像素驗收（`flagship_checks.py --render` on Xvfb `:99` + Mesa OpenGL 4.5）全數通過（`tactic_clip=0`、`tactic_overlap=0`、`max_px=0`、`warning.covered=0`、`1-4` 三語雙尺寸皆 `899` 幀）；`TechniqueBrush` 同源場地特效層貼圖複用已補齊；`--verbose` 已定位偶發 `8 ObjectDB / 4 resources` 退出警告為 `title.ogg`＋`camp.ogg` 無頭 `AudioDriverDummy` 混音執行緒關機競態（非實機遊戲內記憶體外洩）；獨立重跑 `1,356 / 1,356` 無按鈕牆鐘競態失敗。

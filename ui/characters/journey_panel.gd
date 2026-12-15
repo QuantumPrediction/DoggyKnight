@@ -2,6 +2,7 @@ class_name JourneyPanel
 extends Control
 signal closed()
 signal character_requested(id: StringName)
+signal trial_requested(mode: StringName)
 
 var retention_action: Callable
 var state_path: String = RetentionRewards.STATE_PATH
@@ -10,6 +11,7 @@ var wardrobe_state_path: String = WardrobeService.STATE_PATH
 var endless_state_path: String = EndlessSeason.STATE_PATH
 var rt_state_path: String = RoundTableHeroes.STATE_PATH
 var gc_state_path: String = GameCenterService.STATE_PATH
+var trials_state_path: String = KingdomTrials.STATE_PATH
 var day_override: String = ""
 var week_override: String = ""
 var now_unix_override: int = 0
@@ -27,7 +29,7 @@ var _cards: Array[Button] = []
 const GEMS_SHEET_PATH := "res://assets/illustrated/shop/gems_tiers_sheet.webp"
 const BADGES_SHEET_PATH := "res://assets/illustrated/shop/commerce_badges_sheet.webp"
 const PASS_BANNER_PATH := "res://assets/illustrated/shop/knights_pass_banner.webp"
-const TAB_IDS: Array[String] = ["rewards", "quests", "pass", "trophies"]
+const TAB_IDS: Array[String] = ["rewards", "quests", "pass", "trophies", "trials"]
 
 
 static func pass_banner_texture() -> Texture2D:
@@ -54,7 +56,7 @@ func _ready() -> void:
 	var max_len := 0
 	for tid in TAB_IDS:
 		max_len = maxi(max_len, tr("UI_JOURNEY_TAB_" + tid.to_upper()).length())
-	var tab_font := 6 if max_len >= 6 else 7
+	var tab_font := 5 if max_len >= 7 else (6 if max_len >= 5 else 7)
 	for tid in TAB_IDS:
 		var tb := UiKit.button(tr("UI_JOURNEY_TAB_" + tid.to_upper()), &"ButtonAlt", Vector2(0, 22))
 		tb.name = "Tab_" + tid
@@ -98,12 +100,31 @@ func select_tab(tab_id: String) -> void:
 	_render_body()
 
 
+func _tab_style(active: bool) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = Color("d8a956") if active else Color("19393c")
+	s.border_color = Color("6b491c") if active else Color("8b754c")
+	s.set_border_width_all(1)
+	s.set_corner_radius_all(3)
+	s.content_margin_left = 1.0
+	s.content_margin_right = 1.0
+	s.content_margin_top = 2.0
+	s.content_margin_bottom = 2.0
+	return s
+
+
 func _refresh_tab_styles() -> void:
 	for tid in TAB_IDS:
 		var tb := _tab_buttons.get(tid) as Button
 		if tb == null:
 			continue
-		tb.theme_type_variation = &"" if tid == active_tab else &"ButtonAlt"
+		var active := tid == active_tab
+		tb.theme_type_variation = &"" if active else &"ButtonAlt"
+		var box := _tab_style(active)
+		tb.add_theme_stylebox_override(&"normal", box)
+		tb.add_theme_stylebox_override(&"hover", box)
+		tb.add_theme_stylebox_override(&"pressed", box)
+		tb.add_theme_color_override(&"font_color", Color("1c160c") if active else Color("f3ead4"))
 
 
 func _render_body() -> void:
@@ -118,6 +139,8 @@ func _render_body() -> void:
 			_cards.append(tb)
 
 	match active_tab:
+		"trials":
+			_render_trials_tab()
 		"quests":
 			_render_quests_tab()
 		"pass":
@@ -849,6 +872,93 @@ func _render_trophies_tab() -> void:
 		_notes.add_child(card)
 
 
+func _render_trials_tab() -> void:
+	var sum := KingdomTrials.summary(day_override, trials_state_path)
+	var daily: Dictionary = sum.daily
+
+	# 1. Daily Seeded Run Card
+	var d_box := PanelContainer.new()
+	d_box.name = "DailyTrialCard"
+	d_box.add_theme_stylebox_override(&"panel", _card_style(Color("16333a"), Color("f3ca70"), 1, 5))
+	_notes.add_child(d_box)
+	var d_col := VBoxContainer.new()
+	d_col.add_theme_constant_override(&"separation", 3)
+	d_box.add_child(d_col)
+	var d_head := UiKit.wrapped_label("%s · %s" % [tr("UI_TRIAL_DAILY_TITLE"), str(daily.code)], 0, &"LabelLight")
+	d_head.add_theme_font_size_override(&"font_size", 9)
+	d_head.add_theme_color_override(&"font_color", Color("ffe7a0"))
+	d_col.add_child(d_head)
+	var muts: Array = daily.mutators
+	var mut_names: Array[String] = []
+	for m: Dictionary in muts:
+		mut_names.append(tr(str(m.name_key)))
+	var d_mut := UiKit.wrapped_label(tr("UI_TRIAL_DAILY_MUTATORS") % " + ".join(mut_names), 0, &"LabelLight")
+	d_mut.add_theme_font_size_override(&"font_size", 7)
+	d_mut.add_theme_color_override(&"font_color", Color("cfe8dc"))
+	d_col.add_child(d_mut)
+	var medal_key := "UI_TRIAL_MEDAL_" + str(sum.today_medal).to_upper()
+	var d_stat := UiKit.wrapped_label(tr("UI_TRIAL_DAILY_STATUS") % [tr(medal_key), int(sum.streak), int(sum.best_streak)], 0, &"LabelLight")
+	d_stat.add_theme_font_size_override(&"font_size", 7)
+	d_stat.add_theme_color_override(&"font_color", Color("9be4b7"))
+	d_col.add_child(d_stat)
+	var d_btn := UiKit.button(tr("UI_TRIAL_DAILY_PLAY"), &"", Vector2(0, 24))
+	d_btn.name = "PlayDailyTrialButton"
+	d_btn.add_theme_font_size_override(&"font_size", 8)
+	d_btn.pressed.connect(func() -> void: trial_requested.emit(KingdomTrials.MODE_DAILY))
+	d_col.add_child(d_btn)
+	_cards.append(d_btn)
+
+	# 2. 6-Boss Rush Gauntlet Card
+	var r_box := PanelContainer.new()
+	r_box.name = "BossRushCard"
+	r_box.add_theme_stylebox_override(&"panel", _card_style(Color("2b1c2a"), Color("ff9e70"), 1, 5))
+	_notes.add_child(r_box)
+	var r_col := VBoxContainer.new()
+	r_col.add_theme_constant_override(&"separation", 3)
+	r_box.add_child(r_col)
+	var r_head := UiKit.wrapped_label(tr("UI_TRIAL_BOSS_RUSH_TITLE"), 0, &"LabelLight")
+	r_head.add_theme_font_size_override(&"font_size", 9)
+	r_head.add_theme_color_override(&"font_color", Color("ffd4b8"))
+	r_col.add_child(r_head)
+	var r_desc := UiKit.wrapped_label(tr("UI_TRIAL_BOSS_RUSH_DESC"), 0, &"LabelLight")
+	r_desc.add_theme_font_size_override(&"font_size", 7)
+	r_desc.add_theme_color_override(&"font_color", Color("e6cfc4"))
+	r_col.add_child(r_desc)
+	var pb_sec := float(sum.rush_best_time_sec)
+	var pb_str := UiKit.format_time(pb_sec) if pb_sec > 0.0 else "--:--"
+	var r_stat := UiKit.wrapped_label(tr("UI_TRIAL_BOSS_RUSH_STATUS") % [int(sum.rush_best_bosses), KingdomTrials.BOSS_RUSH_STAGES.size(), pb_str], 0, &"LabelLight")
+	r_stat.add_theme_font_size_override(&"font_size", 7)
+	r_stat.add_theme_color_override(&"font_color", Color("ffe7a0"))
+	r_col.add_child(r_stat)
+	var r_btn := UiKit.button(tr("UI_TRIAL_BOSS_RUSH_PLAY"), &"", Vector2(0, 24))
+	r_btn.name = "PlayBossRushButton"
+	r_btn.add_theme_font_size_override(&"font_size", 8)
+	r_btn.pressed.connect(func() -> void: trial_requested.emit(KingdomTrials.MODE_BOSS_RUSH))
+	r_col.add_child(r_btn)
+	_cards.append(r_btn)
+
+	# 3. Royal Synergy & Relic Codex Card
+	var seen_syn: Array = sum.discovered_synergies
+	var c_box := PanelContainer.new()
+	c_box.name = "RoyalCodexCard"
+	c_box.add_theme_stylebox_override(&"panel", _card_style(Color("162a30"), Color("78b8a8"), 1, 5))
+	_notes.add_child(c_box)
+	var c_col := VBoxContainer.new()
+	c_col.add_theme_constant_override(&"separation", 2)
+	c_box.add_child(c_col)
+	var c_head := UiKit.wrapped_label(tr("UI_CODEX_HEADER") % [seen_syn.size(), int(sum.total_synergies), RoyalSynergies.RELICS.size()], 0, &"LabelLight")
+	c_head.add_theme_font_size_override(&"font_size", 8)
+	c_head.add_theme_color_override(&"font_color", Color("ffe7a0"))
+	c_col.add_child(c_head)
+	for spec in RoyalSynergies.CROSS_SYNERGIES:
+		var unlocked := seen_syn.has(String(spec.id))
+		var mark := "★ " if unlocked else "◇ "
+		var line := UiKit.wrapped_label("%s%s — %s" % [mark, tr(str(spec.title_key)), tr(str(spec.desc_key))], 0, &"LabelLight")
+		line.add_theme_font_size_override(&"font_size", 6)
+		line.add_theme_color_override(&"font_color", Color("f7e4a8") if unlocked else Color("a8c2ba"))
+		c_col.add_child(line)
+
+
 func _note(parent: Node, copy: String, font: int = 9) -> void:
 	var label := UiKit.wrapped_label(copy, 0, &"LabelSoft")
 	label.add_theme_font_size_override(&"font_size", font)
@@ -857,7 +967,7 @@ func _note(parent: Node, copy: String, font: int = 9) -> void:
 
 func _layout() -> void:
 	size = SafeArea.get_screen_size()
-	var safe := UiKit.safe_rect().grow(-5)
+	var safe := DisplayProfile.storybook_panel_rect(UiKit.safe_rect(), 5.0, 228.0)
 	_panel.position = safe.position
 	_panel.size = safe.size
 

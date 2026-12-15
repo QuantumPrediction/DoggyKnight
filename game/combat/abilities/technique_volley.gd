@@ -95,7 +95,13 @@ func _near(hero: GoldiePlayer, at: Vector2, radius: float, excluded: Array[int])
 func _hit(hero: GoldiePlayer, enemy: Node2D, multiplier: float) -> bool:
 	var body := enemy as EnemyBase
 	var before := body.hp if body != null else 0
-	hero.ability_hit(enemy, hero.ability_base_damage(multiplier), 0.0, false)
+	var tri_force := ranks.x > 0 and ranks.y > 0 and ranks.z > 0
+	var syn_bonus := 1.0 + float(KingdomTrials.active_modifiers().get("synergy_mult", 0.0)) if KingdomTrials.is_trial_active() else 1.0
+	if tri_force:
+		syn_bonus *= 1.25
+		hero.synergy_triggers[&"avalon_overdrive"] = int(hero.synergy_triggers.get(&"avalon_overdrive", 0)) + 1
+		KingdomTrials.record_discovered_synergy(&"avalon_overdrive")
+	hero.ability_hit(enemy, hero.ability_base_damage(multiplier * syn_bonus), 0.0, false)
 	return is_instance_valid(body) and body.hp < before
 
 
@@ -104,6 +110,7 @@ func _confirm(hero: GoldiePlayer, pair: StringName) -> StringName:
 	if counts.is_empty():
 		GameCenterService.unlock("synergy_spark")
 	counts[pair] = counts.get(pair, 0) + 1
+	KingdomTrials.record_discovered_synergy(pair)
 	return pair
 
 
@@ -141,6 +148,8 @@ func _land(hero: GoldiePlayer, at: Vector2, echo: bool) -> StringName:
 		var mult := (0.65 + 0.16 * (ranks.y - 1)) * (0.55 if echo else 1.0)
 		if _hit(hero, enemy, mult):
 			damaged = true
+	if damaged and RoyalSynergies.has_synergy(GameState.active_tricks, &"sanctuary_star"):
+		hero.trigger_sanctuary_star()
 	if not echo and ranks.x > 0 and not ids.is_empty():
 		_chain(hero, first_at, ids, 1, true)
 	if echo and damaged:
@@ -165,7 +174,14 @@ func _fly(hero: GoldiePlayer, distance: float) -> void:
 			continue
 		blade_seen.append(enemy.get_instance_id())
 		blade_hits += 1
-		hero.ability_hit(enemy, hero.ability_base_damage(0.46 + 0.13 * (ranks.z - 1)), 0.0)
+		var syn_bonus := 1.0 + float(KingdomTrials.active_modifiers().get("synergy_mult", 0.0)) if KingdomTrials.is_trial_active() else 1.0
+		if ranks.x > 0 and ranks.y > 0 and ranks.z > 0:
+			syn_bonus *= 1.25
+			hero.synergy_triggers[&"avalon_overdrive"] = int(hero.synergy_triggers.get(&"avalon_overdrive", 0)) + 1
+			KingdomTrials.record_discovered_synergy(&"avalon_overdrive")
+		hero.ability_hit(enemy, hero.ability_base_damage((0.46 + 0.13 * (ranks.z - 1)) * syn_bonus), 0.0)
+		if RoyalSynergies.has_synergy(GameState.active_tricks, &"tailwind_blessing"):
+			hero.trigger_tailwind_blessing()
 		if blade_hits == 1 and ranks.y > 0:
 			_mark(at, true)
 		if blade_hits == 2:

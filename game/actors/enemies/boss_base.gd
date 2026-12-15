@@ -44,6 +44,9 @@ func announce() -> void:
 	appeared = true
 	EventBus.boss_appeared.emit(boss_bar_id())
 	emit_hp()
+	if arena != null and is_instance_valid(arena) and arena.has_method(&"play_boss_entrance_cinema"):
+		arena.call(&"play_boss_entrance_cinema", global_position)
+	CanineVoice.play(&"alert", &"", -5.5)
 
 
 ## HUD 頭目血條顯示的名字(boss_appeared 的 id;HUD 用 tr("ENEMY_" + 大寫))。雙龍改成合在一起的名字。

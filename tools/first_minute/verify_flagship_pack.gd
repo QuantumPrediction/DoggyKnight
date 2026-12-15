@@ -51,4 +51,22 @@ func _verify() -> void:
 		quit(1)
 		return
 	print("OFFLINE_REWARDS_PCK_OK")
+	for cue: String in ["attack", "cheer", "pet", "alert", "sleepy"]:
+		var wav := load("res://assets/sfx/voices/canine_%s.wav" % cue) as AudioStream
+		if wav == null:
+			push_error("Missing packed canine voice cue: " + cue)
+			quit(1)
+			return
+	var syn := load("res://game/progression/royal_synergies.gd")
+	var trials := load("res://game/progression/kingdom_trials.gd")
+	if syn == null or trials == null or syn.CROSS_SYNERGIES.size() != 10 or syn.RELICS.size() != 18:
+		push_error("Missing packed v1.2 RoyalSynergies or KingdomTrials")
+		quit(1)
+		return
+	var rush_lvl = trials.build_boss_rush_level()
+	if rush_lvl == null or rush_lvl.waves.size() != 6:
+		push_error("Packed 6-Boss Rush level failed to build")
+		quit(1)
+		return
+	print("V12_SOUL_PCK_OK 5 canine voices, 10 cross-synergies, 18 relics, 6-Boss Rush")
 	quit(0)

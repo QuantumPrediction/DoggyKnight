@@ -789,6 +789,7 @@ func show_title() -> void:
 		RunAccess.finish(GameState.profile, str(GameState.profile.active_run.id))
 		GameState.profile.endless_checkpoint = {}
 	_end_endless_mode()      # 先記錄無盡試煉的波數(_leave_current 會移除關卡)
+	KingdomTrials.clear_active()
 	_leave_current()
 	_set_state(State.TITLE)
 	_screen = _add_ui(FlowParts.TITLE, _screen_layer)
@@ -803,6 +804,7 @@ func show_title() -> void:
 	FlowParts.connect_if_present(_screen, &"credits_pressed", _on_title_credits)
 	FlowParts.connect_if_present(_screen, &"shop_pressed", _open_shop)
 	FlowParts.connect_if_present(_screen, &"settings_pressed", _open_purchase_settings)
+	FlowParts.connect_if_present(_screen, &"trial_pressed", _on_title_trial)
 	if purchases != null and purchases.is_mock():
 		FlowParts.call_if_present(_screen, &"show_access_error", [tr("UI_SHOP_MOCK_NOTICE")])
 	if _screen != null and _screen.has_signal(&"endless_pressed"):
@@ -824,6 +826,7 @@ func start_new_game() -> void:
 func _start_chapter_run(number: int) -> void:
 	if not _begin_profile_run("story", mini(number, max_selectable_chapter())):
 		return
+	KingdomTrials.clear_active()
 	_run_character_id = GameState.current_character()
 	_checkpoint = {}
 	_run_hero_class = HeroClasses.valid_id(GameState.hero_class)
@@ -896,6 +899,12 @@ func continue_game() -> void:
 
 ## 失敗後再試一次:還原這一關開始時的快照,活力補滿,立即重新開始(不重播開打前的對白)。
 func retry_level() -> void:
+	if KingdomTrials.active_mode == KingdomTrials.MODE_DAILY:
+		start_daily_trial(KingdomTrials.active_day_key)
+		return
+	if KingdomTrials.active_mode == KingdomTrials.MODE_BOSS_RUSH:
+		start_boss_rush()
+		return
 	if is_endless():
 		start_endless()
 		return
@@ -972,6 +981,8 @@ func _open_session(level: LevelData, index: int, arriving: Array[StringName], en
 		_session.event_every = endless_data.event_every
 		_session.wave_began.connect(_on_endless_wave_began)
 		_session.wave_done.connect(_on_endless_wave_done)
+	elif KingdomTrials.is_trial_active():
+		_session.wave_done.connect(_on_trial_wave_done)
 	elif events != null:
 		_session.event_after_wave = events.trigger_wave(level)
 	_world.add_child(_session)
@@ -997,7 +1008,7 @@ func _stage_fields() -> Dictionary:
 			"attempt": int(_attempts_by_room.get(_session.level.id, 0))}
 
 func _start_attempt() -> void:
-	if is_endless():
+	if is_endless() or KingdomTrials.is_trial_active():
 		return
 	var id := _session.level.id
 	_attempts_by_room[id] = int(_attempts_by_room.get(id, 0)) + 1
@@ -1022,8 +1033,8 @@ func _begin_level() -> void:
 		_freeze_world(false)
 		_set_state(State.LEVEL)
 	level_events.reset_level()
-	rewards.begin_level(not is_endless() and difficulty.formation_rules.has(String(session.level.id)))
-	var production := not session.endless and events != null and events.resource_path == LevelEventTable.DEFAULT_PATH
+	rewards.begin_level(not is_endless() and not KingdomTrials.is_trial_active() and difficulty.formation_rules.has(String(session.level.id)))
+	var production := not session.endless and not KingdomTrials.is_trial_active() and events != null and events.resource_path == LevelEventTable.DEFAULT_PATH
 	progression.opening_lesson = production and session.level.id == &"1-1"
 	session.begin(progression)
 	_start_attempt()
@@ -1046,6 +1057,9 @@ func _on_intro_finished() -> void:
 
 func _on_level_cleared() -> void:
 	if not _clear_record.is_empty():
+		return
+	if KingdomTrials.is_trial_active():
+		_on_trial_cleared()
 		return
 	var level := chapter.get_level(_level_index)
 	# 過關:下一關加成用完歸零(失敗重試時保留,見 retry_level)。
@@ -1104,6 +1118,8 @@ func _on_level_finished(victory: bool) -> void:
 	rewards.end_level()
 	level_events.cancel()
 	_close_pause()
+	if not victory and KingdomTrials.is_trial_active():
+		_on_trial_failed()
 	if not victory and is_endless():
 		if not GameState.profile.endless_checkpoint.is_empty():
 			GameState.profile.endless_checkpoint.downed = true
@@ -1112,15 +1128,17 @@ func _on_level_finished(victory: bool) -> void:
 	_freeze_world(true)
 	_last_result = _build_result(victory)
 	if victory:
-		if not _checkpoint.is_empty():
+		if not _checkpoint.is_empty() and not KingdomTrials.is_trial_active():
 			_capture_checkpoint()
 		save_now()
-		var level := chapter.get_level(_level_index)
-		var story := level.story_after
+		var story: DialogueScript = null
+		if not KingdomTrials.is_trial_active():
+			var level := chapter.get_level(_level_index)
+			story = level.story_after
 		if can_play_story(story):
 			var session := _session
 			_set_state(State.STORY)
-			var track := STORY_MUSIC if chapter.is_last(_level_index) else _level_track(level)
+			var track := STORY_MUSIC if chapter.is_last(_level_index) else _level_track(chapter.get_level(_level_index))
 			_music(&"play", [track, difficulty.story_music_fade])
 			if not await _play_story(story) or session != _session or state != State.STORY:
 				return
@@ -1145,11 +1163,11 @@ func _on_level_finished(victory: bool) -> void:
 		var recovery := _last_result.duplicate(true)
 		recovery["revive_used"] = _revive_used
 		recovery["can_free_revive"] = _can_free_revive()
-		if not is_endless():
+		if not is_endless() and not KingdomTrials.is_trial_active():
 			analytics.log_event(&"stage_fail", _stage_fields())
 			if recovery.get("can_revive", false) or recovery.can_free_revive:
 				analytics.log_event(&"revive_offer", _stage_fields())
-		if not is_endless() and not _checkpoint.is_empty():
+		if not is_endless() and not KingdomTrials.is_trial_active() and not _checkpoint.is_empty():
 			recovery["retry_snacks"] = int(_checkpoint.snacks)
 		if _session != null and _session.spawner != null and not is_endless():
 			recovery["waves_cleared"] = _session.waves_cleared
@@ -1174,6 +1192,8 @@ func _on_level_finished(victory: bool) -> void:
 ##   (level_id = &"endless"、level_name = "LEVEL_ENDLESS"、level_index = -1、level_count = 0、
 ##   star_goals 是空的)。
 func _build_result(victory: bool) -> Dictionary:
+	if KingdomTrials.is_trial_active():
+		return _build_trial_result(victory)
 	if is_endless():
 		return _build_endless_result()
 	var level := chapter.get_level(_level_index)
@@ -2127,6 +2147,154 @@ func _on_title_endless() -> void:
 	_go(start_endless)
 
 
+## v1.2: 每日種子試煉與六大頭目連戰。
+func _on_title_trial(mode: StringName) -> void:
+	if not _title_is_idle():
+		return
+	if mode == KingdomTrials.MODE_DAILY:
+		_go(start_daily_trial)
+	elif mode == KingdomTrials.MODE_BOSS_RUSH:
+		_go(start_boss_rush)
+
+
+func start_daily_trial(day_key: String = "") -> void:
+	var spec := KingdomTrials.begin_daily(day_key)
+	_leave_current()
+	GameState.reset_run()
+	progression.reset_run()
+	GameState.mode = STORY_MODE
+	GameState.difficulty = NORMAL
+	_prepare_run()
+	_spawn_rng.seed = int(spec.seed)
+	var level := KingdomTrials.build_daily_level(str(spec.day))
+	_clear_record = {}
+	_snapshot = {}
+	_open_session(level, 0, [] as Array[StringName], false)
+	_story_before_pending = false
+	_set_state(State.LEVEL)
+	_music(&"play", [&"field"])
+	if _switching:
+		_session_waiting = true
+	else:
+		_begin_level()
+
+
+func start_boss_rush() -> void:
+	KingdomTrials.begin_boss_rush()
+	_leave_current()
+	GameState.reset_run()
+	progression.reset_run()
+	GameState.mode = STORY_MODE
+	GameState.difficulty = NORMAL
+	_prepare_run()
+	var level := KingdomTrials.build_boss_rush_level()
+	_clear_record = {}
+	_snapshot = {}
+	_open_session(level, 0, [] as Array[StringName], false)
+	_story_before_pending = false
+	_set_state(State.LEVEL)
+	_music(&"play", [&"boss"])
+	if _switching:
+		_session_waiting = true
+	else:
+		_begin_level()
+
+
+func _on_trial_wave_done(index: int) -> void:
+	if KingdomTrials.active_mode == KingdomTrials.MODE_BOSS_RUSH:
+		KingdomTrials.boss_rush_cleared_bosses = index
+		if _session != null and _session.get_player() != null and _session.get_player().has_method(&"heal"):
+			_session.get_player().call(&"heal", roundi(float(GameState.player_stats.max_vigor) * 0.35))
+		KingdomTrials.grant_next_relic(index * 17)
+	elif KingdomTrials.active_mode == KingdomTrials.MODE_DAILY and index == 3:
+		KingdomTrials.grant_next_relic(index * 31)
+
+
+func _on_trial_cleared() -> void:
+	var time_sec := _session.time_sec if _session != null else 0.0
+	var dmg := _session.damage_taken if _session != null else 0
+	var trial_record := {}
+	if KingdomTrials.active_mode == KingdomTrials.MODE_DAILY:
+		trial_record = KingdomTrials.record_daily_result(KingdomTrials.active_day_key, true, time_sec, dmg)
+	elif KingdomTrials.active_mode == KingdomTrials.MODE_BOSS_RUSH:
+		trial_record = KingdomTrials.record_boss_rush_result(KingdomTrials.BOSS_RUSH_STAGES.size(), time_sec)
+		KnightPass.record_event(&"boss_defeat", 1)
+	_flush_quest_kills()
+	KnightPass.record_event(&"stage_clear", 1)
+	GameState.snacks += 3
+	rewards.snacks_this_level += 3
+	GameState.equipment.coins = mini(EquipmentInventory.LIMIT, int(GameState.equipment.coins) + 120)
+	GameState.equipment.shards = mini(EquipmentInventory.LIMIT, int(GameState.equipment.shards) + 4)
+	_clear_record = {
+		"stars": 3,
+		"goals": [] as Array[Dictionary],
+		"previous": 0,
+		"new_best": bool(trial_record.get("new_pb", false)),
+		"snack_bonus": 3,
+		"trial_record": trial_record,
+		"equipment_reward": {"coins": 120, "gems": 0, "shards": 4, "item": "", "duplicate": false},
+		"journey_reward": {},
+		"growth_rewards": [],
+		"save_pending": not save_now(),
+	}
+	_music(&"play", [&"chapter_clear"])
+
+
+func _on_trial_failed() -> void:
+	var time_sec := _session.time_sec if _session != null else 0.0
+	var dmg := _session.damage_taken if _session != null else 0
+	var cleared := _session.waves_cleared if _session != null else 0
+	if KingdomTrials.active_mode == KingdomTrials.MODE_DAILY:
+		KingdomTrials.record_daily_result(KingdomTrials.active_day_key, false, time_sec, dmg)
+	elif KingdomTrials.active_mode == KingdomTrials.MODE_BOSS_RUSH:
+		KingdomTrials.record_boss_rush_result(cleared, time_sec)
+
+
+func _build_trial_result(victory: bool) -> Dictionary:
+	var is_daily := KingdomTrials.active_mode == KingdomTrials.MODE_DAILY
+	var tricks: Array = []
+	tricks.append_array(progression.tricks_this_level)
+	return {
+		"equipment_reward": _clear_record.get("equipment_reward", {}),
+		"journey_reward": {},
+		"growth_rewards": [],
+		"journey_goal": JourneyProgression.next_goal(GameState.profile),
+		"recruit_target": &"",
+		"save_pending": _clear_record.get("save_pending", false),
+		"level_id": KingdomTrials.active_mode,
+		"level_name": "UI_TRIAL_DAILY_TITLE" if is_daily else "UI_TRIAL_BOSS_RUSH_TITLE",
+		"victory": victory,
+		"time_sec": _session.time_sec if _session != null else 0.0,
+		"kills": _session.kills if _session != null else 0,
+		"tricks": tricks,
+		"hero_level": GameState.hero_level,
+		"next_is_camp": false,
+		"is_final": false,
+		"stars": 3 if victory else 0,
+		"star_goals": [] as Array[Dictionary],
+		"best_stars": 3 if victory else 0,
+		"new_best": bool(_clear_record.get("new_best", false)),
+		"level_index": 0,
+		"level_count": 1,
+		"damage_taken": _session.damage_taken if _session != null else 0,
+		"difficulty": NORMAL,
+		"mode": KingdomTrials.active_mode,
+		"snacks": GameState.snacks,
+		"snacks_earned": rewards.snacks_this_level,
+		"snack_bonus": int(_clear_record.get("snack_bonus", 0)) if victory else 0,
+		"revive_cost": economy.revive_cost(0),
+		"can_revive": false,
+		"event_tone": "",
+		"chapter": 0,
+		"chapter_name": "",
+		"chapters_cleared": GameState.chapters_cleared,
+		"chapter_count": chapter_count(),
+		"next_chapter_unlocked": false,
+		"game_complete": false,
+		"trial_record": _clear_record.get("trial_record", {}),
+	}
+
+
 ## v2.4:標題的「訓練」(D 線的 game/camp/training.tscn;不存在就略過)。
 func _on_title_training() -> void:
 	if not _title_is_idle():
@@ -2194,7 +2362,7 @@ func _on_quit_confirmed() -> void:
 
 
 func _recruit_from_report(id: StringName) -> Dictionary:
-	if state != State.RESULTS or _switching or is_endless() or _commerce_panel != null or _clear_record.get("save_pending", false):
+	if state != State.RESULTS or _switching or is_endless() or KingdomTrials.is_trial_active() or _commerce_panel != null or _clear_record.get("save_pending", false):
 		return {"ok": false, "reason": "unavailable"}
 	if id == &"" or id != _last_result.get("recruit_target", &"") or id != JourneyProgression.recruitment_target(GameState.profile):
 		return {"ok": false, "reason": "unavailable"}
@@ -2218,6 +2386,9 @@ func _on_results_continue() -> void:
 		FlowParts.call_if_present(_screen, &"show_save_error", [])
 		return
 	_clear_record["save_pending"] = false
+	if KingdomTrials.is_trial_active():
+		_go(show_title)
+		return
 	if _last_result.get("is_final", false):
 		_go(_finish_chapter)
 	elif _last_result.get("next_is_camp", false):

@@ -1381,3 +1381,99 @@ UI_ACH_EW20_TITLE,二十波圓桌名將,Trial Champion,二十波の円卓名将
 UI_ACH_EW20_DESC,在無盡試煉突破第 20 波,Clear Wave 20 in Endless Trials,エンドレス試練で第20波を突破する
 UI_ACH_EW50_TITLE,永恆試煉傳奇,Eternal Legend,永遠の試練伝説
 UI_ACH_EW50_DESC,在無盡試煉突破第 50 波,Clear Wave 50 in Endless Trials,エンドレス試練で第50波を突破する
+UI_JOURNEY_TAB_TRIALS,試煉,Trials,試練
+UI_TRIAL_DAILY_TITLE,每日種子試煉,Daily Seeded Trial,日替わりシード試練
+UI_TRIAL_DAILY_MUTATORS,今日詞綴：%s,Today's Modifiers: %s,本日の変容：%s
+UI_TRIAL_DAILY_STATUS,今日勳章：%s · 連勝 %d 天（最高 %d）,Medal: %s · Streak %dd (Best %d),本日の勲章：%s・連勝 %d 日（最高 %d）
+UI_TRIAL_DAILY_PLAY,挑戰今日試煉,Play Daily Trial,本日の試練に挑戦
+UI_TRIAL_MEDAL_NONE,未通關,Unclaimed,未達成
+UI_TRIAL_MEDAL_BRONZE,青銅徽,Bronze,ブロンズ
+UI_TRIAL_MEDAL_SILVER,白銀徽,Silver,シルバー
+UI_TRIAL_MEDAL_GOLD,黃金徽,Gold,ゴールド
+UI_TRIAL_MEDAL_CROWN,王冠徽,Crown,王冠
+UI_TRIAL_BOSS_RUSH_TITLE,六大頭目連戰,6-Boss Rush Gauntlet,六大ボス連戦
+UI_TRIAL_BOSS_RUSH_DESC,連續迎戰六章頭目，每勝一戰回復 35% 活力並獲賜王室聖遺物,Battle all 6 chapter bosses back-to-back with 35% heal & Royal Relic between rounds,全6章のボスと連続対決。勝利ごとに活力35%回復と王室聖遺物を授与
+UI_TRIAL_BOSS_RUSH_STATUS,最佳擊破：%d/%d 頭目 · 最速紀錄 %s,Best: %d/%d Bosses · PB %s,最高撃破：%d/%d ボス・最速 %s
+UI_TRIAL_BOSS_RUSH_PLAY,開啟頭目連戰,Start Boss Rush,ボス連戦へ挑む
+UI_CODEX_HEADER,王室共鳴圖鑑：%d/%d 種共鳴 · %d 件聖遺物,Royal Codex: %d/%d Synergies · %d Relics,王室共鳴図鑑：%d/%d 共鳴・%d 聖遺物
+UI_ARMORY_FULL_KIT_SEAL,四件滿配王印：忠誠累積 +8%、暴擊率 +5%,"4-Slot Grand Seal: +8% Loyalty Gain, +5% Crit",四部位王印：忠誠獲得+8%・会心率+5%
+DAILY_MUT_GLASS_CANNON_NAME,琉璃重刃,Glass Cannon,ガラスの大剣
+DAILY_MUT_GLASS_CANNON_DESC,傷害 +35%，受到傷害 +25%,"+35% Damage, +25% Damage Taken",与ダメージ+35%、被ダメージ+25%
+DAILY_MUT_HYPER_TEMPO_NAME,疾風節奏,Hyper Tempo,疾風テンポ
+DAILY_MUT_HYPER_TEMPO_DESC,移速 +18%，閃避冷卻縮短 28%,"+18% Move Speed, -28% Dash Cooldown",移動速度+18%、回避クールダウン-28%
+DAILY_MUT_SYNERGY_SURGE_NAME,共鳴洪流,Synergy Surge,共鳴サージ
+DAILY_MUT_SYNERGY_SURGE_DESC,組合共鳴傷害 +45%，忠誠累積 +15%,"+45% Synergy Damage, +15% Loyalty Gain",共鳴ダメージ+45%、忠誠獲得+15%
+DAILY_MUT_CRIT_STORM_NAME,暴擊風暴,Crit Storm,会心嵐
+DAILY_MUT_CRIT_STORM_DESC,暴擊率 +22%，暴擊傷害 +30%,"+22% Crit Chance, +30% Crit Damage",会心率+22%、会心ダメージ+30%
+DAILY_MUT_ARCANE_OVERCHARGE_NAME,王劍超載,Arcane Overcharge,王剣オーバーチャージ
+DAILY_MUT_ARCANE_OVERCHARGE_DESC,必殺傷害 +40%，忠誠累積 +25%,"+40% Ultimate Damage, +25% Loyalty Gain",必殺ダメージ+40%、忠誠獲得+25%
+DAILY_MUT_IRON_OATH_NAME,鐵誓護心,Iron Oath,鉄の誓い
+DAILY_MUT_IRON_OATH_DESC,減傷 18%，每波回復 8 點活力,"18% Damage Reduction, Heal 8 Vigor per Wave",被ダメージ-18%、ウェーブ毎に活力8回復
+DAILY_MUT_BOSS_FRENZY_NAME,屠龍狂潮,Boss Frenzy,ボス討伐狂潮
+DAILY_MUT_BOSS_FRENZY_DESC,對頭目傷害 +28%，全體傷害 +12%,"+28% Boss Damage, +12% Attack Damage",ボスへのダメージ+28%、全体ダメージ+12%
+DAILY_MUT_ROYAL_FORTUNE_NAME,圓桌鴻運,Royal Fortune,円卓の幸運
+DAILY_MUT_ROYAL_FORTUNE_DESC,移速 +10%、暴擊 +12%、忠誠 +15%,"+10% Speed, +12% Crit, +15% Loyalty",移動+10%、会心+12%、忠誠+15%
+SYN_THUNDER_POUNCE_NAME,雷霆撲擊,Thunder Pounce,雷鳴飛びかかり
+SYN_THUNDER_POUNCE_DESC,弧電符 + 撲擊：落地迸發範圍連鎖雷爆,Arc Rune + Pounce: Landing triggers AoE lightning burst,雷弧符＋飛びかかり：着地時に広範囲雷撃
+SYN_SOLAR_HOWL_NAME,曜星戰吼,Solar Howl,曜星の咆哮
+SYN_SOLAR_HOWL_DESC,星隕 + 吠叫：戰吼引落金色星火重擊周遭敵人,Starfall + Bark: Howling rains golden starfire nearby,星落＋ほえる：咆哮で周囲に黄金の星火を落とす
+SYN_CYCLONE_COUNTER_NAME,旋風翻滾,Cyclone Roll,旋風ローリング
+SYN_CYCLONE_COUNTER_DESC,疾風刃 + 打滾：翻滾時斬出破空旋風刃,Gale Disc + Roll: Rolling unleashes slicing gale winds,疾風刃＋ごろりん：回避回転で裂空の風刃を放つ
+SYN_STORM_ORBIT_NAME,風雷迴旋,Storm Orbit,風雷オービット
+SYN_STORM_ORBIT_DESC,弧電符 + 轉圈：迴旋瞬間釋放感電衝擊波,Arc Rune + Spin: Spinning discharges an electric shockwave,雷弧符＋くるくる：回転と同時に電撃衝撃波を放出
+SYN_COMET_QUAKE_NAME,彗星重震,Comet Quake,彗星クエイク
+SYN_COMET_QUAKE_DESC,星隕 + 握手：強化重擊引爆彗星震盪波,Starfall + Shake: Empowered strikes trigger comet shockwaves,星落＋おて：強化攻撃が彗星の衝撃波を呼ぶ
+SYN_TEMPEST_TRAIL_NAME,嵐影暴衝,Tempest Trail,嵐影ダッシュ
+SYN_TEMPEST_TRAIL_DESC,疾風刃 + 暴衝：擊倒加速瞬間捲起裂風斬擊,Gale Disc + Zoomies: Kill-rush sweeps foes with wind blades,疾風刃＋ダッシュ：撃破加速時に烈風斬を巻き起こす
+SYN_VOLT_MAGNET_NAME,磁電吸星,Volt Magnet,磁電マグネット
+SYN_VOLT_MAGNET_DESC,弧電符 + 撿球：每拾取 5 顆經驗珠降下鎖敵雷擊,Arc Rune + Fetch: Every 5th EXP orb zaps the nearest foe,雷弧符＋とってこい：経験珠5個ごとに最寄りの敵へ落雷
+SYN_SANCTUARY_STAR_NAME,聖所星輝,Sanctuary Star,聖域の星輝
+SYN_SANCTUARY_STAR_DESC,星隕 + 坐下：每 3 次星隕命中回復 2 點活力,Starfall + Sit: Every 3rd starfall hit restores 2 Vigor,星落＋おすわり：星落3回命中ごとに活力を2回復
+SYN_TAILWIND_BLESSING_NAME,順風頌歌,Tailwind Blessing,追い風の祝福
+SYN_TAILWIND_BLESSING_DESC,疾風刃 + 搖尾巴：風刃命中額外回復 3 點忠誠,Gale Disc + Wag: Gale hits grant +3 bonus Loyalty,疾風刃＋しっぽ：風刃命中ごとに忠誠を＋3獲得
+SYN_AVALON_OVERDRIVE_NAME,阿瓦隆三重共鳴,Avalon Overdrive,アヴァロン三重共鳴
+SYN_AVALON_OVERDRIVE_DESC,三招式齊備：連攜招式傷害 +25% 並喚起王庭光環,All 3 Techniques: +25% volley damage & radiant aura,三技集結：連携技ダメージ+25%と王庭オーラ発動
+ELEM_PROC_EARTH_NAME,磐石反震,Bastion Thorns,磐石の反撃
+ELEM_PROC_EARTH_DESC,受擊時反震周遭敵人並擊退,Taking a hit unleashes a knockback shockwave,被弾時に周囲の敵へ衝撃波で反撃・ノックバック
+ELEM_PROC_WATER_NAME,潮汐甦生,Tidal Renewal,潮汐の癒やし
+ELEM_PROC_WATER_DESC,極限閃避時喚起水環回復活力,Perfect Dodge summons a soothing heal ring,ジャスト回避時に癒やしの水環で活力回復
+ELEM_PROC_FIRE_NAME,日曜爆炎,Solar Flare,日曜フレア
+ELEM_PROC_FIRE_DESC,暴擊命中引爆烈焰範圍灼傷,Critical strikes erupt in a blazing AoE flare,会心命中時に周囲を焦がす爆炎バーストを発動
+ELEM_PROC_WIND_NAME,疾風步韻,Tempest Step,疾風ステップ
+ELEM_PROC_WIND_DESC,完美閃避返還 45% 冷卻並吹散敵群,Perfect Dodge refunds 45% cooldown & unleashes gale,ジャスト回避でクールダウン45%短縮と烈風波
+RELIC_EXCALIBUR_SHARD_NAME,王者之劍碎芒,Excalibur Shard,エクスカリバーの欠片
+RELIC_EXCALIBUR_SHARD_DESC,攻擊傷害 +14%,+14% Attack Damage,攻撃ダメージ+14%
+RELIC_ROUND_TABLE_CREST_NAME,圓桌騎士徽印,Round Table Crest,円卓騎士の紋章
+RELIC_ROUND_TABLE_CREST_DESC,忠誠累積 +22%,+22% Loyalty Gain,忠誠獲得+22%
+RELIC_MERLIN_ASTROLABE_NAME,梅林星盤,Merlin's Astrolabe,マーリンの星盤
+RELIC_MERLIN_ASTROLABE_DESC,組合共鳴傷害 +28%,+28% Synergy Damage,共鳴ダメージ+28%
+RELIC_AVALON_APPLE_NAME,阿瓦隆金蘋果,Avalon Apple,アヴァロンの金林檎
+RELIC_AVALON_APPLE_DESC,每波結束回復 6 點活力,Heal 6 Vigor after every wave,ウェーブ終了毎に活力6回復
+RELIC_CORGI_LUTE_PICK_NAME,崔斯坦撥片,Corgi Lute Pick,コーギーのリュート爪
+RELIC_CORGI_LUTE_PICK_DESC,暴擊率 +12%,+12% Crit Chance,会心率+12%
+RELIC_SHIBA_WAR_BANNER_NAME,蘭斯洛特戰旗,Shiba War Banner,柴犬の軍旗
+RELIC_SHIBA_WAR_BANNER_DESC,對頭目傷害 +18%,+18% Boss Damage,ボスダメージ+18%
+RELIC_BULLDOG_COLLAR_NAME,貝德維爾鐵環,Bulldog Iron Collar,鉄の首輪
+RELIC_BULLDOG_COLLAR_DESC,受擊反震周遭敵人,Reflect shockwave damage when hit,被弾時に周囲へ反撃ダメージ
+RELIC_LAKE_MIRROR_NAME,湖中仙女之鏡,Lady's Mirror,湖の乙女の鏡
+RELIC_LAKE_MIRROR_DESC,閃避冷卻縮短 20%,-20% Dash Cooldown,回避クールダウン-20%
+RELIC_WHEAT_SHEAF_NAME,晨光麥束,Sunlit Wheat Sheaf,朝日の麦束
+RELIC_WHEAT_SHEAF_DESC,施放必殺回復 8 點活力,Ultimates restore 8 Vigor,必殺技発動で活力8回復
+RELIC_CHAPEL_MOSS_NAME,綠禮拜堂青苔,Chapel Moss,緑の礼拝堂の苔
+RELIC_CHAPEL_MOSS_DESC,受到傷害降低 10%,10% Damage Reduction,被ダメージ-10%
+RELIC_KRAKEN_PEARL_NAME,深海珍珠,Kraken Pearl,深海真珠
+RELIC_KRAKEN_PEARL_DESC,移動速度 +12%,+12% Move Speed,移動速度+12%
+RELIC_DRAGON_SCALE_NAME,雙龍逆鱗,Twin Dragon Scale,双竜の逆鱗
+RELIC_DRAGON_SCALE_DESC,必殺傷害 +25%,+25% Ultimate Damage,必殺ダメージ+25%
+RELIC_HEARTH_COAL_NAME,卡美洛餘燼,Camelot Hearth Coal,キャメロットの熾火
+RELIC_HEARTH_COAL_DESC,暴擊傷害 +25%,+25% Crit Damage,会心ダメージ+25%
+RELIC_STARLIT_FEATHER_NAME,星輝羽翼,Starlit Feather,星輝の羽根
+RELIC_STARLIT_FEATHER_DESC,完美閃避額外獲得 8 點忠誠,Perfect Dodge grants +8 bonus Loyalty,ジャスト回避で追加忠誠+8
+RELIC_GAWAIN_BROOCH_NAME,高文烈陽胸針,Gawain's Sun Brooch,ガウェインの太陽ブローチ
+RELIC_GAWAIN_BROOCH_DESC,開場爆發攻勢 +20%,+20% Opening Burst Power,開幕の攻撃力+20%
+RELIC_MISTY_LANTERN_NAME,迷霧提燈,Misty Lantern,霧のランタン
+RELIC_MISTY_LANTERN_DESC,共鳴傷害 +20%、暴擊 +6%,"+20% Synergy Damage, +6% Crit",共鳴ダメージ+20%、会心+6%
+RELIC_PAW_CHARM_NAME,黃金肉球護符,Golden Paw Charm,黄金の肉球お守り
+RELIC_PAW_CHARM_DESC,忠誠 +16%、移速 +6%,"+16% Loyalty Gain, +6% Speed",忠誠+16%、移動速度+6%
+RELIC_CAMELOT_CROWN_NAME,卡美洛王冠,Crown of Camelot,キャメロットの王冠
+RELIC_CAMELOT_CROWN_DESC,攻擊 +10%、必殺 +18%、減傷 6%,"+10% Attack, +18% Ult, 6% Reduction",攻撃+10%、必殺+18%、被ダメ-6%

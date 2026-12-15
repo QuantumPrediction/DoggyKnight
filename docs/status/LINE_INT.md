@@ -1,4 +1,11 @@
-# Integration checkpoint · `v1.1.1` MERGED on `claude/sleepy-hawking-8cvkvl` (PR #71, 0 open PRs)
+# Integration checkpoint · `v1.2.0` Draft PR on `antigravity/v1.2-soul-and-depth` (base `claude/sleepy-hawking-8cvkvl` @ `b328b67`)
+
+## 2026-12-15 · `1.2.0` · Stage 2「靈魂與深度躍遷（Soul & Depth Leap）」草稿 PR 待審（未合併）
+
+- **分支與授權狀態**：分支 `antigravity/v1.2-soul-and-depth` 基於已合併 `v1.1.1`（`b328b67`）建構，交付三大支柱並開啟草稿 PR 供擁有人審核；**不自動合併、不開啟 5 大 live SDK 旗標**（全數維持 `false`）。
+- **核心交付**：10 種跨把戲／三招共鳴（合計 13 種）、4 元素共鳴實戰觸發＋4 格滿裝大騎士印、18 件王室聖遺物、每日固定種子試煉＋六大頭目連戰（`JourneyPanel` 第 5 頁籤 `trials`）、8 品種狗狗語音引擎（5 支 WAV 共 `59.9 KB`）、頭目 1.2s 進場電影運鏡、2.5D 繪本 Ken Burns 與微塵、物件池染色腳印軌跡、營地活體榮譽牆、iPad 全景置中繪本排版與 `CloudSaveBridge.merge_sidecars()` 單調合併。
+- **全量實測證據**：Godot 完整回歸 **`1,368 / 1,368 PASS`**（含 12 項 `test_v12_soul_and_depth.gd`）；Web **`32 / 32 PASS`**；`preflight_mobile.py` **`7 / 7 PASS`**（三語 **`1,826 / 1,826`** 鍵、0 缺字）；雙平台實機 PCK **Android `80,311,552 B`（`76.5911 MiB`）／iOS `80,311,600 B`（`76.5911 MiB`）< `80 MiB`** 雙雙通過外部隔離 **`PACK_OK`＋`ART04_PCK_OK`＋`OFFLINE_REWARDS_PCK_OK`＋`V12_SOUL_PCK_OK`**；6 張 Xvfb Mesa OpenGL 4.5 實拍存檔於 [`docs/validation/v12-soul-and-depth/`](../validation/v12-soul-and-depth/README.md)。
+- **下一步**：擁有人確認並授權合併 `v1.2.0` 草稿 PR 後，填入 4 組 Apple Secrets 觸發 `ios-testflight.yml`（預設 `1.2.0`）進入實體 iPhone/iPad 真機 QA（F1）與 G1 6–8 人盲測（F2）。
 
 ## 2026-12-14 · `1.1.1` · PR #71 實機 OpenGL 42 組驗收＋`TechniqueBrush` 同源修復並合入主線
 
