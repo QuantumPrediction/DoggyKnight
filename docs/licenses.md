@@ -202,3 +202,9 @@ GPT Image 參照本作三套角色原畫，為各職業繪製正面與背面落�
 - ISNet 動漫去背模型 `isnet-anime.onnx`（[SkyTNT/anime-segmentation](https://github.com/SkyTNT/anime-segmentation)，Apache License 2.0；模型檔取自 [rembg](https://github.com/danielgatis/rembg) 專案的發行檔，rembg 為 MIT License，Copyright (c) 2020 Daniel Gatis）。
 - [PyMatting](https://github.com/pymatting/pymatting)（邊緣顏色估算，PyPI `pymatting`），MIT License，Copyright (c) 2020 PyMatting。
 - [ONNX Runtime](https://github.com/microsoft/onnxruntime)（推論程式庫，PyPI `onnxruntime`），MIT License，Copyright (c) Microsoft Corporation。
+
+### 邊境討伐頭目圖（2026-12-15，v1.4.0）
+
+`assets/illustrated/bosses/{crow_king,moon_wolf,jellyfish_queen,azure_salamander}.webp` 與 `assets/illustrated/hd/sprites/bosses/` 之下同名的 2 倍高清圖，是用 `tools/art/build_frontier_bosses.py` 由本專案既有的小怪插畫（`foes_meadow.png` 的烏鴉、`foes_magic.png` 的影狼與水母、`foes_elements.png` 的火蜥蜴）放大並重新上色而來：**沒有新畫任何圖，也沒有加入任何第三方圖像**；原圖保留不動。每一張的來源、尺寸與 SHA-256 記在 [`HD_ART_MANIFEST.json`](HD_ART_MANIFEST.json)（`planb_batch_4_v140_sprites`，`method` 欄註明 `derived from …`）。
+
+放大用的是與上面相同的 Real-ESRGAN 與 ncnn（只在開發機上使用，不隨遊戲出貨，也沒有放進 repo）；上色只用 NumPy 與 Pillow 做色相調整。

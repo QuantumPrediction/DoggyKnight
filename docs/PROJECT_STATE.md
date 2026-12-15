@@ -1,5 +1,19 @@
 # 《黃金騎士》目前進度
 
+## 2026-12-15 · `1.4.0` · 邊境討伐：四個新頭目關卡（分支 `claude/keen-darwin-op0wyz`，接續已合併的 [PR #81](https://github.com/QuantumPrediction/DoggyKnight/pull/81) `98e26dd`；這一批尚未開 PR）
+
+擁有人要求「請你合併，並設計多四關關卡的頭目」。
+
+- **合併**：[PR #81](https://github.com/QuantumPrediction/DoggyKnight/pull/81)（Phase 2 手感、戰鬥角色高清與動作、頭目活畫）在 CI 通過後依擁有人指示合併進預設分支 `claude/sleepy-hawking-8cvkvl`（`98e26dd`）。
+- **新增四個關卡「邊境討伐」**（標題 → 旅途手記 → 試煉 → 邊境討伐；依次解鎖；每關先清一波小怪再打頭目）：
+  - 鴉王（俯衝、羽刃扇、呼喚小烏鴉）、月狼王（連撲、嚎月、月光碎片）、水母女皇（雷鏈、泡泡雨、電場）、蒼焰蜥王（吐息、流星、衝撞）。
+  - 共同骨架 [`FrontierBoss`](../game/actors/enemies/frontier_boss.gd)：招式照表輪流出、每招先預警再出手、半血怒吼換第二階段招式表、倒下時可愛地化成光點。數值在場景屬性欄與 `data/enemies/*.tres`。
+  - 關卡、解鎖與最佳時間在 [`kingdom_trials.gd`](../game/progression/kingdom_trials.gd)（存 `user://kingdom_trials.cfg`）；**劇情 36 關、存檔 v13、`EventBus` 都沒有動**。
+- **圖的來源要說清楚**：四隻頭目的圖是把既有小怪插畫（烏鴉、影狼、水母、火蜥蜴）放大、重新上色而來（[`tools/art/build_frontier_bosses.py`](../tools/art/build_frontier_bosses.py)），**不是新畫的**；輪廓與姿勢和原本的小怪相同。高清清單由 53 筆變 57 筆。
+- **實測（[`docs/validation/v140-frontier-hunts/README.md`](validation/v140-frontier-hunts/README.md)）**：Godot **`1,482` 項 0 失敗**（新增 17 項）、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **Android `129,082,548 B`／iOS `129,082,612 B`（`123.10 MiB`）< `500 MiB`**，隔離讀回新增 `FRONTIER_HUNT_PCK_OK`；軟體 OpenGL 實拍（`1170×2532`）四隻頭目的戰鬥、姿勢與選關卡片；機器人各關兩個種子都一次打贏（約 54–77 秒、沒有倒下）。
+- **還不能宣稱**：圖不是新設計；每隻只有 4 個姿勢；難度與手感只有機器人數字，沒有真人或實機驗證（F1）；沒有新音效、配樂或劇情。
+- **下一步／需要擁有人決定**：(1) 是否為這一批開 PR；(2) 頭目造型是否重畫（提供繪圖服務金鑰，或交給有繪圖工具的工作階段）；(3) 這四關維持可選挑戰，還是改成通關後才出現／接進劇情；(4) TestFlight 真機試玩後再調數值。
+
 ## 2026-12-15 · `1.4.0` · 頭目「活畫」：去掉剪貼感（分支 `claude/keen-darwin-op0wyz`，接續 `d30a804`，[草稿 PR #81](https://github.com/QuantumPrediction/DoggyKnight/pull/81)）
 
 擁有人要求「重新設計那些 big boss 的 graphics，要精美，不要像一張圖畫中截圖出來的生硬感覺」。

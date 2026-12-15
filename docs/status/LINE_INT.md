@@ -1,4 +1,13 @@
-# Integration checkpoint · `v1.4.0` boss living paint on `claude/keen-darwin-op0wyz` (after character fidelity `d30a804`, draft PR #81)
+# Integration checkpoint · `v1.4.0` frontier hunts (four new boss stages) on `claude/keen-darwin-op0wyz` (after PR #81 merged as `98e26dd`; no PR opened for this batch)
+
+## 2026-12-15 · `1.4.0` · 邊境討伐：四個新頭目關卡（尚未開 PR）
+
+- **已完成**：依擁有人指示合併 [PR #81](https://github.com/QuantumPrediction/DoggyKnight/pull/81)（`98e26dd`）；新增鴉王、月狼王、水母女皇、蒼焰蜥王四隻頭目（共同骨架 `FrontierBoss`，各三招＋第二階段）、四個依次解鎖的可選關卡（`KingdomTrials.FRONTIER_STAGES`）、旅途手記的選關卡片、13 個三語文字鍵、活畫資料（12 隻 × 4 個姿勢）、戰鬥實拍工具與機器人的 `--frontier=N` 選項。頭目圖由既有小怪插畫放大調色而來（不是新畫）。
+- **實測**：Godot **`1,482` 項 0 失敗**（新增 17 項）、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **Android `129,082,548 B`／iOS `129,082,612 B`（`123.10 MiB`）< `500 MiB`**，隔離讀回新增 `FRONTIER_HUNT_PCK_OK`；機器人四關各兩個種子都一次打贏。詳見 [`docs/validation/v140-frontier-hunts/README.md`](../validation/v140-frontier-hunts/README.md)。
+- **進行中**：無。
+- **被甚麼卡住**：獨立設計的頭目造型與逐招專屬姿勢需要繪圖工具（此工作階段沒有）；難度與手感需要真人與實機（F1）。
+- **下一步**：真人試玩後調整 `data/enemies/*.tres` 與四個頭目場景的數值；有新畫作時只需換掉 8 張圖檔與活畫部位資料。
+- **需要擁有人決定**：是否為這一批開 PR；頭目是否重畫與做法；四關的定位（可選挑戰／通關後解鎖／接進劇情）；何時跑 TestFlight。
 
 ## 2026-12-15 · `1.4.0` · 頭目「活畫」：去掉剪貼感（草稿 PR #81）
 

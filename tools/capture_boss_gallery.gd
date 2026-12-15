@@ -1,5 +1,5 @@
 extends Node
-## 八隻頭目的近照(手機原生解析度):每隻拍四個姿勢,用來檢查去背、活畫擺動與落地光影。
+## 十二隻頭目(劇情八隻+邊境討伐四隻)的近照(手機原生解析度):每隻拍四個姿勢,用來檢查去背、活畫擺動與落地光影。
 ## 用法:XDG_DATA_HOME=$(mktemp -d) BOSS_DIR=/tmp/out xvfb-run -a godot --rendering-driver opengl3 \
 ##       --windowed --resolution 1170x2532 --path . res://tools/capture_boss_gallery.tscn
 ## 環境變數:BOSS_LEGACY=1 關掉高清圖、活畫與氣場(對照組,等於改動之前);
@@ -7,7 +7,8 @@ extends Node
 ##           BOSS_ONLY=red_dragon,mordred 只拍指定的頭目;BOSS_SWAY=1 每個姿勢多拍 3 張不同時刻(看擺動)。
 
 const BOSSES: Array[String] = ["black_knight", "green_knight", "morgana", "kraken",
-	"red_dragon", "white_dragon", "mordred", "scarecrow_captain"]
+	"red_dragon", "white_dragon", "mordred", "scarecrow_captain",
+	"crow_king", "moon_wolf", "jellyfish_queen", "azure_salamander"]
 const ACTIONS: Array[StringName] = [&"attack", &"slam", &"cast", &"breath", &"roar", &"slash", &"zap", &"ink", &"summon", &"throw", &"guard"]
 
 var out := OS.get_environment("BOSS_DIR")
@@ -72,6 +73,7 @@ func _run() -> void:
 		boss.velocity = Vector2.ZERO
 		sprite.scale = Vector2.ONE * boss.visual_scale
 		sprite.rotation = 0.0
+		sprite.position = boss._sprite_base_offset
 		for child in boss.get_children():
 			# 停下時留在場上的預警圖形會擋住畫面。
 			if child is Node2D and child != sprite and not child is BossPresence and not child is CollisionShape2D:

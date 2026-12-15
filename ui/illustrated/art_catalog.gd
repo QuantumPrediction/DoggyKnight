@@ -33,6 +33,10 @@ const CAST: Dictionary = {
 	"morgana": ["bosses_royal", 2], "kraken": ["bosses_royal", 3],
 	"red_dragon": ["bosses_avalon", 0], "white_dragon": ["bosses_avalon", 1],
 	"mordred": ["bosses_avalon", 2], "scarecrow_captain": ["bosses_avalon", 3],
+	# 邊境討伐的四隻頭目:每隻一張橫排四格的圖(第三個數字是那張圖的列數)。
+	"crow_king": ["bosses/crow_king", 0, 1], "moon_wolf": ["bosses/moon_wolf", 0, 1],
+	"jellyfish_queen": ["bosses/jellyfish_queen", 0, 1],
+	"azure_salamander": ["bosses/azure_salamander", 0, 1],
 	"merlin": ["story_cast", 0], "lady_lake": ["story_cast", 1],
 	"lantern_wisp": ["story_cast", 2], "chest": ["story_cast", 3],
 }
@@ -101,6 +105,11 @@ const CAST_CUTS := {
 		[21, 589, 204, 282, 0], [309, 623, 261, 249, 0], [624, 622, 264, 237, 0], [906, 628, 355, 244, 0],
 		[22, 893, 225, 322, 0], [293, 917, 304, 281, 0], [623, 925, 292, 261, 0], [929, 933, 335, 271, 0],
 	],
+	# tools/art/build_frontier_bosses.py 產生(每格 320×320,地面線在第 312 列;切割框四邊各留 1 px 透明;第 5 個數字把緊排的圖移回格子中線)。
+	"bosses/crow_king": [[26, 96, 270, 217, -3], [321, 128, 307, 179, -3], [653, 19, 287, 278, 1], [965, 54, 288, 246, -5]],
+	"bosses/moon_wolf": [[18, 90, 258, 223, 1], [293, 124, 289, 185, -3], [599, 115, 292, 176, -9], [908, 124, 353, 186, -7]],
+	"bosses/jellyfish_queen": [[41, 40, 200, 273, -2], [281, 46, 249, 236, -34], [570, 45, 292, 211, -44], [902, 42, 334, 260, -25]],
+	"bosses/azure_salamander": [[19, 92, 275, 221, 0], [312, 115, 280, 191, -20], [610, 117, 292, 188, -30], [920, 108, 338, 205, -26]],
 	"story_cast": [
 		[7, 3, 264, 282, 0], [310, 3, 273, 282, 0], [633, 3, 269, 274, 0], [940, 12, 321, 276, 0],
 		[3, 311, 255, 283, 0], [306, 316, 268, 277, 0], [616, 315, 286, 277, 0], [919, 321, 342, 274, 0],
@@ -207,7 +216,7 @@ static func actor(code: String, pose: int = 0) -> Texture2D:
 	if not CAST.has(code):
 		return null
 	var entry: Array = CAST[code]
-	return cell(entry[0], clampi(pose, 0, 3), entry[1])
+	return cell(entry[0], clampi(pose, 0, 3), entry[1], 4, int(entry[2]) if entry.size() > 2 else 4)
 
 static func world(chapter: int, level: int) -> Texture2D:
 	var c := clampi(chapter, 1, 6)

@@ -925,6 +925,9 @@ func retry_level() -> void:
 	if KingdomTrials.active_mode == KingdomTrials.MODE_BOSS_RUSH:
 		start_boss_rush()
 		return
+	if KingdomTrials.active_mode == KingdomTrials.MODE_FRONTIER:
+		start_frontier_hunt(KingdomTrials.active_frontier_stage)
+		return
 	if is_endless():
 		start_endless()
 		return
@@ -2177,6 +2180,10 @@ func _on_title_trial(mode: StringName) -> void:
 		_go(start_daily_trial)
 	elif mode == KingdomTrials.MODE_BOSS_RUSH:
 		_go(start_boss_rush)
+	else:
+		var stage := KingdomTrials.frontier_stage_of(mode)
+		if stage > 0 and KingdomTrials.frontier_unlocked(stage):
+			_go(start_frontier_hunt.bind(stage))
 
 
 func start_daily_trial(day_key: String = "") -> void:
@@ -2222,6 +2229,28 @@ func start_boss_rush() -> void:
 		_begin_level()
 
 
+## v1.4:邊境討伐。選一關,先清一波小怪,再打那一關的頭目;紀錄存在 kingdom_trials.cfg,不動存檔格式。
+func start_frontier_hunt(stage: int) -> void:
+	var def := KingdomTrials.begin_frontier(stage)
+	_leave_current()
+	GameState.reset_run()
+	progression.reset_run()
+	GameState.mode = STORY_MODE
+	GameState.difficulty = NORMAL
+	_prepare_run()
+	var level := KingdomTrials.build_frontier_level(int(def.stage))
+	_clear_record = {}
+	_snapshot = {}
+	_open_session(level, 0, [] as Array[StringName], false)
+	_story_before_pending = false
+	_set_state(State.LEVEL)
+	_music(&"play", [&"field"])
+	if _switching:
+		_session_waiting = true
+	else:
+		_begin_level()
+
+
 func _on_trial_wave_done(index: int) -> void:
 	if KingdomTrials.active_mode == KingdomTrials.MODE_BOSS_RUSH:
 		KingdomTrials.boss_rush_cleared_bosses = index
@@ -2230,6 +2259,11 @@ func _on_trial_wave_done(index: int) -> void:
 		KingdomTrials.grant_next_relic(index * 17)
 	elif KingdomTrials.active_mode == KingdomTrials.MODE_DAILY and index == 3:
 		KingdomTrials.grant_next_relic(index * 31)
+	elif KingdomTrials.active_mode == KingdomTrials.MODE_FRONTIER and index == 1:
+		# 清完小怪、頭目登場前:回一口氣,並得到一件王室遺物的祝福(與頭目連戰同一套)。
+		if _session != null and _session.get_player() != null and _session.get_player().has_method(&"heal"):
+			_session.get_player().call(&"heal", roundi(float(GameState.player_stats.max_vigor) * 0.35))
+		KingdomTrials.grant_next_relic(KingdomTrials.active_frontier_stage * 17)
 
 
 func _on_trial_cleared() -> void:
@@ -2241,12 +2275,21 @@ func _on_trial_cleared() -> void:
 	elif KingdomTrials.active_mode == KingdomTrials.MODE_BOSS_RUSH:
 		trial_record = KingdomTrials.record_boss_rush_result(KingdomTrials.BOSS_RUSH_STAGES.size(), time_sec)
 		KnightPass.record_event(&"boss_defeat", 1)
+	elif KingdomTrials.active_mode == KingdomTrials.MODE_FRONTIER:
+		trial_record = KingdomTrials.record_frontier_result(KingdomTrials.active_frontier_stage, true, time_sec)
+		KnightPass.record_event(&"boss_defeat", 1)
 	_flush_quest_kills()
 	KnightPass.record_event(&"stage_clear", 1)
 	GameState.snacks += 3
 	rewards.snacks_this_level += 3
-	GameState.equipment.coins = mini(EquipmentInventory.LIMIT, int(GameState.equipment.coins) + 120)
-	GameState.equipment.shards = mini(EquipmentInventory.LIMIT, int(GameState.equipment.shards) + 4)
+	var coins := 120
+	var shards := 4
+	if KingdomTrials.active_mode == KingdomTrials.MODE_FRONTIER:
+		var hunt := KingdomTrials.frontier_stage(KingdomTrials.active_frontier_stage)
+		coins = int(hunt.coins)
+		shards = int(hunt.shards)
+	GameState.equipment.coins = mini(EquipmentInventory.LIMIT, int(GameState.equipment.coins) + coins)
+	GameState.equipment.shards = mini(EquipmentInventory.LIMIT, int(GameState.equipment.shards) + shards)
 	_clear_record = {
 		"stars": 3,
 		"goals": [] as Array[Dictionary],
@@ -2254,7 +2297,7 @@ func _on_trial_cleared() -> void:
 		"new_best": bool(trial_record.get("new_pb", false)),
 		"snack_bonus": 3,
 		"trial_record": trial_record,
-		"equipment_reward": {"coins": 120, "gems": 0, "shards": 4, "item": "", "duplicate": false},
+		"equipment_reward": {"coins": coins, "gems": 0, "shards": shards, "item": "", "duplicate": false},
 		"journey_reward": {},
 		"growth_rewards": [],
 		"save_pending": not save_now(),
@@ -2270,10 +2313,19 @@ func _on_trial_failed() -> void:
 		KingdomTrials.record_daily_result(KingdomTrials.active_day_key, false, time_sec, dmg)
 	elif KingdomTrials.active_mode == KingdomTrials.MODE_BOSS_RUSH:
 		KingdomTrials.record_boss_rush_result(cleared, time_sec)
+	elif KingdomTrials.active_mode == KingdomTrials.MODE_FRONTIER:
+		KingdomTrials.record_frontier_result(KingdomTrials.active_frontier_stage, false, time_sec)
+
+
+func _trial_title() -> String:
+	if KingdomTrials.active_mode == KingdomTrials.MODE_DAILY:
+		return "UI_TRIAL_DAILY_TITLE"
+	if KingdomTrials.active_mode == KingdomTrials.MODE_FRONTIER:
+		return str(KingdomTrials.frontier_stage(KingdomTrials.active_frontier_stage).title_key)
+	return "UI_TRIAL_BOSS_RUSH_TITLE"
 
 
 func _build_trial_result(victory: bool) -> Dictionary:
-	var is_daily := KingdomTrials.active_mode == KingdomTrials.MODE_DAILY
 	var tricks: Array = []
 	tricks.append_array(progression.tricks_this_level)
 	return {
@@ -2284,7 +2336,7 @@ func _build_trial_result(victory: bool) -> Dictionary:
 		"recruit_target": &"",
 		"save_pending": _clear_record.get("save_pending", false),
 		"level_id": KingdomTrials.active_mode,
-		"level_name": "UI_TRIAL_DAILY_TITLE" if is_daily else "UI_TRIAL_BOSS_RUSH_TITLE",
+		"level_name": _trial_title(),
 		"victory": victory,
 		"time_sec": _session.time_sec if _session != null else 0.0,
 		"kills": _session.kills if _session != null else 0,

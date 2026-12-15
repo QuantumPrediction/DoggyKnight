@@ -59,7 +59,11 @@ func _process(delta: float) -> void:
 		var first := frames.sprite_frames.get_frame_texture(&"idle", 0)
 		if first != null:
 			var lift := float(frames.sprite_frames.get_meta(&"foot_lift", 0.0))
-			_feet = frames.position + Vector2(0, (first.get_height() * 0.5 - lift) * absf(frames.scale.y) - 2.0)
+			# 飄在半空的頭目(水母女皇):身體往上抬,影子留在地上。
+			var ground := frames.position
+			if body.has_meta(&"hover_height"):
+				ground = Vector2(frames.position.x, -float(body.get_meta(&"art_lift", 0.0)))
+			_feet = ground + Vector2(0, (first.get_height() * 0.5 - lift) * absf(frames.scale.y) - 2.0)
 	if not ControlsConfig.reduce_motion():
 		clock += delta * CombatFx.time_scale
 	# 跟著本體的淡入淡出(登場、倒下、分身)。

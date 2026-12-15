@@ -4,16 +4,20 @@ extends RefCounted
 ## 1. Daily Seeded Run: Deterministic UTC date seed, 2-mutator rotation, 6-wave curated trial, medals & streak.
 ## 2. 6-Boss Rush Gauntlet: Back-to-back all 6 chapter bosses (Black Knight -> Mordred) with inter-boss heal,
 ##    Royal Codex Relic blessings, and speedrun PB tracking.
+## 3. 邊境討伐 Frontier Hunt (v1.4): four selectable single-boss stages (Crow King -> Azure Salamander),
+##    unlocked in order, each with its own clear record and best time.
 ## Persists cleanly to user://kingdom_trials.cfg without modifying GameState or save schema v13.
 
 const STATE_PATH := "user://kingdom_trials.cfg"
 const SECTION_DAILY := "daily_trial"
 const SECTION_RUSH := "boss_rush"
 const SECTION_CODEX := "synergy_codex"
+const SECTION_FRONTIER := "frontier_hunt"
 
 const MODE_NONE: StringName = &""
 const MODE_DAILY: StringName = &"daily_trial"
 const MODE_BOSS_RUSH: StringName = &"boss_rush"
+const MODE_FRONTIER: StringName = &"frontier_hunt"
 
 const DAILY_MUTATORS: Array[Dictionary] = [
 	{"id": &"glass_cannon", "name_key": "DAILY_MUT_GLASS_CANNON_NAME", "desc_key": "DAILY_MUT_GLASS_CANNON_DESC",
@@ -43,6 +47,19 @@ const BOSS_RUSH_STAGES: Array[Dictionary] = [
 	{"stage": 6, "bosses": [&"mordred"], "escort": &"shadow_knight", "bg": "res://assets/backgrounds/avalon_hill.tscn", "title_key": "ENEMY_MORDRED"},
 ]
 
+## 邊境討伐:四個關卡,各有一隻新頭目。先清一波該地的小怪,再打頭目。
+## escorts 每一筆是 [小怪代號, 數量, 出場隊形];par_time / damage_budget 只用來顯示,不影響獎勵。
+const FRONTIER_STAGES: Array[Dictionary] = [
+	{"stage": 1, "boss": &"crow_king", "title_key": "UI_FRONTIER_STAGE_1", "bg": "res://assets/backgrounds/crow_forest.tscn",
+		"escorts": [[&"crow", 4, &"edges"], [&"scarecrow_archer", 2, &"line_top"]], "par_time": 110.0, "coins": 60, "shards": 2},
+	{"stage": 2, "boss": &"moon_wolf", "title_key": "UI_FRONTIER_STAGE_2", "bg": "res://assets/backgrounds/stone_circle.tscn",
+		"escorts": [[&"shadow_wolf", 3, &"corners"], [&"foxfire", 2, &"line_top"]], "par_time": 120.0, "coins": 70, "shards": 2},
+	{"stage": 3, "boss": &"jellyfish_queen", "title_key": "UI_FRONTIER_STAGE_3", "bg": "res://assets/backgrounds/sunken_city.tscn",
+		"escorts": [[&"jellyfish", 4, &"surround"], [&"crab", 2, &"edges"]], "par_time": 130.0, "coins": 80, "shards": 3},
+	{"stage": 4, "boss": &"azure_salamander", "title_key": "UI_FRONTIER_STAGE_4", "bg": "res://assets/backgrounds/crystal_cave.tscn",
+		"escorts": [[&"salamander", 3, &"edges"], [&"snowman", 2, &"corners"]], "par_time": 140.0, "coins": 90, "shards": 3},
+]
+
 const DAILY_ENEMY_POOL: Array[StringName] = [
 	&"scarecrow", &"crow", &"scarecrow_archer", &"scarecrow_elite", &"armored_husk",
 	&"gargoyle", &"spellbook", &"foxfire", &"crab", &"snowman", &"salamander",
@@ -69,6 +86,7 @@ static var active_mutators: Array[Dictionary] = []
 static var active_relics: Array[StringName] = []
 static var boss_rush_cleared_bosses: int = 0
 static var run_elapsed_sec: float = 0.0
+static var active_frontier_stage: int = 0
 
 
 static func utc_day_key(now_unix: int = 0) -> String:
@@ -178,6 +196,135 @@ static func build_boss_rush_level() -> LevelData:
 	return level
 
 
+# --- 邊境討伐 ---------------------------------------------------------------------
+
+## 選關按鈕送出的代號:"frontier_hunt:2" = 第 2 關。
+static func frontier_request(stage: int) -> StringName:
+	return StringName("%s:%d" % [MODE_FRONTIER, stage])
+
+
+## 由按鈕代號取回關卡編號;不是邊境討伐的代號或編號不存在時傳回 0。
+static func frontier_stage_of(request: StringName) -> int:
+	var parts := String(request).split(":")
+	if parts.size() != 2 or parts[0] != String(MODE_FRONTIER) or not parts[1].is_valid_int():
+		return 0
+	var stage := int(parts[1])
+	return stage if stage >= 1 and stage <= FRONTIER_STAGES.size() else 0
+
+
+static func frontier_stage(stage: int) -> Dictionary:
+	return FRONTIER_STAGES[clampi(stage, 1, FRONTIER_STAGES.size()) - 1]
+
+
+static func build_frontier_level(stage: int) -> LevelData:
+	var def := frontier_stage(stage)
+	var level := LevelData.new()
+	level.id = StringName("frontier_hunt_%d" % int(def.stage))
+	level.display_name = str(def.title_key)
+	level.is_boss = true
+	level.companions = [&"bulldog"] as Array[StringName]
+	if ResourceLoader.exists(str(def.bg)):
+		level.background = load(str(def.bg)) as PackedScene
+	level.par_time = float(def.par_time)
+	level.damage_budget = 60
+	var escort_wave := WaveData.new()
+	var escorts: Array = def.escorts
+	for i in escorts.size():
+		var pick: Array = escorts[i]
+		var entry := SpawnEntry.new()
+		entry.enemy_id = pick[0]
+		entry.count = int(pick[1])
+		entry.delay = 2.4 * float(i)
+		entry.pattern = pick[2]
+		escort_wave.spawns.append(entry)
+	level.waves.append(escort_wave)
+	var boss_wave := WaveData.new()
+	var boss := SpawnEntry.new()
+	boss.enemy_id = def.boss
+	boss.count = 1
+	boss.delay = 0.0
+	boss.pattern = &"line_top"
+	boss_wave.spawns.append(boss)
+	level.waves.append(boss_wave)
+	return level
+
+
+static func begin_frontier(stage: int) -> Dictionary:
+	var def := frontier_stage(stage)
+	active_mode = MODE_FRONTIER
+	active_frontier_stage = int(def.stage)
+	active_day_key = ""
+	active_seed = 0
+	active_mutators.clear()
+	active_relics.clear()
+	boss_rush_cleared_bosses = 0
+	run_elapsed_sec = 0.0
+	return def
+
+
+## 第 1 關一開始就能打;之後每一關要先打贏前一關。
+static func frontier_unlocked(stage: int, path: String = STATE_PATH) -> bool:
+	if stage <= 1:
+		return stage == 1
+	if stage > FRONTIER_STAGES.size():
+		return false
+	return frontier_cleared_stages(path).has(stage - 1)
+
+
+static func frontier_cleared_stages(path: String = STATE_PATH) -> Array[int]:
+	var out: Array[int] = []
+	for value: Variant in (_load_cfg(path).get_value(SECTION_FRONTIER, "cleared", []) as Array):
+		var stage := int(value)
+		if stage >= 1 and stage <= FRONTIER_STAGES.size() and not out.has(stage):
+			out.append(stage)
+	out.sort()
+	return out
+
+
+static func frontier_best_times(path: String = STATE_PATH) -> Dictionary:
+	var out := {}
+	var stored: Dictionary = _load_cfg(path).get_value(SECTION_FRONTIER, "best_time_sec", {}) as Dictionary
+	for def in FRONTIER_STAGES:
+		out[int(def.stage)] = maxf(0.0, float(stored.get(str(def.stage), 0.0)))
+	return out
+
+
+static func record_frontier_result(stage: int, cleared: bool, elapsed_sec: float,
+		path: String = STATE_PATH) -> Dictionary:
+	var number := int(frontier_stage(stage).stage)
+	var cfg := _load_cfg(path)
+	var done := frontier_cleared_stages(path)
+	var times: Dictionary = (cfg.get_value(SECTION_FRONTIER, "best_time_sec", {}) as Dictionary).duplicate()
+	var clears := int(cfg.get_value(SECTION_FRONTIER, "clears", 0))
+	var best := float(times.get(str(number), 0.0))
+	var first_clear := false
+	var new_pb := false
+	if cleared:
+		clears += 1
+		first_clear = not done.has(number)
+		if first_clear:
+			done.append(number)
+			done.sort()
+		if elapsed_sec > 0.0 and (best <= 0.0 or elapsed_sec < best):
+			best = elapsed_sec
+			new_pb = true
+			times[str(number)] = best
+		cfg.set_value(SECTION_FRONTIER, "cleared", done)
+		cfg.set_value(SECTION_FRONTIER, "best_time_sec", times)
+		cfg.set_value(SECTION_FRONTIER, "clears", clears)
+		cfg.save(path)
+	return {
+		"stage": number,
+		"cleared": cleared,
+		"first_clear": first_clear,
+		"best_time_sec": best,
+		"new_pb": new_pb,
+		"clears": clears,
+		"stages_cleared": done.size(),
+		"unlocked_next": first_clear and number < FRONTIER_STAGES.size(),
+	}
+
+
 static func begin_daily(day_key: String = "") -> Dictionary:
 	var spec := daily_spec(day_key)
 	active_mode = MODE_DAILY
@@ -204,6 +351,7 @@ static func begin_boss_rush() -> void:
 
 static func clear_active() -> void:
 	active_mode = MODE_NONE
+	active_frontier_stage = 0
 	active_day_key = ""
 	active_seed = 0
 	active_mutators.clear()
@@ -361,6 +509,9 @@ static func summary(day_key: String = "", path: String = STATE_PATH) -> Dictiona
 		"rush_best_time_sec": float(cfg.get_value(SECTION_RUSH, "best_time_sec", 0.0)),
 		"discovered_synergies": seen_syn,
 		"total_synergies": RoyalSynergies.total_synergy_count(),
+		"frontier_cleared": frontier_cleared_stages(path),
+		"frontier_best_times": frontier_best_times(path),
+		"frontier_clears": int(cfg.get_value(SECTION_FRONTIER, "clears", 0)),
 	}
 
 
@@ -375,6 +526,9 @@ static func export_sidecar(path: String = STATE_PATH) -> Dictionary:
 		"rush_clears": st.rush_clears,
 		"rush_best_time_sec": st.rush_best_time_sec,
 		"discovered_synergies": st.discovered_synergies,
+		"frontier_cleared": st.frontier_cleared,
+		"frontier_best_times": st.frontier_best_times,
+		"frontier_clears": st.frontier_clears,
 	}
 
 

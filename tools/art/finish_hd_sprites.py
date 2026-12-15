@@ -23,6 +23,13 @@ METHOD = "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py)"
 REMATTED = {
     "bosses_avalon": "; alpha re-matted per cell, ISNet-anime x old alpha + ML foreground estimate (tools/art/clean_boss_mattes.py)",
 }
+# 邊境討伐頭目:由既有小怪的畫放大並調色而來(不是新畫的圖)。
+DERIVED = {
+    "bosses/crow_king": "; derived from foes_meadow row 1 (crow), hue remap (tools/art/build_frontier_bosses.py)",
+    "bosses/moon_wolf": "; derived from foes_magic row 1 (shadow_wolf), hue remap (tools/art/build_frontier_bosses.py)",
+    "bosses/jellyfish_queen": "; derived from foes_magic row 3 (jellyfish), hue remap (tools/art/build_frontier_bosses.py)",
+    "bosses/azure_salamander": "; derived from foes_elements row 2 (salamander), hue remap (tools/art/build_frontier_bosses.py)",
+}
 PARAMS = {
     "compress/mode": "1",
     "compress/lossy_quality": "0.95",
@@ -71,7 +78,8 @@ def main() -> int:
             "sha256": hashlib.sha256(blob).hexdigest(),
             "batch": BATCH,
             "source": str(legacy.relative_to(ROOT)),
-            "method": METHOD + REMATTED.get(path.stem, ""),
+            "method": METHOD + REMATTED.get(path.stem, "")
+            + DERIVED.get(str(path.relative_to(HD).with_suffix("")), ""),
         })
     data["assets"] = kept + added
     data["total_assets"] = len(data["assets"])

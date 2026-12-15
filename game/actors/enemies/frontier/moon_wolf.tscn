@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/actors/enemies/frontier/moon_wolf.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/moon_wolf/moon_wolf_frames.tres" id="2_frames"]
+
+[node name="MoonWolf" type="CharacterBody2D" groups=["enemy"]]
+collision_layer = 8
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_script")
+keep_min = 40.0
+keep_max = 70.0
+strafe_mult = 0.75
+move_interval = 1.3
+art_lift = 10.0
+aura_color = Color(0.78, 0.9, 1, 1)
+scatter_kind = 3
+scatter_colors = Array[Color]([Color(0.92, 0.96, 1, 0.9), Color(0.7, 0.85, 1, 0.8)])
+defeat_light = Color(0.8, 0.92, 1, 1)
+body_radius = 14.0
+visual_scale = 1.25
+knockback_mult = 0.0
+separation_radius = 30.0
+separation_speed = 10.0
+spawn_time = 1.1
+death_time = 0.1
+max_exp_orbs = 5
+phase2_telegraph_mult = 0.85
+phase2_speed_mult = 1.15
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"

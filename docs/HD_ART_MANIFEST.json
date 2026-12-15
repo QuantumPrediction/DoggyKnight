@@ -7,10 +7,10 @@
     "batch_2_v131": "planned (Ch.2-3 Arenas & Story + Remaining Heroes + Camp 2K)",
     "batch_3_v132": "planned (Ch.4-6 Remaining Arenas & Story)",
     "batch_4_v133": "planned (newly painted character/boss sheets & storefront refresh; the 2x rebuild of the existing combat sheets shipped as batch_4_v140_sprites)",
-    "batch_4_v140_sprites": "delivered (40 combat character sheets rebuilt at 2x from the existing paintings; no new illustration, see docs/validation/v140-character-fidelity/README.md)"
+    "batch_4_v140_sprites": "delivered (44 combat character sheets rebuilt at 2x from the existing paintings; no new illustration, see docs/validation/v140-character-fidelity/README.md)"
   },
-  "total_assets": 53,
-  "total_source_mib": 17.09,
+  "total_assets": 57,
+  "total_source_mib": 18.37,
   "assets": [
     {
       "file": "assets/illustrated/hd/title_art.webp",
@@ -154,6 +154,58 @@
       "bytes": 570358,
       "sha256": "4a06735d6eaeb3413717c1405c72d1513b49a1ea66282e3bc870b8cbc5f28997",
       "batch": "planb_batch_1_v130"
+    },
+    {
+      "file": "assets/illustrated/hd/sprites/bosses/azure_salamander.webp",
+      "category": "combat_sprite_sheet",
+      "width": 2560,
+      "height": 640,
+      "legacy_dimensions": "1280x320",
+      "pixel_multiplier": 4.0,
+      "bytes": 282190,
+      "sha256": "d30749ca39872d4cb07086355323dd2da82af4dffa06289a898cbe0bb48b203b",
+      "batch": "planb_batch_4_v140_sprites",
+      "source": "assets/illustrated/bosses/azure_salamander.webp",
+      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py); derived from foes_elements row 2 (salamander), hue remap (tools/art/build_frontier_bosses.py)"
+    },
+    {
+      "file": "assets/illustrated/hd/sprites/bosses/crow_king.webp",
+      "category": "combat_sprite_sheet",
+      "width": 2560,
+      "height": 640,
+      "legacy_dimensions": "1280x320",
+      "pixel_multiplier": 4.0,
+      "bytes": 310974,
+      "sha256": "a9bc7d947ebf65d68d059891af5e3f07a7dbf888b7736f7a79411219ecfe4dbf",
+      "batch": "planb_batch_4_v140_sprites",
+      "source": "assets/illustrated/bosses/crow_king.webp",
+      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py); derived from foes_meadow row 1 (crow), hue remap (tools/art/build_frontier_bosses.py)"
+    },
+    {
+      "file": "assets/illustrated/hd/sprites/bosses/jellyfish_queen.webp",
+      "category": "combat_sprite_sheet",
+      "width": 2560,
+      "height": 640,
+      "legacy_dimensions": "1280x320",
+      "pixel_multiplier": 4.0,
+      "bytes": 414686,
+      "sha256": "d58446628e956b7d30df14145a2ae7a1d9aa758ed4776087af41133daf8ed602",
+      "batch": "planb_batch_4_v140_sprites",
+      "source": "assets/illustrated/bosses/jellyfish_queen.webp",
+      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py); derived from foes_magic row 3 (jellyfish), hue remap (tools/art/build_frontier_bosses.py)"
+    },
+    {
+      "file": "assets/illustrated/hd/sprites/bosses/moon_wolf.webp",
+      "category": "combat_sprite_sheet",
+      "width": 2560,
+      "height": 640,
+      "legacy_dimensions": "1280x320",
+      "pixel_multiplier": 4.0,
+      "bytes": 334194,
+      "sha256": "9e709f3ca9258ba8513d42dea9cdc5e38be04dc066ac1c36e547551fefb08b66",
+      "batch": "planb_batch_4_v140_sprites",
+      "source": "assets/illustrated/bosses/moon_wolf.webp",
+      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py); derived from foes_magic row 1 (shadow_wolf), hue remap (tools/art/build_frontier_bosses.py)"
     },
     {
       "file": "assets/illustrated/hd/sprites/bosses_avalon.webp",

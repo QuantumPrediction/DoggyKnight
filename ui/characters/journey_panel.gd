@@ -987,7 +987,54 @@ func _render_trials_tab() -> void:
 	r_col.add_child(r_btn)
 	_cards.append(r_btn)
 
-	# 3. Royal Synergy & Relic Codex Card
+	# 3. 邊境討伐:四隻新頭目,四個可選的關卡(打贏前一關才開下一關)。
+	var f_box := PanelContainer.new()
+	f_box.name = "FrontierHuntCard"
+	f_box.add_theme_stylebox_override(&"panel", _card_style(Color("1c2b3a"), Color("8fd0ff"), 1, 5))
+	_notes.add_child(f_box)
+	var f_col := VBoxContainer.new()
+	f_col.add_theme_constant_override(&"separation", 3)
+	f_box.add_child(f_col)
+	var f_head := UiKit.wrapped_label(tr("UI_FRONTIER_TITLE"), 0, &"LabelLight")
+	f_head.add_theme_font_size_override(&"font_size", 9)
+	f_head.add_theme_color_override(&"font_color", Color("cfeaff"))
+	f_col.add_child(f_head)
+	var f_desc := UiKit.wrapped_label(tr("UI_FRONTIER_DESC"), 0, &"LabelLight")
+	f_desc.add_theme_font_size_override(&"font_size", 7)
+	f_desc.add_theme_color_override(&"font_color", Color("d5e3ee"))
+	f_col.add_child(f_desc)
+	var f_done: Array = sum.frontier_cleared
+	var f_times: Dictionary = sum.frontier_best_times
+	var f_stat := UiKit.wrapped_label(tr("UI_FRONTIER_STATUS") % [f_done.size(), KingdomTrials.FRONTIER_STAGES.size()], 0, &"LabelLight")
+	f_stat.add_theme_font_size_override(&"font_size", 7)
+	f_stat.add_theme_color_override(&"font_color", Color("ffe7a0"))
+	f_col.add_child(f_stat)
+	var f_grid := GridContainer.new()
+	f_grid.name = "FrontierStages"
+	f_grid.columns = 2
+	f_grid.add_theme_constant_override(&"h_separation", 3)
+	f_grid.add_theme_constant_override(&"v_separation", 3)
+	f_col.add_child(f_grid)
+	for def in KingdomTrials.FRONTIER_STAGES:
+		var stage := int(def.stage)
+		var open := KingdomTrials.frontier_unlocked(stage, trials_state_path)
+		var best := float(f_times.get(stage, 0.0))
+		var note := tr("UI_FRONTIER_LOCKED")
+		if open:
+			note = UiKit.format_time(best) if f_done.has(stage) and best > 0.0 else tr("UI_FRONTIER_NEW")
+		var f_btn := UiKit.button("%d. %s\n%s" % [stage, tr("ENEMY_" + String(def.boss).to_upper()), note], &"", Vector2(0, 30))
+		f_btn.name = "FrontierStage%dButton" % stage
+		f_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		f_btn.add_theme_font_size_override(&"font_size", 7)
+		f_btn.disabled = not open
+		f_btn.add_theme_color_override(&"font_disabled_color", Color("463f33"))     # 鎖著的關卡也要看得清楚字
+		f_btn.focus_mode = Control.FOCUS_ALL if open else Control.FOCUS_NONE
+		f_btn.pressed.connect(func() -> void: trial_requested.emit(KingdomTrials.frontier_request(stage)))
+		f_grid.add_child(f_btn)
+		if open:
+			_cards.append(f_btn)
+
+	# 4. Royal Synergy & Relic Codex Card
 	var seen_syn: Array = sum.discovered_synergies
 	var c_box := PanelContainer.new()
 	c_box.name = "RoyalCodexCard"

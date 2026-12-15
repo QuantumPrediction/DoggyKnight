@@ -11,6 +11,7 @@ extends Node
 ## 加截圖(需要畫面):
 ##   xvfb-run -a godot --path . --rendering-driver opengl3 --audio-driver Dummy \
 ##     res://tests/integration/playthrough_bot.tscn -- --shots=/tmp/playthrough_shots
+## v1.4:--frontier=2 改打「邊境討伐」第 2 關(1–4;先清小怪再打那一關的頭目),打贏或用完 --max-downs 就結束。
 ## 其他參數:--speed=4(倍速,預設 4)、--seed=7、--chapter=2(v2.6:玩第幾章,預設 1;會先把前面的章當作已通關)、
 ##   --hard(困難模式)、--reinforced(首兩關迎戰援軍)
 
@@ -25,6 +26,7 @@ var shots_dir: String = ""
 var speed: float = 4.0
 var rng_seed: int = 7
 var chapter: int = 1
+var frontier: int = 0                    # 1–4 = 打邊境討伐的那一關,而不是劇情
 var hard: bool = false
 var hero_class: StringName = &"knight"
 var audit_hero: StringName = &""
@@ -73,6 +75,8 @@ func _ready() -> void:
 			chapter = clampi(int(arg.trim_prefix("--chapter=")), 1, GameState.CHAPTER_COUNT)
 		elif arg == "--hard":
 			hard = true
+		elif arg.begins_with("--frontier="):
+			frontier = clampi(int(arg.trim_prefix("--frontier=")), 1, KingdomTrials.FRONTIER_STAGES.size())
 		elif arg.begins_with("--class="):
 			hero_class = HeroClasses.valid_id(arg.trim_prefix("--class="))
 		elif arg.begins_with("--audit-hero="):
@@ -174,8 +178,12 @@ func _run() -> void:
 	GameState.difficulty = &"hard" if hard else &"normal"
 	if not hard and OS.get_cmdline_user_args().has("--reinforced"):
 		GameState.difficulty = &"reinforced"
-	print("== 第 %d 章%s / %s ==" % [chapter, "(困難)" if hard else "", hero_class])
-	flow.get_screen().emit_signal(&"new_game_pressed")
+	if frontier > 0:
+		print("== 邊境討伐 第 %d 關(%s)/ %s ==" % [frontier, KingdomTrials.frontier_stage(frontier).boss, hero_class])
+		flow._go(flow.start_frontier_hunt.bind(frontier))
+	else:
+		print("== 第 %d 章%s / %s ==" % [chapter, "(困難)" if hard else "", hero_class])
+		flow.get_screen().emit_signal(&"new_game_pressed")
 	Engine.time_scale = speed
 	var started := Time.get_ticks_msec()
 	var finished := false
@@ -192,6 +200,14 @@ func _run() -> void:
 				_level_clock += get_process_delta_time()
 				await _play_level()
 			FlowMain.State.RESULTS:
+				if frontier > 0:
+					var hunt := flow.get_last_result()
+					_record_attempt(hunt)
+					_level_lines.append("frontier_hunt_%d  %5.1f 秒  擊倒 %2d  等級 %2d  受傷 %d  活力 %d/%d" % [frontier,
+							hunt["time_sec"], hunt["kills"], hunt["hero_level"], hunt["damage_taken"], GameState.vigor, GameState.player_stats.max_vigor])
+					finished = bool(hunt["victory"])
+					_outcome = "frontier_complete"
+					break
 				if stop_after_chapter and flow.get_last_result().get("is_final", false):
 					_record_attempt(flow.get_last_result())
 					finished = true

@@ -469,7 +469,8 @@ func _check() -> void:
 	# v1.4:戰鬥角色的 2 倍高清圖。每一張都要在手機包裡,而且剛好是原圖的 2 倍,格子才對得上。
 	var art_catalog := load("res://ui/illustrated/art_catalog.gd") as GDScript
 	var hd_art := load("res://ui/illustrated/hd_art.gd") as GDScript
-	var sharp_ids: Array[String] = ["bosses_royal", "bosses_avalon"]
+	var sharp_ids: Array[String] = ["bosses_royal", "bosses_avalon",
+			"bosses/crow_king", "bosses/moon_wolf", "bosses/jellyfish_queen", "bosses/azure_salamander"]
 	for sheet: String in ["knight", "mage", "archer", "stride_knight", "stride_mage", "stride_archer",
 			"vertical_knight", "vertical_mage", "vertical_archer", "settle_knight", "settle_mage", "settle_archer",
 			"reactions", "diagonal_bulldog", "diagonal_scarecrow", "diagonal_scarecrow_archer",
@@ -504,7 +505,8 @@ func _check() -> void:
 	var living: Dictionary = boss_paint.call(&"data")
 	var living_bosses: Dictionary = living.get("bosses", {})
 	var living_poses := 0
-	for boss_code: String in ["black_knight", "green_knight", "morgana", "kraken", "red_dragon", "white_dragon", "mordred", "scarecrow_captain"]:
+	for boss_code: String in ["black_knight", "green_knight", "morgana", "kraken", "red_dragon", "white_dragon", "mordred", "scarecrow_captain",
+			"crow_king", "moon_wolf", "jellyfish_queen", "azure_salamander"]:
 		var boss_profile: Dictionary = living_bosses.get(boss_code, {})
 		var boss_poses: Array = boss_profile.get("poses", [])
 		var boss_cell := art_catalog.call(&"actor", boss_code, 0) as Texture2D
@@ -519,6 +521,37 @@ func _check() -> void:
 				return
 			living_poses += 1
 	print("BOSS_LIVING_PCK_OK: %d bosses, %d poses with sway data, living-paint shader and presence layer verified" % [living_bosses.size(), living_poses])
+	# v1.4:邊境討伐。四個關卡的頭目(場景、數值、三語名字)與關卡組成都要在手機包裡。
+	var trials := load("res://game/progression/kingdom_trials.gd") as GDScript
+	var frontier_stages: Array = trials.get_script_constant_map().get("FRONTIER_STAGES", [])
+	var frontier_base := load("res://game/actors/enemies/frontier_boss.gd") as GDScript
+	if frontier_stages.size() != 4 or frontier_base == null:
+		push_error("Frontier Hunt stages are missing from PCK")
+		quit(1)
+		return
+	for frontier_def: Dictionary in frontier_stages:
+		var hunt_boss := String(frontier_def.boss)
+		var hunt_data := load("res://data/enemies/%s.tres" % hunt_boss) as Resource
+		var hunt_scene := hunt_data.get(&"scene") as PackedScene if hunt_data != null else null
+		var hunt_level := trials.call(&"build_frontier_level", int(frontier_def.stage)) as Resource
+		var hunt_node: Node = hunt_scene.instantiate() if hunt_scene != null else null
+		var hunt_script := hunt_node.get_script() as Script if hunt_node != null else null
+		while hunt_script != null and hunt_script != frontier_base:
+			hunt_script = hunt_script.get_base_script()
+		var hunt_ok: bool = hunt_node != null and hunt_script == frontier_base and hunt_level != null \
+				and (hunt_level.get(&"waves") as Array).size() == 2 and hunt_level.get(&"background") != null
+		if hunt_node != null:
+			hunt_node.free()
+		for hunt_key: String in ["ENEMY_" + hunt_boss.to_upper(), String(frontier_def.title_key)]:
+			for hunt_locale: String in ["zh_TW", "en", "ja"]:
+				var hunt_words := TranslationServer.get_translation_object(hunt_locale)
+				if hunt_words == null or String(hunt_words.get_message(hunt_key)).is_empty():
+					hunt_ok = false
+		if not hunt_ok:
+			push_error("Frontier Hunt stage is incomplete in PCK: " + hunt_boss)
+			quit(1)
+			return
+	print("FRONTIER_HUNT_PCK_OK: 4 stages, 4 new bosses with scenes, data, HD art, living paint and trilingual names verified")
 	print("PACK_OK: 6 chapters, %d levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, %d illustrated textures, production UI, %d music layers match the source audio packets; tests excluded" % [checked, art_count, score_layers])
 	pause.queue_free()
 	await process_frame
