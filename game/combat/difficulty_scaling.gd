@@ -36,8 +36,8 @@ var _ramped: Dictionary = {}
 
 @export_group("每章倍率(v2.6 AV9、v2.7 AW8)")
 ## 故事模式第 1 至 6 章的敵人生命與傷害倍數(頭目也一樣);和 hp/damage_ramp_by_level 相乘。
-@export var chapter_hp_mult: PackedFloat32Array = PackedFloat32Array([1.0, 1.15, 1.3, 1.45, 1.6, 1.75])
-@export var chapter_damage_mult: PackedFloat32Array = PackedFloat32Array([1.0, 1.1, 1.2, 1.3, 1.4, 1.5])
+@export var chapter_hp_mult: PackedFloat32Array = PackedFloat32Array([1.0, 1.35, 1.8, 2.35, 3.0, 3.75])
+@export var chapter_damage_mult: PackedFloat32Array = PackedFloat32Array([1.0, 1.25, 1.45, 1.68, 1.92, 2.18])
 
 ## 測試用:換一份(null = 回到資料檔)。
 static var override: DifficultyScaling

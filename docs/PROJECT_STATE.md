@@ -1,5 +1,14 @@
 # 《黃金騎士》目前進度
 
+## 2026-12-15 · `1.2.1` · 六章漸進難度曲線 × 付費轉換閉環（草稿 PR 分支 `antigravity/v1.2.1-difficulty-and-conversion`，基準 `87e9a0a`，未合併）
+
+依擁有人核准實作「技術能通關、付費變爽遊」漸進難度曲線與 3 大轉換閉環（**5 大 live SDK 旗標全數維持 `false`**，第 1 章 `1.00× / 1.00×` 與 v13 存檔 100% 鎖定不動）：
+
+- **漸進難度倍率**：[`data/enemies/difficulty_scaling.tres`](../data/enemies/difficulty_scaling.tres)（同步 `difficulty_scaling.gd`）將第 2–6 章調升為 `HP [1.0, 1.35, 1.8, 2.35, 3.0, 3.75]`、`DMG [1.0, 1.25, 1.45, 1.68, 1.92, 2.18]`，第 1 章維持 `1.00×` 零漂移。
+- **戰力診斷與已賺獎池閉環**：新增 [`game/commerce/conversion_advisor.gd`](../game/commerce/conversion_advisor.gd) SSOT（複用 `OfferValue.fund()`／`pass_track()`），於戰敗復盤首屏免捲動位置顯示「戰力評估進度條＋對策英雄 45 秒試玩／成長基金領取／軍械工坊」一鍵入口（[`failure.gd`](../ui/screens/failure.gd)＋[`flow_main.gd`](../game/flow/flow_main.gd)＋[`hero_practice.gd`](../ui/practice/hero_practice.gd)），並於主畫面「王室商店」鈕顯示 `+%d` 寶石金徽（[`title.gd`](../ui/screens/title.gd)）及商店置頂 `PiggyBankCard`（[`shop_panel.gd`](../ui/shop/shop_panel.gd)）。
+- **實測驗證（[`docs/validation/v121-difficulty-conversion/README.md`](validation/v121-difficulty-conversion/README.md)）**：Godot 8 大測試目錄全數 0 失敗（含 6 項 `test_v121_difficulty_and_conversion.gd`；整批單跑曾遇 1 次既知按鈕動畫計時波動）、Web **`32 / 32 PASS`**、`preflight_mobile.py` **`7 / 7 PASS`**（三語 **`1,934 / 1,934`** 鍵、0 缺字）、雙平台實機 PCK **Android `76.6886 MiB`／iOS `76.6886 MiB` < `80 MiB`** 通過四探針隔離讀回、3 張 `390×844` OpenGL 實圖目視通過。
+- **下一步**：待擁有人確認授權合併 `v1.2.1` 草稿 PR 至主線後，再接續填入 4 組 Apple Secrets 啟動 `iOS TestFlight`（預設 `1.2.1`）。
+
 ## 2026-12-15 · `1.2.0` · Stage 2「靈魂與深度躍遷」＋ PR #72–#77 完整合流並合入主線（[PR #78](https://github.com/QuantumPrediction/DoggyKnight/pull/78) 合併至 `claude/sleepy-hawking-8cvkvl`，0 筆開放 PR）
 
 依擁有人明確授權將 Stage 2（`v1.2.0` 三大支柱）與已合入之 [#72–#77](https://github.com/QuantumPrediction/DoggyKnight/pull/77)（`5c7e4f9`）完整整併並合併至預設分支 `claude/sleepy-hawking-8cvkvl`，**5 大 live SDK 旗標全數維持 `false`**，v13 主存檔、`core/game_state.gd`、`Sfx.IDS` 與 18 件 `EquipmentInventory.bonuses()` 基礎數值 100% 鎖定不動：

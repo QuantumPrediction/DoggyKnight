@@ -447,6 +447,11 @@ func render() -> void:
 			_body.add_child(banner)
 		if group == "featured" and MonthlyBlessing.has_claimable(monthly_path, monthly_day_override):
 			_build_monthly_blessing_card()
+		if group in ["featured", "growth"]:
+			var piggy := ConversionAdvisor.piggy_bank_summary(GameState.profile, GameState.equipment)
+			if int(piggy.locked_fund_gems) > 0:
+				var pdetail := (tr("UI_SHOP_PIGGY_DETAIL_ITEMS") % [int(piggy.locked_fund_gems), int(piggy.fund_ready_items)]) if int(piggy.fund_ready_items) > 0 else (tr("UI_SHOP_PIGGY_DETAIL") % int(piggy.locked_fund_gems))
+				_card_button(_body, "PiggyBankCard", tr("UI_SHOP_PIGGY_TITLE"), pdetail, "+%d" % int(piggy.locked_fund_gems), "", _product_icon(CommerceCatalog.product("growth_fund")), false, false, show_product.bind("growth_fund"))
 		for entry in CommerceCatalog.RULES.products:
 			if entry.group != group:
 				continue

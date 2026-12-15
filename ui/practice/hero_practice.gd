@@ -149,6 +149,13 @@ func _pair(id: StringName) -> void:
 	_note(tr("UI_DRILL_MOVE"), 8)
 	_button("Return", tr("UI_BACK"), intro)
 
+
+func open_candidate(id: StringName) -> void:
+	if Round.PAIRS.has(id):
+		_pair(id)
+	else:
+		intro()
+
 func _first(id: StringName) -> void:
 	order.assign([id, candidate if id != candidate else Round.PAIRS[candidate]])
 	_begin(id)

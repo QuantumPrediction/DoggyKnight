@@ -1199,6 +1199,8 @@ func _on_level_finished(victory: bool) -> void:
 			_screen.connect(&"revive_pressed", _on_failure_revive)
 		if _screen != null and _screen.has_signal(&"free_revive_pressed"):
 			_screen.connect(&"free_revive_pressed", _on_failure_free_revive)
+		if _screen != null and _screen.has_signal(&"advisor_action_pressed"):
+			_screen.connect(&"advisor_action_pressed", _on_failure_advisor)
 
 
 
@@ -2430,12 +2432,47 @@ func _on_results_rest() -> void:
 
 func _on_failure_retry() -> void:
 	if state == State.FAILURE:
+		_close_failure_practice()
 		_go(retry_level)
 
 
 func _on_failure_title() -> void:
 	if state == State.FAILURE:
+		_close_failure_practice()
 		_go(show_title)
+
+
+var _failure_practice: HeroPractice
+var _failure_practice_layer: CanvasLayer
+
+
+func _close_failure_practice() -> void:
+	if is_instance_valid(_failure_practice):
+		_failure_practice.queue_free()
+	_failure_practice = null
+	if is_instance_valid(_failure_practice_layer):
+		_failure_practice_layer.queue_free()
+	_failure_practice_layer = null
+
+
+func _on_failure_advisor(kind: StringName, target_id: StringName) -> void:
+	if state != State.FAILURE or _switching:
+		return
+	if kind == &"practice":
+		if is_instance_valid(_failure_practice):
+			return
+		_failure_practice_layer = CanvasLayer.new()
+		_failure_practice_layer.layer = 58
+		add_child(_failure_practice_layer)
+		_failure_practice = HeroPractice.new()
+		_failure_practice.name = "AdvisorHeroPractice"
+		_failure_practice.closed.connect(_close_failure_practice)
+		_failure_practice_layer.add_child(_failure_practice)
+		_failure_practice.open_candidate(target_id)
+	elif kind == &"shop":
+		_open_shop(String(target_id))
+	elif kind == &"armory":
+		_open_equipment()
 
 
 # --- Equipment and level-boundary adventure checkpoint (v8) ---
@@ -2451,7 +2488,7 @@ func _has_unbanked_level() -> bool:
 	return _session != null and not is_endless() and _clear_record.is_empty() and not _checkpoint.is_empty()
 
 func _open_equipment() -> void:
-	if state not in [State.TITLE, State.CAMP] or _equipment_screen != null or _commerce_panel != null or _switching or _story_playing:
+	if state not in [State.TITLE, State.CAMP, State.FAILURE] or _equipment_screen != null or _commerce_panel != null or _switching or _story_playing:
 		return
 	if _camp is Camp:
 		if not _camp.is_menu_visible():
@@ -2467,7 +2504,7 @@ func _open_equipment() -> void:
 	_equipment_screen.tree_exited.connect(layer.queue_free)
 
 func _equipment_transaction(action: String, id: String, hero: String, slot: String, currency: String) -> Dictionary:
-	if state not in [State.TITLE, State.CAMP]:
+	if state not in [State.TITLE, State.CAMP, State.FAILURE]:
 		return {"ok": false, "message": tr("EQUIP_TX_WRONG_STATE")}
 	var before := GameState.equipment.duplicate(true)
 	var result := EquipmentInventory.transact(GameState.equipment, action, id, hero, slot, currency, max_selectable_chapter())
@@ -2487,6 +2524,8 @@ func _close_equipment() -> void:
 		_equipment_screen = null
 		if _camp is Camp and not _camp.is_queued_for_deletion():
 			_camp.set_armory_open(false)
+		if state == State.FAILURE and is_instance_valid(_screen) and _screen.has_method(&"setup") and not _last_result.is_empty():
+			_screen.call(&"setup", _last_result)
 
 
 func _show_guard_lesson(replay: bool) -> void:
@@ -2545,8 +2584,8 @@ func _show_commerce(panel: Control) -> void:
 	if _camp is Camp:
 		_camp.set_armory_open(true)
 
-func _open_shop() -> void:
-	if state not in [State.TITLE, State.RESULTS, State.CAMP] or _switching or _story_playing or _commerce_panel != null:
+func _open_shop(initial_group: String = "") -> void:
+	if state not in [State.TITLE, State.RESULTS, State.CAMP, State.FAILURE] or _switching or _story_playing or _commerce_panel != null:
 		return
 	if _credits != null or _quit_dialog != null or _training != null:
 		return
@@ -2555,6 +2594,8 @@ func _open_shop() -> void:
 	_close_equipment()
 	analytics.log_event(&"shop_view", {"screen": int(state)})
 	var panel := ShopPanel.new()
+	if initial_group in ["featured", "heroes", "growth", "currency"]:
+		panel.group = initial_group
 	panel.service = purchases
 	panel.closed.connect(_close_commerce)
 	panel.switch_save_requested.connect(_switch_commerce_save)
@@ -2580,6 +2621,10 @@ func _close_commerce() -> void:
 	_commerce_panel = null
 	if is_instance_valid(_screen):
 		_screen.process_mode = _commerce_screen_mode
+		if state == State.TITLE and _screen.has_method(&"_refresh_journey_badge"):
+			_screen.call(&"_refresh_journey_badge")
+		elif state == State.FAILURE and _screen.has_method(&"setup") and not _last_result.is_empty():
+			_screen.call(&"setup", _last_result)
 	if _camp is Camp:
 		_camp.set_armory_open(false)
 	if _commerce_focus != null:
