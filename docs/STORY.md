@@ -1060,7 +1060,7 @@
 | 7 | 鴉王的帳本 | 麥田、烏鴉之林、山丘 | 每年秋天劍在山丘發光,替鴉群指路 | 鴉王(甚麼都記帳) | 大家點起營火燈當新的燈塔;鴉王撕掉「卡美洛」那一頁 | 債與禮物 |
 | 8 | 月狼王的嚎叫 | 妖精森林、月光石陣 | 狼群不越過石陣,條件是「最強的那一個帶領卡美洛」 | 月狼王(給莫德雷德黑狼紋章的人) | 整個圓桌一起亂嚎;莫德雷德自己把紋章還回去 | 被選上與自己選 |
 | 9 | 水母女皇與泡泡之國 | 珊瑚礁、沉沒之城 | 劍鞘的魔法撐著里昂尼斯的大泡泡 | 水母女皇(一個人撐著泡泡) | 陸上與海底一起吹泡泡;女皇終於睡了一覺 | 守護不是一個人硬撐 |
-| 10 | 蒼焰與空盔甲 | 水晶洞窟、圓桌之下 | 圓桌是壓住地底「蒼焰」的蓋子,靠劍鎮著 | 蒼焰蜥王(蒼焰的看守者) | 金毛甚麼都不拿,請蒼焰上來坐;蒼焰成為圓桌的爐火 | 沒有劍的國王,靠一張坐得下所有人的桌子 |
+| 10 | 蒼焰與空盔甲 | 城堡中庭、王家圖書館、地底的門、水晶洞窟 | 圓桌是壓住地底「蒼焰」的蓋子,靠劍鎮著 | 蒼焰蜥王(蒼焰的看守者) | 金毛甚麼都不拿,請蒼焰上來坐;蒼焰成為圓桌的爐火 | 沒有劍的國王,靠一張坐得下所有人的桌子 |
 
 **空盔甲的真相(第十章)**:黑騎士的空盔甲是老犬王留下的盔甲,一直守著洞窟的門,等一個「不帶劍來的國王」。
 盔甲裡的信:「我去阿瓦隆不是去休息。拿劍的國王,沒辦法跟火做朋友。我在等一個只會玩的。」
@@ -1075,7 +1075,7 @@
 | `crow_king` | 鴉王 | 墨綠色羽毛的老烏鴉,背著舊皮包(裡面是帳本)和一盞沒有點亮的小提燈。講話像在唸條文,其實最怕孩子們迷路。 | `normal`、`angry`、`surprised`、`happy` |
 | `moon_wolf` | 月狼王 | 銀白色的巨狼,鬃毛像流動的月光,額頭與肩上有月紋(外形以既有的頭目圖為準)。相信「最強的才配帶路」,因為他自己就是這樣被留下來的。 | `normal`、`angry`、`happy` |
 | `jellyfish_queen` | 水母女皇 | 粉紫色的大水母,傘蓋裡有發亮的花紋(外形以既有的頭目圖為準)。觸手一直舉著,因為一放下泡泡就會塌。又累又氣,嘴硬。 | `normal`、`angry`、`sleepy` |
-| `azure_salamander` | 蒼焰蜥王 | 藍色火焰的蜥蜴,蒼焰的看守者。說話很慢,一百年沒有人來陪他坐過。 | `normal`、`surprised`、`smile` |
+| `azure_salamander` | 蒼焰蜥王 | 藍色火焰的蜥蜴,蒼焰的看守者(外形以既有的頭目圖為準)。說話很慢,一百年沒有人來陪他坐過。 | `normal`、`surprised`、`happy` |
 
 頭像沿用四位頭目既有的圖裁切(`tools/art/build_story_portraits.py`:同一個裁切,每個表情只換背景色調與一個小記號);
 **沒有新畫的頭像與章節插畫**(這個工作環境沒有繪圖工具),旁白頁沿用既有的繪本插畫。鴉王的外形以既有的頭目圖為準
@@ -1442,3 +1442,123 @@
 | --- | --- | --- | --- | --- |
 | STORY_C9_TEASER_01 | narrator |  | teaser_1 | 回到卡美洛的那一晚,圓桌的桌面是燙的。 |
 | STORY_C9_TEASER_02 | merlin | worried |  | 桌子底下……有東西醒了。是藍色的火。 |
+
+## 26. 第十章「蒼焰與空盔甲」對白腳本(定稿,共 57 句;已做進遊戲)
+
+格式同第 22 節。第十章是全劇的結局:空盔甲的信、蒼焰成為圓桌的爐火、四位舊王入座;`c10_teaser` 是終幕(結算之後、製作名單之前)。
+旁白頁沿用既有的繪本插畫(沒有新畫的圖);蒼焰蜥王頭像由既有頭目圖裁切。
+場景:城堡中庭 → 王家圖書館 → 地底的門(阿瓦隆之門的景)→ 水晶洞窟;外觀與音樂借第二章(原先規劃借第三章,
+因為故事從卡美洛城裡往地底走,改借城堡的第二章)。同伴是貝德維爾與高文;最後一關蘭斯洛特、崔斯坦也到齊。
+結局插畫 `c6_ending_3` 是第一部畫好的圓桌大廳(畫裡沒有蒼焰與四位舊王,他們只在對白裡入座)。
+
+### `c10_prologue`:第十章開場繪本(第十章新遊戲時,10-1 之前)
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C10_PROLOGUE_01 | narrator |  | teaser_1 | 圓桌的桌面一天比一天燙。連金毛的碗都放不住。 |
+| STORY_C10_PROLOGUE_02 | narrator |  | prologue_1 | 很久以前,老國王和地底的蒼焰立過最後一個約定。 |
+| STORY_C10_PROLOGUE_03 | narrator |  |  | 圓桌是蓋子。石中劍,是壓住蓋子的那根釘。 |
+| STORY_C10_PROLOGUE_04 | narrator |  | c6_ending_2 | 劍回到湖裡之後,蓋子下面的藍色火焰慢慢醒了。 |
+| STORY_C10_PROLOGUE_05 | narrator |  | ending_1 | 通往地底的門前,站著一副很眼熟的空盔甲。 |
+
+### `c10l1_before`:10-1 城堡中庭:發燙的城
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C10L1_BEFORE_01 | merlin | worried |  | 蒼焰是最老的火。沒有人陪,它就越燒越旺。 |
+| STORY_C10L1_BEFORE_02 | gawain | serious |  | 城裡的井水都變溫泉了。再燙下去,麵包會烤焦。 |
+| STORY_C10L1_BEFORE_03 | goldie | surprised |  | 麵包烤焦?這是國家大事! |
+| STORY_C10L1_BEFORE_04 | lancelot | serious |  | 火蜥蜴從地板縫裡跑出來了。先守住中庭。 |
+
+### `c10l1_after`
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C10L1_AFTER_01 | bulldog | normal |  | 這些小火蜥蜴不兇。牠們只是在找出口。 |
+| STORY_C10L1_AFTER_02 | goldie | normal |  | 梅林,圓桌底下到底有甚麼? |
+| STORY_C10L1_AFTER_03 | merlin | worried |  | 老國王只交代過老夫一句:「別帶劍下去。」 |
+| STORY_C10L1_AFTER_04 | mordred | normal |  | ……他也沒有告訴我。原來不是只瞞著我一個。 |
+
+### `c10l2_before`:10-2 王家圖書館:書架後的樓梯
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C10L2_BEFORE_01 | merlin | normal |  | 圖書館的地板下,有一道往下的樓梯。 |
+| STORY_C10L2_BEFORE_02 | morgana_true | smile |  | 我找了這麼多年的秘密,原來就在書架後面。 |
+| STORY_C10L2_BEFORE_03 | lady_lake | normal |  | 劍在我的湖裡睡著。它說:這一次不要叫醒它。 |
+| STORY_C10L2_BEFORE_04 | goldie | normal |  | 好。那我們就不帶劍下去。 |
+
+### `c10l2_after`
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C10L2_AFTER_01 | narrator |  | ending_1 | 樓梯的盡頭有一扇門。門前站著一副空盔甲。 |
+| STORY_C10L2_AFTER_02 | goldie | surprised |  | 黑騎士先生?你不是在橋上嗎? |
+| STORY_C10L2_AFTER_03 | black_knight | normal |  | ……帶劍者,不得通過。 |
+| STORY_C10L2_AFTER_04 | bulldog | serious |  | 大王手上沒有劍!……大王,樹枝先放下。 |
+
+### `c10_camp1`:第十章營地(10-2 之後)
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C10_CAMP1_01 | gawain | normal |  | 那副盔甲是老國王的。我認得肩膀上的凹痕。 |
+| STORY_C10_CAMP1_02 | bulldog | happy |  | 那是末將小時候撞的。老國王一直沒有修。 |
+| STORY_C10_CAMP1_03 | mordred | sad |  | 他寧願把盔甲留在這裡守門,也不告訴任何人。 |
+| STORY_C10_CAMP1_04 | goldie | normal |  | 也許他不是不說。是還沒等到可以說的人。 |
+| STORY_C10_CAMP1_05 | merlin | proud |  | 金毛,明天你要空著手進去。怕嗎? |
+| STORY_C10_CAMP1_06 | goldie | happy |  | 不怕!空著手,才能握手呀! |
+
+### `c10l3_before`:10-3 地底的門:空盔甲
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C10L3_BEFORE_01 | black_knight | normal |  | 帶劍者,不得通過。帶著害怕的,也不得通過。 |
+| STORY_C10L3_BEFORE_02 | lancelot | serious |  | 那我們要怎麼證明? |
+| STORY_C10L3_BEFORE_03 | goldie | normal |  | 像平常一樣呀。黑騎士先生,來玩! |
+| STORY_C10L3_BEFORE_04 | black_knight | normal |  | ……「玩」。這個字,我等了很久。 |
+
+### `c10l3_after`
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C10L3_AFTER_01 | narrator |  | ending_1 | 盔甲跪了下來。胸甲打開,裡面只有一封信。 |
+| STORY_C10L3_AFTER_02 | merlin | surprised |  | 是老國王的字。 |
+| STORY_C10L3_AFTER_03 | narrator |  | prologue_1 | 「我去阿瓦隆,不是去休息。」 |
+| STORY_C10L3_AFTER_04 | narrator |  |  | 「拿劍的國王,沒辦法跟火做朋友。」 |
+| STORY_C10L3_AFTER_05 | narrator |  |  | 「我在等一個只會玩的。」 |
+| STORY_C10L3_AFTER_06 | mordred | sad |  | ……他等的不是最強的。從來都不是。 |
+
+### `c10l4_before`:10-4 水晶洞窟:蒼焰蜥王
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C10L4_BEFORE_01 | azure_salamander | normal |  | ……一百年了。……終於有人下來。 |
+| STORY_C10L4_BEFORE_02 | azure_salamander | normal |  | ……劍呢。……你們是來換一根新釘子的嗎。 |
+| STORY_C10L4_BEFORE_03 | goldie | normal |  | 沒有劍。我把它還回去了。 |
+| STORY_C10L4_BEFORE_04 | azure_salamander | surprised |  | ……沒有劍。……那你拿甚麼壓住我。 |
+| STORY_C10L4_BEFORE_05 | goldie | happy |  | 不壓!蒼焰先生,來玩!玩累了,就上來坐! |
+
+### `c10l4_after`:第十章結局(全劇的結局)
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C10L4_AFTER_01 | narrator |  | c6_prologue_2 | 蒼焰蜥王玩到連火焰都變成了暖暖的顏色。 |
+| STORY_C10L4_AFTER_02 | azure_salamander | happy |  | ……一百年。……沒有人問過我,要不要上去。 |
+| STORY_C10L4_AFTER_03 | goldie | normal |  | 圓桌還有位子。你坐中間,大家就不會冷。 |
+| STORY_C10L4_AFTER_04 | narrator |  | c6_ending_3 | 那一天,蒼焰走上樓梯,成了圓桌中央的爐火。 |
+| STORY_C10L4_AFTER_05 | narrator |  |  | 鴉王來了。月狼王來了。水母女皇裝在大泡泡裡,也來了。 |
+| STORY_C10L4_AFTER_06 | crow_king | happy |  | 這張桌子,沒有欠任何人。我查過帳了。 |
+| STORY_C10L4_AFTER_07 | moon_wolf | happy |  | 位子不是照強弱排的。很好。 |
+| STORY_C10L4_AFTER_08 | jellyfish_queen | sleepy |  | 這裡好暖……我再睡一下下…… |
+| STORY_C10L4_AFTER_09 | mordred | smirk |  | 沒有劍的國王。……虧你想得出來。 |
+| STORY_C10L4_AFTER_10 | lady_lake | smile |  | 劍在湖底睡得很好。它說,這張桌子比它管用。 |
+| STORY_C10L4_AFTER_11 | merlin | proud |  | 老國王等的,就是這一天。 |
+| STORY_C10L4_AFTER_12 | goldie | happy |  | 桌子夠大,就不需要劍!……可以開飯了嗎? |
+
+### `c10_teaser`:終幕(第十章結算之後、製作名單之前)
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C10_TEASER_01 | narrator |  | round_table_homecoming.webp | 很久以後,卡美洛的孩子們這樣說故事: |
+| STORY_C10_TEASER_02 | narrator |  |  | 從前有一位國王。他沒有劍,只有一張很大的桌子。 |
+| STORY_C10_TEASER_03 | narrator |  |  | 還有一根,他怎麼也不肯放下的樹枝。 |

@@ -8,6 +8,7 @@ const ARC2: Dictionary = {
 	7: {"boss": "crow_king", "speaker": "SPEAKER_CROW_KING", "moods": ["normal", "angry", "surprised", "happy"], "lines": 55, "look": 1},
 	8: {"boss": "moon_wolf", "speaker": "SPEAKER_MOON_WOLF", "moods": ["normal", "angry", "happy"], "lines": 54, "look": 3},
 	9: {"boss": "jellyfish_queen", "speaker": "SPEAKER_JELLYFISH_QUEEN", "moods": ["normal", "angry", "sleepy"], "lines": 54, "look": 4},
+	10: {"boss": "azure_salamander", "speaker": "SPEAKER_AZURE_SALAMANDER", "moods": ["normal", "surprised", "happy"], "lines": 57, "look": 2},
 }
 
 
@@ -118,6 +119,22 @@ func test_the_four_foreshadowing_lines_are_in_part_one() -> void:
 			keys.append(line.text_key)
 		assert_true(keys.has(expected[id]), "%s 有伏筆 %s" % [id, expected[id]])
 		assert_ne(tr(expected[id]), expected[id])
+
+
+## 第二部一共四位舊王;最後一章是蒼焰蜥王,最後一關四位同伴到齊(全劇只有這一關和 6-6)。
+func test_part_two_is_complete_at_ten_chapters() -> void:
+	assert_eq(GameState.CHAPTER_COUNT, 10, "第一部 6 章 + 第二部 4 章")
+	assert_eq(ARC2.size(), 4, "四位舊王")
+	var last := load("res://data/levels/level_10_4.tres") as LevelData
+	assert_eq(last.companions.size(), 4, "全劇最後一關四位同伴到齊")
+	for who: StringName in [&"bulldog", &"lancelot", &"tristan", &"gawain"]:
+		assert_true(last.companions.has(who), "%s 在最後一關" % who)
+	var story := load("res://data/story/c10l4_after.tres") as DialogueScript
+	var speakers: Array[StringName] = []
+	for line: DialogueLine in story.lines:
+		speakers.append(line.speaker)
+	for king: String in ["azure_salamander", "crow_king", "moon_wolf", "jellyfish_queen"]:
+		assert_true(speakers.has(StringName(king)), "結局裡 %s 入座" % king)
 
 
 func test_part_two_reuses_the_look_of_its_mapped_chapter() -> void:
@@ -358,6 +375,19 @@ func test_each_part_two_chapter_plays_from_prologue_to_its_old_king() -> void:
 				return flow.is_story_playing() and flow.get_story_id() == StringName("c%d_prologue" % (n + 1))),
 					"預告之後接第 %d 章的開場繪本" % (n + 1))
 			assert_eq(GameState.chapter, n + 1)
+		else:
+			# 最後一章(全劇的結局):結算 → 終幕 cN_teaser → 製作名單 → 標題;沒有下一章可以去。
+			flow.get_screen().emit_signal(&"continue_pressed")
+			assert_true(await wait_until(func() -> bool:
+				return flow.is_story_playing() and flow.get_story_id() == StringName("c%d_teaser" % n)), "第 %d 章的終幕" % n)
+			skip_dialogue()
+			assert_true(await wait_until(func() -> bool: return flow.get_credits() != null and not flow.is_switching()),
+					"終幕之後播製作名單")
+			flow.get_credits().emit_signal(&"closed")
+			assert_true(await wait_until(func() -> bool:
+				return flow.state == FlowMain.State.TITLE and flow.get_credits() == null), "製作名單關掉後回到標題")
+			assert_eq(flow.max_selectable_chapter(), GameState.CHAPTER_COUNT)
+			assert_eq(read_save()["chapters_cleared"], GameState.CHAPTER_COUNT)
 		flow.queue_free()
 		flow = null
 		await wait_frames(2)

@@ -21,7 +21,7 @@ CROPS = {
     "crow_king": ("crow_king.webp", 318, 150, 300, (27, 13)),
     "moon_wolf": ("moon_wolf.webp", 330, 170, 240, (30, 23)),
     "jellyfish_queen": ("jellyfish_queen.webp", 140, 80, 350, (24, 15)),
-    "azure_salamander": ("azure_salamander.webp", 0, 0, 0, (0, 0)),
+    "azure_salamander": ("azure_salamander.webp", 345, 315, 255, (32, 23)),
 }
 # 表情 -> (背景上色, 背景下色, 整體色調 RGB 倍率)
 MOODS = {

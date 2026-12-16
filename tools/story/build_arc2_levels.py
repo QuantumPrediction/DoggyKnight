@@ -134,6 +134,46 @@ CHAPTERS = {
             },
         ],
     },
+    10: {
+        "camp_after": [1],
+        "companions": ["bulldog", "gawain"],
+        "field_music": "field_2", "boss_music": "boss_2",
+        "levels": [
+            {   # 10-1 城堡中庭:發燙的城
+                # 外觀借第二章(城堡);最後兩關往下走:阿瓦隆之門的場景當「地底的門」、水晶洞窟是蒼焰所在。
+                # 小怪:火蜥蜴(第五章)、石像鬼、魔法書;門前是空盔甲的回聲與影子騎士。經驗值合計 25 / 30 / 32。火蜥蜴和魔法書在高倍率下最痛(機器人第一、二輪),所以 10-1 只放 4 隻火蜥蜴,10-2 只放 2 隻火蜥蜴、2 本魔法書,而且不在第一波同時出現。
+                "background": "castle_courtyard", "par": 70.0, "budget": 34,
+                "waves": [
+                    [("crow", 2, 0.0, "line_top"), ("salamander", 1, 4.0, "edges")],
+                    [("gargoyle", 1, 0.0, "line_top"), ("salamander", 2, 3.0, "edges")],
+                    [("salamander", 1, 0.0, "corners"), ("gargoyle", 2, 3.0, "line_top"), ("crow", 2, 6.0, "corners")],
+                ],
+            },
+            {   # 10-2 王家圖書館:書架後的樓梯
+                "background": "royal_library", "par": 90.0, "budget": 40,
+                "waves": [
+                    [("gargoyle", 2, 0.0, "line_top"), ("spellbook", 1, 3.0, "edges")],
+                    [("salamander", 1, 0.0, "edges"), ("gargoyle", 1, 3.0, "line_top"), ("crow", 2, 6.0, "corners")],
+                    [("spellbook", 1, 0.0, "line_top"), ("salamander", 1, 3.0, "corners"), ("gargoyle", 1, 5.0, "edges")],
+                    [("armored_husk", 1, 0.0, "line_top")],
+                ],
+            },
+            {   # 10-3 地底的門:空盔甲
+                "background": "avalon_gate", "par": 100.0, "budget": 46,
+                "waves": [
+                    [("shadow_knight", 2, 0.0, "line_top"), ("echo_black_knight", 1, 3.0, "edges")],
+                    [("echo_black_knight", 2, 0.0, "surround"), ("salamander", 2, 4.0, "edges")],
+                    [("shadow_knight", 1, 0.0, "line_top"), ("echo_black_knight", 1, 3.0, "edges"), ("salamander", 2, 6.0, "corners"),
+                     ("armored_husk", 1, 8.0, "line_top")],
+                ],
+            },
+            {   # 10-4 水晶洞窟:蒼焰蜥王(全劇最後一關,四位同伴到齊)
+                "background": "crystal_cave", "par": 96.0, "budget": 52, "boss": True,
+                "companions": ["bulldog", "lancelot", "tristan", "gawain"],
+                "waves": [[("azure_salamander", 1, 0.0, "line_top")]],
+            },
+        ],
+    },
 }
 
 

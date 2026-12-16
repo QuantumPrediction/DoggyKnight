@@ -83,4 +83,4 @@
 
 ## 故事第二部補充（2026-12-16）
 
-擁有人已要求把故事續寫成 10 章（第二部《無劍之王》，四位舊王）。合約 `docs/requests/20261216-INT-story-arc2.md`，故事定稿在 `docs/STORY.md` 第 19 節起。分批製作：第 1 至 3 批已完成第七、八、九章（`GameState.CHAPTER_COUNT = 9`、存檔 v14）；第十章待做，新增一章的步驟見合約的「新增一章的清單」。第二部每章 4 關、一次營地，外觀沿用第一部的章（`ChapterLooks`，`data/levels/chapter_looks.tres`）；關卡由 `tools/story/build_arc2_levels.py` 產生，對白由 `docs/STORY.md` 經 `tests/line_b/tools/build_story.tscn` 產生。寫死「6 章／每章 6 關」的新程式一律改查 `GameState.CHAPTER_COUNT` 與 `ChapterLooks`。新增對白後要用 `tools/rebuild_story_fonts.py --web-project .` 補字。
+擁有人已要求把故事續寫成 10 章（第二部《無劍之王》，四位舊王）。合約 `docs/requests/20261216-INT-story-arc2.md`，故事定稿在 `docs/STORY.md` 第 19 節起。四批已全部完成：第七至十章可玩、第十章之後是全劇結局（`GameState.CHAPTER_COUNT = 10`、存檔 v14；10 章 52 關）；日後再加章節時照合約的「新增一章的清單」。第二部每章 4 關、一次營地，外觀沿用第一部的章（7→1、8→3、9→4、10→2；`ChapterLooks`，`data/levels/chapter_looks.tres`）；關卡由 `tools/story/build_arc2_levels.py` 產生，對白由 `docs/STORY.md` 經 `tests/line_b/tools/build_story.tscn` 產生。寫死「6 章／每章 6 關」的新程式一律改查 `GameState.CHAPTER_COUNT` 與 `ChapterLooks`。新增對白後要用 `tools/rebuild_story_fonts.py --web-project .` 補字。

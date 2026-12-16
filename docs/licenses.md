@@ -241,3 +241,5 @@ GPT Image 參照本作三套角色原畫，為各職業繪製正面與背面落�
 `assets/portraits/moon_wolf/*.png`（3 張，48×48；第八章）做法相同：由既有的月狼王高清戰鬥圖（`assets/illustrated/hd/sprites/bosses/moon_wolf.webp`）裁切頭部、縮小、對回全遊戲的像素調色盤，三個表情只換背景色調與小記號。沒有新畫的圖，也沒有第三方圖像。第八章的對白多出 4 個字（哎嫌憑扉），同樣由 Noto Sans／Serif CJK TC 補進兩個故事字型（各 2,270 → 2,274 字，沒有移除任何字）；來源與 SIL OFL 1.1 授權不變。
 
 `assets/portraits/jellyfish_queen/*.png`（3 張，48×48；第九章）做法相同：由既有的水母女皇高清戰鬥圖（`assets/illustrated/hd/sprites/bosses/jellyfish_queen.webp`）裁切傘蓋與上半段觸手、縮小、對回調色盤。沒有新畫的圖，也沒有第三方圖像。第九章的對白多出 12 個字（ざぴ喻塌怖戸皿糟育薄陛騒），由同版本的 Noto Sans／Serif CJK 補進兩個故事字型（各 2,274 → 2,286 字，沒有移除任何字）；來源與 SIL OFL 1.1 授權不變。
+
+`assets/portraits/azure_salamander/*.png`（3 張，48×48；第十章）做法相同：由既有的蒼焰蜥王高清戰鬥圖（`assets/illustrated/hd/sprites/bosses/azure_salamander.webp`）裁切頭部、縮小、對回調色盤。沒有新畫的圖，也沒有第三方圖像。第十章的對白多出 15 個字（兇副寒寧旺烤燃痕瞞肯虧釘隠飯館），由同版本的 Noto Sans／Serif CJK 補進兩個故事字型（各 2,286 → 2,301 字，沒有移除任何字）；來源與 SIL OFL 1.1 授權不變。

@@ -235,7 +235,7 @@ func test_old_saves_convert_to_chapters_cleared() -> void:
 	assert_eq(data["chapter_cleared"], false)
 	# 不合理的值:章限制在 1 至 CHAPTER_COUNT,chapters_cleared 0 至 CHAPTER_COUNT;chapters_cleared ≥ 1 一定 chapter_cleared
 	file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	file.store_string(JSON.stringify({"version": 6, "chapter": 9, "chapters_cleared": 9, "chapter_cleared": false}))
+	file.store_string(JSON.stringify({"version": 6, "chapter": 99, "chapters_cleared": 99, "chapter_cleared": false}))
 	file.close()
 	data = store.read()
 	assert_eq(data["chapter"], GameState.CHAPTER_COUNT)

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogueScript" format=3]
+
+[ext_resource type="Script" path="res://core/data/dialogue_script.gd" id="1_script"]
+[ext_resource type="Script" path="res://core/data/dialogue_line.gd" id="2_line"]
+[ext_resource type="Texture2D" path="res://assets/story/ending_1.png" id="3_ending_1"]
+
+[sub_resource type="Resource" id="line_01"]
+script = ExtResource("2_line")
+speaker = &"narrator"
+expression = &""
+text_key = "STORY_C10L2_AFTER_01"
+illustration = ExtResource("3_ending_1")
+
+[sub_resource type="Resource" id="line_02"]
+script = ExtResource("2_line")
+speaker = &"goldie"
+expression = &"surprised"
+text_key = "STORY_C10L2_AFTER_02"
+illustration = ExtResource("3_ending_1")
+
+[sub_resource type="Resource" id="line_03"]
+script = ExtResource("2_line")
+speaker = &"black_knight"
+expression = &"normal"
+text_key = "STORY_C10L2_AFTER_03"
+illustration = ExtResource("3_ending_1")
+
+[sub_resource type="Resource" id="line_04"]
+script = ExtResource("2_line")
+speaker = &"bulldog"
+expression = &"serious"
+text_key = "STORY_C10L2_AFTER_04"
+illustration = ExtResource("3_ending_1")
+
+[resource]
+script = ExtResource("1_script")
+id = &"c10l2_after"
+lines = Array[ExtResource("2_line")]([SubResource("line_01"), SubResource("line_02"), SubResource("line_03"), SubResource("line_04")])
+skippable = true

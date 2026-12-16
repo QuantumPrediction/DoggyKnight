@@ -27,6 +27,12 @@ const SHOTS: Array = [
 	["c9l4_before_goldie", "sunken_palace", "c9l4_before", 5],
 	["c9l4_after_queen", "sunken_palace", "c9l4_after", 5],
 	["c9l4_after_goldie", "sunken_palace", "c9l4_after", 8],
+	["c10l3_before_armour", "avalon_gate", "c10l3_before", 4],
+	["c10l3_after_letter", "avalon_gate", "c10l3_after", 5],
+	["c10l4_before_azure", "crystal_cave", "c10l4_before", 4],
+	["c10l4_after_azure", "crystal_cave", "c10l4_after", 2],
+	["c10l4_after_goldie", "crystal_cave", "c10l4_after", 12],
+	["c10_teaser_03", "crystal_cave", "c10_teaser", 3],
 ]
 
 var out_dir: String = ""

@@ -22,6 +22,7 @@ const WORLDS: Array = [
 	["wheat_field", "crow_forest", "meadow", "sword_stone"],
 	["misty_lake", "fairy_forest", "morgana_tower", "stone_circle"],
 	["golden_beach", "coral_reef", "sunken_city", "sunken_palace"],
+	["castle_courtyard", "royal_library", "avalon_gate", "crystal_cave"],
 ]
 const CHAPTER_COLORS: Array[Color] = [Color("d7ba65"), Color("92aeaa"), Color("80bdc3"), Color("dca77c"), Color("a5c7d7"), Color("c98b66")]
 const CAST: Dictionary = {

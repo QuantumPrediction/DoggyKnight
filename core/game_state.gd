@@ -7,7 +7,7 @@ const BASE_STATS: StatBlock = preload("res://data/player/goldie_base_stats.tres"
 ## v2.7:故事模式的總章數(DEV_PLAN 4.14)。選章、存檔、結算一律用這個常數,不要另外寫死。
 ## v1.4 第二部《無劍之王》:隨做好的章遞增(7 → 10),不留空的章;每章的外觀與關數在 ChapterLooks
 ## (data/levels/chapter_looks.tres),合約見 docs/requests/20261216-INT-story-arc2.md。
-const CHAPTER_COUNT: int = 9
+const CHAPTER_COUNT: int = 10
 
 var equipment: Dictionary = EquipmentInventory.defaults()
 var run_equipment: Dictionary = {}

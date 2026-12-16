@@ -580,3 +580,61 @@ STORY_C9L4_AFTER_08,是大家輪流睡覺！,It means everyone takes turns sleep
 STORY_C9L4_AFTER_09,新的約定：里昂尼斯的泡泡，大家輪流吹。,"A new pact: the bubble of Lyonesse, blown by everyone in turn.",新しい約束じゃ。リオネスの泡は、みんなで順番に吹く。
 STORY_C9_TEASER_01,回到卡美洛的那一晚，圓桌的桌面是燙的。,"The night they returned to Camelot, the top of the Round Table was hot.",キャメロットに戻った夜、円卓の天板が熱くなっていました。
 STORY_C9_TEASER_02,桌子底下……有東西醒了。是藍色的火。,Beneath the table... something has woken. A blue fire.,卓の下で……何かが目を覚ました。青い火じゃ。
+SPEAKER_AZURE_SALAMANDER,蒼焰蜥王,Azure Salamander King,蒼炎のサラマンダー王
+STORY_C10_PROLOGUE_01,圓桌的桌面一天比一天燙。連金毛的碗都放不住。,The Round Table grew hotter every day. Even Goldie's bowl would not stay put.,円卓の天板は日ごとに熱くなり、ゴールデンのお皿も置けなくなりました。
+STORY_C10_PROLOGUE_02,很久以前，老國王和地底的蒼焰立過最後一個約定。,"Long ago, the old king made one last pact, with the Azure Flame below.",ずっと昔、先代の王は地の底の蒼い炎と、最後の約束を結びました。
+STORY_C10_PROLOGUE_03,圓桌是蓋子。石中劍，是壓住蓋子的那根釘。,The Round Table was the lid. The sword in the stone was the nail holding it down.,円卓はふた。石の剣は、そのふたを押さえる釘でした。
+STORY_C10_PROLOGUE_04,劍回到湖裡之後，蓋子下面的藍色火焰慢慢醒了。,"Since the sword returned to the lake, the blue fire under the lid slowly woke.",剣が湖に帰ってから、ふたの下の青い炎がゆっくり目を覚ましました。
+STORY_C10_PROLOGUE_05,通往地底的門前，站著一副很眼熟的空盔甲。,Before the door to the deep stood a very familiar suit of empty armour.,地の底へ続く扉の前に、見覚えのある空っぽの鎧が立っていました。
+STORY_C10L1_BEFORE_01,蒼焰是最老的火。沒有人陪，它就越燒越旺。,"The Azure Flame is the oldest fire. Left alone, it only burns hotter.",蒼い炎はいちばん古い火じゃ。ひとりにすると、どんどん強く燃える。
+STORY_C10L1_BEFORE_02,城裡的井水都變溫泉了。再燙下去，麵包會烤焦。,Every well in town is a hot spring now. Any hotter and the bread will burn.,町の井戸がみんな温泉になった。これ以上熱くなると、パンがこげる。
+STORY_C10L1_BEFORE_03,麵包烤焦？這是國家大事！,Burnt bread? This is a national emergency!,パンがこげる？それは国の一大事だよ！
+STORY_C10L1_BEFORE_04,火蜥蜴從地板縫裡跑出來了。先守住中庭。,Salamanders are coming up through the floor. Hold the courtyard first.,床のすきまから火トカゲが出てきた。まず中庭を守る。
+STORY_C10L1_AFTER_01,這些小火蜥蜴不兇。牠們只是在找出口。,These little salamanders are not fierce. They are only looking for a way out.,この小さな火トカゲは乱暴ではありません。出口を探しているだけです。
+STORY_C10L1_AFTER_02,梅林，圓桌底下到底有甚麼？,"Merlin, what is really under the Round Table?",マーリン、円卓の下には本当は何があるの？
+STORY_C10L1_AFTER_03,老國王只交代過老夫一句：「別帶劍下去。」,"The old king left me only one instruction: ""Do not take a sword down there.""",先代の王がわしに残した言葉はひとつ。「剣を持って下りるな」じゃ。
+STORY_C10L1_AFTER_04,……他也沒有告訴我。原來不是只瞞著我一個。,...He never told me either. So I was not the only one kept in the dark.,……ぼくにも言わなかった。隠されていたのは、ぼくだけじゃなかったのか。
+STORY_C10L2_BEFORE_01,圖書館的地板下，有一道往下的樓梯。,"Under the library floor, there is a staircase going down.",図書館の床の下に、下へ続く階段がある。
+STORY_C10L2_BEFORE_02,我找了這麼多年的秘密，原來就在書架後面。,The secret I hunted for all those years was behind a bookshelf all along.,何年も探していた秘密が、本棚のうしろにあったなんてね。
+STORY_C10L2_BEFORE_03,劍在我的湖裡睡著。它說：這一次不要叫醒它。,The sword sleeps in my lake. It says: do not wake it this time.,剣は私の湖で眠っています。今度は起こさないで、と言っています。
+STORY_C10L2_BEFORE_04,好。那我們就不帶劍下去。,All right. Then we go down without a sword.,わかった。じゃあ、剣は持たずに下りよう。
+STORY_C10L2_AFTER_01,樓梯的盡頭有一扇門。門前站著一副空盔甲。,At the bottom of the stairs was a door. Before it stood a suit of empty armour.,階段のいちばん下に扉がありました。その前に、空っぽの鎧が立っています。
+STORY_C10L2_AFTER_02,黑騎士先生？你不是在橋上嗎？,Mister Black Knight? Were you not on the bridge?,黒騎士さん？橋の上にいたんじゃなかったの？
+STORY_C10L2_AFTER_03,……帶劍者，不得通過。,...None who carry a sword may pass.,……剣を持つ者は、通さぬ。
+STORY_C10L2_AFTER_04,大王手上沒有劍！……大王，樹枝先放下。,"My king carries no sword! ...My king, please put the stick down first.",王さまは剣をお持ちではありません！……王さま、枝はいったん置いてください。
+STORY_C10_CAMP1_01,那副盔甲是老國王的。我認得肩膀上的凹痕。,That armour belonged to the old king. I know that dent in the shoulder.,あの鎧は先代の王のものだ。肩のへこみに見覚えがある。
+STORY_C10_CAMP1_02,那是末將小時候撞的。老國王一直沒有修。,I made that dent when I was a pup. The old king never had it mended.,あれは私が子犬のころにぶつけた跡です。王はずっと直しませんでした。
+STORY_C10_CAMP1_03,他寧願把盔甲留在這裡守門，也不告訴任何人。,He would rather leave his armour here to guard a door than tell anyone.,鎧をここに残して扉を守らせても、誰にも話さなかったんだな。
+STORY_C10_CAMP1_04,也許他不是不說。是還沒等到可以說的人。,Maybe he was not hiding it. Maybe the one he could tell had not come yet.,言わなかったんじゃないよ。話せる相手が、まだ来ていなかったんだ。
+STORY_C10_CAMP1_05,金毛，明天你要空著手進去。怕嗎？,"Goldie, tomorrow you go in with empty paws. Are you afraid?",ゴールデン、明日は手ぶらで入るのじゃ。こわいか？
+STORY_C10_CAMP1_06,不怕！空著手，才能握手呀！,"Nope! With empty paws, I can shake hands!",こわくない！手が空いていれば、お手ができるもん！
+STORY_C10L3_BEFORE_01,帶劍者，不得通過。帶著害怕的，也不得通過。,None who carry a sword may pass. None who carry fear may pass.,剣を持つ者は通さぬ。おそれを持つ者も、通さぬ。
+STORY_C10L3_BEFORE_02,那我們要怎麼證明？,Then how do we prove ourselves?,ならば、どうやって示せばいい？
+STORY_C10L3_BEFORE_03,像平常一樣呀。黑騎士先生，來玩！,"The same as always. Mister Black Knight, let's play!",いつもと同じだよ。黒騎士さん、遊ぼう！
+STORY_C10L3_BEFORE_04,……「玩」。這個字，我等了很久。,"...""Play."" I have waited a long time for that word.",……「遊ぶ」。その言葉を、長く待っていた。
+STORY_C10L3_AFTER_01,盔甲跪了下來。胸甲打開，裡面只有一封信。,The armour knelt. Its breastplate opened. Inside was only a letter.,鎧はひざをつきました。胸当てが開くと、中には手紙が一通だけ。
+STORY_C10L3_AFTER_02,是老國王的字。,That is the old king's handwriting.,先代の王の字じゃ。
+STORY_C10L3_AFTER_03,「我去阿瓦隆，不是去休息。」,"""I did not go to Avalon to rest.""",「わたしがアヴァロンへ行ったのは、休むためではない。」
+STORY_C10L3_AFTER_04,「拿劍的國王，沒辦法跟火做朋友。」,"""A king who holds a sword cannot make friends with fire.""",「剣を持つ王は、火と友だちになれない。」
+STORY_C10L3_AFTER_05,「我在等一個只會玩的。」,"""I am waiting for one who only knows how to play.""",「わたしは、遊ぶことしか知らない者を待っている。」
+STORY_C10L3_AFTER_06,……他等的不是最強的。從來都不是。,...He was never waiting for the strongest. Not ever.,……待っていたのは、いちばん強い者じゃなかった。最初から。
+STORY_C10L4_BEFORE_01,……一百年了。……終於有人下來。,"...A hundred years. ...At last, someone comes down.",……百年だ。……やっと、誰かが下りてきた。
+STORY_C10L4_BEFORE_02,……劍呢。……你們是來換一根新釘子的嗎。,...Where is the sword. ...Have you come to drive in a new nail.,……剣はどうした。……新しい釘を打ちに来たのか。
+STORY_C10L4_BEFORE_03,沒有劍。我把它還回去了。,No sword. I gave it back.,剣はないよ。返しちゃった。
+STORY_C10L4_BEFORE_04,……沒有劍。……那你拿甚麼壓住我。,...No sword. ...Then what will you hold me down with.,……剣がない。……では、何でわたしを押さえる。
+STORY_C10L4_BEFORE_05,不壓！蒼焰先生，來玩！玩累了，就上來坐！,"Nothing! Mister Azure Flame, let's play! When you are tired, come up and sit!",押さえないよ！蒼い炎さん、遊ぼう！疲れたら、上に来て座って！
+STORY_C10L4_AFTER_01,蒼焰蜥王玩到連火焰都變成了暖暖的顏色。,The Azure Salamander King played until even his flames turned a warm colour.,蒼炎のサラマンダー王は、炎があたたかい色になるまで遊びました。
+STORY_C10L4_AFTER_02,……一百年。……沒有人問過我，要不要上去。,...A hundred years. ...No one ever asked if I wanted to come up.,……百年。……上に来たいかと、誰も聞いてくれなかった。
+STORY_C10L4_AFTER_03,圓桌還有位子。你坐中間，大家就不會冷。,There is still room at the Round Table. Sit in the middle and no one will be cold.,円卓にはまだ席があるよ。まんなかに座れば、みんな寒くない。
+STORY_C10L4_AFTER_04,那一天，蒼焰走上樓梯，成了圓桌中央的爐火。,"That day, the Azure Flame climbed the stairs and became the hearth of the Round Table.",その日、蒼い炎は階段をのぼり、円卓のまんなかの炉の火になりました。
+STORY_C10L4_AFTER_05,鴉王來了。月狼王來了。水母女皇裝在大泡泡裡，也來了。,"The Crow King came. The Moon Wolf King came. The Jellyfish Queen came too, in a big bubble.",カラスの王も、月狼の王も来ました。クラゲの女王も、大きな泡に入って来ました。
+STORY_C10L4_AFTER_06,這張桌子，沒有欠任何人。我查過帳了。,This table owes nothing to anyone. I have checked the books.,この卓は、誰にも借りがない。帳簿は確かめた。
+STORY_C10L4_AFTER_07,位子不是照強弱排的。很好。,The seats are not ranked by strength. Good.,席は強さの順ではないのだな。よい。
+STORY_C10L4_AFTER_08,這裡好暖……我再睡一下下……,It is so warm here... I will sleep a little more...,ここはあたたかいわ……もう少しだけ眠る……
+STORY_C10L4_AFTER_09,沒有劍的國王。……虧你想得出來。,A king with no sword. ...Only you would think of that.,剣のない王か。……よく思いついたものだ。
+STORY_C10L4_AFTER_10,劍在湖底睡得很好。它說，這張桌子比它管用。,The sword sleeps well in the lake. It says this table does the job better.,剣は湖の底でよく眠っています。この卓のほうが役に立つ、と言っています。
+STORY_C10L4_AFTER_11,老國王等的，就是這一天。,This is the day the old king was waiting for.,先代の王が待っておったのは、この日じゃ。
+STORY_C10L4_AFTER_12,桌子夠大，就不需要劍！……可以開飯了嗎？,"With a table this big, who needs a sword! ...Can we eat now?",卓が大きければ、剣はいらない！……もうごはんにしていい？
+STORY_C10_TEASER_01,很久以後，卡美洛的孩子們這樣說故事：,"Long afterwards, the children of Camelot told the story like this:",ずっとあとになって、キャメロットの子どもたちはこう語りました。
+STORY_C10_TEASER_02,從前有一位國王。他沒有劍，只有一張很大的桌子。,"Once there was a king. He had no sword, only a very big table.",むかし、ひとりの王さまがいました。剣はなく、大きな卓だけがありました。
+STORY_C10_TEASER_03,還有一根，他怎麼也不肯放下的樹枝。,"And one stick, which he absolutely refused to put down.",それから、どうしても手放さない枝が一本。

@@ -259,7 +259,7 @@ func _check() -> void:
 			checked += 1
 	var looks: Resource = load("res://data/levels/chapter_looks.tres")
 	# 第二部:每章 4 關,最後一關是那一位舊王;頭像與外觀沿用表都在包裡。新增一章時在這裡加一行。
-	var arc2_bosses := {7: "crow_king", 8: "moon_wolf", 9: "jellyfish_queen"}
+	var arc2_bosses := {7: "crow_king", 8: "moon_wolf", 9: "jellyfish_queen", 10: "azure_salamander"}
 	var arc2_ok: bool = chapter_total == 6 + arc2_bosses.size() and looks != null \
 			and looks.look_of_chapter.size() == chapter_total and looks.rooms_of_chapter.size() == chapter_total \
 			and load("res://data/levels/chapter_6.tres").part_finale
