@@ -7,6 +7,7 @@ const ARC2_FIRST: int = ChapterLooks.PAINTED + 1
 const ARC2: Dictionary = {
 	7: {"boss": "crow_king", "speaker": "SPEAKER_CROW_KING", "moods": ["normal", "angry", "surprised", "happy"], "lines": 55, "look": 1},
 	8: {"boss": "moon_wolf", "speaker": "SPEAKER_MOON_WOLF", "moods": ["normal", "angry", "happy"], "lines": 54, "look": 3},
+	9: {"boss": "jellyfish_queen", "speaker": "SPEAKER_JELLYFISH_QUEEN", "moods": ["normal", "angry", "sleepy"], "lines": 54, "look": 4},
 }
 
 
@@ -186,7 +187,8 @@ func test_part_two_is_stronger_each_chapter_but_never_a_wall() -> void:
 		assert_true(boss < mordred, "%s %d < 莫德雷德 %d" % [ARC2[n]["boss"], boss, mordred])
 		assert_true(boss > mordred * 0.5)
 		# 第二部每章只有四關:頭目關另有一組倍率(資料檔),只影響那一章的最後一關。
-		assert_true(scaling.boss_room_hp(n) < 1.0 and scaling.boss_room_damage(n) < 1.0, "%d-4 的頭目另外調低" % n)
+		# 傷害倍率可以剛好是 1.0（第九章：水母女皇慢，機器人校準後不用再減傷害），但不會加碼。
+		assert_true(scaling.boss_room_hp(n) < 1.0 and scaling.boss_room_damage(n) <= 1.0, "%d-4 的頭目另外調低" % n)
 		GameState.chapter = n
 		GameState.level_index = 3
 		var boss_mode := DifficultyScaling.current_mode()

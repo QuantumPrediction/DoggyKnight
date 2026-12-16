@@ -525,3 +525,58 @@ STORY_C8L4_AFTER_08,石陣裡你的位子，我替你留著。想嚎就回來。
 STORY_C8L4_AFTER_09,約定改一下：誰想嚎，就一起嚎！,"Let's change the pact: anyone who wants to howl, howls together!",約束を変えよう。吠えたい人は、みんなで一緒に吠える！
 STORY_C8_TEASER_01,那一晚，湖面浮起一顆顆發光的泡泡。,"That night, glowing bubbles rose to the surface of the lake, one by one.",その夜、湖に光る泡がひとつ、またひとつ浮かんできました。
 STORY_C8_TEASER_02,是里昂尼斯的泡泡……水母女皇快撐不住了。,Bubbles from Lyonesse... The Jellyfish Queen cannot hold on much longer.,リオネスの泡です……クラゲの女王が、もう支えきれません。
+SPEAKER_JELLYFISH_QUEEN,水母女皇,Jellyfish Queen,クラゲの女王
+STORY_C9_PROLOGUE_01,狼群學會新的嚎法之後，邊境安靜了三天。,"After the pack learned a new way to howl, the border was quiet for three days.",群れが新しい遠吠えを覚えてから、国ざかいは三日間しずかでした。
+STORY_C9_PROLOGUE_02,第四天，湖面、井裡、連湯碗裡，都冒出發光的泡泡。,"On the fourth day, glowing bubbles rose in the lake, the well, even the soup.",四日目、湖にも井戸にも、スープのお皿にも、光る泡が浮かびました。
+STORY_C9_PROLOGUE_03,很久以前，老國王把劍鞘的魔法借給了里昂尼斯。,"Long ago, the old king lent the magic of the scabbard to Lyonesse.",ずっと昔、先代の王は剣のさやの魔法をリオネスに貸しました。
+STORY_C9_PROLOGUE_04,魔法撐著一個大泡泡。泡泡裡，住著整個海底的居民。,The magic held up one great bubble. Everyone under the sea lived inside it.,魔法は大きな泡を支えました。その中に、海の底のみんなが暮らしています。
+STORY_C9_PROLOGUE_05,劍回到湖裡之後，泡泡一天比一天薄。,"Since the sword went back to the lake, the bubble grew thinner every day.",剣が湖に帰ってから、泡は日ごとに薄くなっていきました。
+STORY_C9L1_BEFORE_01,海灘上全是泡泡！連我的豎琴裡都有！,The beach is covered in bubbles! There are some inside my harp!,浜辺じゅう泡だらけ！ぼくの竪琴の中にまで！
+STORY_C9L1_BEFORE_02,那是里昂尼斯的求救信號。大泡泡在漏氣。,That is a call for help from Lyonesse. The great bubble is leaking.,リオネスからの助けを呼ぶ合図じゃ。大きな泡から空気がもれておる。
+STORY_C9L1_BEFORE_03,泡泡破掉的話，裡面的大家會怎樣？,"If the bubble pops, what happens to everyone inside?",泡が割れたら、中のみんなはどうなるの？
+STORY_C9L1_BEFORE_04,會濕掉。全部。包括他們的床。,They get wet. All of them. Including their beds.,ぬれる。ぜんぶ。ベッドもじゃ。
+STORY_C9L1_BEFORE_05,那不行！睡覺的地方不可以濕！,No way! The place where you sleep must never get wet!,だめだよ！寝るところは、ぬれちゃいけないんだ！
+STORY_C9L1_AFTER_01,螃蟹們不是來打架的。牠們在搬家。,The crabs did not come to fight. They are moving house.,カニたちは戦いに来たのではありません。引っ越しの途中です。
+STORY_C9L1_AFTER_02,連螃蟹都往岸上逃……下面一定很糟。,Even the crabs are fleeing to shore... It must be bad down there.,カニまで陸に逃げてくるなんて……下はよほど大変なんだ。
+STORY_C9L1_AFTER_03,金毛！這邊！我載你們下去！,Goldie! Over here! I will carry you down!,ゴールデン！こっちだ！ワシが下まで運んでやる！
+STORY_C9L1_AFTER_04,章魚王！你的觸手剛好當滑梯！,King Kraken! Your tentacle makes a perfect slide!,大ダコ王！その足、すべり台にぴったりだね！
+STORY_C9L2_BEFORE_01,女皇一個人在外面擋著海，一百天沒睡了。,The Queen holds back the sea out there alone. She has not slept in a hundred days.,女王はひとりで外から海を支えておる。百日も眠っておらん。
+STORY_C9L2_BEFORE_02,一百天？我一天要睡三次耶！,A hundred days? I need three naps a day!,百日？ぼくなんて一日に三回は寝るのに！
+STORY_C9L2_BEFORE_03,誰在那裡吵？陸上的，回去！這裡不需要你們。,"Who is making that noise? Land folk, go home! You are not needed here.",そこで騒いでいるのは誰？陸の者は帰りなさい！ここに用はないわ。
+STORY_C9L2_BEFORE_04,女皇陛下，我們是來幫忙的。,"Your Majesty, we came to help.",女王さま、ぼくたちは手伝いに来たんです。
+STORY_C9L2_BEFORE_05,幫忙？上一個說要幫忙的，把劍丟回湖裡了！,Help? The last one who offered help threw the sword back in the lake!,手伝い？前にそう言った者は、剣を湖に投げ返したのよ！
+STORY_C9L2_AFTER_01,女皇的觸手一直舉著。放下一根，泡泡就凹下去一塊。,"The Queen kept every tentacle raised. If one came down, the bubble dented.",女王は足をずっと上げたまま。一本下ろせば、泡がへこんでしまいます。
+STORY_C9L2_AFTER_02,我沒有累。我只是……讓眼睛休息一下。,I am not tired. I am only... resting my eyes.,疲れてなんかいないわ。ただ……目を休めているだけ。
+STORY_C9L2_AFTER_03,妳舉著的那些，可以分我們一根嗎？,Those tentacles you are holding up. May we take one for you?,その上げている足、一本ぼくたちに任せてくれない？
+STORY_C9L2_AFTER_04,不行！你們舉不好！這是我的工作！,No! You would do it wrong! This is my job!,だめ！あなたたちには無理よ！これは私の仕事なの！
+STORY_C9_CAMP1_01,我小時候住在海邊，聽過里昂尼斯的搖籃曲。,I grew up by the sea. I once heard a lullaby from Lyonesse.,ぼくは海辺で育ったんだ。リオネスの子守歌を聞いたことがある。
+STORY_C9_CAMP1_02,歌詞是：泡泡要大家一起吹，才不會破。,It goes: a bubble blown by everyone will never pop.,歌詞はこう。みんなで吹いた泡は、割れない。
+STORY_C9_CAMP1_03,她不是不要幫忙。她是怕一放手，就全塌了。,"She does not refuse help. She fears that if she lets go, it all falls.",助けがいらないのではありません。手を放せば全部くずれると怖いのです。
+STORY_C9_CAMP1_04,我懂。我叼著太多樹枝的時候，也不敢張嘴。,"I get it. When I carry too many sticks, I am scared to open my mouth too.",わかるよ。枝をくわえすぎたとき、ぼくも口を開けるのがこわいもん。
+STORY_C9_CAMP1_05,這大概是老夫聽過最準確的比喻。,That may be the most accurate comparison I have ever heard.,わしが聞いた中で、いちばん正確なたとえかもしれん。
+STORY_C9_CAMP1_06,所以要有人先幫她接住一根！,So somebody has to catch the first one for her!,だから、だれかが最初の一本を受け止めてあげなきゃ！
+STORY_C9L3_BEFORE_01,糟了！泡泡頂上裂了一條縫！,Oh no! A crack has opened at the top of the bubble!,いかん！泡のてっぺんにひびが入った！
+STORY_C9L3_BEFORE_02,都是你們吵的！走開，我自己補！,"This is because of your noise! Move, I will mend it myself!",あなたたちが騒ぐからよ！どいて、私が自分で直すわ！
+STORY_C9L3_BEFORE_03,貝德維爾，盾牌頂住那邊！崔斯坦，吹氣！,"Bedivere, brace that side with your shield! Tristan, blow!",ベディヴィア、盾でそっちを支えて！トリスタン、吹いて！
+STORY_C9L3_BEFORE_04,用豎琴吹？……好吧，用嘴巴！,"Blow with a harp? ...Fine, with my mouth!",竪琴で吹くの？……わかった、口で吹く！
+STORY_C9L3_BEFORE_05,末將頂住了！泡泡好軟！,I have it braced! The bubble is so soft!,支えました！泡はとてもやわらかいです！
+STORY_C9L3_AFTER_01,裂縫合起來了。這一次，不是女皇一個人補的。,"The crack closed. This time, the Queen did not mend it alone.",ひびはふさがりました。今度は、女王ひとりの力ではありません。
+STORY_C9L3_AFTER_02,……你們舉得，還可以。,...You held it up. Well enough.,……あなたたちの支え方、まあまあね。
+STORY_C9L3_AFTER_03,那妳可以放下一根觸手了嗎？,Then can you put one tentacle down now?,じゃあ、足を一本下ろしてもいい？
+STORY_C9L3_AFTER_04,得寸進尺！要我放手，先贏過我再說！,"Do not push your luck! If you want me to let go, beat me first!",調子に乗らないで！手を放してほしいなら、まず私に勝ちなさい！
+STORY_C9L4_BEFORE_01,我撐了一百天。憑甚麼相信你們撐得住？,I held on for a hundred days. Why should I believe you can?,私は百日支えたのよ。あなたたちに支えられると、なぜ信じられるの？
+STORY_C9L4_BEFORE_02,不用相信我一個。妳看後面。,You do not have to trust just me. Look behind us.,ぼくひとりを信じなくていいよ。うしろを見て。
+STORY_C9L4_BEFORE_03,岸上的大家，也都在吹泡泡了喔！,Everyone on shore is blowing bubbles too!,岸のみんなも、もう泡を吹いているよ！
+STORY_C9L4_BEFORE_04,我……才沒有想睡……,I am... not sleepy at all...,私は……眠くなんか……ないわ……
+STORY_C9L4_BEFORE_05,女皇陛下，來玩！輸的人要去睡午覺！,"Your Majesty, let's play! The loser has to take a nap!",女王さま、遊ぼう！負けたほうは、お昼寝だよ！
+STORY_C9L4_AFTER_01,女皇輸了。她放下第一根觸手。泡泡沒有塌。,The Queen lost. She lowered her first tentacle. The bubble did not fall.,女王は負けました。最初の一本を下ろします。泡はくずれません。
+STORY_C9L4_AFTER_02,螃蟹、小水母、章魚王、圓桌騎士，全都在吹。,"Crabs, little jellyfish, King Kraken, and the knights were all blowing.",カニも、小さなクラゲも、大ダコ王も、円卓の騎士も、みんなで吹きました。
+STORY_C9L4_AFTER_03,泡泡……比我一個人撐的時候還要圓。,The bubble... It is rounder than when I held it alone.,泡が……私ひとりで支えていたときより、丸いわ。
+STORY_C9L4_AFTER_04,女皇，妳的床，我一直幫妳鋪著。,"Your Majesty, I have kept your bed made all this time.",女王、あんたのベッドは、ワシがずっと整えておいたぞ。
+STORY_C9L4_AFTER_05,那我就……只睡一下下……,Then I will... sleep for just a little while...,それなら……ほんの少しだけ……眠るわ……
+STORY_C9L4_AFTER_06,她睡了整整三天。泡泡一次也沒有破。,She slept for three whole days. The bubble never popped once.,女王はまる三日眠りました。泡は一度も割れませんでした。
+STORY_C9L4_AFTER_07,守護大家，不是一個人不睡覺。,Protecting everyone does not mean one person never sleeps.,みんなを守るっていうのは、ひとりが眠らないことじゃない。
+STORY_C9L4_AFTER_08,是大家輪流睡覺！,It means everyone takes turns sleeping!,みんなで順番に眠ることだよ！
+STORY_C9L4_AFTER_09,新的約定：里昂尼斯的泡泡，大家輪流吹。,"A new pact: the bubble of Lyonesse, blown by everyone in turn.",新しい約束じゃ。リオネスの泡は、みんなで順番に吹く。
+STORY_C9_TEASER_01,回到卡美洛的那一晚，圓桌的桌面是燙的。,"The night they returned to Camelot, the top of the Round Table was hot.",キャメロットに戻った夜、円卓の天板が熱くなっていました。
+STORY_C9_TEASER_02,桌子底下……有東西醒了。是藍色的火。,Beneath the table... something has woken. A blue fire.,卓の下で……何かが目を覚ました。青い火じゃ。

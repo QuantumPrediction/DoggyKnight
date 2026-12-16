@@ -21,15 +21,25 @@ const SHOTS: Array = [
 	["c8l4_after_moon_wolf", "stone_circle", "c8l4_after", 5],
 	["c8l4_after_mordred", "stone_circle", "c8l4_after", 7],
 	["c8_teaser_01", "stone_circle", "c8_teaser", 1],
+	["c9_prologue_02", "golden_beach", "c9_prologue", 2],
+	["c9l2_before_queen", "coral_reef", "c9l2_before", 3],
+	["c9_camp1_goldie", "coral_reef", "c9_camp1", 4],
+	["c9l4_before_goldie", "sunken_palace", "c9l4_before", 5],
+	["c9l4_after_queen", "sunken_palace", "c9l4_after", 5],
+	["c9l4_after_goldie", "sunken_palace", "c9l4_after", 8],
 ]
 
 var out_dir: String = ""
+## --only=c9:只拍檔名以這段文字開頭的樣本(不拍結算畫面)。
+var only: String = ""
 
 
 func _ready() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--out="):
 			out_dir = arg.trim_prefix("--out=")
+		elif arg.begins_with("--only="):
+			only = arg.trim_prefix("--only=")
 	if out_dir.is_empty() or DisplayServer.get_name() == "headless":
 		push_error("需要畫面與 --out=<資料夾>")
 		get_tree().quit(2)
@@ -44,6 +54,8 @@ func _ready() -> void:
 
 func _run() -> void:
 	for shot: Array in SHOTS:
+		if not only.is_empty() and not String(shot[0]).begins_with(only):
+			continue
 		var backdrop := (load("res://assets/backgrounds/%s.tscn" % shot[1]) as PackedScene).instantiate()
 		add_child(backdrop)
 		var box := (load(DIALOGUE) as PackedScene).instantiate()
@@ -58,6 +70,8 @@ func _run() -> void:
 		box.queue_free()
 		backdrop.queue_free()
 		await _frames(2)
+	if not only.is_empty():
+		return
 	GameState.chapter = 6
 	var results := (load(RESULTS) as PackedScene).instantiate() as Control
 	add_child(results)

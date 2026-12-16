@@ -1074,7 +1074,7 @@
 | --- | --- | --- | --- |
 | `crow_king` | 鴉王 | 墨綠色羽毛的老烏鴉,背著舊皮包(裡面是帳本)和一盞沒有點亮的小提燈。講話像在唸條文,其實最怕孩子們迷路。 | `normal`、`angry`、`surprised`、`happy` |
 | `moon_wolf` | 月狼王 | 銀白色的巨狼,鬃毛像流動的月光,額頭與肩上有月紋(外形以既有的頭目圖為準)。相信「最強的才配帶路」,因為他自己就是這樣被留下來的。 | `normal`、`angry`、`happy` |
-| `jellyfish_queen` | 水母女皇 | 半透明的大水母,觸手一直舉著,因為一放下泡泡就會塌。又累又氣,嘴硬。 | `normal`、`angry`、`sleepy` |
+| `jellyfish_queen` | 水母女皇 | 粉紫色的大水母,傘蓋裡有發亮的花紋(外形以既有的頭目圖為準)。觸手一直舉著,因為一放下泡泡就會塌。又累又氣,嘴硬。 | `normal`、`angry`、`sleepy` |
 | `azure_salamander` | 蒼焰蜥王 | 藍色火焰的蜥蜴,蒼焰的看守者。說話很慢,一百年沒有人來陪他坐過。 | `normal`、`surprised`、`smile` |
 
 頭像沿用四位頭目既有的圖裁切(`tools/art/build_story_portraits.py`:同一個裁切,每個表情只換背景色調與一個小記號);
@@ -1328,3 +1328,117 @@
 | --- | --- | --- | --- | --- |
 | STORY_C8_TEASER_01 | narrator |  | teaser_3 | 那一晚,湖面浮起一顆顆發光的泡泡。 |
 | STORY_C8_TEASER_02 | lady_lake | worried |  | 是里昂尼斯的泡泡……水母女皇快撐不住了。 |
+
+## 25. 第九章「水母女皇與泡泡之國」對白腳本(定稿,共 54 句;已做進遊戲)
+
+格式同第 22 節。第九章的同伴是貝德維爾與崔斯坦;章魚王帶路(只在對白出現)。場景沿用第四章的外觀(黃金海灘、珊瑚礁、
+沉沒之城、沉沒宮殿)。旁白頁沿用既有的繪本插畫(沒有新畫的圖);水母女皇頭像由既有頭目圖裁切。
+
+### `c9_prologue`:第九章開場繪本(第九章新遊戲時,9-1 之前)
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C9_PROLOGUE_01 | narrator |  | c3_ending_3 | 狼群學會新的嚎法之後,邊境安靜了三天。 |
+| STORY_C9_PROLOGUE_02 | narrator |  | c4_prologue_1 | 第四天,湖面、井裡、連湯碗裡,都冒出發光的泡泡。 |
+| STORY_C9_PROLOGUE_03 | narrator |  | prologue_1 | 很久以前,老國王把劍鞘的魔法借給了里昂尼斯。 |
+| STORY_C9_PROLOGUE_04 | narrator |  |  | 魔法撐著一個大泡泡。泡泡裡,住著整個海底的居民。 |
+| STORY_C9_PROLOGUE_05 | narrator |  | c6_ending_2 | 劍回到湖裡之後,泡泡一天比一天薄。 |
+
+### `c9l1_before`:9-1 黃金海灘:滿地的泡泡
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C9L1_BEFORE_01 | tristan | surprised |  | 海灘上全是泡泡!連我的豎琴裡都有! |
+| STORY_C9L1_BEFORE_02 | merlin | worried |  | 那是里昂尼斯的求救信號。大泡泡在漏氣。 |
+| STORY_C9L1_BEFORE_03 | goldie | normal |  | 泡泡破掉的話,裡面的大家會怎樣? |
+| STORY_C9L1_BEFORE_04 | merlin | worried |  | 會濕掉。全部。包括他們的床。 |
+| STORY_C9L1_BEFORE_05 | goldie | serious |  | 那不行!睡覺的地方不可以濕! |
+
+### `c9l1_after`
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C9L1_AFTER_01 | bulldog | normal |  | 螃蟹們不是來打架的。牠們在搬家。 |
+| STORY_C9L1_AFTER_02 | tristan | serious |  | 連螃蟹都往岸上逃……下面一定很糟。 |
+| STORY_C9L1_AFTER_03 | kraken | normal |  | 金毛!這邊!我載你們下去! |
+| STORY_C9L1_AFTER_04 | goldie | happy |  | 章魚王!你的觸手剛好當滑梯! |
+
+### `c9l2_before`:9-2 珊瑚礁:不睡覺的女皇
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C9L2_BEFORE_01 | kraken | normal |  | 女皇一個人在外面擋著海,一百天沒睡了。 |
+| STORY_C9L2_BEFORE_02 | goldie | surprised |  | 一百天?我一天要睡三次耶! |
+| STORY_C9L2_BEFORE_03 | jellyfish_queen | angry |  | 誰在那裡吵?陸上的,回去!這裡不需要你們。 |
+| STORY_C9L2_BEFORE_04 | tristan | normal |  | 女皇陛下,我們是來幫忙的。 |
+| STORY_C9L2_BEFORE_05 | jellyfish_queen | angry |  | 幫忙?上一個說要幫忙的,把劍丟回湖裡了! |
+
+### `c9l2_after`
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C9L2_AFTER_01 | narrator |  | teaser_3 | 女皇的觸手一直舉著。放下一根,泡泡就凹下去一塊。 |
+| STORY_C9L2_AFTER_02 | jellyfish_queen | sleepy |  | 我沒有累。我只是……讓眼睛休息一下。 |
+| STORY_C9L2_AFTER_03 | goldie | normal |  | 妳舉著的那些,可以分我們一根嗎? |
+| STORY_C9L2_AFTER_04 | jellyfish_queen | angry |  | 不行!你們舉不好!這是我的工作! |
+
+### `c9_camp1`:第九章營地(9-2 之後)
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C9_CAMP1_01 | tristan | normal |  | 我小時候住在海邊,聽過里昂尼斯的搖籃曲。 |
+| STORY_C9_CAMP1_02 | tristan | happy |  | 歌詞是:泡泡要大家一起吹,才不會破。 |
+| STORY_C9_CAMP1_03 | bulldog | serious |  | 她不是不要幫忙。她是怕一放手,就全塌了。 |
+| STORY_C9_CAMP1_04 | goldie | normal |  | 我懂。我叼著太多樹枝的時候,也不敢張嘴。 |
+| STORY_C9_CAMP1_05 | merlin | proud |  | 這大概是老夫聽過最準確的比喻。 |
+| STORY_C9_CAMP1_06 | goldie | happy |  | 所以要有人先幫她接住一根! |
+
+### `c9l3_before`:9-3 沉沒之城:泡泡的裂縫
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C9L3_BEFORE_01 | kraken | normal |  | 糟了!泡泡頂上裂了一條縫! |
+| STORY_C9L3_BEFORE_02 | jellyfish_queen | angry |  | 都是你們吵的!走開,我自己補! |
+| STORY_C9L3_BEFORE_03 | goldie | serious |  | 貝德維爾,盾牌頂住那邊!崔斯坦,吹氣! |
+| STORY_C9L3_BEFORE_04 | tristan | surprised |  | 用豎琴吹?……好吧,用嘴巴! |
+| STORY_C9L3_BEFORE_05 | bulldog | happy |  | 末將頂住了!泡泡好軟! |
+
+### `c9l3_after`
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C9L3_AFTER_01 | narrator |  | c4_ending_1 | 裂縫合起來了。這一次,不是女皇一個人補的。 |
+| STORY_C9L3_AFTER_02 | jellyfish_queen | normal |  | ……你們舉得,還可以。 |
+| STORY_C9L3_AFTER_03 | goldie | happy |  | 那妳可以放下一根觸手了嗎? |
+| STORY_C9L3_AFTER_04 | jellyfish_queen | angry |  | 得寸進尺!要我放手,先贏過我再說! |
+
+### `c9l4_before`:9-4 沉沒宮殿:水母女皇
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C9L4_BEFORE_01 | jellyfish_queen | angry |  | 我撐了一百天。憑甚麼相信你們撐得住? |
+| STORY_C9L4_BEFORE_02 | goldie | normal |  | 不用相信我一個。妳看後面。 |
+| STORY_C9L4_BEFORE_03 | tristan | happy |  | 岸上的大家,也都在吹泡泡了喔! |
+| STORY_C9L4_BEFORE_04 | jellyfish_queen | sleepy |  | 我……才沒有想睡…… |
+| STORY_C9L4_BEFORE_05 | goldie | happy |  | 女皇陛下,來玩!輸的人要去睡午覺! |
+
+### `c9l4_after`:第九章結局
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C9L4_AFTER_01 | narrator |  | c4_ending_1 | 女皇輸了。她放下第一根觸手。泡泡沒有塌。 |
+| STORY_C9L4_AFTER_02 | narrator |  |  | 螃蟹、小水母、章魚王、圓桌騎士,全都在吹。 |
+| STORY_C9L4_AFTER_03 | jellyfish_queen | normal |  | 泡泡……比我一個人撐的時候還要圓。 |
+| STORY_C9L4_AFTER_04 | kraken | normal |  | 女皇,妳的床,我一直幫妳鋪著。 |
+| STORY_C9L4_AFTER_05 | jellyfish_queen | sleepy |  | 那我就……只睡一下下…… |
+| STORY_C9L4_AFTER_06 | narrator |  | c4_ending_2 | 她睡了整整三天。泡泡一次也沒有破。 |
+| STORY_C9L4_AFTER_07 | goldie | normal |  | 守護大家,不是一個人不睡覺。 |
+| STORY_C9L4_AFTER_08 | goldie | happy |  | 是大家輪流睡覺! |
+| STORY_C9L4_AFTER_09 | merlin | proud |  | 新的約定:里昂尼斯的泡泡,大家輪流吹。 |
+
+### `c9_teaser`:第十章預告
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C9_TEASER_01 | narrator |  | teaser_1 | 回到卡美洛的那一晚,圓桌的桌面是燙的。 |
+| STORY_C9_TEASER_02 | merlin | worried |  | 桌子底下……有東西醒了。是藍色的火。 |

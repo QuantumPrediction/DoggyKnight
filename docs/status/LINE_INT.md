@@ -1,4 +1,13 @@
-# Integration checkpoint · `v1.4.0` story arc 2 batch 2 (chapters 7–8 playable, 8 chapters / 44 stages, save v14)
+# Integration checkpoint · `v1.4.0` story arc 2 batch 3 (chapters 7–9 playable, 9 chapters / 48 stages, save v14)
+
+## 2026-12-16 · `1.4.0` · 故事第二部第 3 批（第九章可玩）
+
+- **已完成**：`CHAPTER_COUNT = 9`；第九章〈水母女皇與泡泡之國〉4 關（外觀與音樂借第四章）、54 句三語對白（`STORY.md` 第 25 節）、水母女皇頭像、難度第 9 筆（×5.0 / ×2.9，頭目關 ×0.95 / ×1.0）、營地、抉擇事件、補 12 個字；測試表與 PCK 檢查表各加一行；截圖工具加 `--only`。
+- **實測**：Godot **`1,540` 項 0 失敗**、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **Android `158,458,984 B`／iOS `158,459,048 B`（`151.12 MiB`）**；5 個 live SDK 旗標 `false`；試玩機器人四種設定都打通第九章（倒下 0 至 2 次）。詳見 [`docs/validation/v140-story-arc2/README.md`](../validation/v140-story-arc2/README.md)。
+- **進行中**：無。
+- **被甚麼卡住**：新的場景、插畫、頭像與音樂需要繪圖／作曲工具；難度與對白需要真人試玩與母語校對。
+- **下一步**：第十章（蒼焰蜥王；城堡 → 圖書館 → 地底的門 → 水晶洞窟），照合約「新增一章的清單」；注意它是最後一章：終幕 `c10_teaser`、製作名單、四位同伴到齊的最後一關。
+- **需要擁有人決定**：是否現在為這個分支開 PR；繪圖／影片服務；是否拉近戰鬥鏡頭；TestFlight。
 
 ## 2026-12-16 · `1.4.0` · 故事第二部第 2 批（第八章可玩）
 

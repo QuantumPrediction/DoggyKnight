@@ -21,6 +21,7 @@ const WORLDS: Array = [
 	# 第二部:每章 4 關,沿用既有的場景畫(docs/STORY.md 第 19 節)。
 	["wheat_field", "crow_forest", "meadow", "sword_stone"],
 	["misty_lake", "fairy_forest", "morgana_tower", "stone_circle"],
+	["golden_beach", "coral_reef", "sunken_city", "sunken_palace"],
 ]
 const CHAPTER_COLORS: Array[Color] = [Color("d7ba65"), Color("92aeaa"), Color("80bdc3"), Color("dca77c"), Color("a5c7d7"), Color("c98b66")]
 const CAST: Dictionary = {

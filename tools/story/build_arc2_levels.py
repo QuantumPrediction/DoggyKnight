@@ -95,6 +95,45 @@ CHAPTERS = {
             },
         ],
     },
+    9: {
+        "camp_after": [1],
+        "companions": ["bulldog", "tristan"],
+        "field_music": "field_4", "boss_music": "boss_4",
+        "levels": [
+            {   # 9-1 黃金海灘:滿地的泡泡
+                # 小怪是第四章的:螃蟹(橫著衝)、電電水母(慢,但會放電圈),加少量烏鴉、稻草人弓兵與空盔甲。
+                # 每關的經驗值都算過(9-1 合計 26、9-2 37、9-3 48):每關升 1 至 2 級。
+                "background": "golden_beach", "par": 68.0, "budget": 34,
+                "waves": [
+                    [("crab", 2, 0.0, "line_top"), ("crow", 2, 4.0, "corners")],
+                    [("jellyfish", 2, 0.0, "edges"), ("crab", 1, 3.0, "line_top")],
+                    [("crab", 2, 0.0, "corners"), ("jellyfish", 1, 3.0, "line_top")],
+                ],
+            },
+            {   # 9-2 珊瑚礁:不睡覺的女皇
+                "background": "coral_reef", "par": 88.0, "budget": 40,
+                "waves": [
+                    [("jellyfish", 2, 0.0, "line_top"), ("crab", 2, 3.0, "edges")],
+                    [("crab", 2, 0.0, "edges"), ("scarecrow_archer", 2, 3.0, "line_top")],
+                    [("jellyfish", 2, 0.0, "corners"), ("crab", 1, 4.0, "edges"), ("crow", 2, 6.0, "surround")],
+                    [("armored_husk", 1, 0.0, "line_top")],
+                ],
+            },
+            {   # 9-3 沉沒之城:泡泡的裂縫
+                "background": "sunken_city", "par": 100.0, "budget": 46,
+                "waves": [
+                    [("crab", 2, 0.0, "line_top"), ("jellyfish", 2, 3.0, "edges"), ("crow", 2, 6.0, "corners")],
+                    [("scarecrow_archer", 2, 0.0, "line_top"), ("crab", 2, 3.0, "corners"), ("jellyfish", 2, 6.0, "edges")],
+                    [("armored_husk", 1, 0.0, "line_top"), ("crab", 2, 3.0, "edges"), ("jellyfish", 2, 6.0, "corners"),
+                     ("crow", 2, 8.0, "surround")],
+                ],
+            },
+            {   # 9-4 沉沒宮殿:水母女皇
+                "background": "sunken_palace", "par": 92.0, "budget": 52, "boss": True,
+                "waves": [[("jellyfish_queen", 1, 0.0, "line_top")]],
+            },
+        ],
+    },
 }
 
 
