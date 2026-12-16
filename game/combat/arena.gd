@@ -119,6 +119,8 @@ func _ready() -> void:
 func _enter_tree() -> void:
 	if not EventBus.boss_phase_changed.is_connected(_on_boss_phase_changed):
 		EventBus.boss_phase_changed.connect(_on_boss_phase_changed)
+	if not EventBus.level_completed.is_connected(_on_level_completed):
+		EventBus.level_completed.connect(_on_level_completed)
 
 
 func _process(delta: float) -> void:
@@ -132,6 +134,8 @@ func _exit_tree() -> void:
 	_effect_resources.clear()
 	if EventBus.boss_phase_changed.is_connected(_on_boss_phase_changed):
 		EventBus.boss_phase_changed.disconnect(_on_boss_phase_changed)
+	if EventBus.level_completed.is_connected(_on_level_completed):
+		EventBus.level_completed.disconnect(_on_level_completed)
 
 
 ## Repeated bursts reuse their assets until this arena leaves the tree.
@@ -571,6 +575,24 @@ func is_phase_beat_active() -> bool:
 
 func _on_boss_phase_changed(phase: int) -> void:
 	play_phase_beat(phase)
+	if phase < 2 or ultimate_cinema == null:
+		return
+	# 頭目進入下一階段:在牠身上放一次能量爆發與衝擊波(只是演出)。
+	var tune := ultimate_cinema.tuning
+	for node in get_enemies():
+		var boss := node as BossBase
+		if boss != null and is_instance_valid(boss) and not boss.is_queued_for_deletion():
+			var key := &"boss_late" if GameState.chapter == 6 else &"boss"
+			ultimate_cinema.pulse(boss.global_position + Vector2(0, -12), tune.pulse_radius, tune.palettes.get(key, []), tune.boss_phase_power)
+			break
+
+
+## 過關那一刻:以金毛為中心的一圈金光與衝擊波,鏡頭輕推一下(只是演出)。
+func _on_level_completed(_level_id: StringName) -> void:
+	if ultimate_cinema == null or player == null or not is_instance_valid(player):
+		return
+	var tune := ultimate_cinema.tuning
+	ultimate_cinema.pulse(player.global_position + Vector2(0, -8), tune.pulse_radius, tune.palettes.get(&"clear", []), tune.clear_power, tune.clear_zoom)
 
 
 func _update_camera(delta: float) -> void:

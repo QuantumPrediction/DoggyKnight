@@ -558,7 +558,25 @@ func _check() -> void:
 		push_error("Ultimate cinema script, shaders or tuning are missing from PCK")
 		quit(1)
 		return
-	print("ULTIMATE_CINEMA_PCK_OK: energy + screen shaders, tuning (zoom %.2f, 3 class palettes) verified" % float(cinema_tuning.get(&"zoom_in")))
+	# 大招特寫的 8 張高清畫、特寫著色器、場上的光(共用片段與三個全域參數)。
+	var cutin_shader := load("res://game/combat/ult_cutin.gdshader") as Shader
+	var scene_light := load("res://ui/illustrated/scene_light.gdshaderinc") as ShaderInclude
+	var cutin_count := 0
+	for cutin_id: String in ["knight", "mage", "archer", "dawn_knight", "shield_warden", "storm_weaver", "lancelot_shiba", "tristan_corgi"]:
+		var cutin_art := load("res://assets/illustrated/hd/cutins/%s.webp" % cutin_id) as Texture2D
+		var legacy_art := load("res://assets/illustrated/class_codex/%s.webp" % cutin_id) as Texture2D
+		if cutin_art == null or legacy_art == null or cutin_art.get_size() != legacy_art.get_size() * 2.0:
+			push_error("Missing or mis-sized ultimate cut-in painting in PCK: " + cutin_id)
+			quit(1)
+			return
+		cutin_count += 1
+	if cutin_shader == null or scene_light == null or not ProjectSettings.has_setting("shader_globals/dk_energy_light") \
+			or not ProjectSettings.has_setting("shader_globals/dk_energy_color") or not ProjectSettings.has_setting("shader_globals/dk_scene_light") \
+			or (cinema_tuning.get(&"palettes") as Dictionary).size() < 6 or not bool(cinema_tuning.get(&"cutin_enabled")):
+		push_error("Ultimate cut-in shader, scene light include, shader globals or pulse palettes are missing from PCK")
+		quit(1)
+		return
+	print("ULTIMATE_CINEMA_PCK_OK: energy + screen + cut-in shaders, %d HD cut-in paintings, scene light globals, tuning (zoom %.2f, 6 palettes) verified" % [cutin_count, float(cinema_tuning.get(&"zoom_in"))])
 	# v1.4:頭目「活畫」。部位資料、著色器與氣場都要在手機包裡,而且每隻頭目四個姿勢都有資料。
 	var boss_paint := load("res://ui/illustrated/boss_paint.gd") as GDScript
 	var boss_presence := load("res://ui/illustrated/boss_presence.gd") as GDScript

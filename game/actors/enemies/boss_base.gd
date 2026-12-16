@@ -201,6 +201,7 @@ func die() -> void:
 	_drop_summons()
 	CombatFx.haptic(feel.haptic_boss_defeat)
 	CombatFx.trauma(self, feel.trauma_boss_defeat * defeat_impact)
+	UltimateCinema.boss_falls(self)
 	# Keep the farewell light behind the red zone, silhouettes and final damage.
 	var wash := minf(0.24, feel.boss_flash_alpha * defeat_impact)
 	CombatFx.tint(self, Color(1, 1, 1, wash), feel.boss_flash_time, 0.0, feel.boss_flash_time, -2)

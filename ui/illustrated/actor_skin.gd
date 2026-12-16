@@ -114,6 +114,10 @@ func _ready() -> void:
 	if _body != null and actor_code != "chest" and not sprite is OneShotFx:
 		_motion = ActorMotion.new()
 		_motion_anim = sprite.animation
+	if _body != null and _body.is_in_group(&"companion") and sprite.material == null:
+		# 同伴沒有自己的著色器:用與小怪相同的畫法,才有場上的光(迎光亮一線、被大招照亮)。
+		use_parent_material = false
+		material = _companion_light()
 	if _body is EnemyBase and BossPaint.has_profile(actor_code):
 		_living = BossPaint.new(actor_code)
 		use_parent_material = false
@@ -513,6 +517,15 @@ func _drawing(count: int) -> Texture2D:
 ## 停在某一格的動畫(圖鑑、擺拍)照原本的姿勢畫。
 func _flows(count: int) -> bool:
 	return _flow_cast and count >= 2 and sprite.is_playing() and sprite.animation in [&"run", &"dash"] and not ControlsConfig.reduce_motion()
+
+static var _companion_material: ShaderMaterial
+
+static func _companion_light() -> ShaderMaterial:
+	if _companion_material == null:
+		_companion_material = ShaderMaterial.new()
+		_companion_material.shader = EnemyBase.FLASH_SHADER
+	return _companion_material
+
 
 func _draw() -> void:
 	if _tex != null:

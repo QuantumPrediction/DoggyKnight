@@ -222,3 +222,9 @@ GPT Image 參照本作三套角色原畫，為各職業繪製正面與背面落�
 - 該工具內含的 [ncnn](https://github.com/Tencent/ncnn)（BSD 3-Clause，Copyright (C) THL A29 Limited, a Tencent company）、[libwebp](https://github.com/webmproject/libwebp)（BSD 3-Clause，Copyright (c) Google Inc.）、[stb](https://github.com/nothings/stb)（MIT／Public Domain，Sean Barrett）。
 - [SciPy](https://scipy.org/)（顏色外延與距離計算，PyPI `scipy`），BSD 3-Clause License，Copyright (c) SciPy Developers。
 
+### 大招特寫圖（2026-12-16，v1.4.0）
+
+`assets/illustrated/hd/cutins/*.webp`（8 張）是用 `tools/art/build_ultimate_cutins.py` 把本專案既有的職業圖鑑插畫（`assets/illustrated/class_codex/*.webp`）重建成 2 倍解析度的版本，用在大招出手前橫過畫面的特寫：**沒有新畫任何圖，也沒有加入任何第三方圖像**；原圖保留不動。每一張的來源、尺寸與 SHA-256 記在 [`HD_ART_MANIFEST.json`](HD_ART_MANIFEST.json)（`planb_batch_5_v140_cutins`）。放大用的是與上面相同的 Real-ESRGAN 與 ncnn（只在開發機上使用，不隨遊戲出貨，也沒有放進 repo）。
+
+大招特寫另留了一個放短片的位置（`res://assets/cinematics/ultimate_<職業>.ogv`）。目前 repo 裡**沒有任何短片**；日後放進去的每一段都要先在這裡記下來源與授權。
+

@@ -1,7 +1,7 @@
 shader_type canvas_item;
 render_mode blend_add, unshaded;
 // 大招的能量光效(全部用算的,沒有貼圖):蓄力時光往中心聚、斬下時白熱核心、放射光芒與衝擊環。
-// style:0 騎士(環繞一圈的弧形劍光)、1 法師(光球)、2 弓箭手(朝面向散開的光扇)。
+// style:0 騎士(環繞一圈的弧形劍光)、1 法師(光球)、2 弓箭手(朝面向散開的光扇)、3 素的(頭目與過關)。
 
 uniform vec4 tint : source_color = vec4(1.0, 0.76, 0.28, 1.0);
 uniform vec4 fringe : source_color = vec4(1.0, 0.42, 0.16, 1.0);
@@ -49,7 +49,7 @@ void fragment() {
 	float hot = 0.0;
 	float face = atan(facing.y, facing.x);
 	float turn = abs(mod(a - face + PI, TAU) - PI);
-	float cone = style > 1.5 ? smoothstep(1.0, 0.25, turn) : 1.0;
+	float cone = (style > 1.5 && style < 2.5) ? smoothstep(1.0, 0.25, turn) : 1.0;
 
 	if (burst < 0.0 && charge > 0.0) {
 		float c = charge;
@@ -121,7 +121,7 @@ void fragment() {
 			edge += exp(-pow((r - orb) / 0.035, 2.0)) * fade * 1.2;
 			float stars = step(0.985, hash(floor(p * 46.0) + seed)) * smoothstep(orb + 0.25, orb - 0.1, r);
 			hot += stars * fade * 1.6;
-		} else {
+		} else if (style < 2.5) {
 			// 弓箭手:朝面向散開的長光絲。
 			float fan = pow(ring_noise(a, 26.0, 4.0), 5.0) * 3.2;
 			glow += fan * cone * smoothstep(front * 1.15, 0.1, r) * smoothstep(0.03, 0.2, r) * fade * 1.6;

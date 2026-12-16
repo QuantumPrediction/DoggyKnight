@@ -1,4 +1,13 @@
-# Integration checkpoint · `v1.4.0` cinematic ultimate (camera, energy shaders, screen shockwave) on `claude/keen-darwin-op0wyz` (draft PR #82, not merged)
+# Integration checkpoint · `v1.4.0` ultimate cut-in, boss/clear pulses, shared actor light on `claude/keen-darwin-op0wyz` (draft PR #82, not merged, being watched)
+
+## 2026-12-16 · `1.4.0` · 大招特寫、頭目與過關瞬間、角色光影（[草稿 PR #82](https://github.com/QuantumPrediction/DoggyKnight/pull/82)）
+
+- **已完成**：大招特寫（`ult_cutin.gdshader`、8 張 2 倍特寫畫、短片位置 `assets/cinematics/ultimate_<職業>.ogv`）；`UltimateCinema.pulse()` 與頭目變身／倒下／過關三個掛點（`arena.gd`、`boss_base.gd` 一行）；共用光源（`project.godot` `[shader_globals]`、`scene_light.gdshaderinc`，主角／小怪／同伴／頭目著色器引用）；同伴受光材質；`build_ultimate_cutins.py`；測試 10 → 19 項；資料包檢查擴充；合約與授權紀錄補上；已訂閱 PR #82 的動態。
+- **實測**：Godot **`1,519` 項 0 失敗**、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **Android `149,959,368 B`／iOS `149,959,416 B`（`143.01 MiB`）< `500 MiB`**；5 個 live SDK 旗標 `false`。詳見 [`docs/validation/v140-ultimate-cinema/README.md`](../validation/v140-ultimate-cinema/README.md)。
+- **進行中**：無。
+- **被甚麼卡住**：動畫短片與重畫的角色需要新生成的素材（此工作階段沒有繪圖／影片工具；擁有人尚未指定外部服務或提供金鑰，所以沒有送出任何東西）；手機幀率與觀感需要實機（F1）。
+- **下一步**：擁有人交來短片或指定服務後，放進預留位置並補授權紀錄；視真機結果調整強度。
+- **需要擁有人決定**：短片／重畫由誰、用哪個服務生成；故事方向；PR #82 合併時機；TestFlight。
 
 ## 2026-12-16 · `1.4.0` · 大招的電影感演出（[草稿 PR #82](https://github.com/QuantumPrediction/DoggyKnight/pull/82)）
 

@@ -204,3 +204,170 @@ func test_strike_without_charge_still_plays_the_burst() -> void:
 	assert_eq(cinema.stage, UltimateCinema.Stage.BURST)
 	assert_eq(cinema._energy.size.x, maxf(cinema.tuning.min_reach, 48.0 * cinema.tuning.energy_reach) * 2.0, "光效大小跟著大招範圍")
 	assert_almost_eq(cinema._energy.position.x + cinema._energy.size.x * 0.5, 60.0, 0.01, "光效以爆發點為中心")
+
+
+# --- 大招特寫 -------------------------------------------------------------------
+
+func _band(cinema: UltimateCinema, key: StringName) -> Variant:
+	return (cinema._cutin.material as ShaderMaterial).get_shader_parameter(key)
+
+
+func test_cutin_slides_in_with_the_hd_painting_and_leaves_after_the_strike() -> void:
+	var cinema := _cast()
+	assert_true(cinema.is_cutin_showing(), "按下大招就滑入角色特寫")
+	var art := _band(cinema, &"art") as Texture2D
+	assert_not_null(art)
+	assert_eq(art.get_size(), Vector2(1440, 480), "騎士用 2 倍高清的圖鑑畫")
+	assert_almost_eq(float(_band(cinema, &"art_aspect")), 3.0, 0.001)
+	assert_true(cinema._cutin.get_parent() == cinema._post_layer and cinema._cutin.get_index() > cinema._post.get_index(),
+			"特寫在整個畫面效果之上、HUD 之下,不會被模糊")
+	var top := cinema._cutin.position.y / cinema.get_viewport().get_visible_rect().size.y
+	assert_true(top > 0.2, "主角在場地下半部:特寫放在上面(大招名稱牌之下)")
+	await wait_frames(10)
+	assert_almost_eq(float(_band(cinema, &"open")), 1.0, 0.001, "很快就完全打開")
+	assert_true(float(_band(cinema, &"lines")) > 0.0)
+	var struck := await wait_until(func() -> bool: return cinema.stage == UltimateCinema.Stage.BURST, 90)
+	assert_true(struck)
+	assert_true(cinema.is_cutin_showing(), "出手後還停留一下")
+	var gone := await wait_until(func() -> bool: return not cinema.is_cutin_showing(), 60)
+	assert_true(gone, "之後收起")
+	assert_true(cinema.is_active(), "特寫比爆發光效早結束")
+
+
+func test_cutin_art_for_every_role() -> void:
+	for role: StringName in [&"knight", &"mage", &"archer", &"dawn_knight", &"shield_warden", &"storm_weaver"]:
+		assert_eq(UltimateArt.cutin_id(role), String(role))
+		assert_eq(UltimateArt.cutin(role).get_size(), Vector2(1440, 480), "%s 的高清特寫畫" % role)
+	for role: StringName in RoundTableHeroes.HERO_IDS:
+		assert_eq(UltimateArt.cutin(role).get_size(), Vector2(1024, 512), "%s 的高清特寫畫" % role)
+	assert_eq(UltimateArt.cutin_id(&"golden_knight"), "knight", "沒有自己圖鑑畫的角色用所屬職業的")
+	assert_eq(UltimateArt.cutin_id(&"moon_sage"), "mage")
+	assert_null(UltimateArt.cutin_clip(&"knight"), "還沒有短片檔:用畫作")
+
+
+func test_cutin_moves_below_a_hero_near_the_top_and_respects_settings() -> void:
+	make_arena()
+	var cinema := arena.ultimate_cinema
+	var tall := cinema.get_viewport().get_visible_rect().size.y
+	cinema.start(Vector2(90, 60), &"mage", 0.3, Vector2.RIGHT)
+	assert_true(cinema._cutin.position.y / tall > 0.5, "主角在場地上半部:特寫改放下面,不蓋住主角")
+	cinema.stop()
+	assert_false(cinema.is_cutin_showing())
+	ControlsConfig.set_reduce_motion(true)
+	cinema.start(Vector2(90, 200), &"knight", 0.3, Vector2.RIGHT)
+	assert_true(cinema.is_cutin_showing(), "減少動態:特寫還在,但不滑動")
+	assert_eq(float(_band(cinema, &"open")), 1.0)
+	assert_eq(float(_band(cinema, &"lines")), 0.0)
+	assert_eq(float(_band(cinema, &"pan")), 0.0)
+	assert_eq(float(_band(cinema, &"sweep")), -1.0)
+	cinema.stop()
+	ControlsConfig.set_reduce_flashes(true)
+	cinema.start(Vector2(90, 200), &"knight", 0.3, Vector2.RIGHT)
+	assert_false(cinema.is_cutin_showing(), "減少閃爍:沒有特寫")
+	cinema.stop()
+	ControlsConfig.set_reduce_flashes(false)
+	ControlsConfig.set_reduce_motion(false)
+	var plain := cinema.tuning.duplicate() as UltimateCinemaTuning
+	plain.cutin_enabled = false
+	cinema.tuning = plain
+	cinema.start(Vector2(90, 200), &"knight", 0.3, Vector2.RIGHT)
+	assert_false(cinema.is_cutin_showing(), "資料檔可以單獨關掉特寫")
+	assert_true(cinema.is_active())
+
+
+# --- 頭目與過關 -----------------------------------------------------------------
+
+func test_boss_phase_change_and_defeat_play_a_pulse() -> void:
+	make_arena()
+	var cinema := arena.ultimate_cinema
+	var boss := spawn(&"black_knight", Vector2(90, 120)) as BossBase
+	await wait_physics(2)
+	assert_eq(cinema.pulses, 0, "頭目出場(第一階段)沒有脈衝")
+	boss.take_damage(int(boss.max_hp * (1.0 - boss.phase2_threshold)) + 1)
+	assert_eq(boss.boss_phase, 2)
+	assert_eq(cinema.pulses, 1, "進入第二階段:一次脈衝")
+	assert_eq(cinema.stage, UltimateCinema.Stage.BURST)
+	assert_eq(float(_energy(cinema, &"style")), UltimateCinema.PLAIN_STYLE)
+	assert_almost_eq(cinema._energy.position.x + cinema._energy.size.x * 0.5, boss.global_position.x, 0.01, "以頭目為中心")
+	assert_false(cinema.is_cutin_showing(), "脈衝沒有特寫")
+	assert_eq(cinema._energy.z_index, UltimateCinema.FRONT_Z)
+	await wait_frames(6)
+	assert_eq(cinema.camera_zoom(), 1.0, "階段轉換的脈衝不另外推鏡頭(場地原本的輕推照舊)")
+	assert_true(_post(cinema, &"blur") < cinema.tuning.radial_blur * 0.31, "戰鬥進行中:畫面不能糊到看不清預警")
+	boss.hp = 1
+	boss.die()
+	assert_eq(cinema.pulses, 2, "頭目倒下:再一次脈衝(蓋過上一次)")
+	assert_almost_eq(cinema._pulse_zoom, cinema.tuning.boss_defeat_zoom, 0.001)
+	await wait_frames(6)
+	assert_true(cinema.camera_zoom() > 1.02, "頭目倒下:鏡頭輕推")
+	var ended := await wait_until(func() -> bool: return not cinema.is_active(), 240)
+	assert_true(ended)
+	assert_eq(cinema.camera_zoom(), 1.0, "演出結束:不再推鏡頭")
+
+
+func test_level_clear_pulses_around_the_hero_with_a_light_push() -> void:
+	make_arena()
+	var cinema := arena.ultimate_cinema
+	player.global_position = Vector2(70, 200)
+	EventBus.level_completed.emit(&"1-1")
+	assert_eq(cinema.pulses, 1, "過關那一刻:一次脈衝")
+	assert_eq(_energy(cinema, &"tint") as Color, cinema.tuning.palettes[&"clear"][0] as Color)
+	assert_almost_eq(cinema._energy.position.x + cinema._energy.size.x * 0.5, 70.0, 0.01)
+	await wait_frames(8)
+	assert_true(arena.camera.zoom.x > 1.02 and arena.camera.zoom.x <= 1.0 + cinema.tuning.clear_zoom + 0.001, "鏡頭輕推一下")
+	var ended := await wait_until(func() -> bool: return not cinema.is_active(), 120)
+	assert_true(ended)
+	ControlsConfig.set_reduce_motion(true)
+	EventBus.level_completed.emit(&"1-1")
+	await wait_frames(8)
+	assert_eq(arena.camera.zoom, Vector2.ONE, "減少動態:鏡頭不動")
+
+
+func test_pulse_never_interrupts_an_ultimate_and_can_be_switched_off() -> void:
+	var cinema := _cast()
+	assert_false(cinema.pulse(Vector2(90, 100), 70.0, cinema.tuning.palettes[&"boss"], 1.0, 0.2), "大招進行中不被打斷")
+	assert_eq(cinema.stage, UltimateCinema.Stage.CHARGE)
+	assert_eq(cinema.pulses, 0)
+	cinema.stop()
+	assert_false(cinema.pulse(Vector2(90, 100), 70.0, cinema.tuning.palettes[&"boss"], 0.0), "強度設成 0 = 關掉")
+	assert_false(cinema.pulse(Vector2(90, 100), 70.0, [], 1.0), "沒有顏色資料就不播")
+	UltimateCinema.enabled = false
+	assert_false(cinema.pulse(Vector2(90, 100), 70.0, cinema.tuning.palettes[&"boss"], 1.0))
+
+
+# --- 照在角色身上的光 --------------------------------------------------------------
+
+func test_ultimate_light_reaches_the_actor_shaders_then_goes_out() -> void:
+	var cinema := _cast()
+	assert_eq(cinema._energy.z_index, UltimateCinema.BEHIND_HERO_Z, "大招的光墊在主角身後")
+	assert_true(UltimateCinema.BEHIND_HERO_Z < GoldiePlayer.ULT_Z, "主角的輪廓在光的前面")
+	assert_true(cinema._sparks.z_index > GoldiePlayer.ULT_Z, "閃電與光屑在最上面")
+	await wait_frames(10)
+	assert_true(cinema.light.w > 0.2, "蓄力時光照亮附近的角色")
+	assert_almost_eq(cinema.light.x, player.global_position.x, 0.01)
+	assert_true(cinema.light.z >= cinema.tuning.min_reach, "照得到的範圍")
+	var ended := await wait_until(func() -> bool: return not cinema.is_active(), 240)
+	assert_true(ended)
+	assert_eq(cinema.light.w, 0.0, "演出結束:光熄掉")
+
+
+func test_actor_shaders_and_project_share_the_scene_light() -> void:
+	for key: String in ["dk_energy_light", "dk_energy_color", "dk_scene_light"]:
+		assert_true(ProjectSettings.has_setting("shader_globals/" + key), "全域著色器參數 %s 登記在專案設定" % key)
+	for path: String in ["res://game/actors/enemies/hit_flash.gdshader", "res://ui/illustrated/hero_ink.gdshader",
+			"res://ui/illustrated/boss_living.gdshader"]:
+		var code := (load(path) as Shader).code
+		assert_true(code.contains("scene_light.gdshaderinc") and code.contains("energy_lit("), "%s 用場上的光" % path)
+	var minion := (load("res://game/actors/enemies/hit_flash.gdshader") as Shader).code
+	assert_true(minion.contains("scene_rim") and minion.contains("scene_shade"), "小怪有迎光與背光的邊緣")
+
+
+func test_companions_get_the_scene_light_material() -> void:
+	make_arena()
+	var dog := arena.spawn_companion(&"bulldog")
+	assert_not_null(dog)
+	await wait_frames(3)
+	var skin := dog.find_child("IllustratedActor", true, false) as CanvasItem
+	assert_not_null(skin, "同伴有繪本外觀")
+	assert_false(skin.use_parent_material)
+	assert_eq((skin.material as ShaderMaterial).shader, EnemyBase.FLASH_SHADER, "同伴與小怪用同一種受光畫法")

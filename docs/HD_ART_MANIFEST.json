@@ -7,10 +7,11 @@
     "batch_2_v131": "planned (Ch.2-3 Arenas & Story + Remaining Heroes + Camp 2K)",
     "batch_3_v132": "planned (Ch.4-6 Remaining Arenas & Story)",
     "batch_4_v133": "planned (newly painted character/boss sheets & storefront refresh; the 2x rebuild of the existing combat sheets shipped as batch_4_v140_sprites)",
-    "batch_4_v140_sprites": "delivered (62 combat character sheets: the existing paintings rebuilt at 2x, plus motion-flow sheets whose in-between frames are interpolated from those poses; no new illustration, see docs/validation/v140-character-fidelity/README.md and docs/validation/v140-motion-flow/README.md)"
+    "batch_4_v140_sprites": "delivered (62 combat character sheets: the existing paintings rebuilt at 2x, plus motion-flow sheets whose in-between frames are interpolated from those poses; no new illustration, see docs/validation/v140-character-fidelity/README.md and docs/validation/v140-motion-flow/README.md)",
+    "batch_5_v140_cutins": "delivered (8 class-codex paintings rebuilt at 2x for the ultimate cut-in band; no new illustration, see docs/validation/v140-ultimate-cinema/README.md)"
   },
-  "total_assets": 75,
-  "total_source_mib": 23.81,
+  "total_assets": 83,
+  "total_source_mib": 25.96,
   "assets": [
     {
       "file": "assets/illustrated/hd/title_art.webp",
@@ -960,6 +961,110 @@
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/motion/wake_storm_weaver.webp",
       "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py)"
+    },
+    {
+      "file": "assets/illustrated/hd/cutins/archer.webp",
+      "category": "ultimate_cut_in",
+      "width": 1440,
+      "height": 480,
+      "legacy_dimensions": "720x240",
+      "pixel_multiplier": 4.0,
+      "bytes": 255998,
+      "sha256": "defdea354a6afdfa1d27203ce6b0458510e9ca45fc83c186d0cc8fe20858d1b8",
+      "batch": "planb_batch_5_v140_cutins",
+      "source": "assets/illustrated/class_codex/archer.webp",
+      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/build_ultimate_cutins.py); the existing painting, not repainted"
+    },
+    {
+      "file": "assets/illustrated/hd/cutins/dawn_knight.webp",
+      "category": "ultimate_cut_in",
+      "width": 1440,
+      "height": 480,
+      "legacy_dimensions": "720x240",
+      "pixel_multiplier": 4.0,
+      "bytes": 291536,
+      "sha256": "6e8656aedf1f3760ab2c00abd1ac24bf9267181b42aeb4311bcc3dd97911ccfc",
+      "batch": "planb_batch_5_v140_cutins",
+      "source": "assets/illustrated/class_codex/dawn_knight.webp",
+      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/build_ultimate_cutins.py); the existing painting, not repainted"
+    },
+    {
+      "file": "assets/illustrated/hd/cutins/knight.webp",
+      "category": "ultimate_cut_in",
+      "width": 1440,
+      "height": 480,
+      "legacy_dimensions": "720x240",
+      "pixel_multiplier": 4.0,
+      "bytes": 284454,
+      "sha256": "d0aeb1a7bc300a47bd28058f3d41462f71249c8708ef1b7e009039a7c95ff235",
+      "batch": "planb_batch_5_v140_cutins",
+      "source": "assets/illustrated/class_codex/knight.webp",
+      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/build_ultimate_cutins.py); the existing painting, not repainted"
+    },
+    {
+      "file": "assets/illustrated/hd/cutins/lancelot_shiba.webp",
+      "category": "ultimate_cut_in",
+      "width": 1024,
+      "height": 512,
+      "legacy_dimensions": "512x256",
+      "pixel_multiplier": 4.0,
+      "bytes": 267376,
+      "sha256": "968ab1ff0fa0e2cbadeaaca39cf139d23c69aae3d6cc7e1dfb93adad1769661d",
+      "batch": "planb_batch_5_v140_cutins",
+      "source": "assets/illustrated/class_codex/lancelot_shiba.webp",
+      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/build_ultimate_cutins.py); the existing painting, not repainted"
+    },
+    {
+      "file": "assets/illustrated/hd/cutins/mage.webp",
+      "category": "ultimate_cut_in",
+      "width": 1440,
+      "height": 480,
+      "legacy_dimensions": "720x240",
+      "pixel_multiplier": 4.0,
+      "bytes": 252252,
+      "sha256": "6efd742cc6b744411f9eefdb987c19ce70cea50e083a670442cd6fe537f9f30a",
+      "batch": "planb_batch_5_v140_cutins",
+      "source": "assets/illustrated/class_codex/mage.webp",
+      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/build_ultimate_cutins.py); the existing painting, not repainted"
+    },
+    {
+      "file": "assets/illustrated/hd/cutins/shield_warden.webp",
+      "category": "ultimate_cut_in",
+      "width": 1440,
+      "height": 480,
+      "legacy_dimensions": "720x240",
+      "pixel_multiplier": 4.0,
+      "bytes": 328270,
+      "sha256": "320fedec6b331eacf41b93f9f4d7e68f0943001106c035ac3d81c95a2a03259c",
+      "batch": "planb_batch_5_v140_cutins",
+      "source": "assets/illustrated/class_codex/shield_warden.webp",
+      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/build_ultimate_cutins.py); the existing painting, not repainted"
+    },
+    {
+      "file": "assets/illustrated/hd/cutins/storm_weaver.webp",
+      "category": "ultimate_cut_in",
+      "width": 1440,
+      "height": 480,
+      "legacy_dimensions": "720x240",
+      "pixel_multiplier": 4.0,
+      "bytes": 324612,
+      "sha256": "846c934932eabf400ac8eebfedbef2865266f6bfa8949e562b88ca5cce9e8983",
+      "batch": "planb_batch_5_v140_cutins",
+      "source": "assets/illustrated/class_codex/storm_weaver.webp",
+      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/build_ultimate_cutins.py); the existing painting, not repainted"
+    },
+    {
+      "file": "assets/illustrated/hd/cutins/tristan_corgi.webp",
+      "category": "ultimate_cut_in",
+      "width": 1024,
+      "height": 512,
+      "legacy_dimensions": "512x256",
+      "pixel_multiplier": 4.0,
+      "bytes": 253864,
+      "sha256": "f8e8250547bbb3bfad698ad01d7d2fff40d297bc82d7946f72377351035e1eb2",
+      "batch": "planb_batch_5_v140_cutins",
+      "source": "assets/illustrated/class_codex/tristan_corgi.webp",
+      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/build_ultimate_cutins.py); the existing painting, not repainted"
     }
   ]
 }

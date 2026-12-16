@@ -135,3 +135,18 @@ textures/canvas_textures/default_texture_filter=0
 textures/vram_compression/import_etc2_astc=true
 2d/snap/snap_2d_transforms_to_pixel=false
 environment/defaults/default_clear_color=Color(0.18, 0.13, 0.22, 1)
+
+[shader_globals]
+
+dk_energy_light={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+dk_energy_color={
+"type": "color",
+"value": Color(1, 1, 1, 1)
+}
+dk_scene_light={
+"type": "float",
+"value": 1.0
+}

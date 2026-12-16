@@ -53,6 +53,13 @@ static func hero_codex(hero_id: StringName) -> Texture2D:
 	return _load_hd("heroes/%s.webp" % key)
 
 
+## 大招特寫用的角色畫(職業圖鑑的畫重建成 2 倍)。沒有高清版時傳回 null。
+static func cutin(id: String) -> Texture2D:
+	if id.is_empty():
+		return null
+	return _load_hd("cutins/%s.webp" % id)
+
+
 ## 戰鬥角色的 2 倍高清圖(v1.4)。id 例如 "motion/knight";沒有高清版時傳回 null。
 ## 高清圖的每一格剛好是原圖的整數倍,所以原圖的格子、掛點與腳底基準線全部沿用。
 static func sprite_sheet(id: String) -> Texture2D:

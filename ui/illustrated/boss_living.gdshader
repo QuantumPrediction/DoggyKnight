@@ -28,10 +28,14 @@ uniform int glint_count = 0;
 uniform vec4 glint_at[3];
 uniform vec4 glint_color[3];
 
+#include "res://ui/illustrated/scene_light.gdshaderinc"
+
 varying vec4 ink_tint;
+varying vec2 world_at;
 
 void vertex() {
 	ink_tint = COLOR;
+	world_at = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 }
 
 float inside(vec2 uv) {
@@ -87,6 +91,10 @@ void fragment() {
 	float light = dot(color, vec3(0.2126, 0.7152, 0.0722));
 	color += rim.rgb * (rim.a * open * (0.35 + 0.65 * light));
 	color *= 1.0 - shade * closed;
+	// v1.4:大招、階段轉換與倒下的爆發照在身上。
+	vec4 reach = energy_reach(world_at);
+	vec2 to_energy = energy_probe(reach, dx, dy);
+	color = energy_lit(color, reach, 1.0 - texture(TEXTURE, uv + to_energy).a * inside(uv + to_energy));
 	// 腳邊吃進地面的顏色,角色才像站在地上,而不是貼在畫面上。
 	float sit = smoothstep(feet - 0.22, feet, q.y);
 	color *= mix(vec3(1.0), ground.rgb, ground.a * sit * sit);
