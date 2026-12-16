@@ -832,6 +832,7 @@ func use_ultimate() -> bool:
 		_ult_overlay.charge_at = global_position
 		_ult_overlay.charge_facing = facing
 		_ult_overlay.charge_seconds = windup
+	UltimateCinema.begin(self, UltimateArt.active_role(), windup, facing)
 	_update_cast_guide()
 	z_index = ULT_Z
 	# 舉劍:停在攻擊動畫的第一格,身體拉高。
@@ -953,6 +954,7 @@ func _ultimate_strike() -> void:
 	if loadout.id != &"knight":
 		burst_at = _class_ultimate()
 		targets.clear()
+	UltimateCinema.strike(self, burst_at, tuning.ultimate_radius if loadout.id == &"knight" else loadout.ultimate_radius)
 	Sfx.play(&"ultimate")
 	CanineVoice.play(&"attack", &"", -4.5)
 	CombatFx.haptic(feel.haptic_ultimate)

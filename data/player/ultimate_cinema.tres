@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="UltimateCinemaTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/combat/ultimate_cinema_tuning.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+enabled = true
+zoom_in = 1.42
+zoom_kick = 0.16
+zoom_release = 0.62
+burst_seconds = 0.8
+energy_reach = 1.25
+min_reach = 58.0
+bolt_count = 6
+shard_count = 34
+flash = 0.3
+shock_refraction = 0.028
+radial_blur = 0.11
+fringe = 0.006
+vignette = 0.42
+speed_lines = 0.5

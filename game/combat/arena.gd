@@ -76,6 +76,7 @@ var _slots: Dictionary = {}                       ## 進攻名額:敵人的 inst
 var _effect_resources: Dictionary[String, Resource] = {}
 var paw_trail: PawTrail
 var light_pools: LightPools
+var ultimate_cinema: UltimateCinema               ## 大招的電影感演出(只畫,不改玩法)
 ## 頭目階段轉場(v1.4):鏡頭推近的幅度與秒數、畫面邊緣亮多久。
 @export var phase_beat_zoom: float = 0.05
 @export var phase_beat_time: float = 0.42
@@ -108,6 +109,9 @@ func _ready() -> void:
 	ground_layer.add_child(paw_trail)
 	light_pools = LightPools.new()
 	ground_layer.add_child(light_pools)
+	ultimate_cinema = UltimateCinema.new()
+	ultimate_cinema.name = "UltimateCinema"
+	add_child(ultimate_cinema)
 	if player != null:
 		player.position = Layout.PLAYER_START
 
@@ -225,6 +229,8 @@ func clear() -> void:
 	_slots.clear()
 	_cinema_left = 0.0
 	_beat_left = 0.0
+	if ultimate_cinema != null:
+		ultimate_cinema.stop()
 	if camera != null:
 		camera.zoom = Vector2.ONE
 		camera.position = SafeArea.GAME_CENTER
@@ -584,6 +590,7 @@ func _update_camera(delta: float) -> void:
 			# 很快推近、慢慢放開(像被震了一下)。
 			var beat_t := 1.0 - _beat_left / maxf(phase_beat_time, 0.001)
 			beat_zoom = phase_beat_zoom * sin(pow(beat_t, 0.45) * PI)
+	var ult_zoom := ultimate_cinema.camera_zoom() if ultimate_cinema != null and ultimate_cinema.is_active() else 1.0
 	if _cinema_left > 0.0:
 		_cinema_left = maxf(0.0, _cinema_left - delta)
 		var progress := 1.0 - (_cinema_left / maxf(_cinema_total, 0.001))
@@ -592,6 +599,10 @@ func _update_camera(delta: float) -> void:
 		var zoom_val := 1.0 + 0.14 * eased + beat_zoom
 		camera.zoom = Vector2(zoom_val, zoom_val)
 		camera.position = SafeArea.GAME_CENTER + _cinema_focus * eased
+	elif ult_zoom > 1.0:
+		# 大招:鏡頭推向金毛。對準點已限制在平常看得到的範圍內。
+		camera.zoom = Vector2.ONE * (ult_zoom + beat_zoom)
+		camera.position = ultimate_cinema.camera_focus()
 	elif beat_zoom > 0.0:
 		camera.zoom = Vector2.ONE * (1.0 + beat_zoom)
 		camera.position = SafeArea.GAME_CENTER

@@ -547,6 +547,18 @@ func _check() -> void:
 		quit(1)
 		return
 	print("CAST_FLOW_PCK_OK: %d cast-flow sheets (4 companions, 13 minions, 3 premium characters, 3 diagonal walkers) verified" % (cast_flow.size() + 3))
+	# v1.4:大招的電影感演出。兩個著色器、數值資料檔與演出腳本都要在手機包裡。
+	var cinema_script := load("res://game/combat/ultimate_cinema.gd") as GDScript
+	var cinema_tuning := load("res://data/player/ultimate_cinema.tres") as Resource
+	var energy_shader := load("res://game/combat/ult_energy.gdshader") as Shader
+	var post_shader := load("res://game/combat/ult_post.gdshader") as Shader
+	if cinema_script == null or cinema_tuning == null or energy_shader == null or post_shader == null \
+			or not bool(cinema_tuning.get(&"enabled")) or (cinema_tuning.get(&"palettes") as Dictionary).size() < 3 \
+			or float(cinema_tuning.get(&"zoom_in")) <= 1.0:
+		push_error("Ultimate cinema script, shaders or tuning are missing from PCK")
+		quit(1)
+		return
+	print("ULTIMATE_CINEMA_PCK_OK: energy + screen shaders, tuning (zoom %.2f, 3 class palettes) verified" % float(cinema_tuning.get(&"zoom_in")))
 	# v1.4:頭目「活畫」。部位資料、著色器與氣場都要在手機包裡,而且每隻頭目四個姿勢都有資料。
 	var boss_paint := load("res://ui/illustrated/boss_paint.gd") as GDScript
 	var boss_presence := load("res://ui/illustrated/boss_presence.gd") as GDScript

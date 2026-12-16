@@ -1,4 +1,13 @@
-# Integration checkpoint · `v1.4.0` cast motion-flow (companions, minions, premium characters) + story arc 2 proposal on `claude/keen-darwin-op0wyz` (draft PR #82, not merged)
+# Integration checkpoint · `v1.4.0` cinematic ultimate (camera, energy shaders, screen shockwave) on `claude/keen-darwin-op0wyz` (draft PR #82, not merged)
+
+## 2026-12-16 · `1.4.0` · 大招的電影感演出（[草稿 PR #82](https://github.com/QuantumPrediction/DoggyKnight/pull/82)）
+
+- **已完成**：`UltimateCinema` 節點（場地建立；鏡頭推近、能量光效、閃電、光屑、整個畫面的衝擊波／徑向模糊／色散／提亮／壓暗／速度線）；兩個程序化著色器 `ult_energy.gdshader`、`ult_post.gdshader`；數值資料 `data/player/ultimate_cinema.tres`；`player.gd` 兩行呼叫、`arena.gd` 一條鏡頭通道；實拍工具 `tools/capture_ultimate.tscn`；合約 `docs/requests/20261216-INT-ultimate-cinema.md`；資料包檢查新增 `ULTIMATE_CINEMA_PCK_OK`。
+- **實測**：Godot **`1,510` 項 0 失敗**（新增 10 項）、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **Android `146,521,016 B`／iOS `146,521,080 B`（`139.73 MiB`）< `500 MiB`**；5 個 live SDK 旗標 `false`。詳見 [`docs/validation/v140-ultimate-cinema/README.md`](../validation/v140-ultimate-cinema/README.md)。
+- **進行中**：無。
+- **被甚麼卡住**：參考影片那種動畫電影水準的角色需要新生成的圖或影片（此工作階段沒有繪圖／影片工具；送圖到外部服務需要擁有人明確同意與金鑰）；手機幀率與觀感需要實機（F1）。
+- **下一步**：若擁有人同意，做「大招特寫短片」的播放器與資產規格；把演出推到頭目大招。
+- **需要擁有人決定**：是否走預錄短片的路、由誰生成；演出是否推到頭目；以及先前未決的故事方向、PR #82 合併時機、TestFlight。
 
 ## 2026-12-16 · `1.4.0` · 同伴、小怪、尊爵角色的順暢跑步＋故事續篇提案（[草稿 PR #82](https://github.com/QuantumPrediction/DoggyKnight/pull/82)）
 
