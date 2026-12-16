@@ -29,7 +29,8 @@ var _frame_driven := false
 var _frame_dirty := true
 var _last_flip_h := false
 var _last_flip_v := false
-## v1.4 動作補間:彈簧式的前傾、起伏與壓縮伸展(ActorMotion),以及跑步姿勢之間的交融。
+## v1.4 動作補間:彈簧式的前傾、起伏與壓縮伸展(ActorMotion)。跑步與出招用補了中間畫格的
+## 順暢動作圖(StoryArt.flow_*);沒有那張圖的角色才用姿勢之間的交融(_mix)。
 var _motion: ActorMotion
 var _body: CharacterBody2D
 var _anchor := Vector2.ZERO
@@ -56,6 +57,7 @@ func _ready() -> void:
 		var role := HeroClasses.valid_id(GameState.hero_class)
 		StoryArt.prepare_combat_paint(role)
 		StoryArt.texture("motion/diagonal_" + String(GameState.current_character()))
+		StoryArt.texture("motion/flow_diagonal_" + String(GameState.current_character()))
 		if _player != null:
 			use_parent_material = false
 			var sid := WardrobeLedger.worn(GameState.current_character(), _player.wardrobe_path)
@@ -68,6 +70,7 @@ func _ready() -> void:
 				texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 			EventBus.leveled_up.connect(_hero_leveled_up)
 			StoryArt.texture("motion/vertical_" + String(role))
+			StoryArt.texture("motion/flow_vertical_" + String(role))
 			StoryArt.texture("motion/settle_" + String(role))
 			StoryArt.texture("motion/revive_" + String(GameState.current_character()))
 	elif actor_code == "camp_goldie":
@@ -260,8 +263,12 @@ func _update() -> void:
 			var column := step + rear
 			texture = StoryArt.cell("motion/diagonal_" + String(id), column, 0, 6, 1)
 			if moving and blend_strides:
-				mix_next = StoryArt.cell("motion/diagonal_" + String(id), int([0, 1, 2, 1][(beat + 1) % 4]) + rear, 0, 6, 1)
-				_mix = _stride_mix(cycle * 4.0, SLOW_STRIDE_MIX_START)
+				var smooth := StoryArt.flow_diagonal(id, rear > 0, floori(cycle * 8.0))
+				if smooth != null:
+					texture = smooth
+				else:
+					mix_next = StoryArt.cell("motion/diagonal_" + String(id), int([0, 1, 2, 1][(beat + 1) % 4]) + rear, 0, 6, 1)
+					_mix = _stride_mix(cycle * 4.0, SLOW_STRIDE_MIX_START)
 			flip = heading.x < 0.0
 		elif Characters.IDS.find(id) >= 3:
 			premium_pose = StoryArt.character_motion_pose(sprite, heading)
@@ -272,8 +279,12 @@ func _update() -> void:
 				var pace := clampi(floori(cycle * 4.0), 0, 3)
 				texture = StoryArt.cell("motion/vertical_" + String(role), pace, _run_view - 1, 4, 2)
 				if blend_strides:
-					mix_next = StoryArt.cell("motion/vertical_" + String(role), (pace + 1) % 4, _run_view - 1, 4, 2)
-					_mix = _stride_mix(cycle * 4.0, SLOW_STRIDE_MIX_START)
+					var smooth := StoryArt.flow_vertical(role, _run_view - 1, floori(cycle * StoryArt.FLOW_VERTICAL_PHASES))
+					if smooth != null:
+						texture = smooth
+					else:
+						mix_next = StoryArt.cell("motion/vertical_" + String(role), (pace + 1) % 4, _run_view - 1, 4, 2)
+						_mix = _stride_mix(cycle * 4.0, SLOW_STRIDE_MIX_START)
 			else:
 				texture = StoryArt.cell("motion/settle_" + String(role), int(_player.stride_settle_left <= 0.0), _run_view - 1, 2, 2)
 			flip = false
@@ -281,8 +292,12 @@ func _update() -> void:
 			if moving:
 				texture = StoryArt.hero_stride(role, floori(cycle * 8.0))
 				if blend_strides:
-					mix_next = StoryArt.hero_stride(role, (floori(cycle * 8.0) + 1) % 8)
-					_mix = _stride_mix(cycle * 8.0, STRIDE_MIX_START)
+					var smooth := StoryArt.flow_stride(role, floori(cycle * StoryArt.FLOW_STRIDE_PHASES))
+					if smooth != null:
+						texture = smooth
+					else:
+						mix_next = StoryArt.hero_stride(role, (floori(cycle * 8.0) + 1) % 8)
+						_mix = _stride_mix(cycle * 8.0, STRIDE_MIX_START)
 			elif _player.stride_settle_left > 0.0:
 				var foot := floori(cycle * 2.0 + 0.5) % 2
 				texture = StoryArt.hero_stride(role, 4 * foot)
@@ -456,7 +471,7 @@ func _travel_view(heading: Vector2) -> RunView:
 
 func _drawing(count: int) -> Texture2D:
 	if actor_code == "goldie":
-		return StoryArt.hero_motion(HeroClasses.valid_id(GameState.hero_class), sprite, count)
+		return StoryArt.hero_motion(HeroClasses.valid_id(GameState.hero_class), sprite, count, not ControlsConfig.reduce_motion())
 	if actor_code == "chest" and sprite.get_parent() is TreasureChest:
 		var chest := sprite.get_parent() as TreasureChest
 		var drawing := StoryArt.field_chest(chest.tier, sprite.animation, sprite.frame)

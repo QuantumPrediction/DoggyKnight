@@ -494,6 +494,31 @@ func _check() -> void:
 		quit(1)
 		return
 	print("CHARACTER_HD_PCK_OK: %d combat sprite sheets at exactly 2x, sharp cells and motion rig verified" % sharp_ids.size())
+	# v1.4:順暢動作圖(姿勢之間補上的中間畫格)。每張都要有 1 倍底圖與剛好 2 倍的高清版,格子才對得上。
+	var flow_grids: Dictionary = {}
+	for role: String in ["knight", "mage", "archer"]:
+		flow_grids["motion/flow_stride_" + role] = Vector2(6, 4)
+		flow_grids["motion/flow_vertical_" + role] = Vector2(4, 4)
+		flow_grids["motion/flow_attack_" + role] = Vector2(3, 2)
+	for character: String in ["golden_knight", "moon_sage", "forest_ranger", "dawn_knight", "shield_warden", "storm_weaver"]:
+		flow_grids["motion/flow_diagonal_" + character] = Vector2(5, 2)
+	for flow_id: String in flow_grids:
+		var plain_flow := art_catalog.call(&"texture", flow_id) as Texture2D
+		var sharp_flow := hd_art.call(&"sprite_sheet", flow_id) as Texture2D
+		if plain_flow == null or sharp_flow == null or sharp_flow.get_size() != plain_flow.get_size() * 2.0 \
+				or plain_flow.get_size() != Vector2(256, 192) * (flow_grids[flow_id] as Vector2):
+			push_error("Missing or mis-sized motion-flow sheet in PCK: " + flow_id)
+			quit(1)
+			return
+	var flow_cell := art_catalog.call(&"flow_stride", &"knight", 13) as AtlasTexture
+	var flow_sharp := art_catalog.call(&"fine", flow_cell) as AtlasTexture
+	var sockets := load("res://ui/illustrated/worn_gear_sockets.gd") as GDScript
+	if flow_cell == null or flow_sharp == null or flow_sharp == flow_cell or flow_sharp.region.size != flow_cell.region.size * 2.0 \
+			or (sockets.call(&"locate", "knight", flow_cell) as Array).size() != 7 or int(art_catalog.call(&"flow_attack_step", 2.0)) != 3:
+		push_error("Motion-flow cells, their sharp twins or equipment sockets are not wired up in PCK")
+		quit(1)
+		return
+	print("MOTION_FLOW_PCK_OK: %d motion-flow sheets (24-phase side run, 8-phase front/rear run, diagonal and attack in-betweens) verified" % flow_grids.size())
 	# v1.4:頭目「活畫」。部位資料、著色器與氣場都要在手機包裡,而且每隻頭目四個姿勢都有資料。
 	var boss_paint := load("res://ui/illustrated/boss_paint.gd") as GDScript
 	var boss_presence := load("res://ui/illustrated/boss_presence.gd") as GDScript

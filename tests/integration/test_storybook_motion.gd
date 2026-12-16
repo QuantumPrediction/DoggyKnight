@@ -8,8 +8,12 @@ var prior_class: StringName
 
 func before_each() -> void:
 	prior_class = GameState.hero_class
+	# 這份測試核對的是原本手繪的姿勢(哪一張圖、哪一格)。v1.4 起平常跑步改用補了中間畫格的
+	# 順暢動作圖(tests/mobile/test_v140_motion_flow.gd);原本的姿勢是「減少動態」時的畫法。
+	ControlsConfig.set_reduce_motion(true)
 
 func after_each() -> void:
+	ControlsConfig.set_reduce_motion(false)
 	if is_instance_valid(arena):
 		arena.free()
 	arena = null

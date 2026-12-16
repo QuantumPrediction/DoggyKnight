@@ -59,6 +59,8 @@ static func locate(hero: String, texture: Texture2D) -> Array:
 			return poses.action[0 if index == 0 else index - 4]
 	elif sheet == "diagonal_" + String(Characters.valid_id(hero)):
 		return poses.diagonal[col]
+	elif sheet.begins_with("flow_"):
+		return _flow(hero, sheet, col, row, poses)
 	elif sheet == "stride_" + hero:
 		return poses.side[row * 4 + col]
 	elif sheet == "vertical_" + hero:
@@ -70,3 +72,43 @@ static func locate(hero: String, texture: Texture2D) -> Array:
 	elif sheet == "reactions" and row == HeroClasses.IDS.find(StringName(hero)):
 		return poses.reaction[col]
 	return []
+
+
+# 順暢動作圖(StoryArt.flow_*)的中間畫格:掛點取前後兩個原姿勢之間。
+static var _flow_cache: Dictionary = {}
+
+static func _flow(hero: String, sheet: String, col: int, row: int, poses: Dictionary) -> Array:
+	var key := "%s/%d/%d" % [sheet, col, row]
+	if not _flow_cache.has(key):
+		var found: Array = []
+		if sheet == "flow_stride_" + hero:
+			var phase := row * 6 + col
+			found = _between(poses.side[phase / 3], poses.side[(phase / 3 + 1) % 8], (phase % 3) / 3.0)
+		elif sheet == "flow_vertical_" + hero:
+			var view := (row / 2) * 4
+			var phase := (row % 2) * 4 + col
+			found = _between(poses.vertical[view + phase / 2], poses.vertical[view + (phase / 2 + 1) % 4], (phase % 2) * 0.5)
+		elif sheet == "flow_diagonal_" + String(Characters.valid_id(hero)):
+			var view := row * 3
+			found = _between(poses.diagonal[view + col / 2], poses.diagonal[view + mini(col / 2 + 1, 2)], (col % 2) * 0.5)
+		elif sheet == "flow_attack_" + hero:
+			# 出手、揮過、收招,最後回到站立(action 的第 2、3、4、0 個)。
+			var order: Array[int] = [2, 3, 4, 0]
+			var step := row * 3 + col
+			found = _between(poses.action[order[step / 2]], poses.action[order[step / 2 + 1]], (step % 2) * 0.5)
+		_flow_cache[key] = found
+	return _flow_cache[key]
+
+
+static func _between(first: Array, second: Array, weight: float) -> Array:
+	if weight <= 0.0:
+		return first
+	# 有的姿勢多記了劍尖(或下弓梢),有的沒有:兩邊都有才補。
+	var fields := mini(first.size(), second.size())
+	var result: Array = []
+	for index in fields:
+		if index == 4:
+			result.append(rad_to_deg(lerp_angle(deg_to_rad(first[4]), deg_to_rad(second[4]), weight)))
+		else:
+			result.append(lerpf(first[index], second[index], weight))
+	return result

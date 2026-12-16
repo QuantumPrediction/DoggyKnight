@@ -328,6 +328,43 @@ static func hero_stride(id: StringName, phase: int) -> Texture2D:
 	return cell("motion/stride_" + String(id), phase % 4, phase / 4, 4, 2)
 
 
+## v1.4 順暢動作圖(flow):既有姿勢之間補上的中間畫格,由 tools/art/build_motion_flow.py 產生。
+## 每三格(或每兩格)的第一格就是原本的姿勢;沒有這張圖時傳回 null,呼叫端改用原本的姿勢。
+const FLOW_STRIDE_PHASES := 24
+const FLOW_VERTICAL_PHASES := 8
+const FLOW_DIAGONAL_CELLS: Array[int] = [0, 1, 2, 3, 4, 3, 2, 1]
+const FLOW_ATTACK_STEPS := 6
+## 出手的姿勢先停住這麼多格動畫,之後每 FLOW_ATTACK_PACE 格換一張,一路順到收招。
+const FLOW_ATTACK_HOLD := 1.2
+const FLOW_ATTACK_PACE := 0.4
+
+static func flow_stride(id: StringName, phase: int) -> Texture2D:
+	var step := posmod(phase, FLOW_STRIDE_PHASES)
+	return cell("motion/flow_stride_" + String(id), step % 6, step / 6, 6, 4)
+
+
+## view:0 是正面(往下跑),1 是背面(往上跑)。
+static func flow_vertical(id: StringName, view: int, phase: int) -> Texture2D:
+	var step := posmod(phase, FLOW_VERTICAL_PHASES)
+	return cell("motion/flow_vertical_" + String(id), step % 4, clampi(view, 0, 1) * 2 + step / 4, 4, 4)
+
+
+static func flow_diagonal(character: StringName, rear: bool, beat: int) -> Texture2D:
+	return cell("motion/flow_diagonal_" + String(character), FLOW_DIAGONAL_CELLS[posmod(beat, 8)], int(rear), 5, 2)
+
+
+static func flow_attack(id: StringName, step: int) -> Texture2D:
+	var index := clampi(step, 0, FLOW_ATTACK_STEPS - 1)
+	return cell("motion/flow_attack_" + String(id), index % 3, index / 3, 3, 2)
+
+
+## 出招動畫的進度(第幾格加上格內進度)換成 flow_attack 的第幾張。
+static func flow_attack_step(beat: float) -> int:
+	if beat < FLOW_ATTACK_HOLD:
+		return 0
+	return clampi(1 + floori((beat - FLOW_ATTACK_HOLD) / FLOW_ATTACK_PACE), 1, FLOW_ATTACK_STEPS - 1)
+
+
 static func companion_guard_pose(index: int) -> Texture2D:
 	return cell("motion/companion_guard", clampi(index, 0, 3), 0, 4, 1)
 
@@ -358,6 +395,8 @@ static func prepare_combat_paint(id: StringName) -> void:
 	# Load at actor setup so the first impact or pickup doesn't open a new sheet.
 	texture("motion/" + String(id))
 	texture("motion/stride_" + String(id))
+	texture("motion/flow_stride_" + String(id))
+	texture("motion/flow_attack_" + String(id))
 	texture("motion/reactions")
 	texture("motion/effects")
 	texture("combat/class_light")
@@ -365,7 +404,8 @@ static func prepare_combat_paint(id: StringName) -> void:
 
 
 ## Rows are prepared as registered drawings with a common baseline in each cell.
-static func hero_motion(id: StringName, sprite: AnimatedSprite2D, frame_count: int) -> Texture2D:
+## flow:用補了中間畫格的順暢動作圖(「減少動態」開著時不用,維持原本的姿勢)。
+static func hero_motion(id: StringName, sprite: AnimatedSprite2D, frame_count: int, flow: bool = false) -> Texture2D:
 	var index: int
 	match sprite.animation:
 		&"idle":
@@ -373,12 +413,20 @@ static func hero_motion(id: StringName, sprite: AnimatedSprite2D, frame_count: i
 				return cell("motion/reactions", 0, HeroClasses.IDS.find(id), 3, 3)
 			index = 0
 		&"run":
+			if flow:
+				var smooth := flow_stride(id, stride_phase(sprite, frame_count, FLOW_STRIDE_PHASES))
+				if smooth != null:
+					return smooth
 			return hero_stride(id, stride_phase(sprite, frame_count, 8))
 		&"attack":
 			# GoldiePlayer pauses on frame zero during windup and resumes it on the real release.
 			if sprite.frame == 0 and not sprite.is_playing():
 				index = 5
 			else:
+				if flow:
+					var follow := flow_attack(id, flow_attack_step(sprite.frame + sprite.frame_progress))
+					if follow != null:
+						return follow
 				index = 6 + clampi(sprite.frame - 1, 0, 2)
 		&"hurt", &"victory", &"sleep":
 			var column := [&"hurt", &"victory", &"sleep"].find(sprite.animation)

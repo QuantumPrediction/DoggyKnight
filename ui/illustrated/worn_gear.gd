@@ -132,14 +132,16 @@ func draw_hero(canvas: CanvasItem, painting: Texture2D, bounds: Rect2,
 
 func _draw_cape(canvas: CanvasItem, painting: AtlasTexture, shoulder: Vector2, tint := Color.WHITE) -> void:
 	var sheet := painting.atlas.resource_path.get_file().get_basename()
-	var straight := sheet.begins_with("vertical_") or sheet.begins_with("settle_")
+	var flow_straight := sheet.begins_with("flow_vertical_")
+	var straight := sheet.begins_with("vertical_") or sheet.begins_with("settle_") or flow_straight
 	var pin := shoulder + Vector2(0, -3)
 	var size := Vector2(104, 76)
 	var pivot := Vector2(0.93, 0.13)
 	if straight:
 		pivot = Vector2(0.5, 0.06)
 		size = Vector2(94, 79)
-		if painting.region.position.y == 0:
+		# 正面那一列(順暢動作圖是前兩列)披風別在另一側。
+		if painting.region.position.y < (2.0 if flow_straight else 1.0) * StoryArt.HERO_TILE.y:
 			pin.x += 23.0
 	elif sheet == "reactions" and painting.region.position.x == 2 * StoryArt.HERO_TILE.x:
 		# The sleeping hero folds the train behind its body, above the ground line.

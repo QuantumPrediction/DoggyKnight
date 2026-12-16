@@ -7,10 +7,10 @@
     "batch_2_v131": "planned (Ch.2-3 Arenas & Story + Remaining Heroes + Camp 2K)",
     "batch_3_v132": "planned (Ch.4-6 Remaining Arenas & Story)",
     "batch_4_v133": "planned (newly painted character/boss sheets & storefront refresh; the 2x rebuild of the existing combat sheets shipped as batch_4_v140_sprites)",
-    "batch_4_v140_sprites": "delivered (44 combat character sheets rebuilt at 2x from the existing paintings; no new illustration, see docs/validation/v140-character-fidelity/README.md)"
+    "batch_4_v140_sprites": "delivered (59 combat character sheets: the existing paintings rebuilt at 2x, plus motion-flow sheets whose in-between frames are interpolated from those poses; no new illustration, see docs/validation/v140-character-fidelity/README.md and docs/validation/v140-motion-flow/README.md)"
   },
-  "total_assets": 57,
-  "total_source_mib": 18.37,
+  "total_assets": 72,
+  "total_source_mib": 23.18,
   "assets": [
     {
       "file": "assets/illustrated/hd/title_art.webp",
@@ -318,11 +318,11 @@
       "height": 384,
       "legacy_dimensions": "1536x192",
       "pixel_multiplier": 4.0,
-      "bytes": 178982,
-      "sha256": "256160c72a234c685631e57023afcde0c88e39d7f459da3654dbca2c8e53036e",
+      "bytes": 206010,
+      "sha256": "6572f18cf16b606ab227249e16b44f05bc097addf5ed1beaae212a248705e483",
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/motion/diagonal_golden_knight.webp",
-      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py)"
+      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py); ink finish: line art and local contrast reinforced on the existing painting (tools/art/ink_finish.py)"
     },
     {
       "file": "assets/illustrated/hd/sprites/motion/diagonal_moon_sage.webp",
@@ -390,17 +390,212 @@
       "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py)"
     },
     {
+      "file": "assets/illustrated/hd/sprites/motion/flow_attack_archer.webp",
+      "category": "combat_sprite_sheet",
+      "width": 1536,
+      "height": 768,
+      "legacy_dimensions": "768x384",
+      "pixel_multiplier": 4.0,
+      "bytes": 171182,
+      "sha256": "ab6f04deb7719961b2c4519dff8084f414074d24968fb37d78d82769e1a2e9b0",
+      "batch": "planb_batch_4_v140_sprites",
+      "source": "assets/illustrated/hd/sprites/motion/archer.webp",
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+    },
+    {
+      "file": "assets/illustrated/hd/sprites/motion/flow_attack_knight.webp",
+      "category": "combat_sprite_sheet",
+      "width": 1536,
+      "height": 768,
+      "legacy_dimensions": "768x384",
+      "pixel_multiplier": 4.0,
+      "bytes": 189158,
+      "sha256": "e21dede9d56b44e17423f5cc5c1b677112aabbf61da2fd549edabd55953fd9c8",
+      "batch": "planb_batch_4_v140_sprites",
+      "source": "assets/illustrated/hd/sprites/motion/knight.webp",
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+    },
+    {
+      "file": "assets/illustrated/hd/sprites/motion/flow_attack_mage.webp",
+      "category": "combat_sprite_sheet",
+      "width": 1536,
+      "height": 768,
+      "legacy_dimensions": "768x384",
+      "pixel_multiplier": 4.0,
+      "bytes": 156320,
+      "sha256": "8ee916b074eecb6fb2e40acbff87782e912c909d1782a97e79d36f9a7ae8910b",
+      "batch": "planb_batch_4_v140_sprites",
+      "source": "assets/illustrated/hd/sprites/motion/mage.webp",
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+    },
+    {
+      "file": "assets/illustrated/hd/sprites/motion/flow_diagonal_dawn_knight.webp",
+      "category": "combat_sprite_sheet",
+      "width": 2560,
+      "height": 768,
+      "legacy_dimensions": "1280x384",
+      "pixel_multiplier": 4.0,
+      "bytes": 247226,
+      "sha256": "46135c134840b99d6a08b9efb877ae19a01165677fc303f257392d8765c01c73",
+      "batch": "planb_batch_4_v140_sprites",
+      "source": "assets/illustrated/hd/sprites/motion/diagonal_dawn_knight.webp",
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+    },
+    {
+      "file": "assets/illustrated/hd/sprites/motion/flow_diagonal_forest_ranger.webp",
+      "category": "combat_sprite_sheet",
+      "width": 2560,
+      "height": 768,
+      "legacy_dimensions": "1280x384",
+      "pixel_multiplier": 4.0,
+      "bytes": 249016,
+      "sha256": "e7380991cb06d8df3fd28d424be334816c8013ba030d73452df5f11e8842403c",
+      "batch": "planb_batch_4_v140_sprites",
+      "source": "assets/illustrated/hd/sprites/motion/diagonal_forest_ranger.webp",
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+    },
+    {
+      "file": "assets/illustrated/hd/sprites/motion/flow_diagonal_golden_knight.webp",
+      "category": "combat_sprite_sheet",
+      "width": 2560,
+      "height": 768,
+      "legacy_dimensions": "1280x384",
+      "pixel_multiplier": 4.0,
+      "bytes": 299572,
+      "sha256": "5594d0720ce40e4f70cc8c0719efad14681d45465ee0a05c2a570eef740ef33e",
+      "batch": "planb_batch_4_v140_sprites",
+      "source": "assets/illustrated/hd/sprites/motion/diagonal_golden_knight.webp",
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+    },
+    {
+      "file": "assets/illustrated/hd/sprites/motion/flow_diagonal_moon_sage.webp",
+      "category": "combat_sprite_sheet",
+      "width": 2560,
+      "height": 768,
+      "legacy_dimensions": "1280x384",
+      "pixel_multiplier": 4.0,
+      "bytes": 245604,
+      "sha256": "ba7222a498b3c39b383d2969376614c5e67b04e2e886902d7d002da724acca7e",
+      "batch": "planb_batch_4_v140_sprites",
+      "source": "assets/illustrated/hd/sprites/motion/diagonal_moon_sage.webp",
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+    },
+    {
+      "file": "assets/illustrated/hd/sprites/motion/flow_diagonal_shield_warden.webp",
+      "category": "combat_sprite_sheet",
+      "width": 2560,
+      "height": 768,
+      "legacy_dimensions": "1280x384",
+      "pixel_multiplier": 4.0,
+      "bytes": 265988,
+      "sha256": "a32f055eac2751b4cfccedf792a71b73cd29c4568f5b80dc92f44f8d455747bc",
+      "batch": "planb_batch_4_v140_sprites",
+      "source": "assets/illustrated/hd/sprites/motion/diagonal_shield_warden.webp",
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+    },
+    {
+      "file": "assets/illustrated/hd/sprites/motion/flow_diagonal_storm_weaver.webp",
+      "category": "combat_sprite_sheet",
+      "width": 2560,
+      "height": 768,
+      "legacy_dimensions": "1280x384",
+      "pixel_multiplier": 4.0,
+      "bytes": 286394,
+      "sha256": "e0385a30da81bdb0258395b8a71d4c63dbec42eac3b523b1d96e8cd2694d6f29",
+      "batch": "planb_batch_4_v140_sprites",
+      "source": "assets/illustrated/hd/sprites/motion/diagonal_storm_weaver.webp",
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+    },
+    {
+      "file": "assets/illustrated/hd/sprites/motion/flow_stride_archer.webp",
+      "category": "combat_sprite_sheet",
+      "width": 3072,
+      "height": 1536,
+      "legacy_dimensions": "1536x768",
+      "pixel_multiplier": 4.0,
+      "bytes": 558220,
+      "sha256": "e0b538123e1e9ae84f62036962c1fb00de4398b50f4ebe027f4672bd6494e213",
+      "batch": "planb_batch_4_v140_sprites",
+      "source": "assets/illustrated/hd/sprites/motion/stride_archer.webp",
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+    },
+    {
+      "file": "assets/illustrated/hd/sprites/motion/flow_stride_knight.webp",
+      "category": "combat_sprite_sheet",
+      "width": 3072,
+      "height": 1536,
+      "legacy_dimensions": "1536x768",
+      "pixel_multiplier": 4.0,
+      "bytes": 635406,
+      "sha256": "ed356f6c4290bca8cd4a6549e39007a87411f7415655f3efd8e935350e44b1f8",
+      "batch": "planb_batch_4_v140_sprites",
+      "source": "assets/illustrated/hd/sprites/motion/stride_knight.webp",
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+    },
+    {
+      "file": "assets/illustrated/hd/sprites/motion/flow_stride_mage.webp",
+      "category": "combat_sprite_sheet",
+      "width": 3072,
+      "height": 1536,
+      "legacy_dimensions": "1536x768",
+      "pixel_multiplier": 4.0,
+      "bytes": 501418,
+      "sha256": "6c6b187f051edf699f251b6064996aee678bc173f0063dfab38ce163e71e5556",
+      "batch": "planb_batch_4_v140_sprites",
+      "source": "assets/illustrated/hd/sprites/motion/stride_mage.webp",
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+    },
+    {
+      "file": "assets/illustrated/hd/sprites/motion/flow_vertical_archer.webp",
+      "category": "combat_sprite_sheet",
+      "width": 2048,
+      "height": 1536,
+      "legacy_dimensions": "1024x768",
+      "pixel_multiplier": 4.0,
+      "bytes": 338804,
+      "sha256": "587363b18e3d941222c1bddb958095e51e97458a74d5e95076deeba62a7d4da8",
+      "batch": "planb_batch_4_v140_sprites",
+      "source": "assets/illustrated/hd/sprites/motion/vertical_archer.webp",
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+    },
+    {
+      "file": "assets/illustrated/hd/sprites/motion/flow_vertical_knight.webp",
+      "category": "combat_sprite_sheet",
+      "width": 2048,
+      "height": 1536,
+      "legacy_dimensions": "1024x768",
+      "pixel_multiplier": 4.0,
+      "bytes": 410744,
+      "sha256": "a45e9cc5f07cb738342dfa7f7424884bd02d8b3d10cb35e71151e7da6ab58f5c",
+      "batch": "planb_batch_4_v140_sprites",
+      "source": "assets/illustrated/hd/sprites/motion/vertical_knight.webp",
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+    },
+    {
+      "file": "assets/illustrated/hd/sprites/motion/flow_vertical_mage.webp",
+      "category": "combat_sprite_sheet",
+      "width": 2048,
+      "height": 1536,
+      "legacy_dimensions": "1024x768",
+      "pixel_multiplier": 4.0,
+      "bytes": 334318,
+      "sha256": "6d57b8368716c26a3a15defef1c06d867ab93f6b8179d8e2af3e800342943735",
+      "batch": "planb_batch_4_v140_sprites",
+      "source": "assets/illustrated/hd/sprites/motion/vertical_mage.webp",
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+    },
+    {
       "file": "assets/illustrated/hd/sprites/motion/knight.webp",
       "category": "combat_sprite_sheet",
       "width": 1536,
       "height": 1152,
       "legacy_dimensions": "768x576",
       "pixel_multiplier": 4.0,
-      "bytes": 278838,
-      "sha256": "7e8c69dfdff2da0473f7a932a90912229e871635c7efb3b5ca843b64780c5a31",
+      "bytes": 314588,
+      "sha256": "5b8b1da29b75f8dc4b2b527d2f67dbd2bba917dc09cb9c0499d2db535d9298e0",
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/motion/knight.png",
-      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py)"
+      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py); ink finish: line art and local contrast reinforced on the existing painting (tools/art/ink_finish.py)"
     },
     {
       "file": "assets/illustrated/hd/sprites/motion/mage.webp",
@@ -422,11 +617,11 @@
       "height": 1152,
       "legacy_dimensions": "768x576",
       "pixel_multiplier": 4.0,
-      "bytes": 267278,
-      "sha256": "dc47623752c63303a2b2496a56dc7791a0cde3179237ea133cde68fdc3f90980",
+      "bytes": 274246,
+      "sha256": "357e4b3199e766d614f3158de9e629e16da60940407a9ba47d714c54e8350d0c",
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/motion/reactions.png",
-      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py)"
+      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py); ink finish (knight row only): line art and local contrast reinforced on the existing painting (tools/art/ink_finish.py)"
     },
     {
       "file": "assets/illustrated/hd/sprites/motion/revive_dawn_knight.webp",
@@ -461,11 +656,11 @@
       "height": 384,
       "legacy_dimensions": "768x192",
       "pixel_multiplier": 4.0,
-      "bytes": 85888,
-      "sha256": "985e63ed3d2c265742cf98d5000f180f62c55f8631d7dba9ca34e9aee08c5dcc",
+      "bytes": 97148,
+      "sha256": "785c88696083228584fd4f2e2e12e85ebd8aefde776a048096e230fd866d4511",
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/motion/revive_golden_knight.webp",
-      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py)"
+      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py); ink finish: line art and local contrast reinforced on the existing painting (tools/art/ink_finish.py)"
     },
     {
       "file": "assets/illustrated/hd/sprites/motion/revive_moon_sage.webp",
@@ -552,11 +747,11 @@
       "height": 768,
       "legacy_dimensions": "512x384",
       "pixel_multiplier": 4.0,
-      "bytes": 105714,
-      "sha256": "287b8296584fd73f9e4aa07dc1c279785398edb308cac70ccc3d0758eb93f4a1",
+      "bytes": 121712,
+      "sha256": "292c9fe140021d6979068eb05d71e6a3cc687a80a5996a234496a7d15d3718bd",
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/motion/settle_knight.png",
-      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py)"
+      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py); ink finish: line art and local contrast reinforced on the existing painting (tools/art/ink_finish.py)"
     },
     {
       "file": "assets/illustrated/hd/sprites/motion/settle_mage.webp",
@@ -591,11 +786,11 @@
       "height": 768,
       "legacy_dimensions": "1024x384",
       "pixel_multiplier": 4.0,
-      "bytes": 228634,
-      "sha256": "4134c8ce16d662955ef0ec41f7a5b2336a73c495ed62771c80a2a6ee7c086ae4",
+      "bytes": 259674,
+      "sha256": "d98895a08dad942c974d1524704e37b84f643e314b2b6d8d89f28ae50be7b509",
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/motion/stride_knight.png",
-      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py)"
+      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py); ink finish: line art and local contrast reinforced on the existing painting (tools/art/ink_finish.py)"
     },
     {
       "file": "assets/illustrated/hd/sprites/motion/stride_mage.webp",
@@ -630,11 +825,11 @@
       "height": 768,
       "legacy_dimensions": "1024x384",
       "pixel_multiplier": 4.0,
-      "bytes": 207144,
-      "sha256": "48357ae3ed2d963cd8cd3eab47c7988301796c460ad387a2f31664b7c697db53",
+      "bytes": 233088,
+      "sha256": "97c7f7d071139300e602ee2d76e024994a4e410c804614bcc7a9a10e3d196415",
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/motion/vertical_knight.png",
-      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py)"
+      "method": "Real-ESRGAN x4plus -> Lanczos 2x (tools/art/upscale_sprites.py); ink finish: line art and local contrast reinforced on the existing painting (tools/art/ink_finish.py)"
     },
     {
       "file": "assets/illustrated/hd/sprites/motion/vertical_mage.webp",

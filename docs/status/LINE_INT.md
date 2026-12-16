@@ -1,4 +1,13 @@
-# Integration checkpoint · `v1.4.0` frontier hunts (four new boss stages) on `claude/keen-darwin-op0wyz` (after PR #81 merged as `98e26dd`; no PR opened for this batch)
+# Integration checkpoint · `v1.4.0` motion-flow in-betweens + knight ink finish on `claude/keen-darwin-op0wyz` (after frontier hunts `33c134f`; Stage3D prototype tried and withdrawn; no PR opened)
+
+## 2026-12-16 · `1.4.0` · 順暢動作圖：跑步與出招的中間畫格（尚未開 PR）
+
+- **已完成**：撤回立體 Q 版公仔試作（`8867853`，擁有人決定回到繪本角色）；離線工具 `tools/art/build_motion_flow.py`（RIFE 補幀，顏色與輪廓分開補；雙腿交錯處沿用原姿勢的腿）與 `tools/art/ink_finish.py`（騎士墨線加工）；15 組順暢動作圖（側面跑步 24 張、上下各 8 張、斜向 5 張、出招 6 張）＋ 1 倍底圖；`StoryArt.flow_*`、`actor_skin.gd`、`worn_gear_sockets.gd`、`worn_gear.gd` 接入；「減少動態」沿用原姿勢；逐幀實拍工具 `tools/capture_motion_flow.tscn`；資料包檢查新增 `MOTION_FLOW_PCK_OK`；`finish_hd_sprites.py` 記錄來源與做法。5 個 live SDK 旗標維持 `false`。
+- **實測**：Godot **`1,490` 項 0 失敗**（新增 7 項；`test_storybook_motion.gd`、`test_vertical_run.gd` 改在「減少動態」下核對原姿勢；`test_v140_character_motion.gd` 的交融測試改為核對不再交融與後備公式）、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **`134.41 MiB` < `500 MiB`**，隔離讀回通過。詳見 [`docs/validation/v140-motion-flow/README.md`](../validation/v140-motion-flow/README.md)。
+- **進行中**：無。
+- **被甚麼卡住**：新造型、新動作需要繪圖工具（此工作階段沒有）；真機觀感、幀率、記憶體需要實機（F1）。
+- **下一步**：真機看過後決定是否把補幀推到尊爵三位角色的側面／上下跑步、同伴與小怪；需要時調整 `StoryArt.FLOW_ATTACK_HOLD`／`FLOW_ATTACK_PACE`（出手停多久、收招多快）。
+- **需要擁有人決定**：是否為這個分支開 PR；是否走重畫路線與做法；何時跑 TestFlight。
 
 ## 2026-12-15 · `1.4.0` · 邊境討伐：四個新頭目關卡（尚未開 PR）
 
