@@ -258,14 +258,24 @@ func _check() -> void:
 					return
 			checked += 1
 	var looks: Resource = load("res://data/levels/chapter_looks.tres")
-	if chapter_total < 7 or looks == null or looks.look_of_chapter.size() != chapter_total or looks.rooms_of_chapter.size() != chapter_total \
-			or load("res://data/levels/level_7_4.tres").waves[0].spawns[0].enemy_id != &"crow_king" \
-			or not ResourceLoader.exists("res://assets/portraits/crow_king/normal.png") \
-			or not load("res://data/levels/chapter_6.tres").part_finale:
-		push_error("Story part two (chapter 7) is incomplete in PCK")
+	# 第二部:每章 4 關,最後一關是那一位舊王;頭像與外觀沿用表都在包裡。新增一章時在這裡加一行。
+	var arc2_bosses := {7: "crow_king", 8: "moon_wolf"}
+	var arc2_ok: bool = chapter_total == 6 + arc2_bosses.size() and looks != null \
+			and looks.look_of_chapter.size() == chapter_total and looks.rooms_of_chapter.size() == chapter_total \
+			and load("res://data/levels/chapter_6.tres").part_finale
+	for arc2_chapter: int in arc2_bosses:
+		var arc2_boss: String = arc2_bosses[arc2_chapter]
+		var arc2_last: Resource = load("res://data/levels/level_%d_4.tres" % arc2_chapter)
+		if arc2_last == null or String(arc2_last.waves[0].spawns[0].enemy_id) != arc2_boss \
+				or not ResourceLoader.exists("res://assets/portraits/%s/normal.png" % arc2_boss) \
+				or load("res://data/story/c%d_teaser.tres" % arc2_chapter) == null \
+				or load("res://data/story/c%d_camp1.tres" % arc2_chapter) == null:
+			arc2_ok = false
+	if not arc2_ok:
+		push_error("Story part two (chapters 7 to %d) is incomplete in PCK" % (6 + arc2_bosses.size()))
 		quit(1)
 		return
-	print("STORY_ARC2_PCK_OK: %d chapters, chapter 7 has 4 stages ending with the Crow King, part-one finale flag and look table verified" % chapter_total)
+	print("STORY_ARC2_PCK_OK: %d chapters, part two has %d chapters of 4 stages each ending with its old king, part-one finale flag and look table verified" % [chapter_total, arc2_bosses.size()])
 	for companion: String in ["bulldog", "lancelot", "tristan", "gawain", "shield_echo"]:
 		var resource: Resource = load("res://data/companions/%s.tres" % companion)
 		if resource == null or resource.get("scene") == null:
@@ -475,12 +485,12 @@ func _check() -> void:
 	var weather_kinds: Dictionary = weather_consts.get("Kind", {})
 	var weather_counts: Dictionary = weather_consts.get("COUNTS", {})
 	var patterns: Dictionary = haptics.get_script_constant_map().get("PATTERNS", {})
-	if stages_checked != 40 or light_pools.call(&"glow_texture") == null or weather_kinds.size() != 10 \
+	if stages_checked != 36 + 4 * (worlds.size() - 6) or worlds.size() < 8 or light_pools.call(&"glow_texture") == null or weather_kinds.size() != 10 \
 			or weather_counts.size() != weather_kinds.size() or patterns.size() != 3:
 		push_error("Phase 2 game-feel layer is incomplete in PCK")
 		quit(1)
 		return
-	print("PHASE2_FEEL_PCK_OK: 6 footstep surfaces across 40 stage entries, light pools, 10 weather kinds and 3 haptic patterns verified")
+	print("PHASE2_FEEL_PCK_OK: 6 footstep surfaces across %d stage entries, light pools, 10 weather kinds and 3 haptic patterns verified" % stages_checked)
 	# v1.4:戰鬥角色的 2 倍高清圖。每一張都要在手機包裡,而且剛好是原圖的 2 倍,格子才對得上。
 	var art_catalog := load("res://ui/illustrated/art_catalog.gd") as GDScript
 	var hd_art := load("res://ui/illustrated/hd_art.gd") as GDScript

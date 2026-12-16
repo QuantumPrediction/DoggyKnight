@@ -15,6 +15,12 @@ const SHOTS: Array = [
 	["c7l4_before_goldie", "sword_stone", "c7l4_before", 5],
 	["c7l4_after_crow_king", "sword_stone", "c7l4_after", 3],
 	["c7_teaser_02", "sword_stone", "c7_teaser", 2],
+	["c8_prologue_02", "misty_lake", "c8_prologue", 2],
+	["c8l2_before_moon_wolf", "fairy_forest", "c8l2_before", 1],
+	["c8l4_before_goldie", "stone_circle", "c8l4_before", 5],
+	["c8l4_after_moon_wolf", "stone_circle", "c8l4_after", 5],
+	["c8l4_after_mordred", "stone_circle", "c8l4_after", 7],
+	["c8_teaser_01", "stone_circle", "c8_teaser", 1],
 ]
 
 var out_dir: String = ""

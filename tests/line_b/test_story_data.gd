@@ -17,7 +17,7 @@ const SPEAKERS: Array[String] = ["goldie", "bulldog", "merlin", "black_knight", 
 		# v2.7(docs/STORY.md 第 15 節)
 		"tristan", "gawain", "kraken", "red_dragon", "white_dragon", "mordred",
 		# v1.4 第二部(docs/STORY.md 第 20 節)
-		"crow_king"]
+		"crow_king", "moon_wolf"]
 ## 章數一律跟 GameState.CHAPTER_COUNT(DEV_PLAN 4.14),不在測試裡另外寫死。
 const CHAPTER_COUNT: int = GameState.CHAPTER_COUNT
 

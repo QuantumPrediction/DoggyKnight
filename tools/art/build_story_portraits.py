@@ -19,7 +19,7 @@ SIZE = 48
 # speaker -> (圖檔, 高清圖上的正方形裁切 x, y, 邊長, 眼睛在 48×48 上的位置)
 CROPS = {
     "crow_king": ("crow_king.webp", 318, 150, 300, (27, 13)),
-    "moon_wolf": ("moon_wolf.webp", 0, 0, 0, (0, 0)),
+    "moon_wolf": ("moon_wolf.webp", 330, 170, 240, (30, 23)),
     "jellyfish_queen": ("jellyfish_queen.webp", 0, 0, 0, (0, 0)),
     "azure_salamander": ("azure_salamander.webp", 0, 0, 0, (0, 0)),
 }

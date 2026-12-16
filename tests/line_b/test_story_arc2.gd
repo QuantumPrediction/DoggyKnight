@@ -1,8 +1,19 @@
 extends "res://tests/line_b/flow_test_base.gd"
-## v1.4 第二部《無劍之王》第 1 批(docs/requests/20261216-INT-story-arc2.md):
-## 章數 7、外觀沿用表、存檔 v14、第七章「鴉王的帳本」4 關、第六章 = 第一部完。
+## v1.4 第二部《無劍之王》(docs/requests/20261216-INT-story-arc2.md):
+## 章數、外觀沿用表、存檔 v14、第六章 = 第一部完,以及第二部每一章(4 關、一次營地、一位舊王)。
 
 const ARC2_FIRST: int = ChapterLooks.PAINTED + 1
+## 第二部每一章:頭目、名牌鍵、頭目頭像的表情、對白句數、沿用哪一章的外觀。新增一章時在這裡加一行。
+const ARC2: Dictionary = {
+	7: {"boss": "crow_king", "speaker": "SPEAKER_CROW_KING", "moods": ["normal", "angry", "surprised", "happy"], "lines": 55, "look": 1},
+	8: {"boss": "moon_wolf", "speaker": "SPEAKER_MOON_WOLF", "moods": ["normal", "angry", "happy"], "lines": 54, "look": 3},
+}
+
+
+func test_every_part_two_chapter_is_listed_here() -> void:
+	for n in range(ARC2_FIRST, GameState.CHAPTER_COUNT + 1):
+		assert_true(ARC2.has(n), "第 %d 章要寫進這個測試的 ARC2 表" % n)
+	assert_eq(ARC2.size(), GameState.CHAPTER_COUNT - ChapterLooks.PAINTED)
 
 
 func test_chapter_count_and_look_table_cover_every_chapter() -> void:
@@ -40,53 +51,60 @@ func test_chapter_count_and_look_table_cover_every_chapter() -> void:
 	assert_eq(ChapterLooks.of(0), 1, "不合法的章號用第一章的外觀")
 
 
-func test_chapter_7_is_four_stages_ending_with_the_crow_king() -> void:
-	var data := load(CHAPTER_PATH % 7) as ChapterData
-	assert_eq(data.display_name, "CHAPTER_7")
-	assert_false(data.part_finale)
-	var boss := data.get_level(3)
-	assert_true(boss.is_boss, "7-4 是頭目關")
-	assert_eq(boss.waves.size(), 1)
-	assert_eq(boss.waves[0].spawns[0].enemy_id, &"crow_king")
-	assert_true(ResourceLoader.exists("res://data/enemies/crow_king.tres"))
-	for m in 3:
-		var level := data.get_level(m)
-		assert_false(level.is_boss)
-		assert_true(level.waves.size() >= 3, "%s 至少三波" % level.id)
-		for wave in level.waves:
-			for entry in wave.spawns:
-				assert_true(ResourceLoader.exists("res://data/enemies/%s.tres" % entry.enemy_id), "%s 的敵人 %s" % [level.id, entry.enemy_id])
-		assert_true(level.companions.has(&"bulldog"), "貝德維爾同行")
-	assert_eq(data.prologue.id, &"c7_prologue")
-	assert_eq(data.teaser.id, &"c7_teaser")
-	assert_true(ResourceLoader.exists("res://data/story/c7_camp1.tres"), "第七章營地的對白")
-	assert_false(ResourceLoader.exists("res://data/story/c7_camp2.tres"), "第二部每章只有一次營地")
+func test_each_part_two_chapter_is_four_stages_ending_with_its_old_king() -> void:
 	var events := load(LevelEventTable.DEFAULT_PATH) as LevelEventTable
-	for m in range(1, 5):
-		assert_not_null(events.event_for_level(StringName("7-%d" % m)), "7-%d 有抉擇事件" % m)
+	for n: int in ARC2:
+		var data := load(CHAPTER_PATH % n) as ChapterData
+		assert_eq(data.display_name, "CHAPTER_%d" % n)
+		assert_false(data.part_finale)
+		var boss := data.get_level(3)
+		assert_true(boss.is_boss, "%d-4 是頭目關" % n)
+		assert_eq(boss.waves.size(), 1)
+		assert_eq(String(boss.waves[0].spawns[0].enemy_id), ARC2[n]["boss"])
+		assert_true(ResourceLoader.exists("res://data/enemies/%s.tres" % ARC2[n]["boss"]))
+		for m in 3:
+			var level := data.get_level(m)
+			assert_false(level.is_boss)
+			assert_true(level.waves.size() >= 3, "%s 至少三波" % level.id)
+			for wave in level.waves:
+				for entry in wave.spawns:
+					assert_true(ResourceLoader.exists("res://data/enemies/%s.tres" % entry.enemy_id), "%s 的敵人 %s" % [level.id, entry.enemy_id])
+			assert_true(level.companions.has(&"bulldog"), "貝德維爾同行")
+		assert_eq(data.prologue.id, StringName("c%d_prologue" % n))
+		assert_eq(data.teaser.id, StringName("c%d_teaser" % n))
+		assert_true(ResourceLoader.exists("res://data/story/c%d_camp1.tres" % n), "第 %d 章營地的對白" % n)
+		assert_false(ResourceLoader.exists("res://data/story/c%d_camp2.tres" % n), "第二部每章只有一次營地")
+		for m in range(1, 5):
+			assert_not_null(events.event_for_level(StringName("%d-%d" % [n, m])), "%d-%d 有抉擇事件" % [n, m])
 
 
-func test_chapter_7_lines_fit_the_dialogue_box_in_three_languages() -> void:
-	var ids: Array[String] = ["c7_prologue", "c7l1_before", "c7l1_after", "c7l2_before", "c7l2_after", "c7_camp1",
-			"c7l3_before", "c7l3_after", "c7l4_before", "c7l4_after", "c7_teaser"]
-	var total := 0
+func test_part_two_lines_fit_the_dialogue_box_in_three_languages() -> void:
 	var saved := TranslationServer.get_locale()
-	for id in ids:
-		var script := load("res://data/story/%s.tres" % id) as DialogueScript
-		assert_not_null(script, id)
-		for line in script.lines:
-			total += 1
-			for locale: String in ["zh_TW", "en", "ja"]:
-				TranslationServer.set_locale(locale)
-				var text := tr(line.text_key)
-				assert_ne(text, line.text_key, "%s 有 %s 文字" % [line.text_key, locale])
-				var limit: int = {"zh_TW": 26, "en": 110, "ja": 46}[locale]
-				assert_true(text.length() <= limit, "%s(%s)%d 字,上限 %d" % [line.text_key, locale, text.length(), limit])
-	TranslationServer.set_locale(saved)
-	assert_eq(total, 55, "第七章 55 句")
-	for expression: String in ["normal", "angry", "surprised", "happy"]:
-		assert_true(ResourceLoader.exists("res://assets/portraits/crow_king/%s.png" % expression), "鴉王的頭像:" + expression)
-	assert_ne(tr("SPEAKER_CROW_KING"), "SPEAKER_CROW_KING")
+	for n: int in ARC2:
+		var ids: Array[String] = ["c%d_prologue" % n, "c%d_camp1" % n, "c%d_teaser" % n]
+		for m in range(1, 5):
+			ids.append("c%dl%d_before" % [n, m])
+			ids.append("c%dl%d_after" % [n, m])
+		var total := 0
+		for id in ids:
+			var script := load("res://data/story/%s.tres" % id) as DialogueScript
+			assert_not_null(script, id)
+			if script == null:
+				continue
+			for line in script.lines:
+				total += 1
+				for locale: String in ["zh_TW", "en", "ja"]:
+					TranslationServer.set_locale(locale)
+					var text := tr(line.text_key)
+					assert_ne(text, line.text_key, "%s 有 %s 文字" % [line.text_key, locale])
+					var limit: int = {"zh_TW": 26, "en": 110, "ja": 46}[locale]
+					assert_true(text.length() <= limit, "%s(%s)%d 字,上限 %d" % [line.text_key, locale, text.length(), limit])
+		TranslationServer.set_locale(saved)
+		assert_eq(total, ARC2[n]["lines"], "第 %d 章的句數" % n)
+		for expression: String in ARC2[n]["moods"]:
+			assert_true(ResourceLoader.exists("res://assets/portraits/%s/%s.png" % [ARC2[n]["boss"], expression]),
+					"%s 的頭像:%s" % [ARC2[n]["boss"], expression])
+		assert_ne(tr(ARC2[n]["speaker"]), ARC2[n]["speaker"])
 
 
 func test_the_four_foreshadowing_lines_are_in_part_one() -> void:
@@ -102,26 +120,28 @@ func test_the_four_foreshadowing_lines_are_in_part_one() -> void:
 
 
 func test_part_two_reuses_the_look_of_its_mapped_chapter() -> void:
-	assert_eq(ChapterLooks.of(7), 1, "第七章沿用第一章的外觀")
-	assert_eq(StoryArt.chapter_color(7), StoryArt.chapter_color(1))
-	assert_eq(FieldcraftArt.chapter(7), FieldcraftArt.chapter(1), "章徽")
-	assert_eq(BiomeWeather.kind_for(7, ""), BiomeWeather.kind_for(1, ""), "天氣")
-	assert_eq(ChapterJournal.seal_for(7).region, ChapterJournal.seal_for(1).region, "旅行日誌的章印")
-	var boss_room := ArenaProp.layout_for(7, 3, true)
-	assert_eq(boss_room, ArenaProp.layout_for(1, 5), "7-4 用頭目關的掩體配置(中間留空)")
-	assert_eq(ArenaProp.layout_for(7, 2), ArenaProp.layout_for(1, 2), "7-3 有治療泉")
-	FormLight.apply(7)
-	var rim := FormLight.rim
-	FormLight.apply(1)
-	assert_eq(rim, FormLight.rim, "立體受光的光色")
-	assert_eq(ConversionAdvisor.chapter_counter(7), ConversionAdvisor.chapter_counter(1))
 	var failure: GDScript = load("res://ui/screens/failure.gd")
-	assert_eq(failure.call(&"tips_for_chapter", 7) as Array, failure.call(&"tips_for_chapter", 1) as Array)
+	for n: int in ARC2:
+		var look: int = ARC2[n]["look"]
+		assert_eq(ChapterLooks.of(n), look, "第 %d 章沿用第 %d 章的外觀" % [n, look])
+		assert_eq(StoryArt.chapter_color(n), StoryArt.chapter_color(look))
+		assert_eq(FieldcraftArt.chapter(n), FieldcraftArt.chapter(look), "章徽")
+		assert_eq(BiomeWeather.kind_for(n, ""), BiomeWeather.kind_for(look, ""), "天氣")
+		assert_eq(ChapterJournal.seal_for(n).region, ChapterJournal.seal_for(look).region, "旅行日誌的章印")
+		assert_eq(ArenaProp.layout_for(n, 3, true), ArenaProp.layout_for(look, 5), "%d-4 用頭目關的掩體配置(中間留空)" % n)
+		assert_eq(ArenaProp.layout_for(n, 2), ArenaProp.layout_for(look, 2), "%d-3 的掩體配置" % n)
+		FormLight.apply(n)
+		var rim := FormLight.rim
+		FormLight.apply(look)
+		assert_eq(rim, FormLight.rim, "立體受光的光色")
+		assert_eq(ConversionAdvisor.chapter_counter(n), ConversionAdvisor.chapter_counter(look))
+		assert_eq(failure.call(&"tips_for_chapter", n) as Array, failure.call(&"tips_for_chapter", look) as Array)
+	FormLight.apply(1)
 
 
 ## 節奏規則(和第一部相同):每章從 1 級開始,一般關升 1 至 2 級,頭目關 0 至 2 級。經驗值讀真正的敵人資料。
 func test_part_two_levels_give_one_or_two_level_ups() -> void:
-	var curve := load("res://data/difficulty.tres") as DifficultyData
+	var curve := load("res://game/progression/difficulty.tres") as DifficultyData
 	for n in range(ChapterLooks.PAINTED + 1, GameState.CHAPTER_COUNT + 1):
 		var chapter := load("res://data/levels/chapter_%d.tres" % n) as ChapterData
 		var hero := 1
@@ -146,40 +166,42 @@ func test_part_two_levels_give_one_or_two_level_ups() -> void:
 			assert_true(level.par_time >= 45.0 and level.par_time <= 130.0, "%s 的三星時間合理" % level.id)
 
 
-func test_chapter_7_is_stronger_than_chapter_6_but_not_a_wall() -> void:
+func test_part_two_is_stronger_each_chapter_but_never_a_wall() -> void:
 	var scaling := load(DifficultyScaling.PATH) as DifficultyScaling
 	assert_eq(scaling.chapter_hp_mult.size(), GameState.CHAPTER_COUNT, "每章一個生命倍率")
 	assert_eq(scaling.chapter_damage_mult.size(), GameState.CHAPTER_COUNT, "每章一個傷害倍率")
-	assert_true(scaling.chapter_hp(7) > scaling.chapter_hp(6))
-	assert_true(scaling.chapter_damage(7) > scaling.chapter_damage(6))
-	assert_true(scaling.chapter_hp(7) <= scaling.chapter_hp(6) * 1.35, "倍率的增幅和前幾章相若")
-	# 鴉王在 7-4 的實際生命不高過最終頭目莫德雷德在 6-6 的:第七章是續篇的開頭,不是難度牆。
-	var crow_king := (load("res://data/enemies/crow_king.tres") as EnemyData).max_hp * scaling.chapter_hp(7) \
-			* scaling.hp_ramp_by_level[3] * scaling.boss_room_hp(7)
 	var mordred := (load("res://data/enemies/mordred.tres") as EnemyData).max_hp * scaling.chapter_hp(6) * scaling.hp_ramp_by_level[5]
-	assert_true(crow_king < mordred, "鴉王 %d < 莫德雷德 %d" % [crow_king, mordred])
-	assert_true(crow_king > mordred * 0.5)
-	# 第二部每章只有四關:頭目關另有一組倍率(資料檔),只影響那一章的最後一關;第一部不受影響。
-	assert_true(scaling.boss_room_hp(7) < 1.0 and scaling.boss_room_damage(7) < 1.0, "7-4 的頭目另外調低")
-	for n in range(1, ChapterLooks.PAINTED + 1):
-		assert_almost_eq(scaling.boss_room_hp(n), 1.0, 0.001, "第 %d 章的頭目關不變" % n)
-		assert_almost_eq(scaling.boss_room_damage(n), 1.0, 0.001)
-	assert_almost_eq(scaling.boss_room_hp(99), 1.0, 0.001, "沒有寫的章 = 1.0")
 	var was_mode := GameState.mode
 	var was_chapter := GameState.chapter
 	var was_index := GameState.level_index
 	GameState.mode = &"story"
-	GameState.chapter = 7
-	GameState.level_index = 3
 	var base := scaling.mode(GameState.difficulty)
-	var boss_mode := DifficultyScaling.current_mode()
-	assert_almost_eq(boss_mode.boss_hp_mult / base.boss_hp_mult,
-			scaling.chapter_hp(7) * scaling.hp_ramp_by_level[3] * scaling.boss_room_hp(7), 0.01, "7-4 的頭目生命")
-	assert_almost_eq(boss_mode.damage_mult / base.damage_mult,
-			scaling.chapter_damage(7) * scaling.damage_ramp_by_level[3] * scaling.boss_room_damage(7), 0.01, "7-4 的傷害")
-	GameState.level_index = 2
-	assert_almost_eq(DifficultyScaling.current_mode().damage_mult / base.damage_mult,
-			scaling.chapter_damage(7) * scaling.damage_ramp_by_level[2], 0.01, "7-3 不是頭目關")
+	for n: int in ARC2:
+		assert_true(scaling.chapter_hp(n) > scaling.chapter_hp(n - 1))
+		assert_true(scaling.chapter_damage(n) > scaling.chapter_damage(n - 1))
+		assert_true(scaling.chapter_hp(n) <= scaling.chapter_hp(n - 1) * 1.35, "倍率的增幅和前幾章相若")
+		# 舊王在第 4 關的實際生命不高過最終頭目莫德雷德在 6-6 的:第二部每章從 1 級開始、只有四關,不是難度牆。
+		var boss := (load("res://data/enemies/%s.tres" % ARC2[n]["boss"]) as EnemyData).max_hp * scaling.chapter_hp(n) \
+				* scaling.hp_ramp_by_level[3] * scaling.boss_room_hp(n)
+		assert_true(boss < mordred, "%s %d < 莫德雷德 %d" % [ARC2[n]["boss"], boss, mordred])
+		assert_true(boss > mordred * 0.5)
+		# 第二部每章只有四關:頭目關另有一組倍率(資料檔),只影響那一章的最後一關。
+		assert_true(scaling.boss_room_hp(n) < 1.0 and scaling.boss_room_damage(n) < 1.0, "%d-4 的頭目另外調低" % n)
+		GameState.chapter = n
+		GameState.level_index = 3
+		var boss_mode := DifficultyScaling.current_mode()
+		assert_almost_eq(boss_mode.boss_hp_mult / base.boss_hp_mult,
+				scaling.chapter_hp(n) * scaling.hp_ramp_by_level[3] * scaling.boss_room_hp(n), 0.01, "%d-4 的頭目生命" % n)
+		assert_almost_eq(boss_mode.damage_mult / base.damage_mult,
+				scaling.chapter_damage(n) * scaling.damage_ramp_by_level[3] * scaling.boss_room_damage(n), 0.01, "%d-4 的傷害" % n)
+		GameState.level_index = 2
+		assert_almost_eq(DifficultyScaling.current_mode().damage_mult / base.damage_mult,
+				scaling.chapter_damage(n) * scaling.damage_ramp_by_level[2], 0.01, "%d-3 不是頭目關" % n)
+	# 第一部不受影響。
+	for n in range(1, ChapterLooks.PAINTED + 1):
+		assert_almost_eq(scaling.boss_room_hp(n), 1.0, 0.001, "第 %d 章的頭目關不變" % n)
+		assert_almost_eq(scaling.boss_room_damage(n), 1.0, 0.001)
+	assert_almost_eq(scaling.boss_room_hp(99), 1.0, 0.001, "沒有寫的章 = 1.0")
 	GameState.chapter = 6
 	GameState.level_index = 5
 	assert_almost_eq(DifficultyScaling.current_mode().boss_hp_mult / base.boss_hp_mult,
@@ -191,12 +213,13 @@ func test_chapter_7_is_stronger_than_chapter_6_but_not_a_wall() -> void:
 
 func test_stage_ids_and_journey_totals_follow_the_room_table() -> void:
 	assert_true(ProfileState.valid_stage("6-6"))
-	assert_true(ProfileState.valid_stage("7-1"))
-	assert_true(ProfileState.valid_stage("7-4"))
-	assert_false(ProfileState.valid_stage("7-5"), "第七章只有 4 關")
+	for n: int in ARC2:
+		assert_true(ProfileState.valid_stage("%d-1" % n))
+		assert_true(ProfileState.valid_stage("%d-4" % n))
+		assert_false(ProfileState.valid_stage("%d-5" % n), "第 %d 章只有 4 關" % n)
+		var run := ProfileState.clean_run({"id": "r", "character_id": "golden_knight", "mode": "story", "chapter": n})
+		assert_eq(run.get("chapter", 0), n, "第 %d 章的冒險不會被記成別的章" % n)
 	assert_false(ProfileState.valid_stage("%d-1" % (GameState.CHAPTER_COUNT + 1)))
-	var run := ProfileState.clean_run({"id": "r", "character_id": "golden_knight", "mode": "story", "chapter": 7})
-	assert_eq(run.get("chapter", 0), 7, "第七章的冒險不會被記成第六章")
 
 
 func test_save_v14_keeps_old_saves_and_opens_chapter_7() -> void:
@@ -221,12 +244,13 @@ func test_save_v14_keeps_old_saves_and_opens_chapter_7() -> void:
 	data = store.read()
 	assert_eq(data["chapter"], 6)
 	assert_eq(data["level_index"], 3)
-	# 第 14 版記得第七章的進度。
-	_write_raw({"version": 14, "chapter": 7, "chapters_cleared": 7, "chapter_cleared": true, "level_index": 2})
-	data = store.read()
-	assert_eq(data["chapter"], 7)
-	assert_eq(data["chapters_cleared"], 7)
-	assert_eq(data["level_index"], 2)
+	# 第 14 版記得第二部每一章的進度。
+	for n: int in ARC2:
+		_write_raw({"version": 14, "chapter": n, "chapters_cleared": n, "chapter_cleared": true, "level_index": 2})
+		data = store.read()
+		assert_eq(data["chapter"], n)
+		assert_eq(data["chapters_cleared"], n)
+		assert_eq(data["level_index"], 2)
 	store.delete()
 
 
@@ -243,7 +267,7 @@ func test_chapter_6_ends_part_one_with_credits_and_unlocks_chapter_7() -> void:
 	make_flow(true, 1234, true)
 	await wait_frames(1)
 	assert_true(flow.is_part_finale(6))
-	assert_false(flow.is_part_finale(7), "最後一章是全劇終,不是一部的結尾")
+	assert_false(flow.is_part_finale(7), "第二部的章不是一部的結尾")
 	assert_false(flow.is_part_finale(5))
 	flow.get_screen().emit_signal(&"continue_pressed")
 	assert_true(await wait_until(func() -> bool:
@@ -269,48 +293,69 @@ func test_chapter_6_ends_part_one_with_credits_and_unlocks_chapter_7() -> void:
 	assert_eq(read_save()["chapters_cleared"], 6)
 
 
-## 第七章從開場繪本玩到鴉王:4 關、一次營地(7-2 之後)、打完是全劇終(目前的最後一章)。
-func test_chapter_7_plays_from_prologue_to_the_crow_king() -> void:
-	SaveStore.new(SAVE_PATH).write_data({"chapter": 6, "chapters_cleared": 6, "chapter_cleared": true})
-	make_flow(true, 77, true)
-	await wait_frames(1)
-	var stories: Array[StringName] = []
+## 第二部每一章從開場繪本玩到舊王:4 關、一次營地(第 2 關之後)。最後一章打完是全劇終;
+## 其他章打完播下一章的預告,再直接接下一章的開場繪本(和第一部的章與章之間相同)。
+func test_each_part_two_chapter_plays_from_prologue_to_its_old_king() -> void:
 	var levels: Array[StringName] = []
-	var camps: Array[int] = []
-	var pressed: Array[StringName] = []
 	EventBus.level_started.connect(func(id: StringName) -> void: levels.append(id))
-	GameState.chapter = 7
-	flow.get_screen().emit_signal(&"new_game_pressed")
-	var done := await wait_until(func() -> bool:
-		if flow.state == FlowMain.State.STORY:
-			var id := flow.get_story_id()
-			if id != &"" and not stories.has(id):
-				stories.append(id)
+	for n: int in ARC2:
+		var last := n == GameState.CHAPTER_COUNT
+		reset_settings()
+		SaveStore.new(SAVE_PATH).write_data({"chapter": n - 1, "chapters_cleared": n - 1, "chapter_cleared": true})
+		make_flow(true, 70 + n, true)
+		await wait_frames(1)
+		var stories: Array[StringName] = []
+		var camps: Array[int] = []
+		var pressed: Array[StringName] = []
+		levels.clear()
+		GameState.chapter = n
+		flow.get_screen().emit_signal(&"new_game_pressed")
+		var done := await wait_until(func() -> bool:
+			if flow.state == FlowMain.State.STORY:
+				var id := flow.get_story_id()
+				if id != &"" and not stories.has(id):
+					stories.append(id)
+				skip_dialogue()
+			elif flow.state == FlowMain.State.LEVEL:
+				_auto_step()
+			elif flow.state == FlowMain.State.CAMP:
+				if not camps.has(flow.get_level_index()):
+					camps.append(flow.get_level_index())
+					EventBus.camp_left.emit()
+			elif flow.state == FlowMain.State.RESULTS:
+				var shown := flow.get_last_result()
+				if shown.get("is_final", false):
+					return true
+				if not pressed.has(shown["level_id"]):
+					pressed.append(shown["level_id"])
+					flow.get_screen().emit_signal(&"continue_pressed")
+			return false, 60.0)
+		assert_true(done, "第 %d 章可以玩到最後(停在 %s,已過 %s)" % [n, FlowMain.State.keys()[flow.state], str(levels)])
+		var want: Array[StringName] = []
+		for m in range(1, 5):
+			want.append(StringName("%d-%d" % [n, m]))
+		assert_eq(levels, want)
+		assert_eq(camps, [1] as Array[int], "一次營地(%d-2 之後)" % n)
+		var result := flow.get_last_result()
+		assert_eq(result["level_id"], StringName("%d-4" % n))
+		assert_eq(result["level_count"], 4)
+		assert_eq(result["game_complete"], last, "全劇終只在目前的最後一章")
+		assert_eq(result["next_chapter_unlocked"], not last)
+		assert_false(result["part_complete"])
+		assert_eq(GameState.chapters_cleared, n)
+		for part: String in ["_prologue", "l1_before", "l1_after", "l2_before", "l2_after", "l3_before", "l3_after",
+				"l4_before", "l4_after"]:
+			assert_true(stories.has(StringName("c%d%s" % [n, part])), "播了 c%d%s" % [n, part])
+		assert_true(GameState.profile.journey.seen_stages.has("%d-4" % n), "旅途紀錄記下 %d-4" % n)
+		if not last:
+			flow.get_screen().emit_signal(&"continue_pressed")
+			assert_true(await wait_until(func() -> bool:
+				return flow.is_story_playing() and flow.get_story_id() == StringName("c%d_teaser" % n)), "第 %d 章的預告" % n)
 			skip_dialogue()
-		elif flow.state == FlowMain.State.LEVEL:
-			_auto_step()
-		elif flow.state == FlowMain.State.CAMP:
-			if not camps.has(flow.get_level_index()):
-				camps.append(flow.get_level_index())
-				EventBus.camp_left.emit()
-		elif flow.state == FlowMain.State.RESULTS:
-			var shown := flow.get_last_result()
-			if shown.get("is_final", false):
-				return true
-			if not pressed.has(shown["level_id"]):
-				pressed.append(shown["level_id"])
-				flow.get_screen().emit_signal(&"continue_pressed")
-		return false, 60.0)
-	assert_true(done, "第七章可以玩到最後(停在 %s,已過 %s)" % [FlowMain.State.keys()[flow.state], str(levels)])
-	assert_eq(levels, [&"7-1", &"7-2", &"7-3", &"7-4"] as Array[StringName])
-	assert_eq(camps, [1] as Array[int], "一次營地(7-2 之後)")
-	var result := flow.get_last_result()
-	assert_eq(result["level_id"], &"7-4")
-	assert_eq(result["level_count"], 4)
-	assert_true(result["game_complete"], "目前的最後一章")
-	assert_false(result["part_complete"])
-	assert_eq(GameState.chapters_cleared, 7)
-	for id: StringName in [&"c7_prologue", &"c7l1_before", &"c7l1_after", &"c7l2_before", &"c7l2_after", &"c7l3_before",
-			&"c7l3_after", &"c7l4_before", &"c7l4_after"]:
-		assert_true(stories.has(id), "播了 %s" % id)
-	assert_true(GameState.profile.journey.seen_stages.has("7-4"), "旅途紀錄記下 7-4")
+			assert_true(await wait_until(func() -> bool:
+				return flow.is_story_playing() and flow.get_story_id() == StringName("c%d_prologue" % (n + 1))),
+					"預告之後接第 %d 章的開場繪本" % (n + 1))
+			assert_eq(GameState.chapter, n + 1)
+		flow.queue_free()
+		flow = null
+		await wait_frames(2)

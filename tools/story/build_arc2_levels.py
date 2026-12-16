@@ -55,6 +55,46 @@ CHAPTERS = {
             },
         ],
     },
+    8: {
+        "camp_after": [1],
+        "companions": ["bulldog", "lancelot"],
+        "field_music": "field_3", "boss_music": "boss_3",
+        "levels": [
+            {   # 8-1 迷霧湖畔:湖畔的爪印
+                # 小怪是第三章的:影子狼(耐打、會撲)、狐火(一碰就散)、石像鬼、魔法書。份量同樣對照第六章,
+                # 每關 12 至 16 隻;狐火放在每波後段當點綴,不和影子狼同時一大群出現。
+                # 8-1 的經驗值合計 26(升 2 級):再多一隻石像鬼就會連升 3 級,超出「一般關升 1 至 2 級」的節奏。
+                "background": "misty_lake", "par": 68.0, "budget": 34,
+                "waves": [
+                    [("shadow_wolf", 1, 0.0, "line_top"), ("gargoyle", 1, 2.0, "edges"), ("foxfire", 3, 5.0, "edges")],
+                    [("shadow_wolf", 2, 0.0, "edges")],
+                    [("shadow_wolf", 2, 0.0, "corners"), ("spellbook", 1, 3.0, "line_top"), ("foxfire", 2, 6.0, "surround")],
+                ],
+            },
+            {   # 8-2 妖精森林:越界的狼群
+                "background": "fairy_forest", "par": 86.0, "budget": 40,
+                "waves": [
+                    [("gargoyle", 2, 0.0, "line_top"), ("foxfire", 3, 3.0, "edges")],
+                    [("shadow_wolf", 2, 0.0, "edges"), ("spellbook", 1, 3.0, "line_top")],
+                    [("shadow_wolf", 2, 0.0, "corners"), ("gargoyle", 1, 4.0, "edges"), ("foxfire", 2, 6.0, "surround")],
+                    [("armored_husk", 1, 0.0, "line_top"), ("shadow_wolf", 1, 3.0, "edges")],
+                ],
+            },
+            {   # 8-3 摩根娜之塔:塔下的試煉
+                "background": "morgana_tower", "par": 96.0, "budget": 46,
+                "waves": [
+                    [("shadow_wolf", 2, 0.0, "line_top"), ("spellbook", 1, 3.0, "edges"), ("foxfire", 2, 5.0, "edges")],
+                    [("gargoyle", 2, 0.0, "edges"), ("shadow_wolf", 1, 3.0, "corners"), ("foxfire", 3, 6.0, "surround")],
+                    [("armored_husk", 1, 0.0, "line_top"), ("shadow_wolf", 1, 3.0, "edges"), ("foxfire", 2, 5.0, "corners"),
+                     ("spellbook", 1, 8.0, "line_top")],
+                ],
+            },
+            {   # 8-4 月光石陣:月狼王
+                "background": "stone_circle", "par": 90.0, "budget": 52, "boss": True,
+                "waves": [[("moon_wolf", 1, 0.0, "line_top")]],
+            },
+        ],
+    },
 }
 
 
@@ -84,7 +124,10 @@ def level_text(chapter: int, number: int, spec: dict, companions: list[str]) -> 
             f'is_boss = {"true" if spec.get("boss") else "false"}',
             f"companions = Array[StringName]([{names}])", 'background = ExtResource("4_bg")',
             f'par_time = {spec["par"]}', f'damage_budget = {spec["budget"]}',
-            'story_before = ExtResource("5_before")', 'story_after = ExtResource("6_after")', ""]
+            'story_before = ExtResource("5_before")', 'story_after = ExtResource("6_after")']
+    if spec.get("music"):
+        out.append(f'music = &"{spec["music"]}"')
+    out.append("")
     return "\n".join(out)
 
 
@@ -113,6 +156,8 @@ def chapter_text(chapter: int, spec: dict) -> str:
 if __name__ == "__main__":
     for chapter, spec in CHAPTERS.items():
         for number, level in enumerate(spec["levels"], 1):
+            if "field_music" in spec:      # 和第一部一樣,每關寫明曲子(章的 field_music / boss_music 是後備)
+                level = dict(level, music=spec["boss_music"] if level.get("boss") else spec["field_music"])
             (OUT / f"level_{chapter}_{number}.tres").write_text(level_text(chapter, number, level, spec["companions"]), encoding="utf-8")
         (OUT / f"chapter_{chapter}.tres").write_text(chapter_text(chapter, spec), encoding="utf-8")
         print(f"第 {chapter} 章:{len(spec['levels'])} 關")

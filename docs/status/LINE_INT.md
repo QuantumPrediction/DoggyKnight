@@ -1,4 +1,13 @@
-# Integration checkpoint · `v1.4.0` story arc 2 batch 1 (chapter 7 playable, 7 chapters / 40 stages, save v14)
+# Integration checkpoint · `v1.4.0` story arc 2 batch 2 (chapters 7–8 playable, 8 chapters / 44 stages, save v14)
+
+## 2026-12-16 · `1.4.0` · 故事第二部第 2 批（第八章可玩）
+
+- **已完成**：`CHAPTER_COUNT = 8`；第八章〈月狼王的嚎叫〉4 關（外觀與音樂借第三章）、54 句三語對白（`STORY.md` 第 24 節）、月狼王頭像、難度第 8 筆（×4.5 / ×2.4，頭目關 ×0.75 / ×0.55）、營地、抉擇事件、補 4 個字；`test_story_arc2.gd` 改成每章一行的表並修正第 1 批沒有真正執行的升級節奏檢查；`verify_packed_game.gd` 改成依表檢查第二部每一章。
+- **實測**：Godot **`1,540` 項 0 失敗**、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **Android `158,400,452 B`／iOS `158,400,516 B`（`151.06 MiB`）**；5 個 live SDK 旗標 `false`；試玩機器人帶裝備的三個職業都打通第八章（倒下 0 至 1 次），不帶裝備的騎士過不了月狼王。詳見 [`docs/validation/v140-story-arc2/README.md`](../validation/v140-story-arc2/README.md)。
+- **進行中**：無。
+- **被甚麼卡住**：新的場景、插畫、頭像與音樂需要繪圖／作曲工具；難度（尤其月狼王對近戰）與對白需要真人試玩與母語校對。
+- **下一步**：第九章（外觀借第四章、水母女皇），照合約「新增一章的清單」；對白草稿在工作階段的暫存區，動工時寫進 `STORY.md` 第 25 節。之後第十章。
+- **需要擁有人決定**：是否現在為這個分支開 PR；繪圖／影片服務；是否拉近戰鬥鏡頭；TestFlight。
 
 ## 2026-12-16 · `1.4.0` · 故事第二部第 1 批（第七章可玩）
 

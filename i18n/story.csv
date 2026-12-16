@@ -470,3 +470,58 @@ STORY_L5_BEFORE_04,要是讓我們大王知道我在這裡打工……,If our ki
 STORY_C4_CAMP2_06,這紋章不是他自己刻的。有誰給了他。,He did not carve this crest himself. Someone gave it to him.,この紋章は自分で彫ったものではない。誰かが与えたのじゃ。
 STORY_C4_CAMP1_06,聽說有誰一直在外面替泡泡擋著海。,They say someone outside has been holding back the sea for the bubble.,誰かが外で、泡のために海を支えているそうです。
 STORY_C3L3_AFTER_04,你們有沒有問過，圓桌底下是甚麼？,Has anyone ever asked what lies beneath the Round Table?,円卓の下に何があるか、尋ねたことはありますか？
+SPEAKER_MOON_WOLF,月狼王,Moon Wolf King,月狼の王
+STORY_C8_PROLOGUE_01,鴉群回家之後，卡美洛的夜晚多了一百盞小燈。,"After the crows went home, Camelot's nights had a hundred little lamps.",カラスたちが帰ったあと、キャメロットの夜に百の小さな灯りがともりました。
+STORY_C8_PROLOGUE_02,可是月光石陣那邊，每晚都傳來狼嚎。,"But from the Moonstone Circle, a wolf howled every night.",けれど月光の石陣から、毎晩オオカミの遠吠えが聞こえます。
+STORY_C8_PROLOGUE_03,很久以前，老國王和月狼王在石陣立過約定。,"Long ago, the old king made a pact with the Moon Wolf King at the stones.",ずっと昔、先代の王は石陣で月狼の王と約束を結びました。
+STORY_C8_PROLOGUE_04,狼群不越過石陣。條件是：最強的那一個帶領卡美洛。,"The pack stays beyond the stones, as long as the strongest one leads Camelot.",群れは石陣を越えない。ただし、いちばん強い者がキャメロットを率いること。
+STORY_C8_PROLOGUE_05,劍回到湖裡的那一天，石陣上的月光也熄了。,"The day the sword went back to the lake, the moonlight on the stones went out.",剣が湖に帰ったその日、石陣の月の光も消えました。
+STORY_C8L1_BEFORE_01,金毛，石陣的月光熄了。狼群正在過來。,"Goldie, the moonlight on the stones is gone. The pack is coming.",ゴールデン、石陣の月の光が消えました。群れが来ます。
+STORY_C8L1_BEFORE_02,是因為我把劍還給妳了嗎？,Is it because I gave the sword back to you?,ぼくが剣を返したから？
+STORY_C8L1_BEFORE_03,劍沒有錯。只是有人還在等一個答案。,The sword did nothing wrong. Someone is still waiting for an answer.,剣のせいではありません。まだ答えを待っている者がいるのです。
+STORY_C8L1_BEFORE_04,……是我的老師。月狼王。,...My teacher. The Moon Wolf King.,……ぼくの先生だ。月狼の王。
+STORY_C8L1_BEFORE_05,腳印很新。牠們已經到湖邊了。,The tracks are fresh. They have already reached the lake.,足あとは新しい。もう湖まで来ている。
+STORY_C8L1_AFTER_01,這些影子狼只是來探路的。,These shadow wolves only came to scout.,この影オオカミは、道を調べに来ただけだね。
+STORY_C8L1_AFTER_02,他教過我：走在最前面的，一定要最強。,He taught me: whoever walks in front must be the strongest.,先生は言った。先頭を歩く者は、いちばん強くなければならないと。
+STORY_C8L1_AFTER_03,我們大王走在最前面，是因為他跑得最快。,Our king walks in front because he runs the fastest.,うちの王さまが先頭なのは、いちばん足が速いからです。
+STORY_C8L1_AFTER_04,而且前面的樹枝最多！,And the front has the most sticks!,それに、前のほうが枝がいっぱいあるんだ！
+STORY_C8L2_BEFORE_01,莫德雷德。你居然在替撿樹枝的狗巡邏？,Mordred. You patrol for a dog who fetches sticks?,モードレッド。枝を拾う犬のために見回りをしているのか？
+STORY_C8L2_BEFORE_02,我是自己要來的。沒有人命令我。,I came because I wanted to. Nobody ordered me.,ぼくは自分で来た。誰にも命令されていない。
+STORY_C8L2_BEFORE_03,最強的才配帶路。這是我教你的第一課。,Only the strongest may lead. That was my first lesson to you.,いちばん強い者だけが道を示す。最初に教えたはずだ。
+STORY_C8L2_BEFORE_04,月狼王先生，你也是迷路了嗎？,"Mister Moon Wolf King, are you lost too?",月狼の王さん、あなたも迷子なの？
+STORY_C8L2_BEFORE_05,我沒有迷路。我來帶我的學生回家。,I am not lost. I came to take my student home.,迷ってなどいない。教え子を連れて帰りに来た。
+STORY_C8L2_AFTER_01,月狼王退回霧裡，只留下一句話。,The Moon Wolf King stepped back into the mist and left one sentence behind.,月狼の王は霧の中へ下がり、ひとことだけ残しました。
+STORY_C8L2_AFTER_02,月亮升到石陣正上方時，讓你們的王一個人來。,"When the moon stands above the stones, send your king. Alone.",月が石陣の真上に来たら、おまえたちの王をひとりで来させろ。
+STORY_C8L2_AFTER_03,他要單挑。輸的那一邊，要跟著贏的走。,He wants a duel. The loser follows the winner.,一対一の勝負だ。負けたほうは、勝ったほうについて行く。
+STORY_C8L2_AFTER_04,一個人？可是玩要大家一起才好玩呀。,Alone? But playing is only fun with everyone.,ひとりで？遊ぶのは、みんな一緒のほうが楽しいのに。
+STORY_C8_CAMP1_01,那個黑狼紋章，是他給我的。,That black wolf crest. He gave it to me.,あの黒いオオカミの紋章は、先生がくれたものだ。
+STORY_C8_CAMP1_02,他說：戴著它，就不用等別人選你。,"He said: wear it, and you never have to wait to be chosen.",これを着けていれば、選ばれるのを待たなくていい。そう言った。
+STORY_C8_CAMP1_03,那你現在還在等嗎？,Are you still waiting now?,じゃあ、いまも待ってるの？
+STORY_C8_CAMP1_04,……你問問題的方式，真的很討厭。,...I really hate the way you ask questions.,……おまえの聞き方は、本当に嫌いだ。
+STORY_C8_CAMP1_05,老國王從來沒有贏過月狼王。一次也沒有。,The old king never once beat the Moon Wolf King. Not once.,先代の王は月狼の王に一度も勝てなんだ。ただの一度もじゃ。
+STORY_C8_CAMP1_06,可是他們一起嚎過。我在門外聽見的。,But they howled together. I heard it from outside the door.,でも、一緒に遠吠えをしていました。扉の外で聞いたのです。
+STORY_C8L3_BEFORE_01,哎呀，整個狼群都圍到我的塔下來了。,Oh my. The whole pack has gathered under my tower.,あらあら、群れがまるごと私の塔の下に集まったわね。
+STORY_C8L3_BEFORE_02,牠們在等月亮。也在等我們犯錯。,They are waiting for the moon. And for us to slip.,月を待っている。そして、こちらの失敗も待っている。
+STORY_C8L3_BEFORE_03,讓我去。我的老師，我自己面對。,Let me go. He is my teacher. I will face him myself.,ぼくが行く。ぼくの先生だ。自分で向き合う。
+STORY_C8L3_BEFORE_04,不行。你已經不是一個人了。,No. You are not alone anymore.,だめ。もう、ひとりじゃないんだから。
+STORY_C8L3_BEFORE_05,圓桌的規矩：要去，就一起去。,"Round Table rule: if we go, we go together.",円卓の決まりです。行くなら、みんなで行く。
+STORY_C8L3_AFTER_01,牠們……讓路了。,They... stepped aside.,群れが……道をあけた。
+STORY_C8L3_AFTER_02,狼只替牠們認可的對手讓路。,Wolves only step aside for those they respect.,オオカミは、認めた相手にしか道をあけない。
+STORY_C8L3_AFTER_03,去吧。月亮快到石陣正上方了。,Go on. The moon is almost above the stones.,行きなさい。月がもうすぐ石陣の真上よ。
+STORY_C8L3_AFTER_04,走！大家一起去，一個也不能少！,Come on! All of us together. Nobody stays behind!,行こう！みんな一緒だよ。ひとりも欠けちゃだめ！
+STORY_C8L4_BEFORE_01,我說過：一個人來。,I said: come alone.,言ったはずだ。ひとりで来いと。
+STORY_C8L4_BEFORE_02,我是一個人來的。他們是自己跟來的。,I did come alone. They just followed on their own.,ひとりで来たよ。みんなは勝手について来たんだ。
+STORY_C8L4_BEFORE_03,那就證明給我看。你憑甚麼走在最前面？,Then prove it. What gives you the right to walk in front?,ならば見せてみろ。なぜおまえが先頭を歩く？
+STORY_C8L4_BEFORE_04,老師！這一場，我站在他這一邊！,"Teacher! This time, I stand on his side!",先生！この勝負、ぼくは彼の側に立つ！
+STORY_C8L4_BEFORE_05,月狼王，來玩！贏的人教輸的人嚎！,"Moon Wolf King, let's play! The winner teaches the loser to howl!",月狼の王、遊ぼう！勝ったほうが、負けたほうに遠吠えを教えるの！
+STORY_C8L4_AFTER_01,金毛仰起頭，對著月亮嚎了一聲。難聽極了。,Goldie lifted his head and howled at the moon. It sounded terrible.,ゴールデンは顔を上げ、月に向かって遠吠えしました。ひどい声でした。
+STORY_C8L4_AFTER_02,貝德維爾跟著嚎。蘭斯洛特也嚎。沒有一個在調上。,Bedivere joined in. So did Lancelot. Not one of them was in tune.,ベディヴィアも、ランスロットも続きます。誰ひとり音が合いません。
+STORY_C8L4_AFTER_03,哈哈哈！我一百年沒聽過這麼難聽的嚎叫！,Ha ha ha! I have not heard a howl this awful in a hundred years!,はっはっは！こんなにひどい遠吠えは百年ぶりだ！
+STORY_C8L4_AFTER_04,狼群也不是最強的那一隻在帶。,A pack is not led by its strongest wolf either.,群れを率いるのも、いちばん強いオオカミではない。
+STORY_C8L4_AFTER_05,是嚎得最難聽，大家還願意跟著嚎的那一隻。,"It is led by the one who howls the worst, and everyone still howls along.",いちばん下手なのに、みんなが一緒に吠えてくれる。そういう者だ。
+STORY_C8L4_AFTER_06,老師。這個紋章，還給你。,Teacher. This crest. I am giving it back.,先生。この紋章は、お返しします。
+STORY_C8L4_AFTER_07,這一次是我自己選的。不是等著被選。,This time I chose for myself. I did not wait to be chosen.,今度は自分で選んだ。選ばれるのを待ったんじゃない。
+STORY_C8L4_AFTER_08,石陣裡你的位子，我替你留著。想嚎就回來。,Your place among the stones stays yours. Come back whenever you want to howl.,石陣のおまえの場所は空けておく。吠えたくなったら帰って来い。
+STORY_C8L4_AFTER_09,約定改一下：誰想嚎，就一起嚎！,"Let's change the pact: anyone who wants to howl, howls together!",約束を変えよう。吠えたい人は、みんなで一緒に吠える！
+STORY_C8_TEASER_01,那一晚，湖面浮起一顆顆發光的泡泡。,"That night, glowing bubbles rose to the surface of the lake, one by one.",その夜、湖に光る泡がひとつ、またひとつ浮かんできました。
+STORY_C8_TEASER_02,是里昂尼斯的泡泡……水母女皇快撐不住了。,Bubbles from Lyonesse... The Jellyfish Queen cannot hold on much longer.,リオネスの泡です……クラゲの女王が、もう支えきれません。

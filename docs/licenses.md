@@ -237,3 +237,5 @@ GPT Image 參照本作三套角色原畫，為各職業繪製正面與背面落�
 `assets/portraits/crow_king/*.png`（4 張，48×48）是用 `tools/art/build_story_portraits.py` 由本專案既有的鴉王高清戰鬥圖（`assets/illustrated/hd/sprites/bosses/crow_king.webp`）裁切頭部、縮小而成；四個表情是同一個裁切，只換背景色調與一個小記號（眉線、驚嘆號、星光）。**沒有新畫任何圖，也沒有加入任何第三方圖像**。第七章的旁白頁沿用 `assets/story/` 既有的繪本插畫。工具只用 Pillow，只在開發機上使用，不隨遊戲出貨。頭像的顏色對回 `assets/palette.png` 的全遊戲像素調色盤。
 
 第七章的對白多出 11 個字（債働叛叼嚎廷撕盞簿裏陪），用 `tools/rebuild_story_fonts.py --web-project .` 由同版本的 Noto Sans／Serif CJK TC（Sans 2.004、Serif 2.002，Ubuntu 套件 `fonts-noto-cjk`）補進 `StorySans.otf` 與 `StorySerif.otf`（各 2,259 → 2,270 字，沒有移除任何字）；來源與 SIL OFL 1.1 授權不變，授權檔與遊戲內授權文字沒有改動。
+
+`assets/portraits/moon_wolf/*.png`（3 張，48×48；第八章）做法相同：由既有的月狼王高清戰鬥圖（`assets/illustrated/hd/sprites/bosses/moon_wolf.webp`）裁切頭部、縮小、對回全遊戲的像素調色盤，三個表情只換背景色調與小記號。沒有新畫的圖，也沒有第三方圖像。第八章的對白多出 4 個字（哎嫌憑扉），同樣由 Noto Sans／Serif CJK TC 補進兩個故事字型（各 2,270 → 2,274 字，沒有移除任何字）；來源與 SIL OFL 1.1 授權不變。

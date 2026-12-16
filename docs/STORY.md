@@ -1073,7 +1073,7 @@
 | speaker 代號 | 名字(名牌) | 設定 | 表情 |
 | --- | --- | --- | --- |
 | `crow_king` | 鴉王 | 墨綠色羽毛的老烏鴉,背著舊皮包(裡面是帳本)和一盞沒有點亮的小提燈。講話像在唸條文,其實最怕孩子們迷路。 | `normal`、`angry`、`surprised`、`happy` |
-| `moon_wolf` | 月狼王 | 銀灰色的巨狼,左耳有一個缺口。相信「最強的才配帶路」,因為他自己就是這樣被留下來的。 | `normal`、`angry`、`smile` |
+| `moon_wolf` | 月狼王 | 銀白色的巨狼,鬃毛像流動的月光,額頭與肩上有月紋(外形以既有的頭目圖為準)。相信「最強的才配帶路」,因為他自己就是這樣被留下來的。 | `normal`、`angry`、`happy` |
 | `jellyfish_queen` | 水母女皇 | 半透明的大水母,觸手一直舉著,因為一放下泡泡就會塌。又累又氣,嘴硬。 | `normal`、`angry`、`sleepy` |
 | `azure_salamander` | 蒼焰蜥王 | 藍色火焰的蜥蜴,蒼焰的看守者。說話很慢,一百年沒有人來陪他坐過。 | `normal`、`surprised`、`smile` |
 
@@ -1213,3 +1213,118 @@
 ## 23. 第八至十章的對白
 
 第八、九、十章的逐句腳本在各章動工時補進本文件(第 24 至 26 節),寫法與第 22 節相同。大綱以第 19 節為準。
+
+## 24. 第八章「月狼王的嚎叫」對白腳本(定稿,共 54 句;已做進遊戲)
+
+格式同第 22 節。第八章的同伴是貝德維爾與蘭斯洛特;莫德雷德同行(只在對白出現,不是戰鬥同伴);湖中仙女在 8-1、
+摩根娜在 8-3 出場。場景沿用第三章的外觀(迷霧湖畔、妖精森林、摩根娜之塔、月光石陣)。
+旁白頁沿用既有的繪本插畫(沒有新畫的圖);月狼王頭像由既有頭目圖裁切。
+
+### `c8_prologue`:第八章開場繪本(第八章新遊戲時,8-1 之前)
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C8_PROLOGUE_01 | narrator |  | ending_3 | 鴉群回家之後,卡美洛的夜晚多了一百盞小燈。 |
+| STORY_C8_PROLOGUE_02 | narrator |  | teaser_2 | 可是月光石陣那邊,每晚都傳來狼嚎。 |
+| STORY_C8_PROLOGUE_03 | narrator |  | prologue_1 | 很久以前,老國王和月狼王在石陣立過約定。 |
+| STORY_C8_PROLOGUE_04 | narrator |  |  | 狼群不越過石陣。條件是:最強的那一個帶領卡美洛。 |
+| STORY_C8_PROLOGUE_05 | narrator |  | c6_ending_2 | 劍回到湖裡的那一天,石陣上的月光也熄了。 |
+
+### `c8l1_before`:8-1 迷霧湖畔:湖畔的爪印
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C8L1_BEFORE_01 | lady_lake | worried |  | 金毛,石陣的月光熄了。狼群正在過來。 |
+| STORY_C8L1_BEFORE_02 | goldie | surprised |  | 是因為我把劍還給妳了嗎? |
+| STORY_C8L1_BEFORE_03 | lady_lake | normal |  | 劍沒有錯。只是有人還在等一個答案。 |
+| STORY_C8L1_BEFORE_04 | mordred | normal |  | ……是我的老師。月狼王。 |
+| STORY_C8L1_BEFORE_05 | lancelot | serious |  | 腳印很新。牠們已經到湖邊了。 |
+
+### `c8l1_after`
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C8L1_AFTER_01 | goldie | normal |  | 這些影子狼只是來探路的。 |
+| STORY_C8L1_AFTER_02 | mordred | sad |  | 他教過我:走在最前面的,一定要最強。 |
+| STORY_C8L1_AFTER_03 | bulldog | normal |  | 我們大王走在最前面,是因為他跑得最快。 |
+| STORY_C8L1_AFTER_04 | goldie | happy |  | 而且前面的樹枝最多! |
+
+### `c8l2_before`:8-2 妖精森林:越界的狼群
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C8L2_BEFORE_01 | moon_wolf | normal |  | 莫德雷德。你居然在替撿樹枝的狗巡邏? |
+| STORY_C8L2_BEFORE_02 | mordred | angry |  | 我是自己要來的。沒有人命令我。 |
+| STORY_C8L2_BEFORE_03 | moon_wolf | angry |  | 最強的才配帶路。這是我教你的第一課。 |
+| STORY_C8L2_BEFORE_04 | goldie | normal |  | 月狼王先生,你也是迷路了嗎? |
+| STORY_C8L2_BEFORE_05 | moon_wolf | normal |  | 我沒有迷路。我來帶我的學生回家。 |
+
+### `c8l2_after`
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C8L2_AFTER_01 | narrator |  | c3_prologue_1 | 月狼王退回霧裡,只留下一句話。 |
+| STORY_C8L2_AFTER_02 | moon_wolf | normal |  | 月亮升到石陣正上方時,讓你們的王一個人來。 |
+| STORY_C8L2_AFTER_03 | mordred | sad |  | 他要單挑。輸的那一邊,要跟著贏的走。 |
+| STORY_C8L2_AFTER_04 | goldie | surprised |  | 一個人?可是玩要大家一起才好玩呀。 |
+
+### `c8_camp1`:第八章營地(8-2 之後)
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C8_CAMP1_01 | mordred | normal |  | 那個黑狼紋章,是他給我的。 |
+| STORY_C8_CAMP1_02 | mordred | sad |  | 他說:戴著它,就不用等別人選你。 |
+| STORY_C8_CAMP1_03 | goldie | normal |  | 那你現在還在等嗎? |
+| STORY_C8_CAMP1_04 | mordred | smirk |  | ……你問問題的方式,真的很討厭。 |
+| STORY_C8_CAMP1_05 | merlin | proud |  | 老國王從來沒有贏過月狼王。一次也沒有。 |
+| STORY_C8_CAMP1_06 | bulldog | happy |  | 可是他們一起嚎過。我在門外聽見的。 |
+
+### `c8l3_before`:8-3 摩根娜之塔:塔下的試煉
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C8L3_BEFORE_01 | morgana_true | smile |  | 哎呀,整個狼群都圍到我的塔下來了。 |
+| STORY_C8L3_BEFORE_02 | lancelot | serious |  | 牠們在等月亮。也在等我們犯錯。 |
+| STORY_C8L3_BEFORE_03 | mordred | angry |  | 讓我去。我的老師,我自己面對。 |
+| STORY_C8L3_BEFORE_04 | goldie | normal |  | 不行。你已經不是一個人了。 |
+| STORY_C8L3_BEFORE_05 | bulldog | serious |  | 圓桌的規矩:要去,就一起去。 |
+
+### `c8l3_after`
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C8L3_AFTER_01 | mordred | normal |  | 牠們……讓路了。 |
+| STORY_C8L3_AFTER_02 | lancelot | normal |  | 狼只替牠們認可的對手讓路。 |
+| STORY_C8L3_AFTER_03 | morgana_true | smile |  | 去吧。月亮快到石陣正上方了。 |
+| STORY_C8L3_AFTER_04 | goldie | happy |  | 走!大家一起去,一個也不能少! |
+
+### `c8l4_before`:8-4 月光石陣:月狼王
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C8L4_BEFORE_01 | moon_wolf | angry |  | 我說過:一個人來。 |
+| STORY_C8L4_BEFORE_02 | goldie | normal |  | 我是一個人來的。他們是自己跟來的。 |
+| STORY_C8L4_BEFORE_03 | moon_wolf | normal |  | 那就證明給我看。你憑甚麼走在最前面? |
+| STORY_C8L4_BEFORE_04 | mordred | angry |  | 老師!這一場,我站在他這一邊! |
+| STORY_C8L4_BEFORE_05 | goldie | happy |  | 月狼王,來玩!贏的人教輸的人嚎! |
+
+### `c8l4_after`:第八章結局
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C8L4_AFTER_01 | narrator |  | c6_prologue_2 | 金毛仰起頭,對著月亮嚎了一聲。難聽極了。 |
+| STORY_C8L4_AFTER_02 | narrator |  |  | 貝德維爾跟著嚎。蘭斯洛特也嚎。沒有一個在調上。 |
+| STORY_C8L4_AFTER_03 | moon_wolf | happy |  | 哈哈哈!我一百年沒聽過這麼難聽的嚎叫! |
+| STORY_C8L4_AFTER_04 | moon_wolf | normal |  | 狼群也不是最強的那一隻在帶。 |
+| STORY_C8L4_AFTER_05 | moon_wolf | happy |  | 是嚎得最難聽,大家還願意跟著嚎的那一隻。 |
+| STORY_C8L4_AFTER_06 | mordred | normal |  | 老師。這個紋章,還給你。 |
+| STORY_C8L4_AFTER_07 | mordred | smirk |  | 這一次是我自己選的。不是等著被選。 |
+| STORY_C8L4_AFTER_08 | moon_wolf | normal |  | 石陣裡你的位子,我替你留著。想嚎就回來。 |
+| STORY_C8L4_AFTER_09 | goldie | happy |  | 約定改一下:誰想嚎,就一起嚎! |
+
+### `c8_teaser`:第九章預告
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C8_TEASER_01 | narrator |  | teaser_3 | 那一晚,湖面浮起一顆顆發光的泡泡。 |
+| STORY_C8_TEASER_02 | lady_lake | worried |  | 是里昂尼斯的泡泡……水母女皇快撐不住了。 |
