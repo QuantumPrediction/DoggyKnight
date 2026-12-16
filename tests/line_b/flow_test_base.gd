@@ -79,6 +79,7 @@ func fast_chapter(with_story: bool = false, number: int = 1) -> ChapterData:
 	chapter.field_music = source.field_music
 	chapter.boss_music = source.boss_music
 	chapter.camp_after = source.camp_after.duplicate()
+	chapter.part_finale = source.part_finale
 	if with_story:
 		chapter.prologue = source.prologue
 		chapter.teaser = source.teaser

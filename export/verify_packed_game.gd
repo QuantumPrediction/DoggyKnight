@@ -134,7 +134,7 @@ func _check_mobile_roster() -> bool:
 	var profiles = load("res://game/profile/profile_state.gd")
 	var access = load("res://game/profile/entitlement_resolver.gd")
 	var store_type = load("res://game/flow/save_store.gd")
-	if characters == null or profiles == null or access == null or store_type == null or store_type.VERSION != 13:
+	if characters == null or profiles == null or access == null or store_type == null or store_type.VERSION != 14:
 		return false
 	var profile: Dictionary = profiles.defaults()
 	if access.resolve(profile).unlocked_characters != ["golden_knight"]:
@@ -176,7 +176,7 @@ func _check_mobile_roster() -> bool:
 	var after := FileAccess.get_sha256("user://save.json") if FileAccess.file_exists("user://save.json") else ""
 	if not valid or before != after:
 		return false
-	print("MOBILE_ROSTER_OK six characters, nine premium artworks and six equipped revival sheets, v13 disk roundtrip, earned unlock and isolated preview")
+	print("MOBILE_ROSTER_OK six characters, nine premium artworks and six equipped revival sheets, v14 disk roundtrip, earned unlock and isolated preview")
 	return true
 
 
@@ -228,13 +228,19 @@ func _check() -> void:
 					return
 				score_layers += 1
 	var checked: int = 0
-	for chapter: int in range(1, 7):
+	var chapter_total: int = 0
+	# 第一部六章各 6 關;第二部(第七章起)每章 4 關。包裡有幾章就檢查幾章,但不能少於 7 章。
+	for chapter: int in range(1, 11):
+		if not ResourceLoader.exists("res://data/levels/chapter_%d.tres" % chapter):
+			break
+		chapter_total += 1
+		var rooms: int = 6 if chapter <= 6 else 4
 		var episode: Resource = load("res://data/levels/chapter_%d.tres" % chapter)
-		if episode == null or episode.level_count() != 6 or episode.prologue == null or episode.teaser == null:
+		if episode == null or episode.level_count() != rooms or episode.prologue == null or episode.teaser == null:
 			push_error("Incomplete story chapter %d" % chapter)
 			quit(1)
 			return
-		for level: int in range(1, 7):
+		for level: int in range(1, rooms + 1):
 			var resource: Resource = load("res://data/levels/level_%d_%d.tres" % [chapter, level])
 			if resource == null or resource.get("background") == null or resource.story_before == null or resource.story_after == null or episode.get_level(level - 1) != resource:
 				push_error("Missing level or background %d-%d" % [chapter, level])
@@ -251,6 +257,15 @@ func _check() -> void:
 					quit(1)
 					return
 			checked += 1
+	var looks: Resource = load("res://data/levels/chapter_looks.tres")
+	if chapter_total < 7 or looks == null or looks.look_of_chapter.size() != chapter_total or looks.rooms_of_chapter.size() != chapter_total \
+			or load("res://data/levels/level_7_4.tres").waves[0].spawns[0].enemy_id != &"crow_king" \
+			or not ResourceLoader.exists("res://assets/portraits/crow_king/normal.png") \
+			or not load("res://data/levels/chapter_6.tres").part_finale:
+		push_error("Story part two (chapter 7) is incomplete in PCK")
+		quit(1)
+		return
+	print("STORY_ARC2_PCK_OK: %d chapters, chapter 7 has 4 stages ending with the Crow King, part-one finale flag and look table verified" % chapter_total)
 	for companion: String in ["bulldog", "lancelot", "tristan", "gawain", "shield_echo"]:
 		var resource: Resource = load("res://data/companions/%s.tres" % companion)
 		if resource == null or resource.get("scene") == null:
@@ -260,7 +275,7 @@ func _check() -> void:
 	var ending: Resource = load("res://data/story/c6_teaser.tres")
 	var painting: Texture2D = load("res://assets/story/round_table_homecoming.webp")
 	TranslationServer.set_locale("zh_TW")
-	if tr("STORY_C6_TEASER_02") != "《黃金騎士》全劇終。謝謝你和金毛一起走到這裡。" or tr("UI_CAMPAIGN_REST") != "回標題":
+	if tr("STORY_C6_TEASER_02") != "《黃金騎士》第一部完。秋天，還有新的故事。" or tr("UI_CAMPAIGN_REST") != "回標題":
 		push_error("Missing final campaign translations")
 		quit(1)
 		return
@@ -460,12 +475,12 @@ func _check() -> void:
 	var weather_kinds: Dictionary = weather_consts.get("Kind", {})
 	var weather_counts: Dictionary = weather_consts.get("COUNTS", {})
 	var patterns: Dictionary = haptics.get_script_constant_map().get("PATTERNS", {})
-	if stages_checked != 36 or light_pools.call(&"glow_texture") == null or weather_kinds.size() != 10 \
+	if stages_checked != 40 or light_pools.call(&"glow_texture") == null or weather_kinds.size() != 10 \
 			or weather_counts.size() != weather_kinds.size() or patterns.size() != 3:
 		push_error("Phase 2 game-feel layer is incomplete in PCK")
 		quit(1)
 		return
-	print("PHASE2_FEEL_PCK_OK: 6 footstep surfaces across 36 stages, light pools, 10 weather kinds and 3 haptic patterns verified")
+	print("PHASE2_FEEL_PCK_OK: 6 footstep surfaces across 40 stage entries, light pools, 10 weather kinds and 3 haptic patterns verified")
 	# v1.4:戰鬥角色的 2 倍高清圖。每一張都要在手機包裡,而且剛好是原圖的 2 倍,格子才對得上。
 	var art_catalog := load("res://ui/illustrated/art_catalog.gd") as GDScript
 	var hd_art := load("res://ui/illustrated/hd_art.gd") as GDScript
@@ -661,7 +676,7 @@ func _check() -> void:
 			quit(1)
 			return
 	print("FRONTIER_HUNT_PCK_OK: 4 stages, 4 new bosses with scenes, data, HD art, living paint and trilingual names verified")
-	print("PACK_OK: 6 chapters, %d levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, %d illustrated textures, production UI, %d music layers match the source audio packets; tests excluded" % [checked, art_count, score_layers])
+	print("PACK_OK: %d chapters, %d levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, %d illustrated textures, production UI, %d music layers match the source audio packets; tests excluded" % [chapter_total, checked, art_count, score_layers])
 	pause.queue_free()
 	await process_frame
 	quit(0)

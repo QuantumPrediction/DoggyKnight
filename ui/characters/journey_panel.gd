@@ -173,15 +173,16 @@ func _render_rewards_tab() -> void:
 	_build_endless_season_card()
 
 	_note(_notes, JourneyProgression.next_goal(GameState.profile), 10)
-	_note(_notes, tr("UI_JOURNEY_TOTAL") % [GameState.profile.journey.seen_stages.size(), 36, int(GameState.profile.hero_shards)])
+	_note(_notes, tr("UI_JOURNEY_TOTAL") % [GameState.profile.journey.seen_stages.size(), ChapterLooks.total_rooms(GameState.CHAPTER_COUNT), int(GameState.profile.hero_shards)])
 	_note(_notes, tr("UI_JOURNEY_REWARDS") % [JourneyProgression.RULES.first_clear_shards, JourneyProgression.RULES.repeat_clear_shards])
 	_note(_notes, tr("UI_JOURNEY_NO_EXPIRY"))
 	var completed: Array = GameState.profile.journey.seen_stages
-	for chapter in range(1, 7):
+	for chapter in range(1, GameState.CHAPTER_COUNT + 1):
 		var count := 0
-		for stage in range(1, 7):
+		var rooms := ChapterLooks.rooms(chapter)
+		for stage in range(1, rooms + 1):
 			count += int(completed.has("%d-%d" % [chapter, stage]))
-		_note(_notes, tr("UI_JOURNEY_CHAPTER_RECORD") % [chapter, count, 6])
+		_note(_notes, tr("UI_JOURNEY_CHAPTER_RECORD") % [chapter, count, rooms])
 	_note(_notes, tr("UI_JOURNEY_ROSTER"), 11)
 	for id in Characters.IDS:
 		var count := int(GameState.profile.journey.mastery.get(String(id), 0))

@@ -13,6 +13,7 @@ extends Resource
 ## 3. v2.6 每章倍率(AV9):故事模式依 GameState.chapter(1 至 GameState.CHAPTER_COUNT)再乘 chapter_hp_mult、
 ##    chapter_damage_mult,和每關的成長曲線相乘(第 N 章第 M 關的生命 = 難度 × 章倍率 × 關倍率)。無盡試煉不套用。
 ##    v2.7(AW8):延長為 6 個值(DEV_PLAN 4.14 的初始值;整合工作階段再依試玩調整)。
+##    v1.4 第二部:資料檔每多一章加一個值(第七章 4.2 / 2.3:小怪沿用第一章的,所以倍率比第六章高)。
 
 const PATH := "res://data/enemies/difficulty_scaling.tres"
 const NORMAL: StringName = &"normal"
@@ -38,6 +39,10 @@ var _ramped: Dictionary = {}
 ## 故事模式第 1 至 6 章的敵人生命與傷害倍數(頭目也一樣);和 hp/damage_ramp_by_level 相乘。
 @export var chapter_hp_mult: PackedFloat32Array = PackedFloat32Array([1.0, 1.35, 1.8, 2.35, 3.0, 3.75])
 @export var chapter_damage_mult: PackedFloat32Array = PackedFloat32Array([1.0, 1.25, 1.45, 1.68, 1.92, 2.18])
+## 第二部:每章「頭目關」(這一章的最後一關)額外的生命與傷害倍數;沒有寫的章 = 1.0。
+## 第二部每章只有四關,主角打到頭目時只有約 7 級(第一部六關約 15 級),所以頭目關另外調低。
+@export var boss_room_hp_mult: PackedFloat32Array = PackedFloat32Array()
+@export var boss_room_damage_mult: PackedFloat32Array = PackedFloat32Array()
 
 ## 測試用:換一份(null = 回到資料檔)。
 static var override: DifficultyScaling
@@ -63,6 +68,9 @@ static func current_mode() -> EnemyDifficulty:
 	var chapter := GameState.chapter if story else 0
 	var hp_k := _ramp(scaling.hp_ramp_by_level, index) * scaling.chapter_hp(chapter)
 	var dmg_k := _ramp(scaling.damage_ramp_by_level, index) * scaling.chapter_damage(chapter)
+	if story and chapter >= 1 and index == ChapterLooks.rooms(chapter) - 1:
+		hp_k *= scaling.boss_room_hp(chapter)
+		dmg_k *= scaling.boss_room_damage(chapter)
 	if is_equal_approx(hp_k, 1.0) and is_equal_approx(dmg_k, 1.0):
 		return base
 	var key := "%s:%d:%d" % [base.id, chapter, index]
@@ -82,6 +90,15 @@ func chapter_hp(chapter: int) -> float:
 
 func chapter_damage(chapter: int) -> float:
 	return _ramp(chapter_damage_mult, chapter - 1)
+
+
+## 第 chapter 章頭目關額外的倍數;沒有寫 = 1.0。
+func boss_room_hp(chapter: int) -> float:
+	return boss_room_hp_mult[chapter - 1] if chapter >= 1 and chapter <= boss_room_hp_mult.size() else 1.0
+
+
+func boss_room_damage(chapter: int) -> float:
+	return boss_room_damage_mult[chapter - 1] if chapter >= 1 and chapter <= boss_room_damage_mult.size() else 1.0
 
 
 static func _ramp(values: PackedFloat32Array, index: int) -> float:

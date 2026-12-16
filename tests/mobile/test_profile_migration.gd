@@ -7,7 +7,7 @@ func test_fresh_profile_only_has_starter_and_four_derived_flags() -> void:
 	assert_false(ent.ad_free)
 	assert_false(ent.growth_fund_owned)
 	assert_false(ent.starter_pack_claimed)
-	assert_eq(SaveStore.VERSION, 13)
+	assert_eq(SaveStore.VERSION, 14)
 
 func test_all_legacy_versions_preserve_classes_currency_and_equipment() -> void:
 	for version in range(1, 12):
@@ -54,7 +54,7 @@ func test_v12_migration_preserves_earned_roster_without_adding_legacy_or_commerc
 	assert_eq(SaveStore.sanitize(migrated), migrated)
 
 func test_stage_ids_are_canonical_and_mastery_survives_roundtrip() -> void:
-	var p := ProfileState.sanitize({"journey": {"seen_stages": ["1-1", "1-1", "01-1", "7-1", "6-6"], "mastery": {"shield_warden": 14, "bad": 999}}})
+	var p := ProfileState.sanitize({"journey": {"seen_stages": ["1-1", "1-1", "01-1", "7-5", "11-1", "6-6"], "mastery": {"shield_warden": 14, "bad": 999}}})
 	assert_eq(p.journey.seen_stages, ["1-1", "6-6"])
 	assert_eq(p.journey.mastery.shield_warden, 14)
 	assert_false(p.journey.mastery.has("bad"))

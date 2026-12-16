@@ -339,7 +339,7 @@ STORY_C5L6_AFTER_04,那我們吵了一千年……是為了甚麼？,Then what d
 STORY_C5L6_AFTER_05,兩條龍哈哈大笑。山上的雪停了，火也熄了。,Both dragons burst out laughing. Snow and fire calmed at once.,二頭の竜は大笑い。山の雪は止み、炎も静かに消えました。
 STORY_C5L6_AFTER_06,小狗，快騎上我們的背！莫德雷德往卡美洛去了，我們送你飛回去！,"Pup, hop on our backs! Mordred marched on Camelot—we'll fly you straight home!",子犬よ、背中へ乗れ！モードレッドがキャメロットへ向かったぞ、空から送ってやる！
 STORY_C5L6_AFTER_07,這時，卡美洛的城牆上，升起了黑狼的旗子。,"Just then, black wolf banners rose over Camelot's walls.",そのころ、キャメロットの城壁に黒狼の旗が掲げられました。
-STORY_C5_TEASER_01,最終章「卡姆蘭之戰」已經開啟！,"Final Chapter ""Battle of Camlann"" is now unlocked!",最終章「カムランの戦い」が開放されました！
+STORY_C5_TEASER_01,第一部最終章「卡姆蘭之戰」已經開啟！,"The finale of Part One, ""Battle of Camlann"", is now unlocked!",第一部最終章「カムランの戦い」が開放されました！
 STORY_C6_PROLOGUE_01,金毛不在的時候，莫德雷德佔領了卡美洛。,"While Goldie was away, Mordred seized Camelot.",ゴールデンの留守に、モードレッドがキャメロットを占領しました。
 STORY_C6_PROLOGUE_02,他用劍鞘的魔法，召來了一整支影子大軍。,"Using the scabbard's magic, he raised an army of shadows.",鞘の魔法で、大勢の影の軍勢を呼び出したのです。
 STORY_C6_PROLOGUE_03,金毛的朋友們，從四面八方趕了回來。,Goldie's friends hurried back from every corner of the realm.,ゴールデンの仲間たちが、四方八方から駆けつけました。
@@ -403,10 +403,70 @@ STORY_C6L6_AFTER_12,……今天的巡邏，就交給我吧。,…Leave today's 
 STORY_C6L6_AFTER_13,夕陽下，國王又開始追著樹枝跑了。,"Under the golden sunset, the king chased a stick once more.",夕焼けの下、王さまはまた木の枝を追いかけて駆け出しました。
 STORY_C6L6_AFTER_14,莫德雷德看了一眼那根樹枝，悄悄搖了搖尾巴。,Mordred glanced at the flying stick—and quietly wagged his tail.,モードレッドはその枝をちらりと見て、こっそりしっぽを振りました。
 STORY_C6_TEASER_01,樹枝又飛了出去。莫德雷德拍拍身旁的空位，等你入座。,"The stick flies again. Mordred pats the empty seat beside him, waiting for you.",また枝が飛んでいきました。モードレッドが隣の空席を叩いて、あなたを待っています。
-STORY_C6_TEASER_02,《黃金騎士》全劇終。謝謝你和金毛一起走到這裡。,The Golden Knight — Fin. Thank you for journeying with Goldie.,『ゴールデンナイト』完。ゴールデンと一緒に歩いてくれてありがとう。
+STORY_C6_TEASER_02,《黃金騎士》第一部完。秋天，還有新的故事。,The Golden Knight — End of Part One. A new story waits in autumn.,『ゴールデンナイト』第一部 完。秋に、新しい物語が待っています。
 STORY_TIP_15,螃蟹舉起鉗子時打不痛，等牠夾完再打！,"Crabs guard with raised claws—wait till they snap, then strike!",カニがハサミを上げてる間は効きにくいよ。挟んだ後に攻撃！
 STORY_TIP_16,水母放電前，地上會先亮起圓圈。,A ring glows on the floor before jellyfish zap.,クラゲが放電する前、地面に輪が光るよ。
 STORY_TIP_17,雪球掉下來之前，地上會先出現影子。,Watch for shadows on the ground before snowballs land.,雪玉が落ちる前、地面に影が出るから避けよう。
 STORY_TIP_18,不要踩到火蜥蜴留下的火苗喔。,Don't step on the fiery trails left by salamanders!,火トカゲが残す火種を踏まないように気をつけて！
 STORY_TIP_19,影子騎士的盾牌擋正面，繞到旁邊打！,Shadow Knights block from the front—circle to their side!,影の騎士は正面を盾で防ぐよ。横へ回り込んで叩こう！
 STORY_TIP_20,先打倒提燈鬼火，影子就不會一直回復。,Defeat Lantern Wisps first so shadows stop healing.,ちょうちん鬼火を先に倒すと、影が回復しなくなるよ。
+SPEAKER_CROW_KING,鴉王,Crow King,カラスの王
+STORY_C7_PROLOGUE_01,把劍還給湖之後，卡美洛過了一個安靜的夏天。,"After the sword went back to the lake, Camelot had a quiet summer.",剣を湖に返したあと、キャメロットは静かな夏を過ごしました。
+STORY_C7_PROLOGUE_02,秋天來了。麥田上空的鴉群卻一圈一圈地打轉。,"Then autumn came, and the crows circled the wheat field round and round.",秋が来ました。麦畑の空で、カラスの群れがぐるぐる回っています。
+STORY_C7_PROLOGUE_03,往年這時候，山丘上的石中劍會發出光。,"Every year at this time, the sword in the stone would shine on the hill.",毎年この頃、丘の上で石の剣が光っていました。
+STORY_C7_PROLOGUE_04,鴉群看著那道光，就找得到回家的路。,The flock followed that light and found the way home.,群れはその光を見て、帰り道を見つけていたのです。
+STORY_C7_PROLOGUE_05,今年山丘是暗的。鴉王帶著他的帳本來了。,This year the hill is dark. The Crow King has come with his ledger.,今年、丘は暗いまま。カラスの王が帳簿を抱えてやって来ました。
+STORY_C7L1_BEFORE_01,好多烏鴉！牠們也是來撿樹枝的嗎？,So many crows! Are they here to fetch sticks too?,カラスがいっぱい！みんなも枝を拾いに来たの？
+STORY_C7L1_BEFORE_02,不像。牠們在天上繞了整整三天了。,I doubt it. They've been circling for three whole days.,違うようです。もう三日も空を回っています。
+STORY_C7L1_BEFORE_03,完了完了，我們大王真的來了……,"Oh no, oh no. Our king really came...",まずいまずい、うちの大王が本当に来ちゃった……
+STORY_C7L1_BEFORE_04,是鴉王。老國王跟他立過一個約定。,The Crow King. The old king made a pact with him.,カラスの王じゃ。先代の王が彼と約束を結んでおった。
+STORY_C7L1_BEFORE_05,約定？我怎麼從來沒有聽過？,A pact? How come I never heard of it?,約束？そんなの聞いたことないよ？
+STORY_C7L1_BEFORE_06,因為那個約定，是靠那把劍立的。,Because that pact was sealed with the sword.,その約束は、あの剣で結ばれたものじゃからな。
+STORY_C7L1_AFTER_01,牠們不是想打架。牠們是迷路了。,They don't want a fight. They're lost.,けんかしたいんじゃない。迷子なんだ。
+STORY_C7L1_AFTER_02,迷路的時候，誰都會心急。,Anyone gets jumpy when they are lost.,迷子になれば、誰でも焦るものです。
+STORY_C7L1_AFTER_03,一根黑羽毛飄下來，上面寫著：「欠債，還光。」,"A black feather drifts down. It reads: ""Debt due. Pay in light.""",黒い羽根が一枚。「借りは、光で返せ」と書いてあります。
+STORY_C7L1_AFTER_04,還光？可是我沒有光可以還呀。,Pay in light? But I don't have any light.,光で返す？ぼく、光なんて持ってないよ。
+STORY_C7L2_BEFORE_01,救命！牠們說我背叛了三次！,Help! They say I switched sides three times!,助けて！三回も裏切ったって言われてる！
+STORY_C7L2_BEFORE_02,一次是為了香腸。那次我也在場。,Once was for a sausage. I was there.,一回はソーセージ。その場に私もいました。
+STORY_C7L2_BEFORE_03,另外兩次是餅乾和……更大的餅乾。,The other two were a biscuit and... a bigger biscuit.,あと二回はビスケットと……もっと大きいビスケット。
+STORY_C7L2_BEFORE_04,鴉王甚麼都記帳。一筆也不會漏。,The Crow King writes everything down. He never misses a line.,カラスの王は何でも帳簿につける。一行も漏らさぬ。
+STORY_C7L2_BEFORE_05,那我們去跟他說，烏鴉是我們的朋友！,Then let's go tell him the crow is our friend!,じゃあ言いに行こう。カラスはぼくらの友だちだって！
+STORY_C7L2_AFTER_01,烏鴉被鴉群叼走了。樹上只剩一頁帳本。,The flock carried the crow away. One ledger page was left on a branch.,カラスは群れに連れ去られ、枝に帳簿が一枚だけ残りました。
+STORY_C7L2_AFTER_02,「卡美洛：欠光一道。欠了一整個秋天。」,"""Camelot: owes one light. Overdue all autumn.""",「キャメロット：光ひとすじ。秋じゅう未払い」
+STORY_C7L2_AFTER_03,大王，劍已經還給湖了。,"My king, the sword has gone back to the lake.",王さま、剣はもう湖に返しました。
+STORY_C7L2_AFTER_04,我知道。可是欠人家的，不能假裝沒有。,I know. But we can't pretend we owe nothing.,うん。でも借りたものを、なかったことにはできない。
+STORY_C7_CAMP1_01,沒有劍，我是不是當不了國王了？,"Without the sword, can I still be king?",剣がなかったら、ぼくはもう王さまじゃないのかな？
+STORY_C7_CAMP1_02,大王，我從來沒有記過誰欠我香腸。,"My king, I have never kept count of who owes me sausages.",王さま、私は誰にソーセージを貸したか数えたことがありません。
+STORY_C7_CAMP1_03,咦？為甚麼不記？,Huh? Why not?,え？どうして数えないの？
+STORY_C7_CAMP1_04,因為那些香腸不是借出去的，是送的。,Because those sausages were never loans. They were gifts.,貸したのではなく、あげたものだからです。
+STORY_C7_CAMP1_05,嗯。帳本記不了禮物。記住這一句。,Mm. A ledger cannot hold a gift. Remember that.,うむ。帳簿に贈り物は書けぬ。覚えておくのじゃ。
+STORY_C7_CAMP1_06,營火好亮……等一下。營火會發光！,The campfire is so bright... wait. A campfire shines!,たき火、明るいなあ……待って。たき火は光るんだ！
+STORY_C7L3_BEFORE_01,被告：為了零食，背叛三次。認不認？,"The accused: three betrayals, all for snacks. Do you confess?",被告。おやつのために三度の裏切り。認めるか？
+STORY_C7L3_BEFORE_02,認……可是第四次我沒有走。,"I do... but the fourth time, I stayed.",認めます……でも四回目は、逃げませんでした。
+STORY_C7L3_BEFORE_03,第四次沒有記在帳上。不算。,The fourth time is not in the ledger. It does not count.,四回目は帳簿にない。数に入らぬ。
+STORY_C7L3_BEFORE_04,那就現在記。我來當證人！,Then write it down now. I'll be the witness!,じゃあ今つけて。ぼくが証人になる！
+STORY_C7L3_BEFORE_05,沒有劍的小狗，拿甚麼作證？,A pup with no sword. What is your word worth?,剣を持たぬ子犬が、何をもって証言する？
+STORY_C7L3_AFTER_01,烏鴉幫我們看過路，也分過牠的餅乾。,The crow scouted for us. It even shared its biscuit.,カラスは道を見てくれた。ビスケットも分けてくれたよ。
+STORY_C7L3_AFTER_02,那塊餅乾……我本來是想自己吃的。,That biscuit... I was going to eat it myself.,あのビスケット……本当は自分で食べるつもりだった。
+STORY_C7L3_AFTER_03,哼。帳先放著。債呢？光在哪裡？,Hmph. The case can wait. And the debt? Where is the light?,ふん。裁きは保留だ。借りはどうした。光はどこだ？
+STORY_C7L3_AFTER_04,請到山丘上來。今晚就還給你。,Come up to the hill. I'll pay you back tonight.,丘の上に来て。今夜、返すから。
+STORY_C7L4_BEFORE_01,山丘是暗的。你在戲弄一位國王。,The hill is dark. You are mocking a king.,丘は暗い。王をからかっておるのか。
+STORY_C7L4_BEFORE_02,我不會讓劍發光。我只有一根樹枝。,I can't make a sword shine. All I have is a stick.,剣は光らせられない。ぼくには枝が一本あるだけ。
+STORY_C7L4_BEFORE_03,那就用你的國家來抵債！,Then your kingdom will pay the debt!,ならばお前の国で払ってもらう！
+STORY_C7L4_BEFORE_04,大王，先陪他把氣出完吧。,"My king, let him get it out of his system first.",王さま、まずは気がすむまで付き合いましょう。
+STORY_C7L4_BEFORE_05,好！鴉王，來玩！玩完再看我的光！,"Okay! Crow King, let's play! Then I'll show you my light!",うん！カラスの王、遊ぼう！終わったら光を見せるよ！
+STORY_C7L4_AFTER_01,金毛把樹枝插在山丘上。大家一人點了一盞營火燈。,Goldie planted the stick on the hill. Everyone lit a campfire lantern.,ゴールデンは丘に枝を立て、みんなが一つずつ灯りをともしました。
+STORY_C7L4_AFTER_02,一盞、十盞、一百盞。整座山丘亮得像一顆星。,"One, ten, a hundred. The whole hill glowed like a star.",一つ、十、百。丘はまるごと星のように輝きました。
+STORY_C7L4_AFTER_03,……這不是劍的光。,...This is not the light of a sword.,……これは、剣の光ではないな。
+STORY_C7L4_AFTER_04,是大家的光。以後每年秋天都點。,It's everyone's light. We'll light it every autumn.,みんなの光だよ。これから毎年、秋にともすね。
+STORY_C7L4_AFTER_05,這一筆，帳上要怎麼記？,And how shall I enter this in the ledger?,この一件、帳簿にはどう書けばよい？
+STORY_C7L4_AFTER_06,不用記。這不是欠的，是送的。,No need. This is not owed. It is given.,書かなくて結構。これは借りではなく、贈り物です。
+STORY_C7L4_AFTER_07,鴉王把寫著「卡美洛」的那一頁撕了下來。,"The Crow King tore out the page marked ""Camelot"".",カラスの王は「キャメロット」と書かれた頁を破り取りました。
+STORY_C7L4_AFTER_08,帳本不記禮物。小狗國王，明年見。,"A ledger does not record gifts. Pup king, see you next year.",帳簿に贈り物は書かぬ。子犬の王よ、また来年。
+STORY_C7L4_AFTER_09,大王！這次沒有零食，我也想留下來！,"My king! No snacks this time, and I still want to stay!",大王！今回はおやつなしでも、ここにいたいです！
+STORY_C7_TEASER_01,鴉群回家的那一晚，石陣那邊傳來一聲長長的狼嚎。,"The night the crows flew home, a long howl rose from the stone circle.",群れが帰った夜、石の輪の方から長い遠吠えが聞こえました。
+STORY_C7_TEASER_02,……那個聲音。是教我「最強才配當王」的人。,...That voice. The one who taught me only the strongest may rule.,……あの声。「最強の者だけが王だ」と教えた者だ。
+STORY_L5_BEFORE_04,要是讓我們大王知道我在這裡打工……,If our king finds out I am moonlighting here...,ここで働いてるって大王に知られたら……
+STORY_C4_CAMP2_06,這紋章不是他自己刻的。有誰給了他。,He did not carve this crest himself. Someone gave it to him.,この紋章は自分で彫ったものではない。誰かが与えたのじゃ。
+STORY_C4_CAMP1_06,聽說有誰一直在外面替泡泡擋著海。,They say someone outside has been holding back the sea for the bubble.,誰かが外で、泡のために海を支えているそうです。
+STORY_C3L3_AFTER_04,你們有沒有問過，圓桌底下是甚麼？,Has anyone ever asked what lies beneath the Round Table?,円卓の下に何があるか、尋ねたことはありますか？

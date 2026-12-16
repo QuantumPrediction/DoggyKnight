@@ -15,7 +15,7 @@ static func begin(profile: Dictionary, id: Variant, mode: String, chapter: int, 
 	if trial:
 		profile.daily_trial.state = "active"
 		profile.daily_trial.run_id = run_id
-	profile.active_run = {"id": run_id, "character_id": str(id), "mode": mode, "chapter": clampi(chapter, 1, 6), "trial": trial, "status": "active", "cleared": [], "rewards": 0, "endless_wave": 0}
+	profile.active_run = {"id": run_id, "character_id": str(id), "mode": mode, "chapter": clampi(chapter, 1, GameState.CHAPTER_COUNT), "trial": trial, "status": "active", "cleared": [], "rewards": 0, "endless_wave": 0}
 	if mode == "story":
 		profile.story_run = profile.active_run.duplicate(true)
 	profile.journey.runs_started = mini(9999999, int(profile.journey.runs_started) + 1)

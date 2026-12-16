@@ -5,7 +5,9 @@ extends Node
 
 const BASE_STATS: StatBlock = preload("res://data/player/goldie_base_stats.tres")
 ## v2.7:故事模式的總章數(DEV_PLAN 4.14)。選章、存檔、結算一律用這個常數,不要另外寫死。
-const CHAPTER_COUNT: int = 6
+## v1.4 第二部《無劍之王》:隨做好的章遞增(7 → 10),不留空的章;每章的外觀與關數在 ChapterLooks
+## (data/levels/chapter_looks.tres),合約見 docs/requests/20261216-INT-story-arc2.md。
+const CHAPTER_COUNT: int = 7
 
 var equipment: Dictionary = EquipmentInventory.defaults()
 var run_equipment: Dictionary = {}
@@ -38,7 +40,7 @@ var mode: StringName = &"story"   # v2.4:&"story"(第一章)或 &"endless"(無�
 var meta_upgrades: Dictionary = {}   # v2.4:營地訓練的永久等級 {升級 id: 等級},隨存檔保存
 var endless_best: int = 0         # v2.4:無盡試煉最佳波數,隨存檔保存
 var chapters_cleared: int = 0     # v2.6:已打完的最高章數(0 至 CHAPTER_COUNT);打完第 N 章解鎖第 N+1 章,隨存檔保存。
-                                  # chapter 是這一輪正在玩的章(1 至 3),新遊戲時由標題畫面設定,reset_run() 不會改它
+                                  # chapter 是這一輪正在玩的章(1 至 CHAPTER_COUNT),新遊戲時由標題畫面設定,reset_run() 不會改它
 
 
 func _ready() -> void:

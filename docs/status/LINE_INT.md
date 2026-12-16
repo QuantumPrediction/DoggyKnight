@@ -1,4 +1,14 @@
-# Integration checkpoint · `v1.4.0` story arc 2 kickoff (canon + chapter 7 script, docs only) after PR #82 merge order
+# Integration checkpoint · `v1.4.0` story arc 2 batch 1 (chapter 7 playable, 7 chapters / 40 stages, save v14)
+
+## 2026-12-16 · `1.4.0` · 故事第二部第 1 批（第七章可玩）
+
+- **已完成**：`GameState.CHAPTER_COUNT = 7`；`ChapterLooks`（外觀沿用 7→1、每章關數）接到場景、章徽、天氣、掩體、受光、營地、標題、提示、旅途進度與關卡代號驗證；`ChapterData.part_finale`＋結算鍵 `part_complete`（第六章＝第一部完，製作名單後開放第七章）；存檔 v14；第七章 4 關（`build_arc2_levels.py`）、55 句三語對白與四句伏筆（`STORY.md` → `build_story`）；鴉王頭像（裁切、對回調色盤）；字型補 11 字；`DifficultyScaling` 第 7 筆倍率與新的頭目關倍率；匯出讀回 `STORY_ARC2_PCK_OK`；`tests/line_b/test_story_arc2.gd` 11 項，並把只適用第一部的舊測試限定在前六章。
+- **實測**：Godot **`1,539` 項 0 失敗**、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **Android `158,349,048 B`／iOS `158,349,112 B`（`151.01 MiB`）**；5 個 live SDK 旗標 `false`；試玩機器人四種設定都打通第七章。詳見 [`docs/validation/v140-story-arc2/README.md`](../validation/v140-story-arc2/README.md)。
+- **進行中**：無。
+- **被甚麼卡住**：新的場景、插畫、頭像與音樂需要繪圖／作曲工具（這個工作階段沒有）；難度與對白需要真人試玩與母語校對。
+- **下一步**：第八章（外觀借第三章、月狼王）：`STORY.md` 第 24 節對白 → `build_arc2_levels.py` 加表 → `chapter_looks.tres`／`difficulty_scaling.tres` 各加一筆 → `CHAPTER_COUNT = 8` → 補字 → 回歸。
+- **需要擁有人決定**：是否現在為這個分支開 PR；繪圖／影片服務；是否拉近戰鬥鏡頭；TestFlight。
+
 
 ## 2026-12-16 · `1.4.0` · 故事第二部動工（第 0 批，只有文件）
 

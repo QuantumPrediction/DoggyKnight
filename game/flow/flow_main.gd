@@ -90,6 +90,11 @@ extends Node
 ##   - BW4:過關後的對白(story_after)播完,要等對白框淡出(看不見)才出結算;開打前的對白也一樣,
 ##     等淡出之後才發 level_started(標題卡)。正式對白框淡出約 0.18 秒;最多等 story_fade_wait 秒。
 ##   - 無盡試煉:tier 最高到 6,打完第四至六章再加入那一章的敵人、頭目與背景(data/levels/endless.tres)。
+##
+## v1.4 第二部(docs/requests/20261216-INT-story-arc2.md):
+##   - 第七章起每章 4 關、一次營地,關數與營地一律看 ChapterData(level_count、camp_after)。
+##   - 第六章是「第一部完」(ChapterData.part_finale):結算多了 part_complete,預告之後播製作名單、回標題;
+##     第七章已經解鎖,標題預設選它。最後一章(GameState.CHAPTER_COUNT)才是 game_complete。
 signal state_changed(new_state: State)
 
 ## SWITCHING:轉場中(舊畫面不再接受按鈕,新畫面還沒出現)。
@@ -472,6 +477,12 @@ func chapter_count() -> int:
 ## v2.7:這一章是不是最後一章(打完就是全劇終)。
 func is_final_chapter(number: int) -> bool:
 	return number >= GameState.CHAPTER_COUNT
+
+
+## 第二部:這一章是不是「一部」的結尾(第六章 = 第一部完;不是全劇終)。打完之後播製作名單再回標題。
+func is_part_finale(number: int) -> bool:
+	var data := get_chapter_data(number)
+	return data != null and data.part_finale and not is_final_chapter(number)
 
 
 ## v2.6:第 number 章的資料(1 起算;沒有那一章時傳回第一章)。
@@ -1273,6 +1284,7 @@ func _build_result(victory: bool) -> Dictionary:
 		"chapter_count": chapter_count(),
 		"next_chapter_unlocked": victory and chapter.is_last(_level_index) and _run_chapter < chapter_count(),
 		"game_complete": victory and chapter.is_last(_level_index) and is_final_chapter(_run_chapter),
+		"part_complete": victory and chapter.is_last(_level_index) and is_part_finale(_run_chapter),
 	}
 	if victory and hero != null and hero.guard_chances > 0:
 		result["guard_chances"] = hero.guard_chances
@@ -1363,7 +1375,8 @@ func _enter_camp() -> void:
 ## Chapter rewards were saved when the boss fell. The handoff lasts across both story pages.
 func _finish_chapter(resuming: bool = false) -> void:
 	var teaser := chapter.teaser
-	var destination := _open_campaign_credits if is_final_chapter(_run_chapter) else _depart_for_next_chapter
+	var credits := is_final_chapter(_run_chapter) or is_part_finale(_run_chapter)
+	var destination := _open_campaign_credits if credits else _depart_for_next_chapter
 	if can_play_story(teaser) and (not resuming or not GameState.story_seen.has(teaser.id)):
 		_show_page_story(teaser, _go.bind(destination))
 	else:
@@ -2409,6 +2422,9 @@ func _close_credits() -> void:
 func _remove_credits() -> void:
 	if _campaign_credits:
 		_chapter_departure = 0
+		# 第二部:第一部完的製作名單關掉後,標題預設選剛開放的下一章(存檔也記下)
+		if is_part_finale(_run_chapter) and _run_chapter < chapter_count() and _reached_level == 0:
+			_use_chapter(_run_chapter + 1)
 		save_now()
 		show_title()
 		return

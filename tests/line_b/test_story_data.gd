@@ -15,21 +15,25 @@ const SPEAKERS: Array[String] = ["goldie", "bulldog", "merlin", "black_knight", 
 		# v2.6(docs/STORY.md 第 10 節)
 		"lancelot", "gargoyle", "green_knight", "lady_lake", "morgana_true",
 		# v2.7(docs/STORY.md 第 15 節)
-		"tristan", "gawain", "kraken", "red_dragon", "white_dragon", "mordred"]
+		"tristan", "gawain", "kraken", "red_dragon", "white_dragon", "mordred",
+		# v1.4 第二部(docs/STORY.md 第 20 節)
+		"crow_king"]
 ## 章數一律跟 GameState.CHAPTER_COUNT(DEV_PLAN 4.14),不在測試裡另外寫死。
 const CHAPTER_COUNT: int = GameState.CHAPTER_COUNT
 
 
 ## 第 n 章的段落 id(依 docs/STORY.md 的次序):第一章是第 5 節;第 N 章(N ≥ 2)是第 12、17 節的
 ## cN_prologue、cNl1_before、cNl1_after、cNl2_before、cNl2_after、cN_camp1、……、cNl6_after、cN_teaser。
+## v1.4 第二部(第 22 節起):第七章起每章 4 關、一次營地(第 2 關之後),所以每章 11 段、沒有 cN_camp2。
 static func chapter_script_ids(n: int) -> Array[String]:
 	if n == 1:
 		return CHAPTER_1_IDS.duplicate()
+	var rooms := ChapterLooks.rooms(n)
 	var ids: Array[String] = ["c%d_prologue" % n]
-	for m in range(1, 7):
+	for m in range(1, rooms + 1):
 		ids.append("c%dl%d_before" % [n, m])
 		ids.append("c%dl%d_after" % [n, m])
-		if m == 2 or m == 4:
+		if m == 2 or (m == 4 and rooms > 4):
 			ids.append("c%d_camp%d" % [n, 1 if m == 2 else 2])
 	ids.append("c%d_teaser" % n)
 	return ids
@@ -59,7 +63,8 @@ func test_story_md_has_the_expected_scripts() -> void:
 	var doc := StoryDoc.parse()
 	var ids: Array = doc.keys()
 	assert_eq(ids, all_script_ids() as Array, "STORY.md 第 5、12、17 節的段落與次序(%d 章)" % CHAPTER_COUNT)
-	assert_eq(all_script_ids().size(), 16 * CHAPTER_COUNT, "每章 16 段")
+	var part_two := maxi(0, CHAPTER_COUNT - ChapterLooks.PAINTED)
+	assert_eq(all_script_ids().size(), 16 * (CHAPTER_COUNT - part_two) + 11 * part_two, "第一部每章 16 段,第二部每章 11 段")
 	var per_chapter: Array[int] = []
 	for n in range(1, CHAPTER_COUNT + 1):
 		var total := 0
@@ -117,8 +122,10 @@ func test_lines_have_text_portraits_and_pictures() -> void:
 func test_levels_and_chapter_use_the_right_scripts() -> void:
 	for n in range(1, CHAPTER_COUNT + 1):
 		var chapter := load(CHAPTER_PATH % n) as ChapterData
-		assert_eq(chapter.level_count(), 6, "第 %d 章六關" % n)
-		for m in range(1, 7):
+		var rooms := ChapterLooks.rooms(n)
+		assert_eq(rooms, 6 if n <= ChapterLooks.PAINTED else 4, "第一部每章六關,第二部每章四關")
+		assert_eq(chapter.level_count(), rooms, "第 %d 章 %d 關" % [n, rooms])
+		for m in range(1, rooms + 1):
 			var level := chapter.get_level(m - 1)
 			var before := level_script_id(n, m, false)
 			var after := level_script_id(n, m, true)
@@ -139,7 +146,8 @@ func test_levels_and_chapter_use_the_right_scripts() -> void:
 		if chapter.teaser != null:
 			assert_eq(chapter.teaser.id, StringName(teaser))
 		# D 線的營地讀這些檔案(DEV_PLAN 4.11、4.13)
-		for camp in [1, 2]:
+		# 第二部每章四關,只有一次營地
+		for camp in ([1, 2] if n <= ChapterLooks.PAINTED else [1]):
 			var id := "camp%d" % camp if n == 1 else "c%d_camp%d" % [n, camp]
 			var script := _load_script(id)
 			assert_not_null(script, "%s.tres 存在" % id)

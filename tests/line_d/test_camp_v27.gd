@@ -57,7 +57,8 @@ func _skip_story() -> void:
 
 func test_story_for_chapters_four_to_six() -> void:
 	for chapter in range(4, GameState.CHAPTER_COUNT + 1):
-		for camp in [[1, 1], [3, 2]]:
+		# 第二部每章四關,只有一次營地(第 2 關之後)
+		for camp in ([[1, 1], [3, 2]] if chapter <= ChapterLooks.PAINTED else [[1, 1]]):
 			var started := watch_signal(EventBus.dialogue_started)
 			await _enter(chapter, camp[0])
 			var id := "c%d_camp%d" % [chapter, camp[1]]
@@ -331,7 +332,7 @@ func test_scenery_for_chapters_four_to_six() -> void:
 	assert_ne(tops[0], tops[1], "第四、五章顏色不同")
 	assert_ne(tops[1], tops[2], "第五、六章顏色不同")
 	var cfg := load("res://game/camp/camp_config.tres") as CampConfig
-	for chapter in range(4, GameState.CHAPTER_COUNT + 1):
+	for chapter in range(4, ChapterLooks.PAINTED + 1):
 		var palette: Dictionary = cfg.chapter_palettes.get(chapter, {})
 		assert_false(palette.is_empty(), "第 %d 章的顏色在 camp_config.tres" % chapter)
 		for color_key: String in palette:

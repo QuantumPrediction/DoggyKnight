@@ -39,7 +39,9 @@ extends RefCounted
 
 ## 第 9 版:武器與護甲的元素刻印。舊裝備使用目錄的固有元素，等級與收藏保留。
 ## 第 10 版:護陣實戰提示完成旗標；舊存檔預設未完成。
-const VERSION: int = 13
+## 第 14 版(第二部):欄位不變;章數上限跟著 GameState.CHAPTER_COUNT(第七章起)。舊存檔原樣讀入;
+## 已打完第六章(第一部)而且沒有進行中關卡的存檔,chapter 改成 7,標題預設選剛開放的第七章。
+const VERSION: int = 14
 ## 營地訓練等級的上限(存檔清理用;實際上限在 data/progression/meta_upgrades.tres)。
 const MAX_META_LEVEL: int = 99
 const DEFAULT_PATH: String = "user://save.json"
@@ -47,6 +49,8 @@ const MAX_STARS: int = 3
 const DIFFICULTIES: Array[String] = ["normal", "hard", "reinforced"]
 ## 第 5 版存檔(v2.6)的章數。
 const V5_CHAPTER_COUNT: int = 3
+## 第 6 至 13 版存檔(第一部)的章數。
+const V13_CHAPTER_COUNT: int = 6
 
 var path: String
 ## 只給測試用:模擬「寫暫存檔寫到一半 App 就被關掉」。為 true 時 write() 只寫一半就停。
@@ -182,6 +186,10 @@ func read() -> Dictionary:
 	if version < 6 and int(result["chapters_cleared"]) >= V5_CHAPTER_COUNT and int(result["chapter"]) == V5_CHAPTER_COUNT \
 			and int(result["level_index"]) == 0:
 		result["chapter"] = mini(V5_CHAPTER_COUNT + 1, GameState.CHAPTER_COUNT)   # 第 5 版全破:標題預設選第四章
+	if version < 14 and int(result["chapters_cleared"]) >= V13_CHAPTER_COUNT and int(result["chapter"]) == V13_CHAPTER_COUNT \
+			and int(result["level_index"]) == 0 and int(result.get("chapter_departure", 0)) == 0 \
+			and (result.get("checkpoint", {}) as Dictionary).is_empty():
+		result["chapter"] = mini(V13_CHAPTER_COUNT + 1, GameState.CHAPTER_COUNT)  # 第一部全破:標題預設選第七章
 	return result
 
 

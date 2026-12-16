@@ -106,10 +106,14 @@ func _chapter(n: int) -> ChapterData:
 	return load(path) as ChapterData if ResourceLoader.exists(path) else null
 
 
-## 第二章至最後一章。
+## 第一部的章數(每章六關的那六章)。第二部(每章四關)的資料在 test_story_arc2.gd 檢查。
+const PART_ONE: int = 6
+
+
+## 第二章至第一部的最後一章。
 func _new_chapters() -> Array[int]:
 	var result: Array[int] = []
-	for n in range(2, GameState.CHAPTER_COUNT + 1):
+	for n in range(2, PART_ONE + 1):
 		result.append(n)
 	return result
 
@@ -133,8 +137,9 @@ func _enemy_set(waves: Array) -> Array[StringName]:
 
 
 func test_chapter_files() -> void:
-	assert_eq(GameState.CHAPTER_COUNT, 6, "v2.7:六章")
-	for n in range(1, GameState.CHAPTER_COUNT + 1):
+	assert_eq(PART_ONE, ChapterLooks.PAINTED, "v2.7:第一部六章")
+	assert_true(GameState.CHAPTER_COUNT >= PART_ONE)
+	for n in range(1, PART_ONE + 1):
 		var chapter := _chapter(n)
 		assert_not_null(chapter, "chapter_%d.tres" % n)
 		if chapter == null:
@@ -309,7 +314,7 @@ func test_chapters_ramp_and_each_5_is_the_hardest_normal_level() -> void:
 	var hardest_id := &""
 	var hardest := 0.0
 	var fifth_weight: Array[float] = []
-	for n in range(1, GameState.CHAPTER_COUNT + 1):
+	for n in range(1, PART_ONE + 1):
 		var previous := -1.0
 		var chapter_hardest := &""
 		var chapter_max := 0.0

@@ -35,8 +35,9 @@ const PROJECTILES: Array[String] = ["bubble", "ink_blob", "music_note", "snowbal
 		"shadow_slash", "tentacle"]
 
 
+## v2.7 定下六章;第二部(docs/requests/20261216-INT-story-arc2.md)逐章往上加,最多十章。
 func test_chapter_count_is_six() -> void:
-	assert_eq(GameState.CHAPTER_COUNT, 6, "GameState.CHAPTER_COUNT")
+	assert_true(GameState.CHAPTER_COUNT >= 6 and GameState.CHAPTER_COUNT <= 10, "GameState.CHAPTER_COUNT 六至十章")
 	for n in range(1, GameState.CHAPTER_COUNT + 1):
 		assert_ne(tr("CHAPTER_%d" % n), "CHAPTER_%d" % n, "第 %d 章有章名" % n)
 

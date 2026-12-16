@@ -398,7 +398,7 @@ static func unlocked_chapters() -> int:
 
 ## 這一章的標題外觀(背景、角色、飄落物、雲);沒有設定的章用最接近的前一章。
 static func _look(chapter: int) -> Dictionary:
-	for n in range(clampi(chapter, 1, GameState.CHAPTER_COUNT), 0, -1):
+	for n in range(ChapterLooks.of(chapter), 0, -1):      # 第二部沿用 ChapterLooks 指定的那一章
 		if CHAPTER_LOOKS.has(n):
 			return CHAPTER_LOOKS[n]
 	return CHAPTER_LOOKS[1]

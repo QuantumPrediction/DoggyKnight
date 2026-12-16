@@ -153,6 +153,7 @@
 | --- | --- | --- |
 | STORY_L5_BEFORE_01 | merlin | normal |
 | STORY_L5_BEFORE_02 | crow | normal |
+| STORY_L5_BEFORE_04 | crow | normal |
 | STORY_L5_BEFORE_03 | bulldog | serious |
 
 ### `l5_after`
@@ -464,6 +465,7 @@
 | STORY_C3L3_AFTER_01 | lancelot | surprised |
 | STORY_C3L3_AFTER_02 | lady_lake | normal |
 | STORY_C3L3_AFTER_03 | goldie | surprised |
+| STORY_C3L3_AFTER_04 | lady_lake | normal |
 
 ### `c3l4_before`:3-4 水晶洞窟:幻影黑騎士
 
@@ -657,6 +659,7 @@
 | STORY_C4_CAMP1_02 | tristan | serious |
 | STORY_C4_CAMP1_03 | goldie | surprised |
 | STORY_C4_CAMP1_04 | tristan | normal |
+| STORY_C4_CAMP1_06 | tristan | normal |
 | STORY_C4_CAMP1_05 | merlin | worried |
 
 ### `c4l3_before`:4-3 海盜船
@@ -698,6 +701,7 @@
 | 鍵 | speaker | 表情 |
 | --- | --- | --- |
 | STORY_C4_CAMP2_01 | merlin | normal |
+| STORY_C4_CAMP2_06 | merlin | worried |
 | STORY_C4_CAMP2_02 | merlin | worried |
 | STORY_C4_CAMP2_03 | goldie | normal |
 | STORY_C4_CAMP2_04 | bulldog | serious |
@@ -1068,137 +1072,143 @@
 
 | speaker 代號 | 名字(名牌) | 設定 | 表情 |
 | --- | --- | --- | --- |
-| `crow_king` | 鴉王 | 戴著小金冠的老烏鴉,翅膀下夾著一本比自己還大的帳本。講話像在唸條文,其實最怕孩子們迷路。 | `normal`、`angry`、`surprised`、`smile` |
+| `crow_king` | 鴉王 | 墨綠色羽毛的老烏鴉,背著舊皮包(裡面是帳本)和一盞沒有點亮的小提燈。講話像在唸條文,其實最怕孩子們迷路。 | `normal`、`angry`、`surprised`、`happy` |
 | `moon_wolf` | 月狼王 | 銀灰色的巨狼,左耳有一個缺口。相信「最強的才配帶路」,因為他自己就是這樣被留下來的。 | `normal`、`angry`、`smile` |
 | `jellyfish_queen` | 水母女皇 | 半透明的大水母,觸手一直舉著,因為一放下泡泡就會塌。又累又氣,嘴硬。 | `normal`、`angry`、`sleepy` |
 | `azure_salamander` | 蒼焰蜥王 | 藍色火焰的蜥蜴,蒼焰的看守者。說話很慢,一百年沒有人來陪他坐過。 | `normal`、`surprised`、`smile` |
 
-頭像沿用四位頭目既有的圖裁切;**沒有新畫的頭像與章節插畫**(這個工作環境沒有繪圖工具),旁白頁沿用既有的場景畫。
+頭像沿用四位頭目既有的圖裁切(`tools/art/build_story_portraits.py`:同一個裁切,每個表情只換背景色調與一個小記號);
+**沒有新畫的頭像與章節插畫**(這個工作環境沒有繪圖工具),旁白頁沿用既有的繪本插畫。鴉王的外形以既有的頭目圖為準
+(沒有金冠;皮包與提燈是圖上本來就有的)。
 
-## 21. 前六章補的四句伏筆(不改劇情、不改關卡)
+## 21. 前六章補的四句伏筆(不改劇情、不改關卡;已做進遊戲)
 
-| 位置 | 加一句 | 鋪哪一章 |
+| 位置(段落 · 鍵) | 加一句 | 鋪哪一章 |
 | --- | --- | --- |
-| 第一章烏鴉之林 | 烏鴉:「要是讓我們大王知道我在這裡打工……」 | 第七章 |
-| 第四章發現黑狼紋章 | 梅林:「這紋章不是他自己刻的。有誰給了他。」 | 第八章 |
-| 第四章里昂尼斯傳說 | 崔斯坦:「聽說有誰一直在外面替泡泡擋著海。」 | 第九章 |
-| 第三章「圓桌是兩人一起做的」 | 湖中仙女:「你們有沒有問過,圓桌底下是甚麼?」 | 第十章 |
+| 第一章烏鴉之林(`l5_before` · `STORY_L5_BEFORE_04`) | 烏鴉:「要是讓我們大王知道我在這裡打工……」 | 第七章 |
+| 第四章第二次營地(`c4_camp2` · `STORY_C4_CAMP2_06`) | 梅林:「這紋章不是他自己刻的。有誰給了他。」 | 第八章 |
+| 第四章第一次營地(`c4_camp1` · `STORY_C4_CAMP1_06`) | 崔斯坦:「聽說有誰一直在外面替泡泡擋著海。」 | 第九章 |
+| 第三章月光石陣(`c3l3_after` · `STORY_C3L3_AFTER_04`) | 湖中仙女:「你們有沒有問過,圓桌底下是甚麼?」 | 第十章 |
 
-## 22. 第七章「鴉王的帳本」對白腳本(定稿,共 55 句)
+第六章是**第一部完**:`c6_teaser` 的最後一句改成「《黃金騎士》第一部完。秋天,還有新的故事。」,之後照樣播製作名單;
+回到標題時第七章已經開放。`c5_teaser` 的「最終章」改成「第一部最終章」。
 
-下表是繁體中文定稿;做進遊戲時逐句寫入 `i18n/story.csv`(連同英文、日文)與 `data/story/c7*.tres`。
-**這些段落還沒有做進遊戲**,所以段落名稱暫時不用第 5 節的 `###` 標題格式(測試會拿那種標題去核對資料檔);第七章動工時再改成正式格式。
-第七章的同伴是貝德維爾;梅林在場;烏鴉沿用既有的 `crow`。既有角色只用已經畫好的表情(沒有新畫的頭像)。
+## 22. 第七章「鴉王的帳本」對白腳本(定稿,共 55 句;已做進遊戲)
 
-**`c7_prologue`**:第七章開場繪本(第七章新遊戲時,7-1 之前)
+格式同第 5、12、17 節(`tests/line_b/story_doc.gd` 逐句核對 `data/story/c7*.tres`),多了最後一欄繁體中文定稿方便對照;
+實際顯示的三語文字在 `i18n/story.csv`。第二部每章 4 關、一次營地(第 2 關之後),所以只有 `c7_camp1`,沒有 `c7_camp2`。
+第七章的同伴是貝德維爾(蘭斯洛特同行但沒有台詞);梅林在場;烏鴉沿用既有的 `crow`。既有角色只用已經畫好的表情;
+旁白頁沿用既有的繪本插畫(沒有新畫的圖);挑圖時避開畫著莫德雷德軍旗的幾張(`teaser_5`、`c5_ending_3`、`c6_prologue_1`),以免和鴉王的故事混淆。
 
-| 鍵 | speaker | 表情 | 對白(繁體中文定稿) |
-| --- | --- | --- | --- |
-| STORY_C7_PROLOGUE_01 | narrator |  | 把劍還給湖之後,卡美洛過了一個安靜的夏天。 |
-| STORY_C7_PROLOGUE_02 | narrator |  | 秋天來了。麥田上空的鴉群卻一圈一圈地打轉。 |
-| STORY_C7_PROLOGUE_03 | narrator |  | 往年這時候,山丘上的石中劍會發出光。 |
-| STORY_C7_PROLOGUE_04 | narrator |  | 鴉群看著那道光,就找得到回家的路。 |
-| STORY_C7_PROLOGUE_05 | narrator |  | 今年山丘是暗的。鴉王帶著他的帳本來了。 |
+### `c7_prologue`:第七章開場繪本(第七章新遊戲時,7-1 之前)
 
-**`c7l1_before`**:7-1 麥田:打轉的鴉群
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C7_PROLOGUE_01 | narrator |  | round_table_homecoming.webp | 把劍還給湖之後,卡美洛過了一個安靜的夏天。 |
+| STORY_C7_PROLOGUE_02 | narrator |  | c5_prologue_2 | 秋天來了。麥田上空的鴉群卻一圈一圈地打轉。 |
+| STORY_C7_PROLOGUE_03 | narrator |  | prologue_2 | 往年這時候,山丘上的石中劍會發出光。 |
+| STORY_C7_PROLOGUE_04 | narrator |  |  | 鴉群看著那道光,就找得到回家的路。 |
+| STORY_C7_PROLOGUE_05 | narrator |  | c3_prologue_1 | 今年山丘是暗的。鴉王帶著他的帳本來了。 |
 
-| 鍵 | speaker | 表情 | 對白(繁體中文定稿) |
-| --- | --- | --- | --- |
-| STORY_C7L1_BEFORE_01 | goldie | happy | 好多烏鴉!牠們也是來撿樹枝的嗎? |
-| STORY_C7L1_BEFORE_02 | bulldog | serious | 不像。牠們在天上繞了整整三天了。 |
-| STORY_C7L1_BEFORE_03 | crow | normal | 完了完了,我們大王真的來了…… |
-| STORY_C7L1_BEFORE_04 | merlin | normal | 是鴉王。老國王跟他立過一個約定。 |
-| STORY_C7L1_BEFORE_05 | goldie | surprised | 約定?我怎麼從來沒有聽過? |
-| STORY_C7L1_BEFORE_06 | merlin | worried | 因為那個約定,是靠那把劍立的。 |
+### `c7l1_before`:7-1 麥田:打轉的鴉群
 
-**`c7l1_after`**
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C7L1_BEFORE_01 | goldie | happy |  | 好多烏鴉!牠們也是來撿樹枝的嗎? |
+| STORY_C7L1_BEFORE_02 | bulldog | serious |  | 不像。牠們在天上繞了整整三天了。 |
+| STORY_C7L1_BEFORE_03 | crow | normal |  | 完了完了,我們大王真的來了…… |
+| STORY_C7L1_BEFORE_04 | merlin | normal |  | 是鴉王。老國王跟他立過一個約定。 |
+| STORY_C7L1_BEFORE_05 | goldie | surprised |  | 約定?我怎麼從來沒有聽過? |
+| STORY_C7L1_BEFORE_06 | merlin | worried |  | 因為那個約定,是靠那把劍立的。 |
 
-| 鍵 | speaker | 表情 | 對白(繁體中文定稿) |
-| --- | --- | --- | --- |
-| STORY_C7L1_AFTER_01 | goldie | normal | 牠們不是想打架。牠們是迷路了。 |
-| STORY_C7L1_AFTER_02 | bulldog | normal | 迷路的時候,誰都會心急。 |
-| STORY_C7L1_AFTER_03 | narrator |  | 一根黑羽毛飄下來,上面寫著:「欠債,還光。」 |
-| STORY_C7L1_AFTER_04 | goldie | surprised | 還光?可是我沒有光可以還呀。 |
+### `c7l1_after`
 
-**`c7l2_before`**:7-2 烏鴉之林:被抓走的烏鴉
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C7L1_AFTER_01 | goldie | normal |  | 牠們不是想打架。牠們是迷路了。 |
+| STORY_C7L1_AFTER_02 | bulldog | normal |  | 迷路的時候,誰都會心急。 |
+| STORY_C7L1_AFTER_03 | narrator |  | c5_prologue_2 | 一根黑羽毛飄下來,上面寫著:「欠債,還光。」 |
+| STORY_C7L1_AFTER_04 | goldie | surprised |  | 還光?可是我沒有光可以還呀。 |
 
-| 鍵 | speaker | 表情 | 對白(繁體中文定稿) |
-| --- | --- | --- | --- |
-| STORY_C7L2_BEFORE_01 | crow | normal | 救命!牠們說我背叛了三次! |
-| STORY_C7L2_BEFORE_02 | bulldog | normal | 一次是為了香腸。那次我也在場。 |
-| STORY_C7L2_BEFORE_03 | crow | normal | 另外兩次是餅乾和……更大的餅乾。 |
-| STORY_C7L2_BEFORE_04 | merlin | proud | 鴉王甚麼都記帳。一筆也不會漏。 |
-| STORY_C7L2_BEFORE_05 | goldie | happy | 那我們去跟他說,烏鴉是我們的朋友! |
+### `c7l2_before`:7-2 烏鴉之林:被抓走的烏鴉
 
-**`c7l2_after`**
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C7L2_BEFORE_01 | crow | normal |  | 救命!牠們說我背叛了三次! |
+| STORY_C7L2_BEFORE_02 | bulldog | normal |  | 一次是為了香腸。那次我也在場。 |
+| STORY_C7L2_BEFORE_03 | crow | normal |  | 另外兩次是餅乾和……更大的餅乾。 |
+| STORY_C7L2_BEFORE_04 | merlin | proud |  | 鴉王甚麼都記帳。一筆也不會漏。 |
+| STORY_C7L2_BEFORE_05 | goldie | happy |  | 那我們去跟他說,烏鴉是我們的朋友! |
 
-| 鍵 | speaker | 表情 | 對白(繁體中文定稿) |
-| --- | --- | --- | --- |
-| STORY_C7L2_AFTER_01 | narrator |  | 烏鴉被鴉群叼走了。樹上只剩一頁帳本。 |
-| STORY_C7L2_AFTER_02 | goldie | tired | 「卡美洛:欠光一道。欠了一整個秋天。」 |
-| STORY_C7L2_AFTER_03 | bulldog | serious | 大王,劍已經還給湖了。 |
-| STORY_C7L2_AFTER_04 | goldie | normal | 我知道。可是欠人家的,不能假裝沒有。 |
+### `c7l2_after`
 
-**`c7_camp1`**:第七章營地(7-2 之後)
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C7L2_AFTER_01 | narrator |  | teaser_2 | 烏鴉被鴉群叼走了。樹上只剩一頁帳本。 |
+| STORY_C7L2_AFTER_02 | goldie | tired |  | 「卡美洛:欠光一道。欠了一整個秋天。」 |
+| STORY_C7L2_AFTER_03 | bulldog | serious |  | 大王,劍已經還給湖了。 |
+| STORY_C7L2_AFTER_04 | goldie | normal |  | 我知道。可是欠人家的,不能假裝沒有。 |
 
-| 鍵 | speaker | 表情 | 對白(繁體中文定稿) |
-| --- | --- | --- | --- |
-| STORY_C7_CAMP1_01 | goldie | tired | 沒有劍,我是不是當不了國王了? |
-| STORY_C7_CAMP1_02 | bulldog | normal | 大王,我從來沒有記過誰欠我香腸。 |
-| STORY_C7_CAMP1_03 | goldie | surprised | 咦?為甚麼不記? |
-| STORY_C7_CAMP1_04 | bulldog | happy | 因為那些香腸不是借出去的,是送的。 |
-| STORY_C7_CAMP1_05 | merlin | proud | 嗯。帳本記不了禮物。記住這一句。 |
-| STORY_C7_CAMP1_06 | goldie | happy | 營火好亮……等一下。營火會發光! |
+### `c7_camp1`:第七章營地(7-2 之後;第二部每章只有一次營地)
 
-**`c7l3_before`**:7-3 鴉群法庭
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C7_CAMP1_01 | goldie | tired |  | 沒有劍,我是不是當不了國王了? |
+| STORY_C7_CAMP1_02 | bulldog | normal |  | 大王,我從來沒有記過誰欠我香腸。 |
+| STORY_C7_CAMP1_03 | goldie | surprised |  | 咦?為甚麼不記? |
+| STORY_C7_CAMP1_04 | bulldog | happy |  | 因為那些香腸不是借出去的,是送的。 |
+| STORY_C7_CAMP1_05 | merlin | proud |  | 嗯。帳本記不了禮物。記住這一句。 |
+| STORY_C7_CAMP1_06 | goldie | happy |  | 營火好亮……等一下。營火會發光! |
 
-| 鍵 | speaker | 表情 | 對白(繁體中文定稿) |
-| --- | --- | --- | --- |
-| STORY_C7L3_BEFORE_01 | crow_king | normal | 被告:為了零食,背叛三次。認不認? |
-| STORY_C7L3_BEFORE_02 | crow | normal | 認……可是第四次我沒有走。 |
-| STORY_C7L3_BEFORE_03 | crow_king | normal | 第四次沒有記在帳上。不算。 |
-| STORY_C7L3_BEFORE_04 | goldie | serious | 那就現在記。我來當證人! |
-| STORY_C7L3_BEFORE_05 | crow_king | angry | 沒有劍的小狗,拿甚麼作證? |
+### `c7l3_before`:7-3 鴉群法庭
 
-**`c7l3_after`**
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C7L3_BEFORE_01 | crow_king | normal |  | 被告:為了零食,背叛三次。認不認? |
+| STORY_C7L3_BEFORE_02 | crow | normal |  | 認……可是第四次我沒有走。 |
+| STORY_C7L3_BEFORE_03 | crow_king | normal |  | 第四次沒有記在帳上。不算。 |
+| STORY_C7L3_BEFORE_04 | goldie | serious |  | 那就現在記。我來當證人! |
+| STORY_C7L3_BEFORE_05 | crow_king | angry |  | 沒有劍的小狗,拿甚麼作證? |
 
-| 鍵 | speaker | 表情 | 對白(繁體中文定稿) |
-| --- | --- | --- | --- |
-| STORY_C7L3_AFTER_01 | goldie | normal | 烏鴉幫我們看過路,也分過牠的餅乾。 |
-| STORY_C7L3_AFTER_02 | crow | normal | 那塊餅乾……我本來是想自己吃的。 |
-| STORY_C7L3_AFTER_03 | crow_king | normal | 哼。帳先放著。債呢?光在哪裡? |
-| STORY_C7L3_AFTER_04 | goldie | happy | 請到山丘上來。今晚就還給你。 |
+### `c7l3_after`
 
-**`c7l4_before`**:7-4 山丘:鴉王
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C7L3_AFTER_01 | goldie | normal |  | 烏鴉幫我們看過路,也分過牠的餅乾。 |
+| STORY_C7L3_AFTER_02 | crow | normal |  | 那塊餅乾……我本來是想自己吃的。 |
+| STORY_C7L3_AFTER_03 | crow_king | normal |  | 哼。帳先放著。債呢?光在哪裡? |
+| STORY_C7L3_AFTER_04 | goldie | happy |  | 請到山丘上來。今晚就還給你。 |
 
-| 鍵 | speaker | 表情 | 對白(繁體中文定稿) |
-| --- | --- | --- | --- |
-| STORY_C7L4_BEFORE_01 | crow_king | angry | 山丘是暗的。你在戲弄一位國王。 |
-| STORY_C7L4_BEFORE_02 | goldie | normal | 我不會讓劍發光。我只有一根樹枝。 |
-| STORY_C7L4_BEFORE_03 | crow_king | angry | 那就用你的國家來抵債! |
-| STORY_C7L4_BEFORE_04 | bulldog | serious | 大王,先陪他把氣出完吧。 |
-| STORY_C7L4_BEFORE_05 | goldie | happy | 好!鴉王,來玩!玩完再看我的光! |
+### `c7l4_before`:7-4 山丘:鴉王
 
-**`c7l4_after`**:第七章結局
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C7L4_BEFORE_01 | crow_king | angry |  | 山丘是暗的。你在戲弄一位國王。 |
+| STORY_C7L4_BEFORE_02 | goldie | normal |  | 我不會讓劍發光。我只有一根樹枝。 |
+| STORY_C7L4_BEFORE_03 | crow_king | angry |  | 那就用你的國家來抵債! |
+| STORY_C7L4_BEFORE_04 | bulldog | serious |  | 大王,先陪他把氣出完吧。 |
+| STORY_C7L4_BEFORE_05 | goldie | happy |  | 好!鴉王,來玩!玩完再看我的光! |
 
-| 鍵 | speaker | 表情 | 對白(繁體中文定稿) |
-| --- | --- | --- | --- |
-| STORY_C7L4_AFTER_01 | narrator |  | 金毛把樹枝插在山丘上。大家一人點了一盞營火燈。 |
-| STORY_C7L4_AFTER_02 | narrator |  | 一盞、十盞、一百盞。整座山丘亮得像一顆星。 |
-| STORY_C7L4_AFTER_03 | crow_king | surprised | ……這不是劍的光。 |
-| STORY_C7L4_AFTER_04 | goldie | happy | 是大家的光。以後每年秋天都點。 |
-| STORY_C7L4_AFTER_05 | crow_king | normal | 這一筆,帳上要怎麼記? |
-| STORY_C7L4_AFTER_06 | bulldog | happy | 不用記。這不是欠的,是送的。 |
-| STORY_C7L4_AFTER_07 | narrator |  | 鴉王把寫著「卡美洛」的那一頁撕了下來。 |
-| STORY_C7L4_AFTER_08 | crow_king | smile | 帳本不記禮物。小狗國王,明年見。 |
-| STORY_C7L4_AFTER_09 | crow | normal | 大王!這次沒有零食,我也想留下來! |
+### `c7l4_after`:第七章結局
 
-**`c7_teaser`**:第八章預告
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C7L4_AFTER_01 | narrator |  | c6_prologue_2 | 金毛把樹枝插在山丘上。大家一人點了一盞營火燈。 |
+| STORY_C7L4_AFTER_02 | narrator |  |  | 一盞、十盞、一百盞。整座山丘亮得像一顆星。 |
+| STORY_C7L4_AFTER_03 | crow_king | surprised |  | ……這不是劍的光。 |
+| STORY_C7L4_AFTER_04 | goldie | happy |  | 是大家的光。以後每年秋天都點。 |
+| STORY_C7L4_AFTER_05 | crow_king | normal |  | 這一筆,帳上要怎麼記? |
+| STORY_C7L4_AFTER_06 | bulldog | happy |  | 不用記。這不是欠的,是送的。 |
+| STORY_C7L4_AFTER_07 | narrator |  |  | 鴉王把寫著「卡美洛」的那一頁撕了下來。 |
+| STORY_C7L4_AFTER_08 | crow_king | happy |  | 帳本不記禮物。小狗國王,明年見。 |
+| STORY_C7L4_AFTER_09 | crow | normal |  | 大王!這次沒有零食,我也想留下來! |
 
-| 鍵 | speaker | 表情 | 對白(繁體中文定稿) |
-| --- | --- | --- | --- |
-| STORY_C7_TEASER_01 | narrator |  | 鴉群回家的那一晚,石陣那邊傳來一聲長長的狼嚎。 |
-| STORY_C7_TEASER_02 | mordred | normal | ……那個聲音。是教我「最強才配當王」的人。 |
+### `c7_teaser`:第八章預告
+
+| 鍵 | speaker | 表情 | 插畫 | 對白(繁體中文定稿) |
+| --- | --- | --- | --- | --- |
+| STORY_C7_TEASER_01 | narrator |  | c4_ending_3 | 鴉群回家的那一晚,石陣那邊傳來一聲長長的狼嚎。 |
+| STORY_C7_TEASER_02 | mordred | normal |  | ……那個聲音。是教我「最強才配當王」的人。 |
 
 ## 23. 第八至十章的對白
 

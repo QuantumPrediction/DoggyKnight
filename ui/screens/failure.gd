@@ -607,8 +607,9 @@ func _place_advisor(first: bool) -> void:
 ## 這一章可以抽的提示編號。
 static func tips_for_chapter(chapter: int) -> Array[int]:
 	var out: Array[int] = []
-	if TIPS_BY_CHAPTER.has(chapter):
-		out.assign(TIPS_BY_CHAPTER[chapter])
+	var look := ChapterLooks.of(chapter)         # 第二部的敵人沿用同一套外觀的那一章
+	if chapter >= 1 and TIPS_BY_CHAPTER.has(look):
+		out.assign(TIPS_BY_CHAPTER[look])
 	else:
 		for i in range(1, TIP_COUNT + 1):
 			out.append(i)

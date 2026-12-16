@@ -36,7 +36,7 @@ static func shard_clear_hint(profile: Dictionary, cost: int) -> String:
 	if gap == 0:
 		return TranslationServer.translate("UI_CHAR_SHARD_READY")
 	var fresh := ceili(float(gap) / RULES.first_clear_shards)
-	var remaining := GameState.CHAPTER_COUNT * ProfileState.ROOMS_PER_CHAPTER - int(profile.journey.seen_stages.size())
+	var remaining := ChapterLooks.total_rooms(GameState.CHAPTER_COUNT) - int(profile.journey.seen_stages.size())
 	if fresh <= remaining:
 		return TranslationServer.translate("UI_CHAR_SHARD_GAP") % [gap, fresh]
 	var repeats := ceili(float(gap - remaining * RULES.first_clear_shards) / RULES.repeat_clear_shards)
@@ -63,7 +63,7 @@ static func next_goal(profile: Dictionary) -> String:
 	if id != &"":
 		var missing := maxi(0, Characters.get_data(id).shards - int(profile.hero_shards))
 		return trn.call("UI_JOURNEY_TARGET_READY") % Characters.display_name(id) if missing == 0 else trn.call("UI_JOURNEY_TARGET") % [Characters.display_name(id), missing]
-	for chapter in range(1, 7):
-		if not seen.has("%d-6" % chapter):
+	for chapter in range(1, GameState.CHAPTER_COUNT + 1):
+		if not seen.has("%d-%d" % [chapter, ChapterLooks.rooms(chapter)]):
 			return trn.call("UI_JOURNEY_CHAPTER") % chapter
 	return trn.call("UI_JOURNEY_MASTERY_GOAL")

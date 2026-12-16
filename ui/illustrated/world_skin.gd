@@ -28,7 +28,7 @@ const WOODS := ["sword_stone", "wheat_field", "meadow", "farm_fence", "crow_fore
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_texture = StoryArt.world(chapter, level) as AtlasTexture
-	if StoryArt.WORLDS[chapter - 1][level] in WOODS:
+	if StoryArt.world_name(chapter, level) in WOODS:
 		_oak = StoryArt.texture("combat/oak")
 	_install_atmosphere()
 	_install_weather()
@@ -54,7 +54,7 @@ func _exit_tree() -> void:
 
 
 func _install_atmosphere() -> void:
-	var idx := clampi(chapter - 1, 0, CHAPTER_RAY_COLORS.size() - 1)
+	var idx := clampi(ChapterLooks.of(chapter) - 1, 0, CHAPTER_RAY_COLORS.size() - 1)
 	_mat = ShaderMaterial.new()
 	_mat.shader = ATMOSPHERE_SHADER
 	_mat.set_shader_parameter(&"ray_color", CHAPTER_RAY_COLORS[idx])
@@ -68,7 +68,7 @@ func _install_atmosphere() -> void:
 
 # v1.4:每一關自己的天氣層(花瓣、光塵、霧、氣泡、雪、餘燼等)與腳步聲的地面。
 func _install_weather() -> void:
-	var stage := String(StoryArt.WORLDS[chapter - 1][level])
+	var stage := StoryArt.world_name(chapter, level)
 	var weather := BiomeWeather.new()
 	weather.chapter = chapter
 	weather.stage = stage
@@ -82,12 +82,12 @@ func _on_ultimate_used() -> void:
 
 
 func _on_boss_appeared(_enemy_id: StringName) -> void:
-	_glow_color = Color(0.76, 0.38, 0.96) if chapter == 6 else Color(1.0, 0.56, 0.34)
+	_glow_color = Color(0.76, 0.38, 0.96) if ChapterLooks.of(chapter) == 6 else Color(1.0, 0.56, 0.34)
 	_combat_glow = 0.28
 
 
 func _on_boss_phase_changed(_phase: int) -> void:
-	_glow_color = Color(0.92, 0.42, 0.98) if chapter == 6 else Color(1.0, 0.48, 0.28)
+	_glow_color = Color(0.92, 0.42, 0.98) if ChapterLooks.of(chapter) == 6 else Color(1.0, 0.48, 0.28)
 	_combat_glow = 0.36
 
 

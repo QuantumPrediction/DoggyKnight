@@ -13,10 +13,10 @@ static var shadow: Color = Color.WHITE
 static var rim: Color = Color.WHITE
 
 
-## 進入某一章的場地時呼叫;chapter 不在 1 至 6 時用預設的光色。
+## 進入某一章的場地時呼叫;chapter 小於 1 時用預設的光色。第二部沿用 ChapterLooks 指定的那一章。
 static func apply(chapter: int, tuning: FormLightTuning = TUNING) -> void:
 	HdArt.form_enabled = tuning.enabled and not muted
-	var at := chapter - 1
+	var at := ChapterLooks.of(chapter) - 1 if chapter >= 1 else -1
 	key = Vector4(tuning.key_direction.x, tuning.key_direction.y, tuning.shade, tuning.highlight)
 	shadow = tuning.chapter_shadows[at] if at >= 0 and at < tuning.chapter_shadows.size() else tuning.shadow_tint
 	rim = tuning.chapter_rims[at] if at >= 0 and at < tuning.chapter_rims.size() else tuning.rim

@@ -45,7 +45,7 @@ func present(words: String, chapter: int, room: int, endless: bool = false) -> v
 	if endless:
 		_painting.texture = preload("res://assets/illustrated/endless/trial_folio.webp")
 		return
-	var world := StoryArt.world(clampi(chapter, 1, GameState.CHAPTER_COUNT), clampi(room, 0, 5)) as AtlasTexture
+	var world := StoryArt.world(clampi(chapter, 1, GameState.CHAPTER_COUNT), clampi(room, 0, StoryArt.world_count(chapter) - 1)) as AtlasTexture
 	var crop := AtlasTexture.new()
 	crop.atlas = world.atlas
 	crop.region = Rect2(world.region.position, Vector2(world.region.size.x, world.region.size.x * 0.42))

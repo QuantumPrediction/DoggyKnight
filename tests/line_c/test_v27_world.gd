@@ -170,12 +170,14 @@ func test_title_backdrops_for_chapters_four_to_six() -> void:
 		var tex := (t.get_node(^"Backdrop") as TextureRect).texture
 		textures.append(tex)
 		assert_eq(tex.get_size(), Vector2(304, 512), "標題背景 304×512")
-	for n in range(4, GameState.CHAPTER_COUNT + 1):
+	for n in range(4, ChapterLooks.PAINTED + 1):
 		assert_true(ResourceLoader.exists("res://assets/ui/title_bg_%d.png" % n), "第 %d 章的標題背景" % n)
 	assert_ne(textures[0], textures[1], "第四章換成海邊")
 	assert_ne(textures[1], textures[2], "第五章換成雙龍雪山")
 	assert_ne(textures[2], textures[3], "第六章換成阿瓦隆夕陽")
-	assert_eq(textures[3], textures[4])
+	# 第二部:打完第六章,標題換成第七章——借第一章的麥田(ChapterLooks)
+	assert_eq(ChapterLooks.of(7), 1)
+	assert_eq(textures[4], load("res://assets/ui/title_bg.png") as Texture2D, "第七章借第一章的標題背景")
 
 
 func test_chapter_select_fits_small_screen_with_notch_for_long_names() -> void:
@@ -232,17 +234,30 @@ func test_results_game_end_only_after_the_final_chapter() -> void:
 	var r := (load("res://ui/screens/results.tscn") as PackedScene).instantiate() as Control
 	add_child(r)
 	_nodes.append(r)
-	for n in range(3, GameState.CHAPTER_COUNT):
+	for n in range(3, ChapterLooks.PAINTED):
 		r.call(&"setup", {"level_id": "%d-6" % n, "level_name": "LEVEL_%d_6" % n, "time_sec": 60.0, "kills": 5,
 				"is_final": true, "chapter": n, "game_complete": false, "level_index": 5, "level_count": 6})
 		assert_eq((r.get("title_label") as Label).text, tr("UI_CHAPTER_END") % tr("UI_CHAPTER_SHORT_%d" % n),
 				"第 %d 章打完是「第 %d 章 完」" % [n, n])
 		assert_eq((r.get("progress_label") as Label).text, tr("UI_CHAPTER_PROGRESS_N") % [tr("UI_CHAPTER_SHORT_%d" % n), 6, 6])
-	r.call(&"setup", {"level_id": "6-6", "level_name": "LEVEL_6_6", "time_sec": 60.0, "kills": 5, "is_final": true,
-			"chapter": 6, "game_complete": true})
-	assert_eq((r.get("title_label") as Label).text, tr("UI_GAME_END"), "打完第六章是全劇終")
-	r.call(&"setup", {"level_id": "6-6", "level_name": "LEVEL_6_6", "time_sec": 60.0, "kills": 5, "is_final": true})
+	var last := GameState.CHAPTER_COUNT
+	var last_room := ChapterLooks.rooms(last)
+	r.call(&"setup", {"level_id": "%d-%d" % [last, last_room], "level_name": "LEVEL_%d_%d" % [last, last_room],
+			"time_sec": 60.0, "kills": 5, "is_final": true, "chapter": last, "game_complete": true})
+	assert_eq((r.get("title_label") as Label).text, tr("UI_GAME_END"), "打完最後一章是全劇終")
+	r.call(&"setup", {"level_id": "%d-%d" % [last, last_room], "level_name": "LEVEL_%d_%d" % [last, last_room],
+			"time_sec": 60.0, "kills": 5, "is_final": true})
 	assert_eq((r.get("title_label") as Label).text, tr("UI_GAME_END"), "舊資料沒有 game_complete:最後一章最後一關")
+	# 第二部:第六章是「第一部 完」(B 線的 part_complete;舊資料沒有這個鍵也一樣)
+	r.call(&"setup", {"level_id": "6-6", "level_name": "LEVEL_6_6", "time_sec": 60.0, "kills": 5, "is_final": true,
+			"chapter": 6, "game_complete": false, "part_complete": true})
+	assert_eq((r.get("title_label") as Label).text, tr("UI_PART_ONE_END"), "打完第六章是第一部完")
+	r.call(&"setup", {"level_id": "6-6", "level_name": "LEVEL_6_6", "time_sec": 60.0, "kills": 5, "is_final": true})
+	assert_eq((r.get("title_label") as Label).text, tr("UI_PART_ONE_END"), "舊資料沒有 part_complete:第六章最後一關")
+	r.call(&"setup", {"level_id": "6-6", "level_name": "LEVEL_6_6", "time_sec": 60.0, "kills": 5, "is_final": true,
+			"chapter": 6, "game_complete": false, "part_complete": false})
+	assert_eq((r.get("title_label") as Label).text, tr("UI_CHAPTER_END") % tr("UI_CHAPTER_SHORT_6"),
+			"B 線明說不是一部的結尾:照常「第六章 完」")
 	GameState.chapter = 5
 	r.call(&"setup", {"level_name": "LEVEL_5_2", "time_sec": 60.0, "kills": 5, "level_index": 1, "level_count": 6})
 	assert_eq((r.get("progress_label") as Label).text, tr("UI_CHAPTER_PROGRESS_N") % [tr("UI_CHAPTER_SHORT_5"), 2, 6],

@@ -80,3 +80,7 @@
 ## 0.9.0 整合接續（2026-11-20）
 
 擁有人在當前對話直接批准程式、素材、文件、測試及截圖公開至 QuantumPrediction/DoggyKnight 並建立草稿 PR，要求繼續品質工作。0.8.1 已公開為 PR #12。這輪合約 `docs/requests/20261120-INT-build-routes.md` 允許跨流程、進度、UI、資料及存檔整合；新增 `GameState.run_route`，存檔 v11，沿用既有 EventBus 訊號。擁有人要求除非主動索取，不再製作／上傳下載包、獨立進度報告或復原 ZIP；成果保存在儲存庫，回覆保持簡短。最新狀態仍以 `docs/PROJECT_STATE.md` 為準。
+
+## 故事第二部補充（2026-12-16）
+
+擁有人已要求把故事續寫成 10 章（第二部《無劍之王》，四位舊王）。合約 `docs/requests/20261216-INT-story-arc2.md`，故事定稿在 `docs/STORY.md` 第 19 節起。分批製作：第 1 批已完成第七章（`GameState.CHAPTER_COUNT = 7`、存檔 v14）。第二部每章 4 關、一次營地，外觀沿用第一部的章（`ChapterLooks`，`data/levels/chapter_looks.tres`）；關卡由 `tools/story/build_arc2_levels.py` 產生，對白由 `docs/STORY.md` 經 `tests/line_b/tools/build_story.tscn` 產生。寫死「6 章／每章 6 關」的新程式一律改查 `GameState.CHAPTER_COUNT` 與 `ChapterLooks`。新增對白後要用 `tools/rebuild_story_fonts.py --web-project .` 補字。

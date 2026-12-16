@@ -33,12 +33,12 @@ func _ready() -> void:
 	visible = false
 
 func play(chapter_text: String, level_text: String, total: float) -> void:
-	chapter_number = clampi(GameState.chapter, 1, 6)
+	chapter_number = clampi(GameState.chapter, 1, GameState.CHAPTER_COUNT)
 	var parts := level_text.split(" ", false, 1)
 	if parts.size() == 2 and parts[0].contains("-"):
 		var number := parts[0].get_slice("-", 0)
 		if number.is_valid_int():
-			chapter_number = clampi(number.to_int(), 1, 6)
+			chapter_number = clampi(number.to_int(), 1, GameState.CHAPTER_COUNT)
 		chapter_text = "%s  %s" % [chapter_text, parts[0]]
 		level_text = parts[1]
 	chapter_label.text = chapter_text
@@ -85,7 +85,7 @@ func _draw() -> void:
 		return
 	var r := _band_rect()
 	draw_style_box(_plate, r)
-	var tint := StoryArt.CHAPTER_COLORS[chapter_number - 1]
+	var tint := StoryArt.chapter_color(chapter_number)
 	var x := r.position.x + 35.5
 	draw_line(Vector2(x, r.position.y + 9), Vector2(x, r.end.y - 9), Color(tint, 0.7), 0.7, true)
 	draw_texture_rect(Art.chapter(chapter_number), Rect2(r.position + Vector2(3, 7), Vector2(31, 31)), false)

@@ -19,5 +19,6 @@ levels = Array[ExtResource("8_level")]([ExtResource("2_l1"), ExtResource("3_l2")
 camp_after = Array[int]([1, 3])
 prologue = ExtResource("9_prologue")
 teaser = ExtResource("10_teaser")
+part_finale = true
 field_music = &"field_6"
 boss_music = &"boss_6"

@@ -319,10 +319,22 @@ static func is_game_complete(result: Dictionary) -> bool:
 	return bool(result.get("is_final", false)) and chapter_of(result) >= GameState.CHAPTER_COUNT
 
 
-## 打完一章的標題:「第 N 章 完」;打完整個遊戲(game_complete)是「全劇終」。
-static func final_title(chapter: int, game_complete: bool = false) -> String:
+## 第二部:這次是不是打完了「一部」(第六章 = 第一部完;B 線的 part_complete)。
+## 舊資料沒有這個鍵時,打完第一部最後一章(ChapterLooks.PAINTED)的最後一關就算。
+static func is_part_complete(result: Dictionary) -> bool:
+	if is_game_complete(result):
+		return false
+	if result.has("part_complete"):
+		return bool(result["part_complete"])
+	return bool(result.get("is_final", false)) and chapter_of(result) == ChapterLooks.PAINTED
+
+
+## 打完一章的標題:「第 N 章 完」;打完整個遊戲(game_complete)是「全劇終」;打完一部是「第一部 完」。
+static func final_title(chapter: int, game_complete: bool = false, part_complete: bool = false) -> String:
 	if game_complete:
 		return TranslationServer.translate("UI_GAME_END")
+	if part_complete:
+		return TranslationServer.translate("UI_PART_ONE_END")
 	return TranslationServer.translate("UI_CHAPTER_END") % chapter_short(chapter)
 
 
@@ -340,7 +352,7 @@ func _apply() -> void:
 		guard_recap.text = tr("UI_GUARD_RECAP_USED") % [guards, counters] if counters > 0 else tr("UI_GUARD_RECAP_GIVEN") % guards
 	_scroll.scroll_vertical = 0
 	hard_badge.visible = StringName(str(_result.get("difficulty", "normal"))) == &"hard"
-	title_label.text = final_title(chapter_of(_result), is_game_complete(_result)) if is_final else tr("UI_LEVEL_CLEAR")
+	title_label.text = final_title(chapter_of(_result), is_game_complete(_result), is_part_complete(_result)) if is_final else tr("UI_LEVEL_CLEAR")
 	var level_name := String(_result.get("level_name", ""))
 	level_label.text = tr(level_name) if not level_name.is_empty() else ""
 	time_value.text = UiKit.format_time(float(_result.get("time_sec", 0.0)))
@@ -358,7 +370,7 @@ func _apply() -> void:
 	_rest_button.visible = is_final
 	continue_button.custom_minimum_size = Vector2(74, 26) if is_final else UiKit.BUTTON_SIZE
 	continue_button.text = tr("UI_NEXT")
-	if is_final and is_game_complete(_result):
+	if is_final and (is_game_complete(_result) or is_part_complete(_result)):
 		continue_button.text = tr("UI_CAMPAIGN_EPILOGUE")
 		footer_label.text = tr("UI_CAMPAIGN_HOMECOMING")
 	elif is_final:

@@ -172,7 +172,7 @@ func _layout() -> void:
 	_root.position = safe.get_center() - SafeArea.GAME_SIZE * factor * 0.5
 
 static func seal_for(number: int) -> AtlasTexture:
-	var cell := clampi(number, 1, GameState.CHAPTER_COUNT) - 1
+	var cell := ChapterLooks.of(number) - 1   # 第二部沿用同一套外觀的章印
 	var seal := AtlasTexture.new()
 	seal.atlas = SEALS
 	seal.region = Rect2(cell % 3 * 192, floori(cell / 3.0) * 192, 192, 192)
@@ -195,6 +195,9 @@ func select_chapter(value: int) -> void:
 	_seal.texture = seal_for(chapter)
 	for i in _level_buttons.size():
 		var tab := _level_buttons[i]
+		tab.visible = i < _data.level_count()       # 第二部每章 4 關
+		if not tab.visible:
+			continue
 		tab.icon = _thumbnail(StoryArt.world(chapter, i) as AtlasTexture)
 		tab.accessibility_name = tr(_data.get_level(i).display_name)
 	select_level(level)

@@ -56,7 +56,7 @@ func _ready() -> void:
 static func kind_for(chapter_number: int, stage_id: String) -> Kind:
 	if STAGE_KIND.has(stage_id):
 		return STAGE_KIND[stage_id] as Kind
-	return CHAPTER_KIND[clampi(chapter_number - 1, 0, CHAPTER_KIND.size() - 1)]
+	return CHAPTER_KIND[clampi(ChapterLooks.of(chapter_number) - 1, 0, CHAPTER_KIND.size() - 1)]
 
 
 ## 這一刻要畫幾粒(減少動態時減半)。
@@ -147,7 +147,7 @@ func _glint_color() -> Color:
 
 # 花瓣:旋轉的小橢圓,一邊飄一邊翻面。
 func _draw_petals(field: Rect2, t: float, count: int) -> void:
-	var golden := chapter == 6
+	var golden := ChapterLooks.of(chapter) == 6
 	var outer := Color("ffe6a0") if golden else Color("ffd9e2")
 	var inner := Color("fff7d6") if golden else Color("fff4f0")
 	for i in count:

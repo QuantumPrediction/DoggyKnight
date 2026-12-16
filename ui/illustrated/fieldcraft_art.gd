@@ -9,7 +9,7 @@ static func mark(index: int) -> Texture2D:
 	return StoryArt.cell("fieldcraft/insignia", index % 4, floori(index / 4.0), 4, 4)
 
 static func chapter(number: int) -> Texture2D:
-	var index := clampi(number, 1, 6) - 1
+	var index := ChapterLooks.of(number) - 1
 	return StoryArt.cell("fieldcraft/chapters_and_threats", index % 3, floori(index / 3.0), 3, 3)
 
 static func threat(shape_index: int) -> Texture2D:

@@ -18,6 +18,8 @@ const WORLDS: Array = [
 	["golden_beach", "sea_cliffs", "pirate_ship", "coral_reef", "sunken_city", "sunken_palace"],
 	["snowfield", "ice_cave", "hot_springs", "avalanche_pass", "volcano", "dragon_nest"],
 	["camlann_field", "shadow_camp", "occupied_town", "throne_hall", "avalon_gate", "avalon_hill"],
+	# 第二部:每章 4 關,沿用既有的場景畫(docs/STORY.md 第 19 節)。
+	["wheat_field", "crow_forest", "meadow", "sword_stone"],
 ]
 const CHAPTER_COLORS: Array[Color] = [Color("d7ba65"), Color("92aeaa"), Color("80bdc3"), Color("dca77c"), Color("a5c7d7"), Color("c98b66")]
 const CAST: Dictionary = {
@@ -244,7 +246,7 @@ static func actor(code: String, pose: int = 0) -> Texture2D:
 	return cell(entry[0], clampi(pose, 0, 3), entry[1], 4, int(entry[2]) if entry.size() > 2 else 4)
 
 static func world(chapter: int, level: int) -> Texture2D:
-	var c := clampi(chapter, 1, 6)
+	var c := clampi(chapter, 1, WORLDS.size())
 	var rooms: Array = WORLDS[c - 1]
 	var l := clampi(level, 0, rooms.size() - 1)
 	var hd_key := "hd_world:%d:%d" % [c, l]
@@ -258,6 +260,14 @@ static func world(chapter: int, level: int) -> Texture2D:
 		wrapped.filter_clip = true
 		_cells[hd_key] = wrapped
 		return wrapped
+	if c > ChapterLooks.PAINTED:
+		# 第二部沒有自己的舊版場景圖集:用同一個場景在前六章的那一格。
+		for painted in ChapterLooks.PAINTED:
+			var at: int = (WORLDS[painted] as Array).find(rooms[l])
+			if at >= 0:
+				return cell("chapter_%d" % (painted + 1), at % 3, at / 3, 3, 2)
+		c = ChapterLooks.of(c)
+		l = clampi(l, 0, 5)
 	return cell("chapter_%d" % c, l % 3, l / 3, 3, 2)
 
 const HUD_EMBLEMS: Dictionary = {
@@ -274,6 +284,22 @@ static func ui_icon(id: String) -> Texture2D:
 		return null
 	var i: int = UI[normalized]
 	return cell("ui_icons", i % 4, i / 4)
+
+## 第 chapter 章有幾個場景(第一部 6 個,第二部 4 個)。
+static func world_count(chapter: int) -> int:
+	return (WORLDS[clampi(chapter, 1, WORLDS.size()) - 1] as Array).size()
+
+
+## 第 chapter 章第 level 關(0 起算)的場景 id。
+static func world_name(chapter: int, level: int) -> String:
+	var rooms: Array = WORLDS[clampi(chapter, 1, WORLDS.size()) - 1]
+	return String(rooms[clampi(level, 0, rooms.size() - 1)])
+
+
+## 這一章的代表色(第二部沿用 ChapterLooks 指定的那一章)。
+static func chapter_color(chapter: int) -> Color:
+	return CHAPTER_COLORS[ChapterLooks.of(chapter) - 1]
+
 
 static func world_id(id: String) -> Vector2i:
 	for c in WORLDS.size():

@@ -820,7 +820,7 @@ func _pick_minigame() -> void:
 
 ## v2.6 DV2:把這一章的顏色(CampConfig.chapter_palettes)套到一份複製的設定上。
 func _apply_chapter_palette() -> void:
-	var palette: Dictionary = config.chapter_palettes.get(GameState.chapter, {})
+	var palette: Dictionary = config.chapter_palettes.get(ChapterLooks.of(GameState.chapter), {})
 	if palette.is_empty():
 		return
 	config = config.duplicate() as CampConfig
@@ -1511,7 +1511,7 @@ func _draw_front() -> void:
 	# 螢火蟲:在草地與夜空交界附近慢慢飛,一閃一閃
 	var area := Rect2(0, _sky.horizon_y - 50.0, SafeArea.get_screen_size().x, 110.0)
 	# 第三章是湖邊的藍色小水光(chapter_palettes 的 firefly_color)
-	var palette: Dictionary = config.chapter_palettes.get(GameState.chapter, {})
+	var palette: Dictionary = config.chapter_palettes.get(ChapterLooks.of(GameState.chapter), {})
 	var bug: Color = palette.get("firefly_color", Color(0.95, 1.0, 0.6))
 	for f in _fireflies:
 		var t := _time * f.w
@@ -1525,7 +1525,7 @@ func _draw_front() -> void:
 	# v2.7:第五章的飄雪、第六章飄落的葉子(在角色前面;不蓋到標題與選單)
 	var top := _sky.top_y - 16.0
 	var weather := Rect2(0, top, SafeArea.get_screen_size().x, maxf(_menu_rest.y - 4.0 - top, 1.0))
-	CampChapterScenes.draw_front(_front, GameState.chapter, _time, weather, palette)
+	CampChapterScenes.draw_front(_front, ChapterLooks.of(GameState.chapter), _time, weather, palette)
 	_draw_living_trophy_hall()
 	# 鬥牛犬的「汪!」
 	if _bark_left > 0.0 and is_bulldog_visible() and _company == null:

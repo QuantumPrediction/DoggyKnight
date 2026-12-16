@@ -62,7 +62,7 @@ const HERO_POWER_BONUS := {
 
 
 static func chapter_counter(chapter: int) -> Dictionary:
-	var clamped := clampi(chapter, 1, GameState.CHAPTER_COUNT)
+	var clamped := ChapterLooks.of(chapter)      # 第二部的敵人沿用同一套外觀的那一章
 	return (CHAPTER_COUNTERS.get(clamped, CHAPTER_COUNTERS[1]) as Dictionary).duplicate(true)
 
 

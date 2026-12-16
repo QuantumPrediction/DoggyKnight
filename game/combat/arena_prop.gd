@@ -40,13 +40,14 @@ var _heal_timer: float = 1.2
 var _sprite: Sprite2D
 
 
-static func layout_for(chapter: int, level_index: int) -> Array[Dictionary]:
-	var ch := clampi(chapter, 1, GameState.CHAPTER_COUNT)
+## boss_room:這一關是不是頭目關(第一部的頭目關是第 6 關;第二部每章 4 關,由 LevelData.is_boss 決定)。
+static func layout_for(chapter: int, level_index: int, boss_room: bool = false) -> Array[Dictionary]:
+	var ch := ChapterLooks.of(chapter)
 	var pair: Array = CHAPTER_PAIRINGS.get(ch, [&"hay_bale", &"supply_crate"])
 	var primary: StringName = pair[0]
 	var secondary: StringName = pair[1]
 	# Boss rooms keep a wide central corridor (>96px clear) with symmetrical flank cover.
-	if level_index >= 5:
+	if level_index >= 5 or boss_room:
 		return [
 			{"id": primary, "position": Vector2(34.0, 152.0)},
 			{"id": secondary, "position": Vector2(146.0, 152.0)},

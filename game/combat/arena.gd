@@ -251,12 +251,12 @@ func clear_props() -> void:
 			node.queue_free()
 
 
-func setup_stage_props(chapter: int, level_index: int) -> void:
+func setup_stage_props(chapter: int, level_index: int, boss_room: bool = false) -> void:
 	FormLight.apply(chapter)
 	clear_props()
 	if entities == null:
 		return
-	for spec in ArenaProp.layout_for(chapter, level_index):
+	for spec in ArenaProp.layout_for(chapter, level_index, boss_room):
 		var prop := ArenaProp.new()
 		prop.setup(spec.id, spec.position)
 		entities.add_child(prop)
@@ -539,7 +539,7 @@ func is_boss_cinema_active() -> bool:
 
 func stamp_paw(world_pos: Vector2, heading: Vector2) -> void:
 	if paw_trail != null and is_instance_valid(paw_trail):
-		paw_trail.stamp(world_pos, heading, GameState.chapter)
+		paw_trail.stamp(world_pos, heading, ChapterLooks.of(GameState.chapter))
 	Footsteps.step()
 
 
@@ -556,7 +556,7 @@ func play_phase_beat(phase: int) -> void:
 	if phase < 2:
 		return
 	_beat_left = maxf(0.05, phase_beat_time)
-	var glow := Color(0.92, 0.42, 0.98) if GameState.chapter == 6 else Color(1.0, 0.5, 0.28)
+	var glow := Color(0.92, 0.42, 0.98) if ChapterLooks.of(GameState.chapter) == 6 else Color(1.0, 0.5, 0.28)
 	if ControlsConfig.reduce_flashes():
 		return
 	var vignette := PhaseVignette.new()
@@ -584,7 +584,7 @@ func _on_boss_phase_changed(phase: int) -> void:
 	for node in get_enemies():
 		var boss := node as BossBase
 		if boss != null and is_instance_valid(boss) and not boss.is_queued_for_deletion():
-			var key := &"boss_late" if GameState.chapter == 6 else &"boss"
+			var key := &"boss_late" if ChapterLooks.of(GameState.chapter) == 6 else &"boss"
 			ultimate_cinema.pulse(boss.global_position + Vector2(0, -12), tune.pulse_radius, tune.palettes.get(key, []), tune.boss_phase_power)
 			break
 

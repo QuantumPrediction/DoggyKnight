@@ -3,6 +3,14 @@ const PATH := "user://mobile-unlock-test.json"
 func after_each() -> void:
 	SaveStore.new(PATH).delete()
 
+## 全部故事關卡的代號(第一部每章六關,第二部每章四關;見 ChapterLooks)。
+func _all_stages() -> Array[String]:
+	var out: Array[String] = []
+	for chapter in range(1, GameState.CHAPTER_COUNT + 1):
+		for room in range(1, ChapterLooks.rooms(chapter) + 1):
+			out.append("%d-%d" % [chapter, room])
+	return out
+
 func test_coin_transaction_commits_once_and_roundtrips() -> void:
 	var save := SaveStore.sanitize({})
 	save.equipment.coins = 600
@@ -58,9 +66,8 @@ func test_shard_route_uses_available_story_clears_and_current_balance() -> void:
 	var cost := Characters.get_data(&"forest_ranger").shards
 	assert_eq(JourneyProgression.shard_clear_hint(profile, cost), tr("UI_CHAR_SHARD_GAP") % [45, 5])
 	profile.hero_shards = 34
-	for chapter in range(1, 7):
-		for room in range(1, 7):
-			profile.journey.seen_stages.append("%d-%d" % [chapter, room])
+	for stage in _all_stages():
+		profile.journey.seen_stages.append(stage)
 	assert_eq(JourneyProgression.shard_clear_hint(profile, cost), tr("UI_CHAR_REPEAT_GAP") % [11, 6])
 	profile.hero_shards = cost
 	assert_eq(JourneyProgression.shard_clear_hint(profile, cost), tr("UI_CHAR_SHARD_READY"))
@@ -70,10 +77,9 @@ func test_mixed_route_on_a_returning_save_and_target_after_purchase() -> void:
 	var wallet := EquipmentInventory.defaults()
 	profile.journey.target_character = "forest_ranger"
 	profile.hero_shards = 34
-	for chapter in range(1, 7):
-		for room in range(1, 7):
-			if chapter < 6 or room < 6:
-				profile.journey.seen_stages.append("%d-%d" % [chapter, room])
+	for stage in _all_stages():
+		if stage != "6-6":
+			profile.journey.seen_stages.append(stage)
 	assert_eq(JourneyProgression.recruitment_target(profile), &"forest_ranger")
 	assert_eq(JourneyProgression.shard_clear_hint(profile, 45), tr("UI_CHAR_MIXED_GAP") % [11, 1, 1])
 	RunAccess.begin(profile, &"golden_knight", "story", 6, "return")
@@ -108,7 +114,10 @@ func test_hint_matches_shortest_clear_mix_for_both_prices_at_every_balance() -> 
 	var stages: Array = profile.journey.seen_stages
 	var fresh_reward := JourneyProgression.RULES.first_clear_shards
 	var replay_reward := JourneyProgression.RULES.repeat_clear_shards
-	for seen in range(37):
+	var all := _all_stages()
+	var total := all.size()
+	assert_eq(total, ChapterLooks.total_rooms(GameState.CHAPTER_COUNT))
+	for seen in range(total + 1):
 		for id in [&"moon_sage", &"forest_ranger"]:
 			var cost := Characters.get_data(id).shards
 			for balance in range(cost + 1):
@@ -116,7 +125,7 @@ func test_hint_matches_shortest_clear_mix_for_both_prices_at_every_balance() -> 
 				var gap := cost - balance
 				var expected := tr("UI_CHAR_SHARD_READY")
 				for clears in range(1, gap + 1):
-					var new_rooms := mini(clears, 36 - seen)
+					var new_rooms := mini(clears, total - seen)
 					var repeats := clears - new_rooms
 					if fresh_reward * new_rooms + replay_reward * repeats < gap:
 						continue
@@ -128,8 +137,8 @@ func test_hint_matches_shortest_clear_mix_for_both_prices_at_every_balance() -> 
 						expected = tr("UI_CHAR_MIXED_GAP") % [gap, new_rooms, repeats]
 					break
 				assert_eq(JourneyProgression.shard_clear_hint(profile, cost), expected)
-		if seen < 36:
-			stages.append("%d-%d" % [floori(seen / 6.0) + 1, seen % 6 + 1])
+		if seen < total:
+			stages.append(all[seen])
 
 func test_completed_map_recruits_both_from_zero_in_38_replays() -> void:
 	var p := ProfileState.defaults()

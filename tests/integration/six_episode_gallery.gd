@@ -47,7 +47,7 @@ func _run() -> void:
 			var box := flow.get_dialogue_box()
 			if flow.get_story_id() == &"c6_teaser":
 				await _frames(120)
-				if tr("STORY_C6_TEASER_02") != "《黃金騎士》全劇終。謝謝你和金毛一起走到這裡。":
+				if tr("STORY_C6_TEASER_02") != "《黃金騎士》第一部完。秋天，還有新的故事。":
 					push_error("Reimport the final story translations before rendering")
 					get_tree().quit(2)
 					return

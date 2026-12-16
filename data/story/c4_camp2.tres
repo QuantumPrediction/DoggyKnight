@@ -13,21 +13,27 @@ text_key = "STORY_C4_CAMP2_01"
 script = ExtResource("2_line")
 speaker = &"merlin"
 expression = &"worried"
-text_key = "STORY_C4_CAMP2_02"
+text_key = "STORY_C4_CAMP2_06"
 
 [sub_resource type="Resource" id="line_03"]
+script = ExtResource("2_line")
+speaker = &"merlin"
+expression = &"worried"
+text_key = "STORY_C4_CAMP2_02"
+
+[sub_resource type="Resource" id="line_04"]
 script = ExtResource("2_line")
 speaker = &"goldie"
 expression = &"normal"
 text_key = "STORY_C4_CAMP2_03"
 
-[sub_resource type="Resource" id="line_04"]
+[sub_resource type="Resource" id="line_05"]
 script = ExtResource("2_line")
 speaker = &"bulldog"
 expression = &"serious"
 text_key = "STORY_C4_CAMP2_04"
 
-[sub_resource type="Resource" id="line_05"]
+[sub_resource type="Resource" id="line_06"]
 script = ExtResource("2_line")
 speaker = &"tristan"
 expression = &"happy"
@@ -36,5 +42,5 @@ text_key = "STORY_C4_CAMP2_05"
 [resource]
 script = ExtResource("1_script")
 id = &"c4_camp2"
-lines = Array[ExtResource("2_line")]([SubResource("line_01"), SubResource("line_02"), SubResource("line_03"), SubResource("line_04"), SubResource("line_05")])
+lines = Array[ExtResource("2_line")]([SubResource("line_01"), SubResource("line_02"), SubResource("line_03"), SubResource("line_04"), SubResource("line_05"), SubResource("line_06")])
 skippable = true

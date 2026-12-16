@@ -72,9 +72,11 @@ func _expected_stories(n: int) -> PackedStringArray:
 	return ids
 
 
+## 第一部的六章(每章六關、兩次營地)。第二部(每章四關)在 test_story_arc2.gd。
 func test_each_chapter_plays_from_level_1_to_the_ending() -> void:
 	var last := GameState.CHAPTER_COUNT
-	for n in range(1, last + 1):
+	var part_one := ChapterLooks.PAINTED
+	for n in range(1, part_one + 1):
 		reset_settings()
 		GameState.chapters_cleared = n - 1
 		GameState.chapter_cleared = n > 1
@@ -91,7 +93,7 @@ func test_each_chapter_plays_from_level_1_to_the_ending() -> void:
 		assert_eq(ids, want, "第 %d 章的六關" % n)
 		assert_eq(started.count, 6)
 		var expected := _expected_stories(n)
-		if n < last:
+		if n < part_one:
 			expected.append("c%d_prologue" % (n + 1))
 		assert_eq(_stories, expected, "第 %d 章的對白次序(開場繪本 → 每關前後 → 結局 → 預告)" % n)
 		for i in results.size():
@@ -101,20 +103,22 @@ func test_each_chapter_plays_from_level_1_to_the_ending() -> void:
 			assert_eq(results[i]["is_final"], i == 5)
 			assert_eq(results[i]["next_chapter_unlocked"], i == 5 and n < last, "第 %d 章結算:解鎖下一章" % n)
 			assert_eq(results[i]["game_complete"], i == 5 and n == last, "第 %d 章結算:全劇終只在最後一章" % n)
+			assert_eq(results[i]["part_complete"], i == 5 and n == part_one, "第 %d 章結算:第一部完只在第六章" % n)
 			assert_eq(results[i]["level_count"], 6)
 		assert_eq(results[5]["chapters_cleared"], n, "結算時已經記下")
 		assert_eq(GameState.chapters_cleared, n, "打完第 %d 章" % n)
 		assert_true(GameState.chapter_cleared, "chapter_cleared 保持 true")
 		var saved := read_save()
 		assert_eq(saved["chapters_cleared"], n, "存檔記下 chapters_cleared")
-		assert_eq(GameState.chapter, mini(n + 1, last), "標題預設選剛解鎖的章(全破之後留在最後一章)")
+		# 第六章(第一部完)先播製作名單,關掉之後才換到第七章(見 test_clearing_chapter_6_is_the_end_of_part_one)
+		assert_eq(GameState.chapter, n + 1 if n < part_one else n, "下一章的序幕開始時已經換章")
 		assert_eq(saved["chapter_departure"], n, "新章序幕與片尾可關閉重開")
 		assert_eq(saved["chapter"], n)
 		assert_true(flow.has_save())
-		if n < last:
+		if n < part_one:
 			assert_eq(flow.state, FlowMain.State.STORY)
 		else:
-			assert_true(flow.get_credits() != null)
+			assert_true(flow.get_credits() != null, "第一部完:製作名單")
 		flow.queue_free()
 		flow = null
 		await wait_frames(2)
@@ -323,7 +327,7 @@ func test_chapter_music_and_fallback() -> void:
 func test_every_chapter_has_its_music_with_fallback() -> void:
 	make_flow()
 	await wait_frames(1)
-	for n in range(1, GameState.CHAPTER_COUNT + 1):
+	for n in range(1, ChapterLooks.PAINTED + 1):
 		var data := flow.get_chapter_data(n)
 		var field := &"field" if n == 1 else StringName("field_%d" % n)
 		var boss := &"boss" if n == 1 else StringName("boss_%d" % n)
@@ -335,6 +339,16 @@ func test_every_chapter_has_its_music_with_fallback() -> void:
 		assert_eq(flow.call(&"_level_track", data.get_level(0)), &"field", "%s 不存在 → field" % field)
 		assert_eq(flow.call(&"_level_track", data.get_level(5)), &"boss", "%s 不存在 → boss" % boss)
 	music_log.missing = PackedStringArray()
+	# 第二部沿用它借用外觀那一章的音樂(第七章 → 第一章的 field / boss)
+	for n in range(ChapterLooks.PAINTED + 1, GameState.CHAPTER_COUNT + 1):
+		var data := flow.get_chapter_data(n)
+		var look := ChapterLooks.of(n)
+		var field := &"field" if look == 1 else StringName("field_%d" % look)
+		var boss := &"boss" if look == 1 else StringName("boss_%d" % look)
+		var rooms := data.level_count()
+		for m in rooms - 1:
+			assert_eq(flow.call(&"_level_track", data.get_level(m)), field, "%s 播 %s" % [data.get_level(m).id, field])
+		assert_eq(flow.call(&"_level_track", data.get_level(rooms - 1)), boss, "第 %d 章頭目關播 %s" % [n, boss])
 
 
 func test_real_music_files_decide_the_fallback() -> void:
@@ -433,8 +447,10 @@ func test_endless_adds_chapters_4_to_6() -> void:
 			if e.enemy_id == &"red_dragon" or e.enemy_id == &"white_dragon":
 				dragons += e.count
 		assert_eq(dragons, 1, "第 %d 波只有一條龍" % wave)
+	# 第二部沿用第一部的 36 張場景,無盡試煉不會多出新背景
 	for tier in range(1, GameState.CHAPTER_COUNT + 1):
-		assert_eq(data.backgrounds_for(tier).size(), 6 * tier, "打完第 %d 章:%d 張背景" % [tier, 6 * tier])
+		var want := 6 * mini(tier, ChapterLooks.PAINTED)
+		assert_eq(data.backgrounds_for(tier).size(), want, "打完第 %d 章:%d 張背景" % [tier, want])
 
 
 func test_endless_backgrounds_follow_chapters_cleared() -> void:
@@ -505,17 +521,17 @@ func test_stand_in_title_goes_up_to_the_last_chapter() -> void:
 	assert_eq(title.call(&"max_chapter"), GameState.CHAPTER_COUNT)
 	for i in GameState.CHAPTER_COUNT + 2:
 		title.call(&"pick_chapter", 1)
-	assert_eq(title.get(&"selected_chapter"), GameState.CHAPTER_COUNT, "最多第六章")
+	assert_eq(title.get(&"selected_chapter"), GameState.CHAPTER_COUNT, "最多到最後一章")
 	GameState.chapters_cleared = GameState.CHAPTER_COUNT
 	await wait_frames(1)
 	title.call(&"pick_chapter", 1)
-	assert_eq(title.get(&"selected_chapter"), GameState.CHAPTER_COUNT, "全破之後也只到第六章")
+	assert_eq(title.get(&"selected_chapter"), GameState.CHAPTER_COUNT, "全破之後也只到最後一章")
 	assert_eq(flow.max_selectable_chapter(), GameState.CHAPTER_COUNT)
 	var started := watch_signal(EventBus.level_started)
 	title.call(&"_new_game", &"normal")
 	assert_true(await wait_until(in_level))
-	assert_eq(started.last_args(), [&"6-1"])
-	assert_eq(get_tree().get_node_count_in_group(&"companion"), 2, "6-1:貝德維爾與蘭斯洛特")
+	assert_eq(started.last_args(), [StringName("%d-1" % GameState.CHAPTER_COUNT)])
+	assert_eq(get_tree().get_node_count_in_group(&"companion"), 2, "最後一章第一關:貝德維爾與蘭斯洛特")
 
 
 # --- v2.7 六章(BW3、BW7) ---
@@ -545,7 +561,7 @@ func test_version_5_saves_open_chapter_4() -> void:
 	assert_true(store.write_data({"level_index": 4, "chapter": 6, "chapters_cleared": 5, "chapter_cleared": true}))
 	data = store.read()
 	assert_eq(data["version"], SaveStore.VERSION)
-	assert_eq(SaveStore.VERSION, 13)
+	assert_eq(SaveStore.VERSION, 14)
 	assert_eq(data["chapter"], 6)
 	assert_eq(data["chapters_cleared"], 5)
 	# 開機:第 5 版全破的存檔 → 標題可以選到第四章、預設第四章;沒有要繼續的關卡
@@ -561,7 +577,7 @@ func test_version_5_saves_open_chapter_4() -> void:
 	var started := watch_signal(EventBus.level_started)
 	assert_true(await start_new_game())
 	assert_eq(started.last_args(), [&"4-1"])
-	assert_eq(read_save()["version"], 13, "寫回時保留元素刻印與護陣提示完成狀態")
+	assert_eq(read_save()["version"], SaveStore.VERSION, "寫回時保留元素刻印與護陣提示完成狀態")
 	assert_eq(read_save()["chapter"], 4)
 
 
@@ -604,7 +620,7 @@ func test_continue_into_later_chapters_with_their_companions() -> void:
 
 ## BW3:第六章的最後一關 = 全劇終(game_complete);之後播 c6_teaser(全破之後的訊息)再回標題,
 ## 標題停在第六章。替身結算顯示「THE END」。
-func test_clearing_chapter_6_is_the_end_of_the_story() -> void:
+func test_clearing_chapter_6_is_the_end_of_part_one() -> void:
 	SaveStore.new(SAVE_PATH).write_data({"level_index": 5, "chapter": 6, "chapters_cleared": 5,
 			"chapter_cleared": true})
 	make_flow(true, 1234, true)
@@ -619,22 +635,24 @@ func test_clearing_chapter_6_is_the_end_of_the_story() -> void:
 	var result := flow.get_last_result()
 	assert_eq(result["level_id"], &"6-6")
 	assert_true(result["is_final"])
-	assert_true(result["game_complete"], "全劇終")
-	assert_false(result["next_chapter_unlocked"], "沒有第七章")
-	assert_eq(result["chapters_cleared"], GameState.CHAPTER_COUNT)
-	assert_eq(GameState.chapters_cleared, GameState.CHAPTER_COUNT)
-	assert_true(_screen_has_text(flow.get_screen(), "THE END"), "替身結算:THE END")
+	# 第二部:第六章是「第一部完」,不再是全劇終(全劇終在最後一章,見 test_story_arc2.gd)
+	assert_false(result["game_complete"], "還有第二部")
+	assert_true(result["part_complete"], "第一部完")
+	assert_true(result["next_chapter_unlocked"], "第七章開放")
+	assert_eq(result["chapters_cleared"], 6)
+	assert_eq(GameState.chapters_cleared, 6)
+	assert_true(_screen_has_text(flow.get_screen(), "PART ONE"), "替身結算:PART ONE END")
 	assert_true(_stories.has("c6l6_after"), "結局在結算之前")
 	flow.get_screen().emit_signal(&"continue_pressed")
 	assert_true(await wait_until(func() -> bool: return flow.is_story_playing() and flow.get_story_id() == &"c6_teaser"),
-			"結算之後:全破之後的訊息")
+			"結算之後:第一部完的訊息")
 	skip_dialogue()
 	assert_true(await wait_until(func() -> bool: return flow.get_credits() != null and not flow.is_switching()))
 	assert_true(flow.has_save(), "片尾完結前仍可接續")
 	flow.get_credits().emit_signal(&"closed")
 	assert_true(await wait_until(func() -> bool: return flow.state == FlowMain.State.TITLE and flow.get_credits() == null))
-	assert_eq(GameState.chapter, GameState.CHAPTER_COUNT, "標題停在第六章")
-	assert_eq(read_save()["chapters_cleared"], GameState.CHAPTER_COUNT)
+	assert_eq(GameState.chapter, 7, "標題預設選剛開放的第七章")
+	assert_eq(read_save()["chapters_cleared"], 6)
 	assert_false(flow.has_save())
 
 

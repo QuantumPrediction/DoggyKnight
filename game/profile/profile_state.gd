@@ -29,7 +29,7 @@ static func stage_ids(value: Variant) -> Array[String]:
 
 static func valid_stage(id: String) -> bool:
 	var parts := id.split("-")
-	return parts.size() == 2 and parts[0].is_valid_int() and parts[1].is_valid_int() and int(parts[0]) in range(1, GameState.CHAPTER_COUNT + 1) and int(parts[1]) in range(1, ROOMS_PER_CHAPTER + 1) and id == "%d-%d" % [int(parts[0]), int(parts[1])]
+	return parts.size() == 2 and parts[0].is_valid_int() and parts[1].is_valid_int() and int(parts[0]) in range(1, GameState.CHAPTER_COUNT + 1) and int(parts[1]) in range(1, ChapterLooks.rooms(int(parts[0])) + 1) and id == "%d-%d" % [int(parts[0]), int(parts[1])]
 
 static func flag(value: Variant) -> bool:
 	return value is bool and value
@@ -96,7 +96,7 @@ static func clean_run(raw: Variant) -> Dictionary:
 	var id := str(raw.get("id", ""))
 	if id.is_empty() or id.length() > 96 or str(raw.get("mode", "")) not in ["story", "endless"]:
 		return {}
-	return {"id": id, "character_id": str(raw.character_id), "mode": str(raw.mode), "chapter": clampi(number(raw.get("chapter", 1)), 1, 6),
+	return {"id": id, "character_id": str(raw.character_id), "mode": str(raw.mode), "chapter": clampi(number(raw.get("chapter", 1)), 1, GameState.CHAPTER_COUNT),
 		"trial": flag(raw.get("trial", false)), "status": "finished" if str(raw.get("status", "")) == "finished" else "active",
 		"cleared": stage_ids(raw.get("cleared", [])), "rewards": number(raw.get("rewards", 0), 15),
 		"endless_wave": number(raw.get("endless_wave", 0), 100000)}

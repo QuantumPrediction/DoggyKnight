@@ -49,7 +49,7 @@ var _rng := RandomNumberGenerator.new()
 func _init(p_part: Part = Part.SKY, p_config: CampConfig = null, p_chapter: int = 1) -> void:
 	part = p_part
 	config = p_config
-	chapter = clampi(p_chapter, 1, GameState.CHAPTER_COUNT)
+	chapter = ChapterLooks.of(p_chapter)        # 第二部沿用 ChapterLooks 指定的那一章的營地
 	name = String(Part.keys()[p_part]).capitalize()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
