@@ -1,13 +1,4 @@
-# Integration checkpoint · `v1.4.0` Stage3D chibi-figure prototype (off by default) on `claude/keen-darwin-op0wyz` (after frontier hunts `33c134f`; no PR opened)
-
-## 2026-12-15 · `1.4.0` · 試作：立體 Q 版公仔的戰鬥外觀（預設關閉，尚未開 PR）
-
-- **已完成**：依擁有人指示參照 Starglade 的戰鬥呈現（只借做法，沒有取用它的素材或程式）；新增 `game/stage3d/`（程序化網格、卡通光影與描邊著色器、`ChibiFigure`、`ChibiActor`、`Stage3D` 開關）、`data/stage3d/chibi.json`（10 個配方）、腳下光環與小怪頭頂血條；`art_director.gd` 在開關開啟時才掛上公仔。
-- **實測**：Godot **`1,490` 項 0 失敗**（新增 8 項）、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **Android `129,133,392 B`／iOS `129,133,456 B`（`123.15 MiB`）< `500 MiB`**，隔離讀回新增 `STAGE3D_PCK_OK`。詳見 [`docs/validation/v140-stage3d-slice/README.md`](../validation/v140-stage3d-slice/README.md)。
-- **進行中**：無（等擁有人看過實拍後決定方向）。
-- **被甚麼卡住**：手機效能與真人觀感只能在實機上確認（F1）。
-- **下一步**：若擁有人同意這個方向——分批補齊其餘小怪、頭目與可選角色的公仔，再考慮把開關做成遊戲內選項；介面樣式另議。
-- **需要擁有人決定**：(1) 全面改成立體公仔，還是維持繪本圖只借呈現手法；(2) 介面是否往參考樣式改；(3) 是否為這幾批開 PR。
+# Integration checkpoint · `v1.4.0` frontier hunts (four new boss stages) on `claude/keen-darwin-op0wyz` (after PR #81 merged as `98e26dd`; no PR opened for this batch)
 
 ## 2026-12-15 · `1.4.0` · 邊境討伐：四個新頭目關卡（尚未開 PR）
 

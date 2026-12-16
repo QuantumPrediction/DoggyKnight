@@ -208,9 +208,3 @@ GPT Image 參照本作三套角色原畫，為各職業繪製正面與背面落�
 `assets/illustrated/bosses/{crow_king,moon_wolf,jellyfish_queen,azure_salamander}.webp` 與 `assets/illustrated/hd/sprites/bosses/` 之下同名的 2 倍高清圖，是用 `tools/art/build_frontier_bosses.py` 由本專案既有的小怪插畫（`foes_meadow.png` 的烏鴉、`foes_magic.png` 的影狼與水母、`foes_elements.png` 的火蜥蜴）放大並重新上色而來：**沒有新畫任何圖，也沒有加入任何第三方圖像**；原圖保留不動。每一張的來源、尺寸與 SHA-256 記在 [`HD_ART_MANIFEST.json`](HD_ART_MANIFEST.json)（`planb_batch_4_v140_sprites`，`method` 欄註明 `derived from …`）。
 
 放大用的是與上面相同的 Real-ESRGAN 與 ncnn（只在開發機上使用，不隨遊戲出貨，也沒有放進 repo）；上色只用 NumPy 與 Pillow 做色相調整。
-
-### 立體 Q 版公仔試作（2026-12-15，v1.4.0）
-
-`game/stage3d/` 的公仔全部由本專案自己的程式即時拼出（幾何形狀、著色器、動作），造型配方在 `data/stage3d/chibi.json`，**沒有任何外部模型、貼圖或程式庫**。
-
-擁有人指定的參考遊戲 Starglade（<https://kevintngo.github.io/starglade-astra/>，原始碼 <https://github.com/kevintngo/starglade-astra>）只用來觀察呈現手法（立體 Q 版、卡通光影與描邊、腳下光環、頭頂血條）。該 repo 沒有授權條款，預設保留所有權利，所以**沒有複製它的任何角色、圖、音樂、程式或截圖**；它在開發機上的副本與截圖都沒有放進本 repo。

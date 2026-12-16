@@ -552,33 +552,6 @@ func _check() -> void:
 			quit(1)
 			return
 	print("FRONTIER_HUNT_PCK_OK: 4 stages, 4 new bosses with scenes, data, HD art, living paint and trilingual names verified")
-	# v1.4.0 試作:立體 Q 版公仔(預設關閉)。確認資料、腳本與著色器都進了包,而且預設是關的。
-	var stage3d := load("res://game/stage3d/stage3d.gd") as GDScript
-	var chibi_figure := load("res://game/stage3d/chibi_figure.gd") as GDScript
-	var chibi_actor := load("res://game/stage3d/chibi_actor.gd") as GDScript
-	var chibi_toon := load("res://game/stage3d/chibi_toon.gdshader") as Shader
-	var chibi_line := load("res://game/stage3d/chibi_outline.gdshader") as Shader
-	if stage3d == null or chibi_figure == null or chibi_actor == null or chibi_toon == null or chibi_line == null:
-		push_error("Stage3D scripts or shaders are missing from PCK")
-		quit(1)
-		return
-	var chibi_codes: Array = stage3d.call(&"figure_codes")
-	for chibi_code: String in ["goldie:knight", "goldie:mage", "goldie:archer", "bulldog", "scarecrow", "scarecrow_archer", "crow"]:
-		if not chibi_codes.has(chibi_code):
-			push_error("Stage3D figure recipe is missing from PCK: " + chibi_code)
-			quit(1)
-			return
-		var chibi := chibi_figure.call(&"build", (stage3d.get(&"_figures") as Dictionary)[chibi_code]) as Node3D
-		if chibi == null or chibi.find_children("*", "MeshInstance3D", true, false).size() < 12:
-			push_error("Stage3D figure does not build in PCK: " + chibi_code)
-			quit(1)
-			return
-		chibi.free()
-	if bool(stage3d.call(&"enabled")):
-		push_error("Stage3D prototype must ship disabled")
-		quit(1)
-		return
-	print("STAGE3D_PCK_OK: %d figure recipes build from data, toon and outline shaders load, prototype ships disabled" % chibi_codes.size())
 	print("PACK_OK: 6 chapters, %d levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, %d illustrated textures, production UI, %d music layers match the source audio packets; tests excluded" % [checked, art_count, score_layers])
 	pause.queue_free()
 	await process_frame

@@ -33,13 +33,6 @@ func _install(ref: WeakRef) -> void:
 			skin.name = "IllustratedActor"
 			skin.set("actor_code", code)
 			spr.add_child(skin)
-			# 立體公仔(試作,預設關閉):有配方的戰場角色改由公仔呈現,繪本圖收起來。
-			if Stage3D.enabled() and Stage3D.has_figure(code) and spr.get_parent() is CharacterBody2D:
-				skin.hide()
-				var chibi := ChibiActor.new()
-				chibi.name = "ChibiActor"
-				chibi.actor_code = code
-				spr.add_child(chibi)
 	elif node is TextureRect or node is TextureButton or node is NinePatchRect:
 		var skin := Control.new()
 		skin.set_script(SURFACE)
