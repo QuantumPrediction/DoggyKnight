@@ -179,27 +179,21 @@ func test_wind_up_squashes_release_stretches_and_limits_hold() -> void:
 	assert_true(absf(motion.lean) <= ActorMotion.MAX_LEAN and is_finite(motion.stretch))
 
 
-func test_running_hero_blends_strides_and_leans_without_touching_the_contract() -> void:
+func test_running_hero_leans_without_touching_the_contract() -> void:
 	var player := await _hero(&"knight")
 	var skin := player.sprite.get_node("IllustratedActor") as Node2D
 	player.set(&"_override_active", true)
 	player.set(&"_override_vector", Vector2.RIGHT)
-	var blended := false
 	var leaned := false
 	for i in 40:
 		await wait_frames(1)
-		var current := skin.get(&"_tex") as AtlasTexture
-		var next := skin.get(&"_mix_tex") as AtlasTexture
-		if next != null and float(skin.get(&"_mix")) > 0.0:
-			blended = true
-			assert_true(next.atlas == current.atlas, "交融的是同一張圖上的下一個步伐")
-			assert_true(next.region.position != current.region.position)
+		# 姿勢之間現在是真正的中間畫格(test_v140_motion_flow.gd),不再把兩張疊在一起。
+		assert_eq(float(skin.get(&"_mix")), 0.0, "有順暢動作圖的角色不做交融")
 		if skin.call(&"motion_matrix") != Transform2D.IDENTITY:
 			leaned = true
 		assert_eq(skin.scale.x, 1.0, "節點的鏡像值仍然剛好是 1(既有合約)")
 		assert_eq(skin.skew, 0.0)
 	assert_true(player.velocity.x > 10.0, "角色真的在跑")
-	assert_true(blended, "跑步時姿勢之間有交融")
 	assert_true(leaned, "跑步時有前傾與起伏")
 	assert_eq(CombatFx.time_scale, 1.0, "不改戰鬥時間")
 	# 停下來之後回到原本的畫法。
@@ -209,6 +203,14 @@ func test_running_hero_blends_strides_and_leans_without_touching_the_contract() 
 	assert_eq(float(skin.get(&"_mix")), 0.0)
 	player.get_parent().queue_free()
 	await wait_frames(1)
+
+
+func test_stride_mix_still_rounds_off_poses_for_sheets_without_in_betweens() -> void:
+	# 沒有順暢動作圖時的後備:姿勢的前段不動,最後一小段才換成下一個。
+	var skin_script := load("res://ui/illustrated/actor_skin.gd") as GDScript
+	assert_eq(float(skin_script.call(&"_stride_mix", 3.2, 0.7)), 0.0)
+	assert_true(float(skin_script.call(&"_stride_mix", 3.9, 0.7)) > 0.5)
+	assert_almost_eq(float(skin_script.call(&"_stride_mix", 3.999, 0.7)), 1.0, 0.01)
 
 
 func test_reduce_motion_keeps_the_original_drawing() -> void:

@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/actors/enemies/frontier/jellyfish_queen.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/jellyfish_queen/jellyfish_queen_frames.tres" id="2_frames"]
+
+[node name="JellyfishQueen" type="CharacterBody2D" groups=["enemy"]]
+collision_layer = 8
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_script")
+keep_min = 30.0
+keep_max = 56.0
+strafe_mult = 0.5
+move_interval = 1.15
+hover_height = 9.0
+cross_width = 18.0
+rain_count = 5
+rain_count_phase2 = 7
+field_radius = 44.0
+field_radius_phase2 = 64.0
+art_lift = 7.0
+aura_color = Color(1, 0.6, 0.85, 1)
+scatter_kind = 4
+scatter_colors = Array[Color]([Color(1, 0.75, 0.9, 0.9), Color(0.85, 0.6, 1, 0.85), Color(1, 1, 1, 0.9)])
+defeat_light = Color(1, 0.7, 0.9, 1)
+body_radius = 15.0
+visual_scale = 1.15
+knockback_mult = 0.0
+separation_radius = 30.0
+separation_speed = 10.0
+spawn_time = 1.1
+death_time = 0.1
+max_exp_orbs = 5
+phase2_telegraph_mult = 0.85
+phase2_speed_mult = 1.15
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"

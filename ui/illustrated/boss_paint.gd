@@ -112,10 +112,10 @@ func padded(rect: Rect2) -> Rect2:
 
 
 func draw(canvas: CanvasItem, tex: Texture2D, rect: Rect2, rig: Transform2D) -> void:
-	var cell := StoryArt.fine(tex) as AtlasTexture
+	var cell := StoryArt.lit(tex) as AtlasTexture
 	if cell == null or cell.atlas == null:
 		canvas.draw_set_transform_matrix(rig)
-		canvas.draw_texture_rect(StoryArt.fine(tex), rect, false)
+		canvas.draw_texture_rect(StoryArt.lit(tex), rect, false)
 		canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 		return
 	_apply(cell, pose_of(tex))

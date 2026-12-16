@@ -3,7 +3,8 @@ extends TestCase
 
 const ARENA_SCENE: PackedScene = preload("res://game/combat/arena.tscn")
 const BOSSES: Array[String] = ["black_knight", "green_knight", "morgana", "kraken",
-	"red_dragon", "white_dragon", "mordred", "scarecrow_captain"]
+	"red_dragon", "white_dragon", "mordred", "scarecrow_captain",
+	"crow_king", "moon_wolf", "jellyfish_queen", "azure_salamander"]
 
 
 func before_each() -> void:
@@ -40,7 +41,7 @@ func test_every_boss_has_four_poses_within_the_shader_limits() -> void:
 	var data := BossPaint.data()
 	var kinds: Dictionary = data.get("kinds", {})
 	var bosses: Dictionary = data.get("bosses", {})
-	assert_eq(bosses.size(), BOSSES.size(), "八隻頭目都有活畫資料")
+	assert_eq(bosses.size(), BOSSES.size(), "十二隻頭目(劇情八隻、邊境討伐四隻)都有活畫資料")
 	assert_eq((data.get("padding", []) as Array).size(), 4)
 	for code in BOSSES:
 		assert_true(bosses.has(code), "%s 有活畫資料" % code)

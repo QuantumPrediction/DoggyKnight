@@ -33,6 +33,10 @@ const CAST: Dictionary = {
 	"morgana": ["bosses_royal", 2], "kraken": ["bosses_royal", 3],
 	"red_dragon": ["bosses_avalon", 0], "white_dragon": ["bosses_avalon", 1],
 	"mordred": ["bosses_avalon", 2], "scarecrow_captain": ["bosses_avalon", 3],
+	# 邊境討伐的四隻頭目:每隻一張橫排四格的圖(第三個數字是那張圖的列數)。
+	"crow_king": ["bosses/crow_king", 0, 1], "moon_wolf": ["bosses/moon_wolf", 0, 1],
+	"jellyfish_queen": ["bosses/jellyfish_queen", 0, 1],
+	"azure_salamander": ["bosses/azure_salamander", 0, 1],
 	"merlin": ["story_cast", 0], "lady_lake": ["story_cast", 1],
 	"lantern_wisp": ["story_cast", 2], "chest": ["story_cast", 3],
 }
@@ -101,6 +105,11 @@ const CAST_CUTS := {
 		[21, 589, 204, 282, 0], [309, 623, 261, 249, 0], [624, 622, 264, 237, 0], [906, 628, 355, 244, 0],
 		[22, 893, 225, 322, 0], [293, 917, 304, 281, 0], [623, 925, 292, 261, 0], [929, 933, 335, 271, 0],
 	],
+	# tools/art/build_frontier_bosses.py 產生(每格 320×320,地面線在第 312 列;切割框四邊各留 1 px 透明;第 5 個數字把緊排的圖移回格子中線)。
+	"bosses/crow_king": [[26, 96, 270, 217, -3], [321, 128, 307, 179, -3], [653, 19, 287, 278, 1], [965, 54, 288, 246, -5]],
+	"bosses/moon_wolf": [[18, 90, 258, 223, 1], [293, 124, 289, 185, -3], [599, 115, 292, 176, -9], [908, 124, 353, 186, -7]],
+	"bosses/jellyfish_queen": [[41, 40, 200, 273, -2], [281, 46, 249, 236, -34], [570, 45, 292, 211, -44], [902, 42, 334, 260, -25]],
+	"bosses/azure_salamander": [[19, 92, 275, 221, 0], [312, 115, 280, 191, -20], [610, 117, 292, 188, -30], [920, 108, 338, 205, -26]],
 	"story_cast": [
 		[7, 3, 264, 282, 0], [310, 3, 273, 282, 0], [633, 3, 269, 274, 0], [940, 12, 321, 276, 0],
 		[3, 311, 255, 283, 0], [306, 316, 268, 277, 0], [616, 315, 286, 277, 0], [919, 321, 342, 274, 0],
@@ -168,6 +177,8 @@ static func cell(id: String, column: int, row: int, columns: int = 4, rows: int 
 		# 這一格本身仍指向原圖:格子大小、掛點、腳底基準線與既有合約都不變。
 		if HdArt.has_sprite_sheet(id):
 			tex.set_meta(&"fine_id", id)
+		if HdArt.has_form(id):
+			tex.set_meta(&"form_id", id)
 		cells[key] = tex
 	return cells[key] as Texture2D
 
@@ -194,6 +205,29 @@ static func fine(tex: Texture2D) -> Texture2D:
 	return tex.get_meta(&"fine") as Texture2D
 
 
+## 戰鬥繪製用(v1.4):與 fine() 相同的那一格,另外帶著立體受光圖,角色的著色器才能讓光順著形狀打上去。
+## 沒有受光圖、或關掉受光時,結果與 fine() 完全相同。格子的位置與大小不變。
+static func lit(tex: Texture2D) -> Texture2D:
+	var drawn := fine(tex)
+	if tex == null or not tex.has_meta(&"form_id") or not HdArt.form_enabled:
+		return drawn
+	var cell_tex := drawn as AtlasTexture
+	if cell_tex == null or cell_tex.atlas == null:
+		return drawn
+	var slot := &"lit" if drawn != tex else &"lit_base"
+	if not tex.has_meta(slot):
+		var sheet := HdArt.lit_sheet(String(tex.get_meta(&"form_id")), cell_tex.atlas)
+		if sheet == cell_tex.atlas:
+			tex.remove_meta(&"form_id")
+			return drawn
+		var wrapped := AtlasTexture.new()
+		wrapped.atlas = sheet
+		wrapped.region = cell_tex.region
+		wrapped.filter_clip = cell_tex.filter_clip
+		tex.set_meta(slot, wrapped)
+	return tex.get_meta(slot) as Texture2D
+
+
 static func actor(code: String, pose: int = 0) -> Texture2D:
 	if code == "camp_goldie" or code == "scarecrow_archer":
 		return cell("extra_cast", clampi(pose, 0, 3), 1 if code == "camp_goldie" else 0, 4, 2)
@@ -207,7 +241,7 @@ static func actor(code: String, pose: int = 0) -> Texture2D:
 	if not CAST.has(code):
 		return null
 	var entry: Array = CAST[code]
-	return cell(entry[0], clampi(pose, 0, 3), entry[1])
+	return cell(entry[0], clampi(pose, 0, 3), entry[1], 4, int(entry[2]) if entry.size() > 2 else 4)
 
 static func world(chapter: int, level: int) -> Texture2D:
 	var c := clampi(chapter, 1, 6)
@@ -319,6 +353,98 @@ static func hero_stride(id: StringName, phase: int) -> Texture2D:
 	return cell("motion/stride_" + String(id), phase % 4, phase / 4, 4, 2)
 
 
+## v1.4 順暢動作圖(flow):既有姿勢之間補上的中間畫格,由 tools/art/build_motion_flow.py 產生。
+## 每三格(或每兩格)的第一格就是原本的姿勢;沒有這張圖時傳回 null,呼叫端改用原本的姿勢。
+const FLOW_STRIDE_PHASES := 24
+const FLOW_VERTICAL_PHASES := 8
+const FLOW_DIAGONAL_CELLS: Array[int] = [0, 1, 2, 3, 4, 3, 2, 1]
+const FLOW_ATTACK_STEPS := 6
+## 出手的姿勢先停住這麼多格動畫,之後每 FLOW_ATTACK_PACE 格換一張,一路順到收招。
+const FLOW_ATTACK_HOLD := 1.2
+const FLOW_ATTACK_PACE := 0.4
+
+static func flow_stride(id: StringName, phase: int) -> Texture2D:
+	var step := posmod(phase, FLOW_STRIDE_PHASES)
+	return cell("motion/flow_stride_" + String(id), step % 6, step / 6, 6, 4)
+
+
+## view:0 是正面(往下跑),1 是背面(往上跑)。
+static func flow_vertical(id: StringName, view: int, phase: int) -> Texture2D:
+	var step := posmod(phase, FLOW_VERTICAL_PHASES)
+	return cell("motion/flow_vertical_" + String(id), step % 4, clampi(view, 0, 1) * 2 + step / 4, 4, 4)
+
+
+static func flow_diagonal(character: StringName, rear: bool, beat: int) -> Texture2D:
+	return cell("motion/flow_diagonal_" + String(character), FLOW_DIAGONAL_CELLS[posmod(beat, 8)], int(rear), 5, 2)
+
+
+static func flow_attack(id: StringName, step: int) -> Texture2D:
+	var index := clampi(step, 0, FLOW_ATTACK_STEPS - 1)
+	return cell("motion/flow_attack_" + String(id), index % 3, index / 3, 3, 2)
+
+
+## 出招動畫的進度(第幾格加上格內進度)換成 flow_attack 的第幾張。
+static func flow_attack_step(beat: float) -> int:
+	if beat < FLOW_ATTACK_HOLD:
+		return 0
+	return clampi(1 + floori((beat - FLOW_ATTACK_HOLD) / FLOW_ATTACK_PACE), 1, FLOW_ATTACK_STEPS - 1)
+
+
+## 同伴、小怪、尊爵角色的順暢跑步圖(tools/art/build_cast_flow.py):這些角色只有兩個跑步姿勢,
+## 每列四格是「姿勢一、補間、補間、姿勢二」,來回播放。沒有這張圖時傳回 null,呼叫端改用原本的姿勢。
+const FLOW_PAIR_CELLS: Array[int] = [0, 1, 2, 3, 2, 1]
+## 有順暢跑步圖的圖集 → 圖裡有幾列角色。
+const FLOW_CAST_SHEETS := {"party_sheet": 4, "foes_meadow": 4, "foes_magic": 4, "foes_elements": 4, "extra_cast": 1}
+## 尊爵角色圖(4×4)的跑步列:側面、正面、背面 → 順暢圖的第幾列。
+const FLOW_RUN_VIEWS := {0: 0, 2: 1, 3: 2}
+
+## beat 是動畫時鐘(第幾格 + 這一格播到哪):原本偶數格畫姿勢一、奇數格畫姿勢二,
+## 這裡把兩個原姿勢留在各自那一格的正中間,前後各讓出三分之一給補間。
+static func flow_pair_step(beat: float) -> int:
+	return FLOW_PAIR_CELLS[posmod(floori((beat - 1.0 / 3.0) * 3.0), 6)]
+
+## 補間圖的每一格都是「原格子置中、四周留邊」的畫布:記下它相對於原格子的位置,畫的時候腳底才會對在同一處。
+static func _flow_registered(id: String, column: int, row: int, rows: int, grid: Vector2) -> Texture2D:
+	var tex := cell(id, column, row, 4, rows)
+	if tex != null and not tex.has_meta(&"registration"):
+		var side := tex.get_size()
+		var pad := ((side - grid.round()) * 0.5).floor()
+		tex.set_meta(&"registration", Rect2(-pad / grid, side / grid))
+	return tex
+
+static func flow_actor(code: String, beat: float) -> Texture2D:
+	var sheet := ""
+	var row := 0
+	var source_rows := 4
+	if code == "scarecrow_archer":
+		sheet = "extra_cast"
+		source_rows = 2
+	elif CAST.has(code):
+		var entry: Array = CAST[code]
+		sheet = entry[0]
+		row = entry[1]
+	if not FLOW_CAST_SHEETS.has(sheet):
+		return null
+	var id := "motion/flow_" + sheet
+	var source := texture(sheet)
+	if source == null or texture(id) == null:
+		return null
+	return _flow_registered(id, flow_pair_step(beat), row, int(FLOW_CAST_SHEETS[sheet]), source.get_size() / Vector2(4, source_rows))
+
+static func flow_run(character: StringName, view: int, beat: float) -> Texture2D:
+	var id := "motion/flow_run_" + String(character)
+	var source := texture("characters/%s_motion" % character)
+	if source == null or texture(id) == null:
+		return null
+	return _flow_registered(id, flow_pair_step(beat), clampi(view, 0, 2), 3, source.get_size() / 4.0)
+
+## 走位角色(鬥牛犬、稻草人、稻草人弓兵)斜向兩步之間的順暢圖:正面一列、背面一列。
+static func flow_walk(code: String, rear: bool, beat: float) -> Texture2D:
+	var id := "motion/flow_walk_" + code
+	if texture(id) == null:
+		return null
+	return cell(id, flow_pair_step(beat), int(rear), 4, 2)
+
 static func companion_guard_pose(index: int) -> Texture2D:
 	return cell("motion/companion_guard", clampi(index, 0, 3), 0, 4, 1)
 
@@ -349,6 +475,8 @@ static func prepare_combat_paint(id: StringName) -> void:
 	# Load at actor setup so the first impact or pickup doesn't open a new sheet.
 	texture("motion/" + String(id))
 	texture("motion/stride_" + String(id))
+	texture("motion/flow_stride_" + String(id))
+	texture("motion/flow_attack_" + String(id))
 	texture("motion/reactions")
 	texture("motion/effects")
 	texture("combat/class_light")
@@ -356,7 +484,8 @@ static func prepare_combat_paint(id: StringName) -> void:
 
 
 ## Rows are prepared as registered drawings with a common baseline in each cell.
-static func hero_motion(id: StringName, sprite: AnimatedSprite2D, frame_count: int) -> Texture2D:
+## flow:用補了中間畫格的順暢動作圖(「減少動態」開著時不用,維持原本的姿勢)。
+static func hero_motion(id: StringName, sprite: AnimatedSprite2D, frame_count: int, flow: bool = false) -> Texture2D:
 	var index: int
 	match sprite.animation:
 		&"idle":
@@ -364,12 +493,20 @@ static func hero_motion(id: StringName, sprite: AnimatedSprite2D, frame_count: i
 				return cell("motion/reactions", 0, HeroClasses.IDS.find(id), 3, 3)
 			index = 0
 		&"run":
+			if flow:
+				var smooth := flow_stride(id, stride_phase(sprite, frame_count, FLOW_STRIDE_PHASES))
+				if smooth != null:
+					return smooth
 			return hero_stride(id, stride_phase(sprite, frame_count, 8))
 		&"attack":
 			# GoldiePlayer pauses on frame zero during windup and resumes it on the real release.
 			if sprite.frame == 0 and not sprite.is_playing():
 				index = 5
 			else:
+				if flow:
+					var follow := flow_attack(id, flow_attack_step(sprite.frame + sprite.frame_progress))
+					if follow != null:
+						return follow
 				index = 6 + clampi(sprite.frame - 1, 0, 2)
 		&"hurt", &"victory", &"sleep":
 			var column := [&"hurt", &"victory", &"sleep"].find(sprite.animation)

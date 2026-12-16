@@ -76,6 +76,7 @@ var _slots: Dictionary = {}                       ## 進攻名額:敵人的 inst
 var _effect_resources: Dictionary[String, Resource] = {}
 var paw_trail: PawTrail
 var light_pools: LightPools
+var ultimate_cinema: UltimateCinema               ## 大招的電影感演出(只畫,不改玩法)
 ## 頭目階段轉場(v1.4):鏡頭推近的幅度與秒數、畫面邊緣亮多久。
 @export var phase_beat_zoom: float = 0.05
 @export var phase_beat_time: float = 0.42
@@ -108,6 +109,10 @@ func _ready() -> void:
 	ground_layer.add_child(paw_trail)
 	light_pools = LightPools.new()
 	ground_layer.add_child(light_pools)
+	FormLight.apply(GameState.chapter)
+	ultimate_cinema = UltimateCinema.new()
+	ultimate_cinema.name = "UltimateCinema"
+	add_child(ultimate_cinema)
 	if player != null:
 		player.position = Layout.PLAYER_START
 
@@ -115,6 +120,8 @@ func _ready() -> void:
 func _enter_tree() -> void:
 	if not EventBus.boss_phase_changed.is_connected(_on_boss_phase_changed):
 		EventBus.boss_phase_changed.connect(_on_boss_phase_changed)
+	if not EventBus.level_completed.is_connected(_on_level_completed):
+		EventBus.level_completed.connect(_on_level_completed)
 
 
 func _process(delta: float) -> void:
@@ -128,6 +135,8 @@ func _exit_tree() -> void:
 	_effect_resources.clear()
 	if EventBus.boss_phase_changed.is_connected(_on_boss_phase_changed):
 		EventBus.boss_phase_changed.disconnect(_on_boss_phase_changed)
+	if EventBus.level_completed.is_connected(_on_level_completed):
+		EventBus.level_completed.disconnect(_on_level_completed)
 
 
 ## Repeated bursts reuse their assets until this arena leaves the tree.
@@ -225,6 +234,8 @@ func clear() -> void:
 	_slots.clear()
 	_cinema_left = 0.0
 	_beat_left = 0.0
+	if ultimate_cinema != null:
+		ultimate_cinema.stop()
 	if camera != null:
 		camera.zoom = Vector2.ONE
 		camera.position = SafeArea.GAME_CENTER
@@ -241,6 +252,7 @@ func clear_props() -> void:
 
 
 func setup_stage_props(chapter: int, level_index: int) -> void:
+	FormLight.apply(chapter)
 	clear_props()
 	if entities == null:
 		return
@@ -565,6 +577,24 @@ func is_phase_beat_active() -> bool:
 
 func _on_boss_phase_changed(phase: int) -> void:
 	play_phase_beat(phase)
+	if phase < 2 or ultimate_cinema == null:
+		return
+	# 頭目進入下一階段:在牠身上放一次能量爆發與衝擊波(只是演出)。
+	var tune := ultimate_cinema.tuning
+	for node in get_enemies():
+		var boss := node as BossBase
+		if boss != null and is_instance_valid(boss) and not boss.is_queued_for_deletion():
+			var key := &"boss_late" if GameState.chapter == 6 else &"boss"
+			ultimate_cinema.pulse(boss.global_position + Vector2(0, -12), tune.pulse_radius, tune.palettes.get(key, []), tune.boss_phase_power)
+			break
+
+
+## 過關那一刻:以金毛為中心的一圈金光與衝擊波,鏡頭輕推一下(只是演出)。
+func _on_level_completed(_level_id: StringName) -> void:
+	if ultimate_cinema == null or player == null or not is_instance_valid(player):
+		return
+	var tune := ultimate_cinema.tuning
+	ultimate_cinema.pulse(player.global_position + Vector2(0, -8), tune.pulse_radius, tune.palettes.get(&"clear", []), tune.clear_power, tune.clear_zoom)
 
 
 func _update_camera(delta: float) -> void:
@@ -584,6 +614,7 @@ func _update_camera(delta: float) -> void:
 			# 很快推近、慢慢放開(像被震了一下)。
 			var beat_t := 1.0 - _beat_left / maxf(phase_beat_time, 0.001)
 			beat_zoom = phase_beat_zoom * sin(pow(beat_t, 0.45) * PI)
+	var ult_zoom := ultimate_cinema.camera_zoom() if ultimate_cinema != null and ultimate_cinema.is_active() else 1.0
 	if _cinema_left > 0.0:
 		_cinema_left = maxf(0.0, _cinema_left - delta)
 		var progress := 1.0 - (_cinema_left / maxf(_cinema_total, 0.001))
@@ -592,6 +623,10 @@ func _update_camera(delta: float) -> void:
 		var zoom_val := 1.0 + 0.14 * eased + beat_zoom
 		camera.zoom = Vector2(zoom_val, zoom_val)
 		camera.position = SafeArea.GAME_CENTER + _cinema_focus * eased
+	elif ult_zoom > 1.0:
+		# 大招:鏡頭推向金毛。對準點已限制在平常看得到的範圍內。
+		camera.zoom = Vector2.ONE * (ult_zoom + beat_zoom)
+		camera.position = ultimate_cinema.camera_focus()
 	elif beat_zoom > 0.0:
 		camera.zoom = Vector2.ONE * (1.0 + beat_zoom)
 		camera.position = SafeArea.GAME_CENTER

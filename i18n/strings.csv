@@ -1585,3 +1585,16 @@ UI_ADVISOR_CTA_ARMORY,前往軍械工坊強化,Upgrade in Armory,武器工房で
 UI_SHOP_PIGGY_TITLE,已累積進度寶石可立即領取！,Earned Progress Gems Ready!,達成済みの宝石が受取可能！
 UI_SHOP_PIGGY_DETAIL,解鎖成長基金即可馬上領回 %d 寶石（零等待）,Unlock Growth Fund to claim %d earned Gems right away,成長基金解放で達成済み %d 宝石を即座に受取
 UI_SHOP_PIGGY_DETAIL_ITEMS,解鎖成長基金馬上領回 %d 寶石＋%d 件史詩裝備,Unlock Growth Fund for %d earned Gems + %d Epic gear now,成長基金解放で %d 宝石＋エピック装備 %d 個を即受取
+ENEMY_CROW_KING,鴉王,Crow King,カラスの王
+ENEMY_MOON_WOLF,月狼王,Moon Wolf King,月狼の王
+ENEMY_JELLYFISH_QUEEN,水母女皇,Jellyfish Queen,クラゲの女王
+ENEMY_AZURE_SALAMANDER,蒼焰蜥王,Azure Salamander King,蒼炎のサラマンダー王
+UI_FRONTIER_TITLE,邊境討伐,Frontier Hunt,辺境討伐
+UI_FRONTIER_DESC,王國邊境出現四隻新頭目。逐關挑戰：先清小怪，再戰頭目；打贏一關才開下一關,Four new bosses roam the frontier. Clear the escorts then face the boss; win a stage to unlock the next,辺境に四体の新ボスが出現。護衛を倒してからボスに挑戦。勝利すると次のステージが解放
+UI_FRONTIER_STATUS,已討伐：%d/%d,Hunted: %d/%d,討伐済み：%d/%d
+UI_FRONTIER_LOCKED,先打贏前一關,Clear the previous stage,前のステージをクリア
+UI_FRONTIER_NEW,尚未討伐,Not yet hunted,未討伐
+UI_FRONTIER_STAGE_1,邊境討伐 1：鴉王,Frontier Hunt 1: Crow King,辺境討伐 1：カラスの王
+UI_FRONTIER_STAGE_2,邊境討伐 2：月狼王,Frontier Hunt 2: Moon Wolf King,辺境討伐 2：月狼の王
+UI_FRONTIER_STAGE_3,邊境討伐 3：水母女皇,Frontier Hunt 3: Jellyfish Queen,辺境討伐 3：クラゲの女王
+UI_FRONTIER_STAGE_4,邊境討伐 4：蒼焰蜥王,Frontier Hunt 4: Azure Salamander King,辺境討伐 4：蒼炎のサラマンダー王

@@ -26,10 +26,12 @@ var _revive_blend := 0.0
 enum RunView { SIDE, FRONT, REAR, FRONT_DIAGONAL, REAR_DIAGONAL }
 var _run_view := RunView.SIDE
 var _frame_driven := false
+var _flow_cast := false
 var _frame_dirty := true
 var _last_flip_h := false
 var _last_flip_v := false
-## v1.4 動作補間:彈簧式的前傾、起伏與壓縮伸展(ActorMotion),以及跑步姿勢之間的交融。
+## v1.4 動作補間:彈簧式的前傾、起伏與壓縮伸展(ActorMotion)。跑步與出招用補了中間畫格的
+## 順暢動作圖(StoryArt.flow_*);沒有那張圖的角色才用姿勢之間的交融(_mix)。
 var _motion: ActorMotion
 var _body: CharacterBody2D
 var _anchor := Vector2.ZERO
@@ -56,6 +58,8 @@ func _ready() -> void:
 		var role := HeroClasses.valid_id(GameState.hero_class)
 		StoryArt.prepare_combat_paint(role)
 		StoryArt.texture("motion/diagonal_" + String(GameState.current_character()))
+		StoryArt.texture("motion/flow_diagonal_" + String(GameState.current_character()))
+		StoryArt.texture("motion/flow_run_" + String(GameState.current_character()))
 		if _player != null:
 			use_parent_material = false
 			var sid := WardrobeLedger.worn(GameState.current_character(), _player.wardrobe_path)
@@ -68,6 +72,7 @@ func _ready() -> void:
 				texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 			EventBus.leveled_up.connect(_hero_leveled_up)
 			StoryArt.texture("motion/vertical_" + String(role))
+			StoryArt.texture("motion/flow_vertical_" + String(role))
 			StoryArt.texture("motion/settle_" + String(role))
 			StoryArt.texture("motion/revive_" + String(GameState.current_character()))
 	elif actor_code == "camp_goldie":
@@ -101,6 +106,7 @@ func _ready() -> void:
 			_stroke = StoryArt.class_light(effect.strike_role, phase)
 	if _walker != null:
 		StoryArt.texture("motion/diagonal_" + actor_code)
+		StoryArt.texture("motion/flow_walk_" + actor_code)
 	# These actors use discrete SpriteFrames. Directional walkers, waking dogs,
 	# mutable chest tiers and hero poses also depend on live gameplay state.
 	_frame_driven = _walker == null and (_bridge == null or _bridge.phantom) and actor_code not in ["goldie", "camp_goldie", "chest"] and not sprite is OneShotFx
@@ -108,6 +114,10 @@ func _ready() -> void:
 	if _body != null and actor_code != "chest" and not sprite is OneShotFx:
 		_motion = ActorMotion.new()
 		_motion_anim = sprite.animation
+	if _body != null and _body.is_in_group(&"companion") and sprite.material == null:
+		# 同伴沒有自己的著色器:用與小怪相同的畫法,才有場上的光(迎光亮一線、被大招照亮)。
+		use_parent_material = false
+		material = _companion_light()
 	if _body is EnemyBase and BossPaint.has_profile(actor_code):
 		_living = BossPaint.new(actor_code)
 		use_parent_material = false
@@ -120,6 +130,8 @@ func _ready() -> void:
 		# 氣場與柔邊陰影只給真正的頭目;分身與殘影只有活畫,不搶戲。
 		if _body is BossBase and _body.get(&"phantom") != true:
 			BossPresence.attach(_body, sprite, BossPaint.profile(actor_code).get("aura", {}))
+	# 有活畫的頭目照原姿勢標定可擺動的部位,不換成補間畫格。
+	_flow_cast = _living == null and _player == null and not sprite is OneShotFx and StoryArt.flow_actor(actor_code, 0.5) != null
 	if _frame_driven:
 		sprite.frame_changed.connect(_invalidate_frame)
 		sprite.animation_changed.connect(_invalidate_frame)
@@ -136,6 +148,9 @@ func _process(delta: float) -> void:
 		var cover := (1.0 - smoothstep(4.0, 14.0, absf(offset.x))) * (1.0 - smoothstep(4.0, 12.0, absf(offset.y)))
 		var opacity := 1.0 - 0.43 * cover if offset.y >= 0.0 else 1.0
 		modulate.a = move_toward(modulate.a, opacity, delta * 4.0)
+	if _frame_driven and _flow_cast and sprite != null and sprite.sprite_frames != null and sprite.is_playing() and sprite.animation in [&"run", &"dash"]:
+		# 順暢跑步圖一格動畫裡會換三次畫:跑步時每一幀都重新對一次時鐘(畫沒變就不會重畫)。
+		_frame_dirty = true
 	_update()
 	_move(delta)
 	if _living != null:
@@ -240,6 +255,10 @@ func _update() -> void:
 			painted_rt_attack = texture != null
 		if texture == null:
 			texture = StoryArt.actor(rt_code, StoryArt.pose(rt_code, sprite.animation, sprite.frame))
+			if blend_strides and sprite.animation == &"run" and count >= 2:
+				var smooth := StoryArt.flow_actor(rt_code, sprite.frame + sprite.frame_progress)
+				if smooth != null:
+					texture = smooth
 		flip = heading.x < 0.0
 	elif _player != null:
 		var id := GameState.current_character()
@@ -260,20 +279,34 @@ func _update() -> void:
 			var column := step + rear
 			texture = StoryArt.cell("motion/diagonal_" + String(id), column, 0, 6, 1)
 			if moving and blend_strides:
-				mix_next = StoryArt.cell("motion/diagonal_" + String(id), int([0, 1, 2, 1][(beat + 1) % 4]) + rear, 0, 6, 1)
-				_mix = _stride_mix(cycle * 4.0, SLOW_STRIDE_MIX_START)
+				var smooth := StoryArt.flow_diagonal(id, rear > 0, floori(cycle * 8.0))
+				if smooth != null:
+					texture = smooth
+				else:
+					mix_next = StoryArt.cell("motion/diagonal_" + String(id), int([0, 1, 2, 1][(beat + 1) % 4]) + rear, 0, 6, 1)
+					_mix = _stride_mix(cycle * 4.0, SLOW_STRIDE_MIX_START)
 			flip = heading.x < 0.0
 		elif Characters.IDS.find(id) >= 3:
 			premium_pose = StoryArt.character_motion_pose(sprite, heading)
 			texture = StoryArt.character_pose(id, premium_pose)
+			if blend_strides and sprite.animation == &"run" and count >= 2 and premium_pose % 4 in [1, 2] and StoryArt.FLOW_RUN_VIEWS.has(premium_pose / 4):
+				var smooth := StoryArt.flow_run(id, int(StoryArt.FLOW_RUN_VIEWS[premium_pose / 4]), sprite.frame + sprite.frame_progress)
+				if smooth != null:
+					texture = smooth
+					# 四格共用第一個跑步姿勢的腳底高度(產圖時已經把第二個姿勢對齊過去)。
+					premium_pose = (premium_pose / 4) * 4 + 1
 			flip = (premium_pose < 8 or premium_pose == 15) and heading.x < 0.0
 		elif _run_view != RunView.SIDE:
 			if moving:
 				var pace := clampi(floori(cycle * 4.0), 0, 3)
 				texture = StoryArt.cell("motion/vertical_" + String(role), pace, _run_view - 1, 4, 2)
 				if blend_strides:
-					mix_next = StoryArt.cell("motion/vertical_" + String(role), (pace + 1) % 4, _run_view - 1, 4, 2)
-					_mix = _stride_mix(cycle * 4.0, SLOW_STRIDE_MIX_START)
+					var smooth := StoryArt.flow_vertical(role, _run_view - 1, floori(cycle * StoryArt.FLOW_VERTICAL_PHASES))
+					if smooth != null:
+						texture = smooth
+					else:
+						mix_next = StoryArt.cell("motion/vertical_" + String(role), (pace + 1) % 4, _run_view - 1, 4, 2)
+						_mix = _stride_mix(cycle * 4.0, SLOW_STRIDE_MIX_START)
 			else:
 				texture = StoryArt.cell("motion/settle_" + String(role), int(_player.stride_settle_left <= 0.0), _run_view - 1, 2, 2)
 			flip = false
@@ -281,8 +314,12 @@ func _update() -> void:
 			if moving:
 				texture = StoryArt.hero_stride(role, floori(cycle * 8.0))
 				if blend_strides:
-					mix_next = StoryArt.hero_stride(role, (floori(cycle * 8.0) + 1) % 8)
-					_mix = _stride_mix(cycle * 8.0, STRIDE_MIX_START)
+					var smooth := StoryArt.flow_stride(role, floori(cycle * StoryArt.FLOW_STRIDE_PHASES))
+					if smooth != null:
+						texture = smooth
+					else:
+						mix_next = StoryArt.hero_stride(role, (floori(cycle * 8.0) + 1) % 8)
+						_mix = _stride_mix(cycle * 8.0, STRIDE_MIX_START)
 			elif _player.stride_settle_left > 0.0:
 				var foot := floori(cycle * 2.0 + 0.5) % 2
 				texture = StoryArt.hero_stride(role, 4 * foot)
@@ -321,6 +358,11 @@ func _update() -> void:
 		if _run_view != RunView.SIDE:
 			var step := StoryArt.stride_phase(sprite, count, 2)
 			texture = StoryArt.cell("motion/diagonal_" + actor_code, step + (2 if direction.y < 0.0 else 0), 0, 4, 1)
+			if blend_strides:
+				# 原本前半圈畫第一步、後半圈畫第二步:換成同一個時鐘上的六個相位。
+				var smooth := StoryArt.flow_walk(actor_code, direction.y < 0.0, 2.0 * (sprite.frame + sprite.frame_progress) / count)
+				if smooth != null:
+					texture = smooth
 			flip = direction.x < 0.0 if absf(direction.x) > 1.0 else sprite.flip_h
 			walker_stride = true
 	if texture == null:
@@ -456,7 +498,7 @@ func _travel_view(heading: Vector2) -> RunView:
 
 func _drawing(count: int) -> Texture2D:
 	if actor_code == "goldie":
-		return StoryArt.hero_motion(HeroClasses.valid_id(GameState.hero_class), sprite, count)
+		return StoryArt.hero_motion(HeroClasses.valid_id(GameState.hero_class), sprite, count, not ControlsConfig.reduce_motion())
 	if actor_code == "chest" and sprite.get_parent() is TreasureChest:
 		var chest := sprite.get_parent() as TreasureChest
 		var drawing := StoryArt.field_chest(chest.tier, sprite.animation, sprite.frame)
@@ -464,7 +506,26 @@ func _drawing(count: int) -> Texture2D:
 			return drawing
 	if sprite is OneShotFx and (sprite as OneShotFx).player_ink:
 		return StoryArt.action_effect(0 if actor_code == "fx:slash" else 2, sprite.frame)
+	if _flows(count):
+		var smooth := StoryArt.flow_actor(actor_code, sprite.frame + sprite.frame_progress)
+		if smooth != null:
+			return smooth
 	return StoryArt.actor(actor_code, StoryArt.pose(actor_code, sprite.animation, sprite.frame))
+
+
+## 這個角色現在要不要用順暢跑步圖:跑步(或衝刺)動畫正在播、沒有開減少動態,而且不是有活畫的頭目。
+## 停在某一格的動畫(圖鑑、擺拍)照原本的姿勢畫。
+func _flows(count: int) -> bool:
+	return _flow_cast and count >= 2 and sprite.is_playing() and sprite.animation in [&"run", &"dash"] and not ControlsConfig.reduce_motion()
+
+static var _companion_material: ShaderMaterial
+
+static func _companion_light() -> ShaderMaterial:
+	if _companion_material == null:
+		_companion_material = ShaderMaterial.new()
+		_companion_material.shader = EnemyBase.FLASH_SHADER
+	return _companion_material
+
 
 func _draw() -> void:
 	if _tex != null:
@@ -474,8 +535,8 @@ func _draw() -> void:
 			if _revive_blend > 0.0:
 				_draw_combat_paint(_revive_next, _revive_next_rect, _revive_blend, _revive_next_mirror, rig)
 		elif _wake_blend > 0.0 and _wake_next != null:
-			draw_texture_rect(StoryArt.fine(_tex), _rect, false, Color(1, 1, 1, 1.0 - _wake_blend))
-			draw_texture_rect(StoryArt.fine(_wake_next), _rect, false, Color(1, 1, 1, _wake_blend))
+			draw_texture_rect(StoryArt.lit(_tex), _rect, false, Color(1, 1, 1, 1.0 - _wake_blend))
+			draw_texture_rect(StoryArt.lit(_wake_next), _rect, false, Color(1, 1, 1, _wake_blend))
 		elif _mix > 0.0 and _mix_tex != null:
 			# 兩段式交融:前半段舊姿勢不透明、新姿勢淡入;後半段新姿勢不透明、舊姿勢淡出。
 			# 身體重疊的地方永遠有一張是不透明的,所以不會變成半透明。
@@ -493,7 +554,7 @@ func _draw() -> void:
 			_living.draw(self, _tex, _rect, rig)
 		else:
 			draw_set_transform_matrix(rig)
-			draw_texture_rect(StoryArt.fine(_tex), _rect, false)
+			draw_texture_rect(StoryArt.lit(_tex), _rect, false)
 			draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
@@ -530,5 +591,5 @@ func _draw_combat_paint(texture: Texture2D, rect: Rect2, opacity: float, mirrore
 		_worn.draw_hero(self, texture, rect, tint, basis)
 	else:
 		draw_set_transform_matrix(basis)
-		draw_texture_rect(StoryArt.fine(texture), rect, false, tint)
+		draw_texture_rect(StoryArt.lit(texture), rect, false, tint)
 		draw_set_transform_matrix(Transform2D.IDENTITY)

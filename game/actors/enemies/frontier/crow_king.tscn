@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/actors/enemies/frontier/crow_king.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/crow_king/crow_king_frames.tres" id="2_frames"]
+
+[node name="CrowKing" type="CharacterBody2D" groups=["enemy"]]
+collision_layer = 8
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_script")
+keep_min = 50.0
+keep_max = 84.0
+strafe_mult = 0.7
+art_lift = 8.5
+aura_color = Color(0.36, 0.85, 0.62, 1)
+scatter_kind = 0
+scatter_colors = Array[Color]([Color(0.13, 0.33, 0.27, 0.95), Color(0.2, 0.5, 0.4, 0.9), Color(0.85, 0.68, 0.3, 0.9)])
+defeat_light = Color(0.55, 1, 0.8, 1)
+body_radius = 13.0
+visual_scale = 1.2
+knockback_mult = 0.0
+separation_radius = 30.0
+separation_speed = 10.0
+spawn_time = 1.1
+death_time = 0.1
+max_exp_orbs = 5
+phase2_telegraph_mult = 0.85
+phase2_speed_mult = 1.15
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"

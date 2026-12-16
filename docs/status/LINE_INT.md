@@ -1,4 +1,58 @@
-# Integration checkpoint · `v1.4.0` boss living paint on `claude/keen-darwin-op0wyz` (after character fidelity `d30a804`, draft PR #81)
+# Integration checkpoint · `v1.4.0` form light (derived surface maps + shaped character lighting) on `claude/keen-darwin-op0wyz` (draft PR #82, not merged, being watched)
+
+## 2026-12-16 · `1.4.0` · 角色的立體受光（[草稿 PR #82](https://github.com/QuantumPrediction/DoggyKnight/pull/82)）
+
+- **已完成**：77 張受光圖（`assets/illustrated/hd/form/`，`build_form_light.py`）；`StoryArt.lit()`／`HdArt.lit_sheet()`（`CanvasTexture`，戰鬥繪製路徑專用）；`scene_light.gdshaderinc` 的 `form_facing`／`form_lit`／`form_energy`，主角、小怪與同伴、頭目三個著色器引用；`FormLight`＋`data/levels/form_light.tres`（六章光色、總開關），`arena.gd` 進場與換關時套用；`project.godot` 三個全域參數；測試 9 項；資料包檢查 `FORM_LIGHT_PCK_OK`；合約與授權紀錄。
+- **實測**：Godot **`1,528` 項 0 失敗**、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **Android `158,260,388 B`／iOS `158,260,452 B`（`150.93 MiB`）< `500 MiB`**；5 個 live SDK 旗標 `false`。詳見 [`docs/validation/v140-form-light/README.md`](../validation/v140-form-light/README.md)。
+- **進行中**：無。
+- **被甚麼卡住**：動畫電影質感的角色需要重新生成或重畫（此工作階段沒有繪圖／影片工具；金鑰表單沒有填，不再彈出，可在環境設定裡加）；手機幀率、記憶體與觀感需要實機（F1）。
+- **下一步**：有繪圖服務後先試一個角色的完整動作圖給擁有人看；受光圖可用同一個工具對新圖重算。
+- **需要擁有人決定**：繪圖／影片服務與金鑰；是否拉近戰鬥鏡頭；故事方向；PR #82 合併時機；TestFlight。
+
+## 2026-12-16 · `1.4.0` · 大招特寫、頭目與過關瞬間、角色光影（[草稿 PR #82](https://github.com/QuantumPrediction/DoggyKnight/pull/82)）
+
+- **已完成**：大招特寫（`ult_cutin.gdshader`、8 張 2 倍特寫畫、短片位置 `assets/cinematics/ultimate_<職業>.ogv`）；`UltimateCinema.pulse()` 與頭目變身／倒下／過關三個掛點（`arena.gd`、`boss_base.gd` 一行）；共用光源（`project.godot` `[shader_globals]`、`scene_light.gdshaderinc`，主角／小怪／同伴／頭目著色器引用）；同伴受光材質；`build_ultimate_cutins.py`；測試 10 → 19 項；資料包檢查擴充；合約與授權紀錄補上；已訂閱 PR #82 的動態。
+- **實測**：Godot **`1,519` 項 0 失敗**、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **Android `149,959,368 B`／iOS `149,959,416 B`（`143.01 MiB`）< `500 MiB`**；5 個 live SDK 旗標 `false`。詳見 [`docs/validation/v140-ultimate-cinema/README.md`](../validation/v140-ultimate-cinema/README.md)。
+- **進行中**：無。
+- **被甚麼卡住**：動畫短片與重畫的角色需要新生成的素材（此工作階段沒有繪圖／影片工具；擁有人尚未指定外部服務或提供金鑰，所以沒有送出任何東西）；手機幀率與觀感需要實機（F1）。
+- **下一步**：擁有人交來短片或指定服務後，放進預留位置並補授權紀錄；視真機結果調整強度。
+- **需要擁有人決定**：短片／重畫由誰、用哪個服務生成；故事方向；PR #82 合併時機；TestFlight。
+
+## 2026-12-16 · `1.4.0` · 大招的電影感演出（[草稿 PR #82](https://github.com/QuantumPrediction/DoggyKnight/pull/82)）
+
+- **已完成**：`UltimateCinema` 節點（場地建立；鏡頭推近、能量光效、閃電、光屑、整個畫面的衝擊波／徑向模糊／色散／提亮／壓暗／速度線）；兩個程序化著色器 `ult_energy.gdshader`、`ult_post.gdshader`；數值資料 `data/player/ultimate_cinema.tres`；`player.gd` 兩行呼叫、`arena.gd` 一條鏡頭通道；實拍工具 `tools/capture_ultimate.tscn`；合約 `docs/requests/20261216-INT-ultimate-cinema.md`；資料包檢查新增 `ULTIMATE_CINEMA_PCK_OK`。
+- **實測**：Godot **`1,510` 項 0 失敗**（新增 10 項）、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **Android `146,521,016 B`／iOS `146,521,080 B`（`139.73 MiB`）< `500 MiB`**；5 個 live SDK 旗標 `false`。詳見 [`docs/validation/v140-ultimate-cinema/README.md`](../validation/v140-ultimate-cinema/README.md)。
+- **進行中**：無。
+- **被甚麼卡住**：參考影片那種動畫電影水準的角色需要新生成的圖或影片（此工作階段沒有繪圖／影片工具；送圖到外部服務需要擁有人明確同意與金鑰）；手機幀率與觀感需要實機（F1）。
+- **下一步**：若擁有人同意，做「大招特寫短片」的播放器與資產規格；把演出推到頭目大招。
+- **需要擁有人決定**：是否走預錄短片的路、由誰生成；演出是否推到頭目；以及先前未決的故事方向、PR #82 合併時機、TestFlight。
+
+## 2026-12-16 · `1.4.0` · 同伴、小怪、尊爵角色的順暢跑步＋故事續篇提案（[草稿 PR #82](https://github.com/QuantumPrediction/DoggyKnight/pull/82)）
+
+- **已完成**：開草稿 PR #82；離線工具 `tools/art/build_cast_flow.py`（把大小不一的切割姿勢放回對位畫布再補幀）；11 組新圖（4 位同伴、13 種小怪、尊爵 3 位角色三個方向、3 個走位角色的斜向）；`StoryArt.flow_actor`／`flow_run`／`flow_walk` 與 `actor_skin.gd` 接入（只在跑步動畫播放中、沒開減少動態、不是活畫頭目時使用）；實拍工具 `tools/capture_cast_flow.tscn`；故事續篇提案 `docs/requests/20261216-INT-story-arc2-proposal.md`（未動 `docs/STORY.md`）。
+- **實測**：Godot **`1,500` 項 0 失敗**（新增 10 項；第一次回歸 1 項失敗已修並整套重跑）、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **Android `146,499,456 B`／iOS `146,499,520 B`（`139.71 MiB`）< `500 MiB`**，隔離讀回新增 `CAST_FLOW_PCK_OK`；5 個 live SDK 旗標 `false`。
+- **進行中**：無。
+- **被甚麼卡住**：宣傳圖水準的新造型需要繪圖工具（此工作階段沒有；把圖送到外部繪圖服務需要擁有人明確同意與金鑰）；故事續篇的章節畫同樣需要；真機觀感與幀率需要實機（F1）。
+- **下一步**：擁有人選定故事方向後，把定案寫進 `docs/STORY.md` 並另立存檔／章節數的整合合約；若要鏡頭拉近，另立合約處理敵人預警、走位與 HUD。
+- **需要擁有人決定**：PR #82 合併時機；故事方向與每章關數、是否解除「不新增第七章」規則；角色觀感的路線（重畫／鏡頭拉近／兩者）；何時跑 TestFlight。
+
+## 2026-12-16 · `1.4.0` · 順暢動作圖：跑步與出招的中間畫格（之後併入草稿 PR #82）
+
+- **已完成**：撤回立體 Q 版公仔試作（`8867853`，擁有人決定回到繪本角色）；離線工具 `tools/art/build_motion_flow.py`（RIFE 補幀，顏色與輪廓分開補；雙腿交錯處沿用原姿勢的腿）與 `tools/art/ink_finish.py`（騎士墨線加工）；15 組順暢動作圖（側面跑步 24 張、上下各 8 張、斜向 5 張、出招 6 張）＋ 1 倍底圖；`StoryArt.flow_*`、`actor_skin.gd`、`worn_gear_sockets.gd`、`worn_gear.gd` 接入；「減少動態」沿用原姿勢；逐幀實拍工具 `tools/capture_motion_flow.tscn`；資料包檢查新增 `MOTION_FLOW_PCK_OK`；`finish_hd_sprites.py` 記錄來源與做法。5 個 live SDK 旗標維持 `false`。
+- **實測**：Godot **`1,490` 項 0 失敗**（新增 7 項；`test_storybook_motion.gd`、`test_vertical_run.gd` 改在「減少動態」下核對原姿勢；`test_v140_character_motion.gd` 的交融測試改為核對不再交融與後備公式）、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **`134.41 MiB` < `500 MiB`**，隔離讀回通過。詳見 [`docs/validation/v140-motion-flow/README.md`](../validation/v140-motion-flow/README.md)。
+- **進行中**：無。
+- **被甚麼卡住**：新造型、新動作需要繪圖工具（此工作階段沒有）；真機觀感、幀率、記憶體需要實機（F1）。
+- **下一步**：真機看過後決定是否把補幀推到尊爵三位角色的側面／上下跑步、同伴與小怪；需要時調整 `StoryArt.FLOW_ATTACK_HOLD`／`FLOW_ATTACK_PACE`（出手停多久、收招多快）。
+- **需要擁有人決定**：是否為這個分支開 PR；是否走重畫路線與做法；何時跑 TestFlight。
+
+## 2026-12-15 · `1.4.0` · 邊境討伐：四個新頭目關卡（尚未開 PR）
+
+- **已完成**：依擁有人指示合併 [PR #81](https://github.com/QuantumPrediction/DoggyKnight/pull/81)（`98e26dd`）；新增鴉王、月狼王、水母女皇、蒼焰蜥王四隻頭目（共同骨架 `FrontierBoss`，各三招＋第二階段）、四個依次解鎖的可選關卡（`KingdomTrials.FRONTIER_STAGES`）、旅途手記的選關卡片、13 個三語文字鍵、活畫資料（12 隻 × 4 個姿勢）、戰鬥實拍工具與機器人的 `--frontier=N` 選項。頭目圖由既有小怪插畫放大調色而來（不是新畫）。
+- **實測**：Godot **`1,482` 項 0 失敗**（新增 17 項）、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **Android `129,082,548 B`／iOS `129,082,612 B`（`123.10 MiB`）< `500 MiB`**，隔離讀回新增 `FRONTIER_HUNT_PCK_OK`；機器人四關各兩個種子都一次打贏。詳見 [`docs/validation/v140-frontier-hunts/README.md`](../validation/v140-frontier-hunts/README.md)。
+- **進行中**：無。
+- **被甚麼卡住**：獨立設計的頭目造型與逐招專屬姿勢需要繪圖工具（此工作階段沒有）；難度與手感需要真人與實機（F1）。
+- **下一步**：真人試玩後調整 `data/enemies/*.tres` 與四個頭目場景的數值；有新畫作時只需換掉 8 張圖檔與活畫部位資料。
+- **需要擁有人決定**：是否為這一批開 PR；頭目是否重畫與做法；四關的定位（可選挑戰／通關後解鎖／接進劇情）；何時跑 TestFlight。
 
 ## 2026-12-15 · `1.4.0` · 頭目「活畫」：去掉剪貼感（草稿 PR #81）
 

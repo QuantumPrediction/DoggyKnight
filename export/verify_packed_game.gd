@@ -469,7 +469,8 @@ func _check() -> void:
 	# v1.4:戰鬥角色的 2 倍高清圖。每一張都要在手機包裡,而且剛好是原圖的 2 倍,格子才對得上。
 	var art_catalog := load("res://ui/illustrated/art_catalog.gd") as GDScript
 	var hd_art := load("res://ui/illustrated/hd_art.gd") as GDScript
-	var sharp_ids: Array[String] = ["bosses_royal", "bosses_avalon"]
+	var sharp_ids: Array[String] = ["bosses_royal", "bosses_avalon",
+			"bosses/crow_king", "bosses/moon_wolf", "bosses/jellyfish_queen", "bosses/azure_salamander"]
 	for sheet: String in ["knight", "mage", "archer", "stride_knight", "stride_mage", "stride_archer",
 			"vertical_knight", "vertical_mage", "vertical_archer", "settle_knight", "settle_mage", "settle_archer",
 			"reactions", "diagonal_bulldog", "diagonal_scarecrow", "diagonal_scarecrow_archer",
@@ -493,6 +494,115 @@ func _check() -> void:
 		quit(1)
 		return
 	print("CHARACTER_HD_PCK_OK: %d combat sprite sheets at exactly 2x, sharp cells and motion rig verified" % sharp_ids.size())
+	# v1.4:順暢動作圖(姿勢之間補上的中間畫格)。每張都要有 1 倍底圖與剛好 2 倍的高清版,格子才對得上。
+	var flow_grids: Dictionary = {}
+	for role: String in ["knight", "mage", "archer"]:
+		flow_grids["motion/flow_stride_" + role] = Vector2(6, 4)
+		flow_grids["motion/flow_vertical_" + role] = Vector2(4, 4)
+		flow_grids["motion/flow_attack_" + role] = Vector2(3, 2)
+	for character: String in ["golden_knight", "moon_sage", "forest_ranger", "dawn_knight", "shield_warden", "storm_weaver"]:
+		flow_grids["motion/flow_diagonal_" + character] = Vector2(5, 2)
+	for flow_id: String in flow_grids:
+		var plain_flow := art_catalog.call(&"texture", flow_id) as Texture2D
+		var sharp_flow := hd_art.call(&"sprite_sheet", flow_id) as Texture2D
+		if plain_flow == null or sharp_flow == null or sharp_flow.get_size() != plain_flow.get_size() * 2.0 \
+				or plain_flow.get_size() != Vector2(256, 192) * (flow_grids[flow_id] as Vector2):
+			push_error("Missing or mis-sized motion-flow sheet in PCK: " + flow_id)
+			quit(1)
+			return
+	var flow_cell := art_catalog.call(&"flow_stride", &"knight", 13) as AtlasTexture
+	var flow_sharp := art_catalog.call(&"fine", flow_cell) as AtlasTexture
+	var sockets := load("res://ui/illustrated/worn_gear_sockets.gd") as GDScript
+	if flow_cell == null or flow_sharp == null or flow_sharp == flow_cell or flow_sharp.region.size != flow_cell.region.size * 2.0 \
+			or (sockets.call(&"locate", "knight", flow_cell) as Array).size() != 7 or int(art_catalog.call(&"flow_attack_step", 2.0)) != 3:
+		push_error("Motion-flow cells, their sharp twins or equipment sockets are not wired up in PCK")
+		quit(1)
+		return
+	print("MOTION_FLOW_PCK_OK: %d motion-flow sheets (24-phase side run, 8-phase front/rear run, diagonal and attack in-betweens) verified" % flow_grids.size())
+	# v1.4:同伴、小怪、尊爵角色的順暢跑步圖(兩個跑步姿勢之間的補間)。
+	var cast_flow: Dictionary = {"motion/flow_party_sheet": Vector2(1536, 1536), "motion/flow_foes_meadow": Vector2(1536, 1536),
+		"motion/flow_foes_magic": Vector2(1536, 1536), "motion/flow_foes_elements": Vector2(1536, 1536),
+		"motion/flow_extra_cast": Vector2(2048, 512)}
+	for character: String in ["shield_warden", "storm_weaver", "dawn_knight"]:
+		cast_flow["motion/flow_run_" + character] = Vector2(1536, 1152)
+	for cast_id: String in cast_flow:
+		var cast_sheet := art_catalog.call(&"texture", cast_id) as Texture2D
+		if cast_sheet == null or cast_sheet.get_size() != (cast_flow[cast_id] as Vector2):
+			push_error("Missing or mis-sized cast-flow sheet in PCK: " + cast_id)
+			quit(1)
+			return
+	for walker: String in ["bulldog", "scarecrow", "scarecrow_archer"]:
+		var plain_walk := art_catalog.call(&"texture", "motion/flow_walk_" + walker) as Texture2D
+		var sharp_walk := hd_art.call(&"sprite_sheet", "motion/flow_walk_" + walker) as Texture2D
+		if plain_walk == null or sharp_walk == null or plain_walk.get_size() != Vector2(1024, 384) or sharp_walk.get_size() != Vector2(2048, 768):
+			push_error("Missing or mis-sized walker-flow sheet in PCK: " + walker)
+			quit(1)
+			return
+	var cast_cell := art_catalog.call(&"flow_actor", "shadow_wolf", 1.1) as AtlasTexture
+	var premium_cell := art_catalog.call(&"flow_run", &"dawn_knight", 1, 1.5) as AtlasTexture
+	if cast_cell == null or premium_cell == null or not cast_cell.has_meta(&"registration") or not premium_cell.has_meta(&"registration") \
+			or cast_cell.region != Rect2(768, 384, 384, 384) or premium_cell.region != Rect2(1152, 384, 384, 384) \
+			or art_catalog.call(&"flow_actor", "crow_king", 0.5) != null:
+		push_error("Cast-flow cells or their registration are not wired up in PCK")
+		quit(1)
+		return
+	print("CAST_FLOW_PCK_OK: %d cast-flow sheets (4 companions, 13 minions, 3 premium characters, 3 diagonal walkers) verified" % (cast_flow.size() + 3))
+	# v1.4:大招的電影感演出。兩個著色器、數值資料檔與演出腳本都要在手機包裡。
+	var cinema_script := load("res://game/combat/ultimate_cinema.gd") as GDScript
+	var cinema_tuning := load("res://data/player/ultimate_cinema.tres") as Resource
+	var energy_shader := load("res://game/combat/ult_energy.gdshader") as Shader
+	var post_shader := load("res://game/combat/ult_post.gdshader") as Shader
+	if cinema_script == null or cinema_tuning == null or energy_shader == null or post_shader == null \
+			or not bool(cinema_tuning.get(&"enabled")) or (cinema_tuning.get(&"palettes") as Dictionary).size() < 3 \
+			or float(cinema_tuning.get(&"zoom_in")) <= 1.0:
+		push_error("Ultimate cinema script, shaders or tuning are missing from PCK")
+		quit(1)
+		return
+	# 大招特寫的 8 張高清畫、特寫著色器、場上的光(共用片段與三個全域參數)。
+	var cutin_shader := load("res://game/combat/ult_cutin.gdshader") as Shader
+	var scene_light := load("res://ui/illustrated/scene_light.gdshaderinc") as ShaderInclude
+	var cutin_count := 0
+	for cutin_id: String in ["knight", "mage", "archer", "dawn_knight", "shield_warden", "storm_weaver", "lancelot_shiba", "tristan_corgi"]:
+		var cutin_art := load("res://assets/illustrated/hd/cutins/%s.webp" % cutin_id) as Texture2D
+		var legacy_art := load("res://assets/illustrated/class_codex/%s.webp" % cutin_id) as Texture2D
+		if cutin_art == null or legacy_art == null or cutin_art.get_size() != legacy_art.get_size() * 2.0:
+			push_error("Missing or mis-sized ultimate cut-in painting in PCK: " + cutin_id)
+			quit(1)
+			return
+		cutin_count += 1
+	if cutin_shader == null or scene_light == null or not ProjectSettings.has_setting("shader_globals/dk_energy_light") \
+			or not ProjectSettings.has_setting("shader_globals/dk_energy_color") or not ProjectSettings.has_setting("shader_globals/dk_scene_light") \
+			or (cinema_tuning.get(&"palettes") as Dictionary).size() < 6 or not bool(cinema_tuning.get(&"cutin_enabled")):
+		push_error("Ultimate cut-in shader, scene light include, shader globals or pulse palettes are missing from PCK")
+		quit(1)
+		return
+	print("ULTIMATE_CINEMA_PCK_OK: energy + screen + cut-in shaders, %d HD cut-in paintings, scene light globals, tuning (zoom %.2f, 6 palettes) verified" % [cutin_count, float(cinema_tuning.get(&"zoom_in"))])
+	# v1.4:立體受光。每張戰鬥角色圖的受光圖(與原圖同版面)、數值資料檔、三個全域參數,繪製時包成帶受光圖的格子。
+	var form_tuning := load("res://data/levels/form_light.tres") as Resource
+	var form_ids: Array[String] = ["hero_sheet", "extra_cast", "party_sheet", "foes_meadow", "foes_magic", "foes_elements",
+		"bosses_royal", "bosses_avalon", "bosses/crow_king", "bosses/moon_wolf", "bosses/jellyfish_queen", "bosses/azure_salamander",
+		"motion/knight", "motion/mage", "motion/archer", "motion/reactions", "motion/flow_stride_knight", "motion/flow_stride_mage",
+		"motion/flow_stride_archer", "motion/flow_party_sheet", "motion/flow_foes_meadow", "motion/flow_foes_magic",
+		"motion/flow_foes_elements", "motion/companion_guard", "motion/round_table_strikes"]
+	for form_id in form_ids:
+		var form_map := HdArt.form(form_id)
+		var form_sheet := StoryArt.texture(form_id)
+		if form_map == null or form_sheet == null or form_map.get_size() != form_sheet.get_size():
+			push_error("Missing or mis-sized form-light map in PCK: " + form_id)
+			quit(1)
+			return
+	var lit_cell := StoryArt.lit(StoryArt.cell("motion/knight", 0, 0, 4, 3)) as AtlasTexture
+	var lit_sheet := lit_cell.atlas as CanvasTexture if lit_cell != null else null
+	var hero_ink := load("res://ui/illustrated/hero_ink.gdshader") as Shader
+	if form_tuning == null or not bool(form_tuning.get(&"enabled")) or (form_tuning.get(&"chapter_rims") as Array).size() != 6 \
+			or lit_sheet == null or lit_sheet.normal_texture == null or lit_sheet.diffuse_texture == null \
+			or hero_ink == null or not hero_ink.code.contains("NORMAL_TEXTURE") \
+			or not ProjectSettings.has_setting("shader_globals/dk_form_key") or not ProjectSettings.has_setting("shader_globals/dk_form_shadow") \
+			or not ProjectSettings.has_setting("shader_globals/dk_form_rim"):
+		push_error("Form-light tuning, lit cells, shader or shader globals are missing from PCK")
+		quit(1)
+		return
+	print("FORM_LIGHT_PCK_OK: %d form-light maps match their sheets, lit cells carry them, 6 chapter lights and shader globals verified" % form_ids.size())
 	# v1.4:頭目「活畫」。部位資料、著色器與氣場都要在手機包裡,而且每隻頭目四個姿勢都有資料。
 	var boss_paint := load("res://ui/illustrated/boss_paint.gd") as GDScript
 	var boss_presence := load("res://ui/illustrated/boss_presence.gd") as GDScript
@@ -504,7 +614,8 @@ func _check() -> void:
 	var living: Dictionary = boss_paint.call(&"data")
 	var living_bosses: Dictionary = living.get("bosses", {})
 	var living_poses := 0
-	for boss_code: String in ["black_knight", "green_knight", "morgana", "kraken", "red_dragon", "white_dragon", "mordred", "scarecrow_captain"]:
+	for boss_code: String in ["black_knight", "green_knight", "morgana", "kraken", "red_dragon", "white_dragon", "mordred", "scarecrow_captain",
+			"crow_king", "moon_wolf", "jellyfish_queen", "azure_salamander"]:
 		var boss_profile: Dictionary = living_bosses.get(boss_code, {})
 		var boss_poses: Array = boss_profile.get("poses", [])
 		var boss_cell := art_catalog.call(&"actor", boss_code, 0) as Texture2D
@@ -519,6 +630,37 @@ func _check() -> void:
 				return
 			living_poses += 1
 	print("BOSS_LIVING_PCK_OK: %d bosses, %d poses with sway data, living-paint shader and presence layer verified" % [living_bosses.size(), living_poses])
+	# v1.4:邊境討伐。四個關卡的頭目(場景、數值、三語名字)與關卡組成都要在手機包裡。
+	var trials := load("res://game/progression/kingdom_trials.gd") as GDScript
+	var frontier_stages: Array = trials.get_script_constant_map().get("FRONTIER_STAGES", [])
+	var frontier_base := load("res://game/actors/enemies/frontier_boss.gd") as GDScript
+	if frontier_stages.size() != 4 or frontier_base == null:
+		push_error("Frontier Hunt stages are missing from PCK")
+		quit(1)
+		return
+	for frontier_def: Dictionary in frontier_stages:
+		var hunt_boss := String(frontier_def.boss)
+		var hunt_data := load("res://data/enemies/%s.tres" % hunt_boss) as Resource
+		var hunt_scene := hunt_data.get(&"scene") as PackedScene if hunt_data != null else null
+		var hunt_level := trials.call(&"build_frontier_level", int(frontier_def.stage)) as Resource
+		var hunt_node: Node = hunt_scene.instantiate() if hunt_scene != null else null
+		var hunt_script := hunt_node.get_script() as Script if hunt_node != null else null
+		while hunt_script != null and hunt_script != frontier_base:
+			hunt_script = hunt_script.get_base_script()
+		var hunt_ok: bool = hunt_node != null and hunt_script == frontier_base and hunt_level != null \
+				and (hunt_level.get(&"waves") as Array).size() == 2 and hunt_level.get(&"background") != null
+		if hunt_node != null:
+			hunt_node.free()
+		for hunt_key: String in ["ENEMY_" + hunt_boss.to_upper(), String(frontier_def.title_key)]:
+			for hunt_locale: String in ["zh_TW", "en", "ja"]:
+				var hunt_words := TranslationServer.get_translation_object(hunt_locale)
+				if hunt_words == null or String(hunt_words.get_message(hunt_key)).is_empty():
+					hunt_ok = false
+		if not hunt_ok:
+			push_error("Frontier Hunt stage is incomplete in PCK: " + hunt_boss)
+			quit(1)
+			return
+	print("FRONTIER_HUNT_PCK_OK: 4 stages, 4 new bosses with scenes, data, HD art, living paint and trilingual names verified")
 	print("PACK_OK: 6 chapters, %d levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, %d illustrated textures, production UI, %d music layers match the source audio packets; tests excluded" % [checked, art_count, score_layers])
 	pause.queue_free()
 	await process_frame
