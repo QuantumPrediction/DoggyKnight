@@ -1,4 +1,12 @@
-# Integration checkpoint · `v1.4.0` form light (derived surface maps + shaped character lighting) on `claude/keen-darwin-op0wyz` (draft PR #82, not merged, being watched)
+# Integration checkpoint · `v1.4.0` story arc 2 kickoff (canon + chapter 7 script, docs only) after PR #82 merge order
+
+## 2026-12-16 · `1.4.0` · 故事第二部動工（第 0 批，只有文件）
+
+- **已完成**：`docs/STORY.md` 第 19 至 23 節（第二部定案設定、第七章繁中對白 55 句）；合約 `docs/requests/20261216-INT-story-arc2.md`；舊規則加註；送出 PR #82 的合併。
+- **進行中**：第 1 批（章數基礎建設、存檔 v14、第七章可玩）尚未開始寫程式。
+- **被甚麼卡住**：這一批的提交要等 PR #82 合併後才推送到重開的分支；章節插畫與頭像沒有繪圖工具。
+- **下一步**：PR #82 合併後由最新的預設分支重開 `claude/keen-darwin-op0wyz`，推送這一批並開新的 PR，接著做第 1 批。
+- **需要擁有人決定**：繪圖／影片服務；是否拉近戰鬥鏡頭；TestFlight。
 
 ## 2026-12-16 · `1.4.0` · 角色的立體受光（[草稿 PR #82](https://github.com/QuantumPrediction/DoggyKnight/pull/82)）
 
