@@ -7,10 +7,10 @@
     "batch_2_v131": "planned (Ch.2-3 Arenas & Story + Remaining Heroes + Camp 2K)",
     "batch_3_v132": "planned (Ch.4-6 Remaining Arenas & Story)",
     "batch_4_v133": "planned (newly painted character/boss sheets & storefront refresh; the 2x rebuild of the existing combat sheets shipped as batch_4_v140_sprites)",
-    "batch_4_v140_sprites": "delivered (59 combat character sheets: the existing paintings rebuilt at 2x, plus motion-flow sheets whose in-between frames are interpolated from those poses; no new illustration, see docs/validation/v140-character-fidelity/README.md and docs/validation/v140-motion-flow/README.md)"
+    "batch_4_v140_sprites": "delivered (62 combat character sheets: the existing paintings rebuilt at 2x, plus motion-flow sheets whose in-between frames are interpolated from those poses; no new illustration, see docs/validation/v140-character-fidelity/README.md and docs/validation/v140-motion-flow/README.md)"
   },
-  "total_assets": 72,
-  "total_source_mib": 23.18,
+  "total_assets": 75,
+  "total_source_mib": 23.81,
   "assets": [
     {
       "file": "assets/illustrated/hd/title_art.webp",
@@ -400,7 +400,7 @@
       "sha256": "ab6f04deb7719961b2c4519dff8084f414074d24968fb37d78d82769e1a2e9b0",
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/hd/sprites/motion/archer.webp",
-      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py, tools/art/build_cast_flow.py); key cells are the existing poses, no new illustration"
     },
     {
       "file": "assets/illustrated/hd/sprites/motion/flow_attack_knight.webp",
@@ -413,7 +413,7 @@
       "sha256": "e21dede9d56b44e17423f5cc5c1b677112aabbf61da2fd549edabd55953fd9c8",
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/hd/sprites/motion/knight.webp",
-      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py, tools/art/build_cast_flow.py); key cells are the existing poses, no new illustration"
     },
     {
       "file": "assets/illustrated/hd/sprites/motion/flow_attack_mage.webp",
@@ -426,7 +426,7 @@
       "sha256": "8ee916b074eecb6fb2e40acbff87782e912c909d1782a97e79d36f9a7ae8910b",
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/hd/sprites/motion/mage.webp",
-      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py, tools/art/build_cast_flow.py); key cells are the existing poses, no new illustration"
     },
     {
       "file": "assets/illustrated/hd/sprites/motion/flow_diagonal_dawn_knight.webp",
@@ -439,7 +439,7 @@
       "sha256": "46135c134840b99d6a08b9efb877ae19a01165677fc303f257392d8765c01c73",
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/hd/sprites/motion/diagonal_dawn_knight.webp",
-      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py, tools/art/build_cast_flow.py); key cells are the existing poses, no new illustration"
     },
     {
       "file": "assets/illustrated/hd/sprites/motion/flow_diagonal_forest_ranger.webp",
@@ -452,7 +452,7 @@
       "sha256": "e7380991cb06d8df3fd28d424be334816c8013ba030d73452df5f11e8842403c",
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/hd/sprites/motion/diagonal_forest_ranger.webp",
-      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py, tools/art/build_cast_flow.py); key cells are the existing poses, no new illustration"
     },
     {
       "file": "assets/illustrated/hd/sprites/motion/flow_diagonal_golden_knight.webp",
@@ -465,7 +465,7 @@
       "sha256": "5594d0720ce40e4f70cc8c0719efad14681d45465ee0a05c2a570eef740ef33e",
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/hd/sprites/motion/diagonal_golden_knight.webp",
-      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py, tools/art/build_cast_flow.py); key cells are the existing poses, no new illustration"
     },
     {
       "file": "assets/illustrated/hd/sprites/motion/flow_diagonal_moon_sage.webp",
@@ -478,7 +478,7 @@
       "sha256": "ba7222a498b3c39b383d2969376614c5e67b04e2e886902d7d002da724acca7e",
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/hd/sprites/motion/diagonal_moon_sage.webp",
-      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py, tools/art/build_cast_flow.py); key cells are the existing poses, no new illustration"
     },
     {
       "file": "assets/illustrated/hd/sprites/motion/flow_diagonal_shield_warden.webp",
@@ -491,7 +491,7 @@
       "sha256": "a32f055eac2751b4cfccedf792a71b73cd29c4568f5b80dc92f44f8d455747bc",
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/hd/sprites/motion/diagonal_shield_warden.webp",
-      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py, tools/art/build_cast_flow.py); key cells are the existing poses, no new illustration"
     },
     {
       "file": "assets/illustrated/hd/sprites/motion/flow_diagonal_storm_weaver.webp",
@@ -504,7 +504,7 @@
       "sha256": "e0385a30da81bdb0258395b8a71d4c63dbec42eac3b523b1d96e8cd2694d6f29",
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/hd/sprites/motion/diagonal_storm_weaver.webp",
-      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py, tools/art/build_cast_flow.py); key cells are the existing poses, no new illustration"
     },
     {
       "file": "assets/illustrated/hd/sprites/motion/flow_stride_archer.webp",
@@ -517,7 +517,7 @@
       "sha256": "e0b538123e1e9ae84f62036962c1fb00de4398b50f4ebe027f4672bd6494e213",
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/hd/sprites/motion/stride_archer.webp",
-      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py, tools/art/build_cast_flow.py); key cells are the existing poses, no new illustration"
     },
     {
       "file": "assets/illustrated/hd/sprites/motion/flow_stride_knight.webp",
@@ -530,7 +530,7 @@
       "sha256": "ed356f6c4290bca8cd4a6549e39007a87411f7415655f3efd8e935350e44b1f8",
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/hd/sprites/motion/stride_knight.webp",
-      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py, tools/art/build_cast_flow.py); key cells are the existing poses, no new illustration"
     },
     {
       "file": "assets/illustrated/hd/sprites/motion/flow_stride_mage.webp",
@@ -543,7 +543,7 @@
       "sha256": "6c6b187f051edf699f251b6064996aee678bc173f0063dfab38ce163e71e5556",
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/hd/sprites/motion/stride_mage.webp",
-      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py, tools/art/build_cast_flow.py); key cells are the existing poses, no new illustration"
     },
     {
       "file": "assets/illustrated/hd/sprites/motion/flow_vertical_archer.webp",
@@ -556,7 +556,7 @@
       "sha256": "587363b18e3d941222c1bddb958095e51e97458a74d5e95076deeba62a7d4da8",
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/hd/sprites/motion/vertical_archer.webp",
-      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py, tools/art/build_cast_flow.py); key cells are the existing poses, no new illustration"
     },
     {
       "file": "assets/illustrated/hd/sprites/motion/flow_vertical_knight.webp",
@@ -569,7 +569,7 @@
       "sha256": "a45e9cc5f07cb738342dfa7f7424884bd02d8b3d10cb35e71151e7da6ab58f5c",
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/hd/sprites/motion/vertical_knight.webp",
-      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py, tools/art/build_cast_flow.py); key cells are the existing poses, no new illustration"
     },
     {
       "file": "assets/illustrated/hd/sprites/motion/flow_vertical_mage.webp",
@@ -582,7 +582,46 @@
       "sha256": "6d57b8368716c26a3a15defef1c06d867ab93f6b8179d8e2af3e800342943735",
       "batch": "planb_batch_4_v140_sprites",
       "source": "assets/illustrated/hd/sprites/motion/vertical_mage.webp",
-      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration"
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py, tools/art/build_cast_flow.py); key cells are the existing poses, no new illustration"
+    },
+    {
+      "file": "assets/illustrated/hd/sprites/motion/flow_walk_bulldog.webp",
+      "category": "combat_sprite_sheet",
+      "width": 2048,
+      "height": 768,
+      "legacy_dimensions": "1024x384",
+      "pixel_multiplier": 4.0,
+      "bytes": 225956,
+      "sha256": "00c3cd603252789cf0e50edd86a4edd6244e452c5968512b243ac0ce0a140d3f",
+      "batch": "planb_batch_4_v140_sprites",
+      "source": "assets/illustrated/hd/sprites/motion/diagonal_bulldog.webp",
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py, tools/art/build_cast_flow.py); key cells are the existing poses, no new illustration"
+    },
+    {
+      "file": "assets/illustrated/hd/sprites/motion/flow_walk_scarecrow.webp",
+      "category": "combat_sprite_sheet",
+      "width": 2048,
+      "height": 768,
+      "legacy_dimensions": "1024x384",
+      "pixel_multiplier": 4.0,
+      "bytes": 214810,
+      "sha256": "ffa3b703ade35aaf6c52f097546d57ace96965ebf36f98852af95cd23ac2385f",
+      "batch": "planb_batch_4_v140_sprites",
+      "source": "assets/illustrated/hd/sprites/motion/diagonal_scarecrow.webp",
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py, tools/art/build_cast_flow.py); key cells are the existing poses, no new illustration"
+    },
+    {
+      "file": "assets/illustrated/hd/sprites/motion/flow_walk_scarecrow_archer.webp",
+      "category": "combat_sprite_sheet",
+      "width": 2048,
+      "height": 768,
+      "legacy_dimensions": "1024x384",
+      "pixel_multiplier": 4.0,
+      "bytes": 216714,
+      "sha256": "bd0869d51e4c0ad91f00ea42ad7a92626b900b655c1cdd141342a2b8ab06a917",
+      "batch": "planb_batch_4_v140_sprites",
+      "source": "assets/illustrated/hd/sprites/motion/diagonal_scarecrow_archer.webp",
+      "method": "in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses (tools/art/build_motion_flow.py, tools/art/build_cast_flow.py); key cells are the existing poses, no new illustration"
     },
     {
       "file": "assets/illustrated/hd/sprites/motion/knight.webp",

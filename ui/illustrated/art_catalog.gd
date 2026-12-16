@@ -365,6 +365,61 @@ static func flow_attack_step(beat: float) -> int:
 	return clampi(1 + floori((beat - FLOW_ATTACK_HOLD) / FLOW_ATTACK_PACE), 1, FLOW_ATTACK_STEPS - 1)
 
 
+## 同伴、小怪、尊爵角色的順暢跑步圖(tools/art/build_cast_flow.py):這些角色只有兩個跑步姿勢,
+## 每列四格是「姿勢一、補間、補間、姿勢二」,來回播放。沒有這張圖時傳回 null,呼叫端改用原本的姿勢。
+const FLOW_PAIR_CELLS: Array[int] = [0, 1, 2, 3, 2, 1]
+## 有順暢跑步圖的圖集 → 圖裡有幾列角色。
+const FLOW_CAST_SHEETS := {"party_sheet": 4, "foes_meadow": 4, "foes_magic": 4, "foes_elements": 4, "extra_cast": 1}
+## 尊爵角色圖(4×4)的跑步列:側面、正面、背面 → 順暢圖的第幾列。
+const FLOW_RUN_VIEWS := {0: 0, 2: 1, 3: 2}
+
+## beat 是動畫時鐘(第幾格 + 這一格播到哪):原本偶數格畫姿勢一、奇數格畫姿勢二,
+## 這裡把兩個原姿勢留在各自那一格的正中間,前後各讓出三分之一給補間。
+static func flow_pair_step(beat: float) -> int:
+	return FLOW_PAIR_CELLS[posmod(floori((beat - 1.0 / 3.0) * 3.0), 6)]
+
+## 補間圖的每一格都是「原格子置中、四周留邊」的畫布:記下它相對於原格子的位置,畫的時候腳底才會對在同一處。
+static func _flow_registered(id: String, column: int, row: int, rows: int, grid: Vector2) -> Texture2D:
+	var tex := cell(id, column, row, 4, rows)
+	if tex != null and not tex.has_meta(&"registration"):
+		var side := tex.get_size()
+		var pad := ((side - grid.round()) * 0.5).floor()
+		tex.set_meta(&"registration", Rect2(-pad / grid, side / grid))
+	return tex
+
+static func flow_actor(code: String, beat: float) -> Texture2D:
+	var sheet := ""
+	var row := 0
+	var source_rows := 4
+	if code == "scarecrow_archer":
+		sheet = "extra_cast"
+		source_rows = 2
+	elif CAST.has(code):
+		var entry: Array = CAST[code]
+		sheet = entry[0]
+		row = entry[1]
+	if not FLOW_CAST_SHEETS.has(sheet):
+		return null
+	var id := "motion/flow_" + sheet
+	var source := texture(sheet)
+	if source == null or texture(id) == null:
+		return null
+	return _flow_registered(id, flow_pair_step(beat), row, int(FLOW_CAST_SHEETS[sheet]), source.get_size() / Vector2(4, source_rows))
+
+static func flow_run(character: StringName, view: int, beat: float) -> Texture2D:
+	var id := "motion/flow_run_" + String(character)
+	var source := texture("characters/%s_motion" % character)
+	if source == null or texture(id) == null:
+		return null
+	return _flow_registered(id, flow_pair_step(beat), clampi(view, 0, 2), 3, source.get_size() / 4.0)
+
+## 走位角色(鬥牛犬、稻草人、稻草人弓兵)斜向兩步之間的順暢圖:正面一列、背面一列。
+static func flow_walk(code: String, rear: bool, beat: float) -> Texture2D:
+	var id := "motion/flow_walk_" + code
+	if texture(id) == null:
+		return null
+	return cell(id, flow_pair_step(beat), int(rear), 4, 2)
+
 static func companion_guard_pose(index: int) -> Texture2D:
 	return cell("motion/companion_guard", clampi(index, 0, 3), 0, 4, 1)
 

@@ -26,6 +26,7 @@ var _revive_blend := 0.0
 enum RunView { SIDE, FRONT, REAR, FRONT_DIAGONAL, REAR_DIAGONAL }
 var _run_view := RunView.SIDE
 var _frame_driven := false
+var _flow_cast := false
 var _frame_dirty := true
 var _last_flip_h := false
 var _last_flip_v := false
@@ -58,6 +59,7 @@ func _ready() -> void:
 		StoryArt.prepare_combat_paint(role)
 		StoryArt.texture("motion/diagonal_" + String(GameState.current_character()))
 		StoryArt.texture("motion/flow_diagonal_" + String(GameState.current_character()))
+		StoryArt.texture("motion/flow_run_" + String(GameState.current_character()))
 		if _player != null:
 			use_parent_material = false
 			var sid := WardrobeLedger.worn(GameState.current_character(), _player.wardrobe_path)
@@ -104,6 +106,7 @@ func _ready() -> void:
 			_stroke = StoryArt.class_light(effect.strike_role, phase)
 	if _walker != null:
 		StoryArt.texture("motion/diagonal_" + actor_code)
+		StoryArt.texture("motion/flow_walk_" + actor_code)
 	# These actors use discrete SpriteFrames. Directional walkers, waking dogs,
 	# mutable chest tiers and hero poses also depend on live gameplay state.
 	_frame_driven = _walker == null and (_bridge == null or _bridge.phantom) and actor_code not in ["goldie", "camp_goldie", "chest"] and not sprite is OneShotFx
@@ -123,6 +126,8 @@ func _ready() -> void:
 		# 氣場與柔邊陰影只給真正的頭目;分身與殘影只有活畫,不搶戲。
 		if _body is BossBase and _body.get(&"phantom") != true:
 			BossPresence.attach(_body, sprite, BossPaint.profile(actor_code).get("aura", {}))
+	# 有活畫的頭目照原姿勢標定可擺動的部位,不換成補間畫格。
+	_flow_cast = _living == null and _player == null and not sprite is OneShotFx and StoryArt.flow_actor(actor_code, 0.5) != null
 	if _frame_driven:
 		sprite.frame_changed.connect(_invalidate_frame)
 		sprite.animation_changed.connect(_invalidate_frame)
@@ -139,6 +144,9 @@ func _process(delta: float) -> void:
 		var cover := (1.0 - smoothstep(4.0, 14.0, absf(offset.x))) * (1.0 - smoothstep(4.0, 12.0, absf(offset.y)))
 		var opacity := 1.0 - 0.43 * cover if offset.y >= 0.0 else 1.0
 		modulate.a = move_toward(modulate.a, opacity, delta * 4.0)
+	if _frame_driven and _flow_cast and sprite != null and sprite.sprite_frames != null and sprite.is_playing() and sprite.animation in [&"run", &"dash"]:
+		# 順暢跑步圖一格動畫裡會換三次畫:跑步時每一幀都重新對一次時鐘(畫沒變就不會重畫)。
+		_frame_dirty = true
 	_update()
 	_move(delta)
 	if _living != null:
@@ -243,6 +251,10 @@ func _update() -> void:
 			painted_rt_attack = texture != null
 		if texture == null:
 			texture = StoryArt.actor(rt_code, StoryArt.pose(rt_code, sprite.animation, sprite.frame))
+			if blend_strides and sprite.animation == &"run" and count >= 2:
+				var smooth := StoryArt.flow_actor(rt_code, sprite.frame + sprite.frame_progress)
+				if smooth != null:
+					texture = smooth
 		flip = heading.x < 0.0
 	elif _player != null:
 		var id := GameState.current_character()
@@ -273,6 +285,12 @@ func _update() -> void:
 		elif Characters.IDS.find(id) >= 3:
 			premium_pose = StoryArt.character_motion_pose(sprite, heading)
 			texture = StoryArt.character_pose(id, premium_pose)
+			if blend_strides and sprite.animation == &"run" and count >= 2 and premium_pose % 4 in [1, 2] and StoryArt.FLOW_RUN_VIEWS.has(premium_pose / 4):
+				var smooth := StoryArt.flow_run(id, int(StoryArt.FLOW_RUN_VIEWS[premium_pose / 4]), sprite.frame + sprite.frame_progress)
+				if smooth != null:
+					texture = smooth
+					# 四格共用第一個跑步姿勢的腳底高度(產圖時已經把第二個姿勢對齊過去)。
+					premium_pose = (premium_pose / 4) * 4 + 1
 			flip = (premium_pose < 8 or premium_pose == 15) and heading.x < 0.0
 		elif _run_view != RunView.SIDE:
 			if moving:
@@ -336,6 +354,11 @@ func _update() -> void:
 		if _run_view != RunView.SIDE:
 			var step := StoryArt.stride_phase(sprite, count, 2)
 			texture = StoryArt.cell("motion/diagonal_" + actor_code, step + (2 if direction.y < 0.0 else 0), 0, 4, 1)
+			if blend_strides:
+				# 原本前半圈畫第一步、後半圈畫第二步:換成同一個時鐘上的六個相位。
+				var smooth := StoryArt.flow_walk(actor_code, direction.y < 0.0, 2.0 * (sprite.frame + sprite.frame_progress) / count)
+				if smooth != null:
+					texture = smooth
 			flip = direction.x < 0.0 if absf(direction.x) > 1.0 else sprite.flip_h
 			walker_stride = true
 	if texture == null:
@@ -479,7 +502,17 @@ func _drawing(count: int) -> Texture2D:
 			return drawing
 	if sprite is OneShotFx and (sprite as OneShotFx).player_ink:
 		return StoryArt.action_effect(0 if actor_code == "fx:slash" else 2, sprite.frame)
+	if _flows(count):
+		var smooth := StoryArt.flow_actor(actor_code, sprite.frame + sprite.frame_progress)
+		if smooth != null:
+			return smooth
 	return StoryArt.actor(actor_code, StoryArt.pose(actor_code, sprite.animation, sprite.frame))
+
+
+## 這個角色現在要不要用順暢跑步圖:跑步(或衝刺)動畫正在播、沒有開減少動態,而且不是有活畫的頭目。
+## 停在某一格的動畫(圖鑑、擺拍)照原本的姿勢畫。
+func _flows(count: int) -> bool:
+	return _flow_cast and count >= 2 and sprite.is_playing() and sprite.animation in [&"run", &"dash"] and not ControlsConfig.reduce_motion()
 
 func _draw() -> void:
 	if _tex != null:

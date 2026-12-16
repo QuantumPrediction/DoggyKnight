@@ -519,6 +519,34 @@ func _check() -> void:
 		quit(1)
 		return
 	print("MOTION_FLOW_PCK_OK: %d motion-flow sheets (24-phase side run, 8-phase front/rear run, diagonal and attack in-betweens) verified" % flow_grids.size())
+	# v1.4:同伴、小怪、尊爵角色的順暢跑步圖(兩個跑步姿勢之間的補間)。
+	var cast_flow: Dictionary = {"motion/flow_party_sheet": Vector2(1536, 1536), "motion/flow_foes_meadow": Vector2(1536, 1536),
+		"motion/flow_foes_magic": Vector2(1536, 1536), "motion/flow_foes_elements": Vector2(1536, 1536),
+		"motion/flow_extra_cast": Vector2(2048, 512)}
+	for character: String in ["shield_warden", "storm_weaver", "dawn_knight"]:
+		cast_flow["motion/flow_run_" + character] = Vector2(1536, 1152)
+	for cast_id: String in cast_flow:
+		var cast_sheet := art_catalog.call(&"texture", cast_id) as Texture2D
+		if cast_sheet == null or cast_sheet.get_size() != (cast_flow[cast_id] as Vector2):
+			push_error("Missing or mis-sized cast-flow sheet in PCK: " + cast_id)
+			quit(1)
+			return
+	for walker: String in ["bulldog", "scarecrow", "scarecrow_archer"]:
+		var plain_walk := art_catalog.call(&"texture", "motion/flow_walk_" + walker) as Texture2D
+		var sharp_walk := hd_art.call(&"sprite_sheet", "motion/flow_walk_" + walker) as Texture2D
+		if plain_walk == null or sharp_walk == null or plain_walk.get_size() != Vector2(1024, 384) or sharp_walk.get_size() != Vector2(2048, 768):
+			push_error("Missing or mis-sized walker-flow sheet in PCK: " + walker)
+			quit(1)
+			return
+	var cast_cell := art_catalog.call(&"flow_actor", "shadow_wolf", 1.1) as AtlasTexture
+	var premium_cell := art_catalog.call(&"flow_run", &"dawn_knight", 1, 1.5) as AtlasTexture
+	if cast_cell == null or premium_cell == null or not cast_cell.has_meta(&"registration") or not premium_cell.has_meta(&"registration") \
+			or cast_cell.region != Rect2(768, 384, 384, 384) or premium_cell.region != Rect2(1152, 384, 384, 384) \
+			or art_catalog.call(&"flow_actor", "crow_king", 0.5) != null:
+		push_error("Cast-flow cells or their registration are not wired up in PCK")
+		quit(1)
+		return
+	print("CAST_FLOW_PCK_OK: %d cast-flow sheets (4 companions, 13 minions, 3 premium characters, 3 diagonal walkers) verified" % (cast_flow.size() + 3))
 	# v1.4:頭目「活畫」。部位資料、著色器與氣場都要在手機包裡,而且每隻頭目四個姿勢都有資料。
 	var boss_paint := load("res://ui/illustrated/boss_paint.gd") as GDScript
 	var boss_presence := load("res://ui/illustrated/boss_presence.gd") as GDScript

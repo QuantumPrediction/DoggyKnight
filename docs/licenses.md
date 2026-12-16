@@ -213,6 +213,8 @@ GPT Image 參照本作三套角色原畫，為各職業繪製正面與背面落�
 
 `assets/illustrated/motion/flow_*.webp` 與 `assets/illustrated/hd/sprites/motion/flow_*.webp`（15 組）是用 `tools/art/build_motion_flow.py` 由本專案既有的角色動作圖產生：每組裡原本的姿勢原樣保留，姿勢之間的中間畫格由補幀模型從相鄰兩張既有姿勢算出，**沒有新畫任何圖，也沒有使用任何外部素材**。騎士的 7 張高清動作圖另外用 `tools/art/ink_finish.py` 加強了原有的線條與明暗（只用 NumPy 與 Pillow）。
 
+同日第二批：`flow_party_sheet`、`flow_foes_*`、`flow_extra_cast`、`flow_run_<尊爵角色>`、`flow_walk_<走位角色>`（11 組）用 `tools/art/build_cast_flow.py` 以同一套工具由本專案既有的同伴、小怪與尊爵角色圖產生，沒有使用任何外部素材。
+
 補幀工具只在開發機上使用，不隨遊戲出貨，也沒有放進 repo：
 
 - [rife-ncnn-vulkan](https://github.com/nihui/rife-ncnn-vulkan)（`20221029` 發行檔，含 `rife-v4.6` 模型），MIT License，Copyright (c) 2020 nihui。

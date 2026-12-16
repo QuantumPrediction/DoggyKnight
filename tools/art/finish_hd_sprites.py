@@ -35,9 +35,10 @@ INKED = {"motion/knight", "motion/stride_knight", "motion/vertical_knight", "mot
     "motion/diagonal_golden_knight", "motion/revive_golden_knight"}
 INK_NOTE = "; ink finish: line art and local contrast reinforced on the existing painting (tools/art/ink_finish.py)"
 # 順暢動作圖:既有姿勢之間的中間畫格是補幀算出來的(不是新畫的圖)。值是原姿勢所在的圖。
-FLOW_KEYS = {"flow_stride_": "stride_", "flow_vertical_": "vertical_", "flow_diagonal_": "diagonal_", "flow_attack_": ""}
+FLOW_KEYS = {"flow_stride_": "stride_", "flow_vertical_": "vertical_", "flow_diagonal_": "diagonal_", "flow_attack_": "",
+    "flow_walk_": "diagonal_"}
 FLOW_METHOD = ("in-between frames by RIFE v4.6 optical-flow interpolation between the existing 2x poses "
-    "(tools/art/build_motion_flow.py); key cells are the existing poses, no new illustration")
+    "(tools/art/build_motion_flow.py, tools/art/build_cast_flow.py); key cells are the existing poses, no new illustration")
 # 順暢動作圖的 1 倍底圖只在關掉高清圖時才畫得到:用有損壓縮,不讓安裝包多幾 MB。
 BASE_PARAMS = {
     "compress/mode": "1",

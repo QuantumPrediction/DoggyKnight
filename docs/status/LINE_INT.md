@@ -1,6 +1,15 @@
-# Integration checkpoint · `v1.4.0` motion-flow in-betweens + knight ink finish on `claude/keen-darwin-op0wyz` (after frontier hunts `33c134f`; Stage3D prototype tried and withdrawn; no PR opened)
+# Integration checkpoint · `v1.4.0` cast motion-flow (companions, minions, premium characters) + story arc 2 proposal on `claude/keen-darwin-op0wyz` (draft PR #82, not merged)
 
-## 2026-12-16 · `1.4.0` · 順暢動作圖：跑步與出招的中間畫格（尚未開 PR）
+## 2026-12-16 · `1.4.0` · 同伴、小怪、尊爵角色的順暢跑步＋故事續篇提案（[草稿 PR #82](https://github.com/QuantumPrediction/DoggyKnight/pull/82)）
+
+- **已完成**：開草稿 PR #82；離線工具 `tools/art/build_cast_flow.py`（把大小不一的切割姿勢放回對位畫布再補幀）；11 組新圖（4 位同伴、13 種小怪、尊爵 3 位角色三個方向、3 個走位角色的斜向）；`StoryArt.flow_actor`／`flow_run`／`flow_walk` 與 `actor_skin.gd` 接入（只在跑步動畫播放中、沒開減少動態、不是活畫頭目時使用）；實拍工具 `tools/capture_cast_flow.tscn`；故事續篇提案 `docs/requests/20261216-INT-story-arc2-proposal.md`（未動 `docs/STORY.md`）。
+- **實測**：Godot **`1,500` 項 0 失敗**（新增 10 項；第一次回歸 1 項失敗已修並整套重跑）、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **Android `146,499,456 B`／iOS `146,499,520 B`（`139.71 MiB`）< `500 MiB`**，隔離讀回新增 `CAST_FLOW_PCK_OK`；5 個 live SDK 旗標 `false`。
+- **進行中**：無。
+- **被甚麼卡住**：宣傳圖水準的新造型需要繪圖工具（此工作階段沒有；把圖送到外部繪圖服務需要擁有人明確同意與金鑰）；故事續篇的章節畫同樣需要；真機觀感與幀率需要實機（F1）。
+- **下一步**：擁有人選定故事方向後，把定案寫進 `docs/STORY.md` 並另立存檔／章節數的整合合約；若要鏡頭拉近，另立合約處理敵人預警、走位與 HUD。
+- **需要擁有人決定**：PR #82 合併時機；故事方向與每章關數、是否解除「不新增第七章」規則；角色觀感的路線（重畫／鏡頭拉近／兩者）；何時跑 TestFlight。
+
+## 2026-12-16 · `1.4.0` · 順暢動作圖：跑步與出招的中間畫格（之後併入草稿 PR #82）
 
 - **已完成**：撤回立體 Q 版公仔試作（`8867853`，擁有人決定回到繪本角色）；離線工具 `tools/art/build_motion_flow.py`（RIFE 補幀，顏色與輪廓分開補；雙腿交錯處沿用原姿勢的腿）與 `tools/art/ink_finish.py`（騎士墨線加工）；15 組順暢動作圖（側面跑步 24 張、上下各 8 張、斜向 5 張、出招 6 張）＋ 1 倍底圖；`StoryArt.flow_*`、`actor_skin.gd`、`worn_gear_sockets.gd`、`worn_gear.gd` 接入；「減少動態」沿用原姿勢；逐幀實拍工具 `tools/capture_motion_flow.tscn`；資料包檢查新增 `MOTION_FLOW_PCK_OK`；`finish_hd_sprites.py` 記錄來源與做法。5 個 live SDK 旗標維持 `false`。
 - **實測**：Godot **`1,490` 項 0 失敗**（新增 7 項；`test_storybook_motion.gd`、`test_vertical_run.gd` 改在「減少動態」下核對原姿勢；`test_v140_character_motion.gd` 的交融測試改為核對不再交融與後備公式）、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **`134.41 MiB` < `500 MiB`**，隔離讀回通過。詳見 [`docs/validation/v140-motion-flow/README.md`](../validation/v140-motion-flow/README.md)。
