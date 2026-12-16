@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FormLightTuning" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/combat/form_light_tuning.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+enabled = true
+key_direction = Vector2(-0.55, -0.62)
+shade = 0.62
+highlight = 0.24

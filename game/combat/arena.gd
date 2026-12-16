@@ -109,6 +109,7 @@ func _ready() -> void:
 	ground_layer.add_child(paw_trail)
 	light_pools = LightPools.new()
 	ground_layer.add_child(light_pools)
+	FormLight.apply(GameState.chapter)
 	ultimate_cinema = UltimateCinema.new()
 	ultimate_cinema.name = "UltimateCinema"
 	add_child(ultimate_cinema)
@@ -251,6 +252,7 @@ func clear_props() -> void:
 
 
 func setup_stage_props(chapter: int, level_index: int) -> void:
+	FormLight.apply(chapter)
 	clear_props()
 	if entities == null:
 		return

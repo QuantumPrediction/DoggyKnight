@@ -177,6 +177,8 @@ static func cell(id: String, column: int, row: int, columns: int = 4, rows: int 
 		# 這一格本身仍指向原圖:格子大小、掛點、腳底基準線與既有合約都不變。
 		if HdArt.has_sprite_sheet(id):
 			tex.set_meta(&"fine_id", id)
+		if HdArt.has_form(id):
+			tex.set_meta(&"form_id", id)
 		cells[key] = tex
 	return cells[key] as Texture2D
 
@@ -201,6 +203,29 @@ static func fine(tex: Texture2D) -> Texture2D:
 		sharp.filter_clip = true
 		tex.set_meta(&"fine", sharp)
 	return tex.get_meta(&"fine") as Texture2D
+
+
+## 戰鬥繪製用(v1.4):與 fine() 相同的那一格,另外帶著立體受光圖,角色的著色器才能讓光順著形狀打上去。
+## 沒有受光圖、或關掉受光時,結果與 fine() 完全相同。格子的位置與大小不變。
+static func lit(tex: Texture2D) -> Texture2D:
+	var drawn := fine(tex)
+	if tex == null or not tex.has_meta(&"form_id") or not HdArt.form_enabled:
+		return drawn
+	var cell_tex := drawn as AtlasTexture
+	if cell_tex == null or cell_tex.atlas == null:
+		return drawn
+	var slot := &"lit" if drawn != tex else &"lit_base"
+	if not tex.has_meta(slot):
+		var sheet := HdArt.lit_sheet(String(tex.get_meta(&"form_id")), cell_tex.atlas)
+		if sheet == cell_tex.atlas:
+			tex.remove_meta(&"form_id")
+			return drawn
+		var wrapped := AtlasTexture.new()
+		wrapped.atlas = sheet
+		wrapped.region = cell_tex.region
+		wrapped.filter_clip = cell_tex.filter_clip
+		tex.set_meta(slot, wrapped)
+	return tex.get_meta(slot) as Texture2D
 
 
 static func actor(code: String, pose: int = 0) -> Texture2D:

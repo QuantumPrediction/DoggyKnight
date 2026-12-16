@@ -535,8 +535,8 @@ func _draw() -> void:
 			if _revive_blend > 0.0:
 				_draw_combat_paint(_revive_next, _revive_next_rect, _revive_blend, _revive_next_mirror, rig)
 		elif _wake_blend > 0.0 and _wake_next != null:
-			draw_texture_rect(StoryArt.fine(_tex), _rect, false, Color(1, 1, 1, 1.0 - _wake_blend))
-			draw_texture_rect(StoryArt.fine(_wake_next), _rect, false, Color(1, 1, 1, _wake_blend))
+			draw_texture_rect(StoryArt.lit(_tex), _rect, false, Color(1, 1, 1, 1.0 - _wake_blend))
+			draw_texture_rect(StoryArt.lit(_wake_next), _rect, false, Color(1, 1, 1, _wake_blend))
 		elif _mix > 0.0 and _mix_tex != null:
 			# 兩段式交融:前半段舊姿勢不透明、新姿勢淡入;後半段新姿勢不透明、舊姿勢淡出。
 			# 身體重疊的地方永遠有一張是不透明的,所以不會變成半透明。
@@ -554,7 +554,7 @@ func _draw() -> void:
 			_living.draw(self, _tex, _rect, rig)
 		else:
 			draw_set_transform_matrix(rig)
-			draw_texture_rect(StoryArt.fine(_tex), _rect, false)
+			draw_texture_rect(StoryArt.lit(_tex), _rect, false)
 			draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
@@ -591,5 +591,5 @@ func _draw_combat_paint(texture: Texture2D, rect: Rect2, opacity: float, mirrore
 		_worn.draw_hero(self, texture, rect, tint, basis)
 	else:
 		draw_set_transform_matrix(basis)
-		draw_texture_rect(StoryArt.fine(texture), rect, false, tint)
+		draw_texture_rect(StoryArt.lit(texture), rect, false, tint)
 		draw_set_transform_matrix(Transform2D.IDENTITY)

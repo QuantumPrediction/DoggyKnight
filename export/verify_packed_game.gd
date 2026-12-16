@@ -577,6 +577,32 @@ func _check() -> void:
 		quit(1)
 		return
 	print("ULTIMATE_CINEMA_PCK_OK: energy + screen + cut-in shaders, %d HD cut-in paintings, scene light globals, tuning (zoom %.2f, 6 palettes) verified" % [cutin_count, float(cinema_tuning.get(&"zoom_in"))])
+	# v1.4:立體受光。每張戰鬥角色圖的受光圖(與原圖同版面)、數值資料檔、三個全域參數,繪製時包成帶受光圖的格子。
+	var form_tuning := load("res://data/levels/form_light.tres") as Resource
+	var form_ids: Array[String] = ["hero_sheet", "extra_cast", "party_sheet", "foes_meadow", "foes_magic", "foes_elements",
+		"bosses_royal", "bosses_avalon", "bosses/crow_king", "bosses/moon_wolf", "bosses/jellyfish_queen", "bosses/azure_salamander",
+		"motion/knight", "motion/mage", "motion/archer", "motion/reactions", "motion/flow_stride_knight", "motion/flow_stride_mage",
+		"motion/flow_stride_archer", "motion/flow_party_sheet", "motion/flow_foes_meadow", "motion/flow_foes_magic",
+		"motion/flow_foes_elements", "motion/companion_guard", "motion/round_table_strikes"]
+	for form_id in form_ids:
+		var form_map := HdArt.form(form_id)
+		var form_sheet := StoryArt.texture(form_id)
+		if form_map == null or form_sheet == null or form_map.get_size() != form_sheet.get_size():
+			push_error("Missing or mis-sized form-light map in PCK: " + form_id)
+			quit(1)
+			return
+	var lit_cell := StoryArt.lit(StoryArt.cell("motion/knight", 0, 0, 4, 3)) as AtlasTexture
+	var lit_sheet := lit_cell.atlas as CanvasTexture if lit_cell != null else null
+	var hero_ink := load("res://ui/illustrated/hero_ink.gdshader") as Shader
+	if form_tuning == null or not bool(form_tuning.get(&"enabled")) or (form_tuning.get(&"chapter_rims") as Array).size() != 6 \
+			or lit_sheet == null or lit_sheet.normal_texture == null or lit_sheet.diffuse_texture == null \
+			or hero_ink == null or not hero_ink.code.contains("NORMAL_TEXTURE") \
+			or not ProjectSettings.has_setting("shader_globals/dk_form_key") or not ProjectSettings.has_setting("shader_globals/dk_form_shadow") \
+			or not ProjectSettings.has_setting("shader_globals/dk_form_rim"):
+		push_error("Form-light tuning, lit cells, shader or shader globals are missing from PCK")
+		quit(1)
+		return
+	print("FORM_LIGHT_PCK_OK: %d form-light maps match their sheets, lit cells carry them, 6 chapter lights and shader globals verified" % form_ids.size())
 	# v1.4:頭目「活畫」。部位資料、著色器與氣場都要在手機包裡,而且每隻頭目四個姿勢都有資料。
 	var boss_paint := load("res://ui/illustrated/boss_paint.gd") as GDScript
 	var boss_presence := load("res://ui/illustrated/boss_presence.gd") as GDScript

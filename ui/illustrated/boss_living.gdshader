@@ -89,12 +89,17 @@ void fragment() {
 	float open = 1.0 - texture(TEXTURE, uv + toward).a * lit_uv;
 	float closed = 1.0 - texture(TEXTURE, uv - toward).a * inside(uv - toward);
 	float light = dot(color, vec3(0.2126, 0.7152, 0.0722));
-	color += rim.rgb * (rim.a * open * (0.35 + 0.65 * light));
-	color *= 1.0 - shade * closed;
+	// 有受光圖的頭目由受光圖打光;沒有的沿用描邊式的迎光與背光。
+	vec2 facing = form_facing(texture(NORMAL_TEXTURE, uv).rgb, dx, dy) * inside(uv);
+	float edge_only = 1.0 - form_weight(facing);
+	color += rim.rgb * (rim.a * open * edge_only * (0.35 + 0.65 * light));
+	color *= 1.0 - shade * closed * edge_only;
+	color = form_lit(color, facing);
 	// v1.4:大招、階段轉換與倒下的爆發照在身上。
 	vec4 reach = energy_reach(world_at);
 	vec2 to_energy = energy_probe(reach, dx, dy);
-	color = energy_lit(color, reach, 1.0 - texture(TEXTURE, uv + to_energy).a * inside(uv + to_energy));
+	vec4 edge_reach = vec4(reach.xy, reach.z * edge_only, reach.w);
+	color = form_energy(energy_lit(color, edge_reach, 1.0 - texture(TEXTURE, uv + to_energy).a * inside(uv + to_energy)), facing, reach);
 	// 腳邊吃進地面的顏色,角色才像站在地上,而不是貼在畫面上。
 	float sit = smoothstep(feet - 0.22, feet, q.y);
 	color *= mix(vec3(1.0), ground.rgb, ground.a * sit * sit);

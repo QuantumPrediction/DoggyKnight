@@ -78,16 +78,16 @@ func draw_hero(canvas: CanvasItem, painting: Texture2D, bounds: Rect2,
 	# A recovery crossfade treats the fitted equipment and its underlying body as one pose.
 	canvas.draw_set_transform_matrix(paint_transform)
 	if Characters.IDS.find(character_id) >= 3 or RoundTableHeroes.active_hero() != &"":
-		canvas.draw_texture_rect(StoryArt.fine(painting), bounds, false, tint)
+		canvas.draw_texture_rect(StoryArt.lit(painting), bounds, false, tint)
 		canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 		return
 	if outfit == "default" and armor_grade == 0 and weapon_grade == 0 and rank == 0:
-		canvas.draw_texture_rect(StoryArt.fine(painting), bounds, false, tint)
+		canvas.draw_texture_rect(StoryArt.lit(painting), bounds, false, tint)
 		canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 		return
 	var pose := SOCKETS.locate(hero, painting)
 	if pose.is_empty():
-		canvas.draw_texture_rect(StoryArt.fine(painting), bounds, false, tint)
+		canvas.draw_texture_rect(StoryArt.lit(painting), bounds, false, tint)
 		canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 		return
 	var to_canvas := paint_transform * Transform2D(0.0, bounds.size / StoryArt.HERO_TILE, 0.0, bounds.position)
@@ -96,7 +96,7 @@ func draw_hero(canvas: CanvasItem, painting: Texture2D, bounds: Rect2,
 		canvas.draw_set_transform_matrix(to_canvas)
 		_draw_cape(canvas, painting as AtlasTexture, shoulder, tint)
 		canvas.draw_set_transform_matrix(paint_transform)
-	canvas.draw_texture_rect(StoryArt.fine(painting), bounds, false, tint)
+	canvas.draw_texture_rect(StoryArt.lit(painting), bounds, false, tint)
 	canvas.draw_set_transform_matrix(to_canvas)
 	if armor_grade > 0:
 		_draw_shoulder(canvas, shoulder, tint)

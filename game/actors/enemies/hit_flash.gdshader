@@ -30,11 +30,17 @@ void fragment() {
 	float open = 1.0 - texture(TEXTURE, UV + toward).a;
 	float closed = 1.0 - texture(TEXTURE, UV - toward).a;
 	float tone = dot(paint.rgb, vec3(0.2126, 0.7152, 0.0722));
-	paint.rgb += scene_rim.rgb * (scene_rim.a * dk_scene_light * open * (0.35 + 0.65 * tone)) * paint.a;
-	paint.rgb *= 1.0 - scene_shade * dk_scene_light * closed;
+	// 有受光圖的角色由受光圖打光;沒有的沿用描邊式的迎光與背光。
+	vec2 facing = form_facing(texture(NORMAL_TEXTURE, UV).rgb, px, py);
+	float edge_only = 1.0 - form_weight(facing);
+	paint.rgb += scene_rim.rgb * (scene_rim.a * dk_scene_light * open * edge_only * (0.35 + 0.65 * tone)) * paint.a;
+	paint.rgb *= 1.0 - scene_shade * dk_scene_light * closed * edge_only;
+	vec3 shaped = form_lit(paint.rgb, facing);
 	vec4 reach = energy_reach(world_at);
 	vec2 to_energy = energy_probe(reach, px, py);
-	paint.rgb = mix(paint.rgb, energy_lit(paint.rgb, reach, 1.0 - texture(TEXTURE, UV + to_energy).a), paint.a);
+	vec4 edge_reach = vec4(reach.xy, reach.z * edge_only, reach.w);
+	shaped = form_energy(energy_lit(shaped, edge_reach, 1.0 - texture(TEXTURE, UV + to_energy).a), facing, reach);
+	paint.rgb = mix(paint.rgb, shaped, paint.a);
 	COLOR = ink_tint * paint;
 	float light = dot(COLOR.rgb, vec3(0.2126, 0.7152, 0.0722));
 	float glaze = mix(0.16, 0.72, smoothstep(0.02, 0.72, light));

@@ -150,3 +150,15 @@ dk_scene_light={
 "type": "float",
 "value": 1.0
 }
+dk_form_key={
+"type": "vec4",
+"value": Vector4(-0.55, -0.62, 0.62, 0.24)
+}
+dk_form_shadow={
+"type": "color",
+"value": Color(0.55, 0.52, 0.78, 1)
+}
+dk_form_rim={
+"type": "color",
+"value": Color(0.75, 0.9, 1, 0.68)
+}

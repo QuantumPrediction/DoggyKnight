@@ -1,4 +1,13 @@
-# Integration checkpoint · `v1.4.0` ultimate cut-in, boss/clear pulses, shared actor light on `claude/keen-darwin-op0wyz` (draft PR #82, not merged, being watched)
+# Integration checkpoint · `v1.4.0` form light (derived surface maps + shaped character lighting) on `claude/keen-darwin-op0wyz` (draft PR #82, not merged, being watched)
+
+## 2026-12-16 · `1.4.0` · 角色的立體受光（[草稿 PR #82](https://github.com/QuantumPrediction/DoggyKnight/pull/82)）
+
+- **已完成**：77 張受光圖（`assets/illustrated/hd/form/`，`build_form_light.py`）；`StoryArt.lit()`／`HdArt.lit_sheet()`（`CanvasTexture`，戰鬥繪製路徑專用）；`scene_light.gdshaderinc` 的 `form_facing`／`form_lit`／`form_energy`，主角、小怪與同伴、頭目三個著色器引用；`FormLight`＋`data/levels/form_light.tres`（六章光色、總開關），`arena.gd` 進場與換關時套用；`project.godot` 三個全域參數；測試 9 項；資料包檢查 `FORM_LIGHT_PCK_OK`；合約與授權紀錄。
+- **實測**：Godot **`1,528` 項 0 失敗**、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **Android `158,260,388 B`／iOS `158,260,452 B`（`150.93 MiB`）< `500 MiB`**；5 個 live SDK 旗標 `false`。詳見 [`docs/validation/v140-form-light/README.md`](../validation/v140-form-light/README.md)。
+- **進行中**：無。
+- **被甚麼卡住**：動畫電影質感的角色需要重新生成或重畫（此工作階段沒有繪圖／影片工具；金鑰表單沒有填，不再彈出，可在環境設定裡加）；手機幀率、記憶體與觀感需要實機（F1）。
+- **下一步**：有繪圖服務後先試一個角色的完整動作圖給擁有人看；受光圖可用同一個工具對新圖重算。
+- **需要擁有人決定**：繪圖／影片服務與金鑰；是否拉近戰鬥鏡頭；故事方向；PR #82 合併時機；TestFlight。
 
 ## 2026-12-16 · `1.4.0` · 大招特寫、頭目與過關瞬間、角色光影（[草稿 PR #82](https://github.com/QuantumPrediction/DoggyKnight/pull/82)）
 
