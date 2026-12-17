@@ -17,7 +17,7 @@ text_key = "STORY_C5L5_BEFORE_02"
 
 [sub_resource type="Resource" id="line_03"]
 script = ExtResource("2_line")
-speaker = &"lancelot"
+speaker = &"goldie"
 expression = &"serious"
 text_key = "STORY_C5L5_BEFORE_03"
 

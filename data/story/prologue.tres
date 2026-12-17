@@ -8,14 +8,14 @@
 script = ExtResource("2_line")
 speaker = &"narrator"
 expression = &""
-text_key = "STORY_PROLOGUE_05"
+text_key = "STORY_PROLOGUE_01"
 illustration = ExtResource("3_prologue_4")
 
 [sub_resource type="Resource" id="line_02"]
 script = ExtResource("2_line")
 speaker = &"narrator"
 expression = &""
-text_key = "STORY_PROLOGUE_06"
+text_key = "STORY_PROLOGUE_02"
 illustration = ExtResource("3_prologue_4")
 
 [resource]

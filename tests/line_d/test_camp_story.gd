@@ -45,7 +45,7 @@ func _paths_with_files() -> Dictionary[int, String]:
 	DirAccess.make_dir_recursive_absolute(TEMP_DIR)
 	var camp1 := _script(&"camp1", [["STORY_CAMP1_01", &"merlin", &"proud"], ["STORY_CAMP1_04", &"goldie", &"surprised"],
 			["STORY_CAMP1_05", &"merlin", &"normal"]])
-	var camp2 := _script(&"camp2", [["STORY_CAMP2_01", &"bulldog", &"normal"], ["STORY_CAMP2_04", &"merlin", &"proud"]])
+	var camp2 := _script(&"camp2", [["STORY_CAMP2_01", &"bulldog", &"normal"], ["STORY_CAMP2_06", &"merlin", &"proud"]])
 	ResourceSaver.save(camp1, TEMP_DIR + "camp1.tres")
 	ResourceSaver.save(camp2, TEMP_DIR + "camp2.tres")
 	return {1: TEMP_DIR + "camp1.tres", 3: TEMP_DIR + "camp2.tres"}

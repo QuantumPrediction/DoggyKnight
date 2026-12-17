@@ -46,9 +46,9 @@ func after_each() -> void:
 func test_story_lore_continuity_and_dog_kingdom_wording_purity() -> void:
 	LocaleService.apply_locale("zh_TW", false)
 	assert_true(tr("STORY_C3_PROLOGUE_03").contains("白犬"), "Ch.3 explicitly identifies Lady of the Lake as white dog spirit")
-	assert_true(tr("STORY_C3L6_AFTER_06").contains("劍鞘"), "Ch.3 coronation establishes the Avalon lake scabbard")
+	assert_true(tr("STORY_C3L6_AFTER_08").contains("劍鞘"), "Ch.3 coronation establishes the Avalon lake scabbard")
 	assert_true(tr("STORY_C4_CAMP2_01").contains("杜賓犬"), "Ch.4 reconciles Mordred Doberman breed with black wolf crest")
-	assert_true(tr("STORY_C6L6_AFTER_07").contains("劍鞘"), "Ch.6 ending callbacks to returning both sword and scabbard")
+	assert_true(tr("STORY_C6L6_AFTER_10").contains("劍鞘"), "Ch.6 ending callbacks to returning both sword and scabbard")
 	assert_false(tr("STORY_L1_AFTER_01").contains("被人"), "no human slip in 1-1 after")
 	assert_false(tr("STORY_L6_AFTER_02").contains("沒有人"), "no human slip in 1-6 after")
 	assert_false(tr("STORY_C2L6_BEFORE_01").contains("何人"), "no human slip in 2-6 before")

@@ -63,8 +63,8 @@ func _wait(seconds: float) -> void:
 
 func test_first_tap_completes_the_line_second_tap_advances() -> void:
 	var box := _box()
-	box.play(_script(&"tap_test", [_line(&"goldie", &"happy", "STORY_L1_BEFORE_01"),
-			_line(&"merlin", &"surprised", "STORY_L1_BEFORE_02")] as Array[DialogueLine]))
+	box.play(_script(&"tap_test", [_line(&"goldie", &"happy", "STORY_L1_AFTER_02"),
+			_line(&"merlin", &"surprised", "STORY_L1_BEFORE_01")] as Array[DialogueLine]))
 	await wait_frames(2)
 	assert_true(box.call(&"is_typing"), "一開始逐字顯示")
 	await _wait(DialogueConfig.new().tap_guard + 0.05)
@@ -114,8 +114,8 @@ func test_storybook_keeps_the_picture_and_turns_the_page() -> void:
 	var box := _box()
 	box.play(_script(&"book_test", [
 		_line(&"narrator", &"", "STORY_L6_AFTER_01", "ending_1"),
-		_line(&"merlin", &"worried", "STORY_L6_AFTER_02"),
-		_line(&"morgana", &"smirk", "STORY_L6_AFTER_03", "ending_2"),
+		_line(&"merlin", &"worried", "STORY_L6_AFTER_04"),
+		_line(&"morgana", &"smirk", "STORY_L6_AFTER_05", "ending_2"),
 	] as Array[DialogueLine]))
 	await wait_frames(2)
 	var picture := box.get("_picture") as TextureRect
@@ -160,7 +160,7 @@ func test_box_blocks_touches_and_hides_under_the_pause_menu() -> void:
 
 func test_skip_button_is_a_real_touch_target() -> void:
 	var box := _box()
-	box.play(_script(&"skip_btn", [_line(&"goldie", &"normal", "STORY_L1_BEFORE_01")] as Array[DialogueLine]))
+	box.play(_script(&"skip_btn", [_line(&"goldie", &"normal", "STORY_L1_AFTER_11")] as Array[DialogueLine]))
 	await wait_frames(2)
 	var skip := box.get("_skip") as Button
 	assert_true(skip.size.x >= UiKit.MIN_TOUCH and skip.size.y >= UiKit.MIN_TOUCH, "略過按鈕至少 24×24")

@@ -11,12 +11,24 @@ text_key = "STORY_C3L1_AFTER_01"
 
 [sub_resource type="Resource" id="line_02"]
 script = ExtResource("2_line")
+speaker = &"lancelot"
+expression = &"serious"
+text_key = "STORY_C3L1_AFTER_02"
+
+[sub_resource type="Resource" id="line_03"]
+script = ExtResource("2_line")
 speaker = &"lady_lake"
 expression = &"normal"
-text_key = "STORY_C3L1_AFTER_02"
+text_key = "STORY_C3L1_AFTER_03"
+
+[sub_resource type="Resource" id="line_04"]
+script = ExtResource("2_line")
+speaker = &"lady_lake"
+expression = &"normal"
+text_key = "STORY_C3L1_AFTER_04"
 
 [resource]
 script = ExtResource("1_script")
 id = &"c3l1_after"
-lines = Array[ExtResource("2_line")]([SubResource("line_01"), SubResource("line_02")])
+lines = Array[ExtResource("2_line")]([SubResource("line_01"), SubResource("line_02"), SubResource("line_03"), SubResource("line_04")])
 skippable = true

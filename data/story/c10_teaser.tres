@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://core/data/dialogue_script.gd" id="1_script"]
 [ext_resource type="Script" path="res://core/data/dialogue_line.gd" id="2_line"]
 [ext_resource type="Texture2D" path="res://assets/story/round_table_homecoming.webp" id="3_round_table_homecoming"]
+[ext_resource type="Texture2D" path="res://assets/story/prologue_4.png" id="4_prologue_4"]
 
 [sub_resource type="Resource" id="line_01"]
 script = ExtResource("2_line")
@@ -25,8 +26,22 @@ expression = &""
 text_key = "STORY_C10_TEASER_03"
 illustration = ExtResource("3_round_table_homecoming")
 
+[sub_resource type="Resource" id="line_04"]
+script = ExtResource("2_line")
+speaker = &"narrator"
+expression = &""
+text_key = "STORY_C10_TEASER_04"
+illustration = ExtResource("4_prologue_4")
+
+[sub_resource type="Resource" id="line_05"]
+script = ExtResource("2_line")
+speaker = &"narrator"
+expression = &""
+text_key = "STORY_C10_TEASER_05"
+illustration = ExtResource("4_prologue_4")
+
 [resource]
 script = ExtResource("1_script")
 id = &"c10_teaser"
-lines = Array[ExtResource("2_line")]([SubResource("line_01"), SubResource("line_02"), SubResource("line_03")])
+lines = Array[ExtResource("2_line")]([SubResource("line_01"), SubResource("line_02"), SubResource("line_03"), SubResource("line_04"), SubResource("line_05")])
 skippable = true

@@ -5,36 +5,42 @@
 
 [sub_resource type="Resource" id="line_01"]
 script = ExtResource("2_line")
-speaker = &"moon_wolf"
+speaker = &"mordred"
 expression = &"angry"
 text_key = "STORY_C8L4_BEFORE_01"
 
 [sub_resource type="Resource" id="line_02"]
 script = ExtResource("2_line")
-speaker = &"goldie"
+speaker = &"moon_wolf"
 expression = &"normal"
 text_key = "STORY_C8L4_BEFORE_02"
 
 [sub_resource type="Resource" id="line_03"]
 script = ExtResource("2_line")
-speaker = &"moon_wolf"
+speaker = &"goldie"
 expression = &"normal"
 text_key = "STORY_C8L4_BEFORE_03"
 
 [sub_resource type="Resource" id="line_04"]
 script = ExtResource("2_line")
-speaker = &"mordred"
+speaker = &"moon_wolf"
 expression = &"angry"
 text_key = "STORY_C8L4_BEFORE_04"
 
 [sub_resource type="Resource" id="line_05"]
 script = ExtResource("2_line")
+speaker = &"mordred"
+expression = &"angry"
+text_key = "STORY_C8L4_BEFORE_05"
+
+[sub_resource type="Resource" id="line_06"]
+script = ExtResource("2_line")
 speaker = &"goldie"
 expression = &"happy"
-text_key = "STORY_C8L4_BEFORE_05"
+text_key = "STORY_C8L4_BEFORE_06"
 
 [resource]
 script = ExtResource("1_script")
 id = &"c8l4_before"
-lines = Array[ExtResource("2_line")]([SubResource("line_01"), SubResource("line_02"), SubResource("line_03"), SubResource("line_04"), SubResource("line_05")])
+lines = Array[ExtResource("2_line")]([SubResource("line_01"), SubResource("line_02"), SubResource("line_03"), SubResource("line_04"), SubResource("line_05"), SubResource("line_06")])
 skippable = true

@@ -11,13 +11,13 @@ text_key = "STORY_C5L3_BEFORE_01"
 
 [sub_resource type="Resource" id="line_02"]
 script = ExtResource("2_line")
-speaker = &"merlin"
-expression = &"worried"
+speaker = &"gawain"
+expression = &"serious"
 text_key = "STORY_C5L3_BEFORE_02"
 
 [sub_resource type="Resource" id="line_03"]
 script = ExtResource("2_line")
-speaker = &"gawain"
+speaker = &"goldie"
 expression = &"serious"
 text_key = "STORY_C5L3_BEFORE_03"
 

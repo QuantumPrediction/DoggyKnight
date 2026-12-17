@@ -138,7 +138,7 @@ func _shot_scroll(dir: String, px: Vector2i, scale: int) -> void:
 	await _frames(2)
 
 
-## 對白:1-1 石中劍之丘,金毛與梅林站在場地上,梅林自我介紹(STORY_L1_BEFORE_03)。
+## 對白:1-1 石中劍之丘,金毛與梅林站在場地上,梅林自我介紹(STORY_L1_AFTER_03)。
 func _shot_dialogue(dir: String, px: Vector2i, scale: int) -> void:
 	var stage := _make_stage(true)
 	root.add_child(stage)
@@ -147,8 +147,8 @@ func _shot_dialogue(dir: String, px: Vector2i, scale: int) -> void:
 		stage.queue_free()
 		return
 	await _frames(2)
-	box.call("play", _script(&"store_dialogue", [["STORY_L1_BEFORE_03", &"merlin", &"proud", ""],
-			["STORY_L1_BEFORE_04", &"goldie", &"surprised", ""]]))
+	box.call("play", _script(&"store_dialogue", [["STORY_L1_AFTER_03", &"merlin", &"proud", ""],
+			["STORY_L1_AFTER_09", &"goldie", &"surprised", ""]]))
 	await _frames(DIALOGUE_SETTLE_FRAMES)
 	await _save(dir.path_join("04_dialogue.png"), px, scale)
 	box.queue_free()
@@ -165,8 +165,8 @@ func _shot_storybook(dir: String, px: Vector2i, scale: int) -> void:
 		stage.queue_free()
 		return
 	await _frames(2)
-	box.call("play", _script(&"store_storybook", [["STORY_PROLOGUE_03", &"narrator", &"normal", "res://assets/story/prologue_2.png"],
-			["STORY_PROLOGUE_04", &"narrator", &"normal", "res://assets/story/prologue_3.png"]]))
+	box.call("play", _script(&"store_storybook", [["STORY_L1_AFTER_05", &"narrator", &"normal", "res://assets/story/prologue_2.png"],
+			["STORY_L1_AFTER_07", &"narrator", &"normal", "res://assets/story/prologue_3.png"]]))
 	await _frames(DIALOGUE_SETTLE_FRAMES)
 	await _save(dir.path_join("05_storybook.png"), px, scale)
 	box.queue_free()

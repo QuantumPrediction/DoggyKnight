@@ -1,4 +1,13 @@
-# Integration checkpoint · `v1.4.0` story arc 2 complete (chapters 7–10 playable, 10 chapters / 52 stages, save v14)
+# Integration checkpoint · `v1.4.0` story recomposed across chapters 1–10 (747 trilingual lines; 10 chapters / 52 stages, save v14)
+
+## 2026-12-17 · `1.4.0` · 十章故事重編
+
+- **已完成**：擁有人要求重新編寫第一至十章的故事。新總綱 `docs/requests/20261217-INT-story-recompose.md`（謎題「那根樹枝是誰丟的」、三幕、十多條先埋後收的線）；十章 140 段對白全部重寫（747 句三語）；`docs/STORY.md` 大綱章節改寫、各章表格加上繁中定稿欄；`data/story/*.tres` 重新產生；第一章改成照演出次序寫（`story_doc.gd` 的重排程式拿掉）；兩個故事字型各補 32 個字；寫死舊劇情的測試照新腳本改寫，新增兩項檢查；截圖工具加 12 個關鍵句樣本（`--only=re`）。
+- **實測**：Godot **`1,542` 項 0 失敗**、`SCRIPT ERROR` 0、Web **`32 / 32`**、手機預檢通過；雙平台 PCK **Android `158,633,800 B`／iOS `158,633,864 B`（`151.28 MiB`）**；5 個 live SDK 旗標 `false`。詳見 [`docs/validation/v140-story-recompose/README.md`](../validation/v140-story-recompose/README.md)。
+- **進行中**：無。
+- **被甚麼卡住**：故事好不好看要真人讀；英、日文要母語校對；配合新劇情的插畫（留下狗碗、一起還劍、葉子帽結局）與不拿劍的金毛頭像需要繪圖工具。
+- **下一步**：等擁有人讀過後指出要再加強的章；之後可以把營地閒聊與成就文字也接上新劇情（這一輪沒有動）。
+- **需要擁有人決定**：是否現在為這個分支開 PR；繪圖／影片服務；是否拉近戰鬥鏡頭；TestFlight。
 
 ## 2026-12-16 · `1.4.0` · 故事第二部第 4 批（第十章與結局；第二部完成）
 

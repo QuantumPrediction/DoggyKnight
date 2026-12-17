@@ -5,8 +5,8 @@
 
 [sub_resource type="Resource" id="line_01"]
 script = ExtResource("2_line")
-speaker = &"mordred"
-expression = &"normal"
+speaker = &"goldie"
+expression = &"surprised"
 text_key = "STORY_C8L3_AFTER_01"
 
 [sub_resource type="Resource" id="line_02"]

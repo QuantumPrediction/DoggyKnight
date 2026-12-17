@@ -20,20 +20,27 @@ illustration = ExtResource("3_teaser_2")
 
 [sub_resource type="Resource" id="line_03"]
 script = ExtResource("2_line")
-speaker = &"bulldog"
-expression = &"serious"
+speaker = &"merlin"
+expression = &"worried"
 text_key = "STORY_C7L2_AFTER_03"
 illustration = ExtResource("3_teaser_2")
 
 [sub_resource type="Resource" id="line_04"]
 script = ExtResource("2_line")
+speaker = &"bulldog"
+expression = &"serious"
+text_key = "STORY_C7L2_AFTER_04"
+illustration = ExtResource("3_teaser_2")
+
+[sub_resource type="Resource" id="line_05"]
+script = ExtResource("2_line")
 speaker = &"goldie"
 expression = &"normal"
-text_key = "STORY_C7L2_AFTER_04"
+text_key = "STORY_C7L2_AFTER_05"
 illustration = ExtResource("3_teaser_2")
 
 [resource]
 script = ExtResource("1_script")
 id = &"c7l2_after"
-lines = Array[ExtResource("2_line")]([SubResource("line_01"), SubResource("line_02"), SubResource("line_03"), SubResource("line_04")])
+lines = Array[ExtResource("2_line")]([SubResource("line_01"), SubResource("line_02"), SubResource("line_03"), SubResource("line_04"), SubResource("line_05")])
 skippable = true

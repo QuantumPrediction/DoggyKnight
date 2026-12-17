@@ -1,5 +1,5 @@
 extends Node
-## 第二部的實拍工具(不是測試):在指定的場景上播幾句第七章對白、開一次「第一部 完」的結算,各存一張圖。
+## 第二部的實拍工具(不是測試):在指定的場景上播幾句對白(第二部各章,以及 2026-12-17 重編後十章的關鍵句)、開一次「第一部 完」的結算,各存一張圖。
 ## 用法:xvfb-run -a -s "-screen 0 1200x2000x24" godot --path . --rendering-driver opengl3 --audio-driver Dummy \
 ##       res://tests/integration/story_arc2_capture.tscn -- --out=<資料夾>
 ## 只讀遊戲資料;不寫存檔。
@@ -11,28 +11,41 @@ const SHOTS: Array = [
 	["c7_prologue_02", "wheat_field", "c7_prologue", 2],
 	["c7_prologue_05", "wheat_field", "c7_prologue", 5],
 	["c7l2_after_01", "crow_forest", "c7l2_after", 1],
-	["c7l4_before_crow_king", "sword_stone", "c7l4_before", 1],
-	["c7l4_before_goldie", "sword_stone", "c7l4_before", 5],
-	["c7l4_after_crow_king", "sword_stone", "c7l4_after", 3],
+	["c7l4_before_crow_king", "sword_stone", "c7l4_before", 2],
+	["c7l4_before_goldie", "sword_stone", "c7l4_before", 6],
+	["c7l4_after_crow_king", "sword_stone", "c7l4_after", 6],
 	["c7_teaser_02", "sword_stone", "c7_teaser", 2],
 	["c8_prologue_02", "misty_lake", "c8_prologue", 2],
 	["c8l2_before_moon_wolf", "fairy_forest", "c8l2_before", 1],
-	["c8l4_before_goldie", "stone_circle", "c8l4_before", 5],
+	["c8l4_before_goldie", "stone_circle", "c8l4_before", 6],
 	["c8l4_after_moon_wolf", "stone_circle", "c8l4_after", 5],
 	["c8l4_after_mordred", "stone_circle", "c8l4_after", 7],
 	["c8_teaser_01", "stone_circle", "c8_teaser", 1],
 	["c9_prologue_02", "golden_beach", "c9_prologue", 2],
 	["c9l2_before_queen", "coral_reef", "c9l2_before", 3],
-	["c9_camp1_goldie", "coral_reef", "c9_camp1", 4],
+	["c9_camp1_goldie", "coral_reef", "c9_camp1", 5],
 	["c9l4_before_goldie", "sunken_palace", "c9l4_before", 5],
-	["c9l4_after_queen", "sunken_palace", "c9l4_after", 5],
-	["c9l4_after_goldie", "sunken_palace", "c9l4_after", 8],
+	["c9l4_after_queen", "sunken_palace", "c9l4_after", 7],
+	["c9l4_after_goldie", "sunken_palace", "c9l4_after", 10],
 	["c10l3_before_armour", "avalon_gate", "c10l3_before", 4],
 	["c10l3_after_letter", "avalon_gate", "c10l3_after", 5],
 	["c10l4_before_azure", "crystal_cave", "c10l4_before", 4],
 	["c10l4_after_azure", "crystal_cave", "c10l4_after", 2],
-	["c10l4_after_goldie", "crystal_cave", "c10l4_after", 12],
+	["c10l4_after_goldie", "crystal_cave", "c10l4_after", 18],
 	["c10_teaser_03", "crystal_cave", "c10_teaser", 3],
+	# 2026-12-17 十章故事重編的關鍵句(--only=re)
+	["re01_c1_who_threw_the_stick", "sword_stone", "l1_after", 8],
+	["re02_c1_second_line_under_moss", "sword_stone", "l1_after", 11],
+	["re03_c1_morgana_question", "bridge", "l6_after", 6],
+	["re04_c2_lancelot_saw_no_one", "castle_courtyard", "c2l2_after", 4],
+	["re05_c3_morgana_crown", "tower_top", "c3l6_before", 3],
+	["re06_c4_forgotten_ship", "pirate_ship", "c4l3_after", 4],
+	["re07_c4_bowl_stays", "sunken_palace", "c4l6_after", 6],
+	["re08_c5_gate_opened_from_inside", "dragon_nest", "c5l6_after", 10],
+	["re09_c6_merlin_confesses", "throne_hall", "c6l4_before", 5],
+	["re10_c6_second_line", "avalon_hill", "c6l6_after", 4],
+	["re11_c7_citizens_lamps", "sword_stone", "c7l4_after", 4],
+	["re12_c10_last_line", "sword_stone", "c10_teaser", 5],
 ]
 
 var out_dir: String = ""

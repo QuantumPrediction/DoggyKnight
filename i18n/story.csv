@@ -6,70 +6,84 @@ SPEAKER_BLACK_KNIGHT,黑騎士,Black Knight,黒騎士
 SPEAKER_MORGANA,神秘的聲音,Mysterious Voice,なぞの声
 SPEAKER_SCARECROW_CAPTAIN,稻草人隊長,Scarecrow Captain,かかし隊長
 SPEAKER_CROW,烏鴉,Crow,カラス
-STORY_PROLOGUE_01,很久很久以前，老犬王遠行前往阿瓦隆安息，狗狗王國「卡美洛」失去了國王。,"Long, long ago, the kindly old Dog King sailed to Avalon, and the dog kingdom of Camelot lost its king.",むかしむかし、優しき老犬王がアヴァロンへ旅立ち、犬たちの王国「キャメロット」は王さまを失いました。
-STORY_PROLOGUE_02,城外的山丘上，出現了一塊插著寶劍的大石頭。,On a hill outside the castle stood a great stone holding a shining sword.,城外の丘に、宝剣が突き刺さった大きな岩が現れました。
-STORY_PROLOGUE_03,石上刻著：「拔出此劍者，即為卡美洛之王。」,"Carved into the stone: ""Whoso pulleth out this sword is King of Camelot.""",岩にはこう刻まれていました。「この剣を抜きし者こそ、キャメロットの王なり」
-STORY_PROLOGUE_04,驕傲的騎士們一個接一個地試，寶劍卻一動也不動。,"Proud knights tried one after another, yet the sword never budged.",誇り高い騎士たちが次々と挑みましたが、剣はびくともしません。
-STORY_PROLOGUE_05,一根樹枝飛過山丘……,A stick sailed over the hill…,丘を越えて、木の枝が一本……
-STORY_PROLOGUE_06,樹枝落在石中劍旁。金毛追來，一口咬住了劍柄！,It landed by the sword in the stone. Goldie ran up and bit the hilt!,岩の剣のそばに落ちました。追ってきたゴールディが、剣の柄をぱくり！
-STORY_L1_BEFORE_01,汪！好大的一根樹枝！,Woof! What a huge stick!,ワン！すっごく大きな木の枝だ！
-STORY_L1_BEFORE_02,拔、拔出來了？！那可是石中劍啊！,Y-you pulled it out?! That's Excalibur!,ぬ、抜けたじゃと？！それは伝説の岩の剣ぞ！
-STORY_L1_BEFORE_03,咳咳。老夫是魔法師梅林。小狗，寶劍選中了你！,"Ahem. I am the wizard Merlin. Little pup, the sword has chosen you!",こほん。わしは魔導士マーリン。子犬よ、宝剣はおぬしを選んだのじゃ！
-STORY_L1_BEFORE_04,……那可以丟給我撿嗎？,…So can you throw it for me to fetch?,……じゃあ、投げてとってこいしてくれる？
-STORY_L1_BEFORE_05,當然不行！連稻草人都動起來了……你可知道這把劍的故事？,Certainly not! Even the scarecrows came to life. Do you know the story of that sword?,いかん！かかしまで動き出しおった……その剣の話を知っておるか？
-STORY_L1_BEFORE_06,稻草人來了！拖動走位，放手揮劍！,Scarecrows! Drag to move. Let go to attack!,かかしだ！ドラッグで移動、離すと攻撃！
-STORY_L1_AFTER_01,做得好！這些稻草人被誰施了魔法。,Splendid! Someone cast a spell on those scarecrows.,見事じゃ！あのかかしたちは誰かの魔法で操られておったな。
-STORY_L1_AFTER_02,梅林爺爺，我們要去哪裡？,"Grandpa Merlin, where are we going?",マーリンじいちゃん、ぼくたちどこへ行くの？
-STORY_L1_AFTER_03,卡美洛城！只要守城騎士認同你，你就是新的國王。,"To Camelot Castle! Once its guardian knights accept you, you'll be the new king.",キャメロット城じゃ！城の守り騎士たちに認められれば、おぬしが新しい王じゃよ。
-STORY_L1_AFTER_04,國王可以每天玩撿樹枝嗎？,Does the king get to play fetch every single day?,王さまになったら、毎日とってこいできるの？
-STORY_L1_AFTER_05,……路上再說吧。,…Let's talk about that on the way.,……それは道すがら話すとしよう。
-STORY_L2_BEFORE_01,好香的麥田！,"Ooh, the wheatfield smells so good!",わあ、麦畑のいいにおい！
-STORY_L2_BEFORE_02,小心，天上的烏鴉一直在偷看我們。,Careful—those crows overhead have been spying on us.,気をつけるのじゃ、空のカラスがずっとこちらを見ておるぞ。
-STORY_L2_BEFORE_03,嘎——！看到了，看到了！,Caw—! Spotted them! Spotted them!,カァーッ！見つけたぞ、見つけたぞ！
+STORY_PROLOGUE_01,山丘上，一根樹枝飛過清晨的天空……,"One morning, a stick sailed over the hill…",ある朝、丘の上を一本の枝が飛んでいきました……
+STORY_PROLOGUE_02,金毛追上去，一口咬住的，卻是劍柄！,"Goldie chased it, jumped, and bit down on… a sword hilt!",追いかけたゴールデンがくわえたのは、剣の柄でした！
+STORY_L1_BEFORE_01,拔、拔出來了？！那可是石中劍啊！,P-pulled it out?! That is the Sword in the Stone!,ぬ、抜けた？！それは岩の剣じゃぞ！
+STORY_L1_BEFORE_02,稻草人來了！拖動走位，放手揮劍！,Scarecrows! Drag to move. Let go to attack!,かかしだ！ドラッグで移動、離すと攻撃！
+STORY_L1_AFTER_01,做得好！這些稻草人，是被誰施了魔法。,Well done! Someone has put a spell on these scarecrows.,よくやった！このかかしたち、誰かの魔法じゃな。
+STORY_L1_AFTER_02,汪！這根樹枝好重，還會發光！,Woof! This stick is heavy… and it glows!,ワン！この枝、重いし光ってる！
+STORY_L1_AFTER_03,那不是樹枝。老夫是魔法師梅林，聽好了。,That is no stick. I am Merlin the wizard. Now listen.,枝ではない。わしは魔導士マーリン。よく聞くのじゃ。
+STORY_L1_AFTER_04,老國王去了阿瓦隆。沒說為甚麼，也沒說誰來接。,"The old king left for Avalon. He never said why, or who should follow him.",先代の王はアヴァロンへ旅立ちました。理由も、後継ぎも告げずに。
+STORY_L1_AFTER_05,第二天，山丘上多了一塊石頭，插著他的劍。,"The next day a stone stood on the hill, with his sword driven into it.",次の日、丘には岩があり、王の剣が刺さっていました。
+STORY_L1_AFTER_06,石上刻著：「拔出此劍者，即為卡美洛之王。」,"Carved into the stone: ""Whoso pulleth out this sword is King of Camelot.""",岩にはこう刻まれていました。「この剣を抜きし者こそ、キャメロットの王なり」
+STORY_L1_AFTER_07,驕傲的騎士排隊來拔。三年了，劍一動也不動。,"Proud knights lined up to pull. Three years on, it had not moved an inch.",誇り高い騎士たちが並びました。三年たっても、剣はびくともしません。
+STORY_L1_AFTER_08,直到今天早上。沒有誰看見，樹枝是誰丟的。,Until this morning. And nobody saw who threw that stick.,今朝までは。あの枝を誰が投げたのか、見た者はいません。
+STORY_L1_AFTER_09,所以我是國王？……那可以丟給我撿嗎？,So I'm the king? …Then can you throw it for me to fetch?,じゃあ、ぼくが王さま？……これ、投げてくれる？
+STORY_L1_AFTER_10,當然不行！滿月之前，要把劍帶到圓桌。,Certainly not! We must bring it to the Round Table before the full moon.,ならん！満月までに、剣を円卓へ運ぶのじゃ。
+STORY_L1_AFTER_11,梅林爺爺，青苔下面好像還有一行字耶。,"Grandpa Merlin, I think there's another line under the moss.",マーリンじいちゃん、コケの下にもう一行あるよ。
+STORY_L1_AFTER_12,那、那個不重要！快走快走！,"Th-that's not important! Come along, quickly!",そ、それは大事ではない！さあ行くぞ！
+STORY_L2_BEFORE_01,好香的麥田！,This wheat field smells amazing!,いいにおいの麦畑！
+STORY_L2_BEFORE_02,小心，天上的烏鴉一直在偷看我們。,Careful. Those crows have been spying on us.,気をつけい。空のカラスがずっと見ておる。
+STORY_L2_BEFORE_03,嘎——！看到了，看到了！劍出來了！,"Caw! I saw it, I saw it! The sword is out!",カァー！見た、見たぞ！剣が抜けた！
 STORY_L2_BEFORE_04,烏鴉俯衝前會先畫出紅線，看到紅線就快閃開！,Crows trace a red line before swooping—dodge clear when you see it!,カラスは急降下の前に赤い線を引く。見えたらすぐ避けるのじゃ！
-STORY_L2_AFTER_01,跑了一整天……肚子好餓。,We ran all day… my tummy's rumbling.,一日中走ったなあ……おなかペコペコ。
-STORY_L2_AFTER_02,天黑了，今晚就在這裡紮營吧。,Night is falling. Let's make camp right here.,日が暮れてきたな。今夜はここでキャンプにしよう。
-STORY_CAMP1_01,看！這張圓桌是老夫的寶貝。,Behold! This Round Table is my greatest treasure.,見よ！この円卓はわしの宝物じゃ。
-STORY_CAMP1_02,總有一天，它會坐滿勇敢的騎士。,"Someday, brave knights will fill every seat around it.",いつの日か、勇敢な騎士たちで席がいっぱいになるのじゃ。
-STORY_CAMP1_03,對了，當國王要先讀完《王室守則》。,Oh yes—every king must read the Royal Code first.,そうじゃ、王になるにはまず『王室ルール』を読まねばならぬぞ。
-STORY_CAMP1_04,這……這卷東西也太長了吧！,Whoa… this scroll is WAY too long!,うわあ……この巻物、長すぎるよ！
+STORY_L2_AFTER_01,跑了一整天……肚子好餓。,We ran all day… I'm so hungry.,一日じゅう走った……おなかすいた。
+STORY_L2_AFTER_02,滿月一過，石頭會把劍收回去。不能停太久。,"After the full moon, the stone takes the sword back. We cannot rest long.",満月を過ぎれば、岩が剣を取り戻す。長居はできん。
+STORY_L2_AFTER_03,不過天黑了。今晚就在這裡紮營吧。,But it is dark. Let us camp here tonight.,だが日が暮れた。今夜はここで野営じゃ。
+STORY_CAMP1_01,看！這張圓桌是老夫的寶貝。,Behold! This Round Table is my treasure.,見よ！この円卓はわしの宝物じゃ。
+STORY_CAMP1_02,圓的桌子沒有上座。誰坐下來，都一樣大。,A round table has no head seat. Whoever sits down is equal.,丸い卓に上座はない。誰が座っても、みな同じじゃ。
+STORY_CAMP1_03,對了，當國王要先讀完《王室守則》。,"Oh, and a king must first read the Royal Rulebook.",そうじゃ、王になるには「王室のきまり」を読まねば。
+STORY_CAMP1_04,這……這卷東西也太長了吧！,Th-this scroll is way too long!,こ、この巻物、長すぎるよ！
 STORY_CAMP1_05,向下拉卷軸，看到墨水漬就停一下。拉得越長越好！,Pull the scroll down and pause at ink blots. Unroll as far as you can!,巻物を下に引いて、インクが見えたら手を止めるのじゃ。長く引くほど良いぞ！
-STORY_L3_BEFORE_01,站住！誰敢拿那把劍——咦？金毛？,"Halt! Who dares carry that sword—wait, Goldie?!",止まれ！その剣を持つのは誰だ――って、ゴールデン？！
+STORY_L3_BEFORE_01,站住！誰敢拿那把劍——咦？金毛？,Halt! Who dares carry that sword… huh? Goldie?,止まれ！その剣を持つのは誰……え？ゴールデン？
 STORY_L3_BEFORE_02,貝德維爾！,Bedivere!,ベディヴィア！
-STORY_L3_BEFORE_03,你們認識？,You two know each other?,おぬしら、知り合いかの？
-STORY_L3_BEFORE_04,小時候一起偷吃香腸的好朋友！,Best pals since we snuck sausages together as pups!,子犬のころ一緒にソーセージをつまみ食いした親友さ！
-STORY_L3_BEFORE_05,既然你成了騎士……我的盾就為你而舉！,If you're a knight now… then I raise my shield for you!,おまえが騎士になったなら……この盾は、おまえのために掲げる！
-STORY_L3_BEFORE_06,小心，稻草人帶了弓箭！看到紅線就換個位置。,Watch out—the scarecrows brought bows! Sidestep the red lines.,気をつけろ、かかしが弓を持っている！赤い線を見たら横へ避けろ。
-STORY_L3_AFTER_01,這些稻草人到底是誰派來的？,Who on earth sent all these scarecrows?,いったい誰がこんなにかかしを送り込んだんだ？
-STORY_L3_AFTER_02,……我聞到一股熟悉的狐狸魔法。,…I catch the scent of familiar fox magic.,……聞き覚えのある、きつねの魔法のにおいがするのう。
-STORY_L4_BEFORE_01,不好，我們被包圍了！,"Uh-oh, we're surrounded!",まずい、囲まれた！
-STORY_L4_BEFORE_02,沙沙……交出寶劍！摩根娜大人要它！,Rustle… Hand over the sword! Lady Morgana demands it!,カサカサ……剣を渡せ！モルガナさまのお望みだ！
-STORY_L4_BEFORE_03,這是我撿到的！,"Hey, I fetched it fair and square!",だめだよ、ぼくが見つけたんだもん！
-STORY_L4_BEFORE_04,說得好！金毛，上吧！,"That's the spirit! Charge, Goldie!",よく言った！行くぞ、ゴールデン！
-STORY_L4_AFTER_01,隊長身上有一根紫色羽毛……是摩根娜的記號。,A violet feather on the captain… that's Morgana's mark.,隊長に紫の羽根が……モルガナの印じゃ。
-STORY_L4_AFTER_02,摩根娜？那個想搶走王國的狐狸女巫？,Morgana? The fox witch trying to steal the kingdom?,モルガナ？王国を狙うきつねの魔女か？
-STORY_L4_AFTER_03,今晚先休息。明天要穿過烏鴉之林。,Rest tonight. Tomorrow we cross Crow Woods.,今夜は休もう。明日はカラスの森を抜けるぞ。
-STORY_CAMP2_01,金毛……你真的想當國王嗎？,Goldie… do you really want to be king?,ゴールデン……おまえ、本当に王さまになりたいのか？
-STORY_CAMP2_02,我只想大家都可以安心地玩撿樹枝。,I just want everyone to play fetch in peace.,ぼくはね、みんなが安心してとってこいできればいいんだ。
-STORY_CAMP2_03,……哈哈，這就是國王該說的話！,"…Haha, now THAT'S what a true king sounds like!",……ははっ、それこそ王さまの言葉だな！
-STORY_CAMP2_04,圓桌今晚多了一位騎士呢。,The Round Table gained another knight tonight.,今夜、円卓にまた一人騎士が増えたのう。
-STORY_L5_BEFORE_01,穿過這片森林，就是通往卡美洛的石橋。,Beyond these woods lies the stone bridge to Camelot.,この森を抜ければ、キャメロットへ続く石橋じゃ。
-STORY_L5_BEFORE_02,嘎嘎！摩根娜大人有令，誰都不准過！,"Caw-caw! By Lady Morgana's order, none shall pass!",カァカァ！モルガナさまの命令だ、誰も通さん！
-STORY_L5_BEFORE_03,小心那些發藍光的空盔甲，牠們推不動！,Beware those blue-glowing Hollow Armors—you can't knock them back!,青く光る空っぽの鎧に気をつけろ、吹き飛ばせないぞ！
-STORY_L5_AFTER_01,看！是卡美洛城！,Look! It's Camelot Castle!,見て！キャメロット城だよ！
-STORY_L5_AFTER_02,可是橋上……有甚麼在等著我們。,Wait… someone is waiting for us on the bridge.,でも橋の上に……誰かが待っているぞ。
-STORY_L6_BEFORE_01,……此橋，由我守護。,…This bridge is mine to guard.,……この橋は、わが守る。
-STORY_L6_BEFORE_02,想進卡美洛城，先勝過我的劍。,"To enter Camelot, best my blade first.",キャメロットへ入りたくば、わが剣を打ち破ってみよ。
+STORY_L3_BEFORE_03,你們認識？,You two know each other?,知り合いか？
+STORY_L3_BEFORE_04,小時候一起偷吃香腸的好朋友！,We used to sneak sausages together as pups!,子犬のころ、一緒にソーセージを盗み食いした友だち！
+STORY_L3_BEFORE_05,那把劍我拔過三次。第三次還閃到腰。,"I tried that sword three times. The third time, I threw my back out.",その剣、ぼくは三回引いた。三回目は腰をやった。
+STORY_L3_BEFORE_06,你居然……算了。我的盾就為你而舉！,And you just… never mind. My shield is yours!,それをきみが……まあいい。ぼくの盾はきみのために！
+STORY_L3_BEFORE_07,小心，稻草人帶了弓箭！看到紅線就換個位置。,"Careful, archers! Move when you see a red line.",気をつけい、弓持ちのかかしじゃ！赤い線が見えたら場所を変えるのじゃ。
+STORY_L3_AFTER_01,奇怪。這些稻草人不搶劍，只是擋路。,Strange. These scarecrows don't grab the sword. They just block the road.,変だな。かかしは剣を奪わない。道をふさぐだけだ。
+STORY_L3_AFTER_02,……我聞到一股熟悉的狐狸魔法。,…I smell a familiar fox magic.,……なじみのあるキツネの魔法のにおいがする。
+STORY_L3_AFTER_03,梅林爺爺認識那隻狐狸嗎？,"Do you know that fox, Grandpa Merlin?",マーリンじいちゃん、そのキツネと知り合い？
+STORY_L3_AFTER_04,老夫……忘了。年紀大了，忘了。,I… forget. I am old. I forget.,わしは……忘れた。年じゃ。忘れた。
+STORY_L4_BEFORE_01,不好，我們被包圍了！,"Oh no, we're surrounded!",まずい、囲まれた！
+STORY_L4_BEFORE_02,沙沙……摩根娜大人有令：那把劍，不准進城！,Rustle… Lady Morgana commands: that sword shall not enter the city!,ガサガサ……モルガナ様の命令だ。その剣を城に入れるな！
+STORY_L4_BEFORE_03,這是我撿到的！我要帶它去圓桌！,I fetched it! And I'm taking it to the Round Table!,ぼくが拾ったんだ！円卓まで持っていく！
+STORY_L4_BEFORE_04,說得好！金毛，上吧！,"Well said! Let's go, Goldie!",よく言った！行くぞ、ゴールデン！
+STORY_L4_AFTER_01,隊長身上有紫色羽毛……是摩根娜的記號。,A purple feather on the captain… that is Morgana's mark.,隊長に紫の羽根……モルガナのしるしじゃ。
+STORY_L4_AFTER_02,狐狸女巫摩根娜？她不是要搶王國嗎？,Morgana the fox witch? Isn't she after the kingdom?,キツネの魔女モルガナ？王国をねらってるんだろ？
+STORY_L4_AFTER_03,那她怎麼說「不准進城」，不說「交出來」？,"Then why did she say ""keep it out,"" not ""hand it over""?",なのに「渡せ」じゃなく「城に入れるな」だって？
+STORY_L4_AFTER_04,……今晚先休息。明天要穿過烏鴉之林。,…Rest tonight. Tomorrow we cross the Crow Woods.,……今夜は休もう。明日はカラスの森を抜ける。
+STORY_CAMP2_01,金毛……你真的想當國王嗎？,Goldie… do you really want to be king?,ゴールデン……ほんとうに王さまになりたいのか？
+STORY_CAMP2_02,我只想大家都可以安心地玩撿樹枝。,I just want everyone to play fetch without a worry.,みんなが安心して「とってこい」できたら、それでいいんだ。
+STORY_CAMP2_03,老實說，你拔出來的時候，我有點不服氣。,"Honestly, when you pulled it out, I was a little sore about it.",正直、きみが抜いたとき、ちょっとくやしかった。
+STORY_CAMP2_04,那現在呢？,And now?,いまは？
+STORY_CAMP2_05,現在覺得幸好是你。換成我，早拿去換香腸了。,Now I'm glad it was you. I'd have traded it for sausages by now.,いまは、きみでよかったと思う。ぼくならソーセージと交換してた。
+STORY_CAMP2_06,圓桌今晚多了一位騎士呢。,The Round Table gained a knight tonight.,今夜、円卓に騎士がひとり増えたのう。
+STORY_L5_BEFORE_01,穿過這片森林，就是通往卡美洛的石橋。,Beyond this forest lies the stone bridge to Camelot.,この森を抜ければ、キャメロットへの石橋じゃ。
+STORY_L5_BEFORE_02,嘎嘎！摩根娜大人有令，誰都不准過！,Caw caw! Lady Morgana's orders: nobody passes!,カァカァ！モルガナ様の命令だ、誰も通さない！
+STORY_L5_BEFORE_03,要是讓我們大王知道我在這裡打工……,If our own king finds out I took this side job…,うちの王さまにバイトがばれたら……
+STORY_L5_BEFORE_04,你在打工？那我用餅乾請你讓路好不好？,A side job? Then can I pay you a biscuit to let us through?,バイトなの？じゃあビスケットで通してくれる？
+STORY_L5_BEFORE_05,嘎？……先、先打完再說！,"Caw? …F-fight first, talk later!",カァ？……ま、まず戦ってからだ！
+STORY_L5_BEFORE_06,小心那些發藍光的空盔甲，牠們推不動！,Watch the blue-glowing armor—they can't be pushed back!,青く光る空っぽの鎧に気をつけて！押し返せないぞ！
+STORY_L5_AFTER_01,嘎……餅乾收到。我甚麼都沒看見。,Caw… biscuit received. I saw nothing.,カァ……ビスケット受け取った。おれは何も見てない。
+STORY_L5_AFTER_02,看！是卡美洛城！,Look! It's Camelot!,見て！キャメロットの城だ！
+STORY_L5_AFTER_03,可是橋上……有甚麼在等著我們。,But on the bridge… something is waiting for us.,だが橋の上で……何かが待っておる。
+STORY_L6_BEFORE_01,……此橋，由我守護。,…I guard this bridge.,……この橋は、我が守る。
+STORY_L6_BEFORE_02,帶劍者，先勝過我。,You who carry a sword: defeat me first.,剣を持つ者よ。まず我に勝て。
 STORY_L6_BEFORE_03,牠衝過來時，叫我架盾！,"When he charges, call my shield!",突進が来たら、ぼくの盾を呼んで！
 STORY_L6_BEFORE_04,汪！,Woof!,ワン！
-STORY_L6_AFTER_01,黑騎士的盔甲散落一地——裡面空空如也。,The Black Knight's armor clattered apart—completely empty inside.,黒騎士の鎧が崩れ落ちました――中身は空っぽでした。
-STORY_L6_AFTER_02,果然……盔甲裡誰也沒有，只有魔法。,"Just as I thought… nobody inside, only magic.",やはりな……中には誰もおらず、魔法だけじゃった。
-STORY_L6_AFTER_03,呵呵……被寶劍選中的小狗嗎？真有意思。,Hehe… a puppy chosen by the sword? How amusing.,ふふ……剣に選ばれた子犬ですって？面白いわ。
-STORY_L6_AFTER_04,卡美洛遲早是我的。我們後會有期。,Camelot will be mine sooner or later. Until we meet again.,キャメロットはいずれ私のもの。また会いましょうね。
-STORY_L6_AFTER_05,城門緩緩打開，狗狗們歡呼著迎接新的騎士。,The castle gates swung open as dogs cheered their new knight.,城門がゆっくりと開き、犬たちが新しい騎士を歓声で迎えました。
-STORY_L6_AFTER_06,黃金騎士，歡迎來到卡美洛！,"Welcome to Camelot, Golden Knight!",ようこそキャメロットへ、ゴールデンナイト！
-STORY_L6_AFTER_07,……那現在可以玩撿樹枝了嗎？,…So can we play fetch now?,……じゃあ、今度こそとってこいできる？
-STORY_TEASER_01,第二章「圓桌騎士」已經開啟！,"Chapter 2 ""Knights of the Round"" is now unlocked!",第2章「円卓の騎士」が開放されました！
+STORY_L6_AFTER_01,黑騎士倒下了。金毛沒有再揮劍，先伸出了爪子。,The Black Knight fell. Goldie did not swing again. He held out a paw.,黒騎士が倒れました。ゴールデンは剣をふらず、前足をさしだしました。
+STORY_L6_AFTER_02,……你沒有補上最後一劍。……過。,…You did not strike the last blow. …Pass.,……とどめを刺さなかったな。……通れ。
+STORY_L6_AFTER_03,盔甲散落一地——裡面空空如也。,The armor fell apart. There was nothing inside.,鎧はばらばらに。中は空っぽでした。
+STORY_L6_AFTER_04,盔甲裡誰也沒有。只有一縷紫色的魔法。,Nobody was in there. Only a wisp of purple magic.,中には誰もおらん。紫の魔法がひとすじあるだけじゃ。
+STORY_L6_AFTER_05,呵呵……被寶劍選中的小狗嗎？,Hehe… a little pup chosen by the sword?,ふふ……剣に選ばれた子犬、ですって？
+STORY_L6_AFTER_06,小狗，你問過那根樹枝是誰丟的嗎？,"Little pup, did you ever ask who threw that stick?",子犬さん。あの枝を誰が投げたのか、聞いてみた？
+STORY_L6_AFTER_07,咦？樹枝不是自己飛的嗎？,Huh? Don't sticks just fly on their own?,え？枝って、ひとりで飛ぶんじゃないの？
+STORY_L6_AFTER_08,月亮還沒有圓。城門打開，狗狗們歡呼著迎接他。,The moon was not yet full. The gates opened to cheering dogs.,月はまだ満ちていません。門が開き、犬たちが歓声で迎えました。
+STORY_L6_AFTER_09,黃金騎士，歡迎來到卡美洛！,"Golden Knight, welcome to Camelot!",黄金の騎士よ、キャメロットへようこそ！
+STORY_L6_AFTER_10,……那現在可以玩撿樹枝了嗎？,…So can we play fetch now?,……じゃあ、もう「とってこい」していい？
+STORY_TEASER_01,可是第二天早上，全城沒有一隻狗醒來。,"But the next morning, not one dog in the city woke up.",ところが次の朝、城下の犬は一匹も起きてきませんでした。
+STORY_TEASER_02,第二章「圓桌騎士」已經開啟！,"Chapter 2 ""Knights of the Round"" is now open!",第2章「円卓の騎士」が開放されました！
 STORY_TIP_01,停下來才會揮劍，邊走邊打是打不到的喔。,Stop moving to swing—you can't attack while running!,止まると剣を振るよ。走りながらは攻撃できないんだ。
 STORY_TIP_02,看到紅色的預警，先走開，再回來打。,"When you see a red warning, step out first, then strike back.",赤い予兆が見えたら先に避けて、それから反撃しよう。
 STORY_TIP_03,連擊越多，忠誠度漲得越快，王者之劍就越快能用。,Higher combos fill Loyalty faster so Excalibur charges sooner.,コンボを繋ぐほどきずなが速く溜まり、必殺技が早く撃てるよ。
@@ -83,130 +97,168 @@ SPEAKER_GARGOYLE,石像鬼統領,Gargoyle Captain,ガーゴイル統領
 SPEAKER_GREEN_KNIGHT,綠騎士,Green Knight,緑の騎士
 SPEAKER_LADY_LAKE,湖中仙女,Lady of the Lake,湖の乙女
 SPEAKER_MORGANA_TRUE,摩根娜,Morgana,モルガナ
-STORY_C2_PROLOGUE_01,黃金騎士進城的第二天，卡美洛卻安靜得出奇。,"The day after Goldie arrived, Camelot fell eerily silent.",ゴールデンが城へ入った翌日、キャメロットは不思議なほど静かでした。
-STORY_C2_PROLOGUE_02,一夜之間，紫色的荊棘爬滿了城牆。,"Overnight, violet thorns crept across every castle wall.",一晩のうちに、紫のいばらが城壁じゅうを覆っていたのです。
-STORY_C2_PROLOGUE_03,圓桌旁的騎士們，全都趴在桌上呼呼大睡。,"Around the Round Table, every knight lay fast asleep.",円卓を囲む騎士たちは、みんな机に伏せてぐっすり眠っていました。
+STORY_C2_PROLOGUE_01,黃金騎士進城的第二天，卡美洛安靜得出奇。,"The day after the Golden Knight arrived, Camelot was strangely quiet.",黄金の騎士が城に入った次の日、キャメロットはふしぎなほど静かでした。
+STORY_C2_PROLOGUE_02,一夜之間，紫色的荊棘爬滿了城牆。,"Overnight, purple thorns had climbed all over the walls.",一晩のうちに、紫のいばらが城壁をおおっていました。
+STORY_C2_PROLOGUE_03,圓桌旁的騎士們，全都趴在桌上呼呼大睡。,"The knights of the Round Table lay slumped on it, fast asleep.",円卓の騎士たちは、みんな卓につっぷして眠っていました。
 STORY_C2_PROLOGUE_04,這是摩根娜的「百年午睡咒」。,"It was Morgana's ""Hundred-Year Nap Curse.""",モルガナの「百年お昼寝の呪い」でした。
-STORY_C2_PROLOGUE_05,圓桌要坐滿清醒的騎士，才能舉行加冕禮。,The coronation cannot begin until awake knights fill the table.,目を覚ました騎士で円卓が埋まらないと、戴冠式は開けません。
-STORY_C2L1_BEFORE_01,大家怎麼都睡在街上？,Why is everyone napping in the streets?,みんななんで道ばたで寝てるの？
-STORY_C2L1_BEFORE_02,是午睡咒……連麵包師傅都睡著了。,The Nap Curse… even the baker is fast asleep.,お昼寝の呪いじゃ……パン屋さんまで寝ておる。
-STORY_C2L1_BEFORE_03,有東西從屋頂飛下來了！,Something just swooped off the roof!,屋根の上から何か飛んできたぞ！
+STORY_C2_PROLOGUE_05,圓桌要坐滿清醒的騎士，才能舉行加冕禮。,No coronation can be held until the Table is full of knights who are awake.,円卓に目覚めた騎士がそろわなければ、戴冠式はできません。
+STORY_C2_PROLOGUE_06,奇怪的是：沒有一隻狗受傷。連麵包都還是熱的。,"Strangely, not one dog was hurt. Even the bread was still warm.",ふしぎなことに、けがをした犬はいません。パンもまだ温かいままでした。
+STORY_C2L1_BEFORE_01,大家怎麼都睡在街上？,Why is everyone asleep in the street?,みんな、どうして道で寝てるの？
+STORY_C2L1_BEFORE_02,是午睡咒……連麵包師傅都睡著了。,The Nap Curse… even the baker is out cold.,お昼寝の呪いじゃ……パン屋まで眠っておる。
+STORY_C2L1_BEFORE_03,有東西從屋頂飛下來了！,Something is flying down from the roofs!,屋根から何か飛んでくる！
 STORY_C2L1_BEFORE_04,是石像鬼！變成石頭時打不動，等牠變回來！,Gargoyles! Wait out their stone form before attacking!,ガーゴイルじゃ！石になってる間は効かない、戻るのを待つのじゃ！
-STORY_C2L1_AFTER_01,石像鬼本來是守護城堡的吧？,Weren't the gargoyles supposed to protect the castle?,ガーゴイルって、もともと城を守ってたんでしょ？
-STORY_C2L1_AFTER_02,對。摩根娜連守護者都控制了。,Yes. Morgana bewitched the castle's own guardians.,そうじゃ。モルガナは守り手まで操っておる。
-STORY_C2L1_AFTER_03,先去中庭！騎士們都在城堡裡。,Head to the courtyard! The knights are inside the castle.,まずは中庭へ！騎士たちは城の中にいるはずだ。
-STORY_C2L2_BEFORE_01,站住！擅闖城堡的是誰？,Halt! Who dares trespass in the castle?,止まれ！城へ踏み入る不届き者は誰だ！
-STORY_C2L2_BEFORE_02,我是金毛！我來叫醒大家！,I'm Goldie! I'm here to wake everyone up!,ぼくはゴールデン！みんなを起こしに来たんだよ！
-STORY_C2L2_BEFORE_03,拔出石中劍的，竟然是一隻追樹枝的狗？,The one who drew Excalibur… is a stick-chasing pup?,岩の剣を抜いたのが、木の枝を追う子犬だと？
-STORY_C2L2_BEFORE_04,喂！蘭斯洛特，說話客氣點！,"Hey! Watch your tone, Lancelot!",おいランスロット、口を慎め！
-STORY_C2L2_BEFORE_05,那就讓我看看你的本事。清掉中庭的敵人吧！,Then show me your skill. Clear the courtyard!,ならば腕前を見せてもらおう。中庭の敵を片付けろ！
-STORY_C2L2_AFTER_01,竟然……比我還快？,Wait… you're even faster than me?!,まさか……私より速いだと？！
-STORY_C2L2_AFTER_02,因為我每天都追樹枝！,Because I chase sticks every single day!,だって毎日木の枝を追いかけてるもん！
-STORY_C2L2_AFTER_03,哈！有趣。我的長槍，就借給你吧！,Hah! Amusing. Very well—my lance is yours!,はっ！面白い。よいだろう、わが槍を貸してやる！
-STORY_C2L2_AFTER_04,太好了，圓桌又多一位騎士！,Hooray—another knight for the Round Table!,よかった、円卓にまた騎士が増えたね！
-STORY_C2_CAMP1_01,我從來不睡午覺，所以沒有中咒。,"I never take naps, so the curse missed me.",私は昼寝をしない主義だから、呪いにかからなかった。
-STORY_C2_CAMP1_02,原來不睡午覺也有好處……,Guess skipping naps pays off sometimes…,昼寝をしないのもたまには役に立つのう……
-STORY_C2_CAMP1_03,可是午覺很舒服啊。,But naps feel so cozy!,でもお昼寝ってきもちいいよ？
-STORY_C2_CAMP1_04,書庫裡應該有解咒的方法。明天去找找。,The Royal Library should hold a cure. Let's search tomorrow.,王立書庫に呪いを解く方法があるはずだ。明日探そう。
-STORY_C2L3_BEFORE_01,不得了，書本自己飛起來了！,"Goodness, the books are flying by themselves!",おお大変じゃ、本が勝手に飛び回っておる！
-STORY_C2L3_BEFORE_02,魔法書會射出光球，別站著發呆！,Spellbooks fire magic orbs—don't stand still!,魔導書は光の弾を撃つぞ、ぼーっと立つな！
-STORY_C2L3_BEFORE_03,光球會散開來飛，從空隙鑽過去！,The orbs fan out—slip through the gaps!,弾は広がって飛ぶ、すき間をくぐり抜けるのじゃ！
-STORY_C2L3_BEFORE_04,我邊閃邊找解咒書！,I'll dodge and hunt for the cure book!,よけながら解呪の本を探すよ！
-STORY_C2L3_AFTER_01,找到了！《解除午睡咒》第一步……,"Found it! ""Breaking the Nap Curse,"" Step One…",見つけたぞ！『お昼寝の呪いの解き方』第一歩……
-STORY_C2L3_AFTER_02,「打倒施咒的源頭」……這不是廢話嗎！,"""Defeat the source of the spell""… well, obviously!",「呪いの源を倒すこと」……当たり前じゃないか！
-STORY_C2L3_AFTER_03,荊棘是從花園長出來的。源頭就在那裡。,The thorns grow from the garden. The source is there.,いばらは庭園から伸びておる。源はそこじゃ。
-STORY_C2L3_AFTER_04,要去花園，得先走過城牆。,"To reach the garden, we must cross the ramparts first.",庭園へ行くには、まず城壁を越えねばならない。
-STORY_C2L4_BEFORE_01,嘎！統領大人，就是那隻狗！,"Caw! Captain, that's the dog!",カァ！統領さま、あの犬です！
-STORY_C2L4_BEFORE_02,吼……百年來，我守護這面城牆。,"Grr… For a century, I have guarded this wall.",グルル……百年のあいだ、わしはこの壁を守ってきた。
-STORY_C2L4_BEFORE_03,如今，主人命令我擋下你。,Now my master commands me to stop you.,いま、主の命によりおぬしを止める。
-STORY_C2L4_BEFORE_04,你的主人是卡美洛，不是摩根娜！,Your master is Camelot—not Morgana!,あなたの主はキャメロットだよ、モルガナじゃない！
-STORY_C2L4_BEFORE_05,說得好！上吧！,Well spoken! Let's go!,よく言った！行くぞ！
-STORY_C2L4_AFTER_01,吼……頭腦，清醒了。對不起……,Grr… My head is clear again. Forgive me…,グルル……頭がすっきりした。すまなかった……
-STORY_C2L4_AFTER_02,沒關係！以後一起守護城堡吧！,It's okay! Let's protect the castle together from now on!,いいんだよ！これからも一緒に城を守ろうね！
-STORY_C2L4_AFTER_03,好孩子。今晚就在城牆下紮營。,Good pup. Let's camp beneath the wall tonight.,よい子じゃ。今夜は城壁の下でキャンプにしよう。
-STORY_C2_CAMP2_01,金毛，你為甚麼不生氣？牠們攻擊了你。,"Goldie, why aren't you angry? They attacked you.",ゴールデン、なぜ怒らない？向こうは攻撃してきたのだぞ。
-STORY_C2_CAMP2_02,牠們只是被魔法騙了啊。,They were just tricked by magic.,みんな魔法にだまされてただけだもん。
-STORY_C2_CAMP2_03,……我開始明白，石中劍為甚麼選你了。,…I'm starting to see why Excalibur chose you.,……岩の剣がおまえを選んだ理由が、少しわかってきた。
-STORY_C2_CAMP2_04,嘿，我早就知道了！,"Heh, I knew it all along!",へっ、俺は最初からわかってたさ！
-STORY_C2L5_BEFORE_01,好濃的魔法……荊棘還在長。,Thick magic ahead… the thorns are still spreading.,濃い魔力じゃ……いばらがまだ伸びておる。
-STORY_C2L5_BEFORE_02,稻草人又來了！還有魔法書！,More scarecrows! And spellbooks too!,またかかしだ！それに魔導書まで！
-STORY_C2L5_BEFORE_03,這是最後一道防線。衝過去！,This is the last defense line. Break through!,ここが最後の防衛線だ。突破するぞ！
-STORY_C2L5_AFTER_01,好大的……綠色騎士？,"Whoa, a giant… green knight?",うわあ、おおきな……みどりの騎士？
-STORY_C2L5_AFTER_02,是綠騎士！花園的守護者，連他也中咒了。,The Green Knight! Even the garden's guardian is cursed.,緑の騎士じゃ！庭園の守り手まで呪われておる。
-STORY_C2L6_BEFORE_01,哈哈哈！來者是誰？,Hahaha! Who approaches?,ははは！何者だ！
+STORY_C2L1_AFTER_01,石像鬼本來是守護城堡的吧？,Aren't gargoyles supposed to guard the castle?,ガーゴイルって、お城を守るんじゃないの？
+STORY_C2L1_AFTER_02,對。牠們只聽老國王的命令……照理說。,Yes. They obey only the old king's orders… or they should.,うむ。先代の王の命令しか聞かぬ……はずなのじゃが。
+STORY_C2L1_AFTER_03,睡著的大家身上，都蓋了小毯子。誰蓋的？,Every sleeper has a little blanket on. Who tucked them in?,眠ってるみんなに小さな毛布がかかってる。誰がかけた？
+STORY_C2L1_AFTER_04,先去中庭！騎士們都在城堡裡。,To the courtyard first! The knights are inside the castle.,まず中庭へ！騎士たちは城の中だ。
+STORY_C2L2_BEFORE_01,站住！擅闖城堡的是誰？,Halt! Who trespasses in this castle?,止まれ！城に押し入るのは誰だ？
+STORY_C2L2_BEFORE_02,我是金毛！我來叫醒大家！,I'm Goldie! I'm here to wake everyone up!,ぼくはゴールデン！みんなを起こしに来たよ！
+STORY_C2L2_BEFORE_03,拔出石中劍的，竟然是一隻追樹枝的狗？,The one who drew the sword is a dog who chases sticks?,岩の剣を抜いたのが、枝を追いかける犬だと？
+STORY_C2L2_BEFORE_04,喂！蘭斯洛特，說話客氣點！,"Hey! Mind your manners, Lancelot!",おい！ランスロット、口をつつしめ！
+STORY_C2L2_BEFORE_05,那就讓我看看你的本事。清掉中庭的敵人吧！,Then show me what you can do. Clear the courtyard!,なら腕前を見せてもらおう。中庭の敵を片づけろ！
+STORY_C2L2_AFTER_01,竟然……比我還快？,You're… faster than me?,この俺より……速いだと？
+STORY_C2L2_AFTER_02,因為我每天都追樹枝！,Because I chase sticks every day!,毎日、枝を追いかけてるからね！
+STORY_C2L2_AFTER_03,那把劍我拔了一百次。每天清晨都去。,I pulled at that sword a hundred times. I went every dawn.,あの剣、俺は百回引いた。毎朝、夜明けに通った。
+STORY_C2L2_AFTER_04,你拔出來的那天，山丘上只有我。沒有誰在丟樹枝。,"The morning you drew it, I was alone on that hill. Nobody was throwing sticks.",お前が抜いた朝、丘には俺しかいなかった。枝を投げる者などいない。
+STORY_C2L2_AFTER_05,咳、咳咳！書庫！我們該去書庫了！,"Ahem, AHEM! The library! We should go to the library!",ご、ごほん！書庫！書庫へ行くのじゃ！
+STORY_C2L2_AFTER_06,……哼。我的長槍，先借給你。,…Hmph. I'll lend you my lance. For now.,……ふん。この槍、ひとまず貸してやる。
+STORY_C2_CAMP1_01,我在山丘守了一夜，沒睡午覺，所以沒有中咒。,I kept watch on the hill all night and skipped my nap. That's why I'm not cursed.,俺は一晩じゅう丘で見張っていた。昼寝をしていないから呪われなかった。
+STORY_C2_CAMP1_02,原來不睡午覺也有好處……,So skipping naps has its perks…,昼寝しないのも、いいことあるんだな……
+STORY_C2_CAMP1_03,可是午覺很舒服啊。,But naps are so comfy.,でも、お昼寝は気持ちいいよ。
+STORY_C2_CAMP1_04,這個咒不傷誰，還替大家蓋毯子。不像要搶王國。,This curse hurts no one and tucks them in. That's no way to steal a kingdom.,この呪いは誰も傷つけず、毛布までかける。国を奪う者のやり方じゃない。
+STORY_C2_CAMP1_05,書庫裡應該有解咒的方法。明天去找找。,The library should hold a cure. We'll look tomorrow.,書庫に呪いを解く方法があるはずじゃ。明日さがそう。
+STORY_C2L3_BEFORE_01,不得了，書本自己飛起來了！,"Good heavens, the books are flying on their own!",なんと、本がひとりでに飛んでおる！
+STORY_C2L3_BEFORE_02,魔法書會射出光球，別站著發呆！,Spellbooks shoot light orbs. Don't just stand there!,魔法書は光の玉を撃つ。ぼさっとするな！
+STORY_C2L3_BEFORE_03,光球會散開來飛，從空隙鑽過去！,The orbs fan out—slip through the gaps!,光の玉は広がって飛ぶ。すき間をくぐるのじゃ！
+STORY_C2L3_BEFORE_04,我邊閃邊找解咒書！,I'll dodge and look for the cure book!,よけながら、呪いを解く本をさがす！
+STORY_C2L3_AFTER_01,找到了！《解除午睡咒》第一步……,"Found it! ""Breaking the Nap Curse,"" step one…",あったぞ！「お昼寝の呪いの解き方」その一……
+STORY_C2L3_AFTER_02,「打倒施咒的源頭」……這不是廢話嗎！,"""Defeat the source of the curse""… well, obviously!",「呪いのみなもとを倒す」……当たり前ではないか！
+STORY_C2L3_AFTER_03,這本《老國王的約定》，裡面的頁全被撕光了。,"This one says ""The Old King's Pacts."" Every page is torn out.",この「先代の王の約束」って本、中のページがぜんぶ破られてる。
+STORY_C2L3_AFTER_04,夾著一根狐狸毛。她趁全城睡著，是來找這個的。,A fox hair inside. She put the city to sleep to come looking for this.,キツネの毛がはさまっている。城を眠らせて、これをさがしに来たのか。
+STORY_C2L3_AFTER_05,梅林爺爺，老國王跟誰約定了甚麼？,"Grandpa Merlin, what did the old king promise, and to whom?",マーリンじいちゃん、先代の王は誰と何を約束したの？
+STORY_C2L3_AFTER_06,老夫……忘了。荊棘是從花園長出來的，走吧！,I… forget. The thorns grow from the garden. Off we go!,わしは……忘れた。いばらは庭から生えておる、行くぞ！
+STORY_C2L4_BEFORE_01,嘎！統領大人，就是那隻狗！,"Caw! Commander, that's the dog!",カァ！統領さま、あの犬です！
+STORY_C2L4_BEFORE_02,吼……百年來，我守護這面城牆。,Grr… for a hundred years I have guarded this wall.,グルル……百年、我はこの城壁を守ってきた。
+STORY_C2L4_BEFORE_03,帶劍來的，都要先過我這一關。,All who come with a sword must first get past me.,剣を持って来る者は、まず我を越えねばならぬ。
+STORY_C2L4_BEFORE_04,你的眼睛是紫色的。你還好嗎？,Your eyes are purple. Are you okay?,きみの目、紫だよ。だいじょうぶ？
+STORY_C2L4_BEFORE_05,別擔心對手了！上吧！,Stop worrying about the enemy! Let's go!,敵の心配をするな！行くぞ！
+STORY_C2L4_AFTER_01,吼……頭腦，清醒了。對不起……,Grr… my head is clear. I'm sorry…,グルル……頭が、はっきりした。すまぬ……
+STORY_C2L4_AFTER_02,不過就算沒中咒，我也得擋你一次。老國王交代的。,"But curse or no curse, I had to stop you once. The old king's orders.",だが呪いがなくとも、一度はお前を止めた。先代の王の言いつけだ。
+STORY_C2L4_AFTER_03,老國王叫你擋我？那我過關了嗎？,The old king told you to stop me? So… did I pass?,先代の王がぼくを止めろって？じゃあ、合格？
+STORY_C2L4_AFTER_04,打之前，你先問我好不好。……過關了。,"Before we fought, you asked if I was okay. …You pass.",戦う前に、我の具合をたずねた。……合格だ。
+STORY_C2L4_AFTER_05,好孩子。今晚就在城牆下紮營。,Good lad. We'll camp below the wall tonight.,よい子じゃ。今夜は城壁の下で野営じゃ。
+STORY_C2_CAMP2_01,金毛，你為甚麼不生氣？牠們攻擊了你。,"Goldie, why aren't you angry? They attacked you.",ゴールデン、なぜ怒らない？お前は襲われたんだぞ。
+STORY_C2_CAMP2_02,牠們只是被魔法騙了啊。,They were only tricked by magic.,だって、魔法にだまされてただけだよ。
+STORY_C2_CAMP2_03,……我開始明白，石中劍為甚麼選你了。,…I'm starting to see why the sword chose you.,……剣がお前を選んだわけが、わかってきた。
+STORY_C2_CAMP2_04,嘿，我早就知道了！,"Heh, I knew that ages ago!",へへ、ぼくはとっくに知ってたぞ！
+STORY_C2_CAMP2_05,可是橋上的盔甲、牆上的石像鬼，都在「考」你。,"But the armor on the bridge, the gargoyle on the wall… they were testing you.",だが橋の鎧も、城壁のガーゴイルも、お前を「試して」いた。
+STORY_C2_CAMP2_06,梅林。老國王到底留下了甚麼？,Merlin. What exactly did the old king leave behind?,マーリン。先代の王はいったい何を残した？
+STORY_C2_CAMP2_07,……等加冕之後，老夫一定想起來。,"…After the coronation, I am sure I will remember.",……戴冠式がすめば、きっと思い出す。
+STORY_C2L5_BEFORE_01,好濃的魔法……荊棘還在長。,Such thick magic… the thorns are still growing.,濃い魔法じゃ……いばらがまだ伸びておる。
+STORY_C2L5_BEFORE_02,稻草人又來了！還有魔法書！,Scarecrows again! And spellbooks!,またかかしだ！魔法書もいる！
+STORY_C2L5_BEFORE_03,這是最後一道防線。衝過去！,This is the last line of defense. Charge!,ここが最後の守りだ。突っ切るぞ！
+STORY_C2L5_AFTER_01,好大的……綠色騎士？,A huge… green knight?,おっきな……緑の騎士？
+STORY_C2L5_AFTER_02,是綠騎士！花園的守護者，連他也中咒了。,The Green Knight! The garden's guardian—even he is cursed.,緑の騎士じゃ！庭の守り手まで呪われておる。
+STORY_C2L6_BEFORE_01,哈哈哈！來者是誰？,Ha ha ha! Who goes there?,わっはっは！そこにおるのは誰だ？
 STORY_C2L6_BEFORE_02,金毛！來叫醒大家的！,Goldie! Here to wake everyone up!,ゴールデン！みんなを起こしに来たよ！
-STORY_C2L6_BEFORE_03,好！來玩「葉子帽遊戲」吧！,"Splendid! Let's play the ""Leaf-Hat Game""!",よし！「葉っぱ帽子ゲーム」で勝負だ！
-STORY_C2L6_BEFORE_04,打掉我頭上的葉子帽，就算你贏！,"Knock the leaf hat off my head, and you win!",わしの頭の葉っぱ帽子を落としたら、おまえの勝ちだ！
-STORY_C2L6_BEFORE_05,小心藤鞭！地上出現紅線就閃開！,Watch for vine whips! Dodge any red line on the ground!,つるのムチに気をつけろ！地面の赤い線を見たら避けろ！
-STORY_C2L6_BEFORE_06,汪！,Woof!,ワン！
-STORY_C2L6_AFTER_01,綠騎士頭上的紫色荊棘碎了，花園開滿了花。,"The violet thorns shattered, and flowers bloomed across the garden.",緑の騎士の紫のいばらが砕け、庭園に花がいっぱい咲きました。
-STORY_C2L6_AFTER_02,哈哈……好久沒玩得這麼開心了。,Haha… I haven't had this much fun in ages.,はは……こんなに楽しかったのは久しぶりじゃ。
-STORY_C2L6_AFTER_03,午睡咒解除了。騎士們伸著懶腰醒來。,"The Nap Curse broke, and the knights stretched awake.",お昼寝の呪いが解け、騎士たちは大きく伸びをして目覚めました。
-STORY_C2L6_AFTER_04,圓桌終於坐滿了！,Every seat at the Round Table is filled at last!,ついに円卓の席がすべて埋まったぞ！
-STORY_C2L6_AFTER_05,明天，就為金毛舉行加冕禮！,"Tomorrow, we crown Goldie our king!",明日、ゴールデンの戴冠式を開くのじゃ！
-STORY_C2L6_AFTER_06,可是那天晚上，紫色的霧飄進了梅林的房間……,"Yet that night, violet mist crept into Merlin's chamber…",しかしその夜、紫の霧がマーリンの部屋へ忍び込みました……
-STORY_C2L6_AFTER_07,老魔法師，借你一用。呵呵呵……,"Old wizard, I'll borrow you for a bit. Hehehe…",おじいさん魔導士、ちょっと借りていくわね。ふふふ……
-STORY_C2_TEASER_01,第三章「湖中仙女」已經開啟！,"Chapter 3 ""Lady of the Lake"" is now unlocked!",第3章「湖の乙女」が開放されました！
-STORY_C3_PROLOGUE_01,梅林被抓走了，加冕禮只好延期。,"With Merlin abducted, the coronation had to wait.",マーリンが連れ去られ、戴冠式は延期になりました。
-STORY_C3_PROLOGUE_02,摩根娜的高塔，在迷霧湖中央的小島上。,Morgana's tower stood on an isle in the misty lake.,モルガナの塔は、霧の湖の真ん中にある小島にそびえていました。
-STORY_C3_PROLOGUE_03,湖邊，一位毛色如雪的白犬仙女從水中升起。,"At the shore, a snow-white Samoyed spirit rose gracefully from the water.",湖畔で、雪のように白い犬の乙女が水面から現れました。
-STORY_C3_PROLOGUE_04,被石中劍選中的孩子，我等你很久了。,"Child chosen by Excalibur, I have waited long for you.",岩の剣に選ばれし子よ、ずっとお待ちしておりました。
-STORY_C3L1_BEFORE_01,我是湖中仙女。湖上的霧，是摩根娜的魔法。,I am the Lady of the Lake. Morgana's magic shrouds these waters.,私は湖の乙女。湖の霧はモルガナの魔法です。
-STORY_C3L1_BEFORE_02,我要救梅林爺爺！,I have to rescue Grandpa Merlin!,マーリンじいちゃんを助けなきゃ！
-STORY_C3L1_BEFORE_03,小心狐火。牠們會追著你，碰到就會爆開。,Beware the foxfires—they chase you and burst on touch.,きつね火にご注意。追いかけてきて触れると弾けます。
-STORY_C3L1_BEFORE_04,會爆的小火球？我最討厭這種東西了！,"Exploding fireballs? Ugh, I hate those!",爆発する火の玉？そんなの一番きらいだ！
-STORY_C3L1_AFTER_01,霧散了一點。看見對岸的森林了。,The mist cleared a little—I can see the far woods!,霧が少し晴れた。向こう岸の森が見えるよ。
-STORY_C3L1_AFTER_02,穿過妖精森林，就能找到渡湖的路。,Cross the Fae Forest to find the path over the lake.,妖精の森を抜ければ、湖を渡る道が見つかります。
-STORY_C3L2_BEFORE_01,樹影在動……是狼？,The tree shadows are moving… wolves?,木の影が動いてる……オオカミ？
-STORY_C3L2_BEFORE_02,那是影狼，摩根娜用影子做的，會成群衝來！,"Shadow Wolves, shaped by Morgana—they charge in packs!",モルガナが影から作った影オオカミ、群れで突進してきます！
-STORY_C3L2_BEFORE_03,看到紅線就往旁邊閃，別被包圍！,Dodge sideways from the red lines—don't get cornered!,赤い線を見たら横へ避けて、囲まれないで！
-STORY_C3L2_AFTER_01,呼……影子打起來好不踏實。,Phew… fighting shadows feels so weird.,ふう……影と戦うのって変な感じだね。
-STORY_C3L2_AFTER_02,影狼散掉的時候……好像很寂寞。,When the Shadow Wolves faded… they looked kinda lonely.,影オオカミが消えるとき……なんだか寂しそうだったよ。
-STORY_C3L2_AFTER_03,……你注意到了呢。,…You noticed that too.,……気づかれたのですね。
-STORY_C3_CAMP1_01,金毛，你知道摩根娜為甚麼想要王國嗎？,"Goldie, do you know why Morgana wants the kingdom?",ゴールデン、モルガナがなぜ王国を欲しがるか知っていますか？
-STORY_C3_CAMP1_02,因為她很貪心？,Because she's greedy?,欲張りだから？
-STORY_C3_CAMP1_03,很久以前，圓桌從來沒有邀請過她。,"Long ago, the Round Table never invited her.",ずっと昔、円卓は一度も彼女を招かなかったのです。
-STORY_C3_CAMP1_04,……就因為她是狐狸？,…Just because she's a fox?,……きつねだからってだけで？
-STORY_C3_CAMP1_05,大家都怕她的魔法。所以她總是孤零零的。,Everyone feared her magic. So she was always all alone.,みんな彼女の魔法を恐れて。だからずっとひとりぼっちでした。
-STORY_C3L3_BEFORE_01,月光石陣，是古老魔法的通道。,The Moonstone Circle is an ancient magical crossing.,月光の石陣は、いにしえの魔法の道しるべです。
-STORY_C3L3_BEFORE_02,嘎！摩根娜大人說，你們會迷路到天亮！,Caw! Lady Morgana says you'll stay lost till dawn!,カァ！モルガナさま曰く、朝まで迷子になるそうだ！
-STORY_C3L3_BEFORE_03,我的鼻子很靈，才不會迷路！,My nose is super sharp—I never get lost!,ぼくの鼻はいいんだから、迷子になんかならないよ！
-STORY_C3L3_AFTER_01,石頭上……刻著圓桌的圖案？,Wait… the Round Table crest is carved into the stones?,石の上に……円卓の模様が彫ってある？
-STORY_C3L3_AFTER_02,圓桌最早，是梅林和摩根娜一起做的。,Merlin and Morgana built the very first Round Table together.,最初の円卓は、マーリンとモルガナが一緒に作ったのです。
-STORY_C3L3_AFTER_03,咦？他們以前是朋友？,Huh? They used to be friends?!,えっ？昔はお友だちだったの？
-STORY_C3L4_BEFORE_01,這個身影……是黑騎士？,That figure… the Black Knight?!,あの姿……黒騎士？
-STORY_C3L4_BEFORE_02,……此路，由我守護。,…This path is mine to guard.,……この道は、わが守る。
-STORY_C3L4_BEFORE_03,不是已經被打散了嗎？,Didn't we already beat him?!,もう倒したはずじゃなかったの？
-STORY_C3L4_BEFORE_04,是水晶照出來的幻影！他比以前更快！,A phantom cast by the crystals! He's faster than before!,水晶が映した幻影です！以前よりずっと速いですよ！
-STORY_C3L4_AFTER_01,……小狗。去吧。她在等你。,…Little pup. Go on. She is waiting for you.,……子犬よ。ゆけ。彼女がおまえを待っている。
-STORY_C3L4_AFTER_02,嗯。謝謝你，黑騎士。,"Okay. Thank you, Black Knight.",うん。ありがとう、黒騎士さん。
-STORY_C3L4_AFTER_03,今晚在洞口休息。明天，就是高塔了。,"Rest at the cave mouth tonight. Tomorrow, the tower.",今夜は洞窟の入り口で休みましょう。明日はいよいよ塔です。
-STORY_C3_CAMP2_01,金毛，打完這一仗，你就是國王了。,"Goldie, after this battle, you will be king.",ゴールデン、この戦いが終わればあなたは王さまです。
-STORY_C3_CAMP2_02,嗯……當了國王，我想先邀請一位特別的夥伴。,"Yeah… once I'm king, there's a special friend I want to invite first.",うん……王さまになったら、最初に招待したい特別な仲間がいるんだ。
-STORY_C3_CAMP2_03,誰？,Who?,どなたですか？
+STORY_C2L6_BEFORE_03,好！來玩「葉子帽遊戲」！打掉我的帽子就算你贏！,Good! Let's play the Leaf Hat Game! Knock off my hat and you win!,よし！「葉っぱぼうし遊び」だ！わしの帽子を落とせば勝ち！
+STORY_C2L6_BEFORE_04,不過一年又一天之後，換我打掉你的！,"But in a year and a day, it's my turn to knock off yours!",ただし一年と一日たったら、今度はわしがお前のを落とす！
+STORY_C2L6_BEFORE_05,好啊！可是我沒有帽子耶。到時候我戴一頂！,"Deal! I don't have a hat, though. I'll wear one by then!",いいよ！でもぼく、帽子ないや。その日までにかぶっとく！
+STORY_C2L6_BEFORE_06,別亂答應！……小心藤鞭，地上出現紅線就閃開！,Don't just agree! …Watch his vine whip—dodge the red lines!,安うけあいするな！……つるのムチだ、赤い線が出たらよけろ！
+STORY_C2L6_BEFORE_07,汪！,Woof!,ワン！
+STORY_C2L6_AFTER_01,綠騎士頭上的紫色荊棘碎了，花園開滿了花。,"The purple thorns on the Green Knight's head shattered, and the garden burst into bloom.",緑の騎士の頭の紫のいばらがくだけ、庭いっぱいに花が咲きました。
+STORY_C2L6_AFTER_02,哈哈……好久沒玩得這麼開心了。記得，一年又一天！,Ha ha… I haven't had this much fun in ages. Remember: a year and a day!,わっはっは……久しぶりに楽しかった。忘れるな、一年と一日だ！
+STORY_C2L6_AFTER_03,午睡咒解除了。騎士們伸著懶腰醒來。,"The Nap Curse was broken. The knights woke up, stretching.",お昼寝の呪いがとけました。騎士たちはのびをして目を覚まします。
+STORY_C2L6_AFTER_04,圓桌終於坐滿了！,The Round Table is full at last!,円卓がついに満席だ！
+STORY_C2L6_AFTER_05,明天，就為金毛舉行加冕禮！,"Tomorrow, we crown Goldie!",明日、ゴールデンの戴冠式じゃ！
+STORY_C2L6_AFTER_06,可是那天晚上，紫色的霧飄進了梅林的房間……,"But that night, a purple mist drifted into Merlin's room…",ところがその夜、紫の霧がマーリンの部屋に流れこみました……
+STORY_C2L6_AFTER_07,老魔法師，借你一用。,"Old wizard, I'm borrowing you.",老いぼれ魔法使いさん、ちょっとお借りするわ。
+STORY_C2L6_AFTER_08,你「忘掉」的那些事，該想起來了。,"It is time you remembered the things you ""forgot.""",あなたが「忘れた」こと、そろそろ思い出してもらうわよ。
+STORY_C2_TEASER_01,加冕禮的早上，梅林的床上只剩下一頂帽子。,"On coronation morning, only a hat was left on Merlin's bed.",戴冠式の朝、マーリンのベッドには帽子だけが残っていました。
+STORY_C2_TEASER_02,第三章「湖中仙女」已經開啟！,"Chapter 3 ""Lady of the Lake"" is now open!",第3章「湖の乙女」が開放されました！
+STORY_C3_PROLOGUE_01,梅林被帶走了，加冕禮只好延期。,"Merlin had been taken, so the coronation had to wait.",マーリンが連れ去られ、戴冠式は延期になりました。
+STORY_C3_PROLOGUE_02,摩根娜的高塔，在迷霧湖中央的小島上。,Morgana's tower stood on an island in the middle of the Misty Lake.,モルガナの塔は、霧の湖のまんなかの小島にあります。
+STORY_C3_PROLOGUE_03,湖邊，一位毛色如雪的白犬仙女從水中升起。,"By the shore, a snow-white Samoyed spirit rose from the water.",湖のほとりで、雪のように白い犬の乙女が水の中から現れました。
+STORY_C3_PROLOGUE_04,咬著劍來的孩子，我等你很久了。,"Child who came carrying the sword in his teeth, I have waited a long time for you.",剣をくわえて来た子よ。ずっと待っていましたよ。
+STORY_C3L1_BEFORE_01,我是湖中仙女。湖上的霧，是摩根娜的魔法。,I am the Lady of the Lake. The mist on the water is Morgana's magic.,わたくしは湖の乙女。湖の霧は、モルガナの魔法です。
+STORY_C3L1_BEFORE_02,先說好：湖只回答問對的問題。,One rule first: the lake only answers the right questions.,先に言っておきます。湖は、正しい問いにしか答えません。
+STORY_C3L1_BEFORE_03,那……梅林爺爺還好嗎？,Then… is Grandpa Merlin okay?,じゃあ……マーリンじいちゃんは元気？
+STORY_C3L1_BEFORE_04,他很好，還有茶喝。這一題問對了。,"He is well, and he has tea. That was a right question.",元気です、お茶も飲んでいます。いまのは正しい問いでした。
+STORY_C3L1_BEFORE_05,小心狐火。牠們會追著你，碰到就會爆開。,Beware the foxfires—they chase you and burst on touch.,きつね火にご注意。追いかけてきて触れると弾けます。
+STORY_C3L1_BEFORE_06,會爆的小火球？我最討厭這種東西了！,Exploding little fireballs? I hate those the most!,はじける火の玉？ぼくはそういうのが一番きらいだ！
+STORY_C3L1_AFTER_01,霧散了一點。看見對岸的森林了。,The mist is thinning. I can see the forest across the water.,霧が少し晴れた。向こう岸の森が見える。
+STORY_C3L1_AFTER_02,仙女。那根樹枝是誰丟的？,Lady. Who threw that stick?,乙女よ。あの枝は誰が投げた？
+STORY_C3L1_AFTER_03,這一題，不該由我來答。,That one is not mine to answer.,その問いに答えるのは、わたくしではありません。
+STORY_C3L1_AFTER_04,穿過妖精森林，就能找到渡湖的路。,Pass through the Fairy Forest and you will find the way across.,妖精の森を抜ければ、湖を渡る道が見つかります。
+STORY_C3L2_BEFORE_01,樹影在動……是狼？,The shadows are moving… wolves?,木のかげが動いてる……オオカミ？
+STORY_C3L2_BEFORE_02,那是影狼，摩根娜用影子做的，會成群衝來！,"Shadow wolves, made by Morgana. They charge in packs!",影オオカミです。モルガナが影で作りました。群れで来ます！
+STORY_C3L2_BEFORE_03,看到紅線就往旁邊閃，別被包圍！,Sidestep the red lines. Don't get surrounded!,赤い線が見えたら横へよけろ。囲まれるな！
+STORY_C3L2_AFTER_01,呼……影子打起來好不踏實。,Phew… fighting shadows just doesn't feel solid.,ふう……影は、なぐった気がしないな。
+STORY_C3L2_AFTER_02,影狼散掉的時候……好像很寂寞。,When the shadow wolves fade… they look so lonely.,影オオカミ、消えるとき……さびしそうだった。
+STORY_C3L2_AFTER_03,……你注意到了呢。,…So you noticed.,……気がついたのですね。
+STORY_C3_CAMP1_01,金毛，你知道摩根娜為甚麼被趕出圓桌嗎？,"Goldie, do you know why Morgana was sent away from the Round Table?",ゴールデン。モルガナがなぜ円卓を追われたか、知っていますか？
+STORY_C3_CAMP1_02,因為她做了壞事？,Because she did something bad?,悪いことをしたから？
+STORY_C3_CAMP1_03,圓桌是她和梅林一起做的。沒有上座的桌子。,She and Merlin built that Table together. A table with no head seat.,円卓は、彼女とマーリンが一緒に作りました。上座のない卓です。
+STORY_C3_CAMP1_04,桌子做好那天，老國王把劍放了上去。,"The day it was finished, the old king laid his sword upon it.",卓ができた日、先代の王はその上に剣を置きました。
+STORY_C3_CAMP1_05,她說：「桌子不需要劍。」第二天，她的椅子就不見了。,"She said, ""A table needs no sword."" The next day her chair was gone.",彼女は言いました。「卓に剣はいらない」。次の日、彼女の椅子は消えていました。
+STORY_C3_CAMP1_06,……只因為說了一句真話？,…For saying one true thing?,……本当のことを一つ言っただけで？
+STORY_C3_CAMP1_07,那她一個人在塔上，多久了？,So how long has she been alone in that tower?,じゃあ、ひとりで塔にいるの、どのくらい？
+STORY_C3_CAMP1_08,這一題也問對了。很久。久到她忘了怎麼開口。,Another right question. A long time. Long enough to forget how to ask.,それも正しい問いです。長いあいだ。声のかけ方を忘れるほどに。
+STORY_C3L3_BEFORE_01,月光石陣，是古老魔法的通道。,The Moonstone Circle is a passage of old magic.,月光の石の輪は、古い魔法の通り道です。
+STORY_C3L3_BEFORE_02,嘎！摩根娜大人說，你們會迷路到天亮！,Caw! Lady Morgana says you'll be lost till dawn!,カァ！モルガナ様が言ってた。お前らは朝まで迷子だ！
+STORY_C3L3_BEFORE_03,順便一提，餅乾我只收大塊的。,"Also, for the record, I only take large biscuits now.",ちなみに、ビスケットは大きいのしか受け取らないぞ。
+STORY_C3L3_BEFORE_04,我的鼻子很靈，才不會迷路！,My nose is great. I won't get lost!,ぼくは鼻がいいんだ。迷わないよ！
+STORY_C3L3_AFTER_01,石頭上……刻著圓桌的圖案？,These stones… are carved with the Round Table?,石に……円卓の模様が？
+STORY_C3L3_AFTER_02,這裡是老國王和別人立約的地方。,This is where the old king made his pacts with others.,ここは、先代の王がほかの者と約束を結んだ場所です。
+STORY_C3L3_AFTER_03,立約？跟誰？,Pacts? With who?,約束？誰と？
+STORY_C3L3_AFTER_04,你們有沒有問過，圓桌底下是甚麼？,Have you ever asked what lies beneath the Round Table?,円卓の下に何があるのか、たずねたことはありますか？
+STORY_C3L3_AFTER_05,是……桌腳嗎？,Um… table legs?,えっと……卓の脚？
+STORY_C3L3_AFTER_06,問得不對。不過，很接近了。,Not the right question. But you are very close.,正しい問いではありません。でも、とても近いですよ。
+STORY_C3L4_BEFORE_01,這個身影……是黑騎士？,That figure… the Black Knight?,あのすがた……黒騎士？
+STORY_C3L4_BEFORE_02,……帶劍者。此路，由我守護。,…Sword-bearer. I guard this path.,……剣を持つ者よ。この道は、我が守る。
+STORY_C3L4_BEFORE_03,不是已經被打散了嗎？,Didn't we already knock him to pieces?,ばらばらにしたはずだろ？
+STORY_C3L4_BEFORE_04,是水晶照出來的幻影！他比以前更快！,A phantom reflected in the crystals! He's faster than before!,水晶が映した幻です！前よりも速い！
+STORY_C3L4_AFTER_01,……小狗。去吧。她在等你。,…Little dog. Go. She is waiting for you.,……子犬よ。行け。彼女が待っている。
+STORY_C3L4_AFTER_02,……下一次，別帶劍來。,"…Next time, come without the sword.",……次は、剣を持たずに来い。
+STORY_C3L4_AFTER_03,下一次？我們還會再見面嗎？,Next time? Are we going to meet again?,次？また会えるの？
+STORY_C3L4_AFTER_04,那副盔甲，從來不聽狐狸的話。記住這件事。,That armor has never obeyed the fox. Remember that.,あの鎧は、キツネの言うことなど聞きません。覚えておいて。
+STORY_C3L4_AFTER_05,今晚在洞口休息。明天，就是高塔了。,"Rest at the cave mouth tonight. Tomorrow, the tower.",今夜は洞くつの入口で休みましょう。明日は、塔です。
+STORY_C3_CAMP2_01,金毛，打完這一仗，你就是國王了。,"Goldie, once this fight is over, you'll be king.",ゴールデン、この戦いが終われば、きみは王さまだ。
+STORY_C3_CAMP2_02,嗯……當了國王，我想先邀請一位特別的夥伴。,"Mm… once I'm king, there's someone special I want to invite first.",うん……王さまになったら、まず招きたい特別な仲間がいるんだ。
+STORY_C3_CAMP2_03,誰？,Who?,誰だ？
 STORY_C3_CAMP2_04,秘密！,It's a secret!,ひみつ！
-STORY_C3_CAMP2_05,……石中劍選對主人了。,…Excalibur chose its true master wisely.,……岩の剣は、本当によい主を選びましたね。
-STORY_C3L5_BEFORE_01,呵呵，竟然來到這裡了。,"Hehe, you actually made it this far.",ふふ、本当にここまで来るなんてね。
-STORY_C3L5_BEFORE_02,狐火、影狼、石像鬼，全部送給你們！,"Foxfires, Shadow Wolves, Gargoyles—all yours!",きつね火も影オオカミもガーゴイルも、全部あげるわ！
-STORY_C3L5_BEFORE_03,金毛，一路衝上塔頂吧！,"Charge straight to the summit, Goldie!",ゴールデン、このまま塔の頂上まで駆け上がれ！
-STORY_C3L5_AFTER_01,金、金毛？其實摩根娜天天泡熱茶給我，她只是太孤單了！,"G-Goldie?! Honestly, Morgana brewed me warm tea every day—she's just lonely!",ご、ゴールデン？！実はモルガナは毎日温かいお茶を淹れてくれてな、ただ寂しいだけなのじゃ！
-STORY_C3L5_AFTER_02,梅林爺爺！我來救你了！,Grandpa Merlin! I came to save you!,マーリンじいちゃん！助けに来たよ！
-STORY_C3L6_BEFORE_01,終於見面了，被寶劍選中的小狗。,"We meet at last, little pup chosen by the blade.",やっと会えたわね、剣に選ばれた子犬ちゃん。
-STORY_C3L6_BEFORE_02,卡美洛從不歡迎我。所以，我要它變成我的！,Camelot never welcomed me. So I'll make it mine!,キャメロットは私を歓迎してくれなかった。だから奪うの！
-STORY_C3L6_BEFORE_03,摩根娜，住手！,"Morgana, stop this!",モルガナ、もうやめるのじゃ！
-STORY_C3L6_BEFORE_04,我會打贏妳。然後，我們再好好聊聊！,I'll beat you—and then let's have a proper talk!,勝ったら、ゆっくりお話ししようね！
-STORY_C3L6_BEFORE_05,她瞬間移動前，地上會亮起月光圈！,A moonlit circle glows before she teleports!,瞬間移動の前に、地面に月の輪が光りますよ！
-STORY_C3L6_AFTER_01,摩根娜的法杖落在地上，紫色的霧散了。,"Morgana's staff clattered down, and the violet mist faded.",モルガナの杖が落ち、紫の霧がすっと消えました。
-STORY_C3L6_AFTER_02,……為甚麼不趕我走？,…Why aren't you chasing me away?,……どうして私を追い出さないの？
-STORY_C3L6_AFTER_03,要不要一起玩撿樹枝？,Wanna play fetch together?,一緒にとってこい、やらない？
-STORY_C3L6_AFTER_04,……從來沒有誰邀請過我。,…Nobody has ever invited me before.,……誰かに誘われたことなんて、一度もなかった。
-STORY_C3L6_AFTER_05,圓桌，一直都留著妳的位子。,The Round Table has always kept a seat for you.,円卓には、ずっとあなたの席が空いていたのじゃよ。
-STORY_C3L6_AFTER_06,三天後，金毛戴上王冠；湖中仙女贈與阿瓦隆湖水所鑄的「守護劍鞘」，約定天下太平時一同歸還於湖。,"Three days later, Goldie received the crown; the Lady of the Lake bestowed Avalon's lake-forged scabbard to guard Camelot until peace returns to the lake.",三日後、ゴールデンは王冠を授かり、湖の乙女からアヴァロンの水で鍛えた「守護の鞘」を託されました。平和が満ちた日に湖へ還す約束とともに。
-STORY_C3L6_AFTER_07,國王的第一道命令：每天都是撿樹枝日！,First royal decree: Every day is Fetch Day!,王さまの最初の命令：毎日が「とってこいの日」！
-STORY_C3L6_AFTER_08,……真是個傻國王。呵呵。,…What a silly little king. Hehe.,……ほんとにおバカな王さまね。ふふっ。
-STORY_C3L6_AFTER_09,從此，卡美洛的每一天都充滿了笑聲。,"From then on, laughter filled Camelot every single day.",それからというもの、キャメロットは毎日笑い声であふれました。
-STORY_C3L6_AFTER_10,然而，新的冒險就快要開始了……,Yet a brand-new adventure was just around the corner…,けれど、新しい冒険はすぐそこまで迫っていたのです……
-STORY_C3_TEASER_01,第四章「沉沒之國」已經開啟！,"Chapter 4 ""The Sunken Realm"" is now unlocked!",第4章「沈んだ王国」が開放されました！
+STORY_C3_CAMP2_05,你不會是想……她可是把全城弄睡的狐狸。,You can't mean… she's the fox who put the whole city to sleep.,まさか……城じゅうを眠らせたキツネだぞ。
+STORY_C3_CAMP2_06,可是她替大家蓋了毯子啊。,But she tucked everyone in with blankets.,でも、みんなに毛布をかけてくれたよ。
+STORY_C3_CAMP2_07,……石頭沒有放錯手。,…The stone let go to the right paws.,……岩は、手をはなす相手をまちがえませんでした。
+STORY_C3L5_BEFORE_01,呵呵，竟然來到這裡了。,"Hehe, so you made it this far.",ふふ、ここまで来たのね。
+STORY_C3L5_BEFORE_02,狐火、影狼、石像鬼，全部送給你們！,"Foxfires, shadow wolves, gargoyles—have them all!",きつね火、影オオカミ、ガーゴイル。ぜんぶ差し上げるわ！
+STORY_C3L5_BEFORE_03,回去吧，小狗。那頂王冠，你戴不起。,"Go home, little pup. That crown costs more than you can pay.",お帰りなさい、子犬さん。あの王冠は、あなたには高すぎる。
+STORY_C3L5_BEFORE_04,金毛，一路衝上塔頂吧！,"Goldie, straight up to the top!",ゴールデン、塔のてっぺんまで駆け上がれ！
+STORY_C3L5_AFTER_01,梅林爺爺！我來救你了！,Grandpa Merlin! I'm here to rescue you!,マーリンじいちゃん！助けに来たよ！
+STORY_C3L5_AFTER_02,金、金毛？其實她天天泡熱茶給老夫……,"G-Goldie? Actually, she has made me hot tea every day…",ゴ、ゴールデン？実は毎日、熱いお茶をいれてくれてのう……
+STORY_C3L5_AFTER_03,還一直逼老夫「想起來」。老夫甚麼都沒說！,"And kept pressing me to ""remember."" I told her nothing!",それで「思い出せ」としつこくてな。わしは何も言っておらんぞ！
+STORY_C3L5_AFTER_04,……所以你記得。,…So you do remember.,……つまり、覚えているんだな。
+STORY_C3L6_BEFORE_01,終於見面了，咬著劍來的小狗。,"We meet at last, little pup with a sword in his teeth.",やっと会えたわね。剣をくわえて来た子犬さん。
+STORY_C3L6_BEFORE_02,我不要你的王國。我要你別戴那頂王冠！,I don't want your kingdom. I want you to leave that crown alone!,あなたの王国なんていらない。あの王冠をかぶらないで！
+STORY_C3L6_BEFORE_03,戴上的那一刻，老國王欠的，全都算你的！,"The moment you wear it, everything the old king owes becomes yours!",かぶったとたん、先代の王の借りがぜんぶあなたのものになるのよ！
+STORY_C3L6_BEFORE_04,摩根娜，別說了！,"Morgana, say no more!",モルガナ、もう言うな！
+STORY_C3L6_BEFORE_05,我先打贏妳。然後，妳慢慢說給我聽！,"First I'll beat you. Then you can tell me all of it, nice and slow!",まず勝つ。それから、ゆっくりぜんぶ聞かせて！
+STORY_C3L6_BEFORE_06,她瞬間移動前，地上會亮起月光圈！,"Before she teleports, a moon ring glows on the ground!",瞬間移動の前には、地面に月の輪が光るぞ！
+STORY_C3L6_AFTER_01,摩根娜的法杖落在地上，紫色的霧散了。,"Morgana's staff fell to the floor, and the purple mist cleared.",モルガナの杖が床に落ち、紫の霧が晴れました。
+STORY_C3L6_AFTER_02,……為甚麼不趕我走？,…Why don't you drive me away?,……どうして追い出さないの？
+STORY_C3L6_AFTER_03,要不要一起玩撿樹枝？,Want to play fetch with us?,一緒に「とってこい」しない？
+STORY_C3L6_AFTER_04,……從來沒有誰邀請過我。,…Nobody has ever invited me before.,……誘ってくれた者なんて、いままでいなかった。
+STORY_C3L6_AFTER_05,妳的椅子，老夫一直收在閣樓。每年都擦。,Your chair has been in my attic all along. I polish it every year.,おぬしの椅子は、ずっと屋根裏にしまってある。毎年みがいておる。
+STORY_C3L6_AFTER_06,橋上的黑騎士，是妳派的嗎？,The Black Knight on the bridge. Did you send him?,橋の黒騎士は、きみが送ったの？
+STORY_C3L6_AFTER_07,不是。我只借住了一晚。那副盔甲在等別人。,No. I only borrowed it for a night. That armor is waiting for someone else.,いいえ。一晩借りただけ。あの鎧は、別の誰かを待っているの。
+STORY_C3L6_AFTER_08,三天後金毛戴上王冠。仙女贈他阿瓦隆的劍鞘。,"Three days later Goldie was crowned, and the Lady gave him the scabbard of Avalon.",三日後、ゴールデンは王冠をかぶり、乙女からアヴァロンの鞘を授かりました。
+STORY_C3L6_AFTER_09,劍和劍鞘，天下太平時要一起還給湖。,"When the land is at peace, sword and scabbard must both return to the lake.",剣と鞘は、国が安らかになったら、そろって湖へ返すのですよ。
+STORY_C3L6_AFTER_10,我的賀禮是一句話：帳單會來的。,My gift is one sentence: the bill will come.,わたしからの贈り物はひとこと。請求書は、必ず来るわ。
+STORY_C3L6_AFTER_11,來的時候，我幫你一起看。傻國王。,"When it does, I'll read it with you. Silly king.",来たら、一緒に読んであげる。おばかな王さま。
+STORY_C3L6_AFTER_12,國王的第一道命令：每天都是撿樹枝日！,The king's first order: every day is Fetch Day!,王さまの最初の命令！毎日が「とってこい」の日！
+STORY_C3L6_AFTER_13,從此，卡美洛的每一天都充滿了笑聲。,"From then on, every day in Camelot was full of laughter.",それから、キャメロットは毎日笑い声でいっぱいになりました。
+STORY_C3_TEASER_01,而第一張帳單，是從海上漂來的。,And the first bill came drifting in from the sea.,そして最初の請求書は、海から流れてきたのです。
+STORY_C3_TEASER_02,第四章「沉沒之國」已經開啟！,"Chapter 4 ""The Sunken Realm"" is now open!",第4章「沈んだ王国」が開放されました！
 STORY_TIP_09,石像鬼變成石頭時打不動，先閃開等牠變回來。,Stone Gargoyles ignore hits—dodge until they unfreeze.,石化したガーゴイルには攻撃が効かないよ。戻るまで避けよう。
 STORY_TIP_10,魔法書的光球會散開，從空隙鑽過去！,Spellbook orbs spread wide—weave through the gaps!,魔導書の光弾は広がるから、すき間をくぐり抜けよう！
 STORY_TIP_11,狐火碰到就會爆開，邊跑邊回頭打！,Foxfires explode on contact—kite and strike back!,きつね火は触れると爆発するよ。逃げながら振り返って攻撃！
@@ -219,189 +271,249 @@ SPEAKER_KRAKEN,章魚王,King Kraken,大ダコ王
 SPEAKER_RED_DRAGON,紅龍,Red Dragon,赤竜
 SPEAKER_WHITE_DRAGON,白龍,White Dragon,白竜
 SPEAKER_MORDRED,莫德雷德,Mordred,モードレッド
-STORY_C4_PROLOGUE_01,金毛當上國王之後，卡美洛過著快樂的日子。,"With Goldie as king, Camelot enjoyed peaceful, joyful days.",ゴールデンが王になってから、キャメロットは楽しい毎日を過ごしていました。
-STORY_C4_PROLOGUE_02,直到有一天，全國的狗碗一夜之間都空了。,"Until one morning, every dog bowl in the kingdom woke up empty.",ところがある朝、国じゅうの犬ボウルが一晩で空っぽに。
-STORY_C4_PROLOGUE_03,糧倉裡的骨頭和香腸，全都不見了。,Every bone and sausage in the pantry had vanished.,食料庫の骨もソーセージも、ぜんぶ消えてしまったのです。
-STORY_C4_PROLOGUE_04,這時，一隻柯基坐著小船，漂到了岸邊。,"Just then, a Corgi drifted ashore in a tiny boat.",ちょうどそのとき、小さな船に乗ったコーギーが岸へ流れ着きました。
-STORY_C4L1_BEFORE_01,呼……終於到了。這裡是卡美洛嗎？,Phew… made it! Is this Camelot?,ふう……やっと着いた。ここがキャメロット？
-STORY_C4L1_BEFORE_02,歡迎！我是金毛！你是誰？,Welcome! I'm Goldie! Who are you?,ようこそ！ぼくゴールデン！きみは？
-STORY_C4L1_BEFORE_03,我是吟遊騎士崔斯坦，從海的另一邊來。,"I'm Tristan, the bard knight from across the sea.",僕は吟遊騎士トリスタン、海の向こうから来たんだ。
-STORY_C4L1_BEFORE_04,偷走食物的是螃蟹海盜！牠們追來了！,Crab Pirates stole your food—and they followed me here!,食べ物を盗んだのはカニ海賊だよ！追いかけてきた！
+STORY_C4_PROLOGUE_01,金毛當上國王之後，卡美洛過著快樂的日子。,"After Goldie became king, Camelot enjoyed happy days.",ゴールデンが王さまになって、キャメロットは楽しい日々をすごしていました。
+STORY_C4_PROLOGUE_02,直到有一天，全國的狗碗一夜之間都空了。,"Until one night, every food bowl in the kingdom went empty.",ところがある晩、国じゅうのごはん皿が空っぽになったのです。
+STORY_C4_PROLOGUE_03,糧倉裡只留下一張貝殼收據：「已收訖。里昂尼斯。」,"In the granary lay a single seashell receipt: ""Received in full. —Lyonesse.""",食料庫には貝がらの受け取り状が一枚。「たしかに受け取りました。リオネス」
+STORY_C4_PROLOGUE_04,這時，一隻柯基坐著小船，漂到了岸邊。,"Just then, a corgi in a little boat drifted ashore.",そのとき、小舟に乗ったコーギーが岸に流れつきました。
+STORY_C4L1_BEFORE_01,呼……終於到了。這裡是卡美洛嗎？,Phew… finally. Is this Camelot?,ふう……やっと着いた。ここがキャメロット？
+STORY_C4L1_BEFORE_02,歡迎！我是金毛！你是誰？,Welcome! I'm Goldie! Who are you?,ようこそ！ぼくはゴールデン！きみは？
+STORY_C4L1_BEFORE_03,我是吟遊騎士崔斯坦。我在追一艘螃蟹船。,"I'm Tristan, a bard knight. I've been chasing a crab ship.",ぼくは吟遊騎士トリスタン。カニの船を追ってきたんだ。
+STORY_C4L1_BEFORE_04,牠們載著滿船的食物！啊，追過來了！,"They're carrying a whole shipload of food! Ah, here they come!",船いっぱいの食べ物を積んでる！あっ、こっちに来た！
 STORY_C4L1_BEFORE_05,螃蟹舉起鉗子時打不痛，等牠夾完再打！,Crabs guard with raised claws—strike right after they snap!,カニがハサミを上げてる間は効きにくいよ、挟んだ後に攻撃！
-STORY_C4L1_AFTER_01,謝謝你們！我的豎琴總算保住了。,Thanks! At least my harp survived!,ありがとう！竪琴が無事でよかったよ。
-STORY_C4L1_AFTER_02,螃蟹海盜為甚麼要偷我們的食物？,Why did Crab Pirates steal everyone's food?,どうしてカニ海賊はみんなのごはんを盗んだの？
-STORY_C4L1_AFTER_03,牠們的船開往「沉沒之國」里昂尼斯。,"Their ships sailed toward Lyonesse, the Sunken Realm.",船は「沈んだ王国」リオネスへ向かっていたんだ。
-STORY_C4L2_BEFORE_01,沿著懸崖走，就能看見海盜船。,Follow the sea cliffs to spot the pirate ship.,崖沿いを行けば、海賊船が見えるはずだよ。
-STORY_C4L2_BEFORE_02,天上飄著……會發光的水母？,Floating in the air… glowing jellyfish?,空にふわふわ……光るクラゲ？
+STORY_C4L1_AFTER_01,謝謝你們！我的豎琴總算保住了。,Thank you! My harp is safe at last.,ありがとう！ぼくの竪琴、やっと守れたよ。
+STORY_C4L1_AFTER_02,大王，螃蟹為甚麼要搬走我們的晚餐？,"My king, why would crabs carry off our dinner?",王さま、カニはなぜ私たちの夕食を運び出すのでしょう？
+STORY_C4L1_AFTER_03,貝德維爾，叫我金毛就好啦。,"Bedivere, just call me Goldie.",ベディヴィア、ゴールデンでいいってば。
+STORY_C4L1_AFTER_04,不行。加冕了，規矩就是規矩，大王。,"No. You're crowned now. Rules are rules, my king.",いけません。戴冠したのです。きまりはきまりです、王さま。
+STORY_C4L1_AFTER_05,那艘船開往海底的里昂尼斯。……我的故鄉。,"That ship sails for Lyonesse, under the sea. …My homeland.",あの船は海の底のリオネスへ行く。……ぼくのふるさとだ。
+STORY_C4L2_BEFORE_01,沿著懸崖走，就能看見螃蟹船。,Follow the cliffs and we'll spot the crab ship.,崖にそって行けば、カニの船が見えるよ。
+STORY_C4L2_BEFORE_02,天上飄著……會發光的水母？,Floating in the sky… glowing jellyfish?,空にふわふわ……光るクラゲ？
 STORY_C4L2_BEFORE_03,水母會放電！看到地上的圓圈就走開！,Jellyfish zap! Step clear of glowing ground rings!,クラゲは電撃を放つよ！地面の輪を見たら離れて！
-STORY_C4L2_BEFORE_04,交給我！我的琴聲能從遠處打到牠們！,Leave it to me! My harp notes hit them from afar!,任せて！僕の竪琴なら遠くから当てられるよ！
-STORY_C4L2_AFTER_01,金毛，讓我跟你們一起去吧！,"Goldie, let me come along with you!",ゴールデン、僕も一緒に行かせて！
-STORY_C4L2_AFTER_02,好啊！你可以邊走邊彈歌嗎？,Sure! Can you play songs while we walk?,いいよ！歩きながら音楽も弾いてくれる？
-STORY_C4L2_AFTER_03,當然！冒險怎麼可以沒有音樂！,Of course! No adventure is complete without music!,もちろん！冒険に音楽は欠かせないからね！
-STORY_C4L2_AFTER_04,圓桌又多一位騎士了。,Another fine knight joins the Round Table.,円卓にまた頼もしい騎士が加わったのう。
-STORY_C4_CAMP1_01,里昂尼斯以前是一座美麗的海上之國。,Lyonesse was once a gleaming kingdom upon the waves.,リオネスは昔、美しい海の王国だったんだ。
-STORY_C4_CAMP1_02,有一天，海水突然把整個國家吞沒了。,"One day, the sea suddenly swallowed the whole realm.",ある日、海が突然その国をまるごと飲み込んでしまった。
-STORY_C4_CAMP1_03,那裡的狗狗呢？,What happened to the dogs there?,そこにいた犬たちはどうなったの？
-STORY_C4_CAMP1_04,傳說他們還住在海底的大泡泡裡。,Legend says they still live inside giant ocean bubbles.,伝説では、今も海底の大きな泡の中で暮らしているそうだよ。
-STORY_C4_CAMP1_05,那裡還藏著傳說中的「黃金狗碗」。,"And the fabled ""Golden Dog Bowl"" lies hidden there too.",そこには伝説の「黄金の犬ボウル」も眠っているんだって。
-STORY_C4L3_BEFORE_01,找到了！那艘就是海盜船！,Found it! That's the pirate ship!,見つけた！あれが海賊船だ！
-STORY_C4L3_BEFORE_02,船上一定有香腸的味道！,I bet it smells like sausages onboard!,きっとソーセージのにおいがするよ！
-STORY_C4L3_BEFORE_03,甲板上全是螃蟹和水母，小心！,The deck is swarming with crabs and jellyfish—watch out!,甲板はカニとクラゲだらけだ、気をつけて！
-STORY_C4L3_AFTER_01,船艙是空的！食物早就被運走了。,The hold is empty! They already moved the food.,船倉は空っぽだ！食べ物はもう運ばれちゃった。
-STORY_C4L3_AFTER_02,航海圖上畫著……海底的入口。,Look at the sea chart… an entrance under the ocean.,海図に描いてあるのは……海底への入り口だ。
-STORY_C4L3_AFTER_03,交給老夫！泡泡咒能讓大家在水裡呼吸！,Leave it to me! A Bubble Charm lets us breathe underwater!,わしに任せよ！泡の魔法で海の中でも息ができるぞ！
-STORY_C4L4_BEFORE_01,哇，在泡泡裡可以看見魚！,"Whoa, I can see fish right through my bubble!",わあ、泡の中からお魚が見えるよ！
-STORY_C4L4_BEFORE_02,前面那個大殼……在動！,That giant shell ahead… it's moving!,前の大きな貝殻……動いてる！
-STORY_C4L4_BEFORE_03,是寄居蟹將軍！牠的殼比城牆還硬！,Hermit General! His shell is tougher than a castle wall!,ヤドカリ将軍だ！殻が城壁より硬いぞ！
-STORY_C4L4_BEFORE_04,那就等牠伸出鉗子的時候打！,Then we hit him when he reaches his claws out!,じゃあハサミを出したところを攻撃しよう！
-STORY_C4L4_AFTER_01,將軍的殼上，刻著一個黑色的狼頭。,A black wolf crest is carved onto the general's shell.,将軍の殻に、黒い狼の頭が刻まれておる。
-STORY_C4L4_AFTER_02,黑狼頭……那是莫德雷德的紋章。,A black wolf… that's Mordred's emblem.,黒い狼……モードレッドの紋章じゃな。
-STORY_C4L4_AFTER_03,莫德雷德是誰？,Who's Mordred?,モードレッドって誰？
-STORY_C4L4_AFTER_04,一個拔不出石中劍的騎士。今晚再說吧。,A knight who couldn't pull Excalibur. More tonight.,岩の剣を抜けなかった騎士じゃ。続きは今夜話そう。
-STORY_C4_CAMP2_01,莫德雷德原本是王城最嚴厲的杜賓犬騎士，離開後以「黑狼」為徽。,"Mordred was once Camelot's fiercest Doberman knight; after leaving, he took the lone black wolf as his crest.",モードレッドはかつて城で最も厳格なドーベルマン騎士じゃった。去った後、孤高の黒狼を紋章にしたのじゃ。
-STORY_C4_CAMP2_02,寶劍沒有選他，他就離開了卡美洛。,"When the sword didn't choose him, he left Camelot.",剣に選ばれなかったとき、キャメロットを去ったのじゃ。
-STORY_C4_CAMP2_03,他一定很難過吧。,He must have felt really sad.,きっと、すごく悲しかったんだろうな。
-STORY_C4_CAMP2_04,難過也不能偷大家的香腸！,Feeling sad is no excuse to steal everyone's sausages!,悲しくてもみんなのソーセージを盗んじゃダメだぞ！
-STORY_C4_CAMP2_05,哈哈，說得對！,"Haha, fair point!",はは、そりゃそうだ！
-STORY_C4L5_BEFORE_01,這裡就是里昂尼斯……房子都被海草纏住了。,So this is Lyonesse… seaweed wraps every house.,ここがリオネス……おうちが海草に包まれてるね。
-STORY_C4L5_BEFORE_02,城中央的宮殿，應該就是海盜的老巢。,The central palace must be the pirates' hideout.,中央の宮殿が海賊のアジトに違いない。
-STORY_C4L5_BEFORE_03,大家的食物，我一定會拿回來！,"I'll get everyone's food back, promise!",みんなのごはん、絶対に取り返すよ！
-STORY_C4L5_AFTER_01,宮殿裡……有好多觸手！,So many tentacles inside the palace!,宮殿の中に……触手がいっぱい！
-STORY_C4L5_AFTER_02,是章魚王！傳說中的海之王！,King Kraken! The legendary monarch of the sea!,大ダコ王じゃ！伝説の海の王！
-STORY_C4L6_BEFORE_01,咕嚕嚕……陸地上的小狗，來做甚麼？,Blub-blub… What brings a land pup here?,ごぼぼ……陸の子犬よ、何用じゃ？
-STORY_C4L6_BEFORE_02,把大家的食物還來！,Give everyone's food back!,みんなのごはんを返して！
-STORY_C4L6_BEFORE_03,不行！黑狼騎士說，吃光這些就會變最強！,No way! The Black Wolf Knight said eating it all makes me strongest!,だめだ！黒狼の騎士が、全部食べれば最強になれると言ったんだ！
+STORY_C4L2_BEFORE_04,交給我！我的琴聲能從遠處打到牠們！,Leave it to me! My harp can hit them from afar!,まかせて！ぼくの琴の音は遠くからとどくんだ！
+STORY_C4L2_AFTER_01,金毛，讓我跟你們一起去吧！,"Goldie, let me come with you!",ゴールデン、ぼくも一緒に行かせて！
+STORY_C4L2_AFTER_02,好啊！你可以邊走邊彈歌嗎？,Sure! Can you play songs while we walk?,いいよ！歩きながら歌ってくれる？
+STORY_C4L2_AFTER_03,當然！冒險怎麼可以沒有音樂！,Of course! What's an adventure without music!,もちろん！音楽のない冒険なんてないよ！
+STORY_C4L2_AFTER_04,圓桌又多一位騎士了。,The Round Table gains another knight.,円卓にまた騎士がひとり増えたのう。
+STORY_C4_CAMP1_01,里昂尼斯以前是一座美麗的海上之國。,Lyonesse was once a beautiful kingdom by the sea.,リオネスは、むかし海辺の美しい国だった。
+STORY_C4_CAMP1_02,有一晚，海水把整個國家吞沒了。,"One night, the sea swallowed the whole country.",ある晩、海が国をまるごとのみこんだんだ。
+STORY_C4_CAMP1_03,那時我在外面的船上學唱歌。回來，只剩下海。,"I was away on a ship, learning to sing. When I came back, there was only sea.",ぼくは船で歌を習っていた。帰ったら、海しかなかった。
+STORY_C4_CAMP1_04,那裡的大家呢？,What happened to everyone there?,そこのみんなは？
+STORY_C4_CAMP1_05,聽說還住在海底的大泡泡裡。我找了很多年。,They say they still live in a great bubble under the sea. I've searched for years.,海の底の大きな泡の中で暮らしてるらしい。何年もさがしたよ。
+STORY_C4_CAMP1_06,還聽說，有誰一直在外面替泡泡擋著海。,"They also say someone stays outside, holding the sea off the bubble.",誰かが外で、泡を海から守りつづけてるとも聞いた。
+STORY_C4_CAMP1_07,老國王每年秋天，都會派一艘糧船出海……,"Every autumn, the old king sent a grain ship out to sea…",先代の王は毎年秋、食料の船を海へ出しておった……
+STORY_C4_CAMP1_08,派去哪裡？,Out to where?,どこへ？
+STORY_C4_CAMP1_09,……老夫忘了。,…I forget.,……わしは忘れた。
+STORY_C4L3_BEFORE_01,找到了！那艘就是螃蟹船！,Found it! That's the crab ship!,見つけた！あれがカニの船だ！
+STORY_C4L3_BEFORE_02,船上一定有香腸的味道！,I bet that ship smells of sausages!,船にはきっとソーセージのにおいが！
+STORY_C4L3_BEFORE_03,甲板上全是螃蟹和水母，小心！,The deck is crawling with crabs and jellyfish. Careful!,甲板はカニとクラゲだらけだ、気をつけて！
+STORY_C4L3_AFTER_01,船艙是空的！食物早就運走了。,The hold is empty! The food is long gone.,船倉は空です！食べ物はもう運ばれたあとです。
+STORY_C4L3_AFTER_02,艙壁上刻滿了記號。一年一道，最後三道是空的。,The walls are covered in tally marks. One a year… and the last three are blank.,壁にしるしがびっしり。一年に一本。最後の三本は空白だ。
+STORY_C4L3_AFTER_03,老國王的糧船……已經三年沒有來了。,The old king's grain ship… hasn't come for three years.,先代の王の船……三年も来てないんだ。
+STORY_C4L3_AFTER_04,所以牠們不是偷。是來拿我們忘記送的！,So they aren't stealing. They came for what we forgot to send!,じゃあ盗みじゃない。ぼくらが送り忘れた分を取りに来たんだ！
+STORY_C4L3_AFTER_05,……摩根娜說的帳單，就是這個。,…This is the bill Morgana spoke of.,……モルガナの言った請求書とは、これじゃ。
+STORY_C4L3_AFTER_06,咳。泡泡咒交給老夫！大家可以在水裡呼吸！,Ahem. Leave the bubble spell to me! We can all breathe underwater!,こほん。泡の呪文はわしにまかせい！水の中でも息ができるぞ！
+STORY_C4L4_BEFORE_01,哇，在泡泡裡可以看見魚！,"Wow, I can see fish from inside the bubble!",わあ、泡の中から魚が見える！
+STORY_C4L4_BEFORE_02,前面那個大殼……在動！,That big shell ahead… it's moving!,前の大きな貝がら……動いてる！
+STORY_C4L4_BEFORE_03,是寄居蟹將軍！牠的殼比城牆還硬！,General Hermit Crab! His shell is harder than a castle wall!,ヤドカリ将軍じゃ！あの殻は城壁よりかたいぞ！
+STORY_C4L4_BEFORE_04,那就等牠伸出鉗子的時候打！,Then we hit when he sticks his claws out!,じゃあ、ハサミを出したときに攻撃だ！
+STORY_C4L4_AFTER_01,將軍的殼上，刻著一個黑色的狼頭。,There's a black wolf's head carved on the general's shell.,将軍の殻に、黒いオオカミの頭が刻んである。
+STORY_C4L4_AFTER_02,黑狼頭……那是莫德雷德的紋章。,A black wolf… that is Mordred's crest.,黒狼……それはモードレッドの紋章じゃ。
+STORY_C4L4_AFTER_03,莫德雷德是誰？,Who is Mordred?,モードレッドって誰？
+STORY_C4L4_AFTER_04,一個拔不出石中劍的騎士。今晚再說吧。,A knight who could not draw the sword. I will tell you tonight.,岩の剣を抜けなかった騎士じゃ。今夜、話そう。
+STORY_C4_CAMP2_01,莫德雷德是王城最嚴厲的杜賓犬騎士。,"Mordred was Camelot's strictest knight, a Doberman.",モードレッドは、城でもっとも厳しいドーベルマンの騎士じゃった。
+STORY_C4_CAMP2_02,老國王親自教他。大家都以為，劍會是他的。,The old king trained him personally. Everyone assumed the sword would be his.,先代の王がじきじきに教えた。剣は彼のものだと、誰もが思っておった。
+STORY_C4_CAMP2_03,老國王臨走前，只對他說了三個字：「不是你。」,"Before he left, the old king said just two words to him: ""Not you.""",旅立つ前、先代の王は彼にひとことだけ言った。「お前ではない」
+STORY_C4_CAMP2_04,……只有三個字？他一定很難過吧。,…Only two words? He must have been so sad.,……それだけ？きっと、すごく悲しかったよね。
+STORY_C4_CAMP2_05,他離開了卡美洛。那個黑狼紋章，是有誰給他的。,He left Camelot. And that wolf crest… someone gave it to him.,彼はキャメロットを去った。あの黒狼の紋章は、誰かが与えたものじゃ。
+STORY_C4_CAMP2_06,難過也不能教螃蟹把晚餐全部搬光！,"Sad or not, he shouldn't teach crabs to haul off every last dinner!",悲しくても、カニに夕食をぜんぶ運ばせてはいけません！
+STORY_C4_CAMP2_07,哈哈，說得對！,"Ha ha, well said!",あはは、そのとおり！
+STORY_C4L5_BEFORE_01,這裡就是里昂尼斯……房子都被海草纏住了。,So this is Lyonesse… the houses are all wrapped in seaweed.,ここがリオネス……家がみんな海草にからまってる。
+STORY_C4L5_BEFORE_02,那根煙囪……是我家。還在冒泡泡。,That chimney… that's my house. It's still puffing bubbles.,あのえんとつ……ぼくの家だ。まだ泡が出てる。
+STORY_C4L5_BEFORE_03,城中央的宮殿，食物應該都在那裡。,The palace in the center—the food must all be there.,町のまんなかの宮殿じゃ。食べ物はそこにあるはず。
+STORY_C4L5_BEFORE_04,先把事情弄清楚。然後，大家一起吃飯！,First we find out the truth. Then everybody eats together!,まず本当のことをたしかめる。それから、みんなでごはんだ！
+STORY_C4L5_AFTER_01,宮殿裡……有好多觸手！,Inside the palace… so many tentacles!,宮殿の中……触手がいっぱい！
+STORY_C4L5_AFTER_02,是章魚王！傳說中的海之王！,It's King Kraken! The legendary king of the sea!,大ダコ王だ！伝説の海の王！
+STORY_C4L6_BEFORE_01,咕嚕嚕……陸地上的小狗，來做甚麼？,"Glub glub… little land dog, what do you want?",ゴポポ……陸の子犬よ、何をしに来た？
+STORY_C4L6_BEFORE_02,我來問清楚！這些食物，是老國王欠的嗎？,I came to ask! Is this food what the old king owed you?,たしかめに来た！この食べ物は、先代の王の借りなの？
+STORY_C4L6_BEFORE_03,黑狼騎士說：陸上的國王不會還。能拿就全拿！,The black wolf knight said: land kings never pay. Take all you can!,黒狼の騎士が言った。陸の王は返さぬ。取れるだけ取れ、と！
 STORY_C4L6_BEFORE_04,小心觸手！地上出現紅線就閃開！,Watch the tentacles! Dodge red lines on the floor!,触手に注意！床の赤い線を見たらすぐ避けて！
 STORY_C4L6_BEFORE_05,汪！,Woof!,ワン！
-STORY_C4L6_AFTER_01,章魚王身上的黑色紋章碎了，牠縮成了一團。,"The black emblem cracked off King Kraken, and he curled up small.",大ダコ王の黒い紋章が砕け、小さく丸まりました。
-STORY_C4L6_AFTER_02,咕嚕……對不起。我只是……肚子很餓。,Blub… Sorry. I was just… really hungry.,ごぼ……ごめんなさい。ただ……すごくおなかが空いてて。
-STORY_C4L6_AFTER_03,那一起吃吧！食物要大家分著吃才好吃！,Then let's eat together! Food tastes better shared!,じゃあ一緒に食べよう！ごはんはみんなで分けると美味しいよ！
-STORY_C4L6_AFTER_04,宮殿深處，大家找到了閃閃發光的黃金狗碗。,"Deep in the palace, they found the shining Golden Dog Bowl.",宮殿の奥で、ピカピカ光る黄金の犬ボウルを見つけました。
-STORY_C4L6_AFTER_05,吃不完的狗碗！全國都不會餓肚子了！,A bottomless bowl! Nobody in the kingdom will go hungry!,食べても尽きない犬ボウルだ！もう国じゅうおなかが空かないね！
-STORY_C4L6_AFTER_06,遠方的懸崖上，一個黑色身影靜靜看著。,"On a distant cliff, a dark silhouette watched in silence.",遠くの崖の上で、黒い影が静かに見つめていました。
-STORY_C4L6_AFTER_07,一隻撿樹枝的狗……也配當國王？,A stick-chasing dog… dares wear the crown?,木の枝を追う犬ごときが……王を名乗るだと？
-STORY_C4_TEASER_01,第五章「紅龍與白龍」已經開啟！,"Chapter 5 ""Red & White Dragons"" is now unlocked!",第5章「赤竜と白竜」が開放されました！
-STORY_C5_PROLOGUE_01,黃金狗碗回到了卡美洛，全國又熱鬧起來。,"With the Golden Bowl home, Camelot bustled with cheer again.",黄金の犬ボウルが戻り、キャメロットはまたにぎやかになりました。
-STORY_C5_PROLOGUE_02,可是不久，大地開始搖晃，北方的山冒出了煙。,"Soon, though, the earth trembled and northern peaks smoked.",けれど間もなく大地が揺れ、北の山から煙が上がりました。
-STORY_C5_PROLOGUE_03,山的一邊下著大雪，另一邊噴出火焰。,Blizzards raged on one slope while flames roared on the other.,山の片側は大雪、もう片側は炎を噴き上げています。
-STORY_C5_PROLOGUE_04,不好……山裡沉睡的兩條龍，醒過來了。,Oh dear… the two sleeping dragons in the mountain have woken.,いかん……山で眠っていた二頭の竜が目を覚ましたのじゃ。
-STORY_C5_PROLOGUE_05,貝德維爾留下看守狗碗，金毛和蘭斯洛特出發了。,Bedivere guarded the bowl as Goldie and Lancelot set forth.,ベディヴィアがボウルを守り、ゴールデンとランスロットが出発しました。
-STORY_C5L1_BEFORE_01,喂——！你們是從卡美洛來的嗎？,Hey there—! Are you travelers from Camelot?,おーい！キャメロットから来たのかい？
-STORY_C5L1_BEFORE_02,好大的狗狗！你脖子上掛著小木桶耶！,What a huge dog! You've got a little barrel on your neck!,わあ、おおきな犬！首に小樽がついてる！
-STORY_C5L1_BEFORE_03,我是山之騎士高文，專門救援迷路的旅人。,"I'm Gawain, Knight of the Peaks, rescuer of lost travelers.",僕は山の騎士ガウェイン、迷子の旅人を助けるのが仕事さ。
+STORY_C4L6_AFTER_01,章魚王身上的黑色紋章碎了，牠縮成了一團。,"The black crest on King Kraken shattered, and he curled up small.",大ダコ王の黒い紋章がくだけ、王は小さく丸まりました。
+STORY_C4L6_AFTER_02,咕嚕……對不起。泡泡裡的孩子，餓了三年了。,Glub… I'm sorry. The pups in the bubble have been hungry for three years.,ゴポ……すまぬ。泡の中の子らは、三年も腹をすかせておる。
+STORY_C4L6_AFTER_03,對不起的是我們。那艘船，我們忘了。,We're the ones who are sorry. We forgot the ship.,あやまるのはぼくたちだよ。あの船を、忘れてたんだ。
+STORY_C4L6_AFTER_04,宮殿深處，有一個閃閃發光的黃金狗碗。,Deep in the palace sat a gleaming Golden Bowl.,宮殿の奥に、きらきら光る黄金のごはん皿がありました。
+STORY_C4L6_AFTER_05,只要大家一起吃，它就不會空！帶回卡美洛吧！,"As long as folks eat together, it never empties! Let's take it to Camelot!",みんなで食べるかぎり、空にならないんだ！キャメロットへ持って帰ろう！
+STORY_C4L6_AFTER_06,不。它留在這裡。欠了三年的，要先還。,No. It stays here. Three years owed must be paid first.,ううん。ここに置いていく。三年分の借りを、まず返さなきゃ。
+STORY_C4L6_AFTER_07,大王……那可是吃不完的香腸啊……,My king… that is an endless supply of sausages…,王さま……あれは、食べきれないソーセージですよ……
+STORY_C4L6_AFTER_08,……好。留下。末將去搬我們自己那一份。,…Very well. It stays. I'll go carry our own share.,……わかりました。置いていきます。私たちの分だけ運びます。
+STORY_C4L6_AFTER_09,我媽媽的搖籃曲，這裡還有誰會唱。家還在。,Someone here still sings my mother's lullaby. Home is still here.,かあさんの子守歌、ここでまだ誰かが歌ってる。家は、まだあった。
+STORY_C4L6_AFTER_10,那我就可以放心，跟你去更遠的地方了！,"So now I can follow you even farther, with an easy heart!",だから安心して、きみともっと遠くへ行けるよ！
+STORY_C4L6_AFTER_11,遠方的懸崖上，一個黑色身影靜靜看著。,"On a distant cliff, a dark figure watched in silence.",遠くの崖の上で、黒い影がじっと見ていました。
+STORY_C4L6_AFTER_12,把全國的晚餐送給海底……這也配當國王？,Giving the whole kingdom's dinner to the sea… and he calls himself a king?,国じゅうの夕食を海の底へやる……それで王のつもりか？
+STORY_C4_TEASER_01,「國王空著手回來了。」這句話，比國王先到卡美洛。,"""The king came home empty-handed."" Those words reached Camelot before he did.",「王さまは手ぶらで帰ってきた」。そのうわさは、王さまより先に着きました。
+STORY_C4_TEASER_02,第五章「紅龍與白龍」已經開啟！,"Chapter 5 ""Red & White Dragons"" is now open!",第5章「赤竜と白竜」が開放されました！
+STORY_C5_PROLOGUE_01,黃金狗碗留在了海底。卡美洛的碗，只剩半碗。,"The Golden Bowl stayed under the sea. In Camelot, every bowl was only half full.",黄金のごはん皿は海の底に。キャメロットの皿は、どれも半分だけ。
+STORY_C5_PROLOGUE_02,排隊領飯的隊伍裡，開始有了小小的抱怨聲。,"In the supper queue, small grumbles began to grow.",ごはんの列から、小さなぐちが聞こえはじめました。
+STORY_C5_PROLOGUE_03,就在這時，大地搖晃，北方的山冒出了煙。,"Just then the earth shook, and smoke rose from the northern peaks.",そのとき大地がゆれ、北の山からけむりが上がりました。
+STORY_C5_PROLOGUE_04,不好……山裡沉睡的兩條龍，醒過來了。,Oh dear… the two dragons asleep in the mountain have woken.,いかん……山で眠っておった二頭の竜が、目をさましたぞ。
+STORY_C5_PROLOGUE_05,大王放心去。末將留下來，一碗一碗分給大家。,"Go, my king. I'll stay and share out the food, bowl by bowl.",王さま、ご安心を。私が残って、一皿ずつみんなに配ります。
+STORY_C5L1_BEFORE_01,喂——！你們是從卡美洛來的嗎？,Hey there—! Are you from Camelot?,おーい！キャメロットから来たのかい？
+STORY_C5L1_BEFORE_02,好大的狗狗！你脖子上掛著小木桶耶！,What a huge dog! You've got a little barrel on your neck!,わあ、おおきな犬！首に小さなたるがついてる！
+STORY_C5L1_BEFORE_03,我是山之騎士高文，專門救援迷路的旅人。,"I'm Gawain, Knight of the Peaks. I rescue lost travelers.",ぼくは山の騎士ガウェイン。迷子の旅人を助けるのが仕事さ。
 STORY_C5L1_BEFORE_04,雪人會丟雪球！地上出現影子就閃開！,Snowmen toss snowballs! Step clear of shadows on the ground!,雪だるまが雪玉を投げるよ！地面に影が出たら避けて！
-STORY_C5L1_AFTER_01,你們要上山？那就讓我帶路吧！,Heading up the peak? Let me lead the way!,山頂へ行くの？それなら僕が道案内するよ！
-STORY_C5L1_AFTER_02,高文在白天特別有力氣。有他就放心了。,Gawain is extra strong by day. We're in good paws.,ガウェインは昼間めっぽう強い。心強い味方じゃ。
-STORY_C5L1_AFTER_03,那我們白天出發！,Then let's travel in daylight!,じゃあ昼間のうちに出発しよう！
-STORY_C5L2_BEFORE_01,好冷！地板滑溜溜的！,Brrr! The floor is super slippery!,さむっ！床がつるつるするよ！
-STORY_C5L2_BEFORE_02,小心，火蜥蜴躲在冰縫裡取暖。,Careful—salamanders hide in the ice cracks to keep warm.,気をつけて、火トカゲが氷の割れ目で暖をとってるよ。
+STORY_C5L1_AFTER_01,你們要上山？那就讓我帶路吧！,Heading up the mountain? Let me lead the way!,山へのぼるの？それならぼくが案内するよ！
+STORY_C5L1_AFTER_02,高文……這個名字，圓桌的舊名冊上有。,Gawain… that name is in the Round Table's old roster.,ガウェイン……その名は、円卓の古い名簿にある。
+STORY_C5L1_AFTER_03,哈哈……那是很久以前的事了。走吧走吧！,"Ha ha… that was a long time ago. Come on, let's go!",あはは……ずいぶん昔の話さ。さあ行こう行こう！
+STORY_C5L2_BEFORE_01,好冷！地板滑溜溜的！,Brrr! The floor is so slippery!,さむっ！ゆかがつるつるする！
+STORY_C5L2_BEFORE_02,小心，火蜥蜴躲在冰縫裡取暖。,Careful. Salamanders hide in the ice cracks to keep warm.,気をつけて。火トカゲが氷のすきまであたたまってるよ。
 STORY_C5L2_BEFORE_03,牠們跑過的地方會留下火苗，別踩上去！,They leave flames behind as they run—don't step on them!,走った後に火種が残るから、踏まないようにね！
-STORY_C5L2_AFTER_01,你們很能打嘛！我的大鐵鎚也算我一份！,You guys can really fight! Count my hammer in too!,みんな強いなあ！僕のハンマーも仲間に混ぜてよ！
-STORY_C5L2_AFTER_02,哼，總算來了個像樣的騎士。,"Hmph, finally another proper knight.",ふん、ようやくまともな騎士が来たな。
-STORY_C5L2_AFTER_03,歡迎加入！,Welcome aboard!,ようこそ仲間へ！
-STORY_C5_CAMP1_01,傳說山裡住著紅龍和白龍。,Legend says a Red Dragon and White Dragon live on this peak.,この山には赤竜と白竜が住んでいると言われているんだ。
-STORY_C5_CAMP1_02,牠們吵了一千年的架，才累得睡著了。,They argued for a thousand years until they fell asleep.,千年もケンカして、ようやく疲れて眠ったんだって。
-STORY_C5_CAMP1_03,吵一千年？在吵甚麼？,A thousand years?! What were they arguing about?,千年も？いったい何のケンカしてたの？
-STORY_C5_CAMP1_04,聽說是在吵……誰的尾巴比較長。,Word is… over whose tail is longer.,うわさでは……どっちのしっぽが長いか、だってさ。
+STORY_C5L2_AFTER_01,你們很能打嘛！我的大鐵鎚也算我一份！,You can really fight! Count my big hammer in too!,みんな強いなあ！ぼくの大ハンマーも仲間に入れてよ！
+STORY_C5L2_AFTER_02,哼，總算來了個像樣的騎士。,Hmph. A proper knight at last.,ふん。ようやくまともな騎士が来たな。
+STORY_C5L2_AFTER_03,歡迎加入！,Welcome aboard!,ようこそ、仲間へ！
+STORY_C5_CAMP1_01,傳說山裡住著紅龍和白龍。,Legend says a Red Dragon and a White Dragon live in this mountain.,この山には、赤竜と白竜が住んでいるんだ。
+STORY_C5_CAMP1_02,牠們吵了一千年的架，才累得睡著了。,They argued for a thousand years before they tired out and fell asleep.,千年もケンカして、やっと疲れて眠ったんだって。
+STORY_C5_CAMP1_03,吵一千年？在吵甚麼？,A thousand years? About what?,千年も？何のケンカ？
+STORY_C5_CAMP1_04,聽說是在吵……誰的尾巴比較長。,They say… over whose tail is longer.,うわさでは……どっちのしっぽが長いか、だってさ。
 STORY_C5_CAMP1_05,……真是無聊的理由。,…What a ridiculous reason.,……くだらん理由だな。
-STORY_C5L3_BEFORE_01,是溫泉！可以泡一下嗎？,Hot springs! Can we take a quick dip?,温泉だ！ちょっと入ってもいい？
-STORY_C5L3_BEFORE_02,等等！溫泉旁邊有好多火蜥蜴！,Wait! The springs are packed with salamanders!,待って！温泉のまわりに火トカゲがいっぱいだよ！
-STORY_C5L3_BEFORE_03,先打完再泡！,"Clear them out first, soak second!",先に片付けてから入ろう！
-STORY_C5L3_AFTER_01,呼……溫泉好舒服。,Ahh… the hot spring feels amazing.,ふぅ……温泉きもちいいなあ。
-STORY_C5L3_AFTER_02,金毛，看那邊的雪坡上。,"Goldie, look up on that snowy slope.",ゴールデン、あそこの雪の斜面を見て。
-STORY_C5L3_AFTER_03,是雪人隊長！牠在等我們。,The Snowman Captain! Waiting right for us.,雪だるま隊長だ！僕らを待ってるぞ。
-STORY_C5L4_BEFORE_01,雪人隊長會叫來一大群雪人！,The Snowman Captain summons whole squads of snowmen!,雪だるま隊長は仲間をどっさり呼ぶよ！
-STORY_C5L4_BEFORE_02,雪球掉下來之前，地上會先出現影子！,Watch for ground shadows before snowballs drop!,雪玉が落ちる前に、地面に影が出るぞ！
-STORY_C5L4_BEFORE_03,看影子閃開，再衝過去打！,"Dodge the shadows, then rush in!",影を見て避けて、一気に攻めよう！
-STORY_C5L4_AFTER_01,雪人的帽子上……也有黑狼頭。,Another black wolf crest… on the snowman's hat.,雪だるまの帽子にも……黒い狼の紋章だ。
-STORY_C5L4_AFTER_02,又是莫德雷德。他到底想做甚麼？,Mordred again. What is he planning?,またモードレッドか。いったい何を企んでいる？
-STORY_C5L4_AFTER_03,是他吵醒了兩條龍，想讓卡美洛大亂。,He woke the twin dragons to throw Camelot into chaos.,二頭の竜を起こして、キャメロットを混乱させる気じゃな。
-STORY_C5_CAMP2_01,金毛，聽得見嗎？我用水晶球跟你說話。,"Goldie, can you hear me? I'm speaking via crystal ball.",ゴールデン、聞こえる？水晶玉で話しているの。
+STORY_C5_CAMP1_06,我也欠花園裡一位大個子一場遊戲。欠了十年。,I owe a big fellow in a garden one game myself. I've owed it for ten years.,ぼくも、庭の大きなやつに勝負をひとつ借りてる。十年もね。
+STORY_C5_CAMP1_07,綠騎士？「一年又一天」？我也跟他約了耶！,"The Green Knight? ""A year and a day""? I have a date with him too!",緑の騎士？「一年と一日」？ぼくも約束してるよ！
+STORY_C5_CAMP1_08,我那時候……沒有去。就躲到山上來了。,Back then… I didn't go. I hid up here in the mountains instead.,あのときぼくは……行かなかった。そして山へかくれたんだ。
+STORY_C5L3_BEFORE_01,是溫泉！可以泡一下嗎？,Hot springs! Can we take a dip?,温泉だ！ちょっと入ってもいい？
+STORY_C5L3_BEFORE_02,等等！溫泉旁邊有好多火蜥蜴！,Wait! The springs are full of salamanders!,待って！温泉のまわりは火トカゲだらけだよ！
+STORY_C5L3_BEFORE_03,先打完再泡！,"Fight first, soak second!",先にやっつけてから入ろう！
+STORY_C5L3_AFTER_01,呼……溫泉好舒服。,Ahh… the hot spring feels so good.,ふう……温泉、きもちいいなあ。
+STORY_C5L3_AFTER_02,嘎。蘭斯洛特先生，有你的信。,"Caw. Sir Lancelot, a letter for you.",カァ。ランスロットさま、お手紙です。
+STORY_C5L3_AFTER_03,寄件人付了三塊餅乾。黑色信封。再見。,The sender paid three biscuits. Black envelope. Goodbye.,差出人はビスケット三枚ばらい。黒い封筒。では。
+STORY_C5L3_AFTER_04,蘭斯洛特，是誰寄來的？,"Lancelot, who is it from?",ランスロット、誰から？
+STORY_C5L3_AFTER_05,……沒甚麼。雪坡上有東西，走了。,…It's nothing. Something is on that snow slope. Let's move.,……なんでもない。雪の斜面に何かいる。行くぞ。
+STORY_C5L4_BEFORE_01,雪人隊長會叫來一大群雪人！,The Snowman Captain calls in a whole crowd of snowmen!,雪だるま隊長は、仲間をどっさり呼ぶよ！
+STORY_C5L4_BEFORE_02,雪球掉下來之前，地上會先出現影子！,A shadow appears on the ground before each snowball lands!,雪玉が落ちる前に、地面に影が出るぞ！
+STORY_C5L4_BEFORE_03,看影子閃開，再衝過去打！,"Dodge the shadows, then charge in!",影を見てよけて、それから突撃だ！
+STORY_C5L4_AFTER_01,雪人的帽子上……也有黑狼頭。,There's a black wolf on the snowman's hat too.,雪だるまのぼうしにも……黒狼のしるしだ。
+STORY_C5L4_AFTER_02,又是莫德雷德。,Mordred again.,またモードレッドか。
+STORY_C5L4_AFTER_03,他沒有動手。他只是問了兩條龍一個問題。,He never lifted a paw. He only asked the two dragons a question.,あやつは手を出しておらん。竜たちに、ひとつ問いかけただけじゃ。
+STORY_C5L4_AFTER_04,一個老國王問過的問題。,A question the old king once asked.,先代の王が、むかし問うたのと同じ問いをな。
+STORY_C5_CAMP2_01,金毛，聽得見嗎？我用水晶球跟你說話。,"Goldie, can you hear me? I'm speaking through a crystal ball.",ゴールデン、聞こえる？水晶玉で話しているの。
 STORY_C5_CAMP2_02,摩根娜！,Morgana!,モルガナ！
-STORY_C5_CAMP2_03,莫德雷德偷走了湖中仙女賜給你的阿瓦隆劍鞘。,Mordred stole the Avalon scabbard the Lady of the Lake gave you.,モードレッドが、湖の乙女から授かったアヴァロンの鞘を盗んだわ。
-STORY_C5_CAMP2_04,阿瓦隆劍鞘？！那裡面封存著護身與喚影的古老魔法啊！,The Avalon scabbard?! It seals ancient guardian and shadow-binding magic!,アヴァロンの鞘じゃと？！あれには守護と影を呼ぶ古の魔法が封じられておるのじゃ！
-STORY_C5_CAMP2_05,有了劍鞘，他很難被打倒……要小心。,"With it, he's nearly untouchable… please be careful.",あれがあると倒すのがとても難しいわ……気をつけてね。
-STORY_C5L5_BEFORE_01,好熱！剛才明明還在下雪！,So hot! It was literally snowing a minute ago!,あっつい！さっきまで雪が降ってたのに！
-STORY_C5L5_BEFORE_02,這裡是紅龍的地盤，火蜥蜴特別多！,This is the Red Dragon's turf—salamanders everywhere!,ここは赤竜の縄張りだ、火トカゲだらけだよ！
-STORY_C5L5_BEFORE_03,一鼓作氣，衝上山頂！,One big push to the summit!,一気に山頂まで駆け上がろう！
-STORY_C5L5_AFTER_01,吼！是誰？是白龍派來的嗎？,ROAR! Who's there? Did the White Dragon send you?!,ガオォ！誰だ！白竜の差し金か？！
-STORY_C5L5_AFTER_02,呼——明明是紅龍叫來的！,"Hiss—No, the Red Dragon clearly sent them!",フゥーッ！赤竜が呼んだに決まってる！
-STORY_C5L5_AFTER_03,兩條龍……在吵架？,Wait… the two dragons are bickering?,二頭の竜が……ケンカしてる？
-STORY_C5L6_BEFORE_01,小狗，你評評理！我的尾巴比較長！,"Pup, be the judge! MY tail is longer!",子犬、判定しろ！俺のしっぽのほうが長いよな！
-STORY_C5L6_BEFORE_02,胡說！我的才比較長！,Nonsense! MINE is clearly longer!,うそつけ！私のほうが長いに決まってる！
-STORY_C5L6_BEFORE_03,先停下來！你們把整座山都弄壞了！,Stop it already! You're wrecking the whole mountain!,やめてよ！山がぜんぶ壊れちゃう！
-STORY_C5L6_BEFORE_04,吵死了！先打倒你再說！,Quiet! We'll flatten you first!,うるさい！先におまえを片付けてやる！
-STORY_C5L6_BEFORE_05,打倒一條龍，另一條會生氣，要小心！,Defeat one dragon and the other gets furious—stay sharp!,一頭倒すともう一頭が怒るぞ、気をつけて！
-STORY_C5L6_AFTER_01,兩條龍累得坐了下來，尾巴纏在了一起。,"Exhausted, both dragons sat down with their tails tangled.",二頭の竜はくたくたになって座り込み、しっぽが絡まりました。
-STORY_C5L6_AFTER_02,我用樹枝量過了，你們的尾巴一樣長！,I measured with a stick—your tails are the exact same length!,木の枝で測ったよ、二人のしっぽはまったく同じ長さ！
-STORY_C5L6_AFTER_03,……一樣長？,…The exact same length?,……同じ長さ？
-STORY_C5L6_AFTER_04,那我們吵了一千年……是為了甚麼？,Then what did we argue for a thousand years about?!,じゃあ千年間、俺たちは何のためにケンカしてたんだ……？
-STORY_C5L6_AFTER_05,兩條龍哈哈大笑。山上的雪停了，火也熄了。,Both dragons burst out laughing. Snow and fire calmed at once.,二頭の竜は大笑い。山の雪は止み、炎も静かに消えました。
-STORY_C5L6_AFTER_06,小狗，快騎上我們的背！莫德雷德往卡美洛去了，我們送你飛回去！,"Pup, hop on our backs! Mordred marched on Camelot—we'll fly you straight home!",子犬よ、背中へ乗れ！モードレッドがキャメロットへ向かったぞ、空から送ってやる！
-STORY_C5L6_AFTER_07,這時，卡美洛的城牆上，升起了黑狼的旗子。,"Just then, black wolf banners rose over Camelot's walls.",そのころ、キャメロットの城壁に黒狼の旗が掲げられました。
-STORY_C5_TEASER_01,第一部最終章「卡姆蘭之戰」已經開啟！,"The finale of Part One, ""Battle of Camlann"", is now unlocked!",第一部最終章「カムランの戦い」が開放されました！
-STORY_C6_PROLOGUE_01,金毛不在的時候，莫德雷德佔領了卡美洛。,"While Goldie was away, Mordred seized Camelot.",ゴールデンの留守に、モードレッドがキャメロットを占領しました。
-STORY_C6_PROLOGUE_02,他用劍鞘的魔法，召來了一整支影子大軍。,"Using the scabbard's magic, he raised an army of shadows.",鞘の魔法で、大勢の影の軍勢を呼び出したのです。
-STORY_C6_PROLOGUE_03,金毛的朋友們，從四面八方趕了回來。,Goldie's friends hurried back from every corner of the realm.,ゴールデンの仲間たちが、四方八方から駆けつけました。
-STORY_C6_PROLOGUE_04,金毛，這一次，大家一起上！,"This time, Goldie, we fight together!",ゴールデン、今度こそみんなで一緒に行くぞ！
-STORY_C6L1_BEFORE_01,前面就是影子大軍。,The shadow army lies right ahead.,目の前が影の軍勢だ。
-STORY_C6L1_BEFORE_02,影子騎士舉著大盾牌……,Shadow Knights carry towering shields…,影の騎士が大きな盾を構えている……
+STORY_C5_CAMP2_03,莫德雷德偷走了阿瓦隆的劍鞘。,Mordred has stolen the scabbard of Avalon.,モードレッドが、アヴァロンの鞘を盗んだわ。
+STORY_C5_CAMP2_04,劍鞘？！那裡面封著護身與喚影的古老魔法啊！,The scabbard?! It holds old magic—to guard its bearer and to call up shadows!,鞘じゃと？！あれには身を守り、影を呼ぶ古い魔法が入っておる！
+STORY_C5_CAMP2_05,還有。卡美洛在排隊領半碗飯。他在廣場上說話。,There is more. Camelot queues for half bowls. And he is speaking in the square.,まだあるわ。町は半分のごはんに並んでる。彼は広場で話しているの。
+STORY_C5_CAMP2_06,他說：「跟著我，碗會是滿的。」,"He says: ""Follow me, and your bowls will be full.""",「わたしについて来い。皿はいっぱいになる」と。
+STORY_C5_CAMP2_07,……是我把狗碗留在海底的。,…I'm the one who left the bowl under the sea.,……お皿を海の底に置いてきたのは、ぼくだ。
+STORY_C5_CAMP2_08,金毛。那封信是莫德雷德寄的。,Goldie. That letter was from Mordred.,ゴールデン。あの手紙はモードレッドからだ。
+STORY_C5_CAMP2_09,他請我當他的第一騎士。,He asked me to be his first knight.,俺に、やつの第一の騎士になれと。
+STORY_C5_CAMP2_10,……你要去嗎？,…Are you going to go?,……行くの？
+STORY_C5_CAMP2_11,……我還沒有回信。,…I haven't answered yet.,……まだ、返事は書いていない。
+STORY_C5L5_BEFORE_01,好熱！剛才明明還在下雪！,So hot! It was snowing a minute ago!,あっつい！さっきまで雪だったのに！
+STORY_C5L5_BEFORE_02,這裡是紅龍的地盤，火蜥蜴特別多！,This is the Red Dragon's ground. Salamanders everywhere!,ここは赤竜のなわばりだ。火トカゲだらけだよ！
+STORY_C5L5_BEFORE_03,一鼓作氣，衝上山頂！,One big push to the summit!,いっきに山のてっぺんまで！
+STORY_C5L5_AFTER_01,吼！是誰？是白龍派來的嗎？,ROAR! Who goes there? Did the White Dragon send you?,ガオォ！誰だ！白竜のさしがねか？
+STORY_C5L5_AFTER_02,呼——明明是紅龍叫來的！,"Hisss—no, the Red Dragon clearly called them!",フゥーッ！赤竜が呼んだにきまってる！
+STORY_C5L5_AFTER_03,兩條龍……在吵架？,The two dragons are… bickering?,二頭の竜が……ケンカしてる？
+STORY_C5L6_BEFORE_01,老國王問過：哪一條龍最強？,The old king once asked: which dragon is the strongest?,先代の王は問うた。どちらの竜がいちばん強いか、と！
+STORY_C5L6_BEFORE_02,最強的，才能當卡美洛的守護龍！,Only the strongest may be Camelot's guardian dragon!,いちばん強い者だけが、キャメロットの守り竜になれる！
+STORY_C5L6_BEFORE_03,黑狼騎士說，新國王今天就要選！選我！,The black wolf knight says the new king chooses today! Choose me!,黒狼の騎士は言った。新しい王は今日えらぶと！俺をえらべ！
+STORY_C5L6_BEFORE_04,我不選！你們把整座山都弄壞了！,I won't choose! You're wrecking the whole mountain!,えらばない！山がぜんぶこわれちゃうよ！
+STORY_C5L6_BEFORE_05,不選？那就先打倒你，再分高下！,Won't choose? Then we flatten you first and settle it after!,えらばぬ？ならまずお前をたおし、それから決める！
+STORY_C5L6_BEFORE_06,打倒一條龍，另一條會生氣，要小心！,Defeat one dragon and the other gets furious—stay sharp!,一頭倒すともう一頭が怒るぞ、気をつけて！
+STORY_C5L6_AFTER_01,兩條龍累得坐了下來，尾巴纏在了一起。,"Worn out, the two dragons sat down, their tails in a tangle.",二頭の竜はくたくたですわりこみ、しっぽがからまりました。
+STORY_C5L6_AFTER_02,我用樹枝量過了，你們的尾巴一樣長！,I measured with a stick. Your tails are exactly the same length!,木の枝ではかったよ。ふたりのしっぽ、おんなじ長さ！
+STORY_C5L6_AFTER_03,……一樣長？那誰才是最強的？,…The same? Then which of us is the strongest?,……同じ？なら、どちらがいちばん強いのだ？
+STORY_C5L6_AFTER_04,我不知道。可是圓桌有兩扇窗。,I don't know. But the Round Table hall has two windows.,わかんない。でも、円卓の間には窓がふたつあるよ。
+STORY_C5L6_AFTER_05,我兩條都要！,I want you both!,ぼく、ふたりとも来てほしい！
+STORY_C5L6_AFTER_06,……一千年了，從來沒有誰這樣回答。,"…In a thousand years, no one has ever answered like that.",……千年のあいだ、そう答えた者はおらなんだ。
+STORY_C5L6_AFTER_07,兩條龍哈哈大笑。山上的雪停了，火也熄了。,"Both dragons burst out laughing. The snow stopped, and the fires went out.",二頭の竜は大笑い。山の雪はやみ、火もきえました。
+STORY_C5L6_AFTER_08,小狗國王，騎上來！我們送你飛回卡美洛！,"Little dog king, climb on! We'll fly you home to Camelot!",子犬の王よ、背に乗れ！キャメロットまで飛んでやる！
+STORY_C5L6_AFTER_09,可是這時，卡美洛的城牆上，升起了黑狼的旗子。,"But by then, black wolf banners had risen over Camelot's walls.",けれどそのころ、キャメロットの城壁に黒狼の旗が上がりました。
+STORY_C5L6_AFTER_10,城門沒有破。城門，是從裡面打開的。,The gates were not broken. They had been opened from the inside.,城門はやぶられていません。門は、内がわから開けられたのです。
+STORY_C5L6_AFTER_11,我的回信，我要當面交給他。,My answer—I'll hand it to him in person.,俺の返事は、やつに会ってじかに渡す。
+STORY_C5_TEASER_01,國王回來了。可是卡美洛，已經有了另一位國王。,The king came home. But Camelot already had another king.,王さまは帰ってきました。けれどキャメロットには、もう別の王がいました。
+STORY_C5_TEASER_02,第一部最終章「卡姆蘭之戰」已經開啟！,"The finale of Part One, ""Battle of Camlann"", is now unlocked!",第一部最終章「カムランの戦い」が開放されました！
+STORY_C6_PROLOGUE_01,卡美洛的城門，是居民自己打開的。,Camelot's gates were opened by its own citizens.,キャメロットの城門を開けたのは、町のみんな自身でした。
+STORY_C6_PROLOGUE_02,莫德雷德答應大家：碗會是滿的，夜裡會是安全的。,"Mordred promised them: full bowls, and safe nights.",モードレッドは約束しました。皿はいっぱいに、夜は安全に、と。
+STORY_C6_PROLOGUE_03,他用劍鞘召來影子大軍，在每條街上「維持秩序」。,"With the scabbard he raised a shadow army to ""keep order"" on every street.",彼は鞘で影の軍を呼び、すべての通りで「きまりを守らせ」ました。
+STORY_C6_PROLOGUE_04,金毛的朋友們，從四面八方趕了回來。,Goldie's friends came hurrying back from every direction.,ゴールデンの仲間たちが、四方からかけつけました。
+STORY_C6_PROLOGUE_05,大王，大家是餓怕了，不是不要你。,"My king, they were frightened of hunger. They never stopped wanting you.",王さま、みんなは空腹がこわかっただけです。王さまを見すてたのではありません。
+STORY_C6_PROLOGUE_06,這一次，大家一起上！,"This time, we all go together!",今度は、みんなで行きましょう！
+STORY_C6L1_BEFORE_01,前面就是影子大軍。,The shadow army is just ahead.,この先が、影の軍だ。
+STORY_C6L1_BEFORE_02,影子騎士舉著大盾牌……,The shadow knights are holding up huge shields…,影の騎士が、大きな盾をかまえてる……
 STORY_C6L1_BEFORE_03,盾牌擋得住正面，繞到旁邊或背後打！,Their shields block the front—flank from the side or rear!,正面は盾に防がれる、横か後ろへ回り込んで叩け！
-STORY_C6L1_BEFORE_04,繞圈圈我最拿手了！,Running circles is my specialty!,くるくる回り込むのは得意だよ！
-STORY_C6L1_AFTER_01,第一道防線突破了！,First defense line broken!,第一防衛線を突破したぞ！
-STORY_C6L1_AFTER_02,可是影子打倒了，好像又會冒出來……,Wait—the shadows keep popping back up…,でも倒した影が、また湧いてくるみたい……
+STORY_C6L1_BEFORE_04,繞圈圈末將最拿手了！,Running in circles is my specialty!,ぐるぐる回るのは、私の得意わざです！
+STORY_C6L1_AFTER_01,第一道防線突破了！,We're through the first line!,最初の守りをこえたよ！
+STORY_C6L1_AFTER_02,可是影子打倒了，好像又會冒出來……,But the shadows we knock down seem to rise again…,ですが、たおした影がまた出てくるようです……
 STORY_C6L2_BEFORE_01,看！提燈的小鬼火在幫影子回復力氣！,Look! Those Lantern Wisps are healing the shadows!,見て！ちょうちん鬼火が影の体力を回復してる！
 STORY_C6L2_BEFORE_02,那就先打提燈的！,Then knock out the lantern ones first!,じゃあ提灯のやつから先に倒そう！
 STORY_C6L2_BEFORE_03,聰明！我掩護你！,Smart! I'll cover you!,賢いな！援護するぞ！
-STORY_C6L2_AFTER_01,營地清空了！下一站就是城下町！,Camp cleared! Next stop: Castle Town!,野営地は片付いた！次は城下町だ！
-STORY_C6L2_AFTER_02,大家被莫德雷德關在屋裡——他其實怕失控的影子傷到居民。,Mordred locked everyone indoors—he was actually keeping them safe from the runaway shadows.,みんなモードレッドに家の中へ閉じ込められてる――暴走した影から住民を守るためだったんだ。
-STORY_C6_CAMP1_01,莫德雷德……為甚麼這麼想當國王？,Why does Mordred want to be king so badly?,モードレッドは……どうしてあんなに王さまになりたいの？
-STORY_C6_CAMP1_02,他從小就是最努力的騎士。,"Since childhood, he trained harder than any other knight.",子どものころから、誰よりも努力する騎士じゃった。
-STORY_C6_CAMP1_03,可是不管多努力，寶劍都沒有選他。,"Yet no matter how hard he tried, the sword never chose him.",けれどどれだけ頑張っても、剣は彼を選ばなかったのじゃ。
-STORY_C6_CAMP1_04,……這種心情，我好像有點明白。,…I think I kinda understand how that feels.,……その気持ち、なんだかちょっとわかる気がするよ。
-STORY_C6_CAMP1_05,那我更要跟他好好談一談。,All the more reason to talk to him properly.,なら余計に、ちゃんと話し合わなきゃね。
-STORY_C6L3_BEFORE_01,大家的家……都掛上了黑旗。,Black banners hang over everyone's homes…,みんなのおうちに……黒い旗が掛かってる。
-STORY_C6L3_BEFORE_02,嘎！現在誰給零食，我就幫誰！,Caw! Whoever gives snacks gets my loyalty!,カァ！おやつをくれるほうがご主人さまだ！
-STORY_C6L3_BEFORE_03,你這隻牆頭草烏鴉！,You fickle little crow!,この風見鶏カラスめ！
-STORY_C6L3_BEFORE_04,用琴聲讓城裡的大家打起精神吧！,Let my harp lift everyone's spirits in town!,僕の竪琴で街のみんなを元気づけよう！
-STORY_C6L3_AFTER_01,大家都從屋子裡出來了！,Everyone's coming out of their homes!,みんなおうちから出てきてくれた！
-STORY_C6L3_AFTER_02,莫德雷德在王座大廳等著。,Mordred is waiting in the Throne Hall.,モードレッドは玉座の間で待っているぞ。
-STORY_C6L4_BEFORE_01,歡迎回來，追樹枝的國王。,"Welcome back, stick-chasing king.",おかえり、木の枝追いの王さま。
-STORY_C6L4_BEFORE_02,我練了一千次劍，寶劍卻選了只會玩的狗！,I practiced a thousand swings—and the blade picked a playful dog!,千回も剣を振ったのに、宝剣は遊ぶだけの犬を選んだ！
-STORY_C6L4_BEFORE_03,我不是來吵架的。我是來帶大家回家的！,I didn't come to fight. I came to bring everyone home!,ケンカしに来たんじゃないよ。みんなをおうちに帰しに来たんだ！
-STORY_C6L4_BEFORE_04,那就用劍說話吧！,Then let your sword do the talking!,ならば剣で語ってみせろ！
-STORY_C6L4_AFTER_01,……可惡！只要有劍鞘，我就不會輸！,"…Curse it! With the scabbard, I cannot lose!",……くそっ！鞘がある限り、俺は負けない！
-STORY_C6L4_AFTER_02,來阿瓦隆吧。在那裡做個了斷！,Come to Avalon. We settle this there!,アヴァロンへ来い。そこで決着をつける！
-STORY_C6L4_AFTER_03,阿瓦隆……那裡是劍鞘力量最強的地方。,Avalon… where the scabbard's power is at its peak.,アヴァロン……鞘の力が最も強まる場所じゃ。
-STORY_C6_CAMP2_01,金毛，阿瓦隆是我的故鄉。我帶你們去。,"Goldie, Avalon is my homeland. I will guide you.",ゴールデン、アヴァロンは私の故郷。ご案内します。
-STORY_C6_CAMP2_02,我也去。我的魔法可以削弱劍鞘。,I'm coming too. My magic can weaken the scabbard.,私も行くわ。私の魔法なら鞘を弱められるもの。
-STORY_C6_CAMP2_03,湖中仙女！摩根娜！謝謝妳們！,Lady of the Lake! Morgana! Thank you both!,湖の乙女！モルガナ！二人ともありがとう！
-STORY_C6_CAMP2_04,這下圓桌全員到齊了！,Now the entire Round Table stands united!,これで円卓の全員が揃ったぞ！
-STORY_C6_CAMP2_05,明天，就是最後一戰。,Tomorrow brings the final battle.,いよいよ明日が最後の戦いじゃ。
-STORY_C6L5_BEFORE_01,穿過這片蘋果林，就是阿瓦隆。,Just past this apple orchard lies Avalon.,このリンゴ林を抜ければ、アヴァロンです。
-STORY_C6L5_BEFORE_02,影子騎士、鬼火，還有……以前的敵人？,"Shadow Knights, wisps, and… foes we fought before?!",影の騎士に鬼火、それに……前の敵たちまで？
-STORY_C6L5_BEFORE_03,是劍鞘造出的幻影！全部打散吧！,Illusions woven by the scabbard! Dispel them all!,鞘が生み出した幻影じゃ！すべて打ち払え！
-STORY_C6L5_AFTER_01,莫德雷德就在前面。,Mordred is right up ahead.,モードレッドはもう目の前だ。
-STORY_C6L5_AFTER_02,去吧，國王。這次我們全都在你身邊。,"Go, Your Majesty. This time we're all right beside you.",さあ王よ。今度こそ我ら全員がついているぞ。
-STORY_C6L6_BEFORE_01,終於來了。這裡，劍鞘的力量最強。,"At last. Here, the scabbard's might is absolute.",ようやく来たな。こここそ鞘の力が最大となる場所だ。
-STORY_C6L6_BEFORE_02,莫德雷德，我們不一定要打的。,"Mordred, we really don't have to fight.",モードレッド、戦わなくたっていいんだよ。
-STORY_C6L6_BEFORE_03,少廢話！打倒你，寶劍就會選我！,"Enough talk! Defeat you, and the blade will choose ME!",黙れ！おまえを倒せば、剣は俺を選ぶ！
+STORY_C6L2_AFTER_01,營地清空了！下一站就是城下町！,"The camp is clear! Next stop, the town below the castle!",野営地はからっぽだ！次は城下町だよ！
+STORY_C6L2_AFTER_02,大家都被關在屋裡。他說是「為了大家的安全」。,"Everyone is shut indoors. He says it is ""for their own safety.""",みんな家に閉じこめられてる。「安全のため」だってさ。
+STORY_C6L2_AFTER_03,橋上那副空盔甲，又站起來了。,That empty armour on the bridge is standing again.,橋の上のからっぽのよろいが、また立ってるよ。
+STORY_C6L2_AFTER_04,影子一步也過不了橋。它到底在幫誰？,Not one shadow can cross the bridge. Whose side is it on?,影は一歩も橋をわたれない。あれは誰の味方なんだろう？
+STORY_C6_CAMP1_01,莫德雷德……為甚麼這麼想當國王？,Mordred… why does he want to be king so badly?,モードレッドは……どうしてそんなに王さまになりたいの？
+STORY_C6_CAMP1_02,他從小就是最努力的騎士。,"Since he was a pup, he was the hardest-working knight of all.",あやつは子犬のころから、誰よりも努力する騎士じゃった。
+STORY_C6_CAMP1_03,我拔了一百次。他練了一千次。,I pulled a hundred times. He practised a thousand.,俺は百回ひいた。やつは千回けいこした。
+STORY_C6_CAMP1_04,……那種心情，我明白。所以我沒有馬上回信。,…I know that feeling. That's why I didn't answer right away.,……その気持ちは、わかる。だからすぐに返事を書けなかった。
+STORY_C6_CAMP1_05,那我更要跟他好好談一談。,Then I really have to talk with him.,じゃあ、なおさらちゃんと話さなきゃ。
+STORY_C6_CAMP1_06,金毛。明天不管聽到甚麼，別怪他。,"Goldie. Whatever you hear tomorrow, do not blame him.",ゴールデン。あした何を聞いても、あやつを責めるでないぞ。
+STORY_C6_CAMP1_07,要怪，就怪老夫。,"If you must blame someone, blame me.",責めるなら、このわしを責めい。
+STORY_C6L3_BEFORE_01,大家的家……都掛上了黑旗。,Everyone's homes… all hung with black flags.,みんなの家に……黒い旗がかかってる。
+STORY_C6L3_BEFORE_02,嘎。免費送一句：這裡的碗是滿的。,"Caw. One line, free of charge: the bowls here are full.",カァ。ただで一言。ここの皿はいっぱいです。
+STORY_C6L3_BEFORE_03,可是不准搖尾巴。,But tail-wagging is not allowed.,でも、しっぽをふるのは禁止です。
+STORY_C6L3_BEFORE_04,不准搖尾巴？！這算甚麼國家！,No tail-wagging?! What kind of kingdom is that!,しっぽ禁止？！そんな国がありますか！
+STORY_C6L3_BEFORE_05,用琴聲讓城裡的大家打起精神吧！,Let's cheer the whole town up with a song!,琴の音で、町のみんなを元気にしよう！
+STORY_C6L3_AFTER_01,大家都從屋子裡出來了！,Everyone's coming out of their houses!,みんな、家から出てきた！
+STORY_C6L3_AFTER_02,看，尾巴都在搖！,"Look, every tail is wagging!",見て、しっぽがみんなゆれてる！
+STORY_C6L3_AFTER_03,莫德雷德在王座大廳等著。,Mordred is waiting in the throne hall.,モードレッドは、玉座の間で待っている。
+STORY_C6L4_BEFORE_01,歡迎回來，追樹枝的國王。,"Welcome back, stick-chasing king.",おかえり、枝を追いかける王さま。
+STORY_C6L4_BEFORE_02,蘭斯洛特。我的信，你還沒有回。,Lancelot. You never answered my letter.,ランスロット。ぼくの手紙に、まだ返事がない。
+STORY_C6L4_BEFORE_03,現在回：我的長槍，已經借出去了。,Here is my answer: my lance is already lent out.,今、答える。俺の槍は、もう貸してある。
+STORY_C6L4_BEFORE_04,……梅林！那天早上的樹枝，是誰丟的？,…Merlin! That morning—who threw the stick?,……マーリン！あの朝の枝は、誰が投げた？
+STORY_C6L4_BEFORE_05,……是老夫。,…I did.,……わしじゃ。
+STORY_C6L4_BEFORE_06,聽見了嗎？劍沒有選牠！用劍說話吧！,Did you all hear? The sword never chose him! Let our blades do the talking!,聞いたか？剣はこいつを選んでいない！剣で語れ！
+STORY_C6L4_AFTER_01,……可惡！只要有劍鞘，我就不會輸！,"…Curse it! As long as I hold the scabbard, I cannot lose!",……くそっ！鞘があるかぎり、ぼくは負けない！
+STORY_C6L4_AFTER_02,來阿瓦隆吧。在那裡做個了斷！,Come to Avalon. We'll finish this there!,アヴァロンへ来い。そこで決着をつける！
+STORY_C6L4_AFTER_03,梅林爺爺……是真的嗎？,Grandpa Merlin… is it true?,マーリンじいちゃん……ほんとなの？
+STORY_C6L4_AFTER_04,老夫在山丘上，丟了三年的樹枝。,I threw sticks on that hill for three years.,わしはあの丘で、三年のあいだ枝を投げつづけた。
+STORY_C6L4_AFTER_05,別的狗都把樹枝撿回來。只有你，咬回了劍。,Every other dog fetched the stick. Only you came back with the sword.,ほかの犬はみな枝をひろってきた。お前だけが、剣をくわえてきた。
+STORY_C6L4_AFTER_06,所以……我不是被選中的。,So… I wasn't chosen after all.,じゃあ……ぼくは、選ばれたんじゃないんだ。
+STORY_C6_CAMP2_01,那天晚上，金毛把王冠放在草地上，看了很久。,"That night, Goldie set his crown on the grass and looked at it for a long time.",その夜、ゴールデンは王冠を草の上におき、長いあいだ見つめていました。
+STORY_C6_CAMP2_02,大王。末將跟的不是那把劍。,My king. It was never the sword I followed.,王さま。私がついてきたのは、あの剣ではありません。
+STORY_C6_CAMP2_03,是把最後一根香腸分我一半的那隻狗。,It was the dog who gave me half of his last sausage.,最後のソーセージを半分くれた、あの犬にです。
+STORY_C6_CAMP2_04,我是輸給了你的樹枝。不是劍。,I lost to your stick. Not to the sword.,俺が負けたのは、お前の枝にだ。剣にじゃない。
+STORY_C6_CAMP2_05,我說過別戴王冠。可是你戴著，倒也不難看。,I told you not to wear that crown. But on you… it does not look so bad.,王冠はやめなさいと言ったわね。でも、あなたなら悪くないわ。
+STORY_C6_CAMP2_06,……嗯。那我當金毛就好。大家，明天也一起嗎？,…Okay. Then I'll just be Goldie. Everyone—together again tomorrow?,……うん。ぼくはゴールデンでいいや。みんな、あしたも一緒？
+STORY_C6_CAMP2_07,阿瓦隆是我的故鄉。我帶你們去。,Avalon is my home. I shall guide you there.,アヴァロンはわたくしの故郷です。ご案内しましょう。
+STORY_C6_CAMP2_08,還有，梅林爺爺，你樹枝丟得很準喔！,"Oh, and Grandpa Merlin—you throw a really good stick!",それとマーリンじいちゃん、枝投げ、すっごく上手だね！
+STORY_C6_CAMP2_09,……這、這孩子！,"…W-why, this pup!",……こ、この子は！
+STORY_C6L5_BEFORE_01,穿過這片蘋果林，就是阿瓦隆。,Beyond this apple grove lies Avalon.,このリンゴの林をぬければ、アヴァロンです。
+STORY_C6L5_BEFORE_02,影子騎士、鬼火，還有……以前的敵人？,"Shadow knights, wisps, and… enemies from before?",影の騎士、鬼火、それに……前の敵たち？
+STORY_C6L5_BEFORE_03,是劍鞘造出的幻影！全部打散吧！,Illusions made by the scabbard! Scatter them all!,鞘がつくったまぼろしよ！ぜんぶ散らしなさい！
+STORY_C6L5_AFTER_01,劍鞘只會照出主人害怕的東西。,The scabbard only shows what its bearer fears.,鞘がうつすのは、持ち主がおそれるものだけ。
+STORY_C6L5_AFTER_02,莫德雷德怕的……是「全部都贏不了」的自己？,What Mordred fears… is a Mordred who can never win at anything?,モードレッドがこわいのは……「何にも勝てない自分」？
+STORY_C6L5_AFTER_03,去吧，金毛。這次我們全都在你身邊。,"Go on, Goldie. This time we're all right beside you.",行け、ゴールデン。今度は全員、お前のそばにいる。
+STORY_C6L6_BEFORE_01,終於來了。這裡，劍鞘的力量最強。,"At last. Here, the scabbard's power is at its strongest.",やっと来たか。ここでは、鞘の力がもっとも強い。
+STORY_C6L6_BEFORE_02,莫德雷德，我們不一定要打的。,"Mordred, we don't have to fight.",モードレッド、たたかわなくてもいいんだよ。
+STORY_C6L6_BEFORE_03,少廢話！打倒你，石頭就會承認我！,"Enough! When I beat you, the stone will have to accept me!",だまれ！お前をたおせば、岩はぼくをみとめる！
 STORY_C6L6_BEFORE_04,劍鞘的護盾，要靠大家一起打破！,We'll shatter the scabbard's ward together!,鞘の護りは、みんなで力を合わせて破るぞ！
-STORY_C6L6_BEFORE_05,大家，上吧！,"Everyone, let's go!",みんな、行くよー！
-STORY_C6L6_AFTER_01,劍鞘裂開了，影子大軍化成落葉飛走。,"The scabbard cracked, and the shadow army drifted away like leaves.",鞘にひびが入り、影の軍勢は落ち葉となって舞い散りました。
-STORY_C6L6_AFTER_02,……為甚麼？為甚麼寶劍選的是你？,…Why? Why did the sword choose you?,……なぜだ？なぜ宝剣はおまえを選んだ？
-STORY_C6L6_AFTER_03,我也不知道。我只是追著樹枝跑而已。,I don't know either. I was just chasing a stick.,ぼくもわかんない。ただ木の枝を追いかけてただけだもん。
-STORY_C6L6_AFTER_04,可是你練劍的樣子很帥喔。一起當騎士吧？,But you look super cool swinging a sword. Wanna be knights together?,でもきみの剣さばき、すごくカッコよかったよ。一緒に騎士やろうよ？
-STORY_C6L6_AFTER_05,……你這隻傻狗。,…You goofy little dog.,……ほんとにお人好しな犬だ。
-STORY_C6L6_AFTER_06,戰爭結束了。金毛來到阿瓦隆的湖邊。,"The battle ended, and Goldie walked to Avalon's lakeside.",戦いが終わり、ゴールデンはアヴァロンの湖畔へやって来ました。
-STORY_C6L6_AFTER_07,金毛，要照約定把石中劍和劍鞘一起交還給阿瓦隆之湖了嗎？,"Goldie, are you ready to return both Excalibur and the scabbard to Avalon's lake as promised?",ゴールデン、約束どおりエクスカリバーと鞘をアヴァロンの湖へお返しになるのですね？
-STORY_C6L6_AFTER_08,嗯！我找到了比寶劍更重要的東西。,Yep! I found something way more important than a sword.,うん！宝剣よりもっと大切なものを見つけたから。
-STORY_C6L6_AFTER_09,……是甚麼呢？,…And what might that be?,……それは何ですか？
-STORY_C6L6_AFTER_10,是大家！,All of you!,みんなだよ！
-STORY_C6L6_AFTER_11,從此，圓桌多了好多位子，每個位子都坐著朋友。,"From then on, the Round Table grew new seats—every one filled by a friend.",それから円卓の席はもっと増え、どの席にも大切な仲間が座りました。
-STORY_C6L6_AFTER_12,……今天的巡邏，就交給我吧。,…Leave today's patrol to me.,……今日の見回りは、俺に任せろ。
-STORY_C6L6_AFTER_13,夕陽下，國王又開始追著樹枝跑了。,"Under the golden sunset, the king chased a stick once more.",夕焼けの下、王さまはまた木の枝を追いかけて駆け出しました。
-STORY_C6L6_AFTER_14,莫德雷德看了一眼那根樹枝，悄悄搖了搖尾巴。,Mordred glanced at the flying stick—and quietly wagged his tail.,モードレッドはその枝をちらりと見て、こっそりしっぽを振りました。
+STORY_C6L6_BEFORE_05,大家，上吧！,"Everyone, let's go!",みんな、行こう！
+STORY_C6L6_AFTER_01,劍鞘裂開了，影子大軍化成落葉飛走。,"The scabbard cracked, and the shadow army blew away as falling leaves.",鞘がわれ、影の軍は落ち葉になって飛んでいきました。
+STORY_C6L6_AFTER_02,……我練了一千次。為甚麼不是我？,…I practised a thousand times. Why was it not me?,……千回、けいこした。どうして、ぼくじゃないんだ？
+STORY_C6L6_AFTER_03,因為石頭上，還有第二行字。,Because the stone bears a second line.,岩には、二行目の文字があるからです。
+STORY_C6L6_AFTER_04,青苔底下刻著：「放得下此劍者，才是王。」,"Under the moss it read: ""Whoso can lay this sword down is the true king.""",こけの下には、こう刻まれていました。「この剣を手放せる者こそ、王」
+STORY_C6L6_AFTER_05,石頭只對不想要劍的放手。你太想要了。,The stone lets go only for one who does not want the sword. You wanted it too much.,岩は、剣をほしがらぬ者にだけ手をはなします。あなたは、ほしがりすぎました。
+STORY_C6L6_AFTER_06,……那我這一千次，算甚麼？,…Then what were my thousand times worth?,……なら、ぼくの千回は、何だったんだ？
+STORY_C6L6_AFTER_07,算你保護大家的本事呀！那個不用石頭選。,They're how you learned to protect everyone! No stone has to choose that.,みんなを守る力になったんだよ！それは岩が選ばなくていい。
+STORY_C6L6_AFTER_08,一起當騎士吧？,Be a knight with us?,一緒に騎士をやろうよ？
+STORY_C6L6_AFTER_09,……你這隻傻狗。,…You silly dog.,……ばかな犬だ。
+STORY_C6L6_AFTER_10,戰爭結束了。金毛帶著劍和劍鞘，來到湖邊。,The war was over. Goldie came to the lakeside with the sword and the scabbard.,戦いは終わりました。ゴールデンは剣と鞘を持って、湖へ来ました。
+STORY_C6L6_AFTER_11,先聽清楚。劍一還，老國王靠劍立的約定全都會鬆開。,"Hear me first. Return it, and every pact the old king made by the sword comes undone.",先に聞いて。剣を返せば、先代の王が剣で結んだ約束はみなほどけるわ。
+STORY_C6L6_AFTER_12,那就一個一個重新約。這一次，不用劍。,"Then we'll make them again, one by one. This time, without a sword.",じゃあ、ひとつずつ約束しなおす。今度は、剣なしで。
+STORY_C6L6_AFTER_13,大王……末將捨不得。這是大王拔出來的劍。,My king… I can't bear to. This is the sword you drew.,王さま……私には手ばなせません。王さまが抜いた剣です。
+STORY_C6L6_AFTER_14,那一起拿。我咬這邊，你扶那邊！,"Then we carry it together. I'll bite this end, you hold that one!",じゃあ一緒に持とう。ぼくがこっちをくわえる、そっちを持って！
+STORY_C6L6_AFTER_15,劍和劍鞘，湖都收下了。放得下的小國王。,Sword and scabbard—the lake receives them both. Little king who can let go.,剣も鞘も、湖がたしかに受け取りました。手放せる小さな王さま。
+STORY_C6L6_AFTER_16,我找到了比寶劍更重要的東西。是大家！,I found something more important than a sword. All of you!,剣より大事なものを見つけたんだ。みんなだよ！
+STORY_C6L6_AFTER_17,從此，圓桌多了好多位子，每個位子都坐著朋友。,"From then on the Round Table had many more seats, and a friend in every one.",それから円卓には席がたくさんふえ、どの席にも友だちがすわりました。
+STORY_C6L6_AFTER_18,……今天的巡邏，就交給我吧。,…Leave today's patrol to me.,……今日の見回りは、ぼくにまかせろ。
+STORY_C6L6_AFTER_19,夕陽下，金毛又追著樹枝跑。莫德雷德悄悄搖了尾巴。,"At sunset Goldie chased his stick again. Mordred, very quietly, wagged his tail.",夕日の中、ゴールデンはまた枝を追いかけます。モードレッドはそっとしっぽをふりました。
+STORY_C6L6_AFTER_20,沒有誰注意到：劍沉下去的時候，邊境熄了四盞光。,"No one noticed: as the sword sank, four lights went out along the border.",誰も気づきませんでした。剣がしずんだとき、国ざかいで四つの光がきえたことに。
 STORY_C6_TEASER_01,樹枝又飛了出去。莫德雷德拍拍身旁的空位，等你入座。,"The stick flies again. Mordred pats the empty seat beside him, waiting for you.",また枝が飛んでいきました。モードレッドが隣の空席を叩いて、あなたを待っています。
 STORY_C6_TEASER_02,《黃金騎士》第一部完。秋天，還有新的故事。,The Golden Knight — End of Part One. A new story waits in autumn.,『ゴールデンナイト』第一部 完。秋に、新しい物語が待っています。
 STORY_TIP_15,螃蟹舉起鉗子時打不痛，等牠夾完再打！,"Crabs guard with raised claws—wait till they snap, then strike!",カニがハサミを上げてる間は効きにくいよ。挟んだ後に攻撃！
@@ -420,61 +532,67 @@ STORY_C7L1_BEFORE_01,好多烏鴉！牠們也是來撿樹枝的嗎？,So many cr
 STORY_C7L1_BEFORE_02,不像。牠們在天上繞了整整三天了。,I doubt it. They've been circling for three whole days.,違うようです。もう三日も空を回っています。
 STORY_C7L1_BEFORE_03,完了完了，我們大王真的來了……,"Oh no, oh no. Our king really came...",まずいまずい、うちの大王が本当に来ちゃった……
 STORY_C7L1_BEFORE_04,是鴉王。老國王跟他立過一個約定。,The Crow King. The old king made a pact with him.,カラスの王じゃ。先代の王が彼と約束を結んでおった。
-STORY_C7L1_BEFORE_05,約定？我怎麼從來沒有聽過？,A pact? How come I never heard of it?,約束？そんなの聞いたことないよ？
-STORY_C7L1_BEFORE_06,因為那個約定，是靠那把劍立的。,Because that pact was sealed with the sword.,その約束は、あの剣で結ばれたものじゃからな。
+STORY_C7L1_BEFORE_05,摩根娜說會鬆開的約定……第一個來了。,The pacts Morgana said would come undone… here is the first.,モルガナの言ってた、ほどける約束……ひとつ目が来たんだ。
+STORY_C7L1_BEFORE_06,靠那把劍立的約定，一共有四個。,There were four pacts sealed with that sword.,あの剣で結ばれた約束は、ぜんぶで四つある。
 STORY_C7L1_AFTER_01,牠們不是想打架。牠們是迷路了。,They don't want a fight. They're lost.,けんかしたいんじゃない。迷子なんだ。
 STORY_C7L1_AFTER_02,迷路的時候，誰都會心急。,Anyone gets jumpy when they are lost.,迷子になれば、誰でも焦るものです。
 STORY_C7L1_AFTER_03,一根黑羽毛飄下來，上面寫著：「欠債，還光。」,"A black feather drifts down. It reads: ""Debt due. Pay in light.""",黒い羽根が一枚。「借りは、光で返せ」と書いてあります。
 STORY_C7L1_AFTER_04,還光？可是我沒有光可以還呀。,Pay in light? But I don't have any light.,光で返す？ぼく、光なんて持ってないよ。
-STORY_C7L2_BEFORE_01,救命！牠們說我背叛了三次！,Help! They say I switched sides three times!,助けて！三回も裏切ったって言われてる！
+STORY_C7L2_BEFORE_01,救命！牠們說我偷偷兼差了三次！,Help! They say I took three side jobs behind his back!,助けて！こっそり三回もバイトしたって言われてる！
 STORY_C7L2_BEFORE_02,一次是為了香腸。那次我也在場。,Once was for a sausage. I was there.,一回はソーセージ。その場に私もいました。
 STORY_C7L2_BEFORE_03,另外兩次是餅乾和……更大的餅乾。,The other two were a biscuit and... a bigger biscuit.,あと二回はビスケットと……もっと大きいビスケット。
-STORY_C7L2_BEFORE_04,鴉王甚麼都記帳。一筆也不會漏。,The Crow King writes everything down. He never misses a line.,カラスの王は何でも帳簿につける。一行も漏らさぬ。
+STORY_C7L2_BEFORE_04,這隻烏鴉，原來是鴉王的小帳房。,So this crow was the Crow King's junior bookkeeper all along.,このカラス、カラスの王の見習い帳簿係じゃったか。
 STORY_C7L2_BEFORE_05,那我們去跟他說，烏鴉是我們的朋友！,Then let's go tell him the crow is our friend!,じゃあ言いに行こう。カラスはぼくらの友だちだって！
 STORY_C7L2_AFTER_01,烏鴉被鴉群叼走了。樹上只剩一頁帳本。,The flock carried the crow away. One ledger page was left on a branch.,カラスは群れに連れ去られ、枝に帳簿が一枚だけ残りました。
 STORY_C7L2_AFTER_02,「卡美洛：欠光一道。欠了一整個秋天。」,"""Camelot: owes one light. Overdue all autumn.""",「キャメロット：光ひとすじ。秋じゅう未払い」
-STORY_C7L2_AFTER_03,大王，劍已經還給湖了。,"My king, the sword has gone back to the lake.",王さま、剣はもう湖に返しました。
-STORY_C7L2_AFTER_04,我知道。可是欠人家的，不能假裝沒有。,I know. But we can't pretend we owe nothing.,うん。でも借りたものを、なかったことにはできない。
-STORY_C7_CAMP1_01,沒有劍，我是不是當不了國王了？,"Without the sword, can I still be king?",剣がなかったら、ぼくはもう王さまじゃないのかな？
+STORY_C7L2_AFTER_03,下面還有三行。月光、海、火。全是老國王簽的。,Three more lines below. Moonlight. Sea. Fire. All signed by the old king.,下にまだ三行ある。月の光、海、火。みな先代の王の署名じゃ。
+STORY_C7L2_AFTER_04,大王，劍已經還給湖了。,"My king, the sword has gone back to the lake.",王さま、剣はもう湖に返しました。
+STORY_C7L2_AFTER_05,我知道。可是欠人家的，不能假裝沒有。,I know. But we can't pretend we owe nothing.,うん。でも借りたものを、なかったことにはできない。
+STORY_C7_CAMP1_01,沒有劍，四筆帳……我還得起嗎？,"No sword, and four debts… can I ever pay them?",剣もないのに、借りが四つ……ぼくに返せるかな？
 STORY_C7_CAMP1_02,大王，我從來沒有記過誰欠我香腸。,"My king, I have never kept count of who owes me sausages.",王さま、私は誰にソーセージを貸したか数えたことがありません。
 STORY_C7_CAMP1_03,咦？為甚麼不記？,Huh? Why not?,え？どうして数えないの？
 STORY_C7_CAMP1_04,因為那些香腸不是借出去的，是送的。,Because those sausages were never loans. They were gifts.,貸したのではなく、あげたものだからです。
 STORY_C7_CAMP1_05,嗯。帳本記不了禮物。記住這一句。,Mm. A ledger cannot hold a gift. Remember that.,うむ。帳簿に贈り物は書けぬ。覚えておくのじゃ。
 STORY_C7_CAMP1_06,營火好亮……等一下。營火會發光！,The campfire is so bright... wait. A campfire shines!,たき火、明るいなあ……待って。たき火は光るんだ！
-STORY_C7L3_BEFORE_01,被告：為了零食，背叛三次。認不認？,"The accused: three betrayals, all for snacks. Do you confess?",被告。おやつのために三度の裏切り。認めるか？
+STORY_C7L3_BEFORE_01,被告：我的小帳房。為了零食兼差三次。認不認？,"The accused: my junior bookkeeper. Three side jobs, all for snacks. Do you confess?",被告、わが見習い帳簿係。おやつのためにバイト三度。認めるか？
 STORY_C7L3_BEFORE_02,認……可是第四次我沒有走。,"I do... but the fourth time, I stayed.",認めます……でも四回目は、逃げませんでした。
 STORY_C7L3_BEFORE_03,第四次沒有記在帳上。不算。,The fourth time is not in the ledger. It does not count.,四回目は帳簿にない。数に入らぬ。
 STORY_C7L3_BEFORE_04,那就現在記。我來當證人！,Then write it down now. I'll be the witness!,じゃあ今つけて。ぼくが証人になる！
 STORY_C7L3_BEFORE_05,沒有劍的小狗，拿甚麼作證？,A pup with no sword. What is your word worth?,剣を持たぬ子犬が、何をもって証言する？
-STORY_C7L3_AFTER_01,烏鴉幫我們看過路，也分過牠的餅乾。,The crow scouted for us. It even shared its biscuit.,カラスは道を見てくれた。ビスケットも分けてくれたよ。
-STORY_C7L3_AFTER_02,那塊餅乾……我本來是想自己吃的。,That biscuit... I was going to eat it myself.,あのビスケット……本当は自分で食べるつもりだった。
-STORY_C7L3_AFTER_03,哼。帳先放著。債呢？光在哪裡？,Hmph. The case can wait. And the debt? Where is the light?,ふん。裁きは保留だ。借りはどうした。光はどこだ？
-STORY_C7L3_AFTER_04,請到山丘上來。今晚就還給你。,Come up to the hill. I'll pay you back tonight.,丘の上に来て。今夜、返すから。
-STORY_C7L4_BEFORE_01,山丘是暗的。你在戲弄一位國王。,The hill is dark. You are mocking a king.,丘は暗い。王をからかっておるのか。
-STORY_C7L4_BEFORE_02,我不會讓劍發光。我只有一根樹枝。,I can't make a sword shine. All I have is a stick.,剣は光らせられない。ぼくには枝が一本あるだけ。
-STORY_C7L4_BEFORE_03,那就用你的國家來抵債！,Then your kingdom will pay the debt!,ならばお前の国で払ってもらう！
-STORY_C7L4_BEFORE_04,大王，先陪他把氣出完吧。,"My king, let him get it out of his system first.",王さま、まずは気がすむまで付き合いましょう。
-STORY_C7L4_BEFORE_05,好！鴉王，來玩！玩完再看我的光！,"Okay! Crow King, let's play! Then I'll show you my light!",うん！カラスの王、遊ぼう！終わったら光を見せるよ！
-STORY_C7L4_AFTER_01,金毛把樹枝插在山丘上。大家一人點了一盞營火燈。,Goldie planted the stick on the hill. Everyone lit a campfire lantern.,ゴールデンは丘に枝を立て、みんなが一つずつ灯りをともしました。
-STORY_C7L4_AFTER_02,一盞、十盞、一百盞。整座山丘亮得像一顆星。,"One, ten, a hundred. The whole hill glowed like a star.",一つ、十、百。丘はまるごと星のように輝きました。
-STORY_C7L4_AFTER_03,……這不是劍的光。,...This is not the light of a sword.,……これは、剣の光ではないな。
-STORY_C7L4_AFTER_04,是大家的光。以後每年秋天都點。,It's everyone's light. We'll light it every autumn.,みんなの光だよ。これから毎年、秋にともすね。
-STORY_C7L4_AFTER_05,這一筆，帳上要怎麼記？,And how shall I enter this in the ledger?,この一件、帳簿にはどう書けばよい？
-STORY_C7L4_AFTER_06,不用記。這不是欠的，是送的。,No need. This is not owed. It is given.,書かなくて結構。これは借りではなく、贈り物です。
-STORY_C7L4_AFTER_07,鴉王把寫著「卡美洛」的那一頁撕了下來。,"The Crow King tore out the page marked ""Camelot"".",カラスの王は「キャメロット」と書かれた頁を破り取りました。
-STORY_C7L4_AFTER_08,帳本不記禮物。小狗國王，明年見。,"A ledger does not record gifts. Pup king, see you next year.",帳簿に贈り物は書かぬ。子犬の王よ、また来年。
-STORY_C7L4_AFTER_09,大王！這次沒有零食，我也想留下來！,"My king! No snacks this time, and I still want to stay!",大王！今回はおやつなしでも、ここにいたいです！
+STORY_C7L3_AFTER_01,大王，我有記。我自己的小帳本，每一筆都在。,"My king, I did keep books. Every line is in my own little ledger.",大王、つけてあります。ぼくの小さな帳簿に、ぜんぶ。
+STORY_C7L3_AFTER_02,「金毛：給餅乾一塊。要我做的事：無。」,"""Goldie: gave one biscuit. Asked in return: nothing.""",「ゴールデン：ビスケット一枚くれた。たのまれた事：なし」
+STORY_C7L3_AFTER_03,「無」？帳上怎麼可以有「無」？,"""Nothing""? How can a ledger hold a ""nothing""?",「なし」？帳簿に「なし」があってたまるか？
+STORY_C7L3_AFTER_04,我也不會記。所以那一欄，我一直空著。,I didn't know how to enter it either. So I left that column blank.,ぼくも書き方がわからなくて。その欄は、ずっと空けてあります。
+STORY_C7L3_AFTER_05,哼。這案先放著。債呢？光在哪裡？,Hmph. The case can wait. And the debt? Where is the light?,ふん。裁きは保留だ。借りはどうした。光はどこだ？
+STORY_C7L3_AFTER_06,請到山丘上來。今晚就還給你。,Come up to the hill. I'll pay you back tonight.,丘の上に来て。今夜、返すから。
+STORY_C7L4_BEFORE_01,看！我在山丘上生了一堆營火！,Look! I lit a campfire on the hill!,見て！丘の上にたき火をたいたよ！
+STORY_C7L4_BEFORE_02,一堆？你當我的鴉群是飛蛾嗎？,One fire? Do you take my flock for moths?,ひとつ？わが群れを蛾だと思っておるのか？
+STORY_C7L4_BEFORE_03,劍的光照得到海邊。你的火，照不到麥田！,The sword's light reached the sea. Your fire cannot even reach the wheat field!,剣の光は海までとどいた。お前の火は、麦畑にもとどかぬ！
+STORY_C7L4_BEFORE_04,那就用你的國家來抵債！,Then your kingdom will pay the debt!,ならばお前の国で払ってもらう！
+STORY_C7L4_BEFORE_05,大王，先陪他把氣出完吧。,"My king, let him get it out of his system first.",王さま、まずは気がすむまで付き合いましょう。
+STORY_C7L4_BEFORE_06,好！鴉王，來玩！玩完我再想辦法！,"Okay! Crow King, let's play! I'll think of something after!",うん！カラスの王、遊ぼう！そのあと、また考える！
+STORY_C7L4_AFTER_01,一堆營火不夠……我沒有別的光了。,One campfire isn't enough… and I have no other light.,たき火ひとつじゃ足りない……ほかに光なんてないよ。
+STORY_C7L4_AFTER_02,這時，山腳下亮起了一盞燈。然後是第二盞。,"Just then, a lamp lit at the foot of the hill. Then a second.",そのとき、丘のふもとに灯りがひとつ。そして、ふたつ。
+STORY_C7L4_AFTER_03,是卡美洛的居民。每一隻狗，都提著自家的燈。,It was the citizens of Camelot. Every dog carried a lamp from home.,キャメロットのみんなでした。どの犬も、家の灯りをさげています。
+STORY_C7L4_AFTER_04,大王，他們說：上次開錯了門。這次來開燈。,"My king, they say: last time they opened the wrong gate. This time, they open their lamps.",王さま、みんなが言っています。前は門をまちがえた。今度は灯りをつける、と。
+STORY_C7L4_AFTER_05,一盞、十盞、一百盞。整座山丘亮得像一顆星。,"One, ten, a hundred. The whole hill glowed like a star.",一つ、十、百。丘はまるごと星のように輝きました。
+STORY_C7L4_AFTER_06,……這不是劍的光。,...This is not the light of a sword.,……これは、剣の光ではないな。
+STORY_C7L4_AFTER_07,是大家的光。以後每年秋天都點。,It's everyone's light. We'll light it every autumn.,みんなの光だよ。これから毎年、秋にともすね。
+STORY_C7L4_AFTER_08,這一筆，帳上要怎麼記？,And how shall I enter this in the ledger?,この一件、帳簿にはどう書けばよい？
+STORY_C7L4_AFTER_09,不用記。這不是欠的，是送的。,No need. This is not owed. It is given.,書かなくて結構。これは借りではなく、贈り物です。
+STORY_C7L4_AFTER_10,大王，那一欄空著就好。我教你。,"My king, just leave that column blank. I can show you how.",大王、その欄は空けておけばいいんです。教えますよ。
+STORY_C7L4_AFTER_11,鴉王把寫著「卡美洛」的那一頁撕了下來。,"The Crow King tore out the page marked ""Camelot"".",カラスの王は「キャメロット」と書かれた頁を破り取りました。
+STORY_C7L4_AFTER_12,帳本不記禮物。小狗國王，明年見。,"A ledger does not record gifts. Pup king, see you next year.",帳簿に贈り物は書かぬ。子犬の王よ、また来年。
+STORY_C7L4_AFTER_13,下一行是月光。那一筆，欠的不只是你。,The next line is moonlight. And that debt is not yours alone.,次の行は月の光だ。その借りは、お前ひとりのものではない。
+STORY_C7L4_AFTER_14,大王！這次沒有零食，我也想留下來！,"My king! No snacks this time, and I still want to stay!",大王！今回はおやつなしでも、ここにいたいです！
 STORY_C7_TEASER_01,鴉群回家的那一晚，石陣那邊傳來一聲長長的狼嚎。,"The night the crows flew home, a long howl rose from the stone circle.",群れが帰った夜、石の輪の方から長い遠吠えが聞こえました。
-STORY_C7_TEASER_02,……那個聲音。是教我「最強才配當王」的人。,...That voice. The one who taught me only the strongest may rule.,……あの声。「最強の者だけが王だ」と教えた者だ。
-STORY_L5_BEFORE_04,要是讓我們大王知道我在這裡打工……,If our king finds out I am moonlighting here...,ここで働いてるって大王に知られたら……
-STORY_C4_CAMP2_06,這紋章不是他自己刻的。有誰給了他。,He did not carve this crest himself. Someone gave it to him.,この紋章は自分で彫ったものではない。誰かが与えたのじゃ。
-STORY_C4_CAMP1_06,聽說有誰一直在外面替泡泡擋著海。,They say someone outside has been holding back the sea for the bubble.,誰かが外で、泡のために海を支えているそうです。
-STORY_C3L3_AFTER_04,你們有沒有問過，圓桌底下是甚麼？,Has anyone ever asked what lies beneath the Round Table?,円卓の下に何があるか、尋ねたことはありますか？
+STORY_C7_TEASER_02,……那個聲音。老國王答應過牠：下一個王，是牠的學生。,...That voice. The old king promised him: the next king would be his pupil.,……あの声。先代の王は約束した。次の王は、あの方の弟子だと。
+STORY_C7_TEASER_03,……那個學生，就是我。,...That pupil was me.,……その弟子が、ぼくだ。
 SPEAKER_MOON_WOLF,月狼王,Moon Wolf King,月狼の王
 STORY_C8_PROLOGUE_01,鴉群回家之後，卡美洛的夜晚多了一百盞小燈。,"After the crows went home, Camelot's nights had a hundred little lamps.",カラスたちが帰ったあと、キャメロットの夜に百の小さな灯りがともりました。
 STORY_C8_PROLOGUE_02,可是月光石陣那邊，每晚都傳來狼嚎。,"But from the Moonstone Circle, a wolf howled every night.",けれど月光の石陣から、毎晩オオカミの遠吠えが聞こえます。
 STORY_C8_PROLOGUE_03,很久以前，老國王和月狼王在石陣立過約定。,"Long ago, the old king made a pact with the Moon Wolf King at the stones.",ずっと昔、先代の王は石陣で月狼の王と約束を結びました。
-STORY_C8_PROLOGUE_04,狼群不越過石陣。條件是：最強的那一個帶領卡美洛。,"The pack stays beyond the stones, as long as the strongest one leads Camelot.",群れは石陣を越えない。ただし、いちばん強い者がキャメロットを率いること。
+STORY_C8_PROLOGUE_04,狼群不越過石陣。條件是：下一個王，由月狼王來教。,The pack stays beyond the stones—so long as the Moon Wolf King trains the next king.,群れは石陣を越えない。ただし、次の王は月狼の王が育てること。
 STORY_C8_PROLOGUE_05,劍回到湖裡的那一天，石陣上的月光也熄了。,"The day the sword went back to the lake, the moonlight on the stones went out.",剣が湖に帰ったその日、石陣の月の光も消えました。
 STORY_C8L1_BEFORE_01,金毛，石陣的月光熄了。狼群正在過來。,"Goldie, the moonlight on the stones is gone. The pack is coming.",ゴールデン、石陣の月の光が消えました。群れが来ます。
 STORY_C8L1_BEFORE_02,是因為我把劍還給妳了嗎？,Is it because I gave the sword back to you?,ぼくが剣を返したから？
@@ -482,9 +600,9 @@ STORY_C8L1_BEFORE_03,劍沒有錯。只是有人還在等一個答案。,The swo
 STORY_C8L1_BEFORE_04,……是我的老師。月狼王。,...My teacher. The Moon Wolf King.,……ぼくの先生だ。月狼の王。
 STORY_C8L1_BEFORE_05,腳印很新。牠們已經到湖邊了。,The tracks are fresh. They have already reached the lake.,足あとは新しい。もう湖まで来ている。
 STORY_C8L1_AFTER_01,這些影子狼只是來探路的。,These shadow wolves only came to scout.,この影オオカミは、道を調べに来ただけだね。
-STORY_C8L1_AFTER_02,他教過我：走在最前面的，一定要最強。,He taught me: whoever walks in front must be the strongest.,先生は言った。先頭を歩く者は、いちばん強くなければならないと。
-STORY_C8L1_AFTER_03,我們大王走在最前面，是因為他跑得最快。,Our king walks in front because he runs the fastest.,うちの王さまが先頭なのは、いちばん足が速いからです。
-STORY_C8L1_AFTER_04,而且前面的樹枝最多！,And the front has the most sticks!,それに、前のほうが枝がいっぱいあるんだ！
+STORY_C8L1_AFTER_02,他教了我十年，要我當下一個王。,"He trained me for ten years, to be the next king.",先生は十年、ぼくを育てた。次の王にするために。
+STORY_C8L1_AFTER_03,「不是你。」那句話，也毀了他的約定。,"""Not you."" Those two words broke his pact as well.",「お前ではない」。あのひとことは、先生の約束もこわした。
+STORY_C8L1_AFTER_04,所以這一筆，老國王欠的是你們兩個。,So this debt… the old king owes it to both of you.,じゃあこの借りは……先代の王が、ふたりに借りてるんだ。
 STORY_C8L2_BEFORE_01,莫德雷德。你居然在替撿樹枝的狗巡邏？,Mordred. You patrol for a dog who fetches sticks?,モードレッド。枝を拾う犬のために見回りをしているのか？
 STORY_C8L2_BEFORE_02,我是自己要來的。沒有人命令我。,I came because I wanted to. Nobody ordered me.,ぼくは自分で来た。誰にも命令されていない。
 STORY_C8L2_BEFORE_03,最強的才配帶路。這是我教你的第一課。,Only the strongest may lead. That was my first lesson to you.,いちばん強い者だけが道を示す。最初に教えたはずだ。
@@ -500,20 +618,23 @@ STORY_C8_CAMP1_03,那你現在還在等嗎？,Are you still waiting now?,じゃ�
 STORY_C8_CAMP1_04,……你問問題的方式，真的很討厭。,...I really hate the way you ask questions.,……おまえの聞き方は、本当に嫌いだ。
 STORY_C8_CAMP1_05,老國王從來沒有贏過月狼王。一次也沒有。,The old king never once beat the Moon Wolf King. Not once.,先代の王は月狼の王に一度も勝てなんだ。ただの一度もじゃ。
 STORY_C8_CAMP1_06,可是他們一起嚎過。我在門外聽見的。,But they howled together. I heard it from outside the door.,でも、一緒に遠吠えをしていました。扉の外で聞いたのです。
-STORY_C8L3_BEFORE_01,哎呀，整個狼群都圍到我的塔下來了。,Oh my. The whole pack has gathered under my tower.,あらあら、群れがまるごと私の塔の下に集まったわね。
-STORY_C8L3_BEFORE_02,牠們在等月亮。也在等我們犯錯。,They are waiting for the moon. And for us to slip.,月を待っている。そして、こちらの失敗も待っている。
-STORY_C8L3_BEFORE_03,讓我去。我的老師，我自己面對。,Let me go. He is my teacher. I will face him myself.,ぼくが行く。ぼくの先生だ。自分で向き合う。
-STORY_C8L3_BEFORE_04,不行。你已經不是一個人了。,No. You are not alone anymore.,だめ。もう、ひとりじゃないんだから。
-STORY_C8L3_BEFORE_05,圓桌的規矩：要去，就一起去。,"Round Table rule: if we go, we go together.",円卓の決まりです。行くなら、みんなで行く。
-STORY_C8L3_AFTER_01,牠們……讓路了。,They... stepped aside.,群れが……道をあけた。
+STORY_C8_CAMP1_07,……這是我的帳。不該由你們來還。,...This debt is mine. It should not be yours to pay.,……これはぼくの借りだ。おまえたちが返すものじゃない。
+STORY_C8L3_BEFORE_01,大王！莫德雷德的鋪蓋是空的！,My king! Mordred's bedroll is empty!,王さま！モードレッドの寝床がからっぽです！
+STORY_C8L3_BEFORE_02,巡邏表上只有一行：「今晚，石陣。一個人。」,"One line on the patrol sheet: ""Tonight. The stones. Alone.""",見回り表に一行だけ。「今夜、石陣。ひとりで」
+STORY_C8L3_BEFORE_03,哎呀，整個狼群都圍到我的塔下來了。,Oh my. The whole pack has gathered under my tower.,あらあら、群れがまるごと私の塔の下に集まったわね。
+STORY_C8L3_BEFORE_04,他想一個人把帳還掉。跟以前一樣，全都自己扛。,He means to pay it alone. Same as ever—carrying everything by himself.,ひとりで借りを返す気だ。昔と同じだ、ぜんぶ自分でしょいこむ。
+STORY_C8L3_BEFORE_05,不行。他已經不是一個人了。,No. He is not alone anymore.,だめ。もう、ひとりじゃないんだから。
+STORY_C8L3_BEFORE_06,圓桌的規矩：要去，就一起去。,"Round Table rule: if we go, we go together.",円卓の決まりです。行くなら、みんなで行く。
+STORY_C8L3_AFTER_01,狼群……讓路了。,The pack... stepped aside.,群れが……道をあけた。
 STORY_C8L3_AFTER_02,狼只替牠們認可的對手讓路。,Wolves only step aside for those they respect.,オオカミは、認めた相手にしか道をあけない。
-STORY_C8L3_AFTER_03,去吧。月亮快到石陣正上方了。,Go on. The moon is almost above the stones.,行きなさい。月がもうすぐ石陣の真上よ。
+STORY_C8L3_AFTER_03,快去。他已經一個人站在石陣裡了。,"Hurry. He is already standing in the stone circle, alone.",急ぎなさい。あの子はもう、ひとりで石陣に立っているわ。
 STORY_C8L3_AFTER_04,走！大家一起去，一個也不能少！,Come on! All of us together. Nobody stays behind!,行こう！みんな一緒だよ。ひとりも欠けちゃだめ！
-STORY_C8L4_BEFORE_01,我說過：一個人來。,I said: come alone.,言ったはずだ。ひとりで来いと。
-STORY_C8L4_BEFORE_02,我是一個人來的。他們是自己跟來的。,I did come alone. They just followed on their own.,ひとりで来たよ。みんなは勝手について来たんだ。
-STORY_C8L4_BEFORE_03,那就證明給我看。你憑甚麼走在最前面？,Then prove it. What gives you the right to walk in front?,ならば見せてみろ。なぜおまえが先頭を歩く？
-STORY_C8L4_BEFORE_04,老師！這一場，我站在他這一邊！,"Teacher! This time, I stand on his side!",先生！この勝負、ぼくは彼の側に立つ！
-STORY_C8L4_BEFORE_05,月狼王，來玩！贏的人教輸的人嚎！,"Moon Wolf King, let's play! The winner teaches the loser to howl!",月狼の王、遊ぼう！勝ったほうが、負けたほうに遠吠えを教えるの！
+STORY_C8L4_BEFORE_01,老師。我一個人來了。約定由我來還！,Teacher. I came alone. I will settle the pact myself!,先生。ひとりで来ました。約束は、ぼくが果たす！
+STORY_C8L4_BEFORE_02,你還不了。你不是王。讓王來。,You cannot. You are not the king. Send me the king.,おまえには無理だ。おまえは王ではない。王をよこせ。
+STORY_C8L4_BEFORE_03,我來了！不過不是一個人。他們自己跟來的。,"Here I am! Not alone, though. They all followed on their own.",来たよ！ひとりじゃないけど。みんな勝手について来たんだ。
+STORY_C8L4_BEFORE_04,那就證明給我看。你憑甚麼走在最前面？,Then prove it. What gives you the right to walk in front?,ならば見せてみろ。なぜおまえが先頭を歩く？
+STORY_C8L4_BEFORE_05,老師！這一場，我站在他這一邊！,"Teacher! This time, I stand on his side!",先生！この勝負、ぼくは彼の側に立つ！
+STORY_C8L4_BEFORE_06,月狼王，來玩！贏的人教輸的人嚎！,"Moon Wolf King, let's play! The winner teaches the loser to howl!",月狼の王、遊ぼう！勝ったほうが、負けたほうに遠吠えを教えるの！
 STORY_C8L4_AFTER_01,金毛仰起頭，對著月亮嚎了一聲。難聽極了。,Goldie lifted his head and howled at the moon. It sounded terrible.,ゴールデンは顔を上げ、月に向かって遠吠えしました。ひどい声でした。
 STORY_C8L4_AFTER_02,貝德維爾跟著嚎。蘭斯洛特也嚎。沒有一個在調上。,Bedivere joined in. So did Lancelot. Not one of them was in tune.,ベディヴィアも、ランスロットも続きます。誰ひとり音が合いません。
 STORY_C8L4_AFTER_03,哈哈哈！我一百年沒聽過這麼難聽的嚎叫！,Ha ha ha! I have not heard a howl this awful in a hundred years!,はっはっは！こんなにひどい遠吠えは百年ぶりだ！
@@ -522,14 +643,15 @@ STORY_C8L4_AFTER_05,是嚎得最難聽，大家還願意跟著嚎的那一隻。
 STORY_C8L4_AFTER_06,老師。這個紋章，還給你。,Teacher. This crest. I am giving it back.,先生。この紋章は、お返しします。
 STORY_C8L4_AFTER_07,這一次是我自己選的。不是等著被選。,This time I chose for myself. I did not wait to be chosen.,今度は自分で選んだ。選ばれるのを待ったんじゃない。
 STORY_C8L4_AFTER_08,石陣裡你的位子，我替你留著。想嚎就回來。,Your place among the stones stays yours. Come back whenever you want to howl.,石陣のおまえの場所は空けておく。吠えたくなったら帰って来い。
-STORY_C8L4_AFTER_09,約定改一下：誰想嚎，就一起嚎！,"Let's change the pact: anyone who wants to howl, howls together!",約束を変えよう。吠えたい人は、みんなで一緒に吠える！
+STORY_C8L4_AFTER_09,老國王欠我一個學生。你還了我一個會自己選的。,The old king owed me a pupil. You gave me back one who chooses for himself.,先代の王は弟子をひとり借りていた。おまえは、自分で選ぶ弟子を返してくれた。
+STORY_C8L4_AFTER_10,約定改一下：誰想嚎，就一起嚎！,"Let's change the pact: anyone who wants to howl, howls together!",約束を変えよう。吠えたい人は、みんなで一緒に吠える！
 STORY_C8_TEASER_01,那一晚，湖面浮起一顆顆發光的泡泡。,"That night, glowing bubbles rose to the surface of the lake, one by one.",その夜、湖に光る泡がひとつ、またひとつ浮かんできました。
 STORY_C8_TEASER_02,是里昂尼斯的泡泡……水母女皇快撐不住了。,Bubbles from Lyonesse... The Jellyfish Queen cannot hold on much longer.,リオネスの泡です……クラゲの女王が、もう支えきれません。
 SPEAKER_JELLYFISH_QUEEN,水母女皇,Jellyfish Queen,クラゲの女王
 STORY_C9_PROLOGUE_01,狼群學會新的嚎法之後，邊境安靜了三天。,"After the pack learned a new way to howl, the border was quiet for three days.",群れが新しい遠吠えを覚えてから、国ざかいは三日間しずかでした。
 STORY_C9_PROLOGUE_02,第四天，湖面、井裡、連湯碗裡，都冒出發光的泡泡。,"On the fourth day, glowing bubbles rose in the lake, the well, even the soup.",四日目、湖にも井戸にも、スープのお皿にも、光る泡が浮かびました。
-STORY_C9_PROLOGUE_03,很久以前，老國王把劍鞘的魔法借給了里昂尼斯。,"Long ago, the old king lent the magic of the scabbard to Lyonesse.",ずっと昔、先代の王は剣のさやの魔法をリオネスに貸しました。
-STORY_C9_PROLOGUE_04,魔法撐著一個大泡泡。泡泡裡，住著整個海底的居民。,The magic held up one great bubble. Everyone under the sea lived inside it.,魔法は大きな泡を支えました。その中に、海の底のみんなが暮らしています。
+STORY_C9_PROLOGUE_03,很久以前，老國王用劍的魔法，替里昂尼斯撐起大泡泡。,"Long ago, the old king used the sword's magic to hold up a great bubble for Lyonesse.",ずっと昔、先代の王は剣の魔法で、リオネスに大きな泡を張りました。
+STORY_C9_PROLOGUE_04,水母女皇在外面擋海。老國王每年送一船糧食。,The Jellyfish Queen held back the sea outside. Each year the old king sent a ship of grain.,クラゲの女王が外で海をおさえ、先代の王は毎年、食料の船を送りました。
 STORY_C9_PROLOGUE_05,劍回到湖裡之後，泡泡一天比一天薄。,"Since the sword went back to the lake, the bubble grew thinner every day.",剣が湖に帰ってから、泡は日ごとに薄くなっていきました。
 STORY_C9L1_BEFORE_01,海灘上全是泡泡！連我的豎琴裡都有！,The beach is covered in bubbles! There are some inside my harp!,浜辺じゅう泡だらけ！ぼくの竪琴の中にまで！
 STORY_C9L1_BEFORE_02,那是里昂尼斯的求救信號。大泡泡在漏氣。,That is a call for help from Lyonesse. The great bubble is leaking.,リオネスからの助けを呼ぶ合図じゃ。大きな泡から空気がもれておる。
@@ -544,26 +666,32 @@ STORY_C9L2_BEFORE_01,女皇一個人在外面擋著海，一百天沒睡了。,T
 STORY_C9L2_BEFORE_02,一百天？我一天要睡三次耶！,A hundred days? I need three naps a day!,百日？ぼくなんて一日に三回は寝るのに！
 STORY_C9L2_BEFORE_03,誰在那裡吵？陸上的，回去！這裡不需要你們。,"Who is making that noise? Land folk, go home! You are not needed here.",そこで騒いでいるのは誰？陸の者は帰りなさい！ここに用はないわ。
 STORY_C9L2_BEFORE_04,女皇陛下，我們是來幫忙的。,"Your Majesty, we came to help.",女王さま、ぼくたちは手伝いに来たんです。
-STORY_C9L2_BEFORE_05,幫忙？上一個說要幫忙的，把劍丟回湖裡了！,Help? The last one who offered help threw the sword back in the lake!,手伝い？前にそう言った者は、剣を湖に投げ返したのよ！
+STORY_C9L2_BEFORE_05,崔斯坦？那個跑去學唱歌的小短腿？,Tristan? The stubby-legged pup who ran off to learn singing?,トリスタン？歌を習いに飛び出した、あの短足の子？
+STORY_C9L2_BEFORE_06,幫忙？上一個說要幫忙的，把劍丟回湖裡了！,Help? The last one who offered help threw the sword back in the lake!,手伝い？前にそう言った者は、剣を湖に投げ返したのよ！
 STORY_C9L2_AFTER_01,女皇的觸手一直舉著。放下一根，泡泡就凹下去一塊。,"The Queen kept every tentacle raised. If one came down, the bubble dented.",女王は足をずっと上げたまま。一本下ろせば、泡がへこんでしまいます。
 STORY_C9L2_AFTER_02,我沒有累。我只是……讓眼睛休息一下。,I am not tired. I am only... resting my eyes.,疲れてなんかいないわ。ただ……目を休めているだけ。
 STORY_C9L2_AFTER_03,妳舉著的那些，可以分我們一根嗎？,Those tentacles you are holding up. May we take one for you?,その上げている足、一本ぼくたちに任せてくれない？
 STORY_C9L2_AFTER_04,不行！你們舉不好！這是我的工作！,No! You would do it wrong! This is my job!,だめ！あなたたちには無理よ！これは私の仕事なの！
-STORY_C9_CAMP1_01,我小時候住在海邊，聽過里昂尼斯的搖籃曲。,I grew up by the sea. I once heard a lullaby from Lyonesse.,ぼくは海辺で育ったんだ。リオネスの子守歌を聞いたことがある。
-STORY_C9_CAMP1_02,歌詞是：泡泡要大家一起吹，才不會破。,It goes: a bubble blown by everyone will never pop.,歌詞はこう。みんなで吹いた泡は、割れない。
-STORY_C9_CAMP1_03,她不是不要幫忙。她是怕一放手，就全塌了。,"She does not refuse help. She fears that if she lets go, it all falls.",助けがいらないのではありません。手を放せば全部くずれると怖いのです。
-STORY_C9_CAMP1_04,我懂。我叼著太多樹枝的時候，也不敢張嘴。,"I get it. When I carry too many sticks, I am scared to open my mouth too.",わかるよ。枝をくわえすぎたとき、ぼくも口を開けるのがこわいもん。
-STORY_C9_CAMP1_05,這大概是老夫聽過最準確的比喻。,That may be the most accurate comparison I have ever heard.,わしが聞いた中で、いちばん正確なたとえかもしれん。
-STORY_C9_CAMP1_06,所以要有人先幫她接住一根！,So somebody has to catch the first one for her!,だから、だれかが最初の一本を受け止めてあげなきゃ！
+STORY_C9L2_AFTER_05,金毛還是伸手去扶。「啵」——泡泡破了一個角。,Goldie reached up to help anyway. Pop—a corner of the bubble burst.,ゴールデンはそれでも手をのばしました。ぽん。泡のすみが、ひとつ割れました。
+STORY_C9L2_AFTER_06,……對不起。我以為只要用力就好。,...I'm sorry. I thought pushing hard was all it took.,……ごめんなさい。力を入れればいいと思ったんだ。
+STORY_C9L2_AFTER_07,看見了嗎？這就是我不放手的原因！,Do you see now? This is why I never let go!,見たでしょう？だから私は手をはなさないのよ！
+STORY_C9_CAMP1_01,金毛，那不是力氣的問題。是拍子不對。,"Goldie, it wasn't about strength. The timing was off.",ゴールデン、あれは力の問題じゃない。拍子が合ってなかったんだ。
+STORY_C9_CAMP1_02,我媽媽的搖籃曲，就是里昂尼斯吹泡泡的拍子！,My mother's lullaby—it's the very beat Lyonesse blows its bubble to!,かあさんの子守歌は、リオネスが泡を吹くときの拍子なんだ！
+STORY_C9_CAMP1_03,歌詞是：泡泡要大家一起吹，才不會破。,It goes: a bubble blown by everyone will never pop.,歌詞はこう。みんなで吹いた泡は、割れない。
+STORY_C9_CAMP1_04,她不是不要幫忙。她是怕一放手，就全塌了。,"She does not refuse help. She fears that if she lets go, it all falls.",助けがいらないのではありません。手を放せば全部くずれると怖いのです。
+STORY_C9_CAMP1_05,我懂。我叼著太多樹枝的時候，也不敢張嘴。,"I get it. When I carry too many sticks, I am scared to open my mouth too.",わかるよ。枝をくわえすぎたとき、ぼくも口を開けるのがこわいもん。
+STORY_C9_CAMP1_06,這大概是老夫聽過最準確的比喻。,That may be the most accurate comparison I have ever heard.,わしが聞いた中で、いちばん正確なたとえかもしれん。
+STORY_C9_CAMP1_07,所以要有人先幫她接住一根！,So somebody has to catch the first one for her!,だから、だれかが最初の一本を受け止めてあげなきゃ！
 STORY_C9L3_BEFORE_01,糟了！泡泡頂上裂了一條縫！,Oh no! A crack has opened at the top of the bubble!,いかん！泡のてっぺんにひびが入った！
 STORY_C9L3_BEFORE_02,都是你們吵的！走開，我自己補！,"This is because of your noise! Move, I will mend it myself!",あなたたちが騒ぐからよ！どいて、私が自分で直すわ！
-STORY_C9L3_BEFORE_03,貝德維爾，盾牌頂住那邊！崔斯坦，吹氣！,"Bedivere, brace that side with your shield! Tristan, blow!",ベディヴィア、盾でそっちを支えて！トリスタン、吹いて！
-STORY_C9L3_BEFORE_04,用豎琴吹？……好吧，用嘴巴！,"Blow with a harp? ...Fine, with my mouth!",竪琴で吹くの？……わかった、口で吹く！
+STORY_C9L3_BEFORE_03,貝德維爾，盾牌頂住那邊！崔斯坦，唱！,"Bedivere, brace that side with your shield! Tristan, sing!",ベディヴィア、盾でそっちを支えて！トリスタン、歌って！
+STORY_C9L3_BEFORE_04,大家跟著拍子——吸，呼！吸，呼！,"Everyone, with the beat—in, out! In, out!",みんな、拍子に合わせて——吸って、はいて！吸って、はいて！
 STORY_C9L3_BEFORE_05,末將頂住了！泡泡好軟！,I have it braced! The bubble is so soft!,支えました！泡はとてもやわらかいです！
 STORY_C9L3_AFTER_01,裂縫合起來了。這一次，不是女皇一個人補的。,"The crack closed. This time, the Queen did not mend it alone.",ひびはふさがりました。今度は、女王ひとりの力ではありません。
 STORY_C9L3_AFTER_02,……你們舉得，還可以。,...You held it up. Well enough.,……あなたたちの支え方、まあまあね。
-STORY_C9L3_AFTER_03,那妳可以放下一根觸手了嗎？,Then can you put one tentacle down now?,じゃあ、足を一本下ろしてもいい？
-STORY_C9L3_AFTER_04,得寸進尺！要我放手，先贏過我再說！,"Do not push your luck! If you want me to let go, beat me first!",調子に乗らないで！手を放してほしいなら、まず私に勝ちなさい！
+STORY_C9L3_AFTER_03,……那首歌。我以為早就沒有誰記得了。,...That song. I thought no one remembered it anymore.,……あの歌。もう誰もおぼえていないと思っていたわ。
+STORY_C9L3_AFTER_04,那妳可以放下一根觸手了嗎？,Then can you put one tentacle down now?,じゃあ、足を一本下ろしてもいい？
+STORY_C9L3_AFTER_05,得寸進尺！要我放手，先贏過我再說！,"Do not push your luck! If you want me to let go, beat me first!",調子に乗らないで！手を放してほしいなら、まず私に勝ちなさい！
 STORY_C9L4_BEFORE_01,我撐了一百天。憑甚麼相信你們撐得住？,I held on for a hundred days. Why should I believe you can?,私は百日支えたのよ。あなたたちに支えられると、なぜ信じられるの？
 STORY_C9L4_BEFORE_02,不用相信我一個。妳看後面。,You do not have to trust just me. Look behind us.,ぼくひとりを信じなくていいよ。うしろを見て。
 STORY_C9L4_BEFORE_03,岸上的大家，也都在吹泡泡了喔！,Everyone on shore is blowing bubbles too!,岸のみんなも、もう泡を吹いているよ！
@@ -572,12 +700,15 @@ STORY_C9L4_BEFORE_05,女皇陛下，來玩！輸的人要去睡午覺！,"Your M
 STORY_C9L4_AFTER_01,女皇輸了。她放下第一根觸手。泡泡沒有塌。,The Queen lost. She lowered her first tentacle. The bubble did not fall.,女王は負けました。最初の一本を下ろします。泡はくずれません。
 STORY_C9L4_AFTER_02,螃蟹、小水母、章魚王、圓桌騎士，全都在吹。,"Crabs, little jellyfish, King Kraken, and the knights were all blowing.",カニも、小さなクラゲも、大ダコ王も、円卓の騎士も、みんなで吹きました。
 STORY_C9L4_AFTER_03,泡泡……比我一個人撐的時候還要圓。,The bubble... It is rounder than when I held it alone.,泡が……私ひとりで支えていたときより、丸いわ。
-STORY_C9L4_AFTER_04,女皇，妳的床，我一直幫妳鋪著。,"Your Majesty, I have kept your bed made all this time.",女王、あんたのベッドは、ワシがずっと整えておいたぞ。
-STORY_C9L4_AFTER_05,那我就……只睡一下下……,Then I will... sleep for just a little while...,それなら……ほんの少しだけ……眠るわ……
-STORY_C9L4_AFTER_06,她睡了整整三天。泡泡一次也沒有破。,She slept for three whole days. The bubble never popped once.,女王はまる三日眠りました。泡は一度も割れませんでした。
-STORY_C9L4_AFTER_07,守護大家，不是一個人不睡覺。,Protecting everyone does not mean one person never sleeps.,みんなを守るっていうのは、ひとりが眠らないことじゃない。
-STORY_C9L4_AFTER_08,是大家輪流睡覺！,It means everyone takes turns sleeping!,みんなで順番に眠ることだよ！
-STORY_C9L4_AFTER_09,新的約定：里昂尼斯的泡泡，大家輪流吹。,"A new pact: the bubble of Lyonesse, blown by everyone in turn.",新しい約束じゃ。リオネスの泡は、みんなで順番に吹く。
+STORY_C9L4_AFTER_04,小短腿。你去學唱歌，學對了。,Stubby legs. You went off to learn singing… and you learned the right thing.,短足の子。歌を習いに行ったのは、正しかったわね。
+STORY_C9L4_AFTER_05,下次守夜算我一份，女皇陛下！,"Put me down for the next night watch, Your Majesty!",次の夜の番は、ぼくも入れてください、女王さま！
+STORY_C9L4_AFTER_06,女皇，妳的床，我一直幫妳鋪著。,"Your Majesty, I have kept your bed made all this time.",女王、あんたのベッドは、ワシがずっと整えておいたぞ。
+STORY_C9L4_AFTER_07,那我就……只睡一下下……,Then I will... sleep for just a little while...,それなら……ほんの少しだけ……眠るわ……
+STORY_C9L4_AFTER_08,她睡了整整三天。泡泡一次也沒有破。,She slept for three whole days. The bubble never popped once.,女王はまる三日眠りました。泡は一度も割れませんでした。
+STORY_C9L4_AFTER_09,守護大家，不是一個人不睡覺。,Protecting everyone does not mean one person never sleeps.,みんなを守るっていうのは、ひとりが眠らないことじゃない。
+STORY_C9L4_AFTER_10,是大家輪流睡覺！,It means everyone takes turns sleeping!,みんなで順番に眠ることだよ！
+STORY_C9L4_AFTER_11,新的約定：里昂尼斯的泡泡，大家輪流吹。,"A new pact: the bubble of Lyonesse, blown by everyone in turn.",新しい約束じゃ。リオネスの泡は、みんなで順番に吹く。
+STORY_C9L4_AFTER_12,糧船也照舊。末將親自押船！,And the grain ship sails again. I will escort it myself!,食料の船もこれまでどおり。私がじきじきにお供します！
 STORY_C9_TEASER_01,回到卡美洛的那一晚，圓桌的桌面是燙的。,"The night they returned to Camelot, the top of the Round Table was hot.",キャメロットに戻った夜、円卓の天板が熱くなっていました。
 STORY_C9_TEASER_02,桌子底下……有東西醒了。是藍色的火。,Beneath the table... something has woken. A blue fire.,卓の下で……何かが目を覚ました。青い火じゃ。
 SPEAKER_AZURE_SALAMANDER,蒼焰蜥王,Azure Salamander King,蒼炎のサラマンダー王
@@ -589,11 +720,15 @@ STORY_C10_PROLOGUE_05,通往地底的門前，站著一副很眼熟的空盔甲�
 STORY_C10L1_BEFORE_01,蒼焰是最老的火。沒有人陪，它就越燒越旺。,"The Azure Flame is the oldest fire. Left alone, it only burns hotter.",蒼い炎はいちばん古い火じゃ。ひとりにすると、どんどん強く燃える。
 STORY_C10L1_BEFORE_02,城裡的井水都變溫泉了。再燙下去，麵包會烤焦。,Every well in town is a hot spring now. Any hotter and the bread will burn.,町の井戸がみんな温泉になった。これ以上熱くなると、パンがこげる。
 STORY_C10L1_BEFORE_03,麵包烤焦？這是國家大事！,Burnt bread? This is a national emergency!,パンがこげる？それは国の一大事だよ！
-STORY_C10L1_BEFORE_04,火蜥蜴從地板縫裡跑出來了。先守住中庭。,Salamanders are coming up through the floor. Hold the courtyard first.,床のすきまから火トカゲが出てきた。まず中庭を守る。
+STORY_C10L1_BEFORE_04,哈哈哈！小狗國王！一年又一天到了，該我啦！,Ha ha ha! Little dog king! A year and a day is up—my turn!,わっはっは！子犬の王よ！一年と一日がたった、わしの番じゃ！
+STORY_C10L1_BEFORE_05,可是我沒有帽子……而且城堡快燒起來了！,But I don't have a hat… and the castle is about to catch fire!,でもぼく、ぼうしがないよ……それにお城が燃えそうなんだ！
+STORY_C10L1_BEFORE_06,那我等！先幫你們搬水。高文！別躲了，一起來！,Then I'll wait—and haul water meanwhile. Gawain! Stop hiding and help!,なら待とう！まず水を運んでやる。ガウェイン！かくれるな、手伝え！
+STORY_C10L1_BEFORE_07,火蜥蜴從地板縫裡跑出來了。先守住中庭。,Salamanders are coming up through the floor. Hold the courtyard first.,床のすきまから火トカゲが出てきた。まず中庭を守る。
 STORY_C10L1_AFTER_01,這些小火蜥蜴不兇。牠們只是在找出口。,These little salamanders are not fierce. They are only looking for a way out.,この小さな火トカゲは乱暴ではありません。出口を探しているだけです。
 STORY_C10L1_AFTER_02,梅林，圓桌底下到底有甚麼？,"Merlin, what is really under the Round Table?",マーリン、円卓の下には本当は何があるの？
-STORY_C10L1_AFTER_03,老國王只交代過老夫一句：「別帶劍下去。」,"The old king left me only one instruction: ""Do not take a sword down there.""",先代の王がわしに残した言葉はひとつ。「剣を持って下りるな」じゃ。
-STORY_C10L1_AFTER_04,……他也沒有告訴我。原來不是只瞞著我一個。,...He never told me either. So I was not the only one kept in the dark.,……ぼくにも言わなかった。隠されていたのは、ぼくだけじゃなかったのか。
+STORY_C10L1_AFTER_03,這一次老夫不是「忘了」。是他真的沒有說。,"This time I have not ""forgotten"". He truly never told me.",今度ばかりは「忘れた」のではない。王はほんとうに言わなんだ。
+STORY_C10L1_AFTER_04,他只交代過一句：「別帶劍下去。」,"He left only one instruction: ""Do not take a sword down there.""",ただひとこと。「剣を持って下りるな」とだけな。
+STORY_C10L1_AFTER_05,……他也沒有告訴我。原來不是只瞞著我一個。,...He never told me either. So I was not the only one kept in the dark.,……ぼくにも言わなかった。隠されていたのは、ぼくだけじゃなかったのか。
 STORY_C10L2_BEFORE_01,圖書館的地板下，有一道往下的樓梯。,"Under the library floor, there is a staircase going down.",図書館の床の下に、下へ続く階段がある。
 STORY_C10L2_BEFORE_02,我找了這麼多年的秘密，原來就在書架後面。,The secret I hunted for all those years was behind a bookshelf all along.,何年も探していた秘密が、本棚のうしろにあったなんてね。
 STORY_C10L2_BEFORE_03,劍在我的湖裡睡著。它說：這一次不要叫醒它。,The sword sleeps in my lake. It says: do not wake it this time.,剣は私の湖で眠っています。今度は起こさないで、と言っています。
@@ -606,18 +741,25 @@ STORY_C10_CAMP1_01,那副盔甲是老國王的。我認得肩膀上的凹痕。,
 STORY_C10_CAMP1_02,那是末將小時候撞的。老國王一直沒有修。,I made that dent when I was a pup. The old king never had it mended.,あれは私が子犬のころにぶつけた跡です。王はずっと直しませんでした。
 STORY_C10_CAMP1_03,他寧願把盔甲留在這裡守門，也不告訴任何人。,He would rather leave his armour here to guard a door than tell anyone.,鎧をここに残して扉を守らせても、誰にも話さなかったんだな。
 STORY_C10_CAMP1_04,也許他不是不說。是還沒等到可以說的人。,Maybe he was not hiding it. Maybe the one he could tell had not come yet.,言わなかったんじゃないよ。話せる相手が、まだ来ていなかったんだ。
-STORY_C10_CAMP1_05,金毛，明天你要空著手進去。怕嗎？,"Goldie, tomorrow you go in with empty paws. Are you afraid?",ゴールデン、明日は手ぶらで入るのじゃ。こわいか？
-STORY_C10_CAMP1_06,不怕！空著手，才能握手呀！,"Nope! With empty paws, I can shake hands!",こわくない！手が空いていれば、お手ができるもん！
+STORY_C10_CAMP1_05,嘎！報告！鴉群提燈帶大家出城，一隻都沒少！,Caw! Report! The flock's lanterns led everyone out of town. Not one missing!,カァ！報告！群れの灯りでみんなを町の外へ。ひとりも欠けてません！
+STORY_C10_CAMP1_06,狼群在趕羊。女皇的泡泡罩住了水井。免費的。,The wolves are herding the sheep. The Queen's bubble covers the wells. No charge.,オオカミは羊を追ってます。女王の泡が井戸をおおいました。無料です。
+STORY_C10_CAMP1_07,大家……都來了？,Everyone… they all came?,みんな……来てくれたの？
+STORY_C10_CAMP1_08,「不是欠的，是送的。」這句話，他們也學會了。,"""Not owed—given."" They have learned those words too.",「借りではなく、贈り物」。あの者たちも、その言葉をおぼえたのじゃ。
+STORY_C10_CAMP1_09,金毛，明天你要空著手進去。怕嗎？,"Goldie, tomorrow you go in with empty paws. Are you afraid?",ゴールデン、明日は手ぶらで入るのじゃ。こわいか？
+STORY_C10_CAMP1_10,不怕！空著手，才能握手呀！,"Nope! With empty paws, I can shake hands!",こわくない！手が空いていれば、お手ができるもん！
 STORY_C10L3_BEFORE_01,帶劍者，不得通過。帶著害怕的，也不得通過。,None who carry a sword may pass. None who carry fear may pass.,剣を持つ者は通さぬ。おそれを持つ者も、通さぬ。
 STORY_C10L3_BEFORE_02,那我們要怎麼證明？,Then how do we prove ourselves?,ならば、どうやって示せばいい？
 STORY_C10L3_BEFORE_03,像平常一樣呀。黑騎士先生，來玩！,"The same as always. Mister Black Knight, let's play!",いつもと同じだよ。黒騎士さん、遊ぼう！
 STORY_C10L3_BEFORE_04,……「玩」。這個字，我等了很久。,"...""Play."" I have waited a long time for that word.",……「遊ぶ」。その言葉を、長く待っていた。
 STORY_C10L3_AFTER_01,盔甲跪了下來。胸甲打開，裡面只有一封信。,The armour knelt. Its breastplate opened. Inside was only a letter.,鎧はひざをつきました。胸当てが開くと、中には手紙が一通だけ。
 STORY_C10L3_AFTER_02,是老國王的字。,That is the old king's handwriting.,先代の王の字じゃ。
-STORY_C10L3_AFTER_03,「我去阿瓦隆，不是去休息。」,"""I did not go to Avalon to rest.""",「わたしがアヴァロンへ行ったのは、休むためではない。」
-STORY_C10L3_AFTER_04,「拿劍的國王，沒辦法跟火做朋友。」,"""A king who holds a sword cannot make friends with fire.""",「剣を持つ王は、火と友だちになれない。」
-STORY_C10L3_AFTER_05,「我在等一個只會玩的。」,"""I am waiting for one who only knows how to play.""",「わたしは、遊ぶことしか知らない者を待っている。」
-STORY_C10L3_AFTER_06,……他等的不是最強的。從來都不是。,...He was never waiting for the strongest. Not ever.,……待っていたのは、いちばん強い者じゃなかった。最初から。
+STORY_C10L3_AFTER_03,「我用劍立了四個約定。劍一鬆手，帳就會來。」,"""I made four pacts by the sword. When the sword lets go, the bills will come.""",「わたしは剣で四つの約束を結んだ。剣が手をはなれれば、請求が来る」
+STORY_C10L3_AFTER_04,「拿劍的國王，沒辦法跟火做朋友。」,"""A king who holds a sword cannot make friends with fire.""",「剣を持つ王は、火と友だちになれない」
+STORY_C10L3_AFTER_05,「所以我請梅林丟樹枝。等一個只會玩的。」,"""So I asked Merlin to throw sticks, and to wait for one who only knows how to play.""",「だからマーリンに枝を投げてもらった。遊ぶことしか知らぬ者を待って」
+STORY_C10L3_AFTER_06,「莫德雷德：不是你——因為我捨不得你握一輩子的劍。」,"""Mordred: not you—because I could not bear for you to grip a sword all your life.""",「モードレッド。お前ではない——お前に一生、剣をにぎらせたくなかった」
+STORY_C10L3_AFTER_07,……這種事，當面說啊。笨蛋老頭。,...You should have said that to my face. Foolish old man.,……そういうことは、じかに言え。ばかなじいさんだ。
+STORY_C10L3_AFTER_08,老夫守了這個秘密十年。總算……可以真的忘了。,I kept that secret for ten years. At last… I may truly forget it.,わしはこの秘密を十年守った。やっと……ほんとうに忘れられる。
+STORY_C10L3_AFTER_09,梅林爺爺，不要忘。講給大家聽。,"Don't forget it, Grandpa Merlin. Tell it to everyone.",マーリンじいちゃん、忘れないで。みんなに話してあげて。
 STORY_C10L4_BEFORE_01,……一百年了。……終於有人下來。,"...A hundred years. ...At last, someone comes down.",……百年だ。……やっと、誰かが下りてきた。
 STORY_C10L4_BEFORE_02,……劍呢。……你們是來換一根新釘子的嗎。,...Where is the sword. ...Have you come to drive in a new nail.,……剣はどうした。……新しい釘を打ちに来たのか。
 STORY_C10L4_BEFORE_03,沒有劍。我把它還回去了。,No sword. I gave it back.,剣はないよ。返しちゃった。
@@ -631,10 +773,18 @@ STORY_C10L4_AFTER_05,鴉王來了。月狼王來了。水母女皇裝在大泡�
 STORY_C10L4_AFTER_06,這張桌子，沒有欠任何人。我查過帳了。,This table owes nothing to anyone. I have checked the books.,この卓は、誰にも借りがない。帳簿は確かめた。
 STORY_C10L4_AFTER_07,位子不是照強弱排的。很好。,The seats are not ranked by strength. Good.,席は強さの順ではないのだな。よい。
 STORY_C10L4_AFTER_08,這裡好暖……我再睡一下下……,It is so warm here... I will sleep a little more...,ここはあたたかいわ……もう少しだけ眠る……
-STORY_C10L4_AFTER_09,沒有劍的國王。……虧你想得出來。,A king with no sword. ...Only you would think of that.,剣のない王か。……よく思いついたものだ。
-STORY_C10L4_AFTER_10,劍在湖底睡得很好。它說，這張桌子比它管用。,The sword sleeps well in the lake. It says this table does the job better.,剣は湖の底でよく眠っています。この卓のほうが役に立つ、と言っています。
-STORY_C10L4_AFTER_11,老國王等的，就是這一天。,This is the day the old king was waiting for.,先代の王が待っておったのは、この日じゃ。
-STORY_C10L4_AFTER_12,桌子夠大，就不需要劍！……可以開飯了嗎？,"With a table this big, who needs a sword! ...Can we eat now?",卓が大きければ、剣はいらない！……もうごはんにしていい？
+STORY_C10L4_AFTER_09,等等！還有我的帳！一年又一天，該我打你的帽子！,Hold on! My account is still open! A year and a day—my turn at your hat!,待て待て！わしの勘定がまだじゃ！一年と一日、お前のぼうしを打つ番じゃ！
+STORY_C10L4_AFTER_10,可是我沒有帽子呀。王冠早就放下了。,But I have no hat. I put the crown down long ago.,でもぼうしがないよ。王冠は、とっくにおいてきたんだ。
+STORY_C10L4_AFTER_11,綠騎士摘下自己的葉子帽，輕輕放在金毛頭上。,The Green Knight took off his own leaf hat and set it gently on Goldie's head.,緑の騎士は自分の葉っぱのぼうしをぬぎ、ゴールデンの頭にそっとのせました。
+STORY_C10L4_AFTER_12,沒有劍，總要有頂帽子！……好，打過了。哈哈哈！,No sword? Then at least a hat! …There. Consider it struck. Ha ha ha!,剣がないなら、せめてぼうしじゃ！……よし、打ったことにする。わっはっは！
+STORY_C10L4_AFTER_13,高文！你欠了十年。罰你每年來幫我修樹籬！,Gawain! You owe me ten years. Your sentence: trim my hedges every year!,ガウェイン！十年分の借りじゃ。毎年、わしの生垣を刈りに来い！
+STORY_C10L4_AFTER_14,是！……這是我聽過最好的處罰！,"Yes, sir! …That is the best punishment I ever heard!",はい！……こんなにうれしい罰は、はじめてだよ！
+STORY_C10L4_AFTER_15,沒有劍的國王。……虧你想得出來。,A king with no sword. ...Only you would think of that.,剣のない王か。……よく思いついたものだ。
+STORY_C10L4_AFTER_16,劍在湖底睡得很好。它說，這張桌子比它管用。,The sword sleeps well in the lake. It says this table does the job better.,剣は湖の底でよく眠っています。この卓のほうが役に立つ、と言っています。
+STORY_C10L4_AFTER_17,老國王等的，就是這一天。,This is the day the old king was waiting for.,先代の王が待っておったのは、この日じゃ。
+STORY_C10L4_AFTER_18,桌子夠大，就不需要劍！……可以開飯了嗎？,"With a table this big, who needs a sword! ...Can we eat now?",卓が大きければ、剣はいらない！……もうごはんにしていい？
 STORY_C10_TEASER_01,很久以後，卡美洛的孩子們這樣說故事：,"Long afterwards, the children of Camelot told the story like this:",ずっとあとになって、キャメロットの子どもたちはこう語りました。
 STORY_C10_TEASER_02,從前有一位國王。他沒有劍，只有一張很大的桌子。,"Once there was a king. He had no sword, only a very big table.",むかし、ひとりの王さまがいました。剣はなく、大きな卓だけがありました。
-STORY_C10_TEASER_03,還有一根，他怎麼也不肯放下的樹枝。,"And one stick, which he absolutely refused to put down.",それから、どうしても手放さない枝が一本。
+STORY_C10_TEASER_03,一頂葉子做的帽子，和一根怎麼也不肯放下的樹枝。,"A hat made of leaves, and one stick he absolutely refused to put down.",葉っぱのぼうしと、どうしても手放さない一本の枝も。
+STORY_C10_TEASER_04,山丘上，又有一根樹枝飛了出去。,"On the hill, one more stick went flying.",丘の上で、また一本の枝が飛んでいきました。
+STORY_C10_TEASER_05,這一次，大家都看見是誰丟的。,"This time, everyone saw who threw it.",今度は、誰が投げたのか、みんなが見ていました。

@@ -596,7 +596,7 @@ func _build_dialogue() -> void:
 	script.id = &"stress_dialogue"
 	script.skippable = false
 	var lines: Array[DialogueLine] = []
-	for row: Array in [["STORY_PROLOGUE_01", &"narrator", &"normal", true], ["STORY_L1_BEFORE_03", &"merlin", &"proud", false]]:
+	for row: Array in [["STORY_PROLOGUE_01", &"narrator", &"normal", true], ["STORY_L1_AFTER_03", &"merlin", &"proud", false]]:
 		var line := DialogueLine.new()
 		line.text_key = row[0]
 		line.speaker = row[1]

@@ -5,10 +5,10 @@ extends "res://tests/line_b/flow_test_base.gd"
 const ARC2_FIRST: int = ChapterLooks.PAINTED + 1
 ## 第二部每一章:頭目、名牌鍵、頭目頭像的表情、對白句數、沿用哪一章的外觀。新增一章時在這裡加一行。
 const ARC2: Dictionary = {
-	7: {"boss": "crow_king", "speaker": "SPEAKER_CROW_KING", "moods": ["normal", "angry", "surprised", "happy"], "lines": 55, "look": 1},
-	8: {"boss": "moon_wolf", "speaker": "SPEAKER_MOON_WOLF", "moods": ["normal", "angry", "happy"], "lines": 54, "look": 3},
-	9: {"boss": "jellyfish_queen", "speaker": "SPEAKER_JELLYFISH_QUEEN", "moods": ["normal", "angry", "sleepy"], "lines": 54, "look": 4},
-	10: {"boss": "azure_salamander", "speaker": "SPEAKER_AZURE_SALAMANDER", "moods": ["normal", "surprised", "happy"], "lines": 57, "look": 2},
+	7: {"boss": "crow_king", "speaker": "SPEAKER_CROW_KING", "moods": ["normal", "angry", "surprised", "happy"], "lines": 65, "look": 1},
+	8: {"boss": "moon_wolf", "speaker": "SPEAKER_MOON_WOLF", "moods": ["normal", "angry", "happy"], "lines": 58, "look": 3},
+	9: {"boss": "jellyfish_queen", "speaker": "SPEAKER_JELLYFISH_QUEEN", "moods": ["normal", "angry", "sleepy"], "lines": 63, "look": 4},
+	10: {"boss": "azure_salamander", "speaker": "SPEAKER_AZURE_SALAMANDER", "moods": ["normal", "surprised", "happy"], "lines": 76, "look": 2},
 }
 
 
@@ -109,16 +109,59 @@ func test_part_two_lines_fit_the_dialogue_box_in_three_languages() -> void:
 		assert_ne(tr(ARC2[n]["speaker"]), ARC2[n]["speaker"])
 
 
-func test_the_four_foreshadowing_lines_are_in_part_one() -> void:
-	var expected := {"l5_before": "STORY_L5_BEFORE_04", "c3l3_after": "STORY_C3L3_AFTER_04",
-			"c4_camp1": "STORY_C4_CAMP1_06", "c4_camp2": "STORY_C4_CAMP2_06"}
-	for id: String in expected:
-		var script := load("res://data/story/%s.tres" % id) as DialogueScript
+## 2026-12-17 故事重編(docs/requests/20261217-INT-story-recompose.md):十章每一句都要放得進對白框。
+func test_every_chapter_line_fits_the_dialogue_box_in_three_languages() -> void:
+	var saved := TranslationServer.get_locale()
+	var total := 0
+	for file: String in DirAccess.get_files_at("res://data/story/"):
+		var name := file.trim_suffix(".remap")
+		if not name.ends_with(".tres"):
+			continue
+		var script := load("res://data/story/" + name) as DialogueScript
+		assert_not_null(script, name)
+		if script == null:
+			continue
+		for line in script.lines:
+			total += 1
+			for locale: String in ["zh_TW", "en", "ja"]:
+				TranslationServer.set_locale(locale)
+				var text := tr(line.text_key)
+				assert_ne(text, line.text_key, "%s 有 %s 文字" % [line.text_key, locale])
+				var limit: int = {"zh_TW": 26, "en": 110, "ja": 46}[locale]
+				assert_true(text.length() <= limit, "%s(%s)%d 字,上限 %d" % [line.text_key, locale, text.length(), limit])
+	TranslationServer.set_locale(saved)
+	assert_eq(total, 747, "十章 140 段共 747 句")
+
+
+## 貫穿十章的線索:每一條都要「先埋、後收」。[段落, 鍵, 繁中裡一定要有的字]
+func test_the_through_lines_are_planted_and_paid_off() -> void:
+	var saved := TranslationServer.get_locale()
+	TranslationServer.set_locale("zh_TW")
+	var beats: Array = [
+		["l1_after", "STORY_L1_AFTER_08", "樹枝是誰丟的"],       # 謎題:樹枝是誰丟的
+		["l1_after", "STORY_L1_AFTER_11", "青苔"],               # 石頭上的第二行字
+		["l5_before", "STORY_L5_BEFORE_03", "我們大王"],         # 烏鴉的大王(第七章)
+		["l6_after", "STORY_L6_AFTER_06", "樹枝是誰丟的"],       # 摩根娜把問題丟回來
+		["c3l3_after", "STORY_C3L3_AFTER_04", "圓桌底下"],       # 圓桌底下(第十章)
+		["c4_camp1", "STORY_C4_CAMP1_06", "擋著海"],             # 水母女皇(第九章)
+		["c4_camp2", "STORY_C4_CAMP2_03", "不是你"],             # 老國王的那兩個字
+		["c4_camp2", "STORY_C4_CAMP2_05", "紋章"],               # 月狼王(第八章)
+		["c6l4_before", "STORY_C6L4_BEFORE_05", "老夫"],         # 梅林承認是他丟的
+		["c6l6_after", "STORY_C6L6_AFTER_04", "放得下此劍者"],   # 第二行字揭曉
+		["c6l6_after", "STORY_C6L6_AFTER_20", "四盞光"],         # 第二部的引子
+		["c7l2_after", "STORY_C7L2_AFTER_03", "月光、海、火"],   # 四筆舊帳
+		["c10l3_after", "STORY_C10L3_AFTER_05", "丟樹枝"],       # 老國王的信
+		["c10l3_after", "STORY_C10L3_AFTER_06", "不是你"],       # 「不是你」的真正意思
+		["c10_teaser", "STORY_C10_TEASER_05", "是誰丟的"],       # 全劇最後一句
+	]
+	for beat: Array in beats:
+		var script := load("res://data/story/%s.tres" % beat[0]) as DialogueScript
 		var keys: Array[String] = []
 		for line in script.lines:
 			keys.append(line.text_key)
-		assert_true(keys.has(expected[id]), "%s 有伏筆 %s" % [id, expected[id]])
-		assert_ne(tr(expected[id]), expected[id])
+		assert_true(keys.has(beat[1]), "%s 有 %s" % [beat[0], beat[1]])
+		assert_true(tr(beat[1]).contains(beat[2]), "%s 要提到「%s」,實際:%s" % [beat[1], beat[2], tr(beat[1])])
+	TranslationServer.set_locale(saved)
 
 
 ## 第二部一共四位舊王;最後一章是蒼焰蜥王,最後一關四位同伴到齊(全劇只有這一關和 6-6)。

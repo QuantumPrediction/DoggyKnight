@@ -30,11 +30,17 @@ text_key = "STORY_C9L2_BEFORE_04"
 [sub_resource type="Resource" id="line_05"]
 script = ExtResource("2_line")
 speaker = &"jellyfish_queen"
-expression = &"angry"
+expression = &"normal"
 text_key = "STORY_C9L2_BEFORE_05"
+
+[sub_resource type="Resource" id="line_06"]
+script = ExtResource("2_line")
+speaker = &"jellyfish_queen"
+expression = &"angry"
+text_key = "STORY_C9L2_BEFORE_06"
 
 [resource]
 script = ExtResource("1_script")
 id = &"c9l2_before"
-lines = Array[ExtResource("2_line")]([SubResource("line_01"), SubResource("line_02"), SubResource("line_03"), SubResource("line_04"), SubResource("line_05")])
+lines = Array[ExtResource("2_line")]([SubResource("line_01"), SubResource("line_02"), SubResource("line_03"), SubResource("line_04"), SubResource("line_05"), SubResource("line_06")])
 skippable = true

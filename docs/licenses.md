@@ -243,3 +243,4 @@ GPT Image 參照本作三套角色原畫，為各職業繪製正面與背面落�
 `assets/portraits/jellyfish_queen/*.png`（3 張，48×48；第九章）做法相同：由既有的水母女皇高清戰鬥圖（`assets/illustrated/hd/sprites/bosses/jellyfish_queen.webp`）裁切傘蓋與上半段觸手、縮小、對回調色盤。沒有新畫的圖，也沒有第三方圖像。第九章的對白多出 12 個字（ざぴ喻塌怖戸皿糟育薄陛騒），由同版本的 Noto Sans／Serif CJK 補進兩個故事字型（各 2,274 → 2,286 字，沒有移除任何字）；來源與 SIL OFL 1.1 授權不變。
 
 `assets/portraits/azure_salamander/*.png`（3 張，48×48；第十章）做法相同：由既有的蒼焰蜥王高清戰鬥圖（`assets/illustrated/hd/sprites/bosses/azure_salamander.webp`）裁切頭部、縮小、對回調色盤。沒有新畫的圖，也沒有第三方圖像。第十章的對白多出 15 個字（兇副寒寧旺烤燃痕瞞肯虧釘隠飯館），由同版本的 Noto Sans／Serif CJK 補進兩個故事字型（各 2,286 → 2,301 字，沒有移除任何字）；來源與 SIL OFL 1.1 授權不變。
+- 2026-12-17 十章故事重編：StorySans／StorySerif 字元子集各補 32 個字（2,301 → 2,333 個碼位），來源（Noto Sans／Serif CJK TC）與 SIL OFL 1.1 授權不變，重建腳本 `tools/rebuild_story_fonts.py`。沒有新增任何外部素材；新對白為本專案原創。

@@ -471,17 +471,17 @@ func _play_story(book: bool) -> void:
 	var script := DialogueScript.new()
 	script.id = &"sandbox_book" if book else &"sandbox_talk"
 	var specs: Array = [
-		["narrator", "", "STORY_PROLOGUE_01", "prologue_1"], ["narrator", "", "STORY_PROLOGUE_02", "prologue_2"],
-		["narrator", "", "STORY_PROLOGUE_04", "prologue_3"], ["narrator", "", "STORY_PROLOGUE_05", "prologue_4"],
-		["narrator", "", "STORY_L6_AFTER_01", "ending_1"], ["merlin", "worried", "STORY_L6_AFTER_02", ""],
-		["morgana", "smirk", "STORY_L6_AFTER_03", "ending_2"], ["narrator", "", "STORY_L6_AFTER_05", "ending_3"],
-		["goldie", "happy", "STORY_L6_AFTER_07", ""], ["narrator", "", "STORY_TEASER_01", "teaser_1"],
+		["narrator", "", "STORY_L1_AFTER_04", "prologue_1"], ["narrator", "", "STORY_L1_AFTER_05", "prologue_2"],
+		["narrator", "", "STORY_L1_AFTER_07", "prologue_3"], ["narrator", "", "STORY_L1_AFTER_08", "prologue_4"],
+		["narrator", "", "STORY_L6_AFTER_01", "ending_1"], ["merlin", "worried", "STORY_L6_AFTER_04", ""],
+		["morgana", "smirk", "STORY_L6_AFTER_05", "ending_2"], ["narrator", "", "STORY_L6_AFTER_08", "ending_3"],
+		["goldie", "happy", "STORY_L6_AFTER_10", ""], ["narrator", "", "STORY_TEASER_01", "teaser_1"],
 	] if book else [
-		["goldie", "happy", "STORY_L1_BEFORE_01", ""], ["merlin", "surprised", "STORY_L1_BEFORE_02", ""],
-		["merlin", "proud", "STORY_L1_BEFORE_03", ""], ["goldie", "surprised", "STORY_L1_BEFORE_04", ""],
+		["goldie", "happy", "STORY_L1_AFTER_02", ""], ["merlin", "surprised", "STORY_L1_BEFORE_01", ""],
+		["merlin", "proud", "STORY_L1_AFTER_03", ""], ["goldie", "surprised", "STORY_L1_AFTER_09", ""],
 		["bulldog", "serious", "STORY_L3_BEFORE_05", ""], ["scarecrow_captain", "angry", "STORY_L4_BEFORE_02", ""],
 		["crow", "normal", "STORY_L2_BEFORE_03", ""], ["black_knight", "normal", "STORY_L6_BEFORE_01", ""],
-		["goldie", "tired", "STORY_L2_AFTER_01", ""], ["bulldog", "happy", "STORY_CAMP2_03", ""],
+		["goldie", "tired", "STORY_L2_AFTER_01", ""], ["bulldog", "happy", "STORY_CAMP2_05", ""],
 	]
 	for spec: Array in specs:
 		var line := DialogueLine.new()

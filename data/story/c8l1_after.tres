@@ -17,14 +17,14 @@ text_key = "STORY_C8L1_AFTER_02"
 
 [sub_resource type="Resource" id="line_03"]
 script = ExtResource("2_line")
-speaker = &"bulldog"
-expression = &"normal"
+speaker = &"mordred"
+expression = &"sad"
 text_key = "STORY_C8L1_AFTER_03"
 
 [sub_resource type="Resource" id="line_04"]
 script = ExtResource("2_line")
 speaker = &"goldie"
-expression = &"happy"
+expression = &"normal"
 text_key = "STORY_C8L1_AFTER_04"
 
 [resource]

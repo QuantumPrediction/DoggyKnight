@@ -35,8 +35,8 @@ illustration = ExtResource("4_c5_prologue_2")
 
 [sub_resource type="Resource" id="line_05"]
 script = ExtResource("2_line")
-speaker = &"narrator"
-expression = &""
+speaker = &"bulldog"
+expression = &"serious"
 text_key = "STORY_C5_PROLOGUE_05"
 illustration = ExtResource("4_c5_prologue_2")
 

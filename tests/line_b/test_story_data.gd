@@ -175,14 +175,16 @@ func test_stand_in_dialogue_box_has_the_same_contract() -> void:
 	var started := watch_signal(EventBus.dialogue_started)
 	var ended := watch_signal(EventBus.dialogue_finished)
 	var done := [false]
+	var script := _load_script("l2_after")
 	var run := func() -> void:
-		await box.play(_load_script("l2_after"))
+		await box.play(script)
 		done[0] = true
 	run.call()
 	assert_true(box.is_active())
 	assert_eq(started.last_args(), [&"l2_after"])
-	box.advance()
-	assert_false(done[0], "兩句只點了一下")
+	for i in script.lines.size() - 1:
+		box.advance()
+	assert_false(done[0], "還差最後一句")
 	box.advance()
 	assert_true(done[0])
 	assert_false(box.is_active())

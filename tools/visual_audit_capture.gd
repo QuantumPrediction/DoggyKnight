@@ -383,7 +383,7 @@ func _run() -> void:
 	var l1 := DialogueLine.new()
 	l1.speaker = &"merlin"
 	l1.expression = &"surprised"
-	l1.text_key = "STORY_L1_BEFORE_03"
+	l1.text_key = "STORY_L1_BEFORE_01"
 	script.lines.append(l1)
 	dlg.call("play", script)
 	await get_tree().create_timer(0.35).timeout

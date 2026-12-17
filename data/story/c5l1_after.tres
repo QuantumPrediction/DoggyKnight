@@ -6,19 +6,19 @@
 [sub_resource type="Resource" id="line_01"]
 script = ExtResource("2_line")
 speaker = &"gawain"
-expression = &"normal"
+expression = &"happy"
 text_key = "STORY_C5L1_AFTER_01"
 
 [sub_resource type="Resource" id="line_02"]
 script = ExtResource("2_line")
-speaker = &"merlin"
+speaker = &"lancelot"
 expression = &"normal"
 text_key = "STORY_C5L1_AFTER_02"
 
 [sub_resource type="Resource" id="line_03"]
 script = ExtResource("2_line")
-speaker = &"goldie"
-expression = &"happy"
+speaker = &"gawain"
+expression = &"normal"
 text_key = "STORY_C5L1_AFTER_03"
 
 [resource]

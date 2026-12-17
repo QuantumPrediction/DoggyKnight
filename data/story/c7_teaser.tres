@@ -18,8 +18,15 @@ expression = &"normal"
 text_key = "STORY_C7_TEASER_02"
 illustration = ExtResource("3_c4_ending_3")
 
+[sub_resource type="Resource" id="line_03"]
+script = ExtResource("2_line")
+speaker = &"mordred"
+expression = &"sad"
+text_key = "STORY_C7_TEASER_03"
+illustration = ExtResource("3_c4_ending_3")
+
 [resource]
 script = ExtResource("1_script")
 id = &"c7_teaser"
-lines = Array[ExtResource("2_line")]([SubResource("line_01"), SubResource("line_02")])
+lines = Array[ExtResource("2_line")]([SubResource("line_01"), SubResource("line_02"), SubResource("line_03")])
 skippable = true

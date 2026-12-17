@@ -39,7 +39,8 @@ const DEMO_STORY: Dictionary = {
 		["STORY_CAMP1_03", &"merlin", &"normal"], ["STORY_CAMP1_04", &"goldie", &"surprised"],
 		["STORY_CAMP1_05", &"merlin", &"normal"]]],
 	3: [&"camp2", [["STORY_CAMP2_01", &"bulldog", &"normal"], ["STORY_CAMP2_02", &"goldie", &"normal"],
-		["STORY_CAMP2_03", &"bulldog", &"happy"], ["STORY_CAMP2_04", &"merlin", &"proud"]]],
+		["STORY_CAMP2_03", &"bulldog", &"normal"], ["STORY_CAMP2_04", &"goldie", &"surprised"],
+		["STORY_CAMP2_05", &"bulldog", &"happy"], ["STORY_CAMP2_06", &"merlin", &"proud"]]],
 }
 
 var autoplay: bool = false

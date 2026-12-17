@@ -7,13 +7,13 @@
 script = ExtResource("2_line")
 speaker = &"merlin"
 expression = &"surprised"
-text_key = "STORY_L1_BEFORE_02"
+text_key = "STORY_L1_BEFORE_01"
 
 [sub_resource type="Resource" id="line_02"]
 script = ExtResource("2_line")
 speaker = &"merlin"
 expression = &"normal"
-text_key = "STORY_L1_BEFORE_06"
+text_key = "STORY_L1_BEFORE_02"
 
 [resource]
 script = ExtResource("1_script")

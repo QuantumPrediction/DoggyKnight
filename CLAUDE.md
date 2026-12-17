@@ -84,3 +84,7 @@
 ## 故事第二部補充（2026-12-16）
 
 擁有人已要求把故事續寫成 10 章（第二部《無劍之王》，四位舊王）。合約 `docs/requests/20261216-INT-story-arc2.md`，故事定稿在 `docs/STORY.md` 第 19 節起。四批已全部完成：第七至十章可玩、第十章之後是全劇結局（`GameState.CHAPTER_COUNT = 10`、存檔 v14；10 章 52 關）；日後再加章節時照合約的「新增一章的清單」。第二部每章 4 關、一次營地，外觀沿用第一部的章（7→1、8→3、9→4、10→2；`ChapterLooks`，`data/levels/chapter_looks.tres`）；關卡由 `tools/story/build_arc2_levels.py` 產生，對白由 `docs/STORY.md` 經 `tests/line_b/tools/build_story.tscn` 產生。寫死「6 章／每章 6 關」的新程式一律改查 `GameState.CHAPTER_COUNT` 與 `ChapterLooks`。新增對白後要用 `tools/rebuild_story_fonts.py --web-project .` 補字。
+
+## 十章故事重編補充（2026-12-17）
+
+擁有人已要求重新編寫第一至十章的故事（「劇情太簡單」）。總綱與合約 `docs/requests/20261217-INT-story-recompose.md`：全劇的謎題是「那根樹枝是誰丟的」，三幕（被選上的狗／帳單來了／無劍之王）；十章 140 段對白已全部重寫（747 句三語），關卡、頭目、數值與存檔不變。改對白時照同一流程：改 `docs/STORY.md` 的表格與 `i18n/story.csv` → `tests/line_b/tools/build_story.tscn` → `tools/rebuild_story_fonts.py --web-project .`；每句上限繁中 26／英文 110／日文 46 字（`tests/line_b/test_story_arc2.gd` 對十章全部檢查，並核對總綱裡每一條線「先埋、後收」）。`c6_teaser` 兩句被手機包檢查寫死，不要改。驗證見 `docs/validation/v140-story-recompose/README.md`。

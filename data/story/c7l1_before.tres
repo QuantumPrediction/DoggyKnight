@@ -30,7 +30,7 @@ text_key = "STORY_C7L1_BEFORE_04"
 [sub_resource type="Resource" id="line_05"]
 script = ExtResource("2_line")
 speaker = &"goldie"
-expression = &"surprised"
+expression = &"normal"
 text_key = "STORY_C7L1_BEFORE_05"
 
 [sub_resource type="Resource" id="line_06"]
