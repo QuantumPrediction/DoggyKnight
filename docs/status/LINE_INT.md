@@ -1,4 +1,23 @@
-# Integration checkpoint · `v1.4.0` story recomposed across chapters 1–10 (747 trilingual lines; 10 chapters / 52 stages, save v14)
+# Integration checkpoint · `v1.4.0` launch roadmap and ART_ORDER_05 drafted (story recomposed, 10 chapters / 52 stages, save v14)
+
+## 2026-12-17 · `1.4.0` · 上架前路線圖與美術工單 05
+
+- **已完成**：
+  - 回答擁有人的兩個問題：Claude 不能直接畫繪本等級的圖，免費路線是現有的 ChatGPT／Codex 內建畫圖；另有「成為最好的遊戲」的建議路線。
+  - 新工單 `docs/collab/ART_ORDER_05_STORY_RECOMPOSE_AND_RIG_PILOT.md`：4 張劇情插畫、5 張無劍金毛頭像、金毛骨架試作；分兩步派單。
+  - 角色參考總表 `docs/collab/refs/ART_ORDER_05_cast_reference.jpg`。
+  - 收件匣 `docs/collab/inbox/`（有 `.gdignore`，`docs/` 不匯出）。
+  - 路線圖與收費風險寫在 `docs/PROJECT_STATE.md` 最上面一段。
+  - 程式、素材、數值、存檔、旗標都沒有動。
+- **進行中**：無。
+- **被甚麼卡住**：
+  - 新圖要擁有人派單給 ChatGPT／Codex。
+  - 真機測試要 Android 手機，或 Apple 開發者帳號加 4 個金鑰。
+  - 收費改動要擁有人決定，並另寫合約。
+- **下一步**：
+  - 收到試畫後，裁切、登記，接進對白與骨架，用 OpenGL 實拍前後對比。
+  - 擁有人決定收費模式後，寫合約並改商城。
+- **需要擁有人決定**：繪圖路線；Android 測試包／Apple 開發者；收費模式；儲存庫改私人；是否開 PR；是否拉近戰鬥鏡頭。
 
 ## 2026-12-17 · `1.4.0` · 十章故事重編
 
