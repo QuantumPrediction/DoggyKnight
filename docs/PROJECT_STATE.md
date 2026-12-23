@@ -1,6 +1,17 @@
 # 《黃金騎士》目前進度
 
-## 2026-12-23 · `1.5.0` · Track 2 — 第二部《無劍之王》（第 7–10 章完整劇情、伏筆、舊王頭像與六英雄圖鑑來歷，疊加草稿 PR 分支 `feat/v150-arc2-king-without-sword`，基準 `feat/v142-storefront-2k-refresh`，未合併）
+## 2026-12-23 · `1.5.1` · Track 3 — Plan B Batch 2B：全 8／8 英雄 2K 圖鑑立繪 ＋ 第 4 章 5／6 戰場 2K 升級（疊加草稿 PR 分支 `feat/v151-planb-batch2b-heroes-and-ch4`，基準 `feat/v150-arc2-king-without-sword`，未合併）
+
+依擁有人指示依序推進 **1 → 2 → 3**，配額重置後立即執行 **Track 3（Plan B Batch 2B）**，一口氣用滿 12 張配額補齊 **全遊戲剩餘 7 位英雄 2K 立繪（達成 8／8 英雄 100% 2K）** 與 **第 4 章沉沒之國 5 張 2K 戰場**（**5 大 live SDK 旗標維持 `false`**，v13 存檔與 `ART_ORDER_01`–`04` 零更動）：
+
+- **12 張全新手繪 2K 原畫（WebP Q94 `method=6`，`mipmaps/generate=true`，Git 增量僅 `+6.55 MiB`）**：
+  - **全 8／8 英雄圖鑑 100% 2K（`1440×810`，6.75×–8.90× 像素躍升）**：新增 `archer`、`mage`、`dawn_knight`、`shield_warden`、`storm_weaver`、`lancelot_shiba`、`tristan_corgi`（連同 Batch 1 `knight` 全數 2K）。
+  - **第 4 章「沉沒之國」5／6 戰場 2K（`1080×1920`，7.93× 像素躍升）**：`golden_beach`、`sea_cliffs`、`pirate_ship`、`coral_reef`、`sunken_city` → 全遊戲累計 **24／36 戰場（66.7%）2K Retina**，且 **第二部《無劍之王》（第 7–10 章）全 4 個戰場 100% 2K**！[`docs/HD_ART_MANIFEST.json`](HD_ART_MANIFEST.json) 更新至 **`184` 筆（`45.28 MiB`）**。
+- **英雄選單零黑邊裁切修復（[`ui/screens/class_select.gd`](../ui/screens/class_select.gd)）**：修正 `_scaled_portrait_crop()` 於 `16:9` 2K 立繪自動維持原頭像寬高比，徹底消除 6 大主力英雄分頁頭像左右黑邊（連帶修復 Batch 1 `knight.webp`），並將插畫預覽高度由 `34px` 擴增至 `44px`；版本同步 `1.5.1`。
+- **實測驗證（[`docs/validation/v151-planb-batch2b/README.md`](validation/v151-planb-batch2b/README.md)）**：`test_v130_planb_hd_visuals`（`4/4`）、`test_story_and_class_input`（`4/4`）、`test_v150_arc2_story`（`5/5`）、`preflight_mobile.py`（**`8 / 8 PASS`**，`2,040 / 2,040` 三語鍵，估算 PCK `171.95 MiB < 500 MiB`）；4 組 `540×960` 實機 OpenGL 前後並排對比存檔於 `docs/validation/v151-planb-batch2b/compare_*.png`。
+- **剩餘 Plan B 2K 清單**：剩餘 12 張戰場（Ch.4 `sunken_palace` 1 張＋Ch.5 全 6 張＋Ch.6 其餘 5 張，剛好 **1 個 5 小時配額窗口即可讓全遊戲 36／36 戰場 100% 2K 制霸！**）與 37 格繪本插畫。
+
+## 2026-12-23 · `1.5.0` · Track 2 — 第二部《無劍之王》（第 7–10 章完整劇情、伏筆、舊王頭像與六英雄圖鑑來歷，[疊加草稿 PR #85](https://github.com/QuantumPrediction/DoggyKnight/pull/85)，分支 `feat/v150-arc2-king-without-sword`，基準 `feat/v142-storefront-2k-refresh`，未合併）
 
 依擁有人核准解除原訂第 7 章門檻並依序推進 **1 → 2 → 3**，本分支完成 **Track 2（第二部《無劍之王》第 7–10 章）**，將現有四位邊境頭目完整編織成有頭有尾的四章故事，**零更動 v13 存檔結構與第一部 `CHAPTER_COUNT = 6`，5 大 live SDK 旗標維持 `false`**：
 

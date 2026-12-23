@@ -83,8 +83,8 @@ func _ready() -> void:
 	_portrait.name = "AttackIllustration"
 	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_portrait.custom_minimum_size = Vector2(0, 34)
-	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_portrait.custom_minimum_size = Vector2(0, 44)
+	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	page.add_child(_portrait)
 	# Keep every departure reachable on short displays; only the written field notes scroll.
@@ -333,7 +333,22 @@ static func _portrait_crop(id: StringName) -> Rect2:
 
 static func _scaled_portrait_crop(id: StringName, banner: Texture2D) -> Rect2:
 	var base := HdArt.LEGACY_CORE_HERO_SIZE if SELECTION_IDS.has(id) else HdArt.LEGACY_PHASE_HERO_SIZE
-	return HdArt.scale_region(_portrait_crop(id), base, banner)
+	var src := _portrait_crop(id)
+	var scaled := HdArt.scale_region(src, base, banner)
+	if banner == null or src.size.y <= 0.0:
+		return scaled
+	var tex_sz := banner.get_size()
+	if tex_sz.x <= base.x and tex_sz.y <= base.y:
+		return scaled
+	var target_aspect := src.size.x / src.size.y
+	var w := minf(tex_sz.x, maxf(scaled.size.x, scaled.size.y * target_aspect * 0.78))
+	var h := w / target_aspect
+	if h > tex_sz.y:
+		h = tex_sz.y
+		w = h * target_aspect
+	var cx := clampf(scaled.get_center().x, w * 0.5, tex_sz.x - w * 0.5)
+	var cy := clampf(scaled.get_center().y, h * 0.5, tex_sz.y - h * 0.5)
+	return Rect2(roundf(cx - w * 0.5), roundf(cy - h * 0.5), roundf(w), roundf(h))
 
 
 func _class_tab(id: StringName) -> Button:
