@@ -39,7 +39,7 @@ func _snap_audit(name: String) -> void:
 	print("AUDIT ", name)
 
 
-func _build_combat_climax_scene(colorblind: bool, toast_ach: String = "") -> Dictionary:
+func _build_combat_climax_scene(colorblind: bool, toast_ach: String = "", bg_path: String = "res://assets/backgrounds/meadow.tscn", stage_ch: int = 1, stage_num: int = 1) -> Dictionary:
 	GameState.reset_run()
 	GameState.select_character(&"golden_knight")
 	RoundTableHeroes.clear_active()
@@ -48,8 +48,8 @@ func _build_combat_climax_scene(colorblind: bool, toast_ach: String = "") -> Dic
 	var arena := preload("res://game/combat/arena.tscn").instantiate() as CombatArena
 	arena.spawn_telegraph_time = 0.0
 	add_child(arena)
-	arena.set_background(load("res://assets/backgrounds/meadow.tscn") as PackedScene)
-	arena.setup_stage_props(1, 1)
+	arena.set_background(load(bg_path) as PackedScene)
+	arena.setup_stage_props(stage_ch, stage_num)
 
 	var hud := preload("res://ui/hud/hud.tscn").instantiate() as Control
 	add_child(hud)
@@ -140,15 +140,15 @@ func _build_combat_climax_scene(colorblind: bool, toast_ach: String = "") -> Dic
 	return {"arena": arena, "hud": hud, "volley": volley, "trail": trail}
 
 
-func _build_boss_dragons_scene() -> Dictionary:
+func _build_boss_throne_scene() -> Dictionary:
 	GameState.reset_run()
 	GameState.select_character(&"golden_knight")
 	RoundTableHeroes.clear_active()
 	var arena := preload("res://game/combat/arena.tscn").instantiate() as CombatArena
 	arena.spawn_telegraph_time = 0.0
 	add_child(arena)
-	arena.set_background(load("res://assets/backgrounds/dragon_nest.tscn") as PackedScene)
-	arena.setup_stage_props(5, 6)
+	arena.set_background(load("res://assets/backgrounds/throne_hall.tscn") as PackedScene)
+	arena.setup_stage_props(6, 6)
 
 	var hud := preload("res://ui/hud/hud.tscn").instantiate() as Control
 	add_child(hud)
@@ -161,26 +161,29 @@ func _build_boss_dragons_scene() -> Dictionary:
 	arena.spawn_companion(&"tristan")
 	arena.spawn_companion(&"gawain")
 
-	var red := arena.spawn_enemy(&"red_dragon", Vector2(56, 134)) as Node2D
-	var white := arena.spawn_enemy(&"white_dragon", Vector2(124, 134)) as Node2D
-	for d in [red, white]:
-		if d != null:
-			d.set_physics_process(false)
-			for child in d.get_children():
-				if child is AttackTelegraph:
-					child.queue_free()
+	var boss := arena.spawn_enemy(&"mordred", Vector2(90, 134)) as Node2D
+	if boss != null:
+		boss.set_physics_process(false)
+		for child in boss.get_children():
+			if child is AttackTelegraph:
+				child.queue_free()
 
-	var breath := AttackTelegraph.make_sector(58.0, Vector2(0.45, 0.89).normalized(), deg_to_rad(28.0))
-	breath.progress = 0.66
-	arena.ground_layer.add_child(breath)
-	breath.global_position = Vector2(56, 138)
+	var cleave := AttackTelegraph.make_sector(68.0, Vector2(0.0, 1.0), deg_to_rad(36.0))
+	cleave.progress = 0.68
+	arena.ground_layer.add_child(cleave)
+	cleave.global_position = Vector2(90, 140)
 
-	var frost := AttackTelegraph.make_line(Vector2(-0.35, 0.94).normalized(), 88.0, 18.0)
-	frost.progress = 0.58
-	arena.ground_layer.add_child(frost)
-	frost.global_position = Vector2(124, 138)
+	var lance_l := AttackTelegraph.make_line(Vector2(-0.34, 0.94).normalized(), 92.0, 18.0)
+	lance_l.progress = 0.56
+	arena.ground_layer.add_child(lance_l)
+	lance_l.global_position = Vector2(68, 138)
 
-	EventBus.boss_appeared.emit(&"red_dragon")
+	var lance_r := AttackTelegraph.make_line(Vector2(0.34, 0.94).normalized(), 92.0, 18.0)
+	lance_r.progress = 0.56
+	arena.ground_layer.add_child(lance_r)
+	lance_r.global_position = Vector2(112, 138)
+
+	EventBus.boss_appeared.emit(&"mordred")
 	EventBus.boss_hp_changed.emit(680, 1000)
 	EventBus.vigor_changed.emit(86, 100)
 	EventBus.loyalty_changed.emit(100.0, 100.0)
@@ -190,7 +193,7 @@ func _build_boss_dragons_scene() -> Dictionary:
 		"warning_count": 0, "locked_warning_count": 0,
 		"roll": &"absent", "dash_left": 0.0, "dash_total": 2.2, "dash_active": false,
 	})
-	return {"arena": arena, "hud": hud}
+	return {"arena": arena, "hud": hud, "telegraphs": [cleave, lance_l, lance_r]}
 
 
 func _build_camp_scene() -> Node:
@@ -354,8 +357,8 @@ func _run() -> void:
 		RoundTableHeroes.clear_active()
 		await get_tree().process_frame
 
-		# Card 3: Roguelite Trick Synergy Cards on dedicated CanvasLayer 20 above sunlit battle
-		var bg_arena := _build_combat_climax_scene(false, "")
+		# Card 3: Roguelite Trick Synergy Cards on dedicated CanvasLayer 20 above 2K Enchanted Misty Lake
+		var bg_arena := _build_combat_climax_scene(false, "", "res://assets/backgrounds/misty_lake.tscn", 3, 1)
 		var modal_layer := CanvasLayer.new()
 		modal_layer.layer = 20
 		add_child(modal_layer)
@@ -371,8 +374,8 @@ func _run() -> void:
 		modal_layer.queue_free()
 		await _free_scene(bg_arena)
 
-		# Card 4: Epic Twin Dragons Snow-Peak Boss Climax (all 5 Dog Knights vs Red & White Dragons!)
-		var s4 := _build_boss_dragons_scene()
+		# Card 4: Epic 2K Throne Hall Living Boss Climax (all 5 Dog Knights vs Living Boss Mordred!)
+		var s4 := _build_boss_throne_scene()
 		await get_tree().create_timer(0.10).timeout
 		await _snap_abs(ldir + "/boss.png")
 		await _free_scene(s4)
@@ -399,11 +402,23 @@ func _run() -> void:
 		await get_tree().process_frame
 		print("STORE_LOCALE_DONE ", loc)
 
+	if "--store-only" in OS.get_cmdline_user_args():
+		UiKit.force_touch_hints = false
+		ControlsConfig.set_compact_hud(false)
+		ControlsConfig.set_colorblind_safe(false)
+		LocaleService.apply_locale("zh_TW", false)
+		if FileAccess.file_exists(audit_gc):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(audit_gc))
+		store.delete()
+		print("FLAGSHIP_STORE_ONLY_DONE")
+		get_tree().quit(0)
+		return
+
 	# -------------------------------------------------------------------------
-	# PART 3: LIVE OPENGL MOTION SEQUENCES FOR APP PREVIEW VIDEO (540x960)
+	# PART 3: LIVE OPENGL MOTION SEQUENCES FOR APP PREVIEW VIDEO (720x1280)
 	# -------------------------------------------------------------------------
 	LocaleService.apply_locale("en", false)
-	await _set_window(Vector2i(540, 960), false)
+	await _set_window(Vector2i(720, 1280), false)
 	var frame_idx := 0
 
 	# Beat 1 (36 frames @ 12fps = 3.0s): Keynote Excalibur Pull 12% -> 100%
@@ -425,7 +440,7 @@ func _run() -> void:
 	vp.queue_free()
 	await get_tree().process_frame
 
-	# Beat 2 (48 frames @ 12fps = 4.0s): Explosive Meadow Combat + Rotating Synergies
+	# Beat 2 (48 frames @ 12fps = 4.0s): Explosive 2K Meadow Combat + Rotating Synergies
 	var v2 := _build_combat_climax_scene(false, "combo_25")
 	var v2_volley := v2["volley"] as TechniqueVolley
 	var v2_trail := v2["trail"] as SwingTrail
@@ -445,9 +460,14 @@ func _run() -> void:
 		frame_idx += 1
 	await _free_scene(v2)
 
-	# Beat 3 (42 frames @ 12fps = 3.5s): Twin Dragons Snow-Peak Boss Climax
-	var v3 := _build_boss_dragons_scene()
+	# Beat 3 (42 frames @ 12fps = 3.5s): 2K Throne Hall Living Boss Mordred Climax
+	var v3 := _build_boss_throne_scene()
+	var v3_telegraphs: Array = v3.get("telegraphs", [])
 	for i in 42:
+		var pulse := fmod(0.28 + float(i) * 0.032, 0.96)
+		for tg in v3_telegraphs:
+			if is_instance_valid(tg):
+				(tg as AttackTelegraph).progress = pulse
 		await get_tree().process_frame
 		await _snap_abs("%s/frame_%04d.png" % [VIDEO_TMP, frame_idx])
 		frame_idx += 1
