@@ -326,7 +326,7 @@ static func _portrait_crop(id: StringName) -> Rect2:
 
 
 static func _scaled_portrait_crop(id: StringName, banner: Texture2D) -> Rect2:
-	var base := HdArt.LEGACY_CORE_HERO_SIZE if ACTION_ART.has(id) else HdArt.LEGACY_PHASE_HERO_SIZE
+	var base := HdArt.LEGACY_CORE_HERO_SIZE if SELECTION_IDS.has(id) else HdArt.LEGACY_PHASE_HERO_SIZE
 	return HdArt.scale_region(_portrait_crop(id), base, banner)
 
 

@@ -1,18 +1,19 @@
 {
   "schema": "golden_knight.hd_art_manifest.v1",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "budget_mib": 500,
   "batch_status": {
     "batch_1_v130": "delivered (Title + Ch.1 6/6 Arenas + Ch.6 Throne Hall + Ch.1 Climax Story + 3/3 Skins + Knight Splash + Global Mipmaps/120Hz/2D Volumetric Lighting)",
-    "batch_2_v131": "planned (Ch.2-3 Arenas & Story + Remaining Heroes + Camp 2K)",
+    "batch_2_v131": "in_progress (Batch 2A delivered: Ch.2 6/6 + Ch.3 6/6 = 12 Ultra-HD 2K Arenas; Batch 2B next: 7 remaining hero splashes + Ch.1-3 story + Camp 2K)",
     "batch_3_v132": "planned (Ch.4-6 Remaining Arenas & Story)",
     "batch_4_v133": "planned (newly painted character/boss sheets & storefront refresh; the 2x rebuild of the existing combat sheets shipped as batch_4_v140_sprites)",
     "batch_4_v140_sprites": "delivered (62 combat character sheets: the existing paintings rebuilt at 2x, plus motion-flow sheets whose in-between frames are interpolated from those poses; no new illustration, see docs/validation/v140-character-fidelity/README.md and docs/validation/v140-motion-flow/README.md)",
     "batch_5_v140_cutins": "delivered (8 class-codex paintings rebuilt at 2x for the ultimate cut-in band; no new illustration, see docs/validation/v140-ultimate-cinema/README.md)",
-    "batch_6_v140_form_light": "delivered (77 form-light maps derived from the existing character sheets; no new illustration, see docs/validation/v140-form-light/README.md)"
+    "batch_6_v140_form_light": "delivered (77 form-light maps derived from the existing character sheets; no new illustration, see docs/validation/v140-form-light/README.md)",
+    "batch_2a_v141_arenas": "delivered (Ch.2 6/6 + Ch.3 6/6 = 12 newly painted Ultra-HD 1080x1920 battle arenas; 19/36 total arenas now 2K)"
   },
-  "total_assets": 160,
-  "total_source_mib": 30.95,
+  "total_assets": 172,
+  "total_source_mib": 38.73,
   "assets": [
     {
       "file": "assets/illustrated/hd/title_art.webp",
@@ -2067,6 +2068,138 @@
       "batch": "planb_batch_6_v140_form_light",
       "source": "assets/illustrated/party_sheet.png",
       "method": "surface direction + thickness derived from the existing painting's silhouette and brushwork (tools/art/build_form_light.py); data for lighting, the painting itself is unchanged"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/castle_town.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.94,
+      "bytes": 719090,
+      "sha256": "f9f16aed4c63a4418cd46bc51978325c757db1f38ccb2a74e1de5e64aae55ce7",
+      "batch": "planb_batch_2a_v141_arenas"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/castle_courtyard.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.94,
+      "bytes": 705680,
+      "sha256": "826ab5578f94c7e26efc526ae41b0d352a49ae862af7a87131ffe6e7837c8037",
+      "batch": "planb_batch_2a_v141_arenas"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/royal_library.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.94,
+      "bytes": 639404,
+      "sha256": "4093fe0ed9a29221c346f945c05cdcb40e4a3d8def5ed8a0fce217ea59b12ed1",
+      "batch": "planb_batch_2a_v141_arenas"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/castle_wall.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.94,
+      "bytes": 666088,
+      "sha256": "1f0b2ccd44f72e1bf19320da6d652df9b2ce3d98fbb6bdd235d3ca878030fd83",
+      "batch": "planb_batch_2a_v141_arenas"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/magic_garden.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.94,
+      "bytes": 723180,
+      "sha256": "be61c9e825a6c3f4583841dc1412612f42059ceab51cee6f7b7b82464c1bb9ca",
+      "batch": "planb_batch_2a_v141_arenas"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/green_chapel.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.94,
+      "bytes": 750034,
+      "sha256": "6b1ab94d2824773bfdc84ec63959c59c4e5b23e074a8e1ba4f4386fd65760cf7",
+      "batch": "planb_batch_2a_v141_arenas"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/misty_lake.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.94,
+      "bytes": 676638,
+      "sha256": "e974e9cd07dc97e308e68335baabecaa99f3c0f5a9de4f6775d2dfc56a062c29",
+      "batch": "planb_batch_2a_v141_arenas"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/fairy_forest.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.94,
+      "bytes": 667916,
+      "sha256": "7c85cd9ca666cbdc3af95aadd0ea21daecad02bdb855ddd75819f8671b485b14",
+      "batch": "planb_batch_2a_v141_arenas"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/stone_circle.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.94,
+      "bytes": 663900,
+      "sha256": "5cd8ae5bcf0caa66cb399593e61a35af0552cab372d767b8aad9f8a65a1f146e",
+      "batch": "planb_batch_2a_v141_arenas"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/crystal_cave.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.94,
+      "bytes": 695156,
+      "sha256": "a03b3c0bc46206c2c7a17b8e3c072b8717a6c6176b4841187b26bc2303088784",
+      "batch": "planb_batch_2a_v141_arenas"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/morgana_tower.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.94,
+      "bytes": 659794,
+      "sha256": "cb09814a651b1c16796aeb2bbb8355d9af1a46a1a804b6c703a44fc88cc18aab",
+      "batch": "planb_batch_2a_v141_arenas"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/tower_top.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.94,
+      "bytes": 592352,
+      "sha256": "ac762105ed0b5336f8008e3aa67feaa2d0111ba64e60e5b179f7e06df11fb156",
+      "batch": "planb_batch_2a_v141_arenas"
     }
   ]
 }

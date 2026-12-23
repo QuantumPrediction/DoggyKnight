@@ -413,6 +413,18 @@ func _check() -> void:
 		"res://assets/illustrated/hd/arenas/farm_fence.webp": Vector2(1080, 1920),
 		"res://assets/illustrated/hd/arenas/crow_forest.webp": Vector2(1080, 1920),
 		"res://assets/illustrated/hd/arenas/bridge.webp": Vector2(1080, 1920),
+		"res://assets/illustrated/hd/arenas/castle_town.webp": Vector2(1080, 1920),
+		"res://assets/illustrated/hd/arenas/castle_courtyard.webp": Vector2(1080, 1920),
+		"res://assets/illustrated/hd/arenas/royal_library.webp": Vector2(1080, 1920),
+		"res://assets/illustrated/hd/arenas/castle_wall.webp": Vector2(1080, 1920),
+		"res://assets/illustrated/hd/arenas/magic_garden.webp": Vector2(1080, 1920),
+		"res://assets/illustrated/hd/arenas/green_chapel.webp": Vector2(1080, 1920),
+		"res://assets/illustrated/hd/arenas/misty_lake.webp": Vector2(1080, 1920),
+		"res://assets/illustrated/hd/arenas/fairy_forest.webp": Vector2(1080, 1920),
+		"res://assets/illustrated/hd/arenas/stone_circle.webp": Vector2(1080, 1920),
+		"res://assets/illustrated/hd/arenas/crystal_cave.webp": Vector2(1080, 1920),
+		"res://assets/illustrated/hd/arenas/morgana_tower.webp": Vector2(1080, 1920),
+		"res://assets/illustrated/hd/arenas/tower_top.webp": Vector2(1080, 1920),
 		"res://assets/illustrated/hd/arenas/throne_hall.webp": Vector2(1080, 1920),
 		"res://assets/illustrated/hd/story/ending_3.webp": Vector2(1344, 1008),
 		"res://assets/illustrated/hd/skins/royal_coronation.webp": Vector2(1536, 768),
@@ -426,7 +438,7 @@ func _check() -> void:
 			push_error("Missing or mis-sized Plan B HD asset in PCK: " + hd_path)
 			quit(1)
 			return
-	print("PLANB_HD_PCK_OK: 13/13 Batch 1 Ultra-HD assets verified in packed mobile PCK")
+	print("PLANB_HD_PCK_OK: 25/25 Batch 1 + Batch 2A Ultra-HD assets verified in packed mobile PCK")
 	# v1.4 Phase 2:六種地面的腳步聲、地面光暈、天氣層與節奏震動都要在手機包裡。
 	# 這幾支腳本會用到 autoload(GameState、Sfx),所以在這裡才載入,不能在檔案開頭直接寫類別名稱。
 	var footsteps := load("res://ui/audio/footsteps.gd") as GDScript

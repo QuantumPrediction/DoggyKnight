@@ -284,6 +284,10 @@ static func has_art(hero_id: StringName, manifest_path: String = MANIFEST_PATH) 
 static func banner_texture(hero_id: StringName, manifest_path: String = MANIFEST_PATH) -> Texture2D:
 	if not has_art(hero_id, manifest_path):
 		return null
+	if manifest_path == MANIFEST_PATH:
+		var hd := HdArt.hero_codex(hero_id)
+		if hd != null:
+			return hd
 	var path := banner_path(hero_id, manifest_path)
 	if ResourceLoader.exists(path):
 		return load(path) as Texture2D
@@ -306,7 +310,7 @@ static func portrait_texture(hero_id: StringName, manifest_path: String = MANIFE
 		return null
 	var atlas := AtlasTexture.new()
 	atlas.atlas = sheet
-	atlas.region = portrait_region(hero_id, manifest_path)
+	atlas.region = HdArt.scale_region(portrait_region(hero_id, manifest_path), HdArt.LEGACY_PHASE_HERO_SIZE, sheet)
 	atlas.filter_clip = true
 	return atlas
 

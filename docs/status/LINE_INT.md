@@ -1,6 +1,13 @@
-# Integration checkpoint · `v1.4.0` form light (derived surface maps + shaped character lighting) on `claude/keen-darwin-op0wyz` (draft PR #82, not merged, being watched)
+# Integration checkpoint · `v1.4.1` Plan B Batch 2A (Ch.2-3 12/12 2K Arenas) on `feat/v141-planb-batch2-ch2-ch3-heroes` (base `claude/sleepy-hawking-8cvkvl` @ `9dcf81f`, Draft PR)
 
-## 2026-12-16 · `1.4.0` · 角色的立體受光（[草稿 PR #82](https://github.com/QuantumPrediction/DoggyKnight/pull/82)）
+## 2026-12-23 · `1.4.1` · Plan B Batch 2A — 第 2、3 章全 12／12 戰場 2K 原畫（草稿 PR 待審，未合併）
+
+- **分支與授權狀態**：基於最新主線 `claude/sleepy-hawking-8cvkvl`（`9dcf81f`，已合入 PR #80–#82）建立 `feat/v141-planb-batch2-ch2-ch3-heroes`，**維持 Draft 未合併、5 大 live SDK 旗標皆 `false`**。
+- **已完成**：全新手繪第 2 章（6/6）＋第 3 章（6/6）共 **12 張 `1080×1920` WebP Q94 2K 戰場**（`+7.78 MiB`，累計 **19/36 戰場 2K**，`HD_ART_MANIFEST.json` 增至 `172` 筆）；修正 `class_select.gd` 6 英雄等比裁切、接線 `round_table_heroes.gd` `HdArt.hero_codex()` 供 Batch 2B 即插即用；版本同步至 `1.4.1`。
+- **實測**：Godot 全 9 測試目錄 0 失敗、Web **`32 / 32`**、`preflight_mobile.py` **`8 / 8`**、雙平台實機 PCK **Android `171,110,856 B`／iOS `171,110,920 B`（`163.18 MiB`）< `500 MiB`** 通過全 17 項隔離探針（含 `PLANB_HD_PCK_OK: 25/25`）；4 組 `540×960` OpenGL 前後並排對比存檔於 [`docs/validation/v141-planb-batch2a/README.md`](../validation/v141-planb-batch2a/README.md)。
+- **下一步**：待擁有人檢閱 4 組實機 OpenGL 對比並指示合併；待 5h 生圖配額冷卻後推進 Batch 2B（其餘 7 位英雄 2K 立繪）與 Batch 3（第 4–6 章其餘 17 戰場）。
+
+## 2026-12-16 · `1.4.0` · 角色的立體受光（[PR #82](https://github.com/QuantumPrediction/DoggyKnight/pull/82) 已合併 @ `9dcf81f`）
 
 - **已完成**：77 張受光圖（`assets/illustrated/hd/form/`，`build_form_light.py`）；`StoryArt.lit()`／`HdArt.lit_sheet()`（`CanvasTexture`，戰鬥繪製路徑專用）；`scene_light.gdshaderinc` 的 `form_facing`／`form_lit`／`form_energy`，主角、小怪與同伴、頭目三個著色器引用；`FormLight`＋`data/levels/form_light.tres`（六章光色、總開關），`arena.gd` 進場與換關時套用；`project.godot` 三個全域參數；測試 9 項；資料包檢查 `FORM_LIGHT_PCK_OK`；合約與授權紀錄。
 - **實測**：Godot **`1,528` 項 0 失敗**、Web **`32 / 32`**、手機預檢 **`8 / 8`**；雙平台 PCK **Android `158,260,388 B`／iOS `158,260,452 B`（`150.93 MiB`）< `500 MiB`**；5 個 live SDK 旗標 `false`。詳見 [`docs/validation/v140-form-light/README.md`](../validation/v140-form-light/README.md)。
