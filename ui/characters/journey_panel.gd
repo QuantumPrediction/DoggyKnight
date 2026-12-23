@@ -1022,7 +1022,8 @@ func _render_trials_tab() -> void:
 		var note := tr("UI_FRONTIER_LOCKED")
 		if open:
 			note = UiKit.format_time(best) if f_done.has(stage) and best > 0.0 else tr("UI_FRONTIER_NEW")
-		var f_btn := UiKit.button("%d. %s\n%s" % [stage, tr("ENEMY_" + String(def.boss).to_upper()), note], &"", Vector2(0, 30))
+		var ch_tag := tr("UI_ARC2_CH_LABEL") % int(def.get("chapter", 6 + stage))
+		var f_btn := UiKit.button("%s · %s\n%s" % [ch_tag, tr("ENEMY_" + String(def.boss).to_upper()), note], &"", Vector2(0, 30))
 		f_btn.name = "FrontierStage%dButton" % stage
 		f_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		f_btn.add_theme_font_size_override(&"font_size", 7)

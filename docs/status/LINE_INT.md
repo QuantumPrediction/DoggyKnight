@@ -1,6 +1,20 @@
-# Integration checkpoint · `v1.4.2` Track 1 Storefront 2K Promo Pack & App Preview Refresh on `feat/v142-storefront-2k-refresh` (base `claude/sleepy-hawking-8cvkvl` @ `45fbbc3`, Draft PR)
+# Integration checkpoint · `v1.5.1` Track 3 Plan B Batch 2B (8/8 2K Heroes + Ch.4 5/6 2K Arenas) on `feat/v151-planb-batch2b-heroes-and-ch4` (stacked on PR #85, Draft PR)
 
-## 2026-12-23 · `1.4.2` · Track 1 — 全三語商店 18 圖與 16 秒 2K 預告片翻新（草稿 PR 待審，未合併）
+## 2026-12-23 · `1.5.1` · Track 3 — Plan B Batch 2B：全 8／8 英雄 2K ＋ 第 4 章 5／6 戰場 2K（疊加草稿 PR 待審，未合併）
+
+- **分支與授權狀態**：疊加於 Track 2（[PR #85](https://github.com/QuantumPrediction/DoggyKnight/pull/85) `72ab546`）建立 `feat/v151-planb-batch2b-heroes-and-ch4`，維持 Draft 未合併、5 大 live SDK 旗標皆 `false`、v13 存檔與 `ART_ORDER_01`–`04` 零更動。
+- **已完成**：全新手繪 **7 位英雄 2K 立繪**（`1440×810`，達成全遊戲 **8／8 英雄 100% 2K**）＋ **第 4 章 5 張 2K 戰場**（`golden_beach`、`sea_cliffs`、`pirate_ship`、`coral_reef`、`sunken_city`，累計 **24／36 戰場 2K** 且第二部第 7–10 章 4／4 戰場全 2K，`+6.55 MiB`，`HD_ART_MANIFEST.json` 增至 `184` 筆）；修復 `class_select.gd` `16:9` 2K 頭像零黑邊裁切並將預覽區由 `34px` 升至 `44px`；版本同步 `1.5.1`。
+- **實測**：`test_v130_planb_hd_visuals`（`4/4`）、`test_story_and_class_input`（`4/4`）、`test_v150_arc2_story`（`5/5`）、`preflight_mobile.py`（`8/8 PASS`，估算 PCK `171.95 MiB < 500 MiB`）；4 組 `540×960` 實機 OpenGL 前後對比存檔於 [`docs/validation/v151-planb-batch2b/README.md`](../validation/v151-planb-batch2b/README.md)。
+- **下一步**：待擁有人核可依序合併 PR #84 → #85 → #86；下一輪配額重置（約 4.5 小時）即可一次畫完最後 **12 張戰場（Ch.4 `sunken_palace`＋Ch.5 全 6 關＋Ch.6 其餘 5 關）**，達成全遊戲 **36／36 戰場 100% 2K Retina**！
+
+## 2026-12-23 · `1.5.0` · Track 2 — 第二部《無劍之王》（第 7–10 章完整劇情，[疊加草稿 PR #85](https://github.com/QuantumPrediction/DoggyKnight/pull/85)，未合併）
+
+- **分支與授權狀態**：疊加於 Track 1（[PR #84](https://github.com/QuantumPrediction/DoggyKnight/pull/84) `4f5fa18`）建立 `feat/v150-arc2-king-without-sword`，維持 Draft 未合併、5 大 live SDK 旗標皆 `false`、v13 存檔與第一部 `CHAPTER_COUNT = 6` 零更動。
+- **已完成**：定案 [`docs/STORY_ARC2.md`](../STORY_ARC2.md) 並編譯 8 段 78 句三語對白（`data/story/arc2/*.tres`）；補入第一部 4 句跨章伏筆並重編 96 段原腳本；製作 4 張 `48×48` 舊王對話頭像、全角色語音音高與 6 英雄圖鑑來歷；接線 `KingdomTrials`、`FlowMain`（含重試略過開場對白、過關播和解對白）與 `JourneyPanel` 第 7–10 章；版本同步 `1.5.0`。
+- **實測**：`test_v150_arc2_story`、`test_frontier_hunt_flow`、`test_story_data`、`test_story_ui`、`test_v140_frontier_hunts` 與 `preflight_mobile.py`（`8/8 PASS`）全數通過。
+- **下一步**：立即疊加執行 **Track 3（Plan B Batch 2B：7 位剩餘 2K 英雄圖鑑立繪）**。
+
+## 2026-12-23 · `1.4.2` · Track 1 — 全三語商店 18 圖與 16 秒 2K 預告片翻新（[草稿 PR #84](https://github.com/QuantumPrediction/DoggyKnight/pull/84)，未合併）
 
 - **分支與授權狀態**：基於已合併 PR #83 的主線 `claude/sleepy-hawking-8cvkvl`（`45fbbc3`）建立 `feat/v142-storefront-2k-refresh`，維持 Draft 未合併、5 大 live SDK 旗標皆 `false`。
 - **已完成**：以實機 OpenGL `1080×1920` 重拍 5 大不同 2K 場景（2K 草地連擊、8 英雄圖鑑、2K 迷霧湖畔把戲選牌、2K 王座廳 Living Boss 莫德雷德＋圓桌四夥伴、星夜營火），重製全 18 張三語商店宣傳圖（`store/screenshots/generated/{zh_TW,en,ja}/`）；將 16.0s App Preview 預告片升格為 `720×1280` 擷取＋`LANCZOS` 合成（`4.39 MiB`）；修復 `ui/hud/hud.gd` 1080p 底部「呼喚護陣」3px 留白與 `ultimate_label` 顯示時重排。

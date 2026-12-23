@@ -1,6 +1,30 @@
 # 《黃金騎士》目前進度
 
-## 2026-12-23 · `1.4.2` · Track 1 — 全三語商店 18 圖與 16 秒 2K 預告片翻新（草稿 PR 分支 `feat/v142-storefront-2k-refresh`，基準 `45fbbc3`，未合併）
+## 2026-12-23 · `1.5.1` · Track 3 — Plan B Batch 2B：全 8／8 英雄 2K 圖鑑立繪 ＋ 第 4 章 5／6 戰場 2K 升級（疊加草稿 PR 分支 `feat/v151-planb-batch2b-heroes-and-ch4`，基準 `feat/v150-arc2-king-without-sword`，未合併）
+
+依擁有人指示依序推進 **1 → 2 → 3**，配額重置後立即執行 **Track 3（Plan B Batch 2B）**，一口氣用滿 12 張配額補齊 **全遊戲剩餘 7 位英雄 2K 立繪（達成 8／8 英雄 100% 2K）** 與 **第 4 章沉沒之國 5 張 2K 戰場**（**5 大 live SDK 旗標維持 `false`**，v13 存檔與 `ART_ORDER_01`–`04` 零更動）：
+
+- **12 張全新手繪 2K 原畫（WebP Q94 `method=6`，`mipmaps/generate=true`，Git 增量僅 `+6.55 MiB`）**：
+  - **全 8／8 英雄圖鑑 100% 2K（`1440×810`，6.75×–8.90× 像素躍升）**：新增 `archer`、`mage`、`dawn_knight`、`shield_warden`、`storm_weaver`、`lancelot_shiba`、`tristan_corgi`（連同 Batch 1 `knight` 全數 2K）。
+  - **第 4 章「沉沒之國」5／6 戰場 2K（`1080×1920`，7.93× 像素躍升）**：`golden_beach`、`sea_cliffs`、`pirate_ship`、`coral_reef`、`sunken_city` → 全遊戲累計 **24／36 戰場（66.7%）2K Retina**，且 **第二部《無劍之王》（第 7–10 章）全 4 個戰場 100% 2K**！[`docs/HD_ART_MANIFEST.json`](HD_ART_MANIFEST.json) 更新至 **`184` 筆（`45.28 MiB`）**。
+- **英雄選單零黑邊裁切修復（[`ui/screens/class_select.gd`](../ui/screens/class_select.gd)）**：修正 `_scaled_portrait_crop()` 於 `16:9` 2K 立繪自動維持原頭像寬高比，徹底消除 6 大主力英雄分頁頭像左右黑邊（連帶修復 Batch 1 `knight.webp`），並將插畫預覽高度由 `34px` 擴增至 `44px`；版本同步 `1.5.1`。
+- **實測驗證（[`docs/validation/v151-planb-batch2b/README.md`](validation/v151-planb-batch2b/README.md)）**：`test_v130_planb_hd_visuals`（`4/4`）、`test_story_and_class_input`（`4/4`）、`test_v150_arc2_story`（`5/5`）、`preflight_mobile.py`（**`8 / 8 PASS`**，`2,040 / 2,040` 三語鍵，估算 PCK `171.95 MiB < 500 MiB`）；4 組 `540×960` 實機 OpenGL 前後並排對比存檔於 `docs/validation/v151-planb-batch2b/compare_*.png`。
+- **剩餘 Plan B 2K 清單**：剩餘 12 張戰場（Ch.4 `sunken_palace` 1 張＋Ch.5 全 6 張＋Ch.6 其餘 5 張，剛好 **1 個 5 小時配額窗口即可讓全遊戲 36／36 戰場 100% 2K 制霸！**）與 37 格繪本插畫。
+
+## 2026-12-23 · `1.5.0` · Track 2 — 第二部《無劍之王》（第 7–10 章完整劇情、伏筆、舊王頭像與六英雄圖鑑來歷，[疊加草稿 PR #85](https://github.com/QuantumPrediction/DoggyKnight/pull/85)，分支 `feat/v150-arc2-king-without-sword`，基準 `feat/v142-storefront-2k-refresh`，未合併）
+
+依擁有人核准解除原訂第 7 章門檻並依序推進 **1 → 2 → 3**，本分支完成 **Track 2（第二部《無劍之王》第 7–10 章）**，將現有四位邊境頭目完整編織成有頭有尾的四章故事，**零更動 v13 存檔結構與第一部 `CHAPTER_COUNT = 6`，5 大 live SDK 旗標維持 `false`**：
+
+- **定案故事腳本與三語對白（[`docs/STORY_ARC2.md`](STORY_ARC2.md)、`data/story/arc2/*.tres`、`i18n/story.csv`）**：
+  - 全新撰寫並編譯 **8 段共 78 句三語對白**（`zh_TW`／`en`／`ja` 全數補齊，每句繁中嚴格 ≤ 26 字、零血腥、全數以「邀請與和解」收尾）：第 7 章〈鴉王的帳本〉（貝德維爾）、第 8 章〈月狼王的嚎叫〉（貝德維爾＋蘭斯洛特）、第 9 章〈水母女皇與泡泡之國〉（崔斯坦＋高文）、第 10 章〈蒼焰與空盔甲〉（圓桌四同伴全員，收束老犬王空盔甲遺書、梅林與摩根娜百年心結與莫德雷德空位）。
+  - 於第一部 [`docs/STORY.md`](STORY.md) 補入 **4 句跨章伏筆**（`l5_before`、`c3l3_after`、`c4_camp1`、`c4l4_after`）並以 `build_story.tscn` 完整重編全部 96 段第一部腳本。
+- **四位舊王頭像、語音音高與六英雄圖鑑來歷**：
+  - 由四位舊王手繪頭目原畫裁切並製作 4 張 `48×48` RGB 對話頭像（`assets/portraits/{crow_king,moon_wolf,jellyfish_queen,azure_salamander}/normal.png`，工具 [`tools/art/build_arc2_portraits.py`](../tools/art/build_arc2_portraits.py)），補齊 [`dialogue_config.tres`](../ui/dialogue/dialogue_config.tres) 全體說話者語音音高與三語名牌。
+  - 為 6 位主力可選角色補上第二部和解贈予的圖鑑來歷（[`character_data.gd`](../core/data/character_data.gd) `lore_key`＋`data/player/characters/*.tres`＋[`class_select.gd`](../ui/screens/class_select.gd) `HeroLoreNote`，不更動任何數值或售價）。
+- **流程與介面整合**：[`kingdom_trials.gd`](../game/progression/kingdom_trials.gd) 與 [`flow_main.gd`](../game/flow/flow_main.gd) 接上各章開打前／和解後對白播放（重試自動略過開打前對白）與章節專屬同伴陣容；[`journey_panel.gd`](../ui/characters/journey_panel.gd) 升級邊境卡片為「第二部《無劍之王》（第 7–10 章）」；版本同步至 `1.5.0`（`project.godot` 與雙處 `ios-testflight.yml`）。
+- **實測驗證**：新增 [`tests/mobile/test_v150_arc2_story.gd`](../tests/mobile/test_v150_arc2_story.gd) 全數通過，同步通過 `test_frontier_hunt_flow`、`test_story_data`、`test_story_ui`、`test_v140_frontier_hunts` 與 `export/preflight_mobile.py` **`8 / 8 PASS`**。
+
+## 2026-12-23 · `1.4.2` · Track 1 — 全三語商店 18 圖與 16 秒 2K 預告片翻新（[草稿 PR #84](https://github.com/QuantumPrediction/DoggyKnight/pull/84)，分支 `feat/v142-storefront-2k-refresh`，基準 `45fbbc3`，未合併）
 
 依擁有人指示依序推進 **1 → 2 → 3**，本分支完成 **Track 1（全商店 2K 視覺升級）**，並同步修復 1080p 實機 HUD 底部護陣字標裁切細節（**5 大 live SDK 旗標維持 `false`**，存檔 v13 與 `ART_ORDER_01`–`04` 不動）：
 

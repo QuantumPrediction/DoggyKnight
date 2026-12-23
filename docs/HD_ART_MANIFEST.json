@@ -1,6 +1,6 @@
 {
   "schema": "golden_knight.hd_art_manifest.v1",
-  "version": "1.4.1",
+  "version": "1.5.1",
   "budget_mib": 500,
   "batch_status": {
     "batch_1_v130": "delivered (Title + Ch.1 6/6 Arenas + Ch.6 Throne Hall + Ch.1 Climax Story + 3/3 Skins + Knight Splash + Global Mipmaps/120Hz/2D Volumetric Lighting)",
@@ -2200,6 +2200,140 @@
       "bytes": 592352,
       "sha256": "ac762105ed0b5336f8008e3aa67feaa2d0111ba64e60e5b179f7e06df11fb156",
       "batch": "planb_batch_2a_v141_arenas"
+    },
+    {
+      "file": "assets/illustrated/hd/heroes/archer.webp",
+      "category": "hero",
+      "width": 1440,
+      "height": 810,
+      "legacy_dimensions": "720x240",
+      "pixel_multiplier": 6.75,
+      "bytes": 493140,
+      "sha256": "656c2210933a63353cb773c07e1449bce56abdaa07aee467120b9025f153299e",
+      "batch": "planb_batch_2b_v151"
+    },
+    {
+      "file": "assets/illustrated/hd/heroes/mage.webp",
+      "category": "hero",
+      "width": 1440,
+      "height": 810,
+      "legacy_dimensions": "720x240",
+      "pixel_multiplier": 6.75,
+      "bytes": 450152,
+      "sha256": "bf308a3dd9ebac6b1bd650d6b849375a75c59046fbe5f6f0ad3af388af5cfe04",
+      "batch": "planb_batch_2b_v151"
+    },
+    {
+      "file": "assets/illustrated/hd/heroes/dawn_knight.webp",
+      "category": "hero",
+      "width": 1440,
+      "height": 810,
+      "legacy_dimensions": "720x240",
+      "pixel_multiplier": 6.75,
+      "bytes": 504198,
+      "sha256": "22dde6dcd29ea18497d7abe82b267ebd4e201c204fd4c77683c36aa7d8dbc1c8",
+      "batch": "planb_batch_2b_v151"
+    },
+    {
+      "file": "assets/illustrated/hd/heroes/shield_warden.webp",
+      "category": "hero",
+      "width": 1440,
+      "height": 810,
+      "legacy_dimensions": "720x240",
+      "pixel_multiplier": 6.75,
+      "bytes": 540132,
+      "sha256": "28d80f5de88c6314b74227737dae1a23bcdc36ae522b4bd35f45565676dddb5b",
+      "batch": "planb_batch_2b_v151"
+    },
+    {
+      "file": "assets/illustrated/hd/heroes/storm_weaver.webp",
+      "category": "hero",
+      "width": 1440,
+      "height": 810,
+      "legacy_dimensions": "720x240",
+      "pixel_multiplier": 6.75,
+      "bytes": 495518,
+      "sha256": "3aa13c9a3192b968f5e9d154c2cf7dd082a9c0a982eb0be492fd7e2a87843d6b",
+      "batch": "planb_batch_2b_v151"
+    },
+    {
+      "file": "assets/illustrated/hd/heroes/lancelot_shiba.webp",
+      "category": "hero",
+      "width": 1440,
+      "height": 810,
+      "legacy_dimensions": "512x256",
+      "pixel_multiplier": 8.9,
+      "bytes": 539674,
+      "sha256": "d3ddc797e36637e2b28a74b1c45b8dd1010ea02df745feeecb4e474d4e2fa061",
+      "batch": "planb_batch_2b_v151"
+    },
+    {
+      "file": "assets/illustrated/hd/heroes/tristan_corgi.webp",
+      "category": "hero",
+      "width": 1440,
+      "height": 810,
+      "legacy_dimensions": "512x256",
+      "pixel_multiplier": 8.9,
+      "bytes": 539544,
+      "sha256": "47528fdc0137c13ba898ec3adca431d57c7199df409faf3b1f84f86fc55eacc1",
+      "batch": "planb_batch_2b_v151"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/golden_beach.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.93,
+      "bytes": 536130,
+      "sha256": "2671bfe865cab5d3ba46e814ab31a32606ce23ed7620f331f46618c20984212f",
+      "batch": "planb_batch_2b_v151"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/sea_cliffs.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.93,
+      "bytes": 721464,
+      "sha256": "5440d089c00d9fa70a3cd00d8294cf678706198a0451442cda9adb9e281e56ea",
+      "batch": "planb_batch_2b_v151"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/pirate_ship.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.93,
+      "bytes": 666022,
+      "sha256": "82bb737c85c6c8d494e9b4cfc0560e6d809b078db67ec407d6053222209fe949",
+      "batch": "planb_batch_2b_v151"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/coral_reef.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.93,
+      "bytes": 632844,
+      "sha256": "0b21e995a679cf0770e570f455ade82933649046859d01e76672ea835b1ffa96",
+      "batch": "planb_batch_2b_v151"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/sunken_city.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.93,
+      "bytes": 750602,
+      "sha256": "5035e22df9a0873647a0ece0df80c900aeabb74af5757bc3a775752e8aa00f58",
+      "batch": "planb_batch_2b_v151"
     }
-  ]
+  ],
+  "total_hd_bytes": 47482144,
+  "total_hd_mib": 45.28
 }

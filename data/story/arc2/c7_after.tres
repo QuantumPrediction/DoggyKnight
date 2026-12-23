@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="DialogueScript" format=3]
+
+[ext_resource type="Script" path="res://core/data/dialogue_script.gd" id="1_script"]
+[ext_resource type="Script" path="res://core/data/dialogue_line.gd" id="2_line"]
+
+[sub_resource type="Resource" id="line_01"]
+script = ExtResource("2_line")
+speaker = &"crow_king"
+expression = &"normal"
+text_key = "STORY_C7_AFTER_01"
+
+[sub_resource type="Resource" id="line_02"]
+script = ExtResource("2_line")
+speaker = &"goldie"
+expression = &"happy"
+text_key = "STORY_C7_AFTER_02"
+
+[sub_resource type="Resource" id="line_03"]
+script = ExtResource("2_line")
+speaker = &"bulldog"
+expression = &"happy"
+text_key = "STORY_C7_AFTER_03"
+
+[sub_resource type="Resource" id="line_04"]
+script = ExtResource("2_line")
+speaker = &"crow"
+expression = &"normal"
+text_key = "STORY_C7_AFTER_04"
+
+[sub_resource type="Resource" id="line_05"]
+script = ExtResource("2_line")
+speaker = &"crow_king"
+expression = &"normal"
+text_key = "STORY_C7_AFTER_05"
+
+[sub_resource type="Resource" id="line_06"]
+script = ExtResource("2_line")
+speaker = &"bulldog"
+expression = &"normal"
+text_key = "STORY_C7_AFTER_06"
+
+[sub_resource type="Resource" id="line_07"]
+script = ExtResource("2_line")
+speaker = &"crow_king"
+expression = &"normal"
+text_key = "STORY_C7_AFTER_07"
+
+[sub_resource type="Resource" id="line_08"]
+script = ExtResource("2_line")
+speaker = &"crow_king"
+expression = &"normal"
+text_key = "STORY_C7_AFTER_08"
+
+[sub_resource type="Resource" id="line_09"]
+script = ExtResource("2_line")
+speaker = &"goldie"
+expression = &"happy"
+text_key = "STORY_C7_AFTER_09"
+
+[resource]
+script = ExtResource("1_script")
+id = &"c7_after"
+lines = Array[ExtResource("2_line")]([SubResource("line_01"), SubResource("line_02"), SubResource("line_03"), SubResource("line_04"), SubResource("line_05"), SubResource("line_06"), SubResource("line_07"), SubResource("line_08"), SubResource("line_09")])
+skippable = true

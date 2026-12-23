@@ -12,3 +12,4 @@ access = &"earned"
 coins = 300
 shards = 30
 accent = Color(0.65, 0.72, 0.96, 1)
+lore_key = "UI_CHAR_MOON_SAGE_LORE"

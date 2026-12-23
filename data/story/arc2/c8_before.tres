@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="DialogueScript" format=3]
+
+[ext_resource type="Script" path="res://core/data/dialogue_script.gd" id="1_script"]
+[ext_resource type="Script" path="res://core/data/dialogue_line.gd" id="2_line"]
+
+[sub_resource type="Resource" id="line_01"]
+script = ExtResource("2_line")
+speaker = &"moon_wolf"
+expression = &"normal"
+text_key = "STORY_C8_BEFORE_01"
+
+[sub_resource type="Resource" id="line_02"]
+script = ExtResource("2_line")
+speaker = &"mordred"
+expression = &"normal"
+text_key = "STORY_C8_BEFORE_02"
+
+[sub_resource type="Resource" id="line_03"]
+script = ExtResource("2_line")
+speaker = &"moon_wolf"
+expression = &"normal"
+text_key = "STORY_C8_BEFORE_03"
+
+[sub_resource type="Resource" id="line_04"]
+script = ExtResource("2_line")
+speaker = &"lancelot"
+expression = &"serious"
+text_key = "STORY_C8_BEFORE_04"
+
+[sub_resource type="Resource" id="line_05"]
+script = ExtResource("2_line")
+speaker = &"moon_wolf"
+expression = &"normal"
+text_key = "STORY_C8_BEFORE_05"
+
+[sub_resource type="Resource" id="line_06"]
+script = ExtResource("2_line")
+speaker = &"mordred"
+expression = &"angry"
+text_key = "STORY_C8_BEFORE_06"
+
+[sub_resource type="Resource" id="line_07"]
+script = ExtResource("2_line")
+speaker = &"moon_wolf"
+expression = &"normal"
+text_key = "STORY_C8_BEFORE_07"
+
+[sub_resource type="Resource" id="line_08"]
+script = ExtResource("2_line")
+speaker = &"goldie"
+expression = &"serious"
+text_key = "STORY_C8_BEFORE_08"
+
+[sub_resource type="Resource" id="line_09"]
+script = ExtResource("2_line")
+speaker = &"bulldog"
+expression = &"serious"
+text_key = "STORY_C8_BEFORE_09"
+
+[resource]
+script = ExtResource("1_script")
+id = &"c8_before"
+lines = Array[ExtResource("2_line")]([SubResource("line_01"), SubResource("line_02"), SubResource("line_03"), SubResource("line_04"), SubResource("line_05"), SubResource("line_06"), SubResource("line_07"), SubResource("line_08"), SubResource("line_09")])
+skippable = true

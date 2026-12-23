@@ -153,6 +153,7 @@
 | --- | --- | --- |
 | STORY_L5_BEFORE_01 | merlin | normal |
 | STORY_L5_BEFORE_02 | crow | normal |
+| STORY_L5_BEFORE_02B | crow | normal |
 | STORY_L5_BEFORE_03 | bulldog | serious |
 
 ### `l5_after`
@@ -464,6 +465,7 @@
 | STORY_C3L3_AFTER_01 | lancelot | surprised |
 | STORY_C3L3_AFTER_02 | lady_lake | normal |
 | STORY_C3L3_AFTER_03 | goldie | surprised |
+| STORY_C3L3_AFTER_04 | lady_lake | normal |
 
 ### `c3l4_before`:3-4 水晶洞窟:幻影黑騎士
 
@@ -657,6 +659,7 @@
 | STORY_C4_CAMP1_02 | tristan | serious |
 | STORY_C4_CAMP1_03 | goldie | surprised |
 | STORY_C4_CAMP1_04 | tristan | normal |
+| STORY_C4_CAMP1_04B | tristan | normal |
 | STORY_C4_CAMP1_05 | merlin | worried |
 
 ### `c4l3_before`:4-3 海盜船
@@ -690,6 +693,7 @@
 | --- | --- | --- |
 | STORY_C4L4_AFTER_01 | tristan | normal |
 | STORY_C4L4_AFTER_02 | merlin | worried |
+| STORY_C4L4_AFTER_02B | merlin | worried |
 | STORY_C4L4_AFTER_03 | goldie | surprised |
 | STORY_C4L4_AFTER_04 | merlin | worried |
 
@@ -1034,3 +1038,4 @@
 - 失敗提示增加 `STORY_TIP_15` 至 `STORY_TIP_20`。
 - 播放規則同第 13 節(`cN_prologue`、`cNlM_before/after`、`cN_camp1/2`、`cN_teaser`)。第六章的 `c6_teaser` 是湖邊繪本的最後一頁，接上製作名單。
 - 營地人物:第四章有崔斯坦(第一次營地起);第五章貝德維爾留在卡美洛,營地是蘭斯洛特、高文、梅林;第六章全員(第二次營地加上湖中仙女與摩根娜)。點崔斯坦說 `CAMP_TRISTAN_01` 至 `04`,點高文說 `CAMP_GAWAIN_01` 至 `04`(D 線撰寫)。
+- 第二部《無劍之王》（第 7–10 章，承接上述四句伏筆與邊境四位舊王）之定案文稿見 [`docs/STORY_ARC2.md`](STORY_ARC2.md)（`data/story/arc2/*.tres`）。

@@ -1589,12 +1589,23 @@ ENEMY_CROW_KING,鴉王,Crow King,カラスの王
 ENEMY_MOON_WOLF,月狼王,Moon Wolf King,月狼の王
 ENEMY_JELLYFISH_QUEEN,水母女皇,Jellyfish Queen,クラゲの女王
 ENEMY_AZURE_SALAMANDER,蒼焰蜥王,Azure Salamander King,蒼炎のサラマンダー王
-UI_FRONTIER_TITLE,邊境討伐,Frontier Hunt,辺境討伐
-UI_FRONTIER_DESC,王國邊境出現四隻新頭目。逐關挑戰：先清小怪，再戰頭目；打贏一關才開下一關,Four new bosses roam the frontier. Clear the escorts then face the boss; win a stage to unlock the next,辺境に四体の新ボスが出現。護衛を倒してからボスに挑戦。勝利すると次のステージが解放
+UI_FRONTIER_TITLE,第二部《無劍之王》（第 7–10 章）,Arc 2: King Without a Sword (Ch.7–10),第二部『剣なき王』（第7〜10章）
+UI_FRONTIER_DESC,石中劍歸湖後，邊境四位舊王依次來問古約。含前後劇情對白，逐章解鎖和解,"After Excalibur returns to the lake, four Old Kings question the ancient oaths. Full story chapters unlocked in order.",聖剣が湖へ戻った後、四人の旧王が古の約定を問いに来る。前後ストーリー付きで順に解放
 UI_FRONTIER_STATUS,已討伐：%d/%d,Hunted: %d/%d,討伐済み：%d/%d
 UI_FRONTIER_LOCKED,先打贏前一關,Clear the previous stage,前のステージをクリア
 UI_FRONTIER_NEW,尚未討伐,Not yet hunted,未討伐
-UI_FRONTIER_STAGE_1,邊境討伐 1：鴉王,Frontier Hunt 1: Crow King,辺境討伐 1：カラスの王
-UI_FRONTIER_STAGE_2,邊境討伐 2：月狼王,Frontier Hunt 2: Moon Wolf King,辺境討伐 2：月狼の王
-UI_FRONTIER_STAGE_3,邊境討伐 3：水母女皇,Frontier Hunt 3: Jellyfish Queen,辺境討伐 3：クラゲの女王
-UI_FRONTIER_STAGE_4,邊境討伐 4：蒼焰蜥王,Frontier Hunt 4: Azure Salamander King,辺境討伐 4：蒼炎のサラマンダー王
+UI_FRONTIER_STAGE_1,第 7 章：鴉王的帳本,Ch.7: The Crow King's Ledger,第7章：カラスの王の帳簿
+UI_FRONTIER_STAGE_2,第 8 章：月狼王的嚎叫,Ch.8: The Moon Wolf's Howl,第8章：月狼王の遠吠え
+UI_FRONTIER_STAGE_3,第 9 章：水母女皇與泡泡之國,Ch.9: The Jellyfish Queen's Bubble,第9章：クラゲ女王と泡の国
+UI_FRONTIER_STAGE_4,第 10 章：蒼焰與空盔甲,Ch.10: Azure Flame & Empty Armor,第10章：蒼炎と空の鎧
+SPEAKER_CROW_KING,鴉王,Crow King,カラスの王
+SPEAKER_MOON_WOLF,月狼王,Moon Wolf King,月狼の王
+SPEAKER_JELLYFISH_QUEEN,水母女皇,Jellyfish Queen,クラゲの女王
+SPEAKER_AZURE_SALAMANDER,蒼焰蜥王,Azure Salamander King,蒼炎のサラマンダー王
+UI_ARC2_CH_LABEL,第 %d 章,Ch.%d,第%d章
+UI_CHAR_GOLDEN_KNIGHT_LORE,來歷：用一根樹枝與大家的笑聲，坐滿整座圓桌的無劍之王。,Origin: The swordless king who filled the Round Table with a stick and laughter.,由来：木の枝とみんなの笑顔で円卓を満たした、剣なき王。
+UI_CHAR_MOON_SAGE_LORE,來歷：月狼王在跑調大合唱後認可的月光賢者禮冠。,Origin: Moonlit regalia honored by the Moon Wolf King after the off-key howl.,由来：音痴な遠吠え大合唱の末に月狼の王が認めた月光の礼装。
+UI_CHAR_FOREST_RANGER_LORE,來歷：鴉王撕毀欠帳頁後，贈予卡美洛的秋林羽飾。,Origin: Autumn plumes gifted by the Crow King after tearing Camelot's debt page.,由来：帳簿の頁を破ったカラスの王が贈った秋森の羽飾り。
+UI_CHAR_SHIELD_WARDEN_LORE,來歷：水母女皇沉睡前，以里昂尼斯歌聲凝成的泡泡護盾。,Origin: Bubble aegis woven from Lyonesse's lullaby by the Jellyfish Queen.,由来：眠りにつくクラゲの女王が子守唄で編んだ泡の護盾。
+UI_CHAR_STORM_WEAVER_LORE,來歷：圓桌爐火重燃時，蒼焰蜥王分出的溫柔星雷火花。,Origin: Gentle azure storm sparks shared when the Round Table hearth relit.,由来：円卓の炉火が灯った際、蒼炎の王が分け与えた星雷の火種。
+UI_CHAR_DAWN_KNIGHT_LORE,來歷：老犬王空盔甲卸任後，在蒼焰與晨光中傳承的黎明鎧。,Origin: Dawn plate passed on in azure hearthlight as the empty armor took its seat.,由来：役目を終えた空の鎧から蒼炎と朝光の中で受け継がれた暁の鎧。

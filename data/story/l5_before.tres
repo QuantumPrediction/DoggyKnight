@@ -17,6 +17,12 @@ text_key = "STORY_L5_BEFORE_02"
 
 [sub_resource type="Resource" id="line_03"]
 script = ExtResource("2_line")
+speaker = &"crow"
+expression = &"normal"
+text_key = "STORY_L5_BEFORE_02B"
+
+[sub_resource type="Resource" id="line_04"]
+script = ExtResource("2_line")
 speaker = &"bulldog"
 expression = &"serious"
 text_key = "STORY_L5_BEFORE_03"
@@ -24,5 +30,5 @@ text_key = "STORY_L5_BEFORE_03"
 [resource]
 script = ExtResource("1_script")
 id = &"l5_before"
-lines = Array[ExtResource("2_line")]([SubResource("line_01"), SubResource("line_02"), SubResource("line_03")])
+lines = Array[ExtResource("2_line")]([SubResource("line_01"), SubResource("line_02"), SubResource("line_03"), SubResource("line_04")])
 skippable = true
