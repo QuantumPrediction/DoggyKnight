@@ -224,10 +224,13 @@ func test_victory_share_card_png_and_round_table_heroes_loader() -> void:
 		assert_true(RoundTableHeroes.has_art(hid), "ART_ORDER_03 hero art exists: %s" % hid)
 		var banner := RoundTableHeroes.banner_texture(hid)
 		assert_not_null(banner, "Banner loads for %s" % hid)
-		assert_eq(banner.get_size(), Vector2(512, 256), "Banner is 512x256 for %s" % hid)
+		assert_eq(banner.get_size(), Vector2(1440, 810), "Banner resolves Plan B 2K 1440x810 for %s" % hid)
 		var live_portrait := RoundTableHeroes.portrait_texture(hid) as AtlasTexture
 		assert_not_null(live_portrait, "Atlas portrait loads for %s" % hid)
-		assert_eq(live_portrait.region.size, Vector2(240, 132), "Portrait region matches manifest crop for %s" % hid)
+		var expected_crop := HdArt.scale_region(Rect2(104, 8, 240, 132), HdArt.LEGACY_PHASE_HERO_SIZE, banner)
+		assert_almost_eq(live_portrait.region.size.x, expected_crop.size.x, 1.0, "Portrait width scales proportionally for %s" % hid)
+		assert_almost_eq(live_portrait.region.size.y, expected_crop.size.y, 1.0, "Portrait height scales proportionally for %s" % hid)
+		assert_true(Rect2(Vector2.ZERO, banner.get_size()).encloses(live_portrait.region), "Scaled portrait stays inside 2K banner for %s" % hid)
 
 	# Verify JourneyPanel surfaces RoundTableShowcaseCard with both painted banners.
 	var rt_panel := JourneyPanel.new()
