@@ -1,6 +1,19 @@
 # 《黃金騎士》目前進度
 
-## 2026-12-23 · `1.4.2` · Track 1 — 全三語商店 18 圖與 16 秒 2K 預告片翻新（草稿 PR 分支 `feat/v142-storefront-2k-refresh`，基準 `45fbbc3`，未合併）
+## 2026-12-23 · `1.5.0` · Track 2 — 第二部《無劍之王》（第 7–10 章完整劇情、伏筆、舊王頭像與六英雄圖鑑來歷，疊加草稿 PR 分支 `feat/v150-arc2-king-without-sword`，基準 `feat/v142-storefront-2k-refresh`，未合併）
+
+依擁有人核准解除原訂第 7 章門檻並依序推進 **1 → 2 → 3**，本分支完成 **Track 2（第二部《無劍之王》第 7–10 章）**，將現有四位邊境頭目完整編織成有頭有尾的四章故事，**零更動 v13 存檔結構與第一部 `CHAPTER_COUNT = 6`，5 大 live SDK 旗標維持 `false`**：
+
+- **定案故事腳本與三語對白（[`docs/STORY_ARC2.md`](STORY_ARC2.md)、`data/story/arc2/*.tres`、`i18n/story.csv`）**：
+  - 全新撰寫並編譯 **8 段共 78 句三語對白**（`zh_TW`／`en`／`ja` 全數補齊，每句繁中嚴格 ≤ 26 字、零血腥、全數以「邀請與和解」收尾）：第 7 章〈鴉王的帳本〉（貝德維爾）、第 8 章〈月狼王的嚎叫〉（貝德維爾＋蘭斯洛特）、第 9 章〈水母女皇與泡泡之國〉（崔斯坦＋高文）、第 10 章〈蒼焰與空盔甲〉（圓桌四同伴全員，收束老犬王空盔甲遺書、梅林與摩根娜百年心結與莫德雷德空位）。
+  - 於第一部 [`docs/STORY.md`](STORY.md) 補入 **4 句跨章伏筆**（`l5_before`、`c3l3_after`、`c4_camp1`、`c4l4_after`）並以 `build_story.tscn` 完整重編全部 96 段第一部腳本。
+- **四位舊王頭像、語音音高與六英雄圖鑑來歷**：
+  - 由四位舊王手繪頭目原畫裁切並製作 4 張 `48×48` RGB 對話頭像（`assets/portraits/{crow_king,moon_wolf,jellyfish_queen,azure_salamander}/normal.png`，工具 [`tools/art/build_arc2_portraits.py`](../tools/art/build_arc2_portraits.py)），補齊 [`dialogue_config.tres`](../ui/dialogue/dialogue_config.tres) 全體說話者語音音高與三語名牌。
+  - 為 6 位主力可選角色補上第二部和解贈予的圖鑑來歷（[`character_data.gd`](../core/data/character_data.gd) `lore_key`＋`data/player/characters/*.tres`＋[`class_select.gd`](../ui/screens/class_select.gd) `HeroLoreNote`，不更動任何數值或售價）。
+- **流程與介面整合**：[`kingdom_trials.gd`](../game/progression/kingdom_trials.gd) 與 [`flow_main.gd`](../game/flow/flow_main.gd) 接上各章開打前／和解後對白播放（重試自動略過開打前對白）與章節專屬同伴陣容；[`journey_panel.gd`](../ui/characters/journey_panel.gd) 升級邊境卡片為「第二部《無劍之王》（第 7–10 章）」；版本同步至 `1.5.0`（`project.godot` 與雙處 `ios-testflight.yml`）。
+- **實測驗證**：新增 [`tests/mobile/test_v150_arc2_story.gd`](../tests/mobile/test_v150_arc2_story.gd) 全數通過，同步通過 `test_frontier_hunt_flow`、`test_story_data`、`test_story_ui`、`test_v140_frontier_hunts` 與 `export/preflight_mobile.py` **`8 / 8 PASS`**。
+
+## 2026-12-23 · `1.4.2` · Track 1 — 全三語商店 18 圖與 16 秒 2K 預告片翻新（[草稿 PR #84](https://github.com/QuantumPrediction/DoggyKnight/pull/84)，分支 `feat/v142-storefront-2k-refresh`，基準 `45fbbc3`，未合併）
 
 依擁有人指示依序推進 **1 → 2 → 3**，本分支完成 **Track 1（全商店 2K 視覺升級）**，並同步修復 1080p 實機 HUD 底部護陣字標裁切細節（**5 大 live SDK 旗標維持 `false`**，存檔 v13 與 `ART_ORDER_01`–`04` 不動）：
 

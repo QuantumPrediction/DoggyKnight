@@ -12,3 +12,4 @@ access = &"earned"
 coins = 450
 shards = 45
 accent = Color(0.64, 0.83, 0.69, 1)
+lore_key = "UI_CHAR_FOREST_RANGER_LORE"

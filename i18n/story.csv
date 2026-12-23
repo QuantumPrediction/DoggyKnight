@@ -410,3 +410,85 @@ STORY_TIP_17,雪球掉下來之前，地上會先出現影子。,Watch for shado
 STORY_TIP_18,不要踩到火蜥蜴留下的火苗喔。,Don't step on the fiery trails left by salamanders!,火トカゲが残す火種を踏まないように気をつけて！
 STORY_TIP_19,影子騎士的盾牌擋正面，繞到旁邊打！,Shadow Knights block from the front—circle to their side!,影の騎士は正面を盾で防ぐよ。横へ回り込んで叩こう！
 STORY_TIP_20,先打倒提燈鬼火，影子就不會一直回復。,Defeat Lantern Wisps first so shadows stop healing.,ちょうちん鬼火を先に倒すと、影が回復しなくなるよ。
+STORY_L5_BEFORE_02B,要是讓我們大王知道我在這裡打工……,If our Crow King catches me moonlighting here…,大王にここでバイトしてるのがバレたら……
+STORY_C3L3_AFTER_04,你們有沒有問過，圓桌底下是甚麼？,Have you ever asked what sleeps beneath the Round Table?,円卓の下に何が眠っているか、聞いたことはありますか？
+STORY_C4_CAMP1_04B,聽說有誰一直在外面替泡泡擋著海。,"Word is, someone outside has been holding back the sea.",外からずっと泡を守り続けている誰かがいるらしいんだ。
+STORY_C4L4_AFTER_02B,這紋章不是他自己刻的。有誰給了他。,He didn't carve that crest himself. Someone gave it to him.,この紋章は自ら刻んだものではない。誰かに授かったのじゃ。
+STORY_C7_BEFORE_01,救命呀金毛！大王查帳查到我頭上了！,"Help, Goldie! The Crow King audited my trail!",助けてゴールデン！大王の帳簿チェックに捕まった！
+STORY_C7_BEFORE_02,為了三塊零食背叛三次，通通記在帳上！,Betrayed three times for three snacks—all in my ledger!,おやつ三つで三度裏切り、ぜんぶ帳簿に記したぞ！
+STORY_C7_BEFORE_03,還有卡美洛，今年也欠了我們一筆大帳。,And Camelot owes us a heavy debt this autumn too.,それにキャメロット、今秋は大きな貸しがある。
+STORY_C7_BEFORE_04,欠帳？我們甚麼時候跟烏鴉借過東西？,A debt? When did we ever borrow from crows?,貸しだと？カラスから何か借りた覚えはないぞ！
+STORY_C7_BEFORE_05,老犬王曾約定，秋收時石中劍會照亮山丘。,The Old King vowed Excalibur would light the autumn hill.,先代の王は約束した。秋に聖剣が丘を照らすと。
+STORY_C7_BEFORE_06,讓遷徙的鴉群找得到回家的路。劍呢？,So migrating crows could find home. Where is the sword?,渡りガラスが帰る道しるべじゃ。剣はどこだ？
+STORY_C7_BEFORE_07,咦……我把石中劍還給阿瓦隆的湖了！,Oops… I returned Excalibur to Avalon's lake!,あっ……エクスカリバーは湖に返しちゃった！
+STORY_C7_BEFORE_08,沒了劍，約定作廢！這筆迷路帳怎麼算？,"No sword, no oath! Who pays for our lost autumn?",剣がなければ約束は無効！迷子のツケを払ってもらう！
+STORY_C7_BEFORE_09,先別生氣，讓我想到新辦法再陪你算帳！,Don't be mad—let's settle this and find a new light!,怒らないで！新しい灯りを見つけてみせるよ！
+STORY_C7_AFTER_01,哼，沒了石中劍，你拿甚麼當燈塔？,"Hmph! Without Excalibur, what beacon can you raise?",ふん、聖剣なしで何を灯台にするつもりじゃ？
+STORY_C7_AFTER_02,看！我把樹枝插在山丘上，大家一起點燈！,Look! I planted a stick—now everyone lights a lantern!,見て！丘に枝を立てて、みんなでランタンを灯すんだ！
+STORY_C7_AFTER_03,營火燈比冷冰冰的寶劍暖多了，還有香腸香！,Campfire lanterns beat a cold sword—smells like sausages!,冷たい剣より焚き火の灯りが暖かいぞ、ソーセージ付きだ！
+STORY_C7_AFTER_04,哇……我這次不是為了零食，我想留下來點燈！,Whoa… no snacks needed this time—I'm staying to light up!,わあ……おやつ抜きで、オイラも灯りを守りたい！
+STORY_C7_AFTER_05,……整座山丘亮成這樣，笨鴉也飛不丟了。,"…With the whole hill glowing, no crow could get lost.",……丘じゅうがこんなに明るけりゃ迷いようがないな。
+STORY_C7_AFTER_06,別算了，我可從來不記誰欠我幾根香腸。,Forget the tally—I never count who owes me sausages.,勘定はやめだ。誰に何本おごったかなんて覚えちゃいない。
+STORY_C7_AFTER_07,（嘶啦）卡美洛那一頁，老夫撕掉了。,(Rip!) Camelot's page is torn from my ledger.,（ビリッ）キャメロットの頁は破り捨ててやろう。
+STORY_C7_AFTER_08,這不是欠的，是送的。帳本不記禮物。,This isn't owed—it's given. Ledgers don't record gifts.,これは貸しじゃない、贈り物だ。帳簿に贈り物は書かん。
+STORY_C7_AFTER_09,哇！謝謝你送的漂亮羽毛，明年也一起看燈喔！,Yay! Thanks for the feather—come see our lights next year!,わぁ！素敵な羽根をありがとう、来年も一緒に灯そうね！
+STORY_C8_BEFORE_01,寶劍沉入湖底，石陣的古約也隨之失效。,The blade sank—and the stone circle's oath sank with it.,聖剣が湖へ沈み、石陣の古き約定も解かれた。
+STORY_C8_BEFORE_02,月狼王……你怎麼越過月光石陣了？,Moon Wolf King… why have you crossed the stone circle?,月狼の王……なぜ月光の石陣を越えてきた？
+STORY_C8_BEFORE_03,狼群只對「最強之王」讓步。莫德雷德，跟我走。,"Wolves yield only to the strongest. Come home, Mordred.",狼の群れは最強の王にしか従わぬ。モードレッド、戻れ。
+STORY_C8_BEFORE_04,慢著！黑狼紋章原來是你給他的？,Hold on! You're the one who gave him the black wolf crest?,待て！黒狼の紋章はお前が授けたものだったのか？
+STORY_C8_BEFORE_05,你戴著我的紋章，竟替撿樹枝的狗巡邏？,Wearing my crest—yet patrolling for a stick-chaser?,わしの紋章を背負い、枝拾いの犬の見回りとはな。
+STORY_C8_BEFORE_06,少囉嗦！這裡的巡邏是我自己接下的！,Quiet! I chose this patrol myself!,黙れ！ここの見回りは俺が自分で選んだんだ！
+STORY_C8_BEFORE_07,那就由無劍的小王，跟我單挑證明資格！,Then let this swordless king duel me alone to prove it!,ならば剣なき小王よ、一騎打ちで資格を示してみよ！
+STORY_C8_BEFORE_08,單挑太孤單了，我的同伴們也要一起來！,Duels are lonely—my whole pack is coming with me!,一騎打ちはさびしいよ、仲間もみんな一緒だよ！
+STORY_C8_BEFORE_09,沒錯！圓桌從來不讓國王一個人硬扛！,Right! The Round Table never leaves our king alone!,そうだ！円卓は王を独りになんてしないぞ！
+STORY_C8_AFTER_01,哼，靠大家圍上來贏，也算狼群之主？,"Hmph, winning with a crowd—you call that leading a pack?",ふん、みんなで囲んで勝って、群れの長と言えるのか？
+STORY_C8_AFTER_02,那我們一起對月亮嚎吧！嗚——汪嗚！,Then let's howl at the moon together! Arooo—woof!,じゃあみんなで月に遠吠えしよう！ワオーン、ワンッ！
+STORY_C8_AFTER_03,呃、這音準太可怕了……嗷嗚——！,"Ugh, my pitch is dreadful… awooo—!",うっ、音程がひどい……アオーン！
+STORY_C8_AFTER_04,哈哈！我也來！汪嗷嗷——！,Haha! Count me in! Woof-arooo—!,ははっ！俺も混ぜろ！ワンワオーン！
+STORY_C8_AFTER_05,……一群笨蛋。……嗷嗚。,…Bunch of fools. …Awooo.,……バカどもめ。……アオーン。
+STORY_C8_AFTER_06,噗哈哈！停停，我笑到坐下了！全都走音！,"Pfft—haha! Stop, I'm sitting down! Every single note is off!",ぶははっ！やめろ、笑いすぎて座り込んだ！全員音痴だ！
+STORY_C8_AFTER_07,狼群也不是最強在帶，而是大家願跟著嚎的那隻。,A pack follows the off-key howler everyone still howls with.,群れを率いるのは最強じゃない。みんなが一緒に吠えたがる奴だ。
+STORY_C8_AFTER_08,黑狼紋章還你。我不再等誰來選我了。,Take back the wolf crest. I'm done waiting to be chosen.,黒狼の紋章は返す。もう誰かに選ばれるのを待たない。
+STORY_C8_AFTER_09,這一次，是我自己選要留在圓桌的。,"This time, I chose the Round Table myself.",今度こそ、俺が自分で円卓を選んだんだ。
+STORY_C8_AFTER_10,好眼神。月亮會記住你們這群跑調的騎士。,Fine eyes. The moon will remember your off-key knights.,いい目だ。月は今夜の音痴な騎士たちを忘れんぞ。
+STORY_C9_BEFORE_01,不好了！里昂尼斯的大泡泡愈來愈薄了！,Oh no! Lyonesse's great bubble is growing paper-thin!,大変だ！リオネスの大泡がどんどん薄くなってる！
+STORY_C9_BEFORE_02,劍鞘歸湖那刻起，守護魔法就開始消散！,"The moment the scabbard sank, its ward began to fade!",鞘が湖へ戻った瞬間から、守護の魔法が弱まったのよ！
+STORY_C9_BEFORE_03,這幾天全靠我用觸手死撐，我都快累昏了！,I've held it up alone for days—my tentacles are numb!,この数日、私ひとりの触手で支えてくたくたなの！
+STORY_C9_BEFORE_04,女皇，妳先放手喘口氣，我們來幫忙！,"Your Majesty, catch your breath—let us help hold it!",女王さま、ひと息ついて！俺たちが手を貸します！
+STORY_C9_BEFORE_05,別靠過來！快把海底的狗狗全接去陸地！,Stay back! Evacuate every sea dog to dry land now!,近づかないで！海底の犬たちを早く陸へ連れて帰って！
+STORY_C9_BEFORE_06,等等，泡泡裡飄出來的……是我家鄉的搖籃曲！,Wait—that melody inside the bubble is my home's lullaby!,待って、泡の中から聴こえるのは……故郷の子守唄だ！
+STORY_C9_BEFORE_07,這歌聲不能斷！沒本事護住大家就別嘴硬！,That song must not break! Prove you can share the weight!,この歌は消させない！守れると言うなら見せてみなさい！
+STORY_C9_BEFORE_08,我們不會讓泡泡破的，也不會讓妳一個人扛！,The bubble won't pop—and you won't hold it alone!,泡は割らせないよ、君ひとりに背負わせない！
+STORY_C9_BEFORE_09,救援犬高文報到！撐住大家正是我的本行！,Rescue knight Gawain reporting! Holding the line is my job!,救助犬ガウェイン参上！みんなを支えるのは俺の十八番だ！
+STORY_C9_AFTER_01,聽！我彈起家鄉的歌，整個海底都來幫忙了！,"Listen! At my homeland's song, the whole sea came to help!",聴いて！故郷の歌を弾いたら、海のみんなが駆けつけたよ！
+STORY_C9_AFTER_02,大傢伙章魚王也來了！大家一起吹泡泡！,King Kraken's here too! Everybody blow bubbles together!,タコ王も来たぞ！みんなで一緒に泡を吹くんだ！
+STORY_C9_AFTER_03,嘿咻！看這層厚實的彩虹泡泡，穩得像盾牌！,Heave-ho! Look at that rainbow bubble—sturdy as a shield!,よっと！見てみろ、虹色の厚い泡だ、盾みたいに頑丈だぞ！
+STORY_C9_AFTER_04,……原來，守護不是非得一個人咬牙硬撐啊。,…So guarding doesn't mean enduring it all alone.,……そうか、守るって独りで歯を食いしばることじゃないのね。
+STORY_C9_AFTER_05,女皇辛苦了！我替妳蓋上軟軟的海草被子！,You worked so hard! Here—a cozy kelp blanket for you!,女王さまお疲れさま！ふわふわの海草のお布団かけるね！
+STORY_C9_AFTER_06,伴著里昂尼斯的歌聲，好好睡一覺吧。,Sleep easy to Lyonesse's lullaby.,リオネスの子守唄を聴きながら、ゆっくり休んでね。
+STORY_C9_AFTER_07,呼……真暖和。這面泡泡護盾，就送給你們吧。,Zzz… so warm. Take this bubble shield with my blessing.,すや……暖かいわ。この泡の盾、あなたたちに贈るわね。
+STORY_C9_AFTER_08,晚安女皇！等妳醒來，我們再去海邊玩！,"Goodnight, Queen! Let's play by the shore when you wake!",おやすみ女王さま！起きたらまた海辺で遊ぼうね！
+STORY_C9_AFTER_09,……嗯，拉鉤喔，沒有劍的小國王。,"…Mmm, promise—little king without a sword.",……うん、約束よ、剣のない小さな王さま。
+STORY_C10_BEFORE_01,老夫當年就說過，圓桌得用石中劍鎮住地火！,I told you back then—Excalibur had to seal the hearth!,だから言ったじゃろ、円卓は聖剣で地火を鎮めるべきだと！
+STORY_C10_BEFORE_02,哼，我說過該跟蒼焰做朋友，你卻把我趕走！,Hmph! I said befriend the flame—and you shut me out!,ふん、蒼炎と友達になろうと言った私を追い出したくせに！
+STORY_C10_BEFORE_03,百年來的心結就在這裡。圓桌其實是座蓋子。,A century's rift began here. The Round Table was a lid.,百年のわだかまりはここに。円卓は実は蓋だったのです。
+STORY_C10_BEFORE_04,……小狗。空盔甲裡的信，終於等到你了。,…Little dog. The letter inside this armor waited for you.,……小犬よ。空の鎧の手紙が、ようやく君に届いた。
+STORY_C10_BEFORE_05,這盔甲……竟然是老犬王留下的？,This armor… belonged to the Old Dog King all along?!,この鎧は……まさか先代の犬王が残したものじゃと！？
+STORY_C10_BEFORE_06,「我去阿瓦隆非為歇息。持劍者難與火為友。」,'I sailed to Avalon not to rest. A blade cannot befriend fire.',「余は休息に去らず。剣を持つ王は火と友になれぬ。」
+STORY_C10_BEFORE_07,「我在等一個不帶劍、只會玩的新國王。」,'I waited for a swordless king who only knows how to play.',「剣を持たず、ただ遊ぶことだけを知る王を待っていた。」
+STORY_C10_BEFORE_08,蓋子鬆了。老王用劍壓住我，你拿甚麼來？,The lid is loose. The Old King used a blade—what do you bring?,蓋が緩んだ。先代は剣で押さえた。お前は何を持ってきた？
+STORY_C10_BEFORE_09,要是只有空手，就先接下我的蒼焰試煉吧！,"If you come empty-handed, face my Azure Flame first!",手ぶらと言うなら、まずは我が蒼炎の試練を受けよ！
+STORY_C10_BEFORE_10,梅林，別吵了！我們一起把圓桌搬開吧！,"Quit bickering, Merlin! Help me lift the Round Table!",マーリン、ケンカはやめ！一緒に円卓を動かすわよ！
+STORY_C10_BEFORE_11,嘿嘿，我只帶了一根樹枝，大家一起上吧！,"Hehe, I only brought a stick—let's go, everyone!",えへへ、ぼくは枝を一本だけ。みんなで行こう！
+STORY_C10_AFTER_01,呼……一百年的架吵完，搬桌子倒挺順手。,"Phew… a century of bickering, yet we lift fine together.",ふぅ……百年のケンカの後でも、息はぴったりじゃな。
+STORY_C10_AFTER_02,這張桌子，原本就該把火請上來坐嘛。,This table was always meant to invite the fire up.,この卓は最初から、火を招くためのものだったのよ。
+STORY_C10_AFTER_03,你真的甚麼武器都不拿，只想請我上桌？,No weapon at all—you truly just invite me to the table?,本当に武器も持たず、ただ卓へ招くだけなのか？
+STORY_C10_AFTER_04,對呀！圓桌中間剛好空著，你來當營火吧！,Yep! The center's open—be our campfire hearth!,うん！円卓の真ん中が空いてるよ、焚き火になってよ！
+STORY_C10_AFTER_05,……哈哈！這藍火守了千年，頭一回這麼暖。,…Haha! A thousand years on guard—first time I've felt warm.,……ははっ！千年守ってきて、こんなに暖かいのは初めてだ。
+STORY_C10_AFTER_06,從此，每座營地的爐火，都點著溫柔的蒼焰。,"From now on, every camp hearth glows with gentle azure fire.",こうしてどのキャンプの焚き火にも、優しい蒼炎が宿りました。
+STORY_C10_AFTER_07,……老朋友，可以坐下來歇著了。,"…Old friend, you can finally sit down off duty.",……古き友よ、ようやく座って休めるな。
+STORY_C10_AFTER_08,空盔甲真的坐上椅子了！我分你半根香腸！,The empty armor sat down! Have half my sausage!,空っぽの鎧が椅子に座ったぞ！ソーセージ半分やるよ！
+STORY_C10_AFTER_09,敬沒有劍的國王——和坐得下所有人的圓桌！,To the king without a sword—and a table big enough for all!,剣なき王と、みんなが座れる円卓に乾杯だ！
+STORY_C10_AFTER_10,……喂，金毛。我身旁這個空位，還留著呢。,"…Hey, Goldie. This empty seat beside me is still saved.",……おい、ゴールデン。俺の隣の空席、まだ空けてあるぞ。
+STORY_C10_AFTER_11,嘿嘿，那是留給陪我們走到這裡的你喔！,"Hehe—that seat is saved for you, who walked here with us!",えへへ、それはここまで一緒に歩いてくれたきみの席だよ！
+STORY_C10_AFTER_12,《無劍之王》全劇終。營火常明，隨時回來玩！,The King Without a Sword — Fin. The hearth stays lit!,『剣なき王』完。焚き火はいつでも灯ってるよ！

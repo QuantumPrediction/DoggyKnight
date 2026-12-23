@@ -47,16 +47,24 @@ const BOSS_RUSH_STAGES: Array[Dictionary] = [
 	{"stage": 6, "bosses": [&"mordred"], "escort": &"shadow_knight", "bg": "res://assets/backgrounds/avalon_hill.tscn", "title_key": "ENEMY_MORDRED"},
 ]
 
-## 邊境討伐:四個關卡,各有一隻新頭目。先清一波該地的小怪,再打頭目。
+## 邊境討伐 / 第二部《無劍之王》（第 7–10 章）:四個劇情章節,各有一位舊王頭目與前後對白。
 ## escorts 每一筆是 [小怪代號, 數量, 出場隊形];par_time / damage_budget 只用來顯示,不影響獎勵。
 const FRONTIER_STAGES: Array[Dictionary] = [
-	{"stage": 1, "boss": &"crow_king", "title_key": "UI_FRONTIER_STAGE_1", "bg": "res://assets/backgrounds/crow_forest.tscn",
+	{"stage": 1, "chapter": 7, "boss": &"crow_king", "title_key": "UI_FRONTIER_STAGE_1", "bg": "res://assets/backgrounds/crow_forest.tscn",
+		"companions": [&"bulldog"],
+		"story_before": "res://data/story/arc2/c7_before.tres", "story_after": "res://data/story/arc2/c7_after.tres",
 		"escorts": [[&"crow", 4, &"edges"], [&"scarecrow_archer", 2, &"line_top"]], "par_time": 110.0, "coins": 60, "shards": 2},
-	{"stage": 2, "boss": &"moon_wolf", "title_key": "UI_FRONTIER_STAGE_2", "bg": "res://assets/backgrounds/stone_circle.tscn",
+	{"stage": 2, "chapter": 8, "boss": &"moon_wolf", "title_key": "UI_FRONTIER_STAGE_2", "bg": "res://assets/backgrounds/stone_circle.tscn",
+		"companions": [&"bulldog", &"lancelot"],
+		"story_before": "res://data/story/arc2/c8_before.tres", "story_after": "res://data/story/arc2/c8_after.tres",
 		"escorts": [[&"shadow_wolf", 3, &"corners"], [&"foxfire", 2, &"line_top"]], "par_time": 120.0, "coins": 70, "shards": 2},
-	{"stage": 3, "boss": &"jellyfish_queen", "title_key": "UI_FRONTIER_STAGE_3", "bg": "res://assets/backgrounds/sunken_city.tscn",
+	{"stage": 3, "chapter": 9, "boss": &"jellyfish_queen", "title_key": "UI_FRONTIER_STAGE_3", "bg": "res://assets/backgrounds/sunken_city.tscn",
+		"companions": [&"tristan", &"gawain"],
+		"story_before": "res://data/story/arc2/c9_before.tres", "story_after": "res://data/story/arc2/c9_after.tres",
 		"escorts": [[&"jellyfish", 4, &"surround"], [&"crab", 2, &"edges"]], "par_time": 130.0, "coins": 80, "shards": 3},
-	{"stage": 4, "boss": &"azure_salamander", "title_key": "UI_FRONTIER_STAGE_4", "bg": "res://assets/backgrounds/crystal_cave.tscn",
+	{"stage": 4, "chapter": 10, "boss": &"azure_salamander", "title_key": "UI_FRONTIER_STAGE_4", "bg": "res://assets/backgrounds/crystal_cave.tscn",
+		"companions": [&"bulldog", &"lancelot", &"tristan", &"gawain"],
+		"story_before": "res://data/story/arc2/c10_before.tres", "story_after": "res://data/story/arc2/c10_after.tres",
 		"escorts": [[&"salamander", 3, &"edges"], [&"snowman", 2, &"corners"]], "par_time": 140.0, "coins": 90, "shards": 3},
 ]
 
@@ -222,9 +230,18 @@ static func build_frontier_level(stage: int) -> LevelData:
 	level.id = StringName("frontier_hunt_%d" % int(def.stage))
 	level.display_name = str(def.title_key)
 	level.is_boss = true
-	level.companions = [&"bulldog"] as Array[StringName]
+	var roster: Array[StringName] = []
+	for cid in def.get("companions", [&"bulldog"]):
+		roster.append(StringName(cid))
+	level.companions = roster
 	if ResourceLoader.exists(str(def.bg)):
 		level.background = load(str(def.bg)) as PackedScene
+	var before_path := str(def.get("story_before", ""))
+	if not before_path.is_empty() and ResourceLoader.exists(before_path):
+		level.story_before = load(before_path) as DialogueScript
+	var after_path := str(def.get("story_after", ""))
+	if not after_path.is_empty() and ResourceLoader.exists(after_path):
+		level.story_after = load(after_path) as DialogueScript
 	level.par_time = float(def.par_time)
 	level.damage_budget = 60
 	var escort_wave := WaveData.new()

@@ -926,7 +926,7 @@ func retry_level() -> void:
 		start_boss_rush()
 		return
 	if KingdomTrials.active_mode == KingdomTrials.MODE_FRONTIER:
-		start_frontier_hunt(KingdomTrials.active_frontier_stage)
+		start_frontier_hunt(KingdomTrials.active_frontier_stage, true)
 		return
 	if is_endless():
 		start_endless()
@@ -1155,13 +1155,16 @@ func _on_level_finished(victory: bool) -> void:
 			_capture_checkpoint()
 		save_now()
 		var story: DialogueScript = null
+		var is_frontier_story := KingdomTrials.active_mode == KingdomTrials.MODE_FRONTIER and _frontier_story_enabled()
 		if not KingdomTrials.is_trial_active():
 			var level := chapter.get_level(_level_index)
 			story = level.story_after
+		elif is_frontier_story and _session != null and _session.level != null:
+			story = _session.level.story_after
 		if can_play_story(story):
 			var session := _session
 			_set_state(State.STORY)
-			var track := STORY_MUSIC if chapter.is_last(_level_index) else _level_track(chapter.get_level(_level_index))
+			var track := STORY_MUSIC if (is_frontier_story or chapter.is_last(_level_index)) else _level_track(chapter.get_level(_level_index))
 			_music(&"play", [track, difficulty.story_music_fade])
 			if not await _play_story(story) or session != _session or state != State.STORY:
 				return
@@ -2229,8 +2232,13 @@ func start_boss_rush() -> void:
 		_begin_level()
 
 
-## v1.4:邊境討伐。選一關,先清一波小怪,再打那一關的頭目;紀錄存在 kingdom_trials.cfg,不動存檔格式。
-func start_frontier_hunt(stage: int) -> void:
+func _frontier_story_enabled() -> bool:
+	return not use_stand_ins or dialogue_scene != null or (chapter != null and chapter.prologue != null)
+
+
+## v1.4/v1.5:邊境討伐 / 第二部《無劍之王》（第 7–10 章）。選一章，播開打前對白，清小怪後戰舊王頭目，
+## 通關後播和解結局對白；紀錄存在 kingdom_trials.cfg，不動存檔格式 v13。
+func start_frontier_hunt(stage: int, is_retry: bool = false) -> void:
 	var def := KingdomTrials.begin_frontier(stage)
 	_leave_current()
 	GameState.reset_run()
@@ -2242,7 +2250,7 @@ func start_frontier_hunt(stage: int) -> void:
 	_clear_record = {}
 	_snapshot = {}
 	_open_session(level, 0, [] as Array[StringName], false)
-	_story_before_pending = false
+	_story_before_pending = (not is_retry) and _frontier_story_enabled() and level.story_before != null
 	_set_state(State.LEVEL)
 	_music(&"play", [&"field"])
 	if _switching:

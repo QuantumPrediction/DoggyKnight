@@ -1,7 +1,9 @@
 # 故事續篇提案:《無劍之王》——把四個邊境頭目接成第 7–10 章
 
-狀態:**提案,等擁有人決定**。本文件沒有改動 `docs/STORY.md`(故事的唯一依據)、`i18n/story.csv`、任何關卡或存檔。
-擁有人同意方向後,才會把定案內容寫進 `docs/STORY.md` 並開始做第 7 章。
+狀態:**已獲擁有人正式核准並實作（v1.5.0，2026-12-23）**。
+- 定案文本：[`docs/STORY_ARC2.md`](../STORY_ARC2.md)（`data/story/arc2/c{7,8,9,10}_{before,after}.tres`，共 8 段 78 句三語對白，每句嚴格 ≤ 26 中文字）
+- 第一部四句伏筆：已補入 [`docs/STORY.md`](../STORY.md)（`l5_before`、`c3l3_after`、`c4_camp1`、`c4l4_after`）並重編 `data/story/*.tres`
+- 存檔與架構：接線至 `KingdomTrials` 邊境討伐流程與 `JourneyPanel`（第 7–10 章），**維持 v13 存檔與 `GameState.CHAPTER_COUNT = 6` 零破壞相容**；四位舊王頭像取自官方手繪頭目圖並補齊配音音高與六位可選角色圖鑑來歷。
 
 ## 1. 先回答:現在是不是 10 關?
 

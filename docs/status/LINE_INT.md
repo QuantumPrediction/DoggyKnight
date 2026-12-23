@@ -1,6 +1,13 @@
-# Integration checkpoint · `v1.4.2` Track 1 Storefront 2K Promo Pack & App Preview Refresh on `feat/v142-storefront-2k-refresh` (base `claude/sleepy-hawking-8cvkvl` @ `45fbbc3`, Draft PR)
+# Integration checkpoint · `v1.5.0` Track 2 Arc 2《無劍之王》（Ch.7-10）on `feat/v150-arc2-king-without-sword` (stacked on `feat/v142-storefront-2k-refresh` / PR #84, Draft PR)
 
-## 2026-12-23 · `1.4.2` · Track 1 — 全三語商店 18 圖與 16 秒 2K 預告片翻新（草稿 PR 待審，未合併）
+## 2026-12-23 · `1.5.0` · Track 2 — 第二部《無劍之王》（第 7–10 章完整劇情，疊加草稿 PR 待審，未合併）
+
+- **分支與授權狀態**：疊加於 Track 1（[PR #84](https://github.com/QuantumPrediction/DoggyKnight/pull/84) `4f5fa18`）建立 `feat/v150-arc2-king-without-sword`，維持 Draft 未合併、5 大 live SDK 旗標皆 `false`、v13 存檔與第一部 `CHAPTER_COUNT = 6` 零更動。
+- **已完成**：定案 [`docs/STORY_ARC2.md`](../STORY_ARC2.md) 並編譯 8 段 78 句三語對白（`data/story/arc2/*.tres`）；補入第一部 4 句跨章伏筆並重編 96 段原腳本；製作 4 張 `48×48` 舊王對話頭像、全角色語音音高與 6 英雄圖鑑來歷；接線 `KingdomTrials`、`FlowMain`（含重試略過開場對白、過關播和解對白）與 `JourneyPanel` 第 7–10 章；版本同步 `1.5.0`。
+- **實測**：`test_v150_arc2_story`、`test_frontier_hunt_flow`、`test_story_data`、`test_story_ui`、`test_v140_frontier_hunts` 與 `preflight_mobile.py`（`8/8 PASS`）全數通過。
+- **下一步**：立即疊加執行 **Track 3（Plan B Batch 2B：7 位剩餘 2K 英雄圖鑑立繪）**。
+
+## 2026-12-23 · `1.4.2` · Track 1 — 全三語商店 18 圖與 16 秒 2K 預告片翻新（[草稿 PR #84](https://github.com/QuantumPrediction/DoggyKnight/pull/84)，未合併）
 
 - **分支與授權狀態**：基於已合併 PR #83 的主線 `claude/sleepy-hawking-8cvkvl`（`45fbbc3`）建立 `feat/v142-storefront-2k-refresh`，維持 Draft 未合併、5 大 live SDK 旗標皆 `false`。
 - **已完成**：以實機 OpenGL `1080×1920` 重拍 5 大不同 2K 場景（2K 草地連擊、8 英雄圖鑑、2K 迷霧湖畔把戲選牌、2K 王座廳 Living Boss 莫德雷德＋圓桌四夥伴、星夜營火），重製全 18 張三語商店宣傳圖（`store/screenshots/generated/{zh_TW,en,ja}/`）；將 16.0s App Preview 預告片升格為 `720×1280` 擷取＋`LANCZOS` 合成（`4.39 MiB`）；修復 `ui/hud/hud.gd` 1080p 底部「呼喚護陣」3px 留白與 `ultimate_label` 顯示時重排。

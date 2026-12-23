@@ -34,6 +34,7 @@ var _panel: PanelContainer
 var _portrait: TextureRect
 var _description: Label
 var _tactic: Label
+var _lore: Label
 var _facts: HBoxContainer
 var _vigor: Label
 var _range: Label
@@ -130,6 +131,11 @@ func _ready() -> void:
 	_tactic = UiKit.wrapped_label("", 0, &"LabelSoft")
 	_tactic.add_theme_font_size_override(&"font_size", 8)
 	notes.add_child(_tactic)
+	_lore = UiKit.wrapped_label("", 0, &"LabelSoft")
+	_lore.name = "HeroLoreNote"
+	_lore.add_theme_font_size_override(&"font_size", 7)
+	_lore.add_theme_color_override(&"font_color", Color("6e5530"))
+	notes.add_child(_lore)
 	_facts = HBoxContainer.new()
 	notes.add_child(_facts)
 	_fact_paper.bg_color = Color("f0e2c3")
@@ -386,6 +392,7 @@ func select(id: StringName) -> void:
 		_portrait.modulate = Color.WHITE
 		_description.text = "%s\n%s" % [tr(str(sp.get("name_key", ""))), tr(str(sp.get("desc_key", "")))]
 		_tactic.text = tr(str(sp.get("tactic_key", "")))
+		_lore.visible = false
 		_vigor.text = str(data.stats.max_vigor)
 		_range.text = str(roundi(data.stats.attack_range * float(sp.get("range_mult", 1.0))))
 		_ultimate.text = tr(str(sp.get("ult_key", "")))
@@ -409,6 +416,8 @@ func select(id: StringName) -> void:
 		_portrait.modulate = Color.WHITE if custom_tex != null else WardrobeService.skin_data(eq_skin).tint
 		_description.text = tr(character.description_key if character.description_key != "" else data.description)
 		_tactic.text = Characters.tactic(selected) if character.tactic_key != "" else tr(data.tactic)
+		_lore.visible = character.lore_key != ""
+		_lore.text = tr(character.lore_key) if character.lore_key != "" else ""
 		_vigor.text = str(data.stats.max_vigor)
 		_range.text = str(int(data.stats.attack_range))
 		_ultimate.text = tr(character.ultimate_key if character.ultimate_key != "" else data.ultimate_name)
