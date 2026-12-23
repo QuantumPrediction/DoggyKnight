@@ -1,19 +1,21 @@
 {
   "schema": "golden_knight.hd_art_manifest.v1",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "budget_mib": 500,
   "batch_status": {
     "batch_1_v130": "delivered (Title + Ch.1 6/6 Arenas + Ch.6 Throne Hall + Ch.1 Climax Story + 3/3 Skins + Knight Splash + Global Mipmaps/120Hz/2D Volumetric Lighting)",
-    "batch_2_v131": "in_progress (Batch 2A delivered: Ch.2 6/6 + Ch.3 6/6 = 12 Ultra-HD 2K Arenas; Batch 2B next: 7 remaining hero splashes + Ch.1-3 story + Camp 2K)",
-    "batch_3_v132": "planned (Ch.4-6 Remaining Arenas & Story)",
+    "batch_2_v131": "delivered (Batch 2A: Ch.2-3 12 Arenas + Batch 2B: 7 Remaining 2K Hero Codex Splashes & Ch.4 5/6 Arenas)",
     "batch_4_v133": "planned (newly painted character/boss sheets & storefront refresh; the 2x rebuild of the existing combat sheets shipped as batch_4_v140_sprites)",
     "batch_4_v140_sprites": "delivered (62 combat character sheets: the existing paintings rebuilt at 2x, plus motion-flow sheets whose in-between frames are interpolated from those poses; no new illustration, see docs/validation/v140-character-fidelity/README.md and docs/validation/v140-motion-flow/README.md)",
     "batch_5_v140_cutins": "delivered (8 class-codex paintings rebuilt at 2x for the ultimate cut-in band; no new illustration, see docs/validation/v140-ultimate-cinema/README.md)",
     "batch_6_v140_form_light": "delivered (77 form-light maps derived from the existing character sheets; no new illustration, see docs/validation/v140-form-light/README.md)",
-    "batch_2a_v141_arenas": "delivered (Ch.2 6/6 + Ch.3 6/6 = 12 newly painted Ultra-HD 1080x1920 battle arenas; 19/36 total arenas now 2K)"
+    "batch_2a_v141_arenas": "delivered (Ch.2 6/6 + Ch.3 6/6 = 12 newly painted Ultra-HD 1080x1920 battle arenas; 19/36 total arenas now 2K)",
+    "batch_2b_v151": "delivered (7 remaining 2K 1440x810 Hero Codex splashes -> 8/8 playable heroes 100% 2K + Ch.4 5/6 2K arenas; 24/36 total arenas)",
+    "batch_3_v152": "delivered (Ch.4-6 sunken_palace + Ch.5 6/6 + Ch.6 5/5 remaining arenas = 12 final 2K 1080x1920 arenas; 36/36 = 100% campaign arenas 2K Retina!)",
+    "batch_4_v153_story": "planned (37 remaining legacy storybook panels -> 38/38 2K)"
   },
-  "total_assets": 172,
-  "total_source_mib": 38.73,
+  "total_assets": 196,
+  "total_source_mib": 52.64,
   "assets": [
     {
       "file": "assets/illustrated/hd/title_art.webp",
@@ -2332,8 +2334,140 @@
       "bytes": 750602,
       "sha256": "5035e22df9a0873647a0ece0df80c900aeabb74af5757bc3a775752e8aa00f58",
       "batch": "planb_batch_2b_v151"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/sunken_palace.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.93,
+      "bytes": 725902,
+      "sha256": "8ca0d07b609dc9fa2a24eeee1b7a421cccdb0c69cec845d4f8fb9dfb5e0f0e37",
+      "batch": "planb_batch_3_v152"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/snowfield.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.93,
+      "bytes": 576490,
+      "sha256": "5f0c8f41f4507ad238ef575261bf41d56868e0b1a35c71312900cf3c63f52b85",
+      "batch": "planb_batch_3_v152"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/ice_cave.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.93,
+      "bytes": 559976,
+      "sha256": "0da2794404ccf22de0febed269baa0bd657110a0e5a59f2683cc7f1ee45a34fa",
+      "batch": "planb_batch_3_v152"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/hot_springs.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.93,
+      "bytes": 669452,
+      "sha256": "02faeaca34ae5dc59d28ec31aae9b05f01415f5549115ef9b0bcc6c5f1d69f7d",
+      "batch": "planb_batch_3_v152"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/avalanche_pass.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.93,
+      "bytes": 653850,
+      "sha256": "9686d266cea9ccbd57dbbc810c9ffe9c9b9211d2e6ce789ffb6a8b22e61488d1",
+      "batch": "planb_batch_3_v152"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/volcano.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.93,
+      "bytes": 586098,
+      "sha256": "1fcb63658c75754bd7a93985845deb3a2607690a9e2093968b4b1cadaf9ea41a",
+      "batch": "planb_batch_3_v152"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/dragon_nest.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.93,
+      "bytes": 653330,
+      "sha256": "37344535c7034a7701738ec1708e4eb1d14eb10fb8436c1eede456d97fc45168",
+      "batch": "planb_batch_3_v152"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/camlann_field.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.93,
+      "bytes": 617730,
+      "sha256": "4e7f55c9a0d66df9cce04bf88398cde247ecd40dabca022733d8e04af041c050",
+      "batch": "planb_batch_3_v152"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/shadow_camp.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.93,
+      "bytes": 595564,
+      "sha256": "c65cce1dd5a948a2ddb18344467e0e2483aaeee165617529521ab595dfa26fe0",
+      "batch": "planb_batch_3_v152"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/occupied_town.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.93,
+      "bytes": 722122,
+      "sha256": "234dc879afff6e1d8e4bd81e2e6efea6bff66c2615eb89fd8af845db24b36fea",
+      "batch": "planb_batch_3_v152"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/avalon_gate.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.93,
+      "bytes": 686588,
+      "sha256": "54fdadcd8fcd13f57cd9953f9e8f7083401d2937775de3d125c329564d9de6ea",
+      "batch": "planb_batch_3_v152"
+    },
+    {
+      "file": "assets/illustrated/hd/arenas/avalon_hill.webp",
+      "category": "arena",
+      "width": 1080,
+      "height": 1920,
+      "legacy_dimensions": "321x814",
+      "pixel_multiplier": 7.93,
+      "bytes": 669880,
+      "sha256": "e0cfb3c88a9782eb5e60f58f2feea2342d69d01dbd0a7da11c9b0b72f7bec59d",
+      "batch": "planb_batch_3_v152"
     }
   ],
-  "total_hd_bytes": 47482144,
-  "total_hd_mib": 45.28
+  "total_hd_bytes": 55199126,
+  "total_hd_mib": 52.64
 }

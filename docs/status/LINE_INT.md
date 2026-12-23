@@ -1,25 +1,29 @@
-# Integration checkpoint · `v1.5.1` Track 3 Plan B Batch 2B (8/8 2K Heroes + Ch.4 5/6 2K Arenas) on `feat/v151-planb-batch2b-heroes-and-ch4` (stacked on PR #85, Draft PR)
+# Integration checkpoint · `v1.5.2` Plan B Batch 3 (Final 12 Arenas -> 36/36 = 100% 2K Retina) on `feat/v152-planb-batch3-final-12-arenas` (Draft PR)
 
-## 2026-12-23 · `1.5.1` · Track 3 — Plan B Batch 2B：全 8／8 英雄 2K ＋ 第 4 章 5／6 戰場 2K（疊加草稿 PR 待審，未合併）
+## 2026-12-23 · `1.5.2` · Plan B Batch 3 — 最終 12 張戰場交件（全遊戲 36／36 = 100% 2K 戰場，Draft PR 待審未合併）
 
-- **分支與授權狀態**：疊加於 Track 2（[PR #85](https://github.com/QuantumPrediction/DoggyKnight/pull/85) `72ab546`）建立 `feat/v151-planb-batch2b-heroes-and-ch4`，維持 Draft 未合併、5 大 live SDK 旗標皆 `false`、v13 存檔與 `ART_ORDER_01`–`04` 零更動。
-- **已完成**：全新手繪 **7 位英雄 2K 立繪**（`1440×810`，達成全遊戲 **8／8 英雄 100% 2K**）＋ **第 4 章 5 張 2K 戰場**（`golden_beach`、`sea_cliffs`、`pirate_ship`、`coral_reef`、`sunken_city`，累計 **24／36 戰場 2K** 且第二部第 7–10 章 4／4 戰場全 2K，`+6.55 MiB`，`HD_ART_MANIFEST.json` 增至 `184` 筆）；修復 `class_select.gd` `16:9` 2K 頭像零黑邊裁切並將預覽區由 `34px` 升至 `44px`；版本同步 `1.5.1`。
-- **實測**：`test_v130_planb_hd_visuals`（`4/4`）、`test_story_and_class_input`（`4/4`）、`test_v150_arc2_story`（`5/5`）、`preflight_mobile.py`（`8/8 PASS`，估算 PCK `171.95 MiB < 500 MiB`）；4 組 `540×960` 實機 OpenGL 前後對比存檔於 [`docs/validation/v151-planb-batch2b/README.md`](../validation/v151-planb-batch2b/README.md)。
-- **下一步**：待擁有人核可依序合併 PR #84 → #85 → #86；下一輪配額重置（約 4.5 小時）即可一次畫完最後 **12 張戰場（Ch.4 `sunken_palace`＋Ch.5 全 6 關＋Ch.6 其餘 5 關）**，達成全遊戲 **36／36 戰場 100% 2K Retina**！
+- **分支與授權狀態**：先依擁有人授權合併 [PR #84](https://github.com/QuantumPrediction/DoggyKnight/pull/84)（`6625f0c`）與 [PR #86](https://github.com/QuantumPrediction/DoggyKnight/pull/86)（`727e784`）至 `claude/sleepy-hawking-8cvkvl`；基於 `727e784` 建立 `feat/v152-planb-batch3-final-12-arenas`，維持 Draft 未合併、5 大 live SDK 旗標皆 `false`、v13 存檔與 `ART_ORDER_01`–`04` 零更動。
+- **已完成**：全新手繪最後 **12 張 `1080×1920` WebP Q94 2K 戰場**（Ch.4 `sunken_palace` ＋ Ch.5 全 6 關 `snowfield`/`ice_cave`/`hot_springs`/`avalanche_pass`/`volcano`/`dragon_nest` ＋ Ch.6 其餘 5 關 `camlann_field`/`shadow_camp`/`occupied_town`/`avalon_gate`/`avalon_hill`，`+7.36 MiB`，`HD_ART_MANIFEST.json` 增至 `196` 筆／`52.64 MiB`），正式達成 **36／36（100%）主線戰場＋4／4 邊境戰場＋8／8 英雄全面 2K Retina**；版本同步 `1.5.2`；`test_v130_planb_hd_visuals.gd` 改為強制驗證全 6 章 × 6 關 `1080×1920` 與 `batch_3 == 12`。
+- **實測**：`test_v130_planb_hd_visuals`（`4/4`）、`test_export_presets`（`11/11`）、Web（`32/32`）、`preflight_mobile.py`（`8/8 PASS`，估算 PCK `181.18 MiB < 500 MiB`）、Godot `core` + `mobile` 全綠；4 組 `540×960` 實機 OpenGL 前後對比存檔於 [`docs/validation/v152-planb-batch3/README.md`](../validation/v152-planb-batch3/README.md)。
+- **下一步**：待擁有人審閱 36/36 對比並核可合併 PR #87；後續視覺批次可針對剩餘 37 格繪本插畫推進，外部則等待 Apple Developer 4 組 Secrets 觸發 TestFlight（F1）與真人盲測（F2）。
 
-## 2026-12-23 · `1.5.0` · Track 2 — 第二部《無劍之王》（第 7–10 章完整劇情，[疊加草稿 PR #85](https://github.com/QuantumPrediction/DoggyKnight/pull/85)，未合併）
+## 2026-12-23 · `1.5.1` · Track 3 — Plan B Batch 2B：全 8／8 英雄 2K ＋ 第 4 章 5／6 戰場 2K（[PR #86](https://github.com/QuantumPrediction/DoggyKnight/pull/86) 已合併 @ `727e784`）
 
-- **分支與授權狀態**：疊加於 Track 1（[PR #84](https://github.com/QuantumPrediction/DoggyKnight/pull/84) `4f5fa18`）建立 `feat/v150-arc2-king-without-sword`，維持 Draft 未合併、5 大 live SDK 旗標皆 `false`、v13 存檔與第一部 `CHAPTER_COUNT = 6` 零更動。
+- **分支與授權狀態**：Quality Gate CI（`51301352309`）綠燈後已依擁有人授權合併至 `claude/sleepy-hawking-8cvkvl`（`727e784`），5 大 live SDK 旗標皆 `false`、v13 存檔與 `ART_ORDER_01`–`04` 零更動。
+- **已完成**：全新手繪 **7 位英雄 2K 立繪**（`1440×810`，達成全遊戲 **8／8 英雄 100% 2K**）＋ **第 4 章 5 張 2K 戰場**（`golden_beach`、`sea_cliffs`、`pirate_ship`、`coral_reef`、`sunken_city`，累計 **24／36 戰場 2K** 且第二部第 7–10 章 4／4 戰場全 2K，`+6.55 MiB`，`HD_ART_MANIFEST.json` 增至 `184` 筆）；修復 `class_select.gd` `16:9` 2K 頭像零黑邊裁切並將預覽區由 `34px` 升至 `44px`；重建 `StorySans.otf`／`StorySerif.otf`（`2,320` 碼位 0 Tofu）並更新 Card 2 商店截圖與 Sprint 11 2K 斷言；版本同步 `1.5.1`。
+- **實測**：Quality Gate CI `51301352309` 全綠（`preflight_mobile.py` `8/8`、`core` + `test_export_presets` + `mobile` `317/317`、Web `32/32`）；4 組 `540×960` 實機 OpenGL 前後對比存檔於 [`docs/validation/v151-planb-batch2b/README.md`](../validation/v151-planb-batch2b/README.md)。
+
+## 2026-12-23 · `1.5.0` · Track 2 — 第二部《無劍之王》（第 7–10 章完整劇情，已隨 [PR #86](https://github.com/QuantumPrediction/DoggyKnight/pull/86) 合併 @ `727e784`）
+
+- **分支與授權狀態**：已隨 PR #86 併入 `claude/sleepy-hawking-8cvkvl`（`727e784`），5 大 live SDK 旗標皆 `false`、v13 存檔與第一部 `CHAPTER_COUNT = 6` 零更動。
 - **已完成**：定案 [`docs/STORY_ARC2.md`](../STORY_ARC2.md) 並編譯 8 段 78 句三語對白（`data/story/arc2/*.tres`）；補入第一部 4 句跨章伏筆並重編 96 段原腳本；製作 4 張 `48×48` 舊王對話頭像、全角色語音音高與 6 英雄圖鑑來歷；接線 `KingdomTrials`、`FlowMain`（含重試略過開場對白、過關播和解對白）與 `JourneyPanel` 第 7–10 章；版本同步 `1.5.0`。
 - **實測**：`test_v150_arc2_story`、`test_frontier_hunt_flow`、`test_story_data`、`test_story_ui`、`test_v140_frontier_hunts` 與 `preflight_mobile.py`（`8/8 PASS`）全數通過。
-- **下一步**：立即疊加執行 **Track 3（Plan B Batch 2B：7 位剩餘 2K 英雄圖鑑立繪）**。
 
-## 2026-12-23 · `1.4.2` · Track 1 — 全三語商店 18 圖與 16 秒 2K 預告片翻新（[草稿 PR #84](https://github.com/QuantumPrediction/DoggyKnight/pull/84)，未合併）
+## 2026-12-23 · `1.4.2` · Track 1 — 全三語商店 18 圖與 16 秒 2K 預告片翻新（[PR #84](https://github.com/QuantumPrediction/DoggyKnight/pull/84) 已合併 @ `6625f0c`）
 
-- **分支與授權狀態**：基於已合併 PR #83 的主線 `claude/sleepy-hawking-8cvkvl`（`45fbbc3`）建立 `feat/v142-storefront-2k-refresh`，維持 Draft 未合併、5 大 live SDK 旗標皆 `false`。
+- **分支與授權狀態**：Quality Gate CI（`51280968262`）綠燈後已依擁有人授權合併至 `claude/sleepy-hawking-8cvkvl`（`6625f0c`），5 大 live SDK 旗標皆 `false`。
 - **已完成**：以實機 OpenGL `1080×1920` 重拍 5 大不同 2K 場景（2K 草地連擊、8 英雄圖鑑、2K 迷霧湖畔把戲選牌、2K 王座廳 Living Boss 莫德雷德＋圓桌四夥伴、星夜營火），重製全 18 張三語商店宣傳圖（`store/screenshots/generated/{zh_TW,en,ja}/`）；將 16.0s App Preview 預告片升格為 `720×1280` 擷取＋`LANCZOS` 合成（`4.39 MiB`）；修復 `ui/hud/hud.gd` 1080p 底部「呼喚護陣」3px 留白與 `ultimate_label` 顯示時重排。
 - **實測**：`tools/run_tests.sh line_c` **`232 / 232 PASS`**、`python3 export/preflight_mobile.py` **`8 / 8 PASS`**、三語卡片與預告片檢查表均已逐張目視驗收。
-- **下一步**：疊加推進 Track 2（第二部《無劍之王》第 7–10 章）→ Track 3（Plan B Batch 2B 剩餘 7 位英雄 2K 立繪）。
 
 ## 2026-12-23 · `1.4.1` · Plan B Batch 2A — 第 2、3 章全 12／12 戰場 2K 原畫（[PR #83](https://github.com/QuantumPrediction/DoggyKnight/pull/83) 已合併 @ `45fbbc3`）
 

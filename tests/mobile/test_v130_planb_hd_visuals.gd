@@ -11,25 +11,14 @@ func test_hd_title_and_ch1_arenas_resolve_at_2k_resolution() -> void:
 	assert_not_null(title, "HD title_art must load")
 	assert_eq(title.get_size(), Vector2(1080, 1920), "Title art must resolve Plan B 1080x1920")
 
-	for ch in [1, 2, 3]:
+	for ch in range(1, 7):
 		for lvl in 6:
 			var world_tex := StoryArt.world(ch, lvl) as AtlasTexture
 			assert_not_null(world_tex, "Ch.%d stage %d arena must load as AtlasTexture" % [ch, lvl])
 			assert_eq(world_tex.region.size, Vector2(1080, 1920), "Ch.%d stage %d must use Plan B 1080x1920 HD arena" % [ch, lvl])
 
-	for lvl in 5:
-		var ch4_tex := StoryArt.world(4, lvl) as AtlasTexture
-		assert_not_null(ch4_tex, "Ch.4 stage %d arena must load as AtlasTexture" % lvl)
-		assert_eq(ch4_tex.region.size, Vector2(1080, 1920), "Ch.4 stage %d must use Plan B 1080x1920 HD arena" % lvl)
-
-	var throne := StoryArt.world(6, 3) as AtlasTexture
-	assert_not_null(throne, "Ch.6 throne_hall must load as AtlasTexture")
-	assert_eq(throne.region.size, Vector2(1080, 1920), "Ch.6 throne_hall must use Plan B 1080x1920 HD arena")
-
-	# Non-upgraded arenas (Ch.4-6 sunken_palace, Ch.5) must seamlessly fall back to legacy atlas cells.
-	var legacy_ch5 := StoryArt.world(5, 0) as AtlasTexture
-	assert_not_null(legacy_ch5, "Ch.5-1 must gracefully fall back to legacy chapter_5.png")
-	assert_true(legacy_ch5.region.size.x > 200.0 and legacy_ch5.region.size.y > 500.0)
+	# Fallback guard: unknown arena IDs must safely return null without crashing.
+	assert_null(HdArt.arena("nonexistent_arena_guard"), "Unknown HD arena ID must return null")
 
 
 func test_hd_story_skins_and_knight_codex_resolve_with_scaled_crops() -> void:
@@ -99,3 +88,5 @@ func test_ios_120hz_and_hd_manifest_integrity() -> void:
 	assert_eq(batch_2a.size(), 12, "Batch 2A must ship 12 verified Ch.2-Ch.3 2K arenas")
 	var batch_2b := assets.filter(func(asset: Dictionary) -> bool: return String(asset.get("batch", "")) == "planb_batch_2b_v151")
 	assert_eq(batch_2b.size(), 12, "Batch 2B must ship 12 verified 2K heroes + Ch.4 arenas")
+	var batch_3 := assets.filter(func(asset: Dictionary) -> bool: return String(asset.get("batch", "")) == "planb_batch_3_v152")
+	assert_eq(batch_3.size(), 12, "Batch 3 must ship 12 verified final Ch.4-6 2K arenas (36/36 complete)")
