@@ -11,19 +11,20 @@ func test_hd_title_and_ch1_arenas_resolve_at_2k_resolution() -> void:
 	assert_not_null(title, "HD title_art must load")
 	assert_eq(title.get_size(), Vector2(1080, 1920), "Title art must resolve Plan B 1080x1920")
 
-	for lvl in 6:
-		var world_tex := StoryArt.world(1, lvl) as AtlasTexture
-		assert_not_null(world_tex, "Ch.1 stage %d arena must load as AtlasTexture" % lvl)
-		assert_eq(world_tex.region.size, Vector2(1080, 1920), "Ch.1 stage %d must use Plan B 1080x1920 HD arena" % lvl)
+	for ch in [1, 2, 3]:
+		for lvl in 6:
+			var world_tex := StoryArt.world(ch, lvl) as AtlasTexture
+			assert_not_null(world_tex, "Ch.%d stage %d arena must load as AtlasTexture" % [ch, lvl])
+			assert_eq(world_tex.region.size, Vector2(1080, 1920), "Ch.%d stage %d must use Plan B 1080x1920 HD arena" % [ch, lvl])
 
 	var throne := StoryArt.world(6, 3) as AtlasTexture
 	assert_not_null(throne, "Ch.6 throne_hall must load as AtlasTexture")
 	assert_eq(throne.region.size, Vector2(1080, 1920), "Ch.6 throne_hall must use Plan B 1080x1920 HD arena")
 
-	# Non-upgraded arenas must seamlessly fall back to legacy atlas cells.
-	var legacy_ch2 := StoryArt.world(2, 0) as AtlasTexture
-	assert_not_null(legacy_ch2, "Ch.2-1 must gracefully fall back to legacy chapter_2.png")
-	assert_true(legacy_ch2.region.size.x > 200.0 and legacy_ch2.region.size.y > 500.0)
+	# Non-upgraded arenas (Ch.4-5) must seamlessly fall back to legacy atlas cells.
+	var legacy_ch4 := StoryArt.world(4, 0) as AtlasTexture
+	assert_not_null(legacy_ch4, "Ch.4-1 must gracefully fall back to legacy chapter_4.png")
+	assert_true(legacy_ch4.region.size.x > 200.0 and legacy_ch4.region.size.y > 500.0)
 
 
 func test_hd_story_skins_and_knight_codex_resolve_with_scaled_crops() -> void:
@@ -46,6 +47,13 @@ func test_hd_story_skins_and_knight_codex_resolve_with_scaled_crops() -> void:
 	var scaled_crop := HeroClassSelect._scaled_portrait_crop(&"knight", knight)
 	assert_true(scaled_crop.size.x > 400.0, "Knight portrait crop must scale proportionally to HD")
 	assert_true(Rect2(Vector2.ZERO, knight.get_size()).encloses(scaled_crop), "Knight crop must stay within HD bounds")
+
+	# All 6 main selection heroes must scale from 720x240 base without exceeding texture bounds.
+	for hid: StringName in HeroClassSelect.SELECTION_IDS:
+		var banner := HeroClassSelect._codex_banner(hid)
+		assert_not_null(banner, "Hero banner %s must load" % hid)
+		var region := HeroClassSelect._scaled_portrait_crop(hid, banner)
+		assert_true(Rect2(Vector2.ZERO, banner.get_size()).encloses(region), "Scaled portrait crop for %s must stay within bounds" % hid)
 
 
 func test_world_skin_installs_atmosphere_shader_and_mipmap_filtering() -> void:
@@ -77,3 +85,5 @@ func test_ios_120hz_and_hd_manifest_integrity() -> void:
 	var assets: Array = (parsed as Dictionary).get("assets", [])
 	var batch_one := assets.filter(func(asset: Dictionary) -> bool: return String(asset.get("batch", "")) == "planb_batch_1_v130")
 	assert_eq(batch_one.size(), 13, "Batch 1 must ship 13 verified Ultra-HD assets")
+	var batch_2a := assets.filter(func(asset: Dictionary) -> bool: return String(asset.get("batch", "")) == "planb_batch_2a_v141_arenas")
+	assert_eq(batch_2a.size(), 12, "Batch 2A must ship 12 verified Ch.2-Ch.3 2K arenas")
