@@ -1,11 +1,17 @@
-# Integration checkpoint · `v1.4.1` Plan B Batch 2A (Ch.2-3 12/12 2K Arenas) on `feat/v141-planb-batch2-ch2-ch3-heroes` (base `claude/sleepy-hawking-8cvkvl` @ `9dcf81f`, Draft PR)
+# Integration checkpoint · `v1.4.2` Track 1 Storefront 2K Promo Pack & App Preview Refresh on `feat/v142-storefront-2k-refresh` (base `claude/sleepy-hawking-8cvkvl` @ `45fbbc3`, Draft PR)
 
-## 2026-12-23 · `1.4.1` · Plan B Batch 2A — 第 2、3 章全 12／12 戰場 2K 原畫（草稿 PR 待審，未合併）
+## 2026-12-23 · `1.4.2` · Track 1 — 全三語商店 18 圖與 16 秒 2K 預告片翻新（草稿 PR 待審，未合併）
 
-- **分支與授權狀態**：基於最新主線 `claude/sleepy-hawking-8cvkvl`（`9dcf81f`，已合入 PR #80–#82）建立 `feat/v141-planb-batch2-ch2-ch3-heroes`，**維持 Draft 未合併、5 大 live SDK 旗標皆 `false`**。
+- **分支與授權狀態**：基於已合併 PR #83 的主線 `claude/sleepy-hawking-8cvkvl`（`45fbbc3`）建立 `feat/v142-storefront-2k-refresh`，維持 Draft 未合併、5 大 live SDK 旗標皆 `false`。
+- **已完成**：以實機 OpenGL `1080×1920` 重拍 5 大不同 2K 場景（2K 草地連擊、8 英雄圖鑑、2K 迷霧湖畔把戲選牌、2K 王座廳 Living Boss 莫德雷德＋圓桌四夥伴、星夜營火），重製全 18 張三語商店宣傳圖（`store/screenshots/generated/{zh_TW,en,ja}/`）；將 16.0s App Preview 預告片升格為 `720×1280` 擷取＋`LANCZOS` 合成（`4.39 MiB`）；修復 `ui/hud/hud.gd` 1080p 底部「呼喚護陣」3px 留白與 `ultimate_label` 顯示時重排。
+- **實測**：`tools/run_tests.sh line_c` **`232 / 232 PASS`**、`python3 export/preflight_mobile.py` **`8 / 8 PASS`**、三語卡片與預告片檢查表均已逐張目視驗收。
+- **下一步**：疊加推進 Track 2（第二部《無劍之王》第 7–10 章）→ Track 3（Plan B Batch 2B 剩餘 7 位英雄 2K 立繪）。
+
+## 2026-12-23 · `1.4.1` · Plan B Batch 2A — 第 2、3 章全 12／12 戰場 2K 原畫（[PR #83](https://github.com/QuantumPrediction/DoggyKnight/pull/83) 已合併 @ `45fbbc3`）
+
+- **分支與授權狀態**：CI 全綠後已依擁有人授權合併至 `claude/sleepy-hawking-8cvkvl`（`45fbbc3`），特性分支已刪除，5 大 live SDK 旗標維持 `false`。
 - **已完成**：全新手繪第 2 章（6/6）＋第 3 章（6/6）共 **12 張 `1080×1920` WebP Q94 2K 戰場**（`+7.78 MiB`，累計 **19/36 戰場 2K**，`HD_ART_MANIFEST.json` 增至 `172` 筆）；修正 `class_select.gd` 6 英雄等比裁切、接線 `round_table_heroes.gd` `HdArt.hero_codex()` 供 Batch 2B 即插即用；版本同步至 `1.4.1`。
 - **實測**：Godot 全 9 測試目錄 0 失敗、Web **`32 / 32`**、`preflight_mobile.py` **`8 / 8`**、雙平台實機 PCK **Android `171,110,856 B`／iOS `171,110,920 B`（`163.18 MiB`）< `500 MiB`** 通過全 17 項隔離探針（含 `PLANB_HD_PCK_OK: 25/25`）；4 組 `540×960` OpenGL 前後並排對比存檔於 [`docs/validation/v141-planb-batch2a/README.md`](../validation/v141-planb-batch2a/README.md)。
-- **下一步**：待擁有人檢閱 4 組實機 OpenGL 對比並指示合併；待 5h 生圖配額冷卻後推進 Batch 2B（其餘 7 位英雄 2K 立繪）與 Batch 3（第 4–6 章其餘 17 戰場）。
 
 ## 2026-12-16 · `1.4.0` · 角色的立體受光（[PR #82](https://github.com/QuantumPrediction/DoggyKnight/pull/82) 已合併 @ `9dcf81f`）
 

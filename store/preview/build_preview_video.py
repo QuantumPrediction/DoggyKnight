@@ -30,8 +30,8 @@ FONT_SANS = Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc")
 
 BEATS = [
     (0, 36, "DRAW THE LEGENDARY BLADE", 1475),
-    (36, 84, "ONE-HAND STORYBOOK ACTION", 1765),
-    (84, 126, "6 HAND-PAINTED BOSS CLASHES", 435),
+    (36, 84, "ONE-HAND 2K STORYBOOK ACTION", 1765),
+    (84, 126, "LIVING BOSSES · THRONE CLASH", 435),
     (126, 162, "COZY CAMPFIRE & 30 TROPHIES", 415),
 ]
 
@@ -127,7 +127,7 @@ def main() -> int:
     sample_indices = {18, 32, 54, 72, 102, 118, 148}
 
     for idx, fp in enumerate(frames):
-        im = Image.open(fp).convert("RGB").resize((1080, 1920), Image.Resampling.BILINEAR)
+        im = Image.open(fp).convert("RGB").resize((1080, 1920), Image.Resampling.LANCZOS)
         cap, py = caption_for(idx)
         if cap:
             rgba = im.convert("RGBA")

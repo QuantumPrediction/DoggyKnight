@@ -548,10 +548,10 @@ func apply_layout(safe: Rect2, game: Rect2) -> void:
 		ultimate_button.position = Vector2(left_ult_x, pos.y).floor()
 		var right_readout_x := safe.end.x - MARGIN - CombatReadout.WIDTH
 		combat_readout.position = Vector2(right_readout_x, minf(pos.y + 4.0, readout_y)).floor()
-		companion_guard.position = Vector2(minf(right_readout_x - 36.0, left_ult_x + ultimate_button.size.x + 11.0), minf(pos.y, safe.end.y - 49.0)).floor()
+		companion_guard.position = Vector2(minf(right_readout_x - 36.0, left_ult_x + ultimate_button.size.x + 11.0), minf(pos.y, safe.end.y - 52.0)).floor()
 	else:
 		ultimate_button.position = pos.floor()
-		companion_guard.position = Vector2(maxf(safe.position.x + MARGIN + CombatReadout.WIDTH + 4.0, pos.x - 45.0), minf(pos.y, safe.end.y - 49.0)).floor()
+		companion_guard.position = Vector2(maxf(safe.position.x + MARGIN + CombatReadout.WIDTH + 4.0, pos.x - 45.0), minf(pos.y, safe.end.y - 52.0)).floor()
 		combat_readout.position = Vector2(safe.position.x + MARGIN, minf(pos.y + 4.0, readout_y)).floor()
 	ultimate_label.size = ultimate_label.get_minimum_size()
 	ultimate_label.position = Vector2(
@@ -671,6 +671,7 @@ func _show_ultimate() -> void:
 	ultimate_button.disabled = false
 	ultimate_button.visible = true
 	ultimate_label.visible = true
+	relayout()
 	ultimate_button.scale = Vector2(0.3, 0.3)
 	var t := create_tween()
 	t.tween_property(ultimate_button, "scale", Vector2(1.15, 1.15), 0.12)

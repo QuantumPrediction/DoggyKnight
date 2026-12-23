@@ -1,8 +1,19 @@
 # 《黃金騎士》目前進度
 
-## 2026-12-23 · `1.4.1` · Plan B Batch 2A — 第 2、3 章全 12／12 戰場 2K 原畫升級（草稿 PR 分支 `feat/v141-planb-batch2-ch2-ch3-heroes`，基準 `9dcf81f`，未合併）
+## 2026-12-23 · `1.4.2` · Track 1 — 全三語商店 18 圖與 16 秒 2K 預告片翻新（草稿 PR 分支 `feat/v142-storefront-2k-refresh`，基準 `45fbbc3`，未合併）
 
-依擁有人指示同步最新 `v1.4.0` 主線（含 PR #80–#82 全數成果）並啟動 **Plan B Batch 2**，本批先完成 **第 2、3 章全部 12 張獨立 2K 戰場** 與英雄圖鑑 HD 管線預接線（**5 大 live SDK 旗標維持 `false`**，既有 `ART_ORDER_01`–`04` 原畫與 v13 存檔 100% 鎖定不動）：
+依擁有人指示依序推進 **1 → 2 → 3**，本分支完成 **Track 1（全商店 2K 視覺升級）**，並同步修復 1080p 實機 HUD 底部護陣字標裁切細節（**5 大 live SDK 旗標維持 `false`**，存檔 v13 與 `ART_ORDER_01`–`04` 不動）：
+
+- **18 張三語商店宣傳圖全面換新（[`store/screenshots/generated/{zh_TW,en,ja}/`](../store/screenshots/generated/)）**：
+  - 以實機 OpenGL `1080×1920` 原生重拍 5 大不同 2K 場景：Card 1（2K 晨曦草地連擊爆發）、Card 2（八大犬騎士與蘭斯洛特柴犬圖鑑）、Card 3（Batch 2A 2K 迷霧湖畔＋肉鴿把戲三選一）、Card 4（2K 王座廳決戰 Living Boss 莫德雷德＋圓桌四夥伴）、Card 5（星夜營火摸摸金毛），套用 `promo_frame_portrait.webp` 金葉繪本框，100% 不透明 RGB、零缺字（0 Tofu）。
+  - 同步更新三語 `1024×500` Excalibur 橫幅（標註「八大犬騎士 / 8 Dog Heroes / 8人の犬騎士」）與 5 張活體 OpenGL 審計截圖。
+- **16.0 秒 `1080×1920` App Preview 預告片升級（[`store/preview/app_preview_1080x1920.mp4`](../store/preview/app_preview_1080x1920.mp4)，`4.39 MiB`）**：擷取解析度由 `540×960` 提升至 `720×1280` 並改用 `LANCZOS` 縮放，Beat 3 全面切換至 2K 王座廳 Living Boss 莫德雷德動態預警決戰，產出 8 格檢查表 [`app_preview_contact_sheet.png`](validation/dual-ai-foundation/frames/app_preview_contact_sheet.png)。
+- **實機 1080p HUD 視覺細節修復（[`ui/hud/hud.gd`](../ui/hud/hud.gd)）**：將 `CompanionGuardControl` 底部留白由 `49.0` 調為 `52.0` 並在 `_show_ultimate()` 補呼叫 `relayout()`，徹底消除 `1080×1920` 下「呼喚護陣／Call Guard」底部微裁切；`tools/capture_flagship_showcase.gd` 新增 `--store-only` 快速模式。
+- **實測驗證**：`tools/run_tests.sh line_c` **`232 / 232 PASS`**、`python3 export/preflight_mobile.py` **`8 / 8 PASS`**（三語鍵 `1,947 / 1,947`、估算 PCK `163.65 MiB < 500 MiB`）、逐圖目視驗收繁中／英文／日文卡片與預告片檢查表。
+
+## 2026-12-23 · `1.4.1` · Plan B Batch 2A — 第 2、3 章全 12／12 戰場 2K 原畫升級（[PR #83](https://github.com/QuantumPrediction/DoggyKnight/pull/83) 已合併至 `claude/sleepy-hawking-8cvkvl` @ `45fbbc3`）
+
+依擁有人指示同步最新 `v1.4.0` 主線（含 PR #80–#82 全數成果）並啟動 **Plan B Batch 2**，本批已完成 **第 2、3 章全部 12 張獨立 2K 戰場** 與英雄圖鑑 HD 管線預接線，CI 綠燈後已依指示合併（**5 大 live SDK 旗標維持 `false`**，既有 `ART_ORDER_01`–`04` 原畫與 v13 存檔 100% 鎖定不動）：
 
 - **12 張全新手繪水彩 2K 戰場（`1080×1920`，WebP Q94，`mipmaps/generate=true`，Git 總增量僅 `+7.78 MiB`）**：
   - **第 2 章（6／6 全制霸）**：`castle_town`、`castle_courtyard`、`royal_library`、`castle_wall`、`magic_garden`、`green_chapel`。
@@ -10,7 +21,7 @@
   - 單關像素由舊 `321×814` 圖集切片提升 **`7.9×`**，全遊戲累計 **19／36 戰場（第 1–3 章 100%＋第 6 章王座大廳）** 達原生 2K Retina；[`docs/HD_ART_MANIFEST.json`](HD_ART_MANIFEST.json) 增至 **`172` 筆**（`38.73 MiB`）。
 - **英雄圖鑑 HD 預接線（供 Batch 2B 即插即用）**：修正 [`class_select.gd`](../ui/screens/class_select.gd) `_scaled_portrait_crop()` 使 6 位主力英雄皆以 `720×240` 等比裁切、於 [`round_table_heroes.gd`](../core/round_table_heroes.gd) 接線 `HdArt.hero_codex()`＋等比頭像裁切；版本同步至 `1.4.1`（`project.godot` 與雙處 `ios-testflight.yml`）。
 - **實測驗證（[`docs/validation/v141-planb-batch2a/README.md`](validation/v141-planb-batch2a/README.md)）**：Godot 全 9 測試目錄 0 失敗、Web **`32 / 32 PASS`**、`preflight_mobile.py` **`8 / 8 PASS`**、雙平台實機 PCK **Android `171,110,856 B`／iOS `171,110,920 B`（`163.18 MiB`）< `500 MiB`** 雙雙通過全 17 項隔離探針（含 `PLANB_HD_PCK_OK: 25/25`、`FORM_LIGHT_PCK_OK`、`BOSS_LIVING_PCK_OK`、`ULTIMATE_CINEMA_PCK_OK`、`PACK_OK`）；4 組 `540×960` 實機 OpenGL 前後並排對比圖存檔於 `docs/validation/v141-planb-batch2a/compare_*.png`。
-- **下一步（Batch 2B）**：因生圖工具單輪 5 小時滾動配額上限為 12 張，完成本批 12 張 2K 戰場後已觸發冷卻；待擁有人核可合併本 PR 並於配額恢復後，立即補齊 **Batch 2B（其餘 7 位英雄 2K 圖鑑立繪）**，接續 **Batch 3（第 4–6 章其餘 17 張 2K 戰場）** 與 **Batch 4（繪本插畫＋商店 18 圖翻新）**。
+- **下一步**：依序推進 Track 1（商店 2K 翻新）→ Track 2（第二部《無劍之王》第 7–10 章）→ Track 3（Batch 2B 剩餘 7 位英雄 2K 圖鑑立繪與 Batch 3 第 4–6 章戰場）。
 
 ## 2026-12-16 · `1.4.0` · 角色的立體受光（分支 `claude/keen-darwin-op0wyz`，[PR #82](https://github.com/QuantumPrediction/DoggyKnight/pull/82) 已合併至 `claude/sleepy-hawking-8cvkvl` @ `9dcf81f`）
 

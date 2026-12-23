@@ -59,8 +59,8 @@ CARDS = {
         {
             "file": "04_armory_forge.png",
             "src": "boss.png",
-            "tag": "六大繪本頭目戰",
-            "title": "並肩圓桌・迎戰冰火雙龍",
+            "tag": "2K 繪本史詩頭目戰",
+            "title": "並肩圓桌・王座廳決戰莫德雷德",
             "sub": "看破頭目預警、呼喚盾犬護陣逆轉戰局"
         },
         {
@@ -96,8 +96,8 @@ CARDS = {
         {
             "file": "04_armory_forge.png",
             "src": "boss.png",
-            "tag": "6 HAND-PAINTED BOSSES",
-            "title": "CONFRONT THE TWIN DRAGONS",
+            "tag": "EPIC 2K LIVING BOSSES",
+            "title": "RALLY FOR THE THRONE HALL",
             "sub": "Read telegraphs, summon shields & counterstrike."
         },
         {
@@ -133,8 +133,8 @@ CARDS = {
         {
             "file": "04_armory_forge.png",
             "src": "boss.png",
-            "tag": "六大絵本ボス決戦",
-            "title": "円卓総力・氷炎の双竜に挑め",
+            "tag": "2K絵本ボス決戦",
+            "title": "円卓総力・王座の間で決戦",
             "sub": "予兆を見切り、仲間の護陣で反撃を決めろ"
         },
         {
@@ -338,17 +338,17 @@ FEATURE_COPY: Dict[str, Dict[str, str]] = {
     "zh_TW": {
         "title_lines": ["黃金騎士"],
         "sub": "單手繪本動作 RPG",
-        "pill": "六章 36 關 · 六大犬英雄",
+        "pill": "史詩繪本冒險 · 八大犬騎士",
     },
     "en": {
         "title_lines": ["THE GOLDEN", "KNIGHT"],
         "sub": "One-Hand Storybook ARPG",
-        "pill": "6 Chapters · 6 Dog Heroes",
+        "pill": "2K Storybook ARPG · 8 Dog Heroes",
     },
     "ja": {
         "title_lines": ["ゴールデン", "ナイト"],
         "sub": "片手絵本アクションRPG",
-        "pill": "全6章36ステージ・6人の犬騎士",
+        "pill": "2K絵本大冒険・8人の犬騎士",
     },
 }
 
