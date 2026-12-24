@@ -678,7 +678,60 @@ func _check() -> void:
 	await process_frame
 	quit(0)
 
+func _check_offline_ios_shop() -> bool:
+	var flow = load("res://game/flow/main.tscn").instantiate()
+	root.add_child(flow)
+	await process_frame
+	var valid: bool = not flow.purchases.is_mock()
+	for launcher in ["ShopButton", "SettingsButton"]:
+		var button := flow.get_screen().find_child(launcher, true, false) as Button
+		if button == null or button.disabled:
+			valid = false
+			break
+		button.pressed.emit()
+		await process_frame
+		var panel: Control = flow._commerce_panel
+		if panel == null:
+			valid = false
+			break
+		for name in ["RestorePurchases", "MockOutcome", "Tab_featured", "Tab_heroes", "Product_*"]:
+			if panel.find_child(name, true, false) != null:
+				push_error("Unexpected offline control: " + name)
+				valid = false
+		for child in panel.find_children("*", "Button", true, false):
+			if child.text == tr("UI_SHOP_TRY_MOCK"):
+				valid = false
+		if launcher == "ShopButton":
+			for tab in ["Tab_currency", "Tab_growth"]:
+				var option := panel.find_child(tab, true, false) as Button
+				if option == null or not option.visible:
+					valid = false
+					break
+				option.pressed.emit()
+				await process_frame
+				valid = valid and panel.find_child("Product_*", true, false) == null
+		else:
+			var policy := panel.find_child("PrivacyPolicyButton", true, false) as Button
+			if policy == null:
+				valid = false
+				break
+			policy.pressed.emit()
+			await process_frame
+			for name in ["PrivacyInfoCard", "OnlinePrivacyPolicy", "PublicSupport"]:
+				valid = valid and panel.find_child(name, true, false) != null
+		flow._close_commerce()
+		await process_frame
+		valid = valid and flow._commerce_panel == null
+	flow.free()
+	await process_frame
+	if valid:
+		print("MOBILE_SHOP_OK offline iOS, earned exchanges, policy and support, no mock or purchase UI")
+	return valid
+
+
 func _check_mobile_shop() -> bool:
+	if OS.has_feature("ios") or OS.has_feature("offline_ios"):
+		return await _check_offline_ios_shop()
 	var catalog = load("res://game/commerce/commerce_catalog.gd")
 	var mock_store = load("res://game/flow/commerce_mock_save_store.gd")
 	var store_type = load("res://game/flow/save_store.gd")

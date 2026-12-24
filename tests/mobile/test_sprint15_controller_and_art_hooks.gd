@@ -5,7 +5,7 @@ extends TestCase
 ## - JourneyPanel & ShopPanel L1/R1 shoulder tab cycling and B close
 ## - ComboCounter heat-tier color escalation
 ## - BossBar Phase 2 enrage haptic & crest punch
-## - iOS ProMotion plist key & emerald launch storyboard color in export_presets.cfg
+## - iOS native ProMotion key and emerald launch storyboard in export_presets.cfg
 
 var _guard_count: int = 0
 var _ult_count: int = 0
@@ -144,11 +144,12 @@ func test_combo_counter_heat_tiers_and_boss_bar_phase2_haptic() -> void:
 	await wait_frames(1)
 
 
-func test_ios_export_preset_has_promotion_plist_and_emerald_storyboard() -> void:
+func test_ios_export_preset_uses_native_promotion_key_and_emerald_storyboard() -> void:
 	var cfg := ConfigFile.new()
 	assert_eq(cfg.load("res://export_presets.cfg"), OK)
 	var plist: String = str(cfg.get_value("preset.3.options", "application/additional_plist_content", ""))
-	assert_true(plist.contains("CADisableMinimumFrameDurationOnPhone"), "iOS Info.plist enables ProMotion")
+	assert_false(plist.contains("CADisableMinimumFrameDurationOnPhone"), "Godot 4.7.2 already emits the ProMotion key")
+	assert_eq(cfg.get_value("preset.3.options", "storyboard/image_scale_mode", 0), 2, "Use explicit Scale to Fit on iPhone")
 	assert_eq(cfg.get_value("preset.3.options", "storyboard/use_custom_bg_color", false), true, "Custom emerald launch screen enabled")
 	var bg: Color = cfg.get_value("preset.3.options", "storyboard/custom_bg_color", Color.BLACK)
 	assert_true(bg.g > bg.r and bg.g > 0.1, "Launch storyboard uses royal emerald, not black")

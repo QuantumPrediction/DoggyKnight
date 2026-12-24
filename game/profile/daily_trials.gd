@@ -6,7 +6,7 @@ static func day_at(unix_time: int) -> int:
 	return maxi(0, unix_time / 86400)
 
 static func status(profile: Dictionary, id: Variant, unix_time: int) -> String:
-	if str(id) not in CANDIDATES or EntitlementResolver.owns(profile, id):
+	if EntitlementResolver.offline_ios() or str(id) not in CANDIDATES or EntitlementResolver.owns(profile, id):
 		return "ineligible"
 	var trial: Dictionary = profile.daily_trial
 	if trial.state in ["reserved", "active"]:

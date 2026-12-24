@@ -1,11 +1,40 @@
 extends "res://tools/first_minute/trace.gd"
-## Capture at 6x in the renderer. No file resizing or synthetic enemies.
+## Capture at the requested resolution. No file resizing or synthetic enemies.
 var captured := false
 var count := 0
+var iphone := OS.get_environment("FIRST_IPHONE") == "1"
 
 func _ready() -> void:
 	seconds.clear()
 	super()
+	if iphone:
+		SafeArea.simulate_notch = true
+
+func snap(file: String) -> void:
+	if not iphone:
+		super(file)
+		return
+	RenderingServer.force_draw(false, 0.0)
+	var frame := get_viewport().get_texture().get_image()
+	var size := get_window().size
+	# ScreenFit centers an integer-scaled viewport. The viewport texture omits
+	# the window's thin black margins (e.g. 1316×2863 inside 1320×2868).
+	if frame.get_size() != size:
+		var scale: int = ScreenFit.compute_scale(size)
+		if frame.get_size() != ScreenFit.compute_viewport_size(size) * scale:
+			push_error("Unexpected viewport size %s for %s" % [frame.get_size(), size])
+			get_tree().quit(1)
+			return
+		var window := Image.create(size.x, size.y, false, frame.get_format())
+		window.fill(Color.BLACK)
+		var offset := Vector2i(Vector2(size - frame.get_size()) * 0.5)
+		window.blit_rect(frame, Rect2i(Vector2i.ZERO, frame.get_size()), offset)
+		frame = window
+	if frame.save_png(output.path_join(file + ".png")) != OK:
+		get_tree().quit(1)
+		return
+	if captured and file == "card1":
+		get_tree().quit()
 
 func _process(delta: float) -> void:
 	super(delta)

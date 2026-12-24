@@ -47,9 +47,18 @@ func test_new_sprites_have_exact_cells_and_loop_flags() -> void:
 		assert_true(frames.get_animation_loop(&"default"), "%s 循環" % fx_name)
 
 
+# tools/art/build_arc2_portraits.py crops these four full-colour boss paintings.
+# All other portrait expressions and story pages still use the pixel-art palette.
+const PAINTED_KINGS := ["azure_salamander", "crow_king", "jellyfish_queen", "moon_wolf"]
+
+
 func test_portraits_and_pages_are_opaque_palette_art() -> void:
 	var pal := _palette()
 	var paths: Array[String] = []
+	var paintings: Array[String] = []
+	for king: String in PAINTED_KINGS:
+		paintings.append("res://assets/portraits/%s/normal.png" % king)
+		assert_true(FileAccess.file_exists(paintings.back()), king)
 	for dir in DirAccess.get_directories_at("res://assets/portraits"):
 		for f in DirAccess.get_files_at("res://assets/portraits/" + dir):
 			if f.ends_with(".png"):
@@ -67,7 +76,12 @@ func test_portraits_and_pages_are_opaque_palette_art() -> void:
 				var c := img.get_pixel(x, y).to_html(false)
 				if not pal.has(c):
 					bad[c] = true
-		assert_true(bad.is_empty(), "%s 只用調色盤:%s" % [path, bad.keys().slice(0, 4)])
+		if path in paintings:
+			assert_eq(img.get_size(), Vector2i(48, 48), path)
+			assert_eq(img.get_format(), Image.FORMAT_RGB8, path)
+			assert_true(bad.size() > pal.size(), "%s should retain painted colour variation" % path)
+		else:
+			assert_true(bad.is_empty(), "%s 只用調色盤:%s" % [path, bad.keys().slice(0, 4)])
 
 
 func test_portrait_designs_differ_per_expression() -> void:

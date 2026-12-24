@@ -1,8 +1,8 @@
 class_name LocaleService
 extends RefCounted
-## Runtime locale management (zh_TW / en, extensible to ja once strings.ja.translation ships).
+## Runtime locale management for installed translations.
 ## Persists user choice in user://locale.cfg without touching save schema v13.
-## Defaults to zh_TW when no user preference is saved so existing tests stay deterministic.
+## Follow the device on first iOS launch until the player makes an explicit choice.
 
 const DEFAULT_LOCALE := "zh_TW"
 const CONFIG_PATH := "user://locale.cfg"
@@ -37,21 +37,21 @@ static func normalize_locale(code: String) -> String:
 	var supported := supported_locales()
 	if supported.has(code):
 		return code
-	var lower := code.to_lower()
-	if lower.begins_with("en") and supported.has("en"):
+	var lower := code.to_lower().replace("-", "_").get_slice("_", 0)
+	if lower == "en" and supported.has("en"):
 		return "en"
-	if lower.begins_with("ja") and supported.has("ja"):
+	if lower == "ja" and supported.has("ja"):
 		return "ja"
-	if lower.begins_with("ko") and supported.has("ko"):
+	if lower == "ko" and supported.has("ko"):
 		return "ko"
 	return DEFAULT_LOCALE
 
 
-static func load_saved_locale(path: String = CONFIG_PATH) -> String:
+static func load_saved_locale(path: String = CONFIG_PATH, device_locale: String = DEFAULT_LOCALE) -> String:
 	var cfg := ConfigFile.new()
-	if cfg.load(path) != OK:
-		return DEFAULT_LOCALE
-	return normalize_locale(str(cfg.get_value(SECTION, KEY, DEFAULT_LOCALE)))
+	if cfg.load(path) != OK or not cfg.has_section_key(SECTION, KEY):
+		return normalize_locale(device_locale)
+	return normalize_locale(str(cfg.get_value(SECTION, KEY)))
 
 
 static func save_locale(code: String, path: String = CONFIG_PATH) -> void:
@@ -69,7 +69,8 @@ static func apply_locale(code: String, persist: bool = true, path: String = CONF
 
 
 static func apply_saved(path: String = CONFIG_PATH) -> String:
-	return apply_locale(load_saved_locale(path), false, path)
+	var device_locale := OS.get_locale() if OS.has_feature("ios") or OS.has_feature("offline_ios") else DEFAULT_LOCALE
+	return apply_locale(load_saved_locale(path, device_locale), false, path)
 
 
 static func current_locale() -> String:
