@@ -1,5 +1,11 @@
 # 《黃金騎士》目前進度
 
+## 2026-12-24 · 第 4–5 章三語劇情 · `fix/story-shared-feast-i18n`
+
+以 [Wave 3 #93](https://github.com/QuantumPrediction/DoggyKnight/pull/93)（`65d9eb8`）為基準，修訂繁中、英文、日文各 8 句劇情與 1 則接魚提示。金毛分出最後一根骨頭，章魚王歸還食物，大家在海邊分享。貝德維爾留下守城，金毛與蘭斯洛特上山。現行劇本、工單 05 的三格場景說明及營地網頁已同步。
+
+三語四種視窗的 96 次對白與 12 次提示檢查通過，插畫 39/39、行動預檢 8/8、網頁 32/32 通過。Godot 全套 1533/1534 通過，既有四張頭像的調色盤測試在 #93 同樣失敗，詳見[整合紀錄](status/LINE_INT.md)。下一步由擁有人審閱獨立文字草稿，另處理頭像檢查與接魚舊圖。尚未合併或在 iOS 裝置上驗收。
+
 ## 2026-12-24 · `1.5.2` · Art Work Order 05 — ChatGPT 2K 繪本插畫完整指揮框架交件（分支 `feat/v153-art-order-05-story-2k-framework`，基準 `claude/sleepy-hawking-8cvkvl` @ `aeb9657`，Draft PR 待審未合併）
 
 依擁有人視覺審閱裁決：先前試產之 Batch 4A（PR #88，淡彩墨線水彩風）與 ChatGPT 原先於 `story_1..6.png`、`round_table_homecoming.webp` 及 `ending_3.webp` 建立的「**溫潤金色厚塗水粉／油畫童話繪本風**」風格未對齊，已即時關閉並刪除 PR #88；並將 **PR #87（`v1.5.2` 全 36／36 戰場 2K 制霸）** 合併至主線（`@ aeb9657`），同時建立整套 **ChatGPT 專屬 2K 繪本自動化執行框架（Art Work Order 05）**，讓 ChatGPT 可零誤差完成剩餘全部 **38 張繪本原畫（含 `story_1..6.png` 37 格＋終幕 `round_table_homecoming`，達成全遊戲 39／39 繪本 100% 2K）**：

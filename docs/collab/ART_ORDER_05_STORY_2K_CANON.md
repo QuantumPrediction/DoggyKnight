@@ -108,10 +108,10 @@
 | 17 | `c3_ending_2` | `story_3.png` `(3,0)` | Coronation: crowned Goldie + Bedivere + Lancelot + Merlin + Lady of the Lake + redeemed Morgana ONLY. |
 | 18 | `c3_ending_3` | `story_3.png` `(0,1)` | Sunset fetch meadow: crowned Goldie chasing stick tossed by Morgana + Ch.1–3 cast ONLY. |
 | 19 | `teaser_3` | `story_3.png` `(1,1)` | Split waterline: orange sunset ocean above, glowing emerald sunken city of Lyonesse below. |
-| 20 | `c4_prologue_1` | `story_4.png` `(0,0)` | Empty Camelot granary doors; Goldie, Bedivere & town dogs holding up empty bowls. |
+| 20 | `c4_prologue_1` | `story_4.png` `(0,0)` | Goldie, Bedivere and the town dogs sniff the air outside the empty granary with their paws empty. |
 | 21 | `c4_prologue_2` | `story_4.png` `(1,0)` | Sunset shoreline: Corgi bard Tristan stepping from lantern-lit rowboat holding golden harp. |
 | 22 | `c4_ending_1` | `story_4.png` `(2,0)` | Underwater marble palace: dark wolf-trident curse shattering; Goldie offering bone to smiling crowned Kraken. |
-| 23 | `c4_ending_2` | `story_4.png` `(3,0)` | Seaside feast around glowing Golden Dog Bowl with Ch.1–4 cast + town dogs (**NO Gawain yet!**). |
+| 23 | `c4_ending_2` | `story_4.png` `(3,0)` | The Ch.1–4 friends and a village baker share fish, bread and apples laid directly on the seaside table (**NO Gawain yet!**). |
 | 24 | `c4_ending_3` | `story_4.png` `(0,1)` | Moonlit cliff: sleek Doberman knight Mordred in dark cloak gazing across bay at Camelot. |
 | 25 | `teaser_4` | `story_4.png` `(1,1)` | Monumental half-snow / half-lava peak with glowing White & Red Dragon eyes in clouds. |
 
@@ -119,7 +119,7 @@
 
 | `#` | `panel_id` | Legacy Ref Cell | Key Continuity / Anti-Spoiler Rule |
 | :-: | :--- | :--- | :--- |
-| 26 | `c5_prologue_1` | `story_5.png` `(0,0)` | **Bedivere waving at Camelot gate beside Golden Bowl** while **ONLY Goldie & Lancelot** march out (**NO Gawain!**). |
+| 26 | `c5_prologue_1` | `story_5.png` `(0,0)` | **Bedivere guards Camelot and waves from the gate** as **ONLY Goldie & Lancelot** set off for the mountain (**NO Gawain!**). |
 | 27 | `c5_prologue_2` | `story_5.png` `(1,0)` | Autumn trail toward split snow/fire mountain: **ONLY Goldie & Lancelot** walking (**NO Gawain!**). |
 | 28 | `c5_ending_1` | `story_5.png` `(2,0)` | Tired friendly Red & White Dragons resting with intertwined tails puffing tiny clouds. |
 | 29 | `c5_ending_2` | `story_5.png` `(3,0)` | Goldie measuring both dragons' tails with a wooden stick as Red & White Dragons laugh with Gawain & friends. |

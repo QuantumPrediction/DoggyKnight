@@ -1,4 +1,10 @@
-# Integration checkpoint · `v1.5.2` Art Work Order 05 — ChatGPT 2K Storybook Turnkey Framework on `feat/v153-art-order-05-story-2k-framework` (Draft PR)
+# Integration checkpoint · 第 4–5 章三語劇情與 Wave 3 插畫
+
+## 2026-12-24 · `fix/story-shared-feast-i18n` · 以 Wave 3 #93（`65d9eb8`）為基準
+
+- 三語 27 個欄位通過字型檢查。493 個劇情鍵、1,547 個介面鍵、說話者與觸發順序不變。接魚程式僅改註解，舊圖示和既有截圖保留。
+- Godot 4.7.2 在 360×640、390×844（模擬瀏海）、768×1024 以 OpenGL 播放，在 540×960 以無頭模式核對，共 96 次對白及 12 次提示檢查通過。HD 5/5、接魚 17/17、插畫 39/39、行動預檢 8/8、網頁 32/32 通過。
+- 全套 Godot 測試 1533/1534 通過。`bash tools/run_tests.sh test_art_v23` 於原始基準亦重現 `test_portraits_and_pages_are_opaque_palette_art` 失敗。`azure_salamander`、`crow_king`、`jellyfish_queen`、`moon_wolf` 四張頭像超出舊調色盤。待獨立檢討繪本頭像與舊像素規格，保留原測試與素材。文字草稿待審，未合併。
 
 ## 2026-12-24 · `1.5.2` · Art Work Order 05 — ChatGPT 2K 繪本指揮框架交件（Draft PR 待審未合併）
 

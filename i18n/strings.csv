@@ -381,7 +381,7 @@ CAMP_GAWAIN_03,有沒有誰迷路了呢？救援騎士來救你！,Anyone lost? 
 CAMP_GAWAIN_04,我的大鐵鎚很重很重，抱抱卻很溫柔喔。,"My hammer is heavy, but my hugs are super gentle!",ハンマーは重いけど、ハグはとっても優しいんだ。
 UI_CAMP_MINIGAME_FISH,接住跳跳魚,Leaping Fish,とび魚キャッチ
 MINIGAME_FISH_GO,接住！,Catch!,キャッチ！
-MINIGAME_FISH_HINT,拖曳狗碗對準落點，避開舊靴。,Follow the shadow. Dodge boots!,左右に動かしてボウルで魚をキャッチ！
+MINIGAME_FISH_HINT,跟著魚影移動，避開舊靴。,Follow fish shadows. Dodge boots!,魚の影を追って、長ぐつはよけて！
 MINIGAME_FISH_SCORE,%d 分,%d pts,%d 点
 MINIGAME_FISH_COMBO,連續 ×%d,Streak ×%d,連続 ×%d
 MINIGAME_FISH_RESULT,接住 %d 條，金魚 ×%d,Caught %d · Gold ×%d,%d匹キャッチ、金魚 ×%d

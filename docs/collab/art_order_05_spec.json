@@ -346,9 +346,9 @@
       "dialogue_script": "res://data/story/c4_prologue.tres",
       "line_index": 0,
       "sample_in_wave": false,
-      "summary_zh": "第四章序幕：卡美洛的糧倉空空如也，狗狗們捧著空狗碗",
-      "continuity_lock": "Sunny Camelot town square outside wide-open empty wooden royal granary doors: armored Goldie, Bedivere Bulldog, and cute medieval town dogs holding up empty metal dog bowls with comical dismay.",
-      "prompt_guidance": "Faithfully expand legacy cell (0,0) of story_4.png to 4:3 2K painterly richness: bustling medieval Camelot village square in front of open empty wooden granary doors, armored Goldie and Bedivere alongside adorable village dogs holding up shiny empty food bowls looking bewildered, sunlit castle spires in background."
+      "summary_zh": "第四章序幕：糧倉一夜之間被搬空，金毛、貝德維爾和鎮上的狗狗們抬起鼻子，聞不到半點食物的香味",
+      "continuity_lock": "In sunny Camelot, armored Goldie, Bedivere the Bulldog and the town dogs sniff the air in dismay. The royal granary is empty except for a few wisps of straw. Keep their paws empty.",
+      "prompt_guidance": "Adapt legacy cell (0,0) of story_4.png to 4:3 2K. In the sunlit village square, dogs raise their noses in front of wide-open wooden granary doors. Show the bare floor and scattered straw behind them, with castle spires in the distance. Omit all feeding accessories from the old reference."
     },
     {
       "id": "c4_prologue_2",
@@ -391,9 +391,9 @@
       "dialogue_script": "res://data/story/c4l6_after.tres",
       "line_index": 3,
       "sample_in_wave": true,
-      "summary_zh": "第四章結局：閃閃發光的黃金狗碗重歸，大家在海岸開宴會",
-      "continuity_lock": "STRICT ART_ORDER_03 CONTINUITY: Radiant sunlit seaside banquet table around the glowing ornate Golden Dog Bowl overflowing with treats — celebrating cast = Goldie, Bedivere, Lancelot, Tristan (Corgi with harp), Merlin, Morgana (Fox), Lady of the Lake (Samoyed), and happy Camelot townsfolk. NO Gawain yet!",
-      "prompt_guidance": "Faithfully expand legacy cell (3,0) of story_4.png to 4:3 2K painterly richness: sunlit marble seaside terrace feast overlooking sparkling blue ocean — glowing gilded Golden Dog Bowl beaming at center surrounded by laughing Goldie, Lancelot Shiba, Bedivere Bulldog, Corgi Tristan with harp, Merlin, Morgana Fox, Samoyed Lady of the Lake, and cheerful baker dog."
+      "summary_zh": "第四章結局：章魚王歸還食物，騎士和村民在海邊分享鮮魚、麵包和蘋果",
+      "continuity_lock": "On a sunny seaside terrace, Goldie, Bedivere, Lancelot, Tristan (Corgi with harp), Merlin, Morgana (Fox), the Lady of the Lake (Samoyed) and a village baker celebrate together. The shared food fills the table. NO Gawain yet!",
+      "prompt_guidance": "Adapt legacy cell (3,0) of story_4.png to 4:3 2K. Frame the laughing friends close around a table on a marble terrace overlooking the blue sea. Lay whole fish, fresh bread, apples and pumpkins directly on the table, with the food itself at the center. Omit all feeding accessories from the old reference."
     },
     {
       "id": "c4_ending_3",
@@ -436,9 +436,9 @@
       "dialogue_script": "res://data/story/c5_prologue.tres",
       "line_index": 0,
       "sample_in_wave": false,
-      "summary_zh": "第五章序幕：貝德維爾留守黃金狗碗，目送金毛與蘭斯洛特啟程前往北方冒煙雪山",
-      "continuity_lock": "STRICT ART_ORDER_03 CONTINUITY: Bedivere (Bulldog) waves farewell from Camelot castle gate beside the Golden Dog Bowl on a stone pedestal while ONLY Goldie and Lancelot (Shiba Inu with blue plume & lance) march out toward the distant smoking snowy volcano peak. NO Gawain yet!",
-      "prompt_guidance": "Faithfully expand legacy cell (0,0) of story_5.png to 4:3 2K painterly richness: sunlit Camelot stone gatehouse where loyal Bulldog Bedivere waves beside the gleaming Golden Dog Bowl as armored Goldie and blue-plumed Lancelot Shiba stride boldly down the cobbled road toward a smoking snow-and-fire peak on the horizon."
+      "summary_zh": "第五章序幕：貝德維爾留下守城，揮爪目送金毛和蘭斯洛特前往北方冒煙的雪山",
+      "continuity_lock": "Bedivere the Bulldog stays to guard Camelot and waves from the gate. ONLY Goldie and Lancelot (Shiba Inu with blue plume and lance) head up the road toward the smoking mountain. NO Gawain yet!",
+      "prompt_guidance": "Adapt legacy cell (0,0) of story_5.png to 4:3 2K. Frame Bedivere with his shield and one raised paw in the sunlit stone gatehouse. Goldie and Lancelot stride down the open cobbled road toward a snowcapped peak trailing smoke. Keep the gateway clear of pedestals and feeding accessories."
     },
     {
       "id": "c5_prologue_2",
