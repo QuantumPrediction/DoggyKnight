@@ -1,5 +1,11 @@
 # 《黃金騎士》目前進度
 
+## 2026-12-24 · 關閉時的音訊釋放與交叉淡出 · `fix/audio-shutdown-and-crossfade`
+
+從 [#95](https://github.com/QuantumPrediction/DoggyKnight/pull/95)（`1ac8a88`）分支，修正離開遊戲時混音器仍持有播放物件、零秒停播延遲，以及淡出剛好到達終點時的釋放時序。手機切到背景仍同步存檔，回到前景可繼續遊戲。詳見[整合紀錄](status/LINE_INT.md)。
+
+Godot 全套 1,538/1,538 通過。另跑接魚測試 12 輪、音樂測試 8 輪、主選單與關窗等退出檢查 15 次，均未重現殘留警告。下一步由擁有人審閱獨立草稿，再於 iPhone 驗證背景恢復、音訊中斷和快速切換場景。未啟用正式 SDK，未上傳 TestFlight，未合併。
+
 ## 2026-12-24 · 接住跳跳魚與四位舊王頭像 · `fix/fish-catch-and-portrait-validation`
 
 從 [三語劇情 #94](https://github.com/QuantumPrediction/DoggyKnight/pull/94)（`6b6aabf`）分支。金毛沿岸跑動、躍起接魚，暫停與結算都以金魚作標記。營地網頁已換圖，舊版畫面留在驗收紀錄供對照。四位舊王保留繪本原色，依原畫和頭像檔案驗證。其餘 81 張像素圖繼續逐像素檢查。
