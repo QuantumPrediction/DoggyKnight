@@ -1,8 +1,20 @@
 # 《黃金騎士》目前進度
 
-## 2026-12-23 · `1.5.2` · Plan B Batch 3 — 最終 12 張戰場交件，全遊戲 36／36（100%）2K Retina 戰場制霸！（分支 `feat/v152-planb-batch3-final-12-arenas`，基準 `claude/sleepy-hawking-8cvkvl` @ `727e784`，Draft PR 待審未合併）
+## 2026-12-24 · `1.5.3` · Plan B Batch 4A — 第 1–2 章繪本插畫 2K 升級（12 張全新水彩繪本原畫，第 1 章 8／8 全制霸含開場「拔出石中劍」互動主視覺，分支 `feat/v153-planb-batch4a-story-ch1-ch2`，基準 `claude/sleepy-hawking-8cvkvl` @ `aeb9657`，Draft PR 待審未合併）
 
-依擁有人核可（「pls proceed」），已先將前輪 **Track 1（[PR #84](https://github.com/QuantumPrediction/DoggyKnight/pull/84) @ `6625f0c`）** 與 **Track 2＋Track 3（[PR #86](https://github.com/QuantumPrediction/DoggyKnight/pull/86) @ `727e784`）** 於 CI 全綠後安全合併至主線 `claude/sleepy-hawking-8cvkvl`；隨即於繪圖配額重置後完成 **Plan B Batch 3（`v1.5.2`）**，將最後 **12 張**戰場全數升級為手繪水彩繪本風 2K Retina（**5 大 live SDK 旗標全數維持 `false`**，v13 存檔與 `ART_ORDER_01`–`04` 零更動）：
+依擁有人指示先將 **PR #87（`v1.5.2` Plan B Batch 3：36／36 全主線戰場 2K 制霸）** 於 Quality Gate CI（`51360412800`）綠燈後合併至主線 `claude/sleepy-hawking-8cvkvl`（`@ aeb9657`），隨即推進 **Plan B Batch 4A（`v1.5.3`）**，將前 12 格經典劇情繪本插畫升級為統一手繪水彩墨線 2K Retina（**5 大 live SDK 旗標全數維持 `false`**，v13 存檔與 `ART_ORDER_01`–`04` 零更動）：
+
+- **12 張全新手繪 2K 繪本插畫（`1344×1008` `4:3`，WebP Q94 `method=6`，`mipmaps/generate=true`，Git 增量 `+6.18 MiB`）**：
+  - **第 1 章全 8／8 格 100% 2K**：補齊 `prologue_1`、`prologue_2`（**同步升級開場互動「拔出石中劍」[`ExcaliburPullOverlay`](../ui/screens/excalibur_pull.gd) 主視覺**）、`prologue_3`、`prologue_4`、`ending_1`、`ending_2`、`teaser_1`（連同 Batch 1 `ending_3` 全章制霸）。
+  - **第 2 章核心劇情 5／6 格 2K**：`c2_prologue_1`、`c2_prologue_2`、`c2_ending_1`、`c2_ending_2`、`c2_ending_3` → 全遊戲累計 **13／38 格（34.2%）2K 繪本插畫**；[`docs/HD_ART_MANIFEST.json`](HD_ART_MANIFEST.json) 更新至 **`208` 筆（`58.82 MiB`）**。
+- **自動化回歸與實機 OpenGL 對比（[`docs/validation/v153-planb-batch4a/README.md`](validation/v153-planb-batch4a/README.md)）**：
+  - [`tests/mobile/test_v130_planb_hd_visuals.gd`](../tests/mobile/test_v130_planb_hd_visuals.gd) 升格驗證全 13 張 Ch.1–Ch.2 2K 繪本解析為精確 `1344×1008` 及 `batch_4a == 12`（`4/4 PASS`）。
+  - `export/preflight_mobile.py` **`8 / 8 PASS`**（`2,040 / 2,040` 三語鍵，估算 PCK **`190.39 MiB < 500 MiB`**，尚餘 `309.6 MiB` 餘裕）、`test_export_presets` **`11 / 11 PASS`**、Web **`32 / 32 PASS`**、Godot `core` + `mobile` **`317 / 317 PASS`**；4 組 `540×960` 實機 OpenGL 前後並排對比（拔出石中劍、序章追樹枝、圓桌預告、圓桌重聚）存檔於 `docs/validation/v153-planb-batch4a/compare_*.png`。
+- **剩餘 Plan B 2K 繪本清單**：尚餘 **25 格**（`teaser_2`＋第 3–6 章繪本插畫），可於後續 2 個 5 小時配額窗口（Batch 4B 12 張＋Batch 4C 13 張）全數收尾；外部上架閘門（F1–F5：Apple Secrets → TestFlight → 真人盲測 → 授權開啟 SDK）維持紀錄於 [`docs/IMPOSSIBLE.md`](IMPOSSIBLE.md)。
+
+## 2026-12-23 · `1.5.2` · Plan B Batch 3 — 最終 12 張戰場交件，全遊戲 36／36（100%）2K Retina 戰場制霸！（[PR #87](https://github.com/QuantumPrediction/DoggyKnight/pull/87) 已合併至 `claude/sleepy-hawking-8cvkvl` @ `aeb9657`）
+
+依擁有人核可，已將前輪 **Track 1（[PR #84](https://github.com/QuantumPrediction/DoggyKnight/pull/84) @ `6625f0c`）** 與 **Track 2＋Track 3（[PR #86](https://github.com/QuantumPrediction/DoggyKnight/pull/86) @ `727e784`）** 於 CI 全綠後安全合併至主線 `claude/sleepy-hawking-8cvkvl`；隨即於繪圖配額重置後完成 **Plan B Batch 3（`v1.5.2`）**，Quality Gate CI（`51360412800`）綠燈後已依指示合併至 `aeb9657`（**5 大 live SDK 旗標全數維持 `false`**，v13 存檔與 `ART_ORDER_01`–`04` 零更動）：
 
 - **最後 12 張 2K 戰場全制霸（`1080×1920`，WebP Q94 `method=6`，`mipmaps/generate=true`，Git 增量 `+7.36 MiB`）**：
   - **第 4 章終章補齊（6／6）**：`sunken_palace`（海怪王座神殿）。

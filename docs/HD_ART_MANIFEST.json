@@ -1,6 +1,6 @@
 {
   "schema": "golden_knight.hd_art_manifest.v1",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "budget_mib": 500,
   "batch_status": {
     "batch_1_v130": "delivered (Title + Ch.1 6/6 Arenas + Ch.6 Throne Hall + Ch.1 Climax Story + 3/3 Skins + Knight Splash + Global Mipmaps/120Hz/2D Volumetric Lighting)",
@@ -12,10 +12,11 @@
     "batch_2a_v141_arenas": "delivered (Ch.2 6/6 + Ch.3 6/6 = 12 newly painted Ultra-HD 1080x1920 battle arenas; 19/36 total arenas now 2K)",
     "batch_2b_v151": "delivered (7 remaining 2K 1440x810 Hero Codex splashes -> 8/8 playable heroes 100% 2K + Ch.4 5/6 2K arenas; 24/36 total arenas)",
     "batch_3_v152": "delivered (Ch.4-6 sunken_palace + Ch.5 6/6 + Ch.6 5/5 remaining arenas = 12 final 2K 1080x1920 arenas; 36/36 = 100% campaign arenas 2K Retina!)",
-    "batch_4_v153_story": "planned (37 remaining legacy storybook panels -> 38/38 2K)"
+    "batch_4_v153_story": "in_progress (13/38 story panels 2K delivered; 25 remaining: teaser_2 + Ch.3-6 across Batches 4B-4C)",
+    "batch_4a_v153_story": "delivered (Ch.1 remaining 7/7 -> Ch.1 8/8 100% 2K + Ch.2 5/6 = 12 new 1344x1008 2K storybook panels; 13/38 total story panels 2K)"
   },
-  "total_assets": 196,
-  "total_source_mib": 52.64,
+  "total_assets": 208,
+  "total_source_mib": 58.82,
   "assets": [
     {
       "file": "assets/illustrated/hd/title_art.webp",
@@ -2466,8 +2467,140 @@
       "bytes": 669880,
       "sha256": "e0cfb3c88a9782eb5e60f58f2feea2342d69d01dbd0a7da11c9b0b72f7bec59d",
       "batch": "planb_batch_3_v152"
+    },
+    {
+      "file": "assets/illustrated/hd/story/prologue_1.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x443",
+      "pixel_multiplier": 6.9,
+      "bytes": 512076,
+      "sha256": "b15d110010d016cd679c9f3ba1cb8a112be9368933d1617c7a8b4c6e375312b8",
+      "batch": "planb_batch_4a_v153_story"
+    },
+    {
+      "file": "assets/illustrated/hd/story/prologue_2.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x443",
+      "pixel_multiplier": 6.9,
+      "bytes": 475568,
+      "sha256": "33145154bb1c0330b704f04ed390cfa5d52d7e600cfbf30de8e4157f5998597e",
+      "batch": "planb_batch_4a_v153_story"
+    },
+    {
+      "file": "assets/illustrated/hd/story/prologue_3.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x443",
+      "pixel_multiplier": 6.9,
+      "bytes": 540260,
+      "sha256": "aa7690193e83d1403c6afb2a785f47d0e3f2b470b93c260d9dc509cd0e0fe4ca",
+      "batch": "planb_batch_4a_v153_story"
+    },
+    {
+      "file": "assets/illustrated/hd/story/prologue_4.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x443",
+      "pixel_multiplier": 6.9,
+      "bytes": 500672,
+      "sha256": "ae85b21bbb941256e1bb2bcf22780e86321db7e113ea1541d950cda5e5a044d4",
+      "batch": "planb_batch_4a_v153_story"
+    },
+    {
+      "file": "assets/illustrated/hd/story/ending_1.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x443",
+      "pixel_multiplier": 6.9,
+      "bytes": 511578,
+      "sha256": "d66663147ea1e16a994a515b1a536bdd176ef838678dd6a8d9f13fefd7ef6678",
+      "batch": "planb_batch_4a_v153_story"
+    },
+    {
+      "file": "assets/illustrated/hd/story/ending_2.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x443",
+      "pixel_multiplier": 6.9,
+      "bytes": 453020,
+      "sha256": "d9745fd09288d4ed419f0fbc5026374755fedf962b7b5f487f8be849b42f9fcc",
+      "batch": "planb_batch_4a_v153_story"
+    },
+    {
+      "file": "assets/illustrated/hd/story/teaser_1.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x443",
+      "pixel_multiplier": 6.9,
+      "bytes": 521678,
+      "sha256": "b9012f568779878680607acd55be68cdf444cf03c237c0470e78bc4b30bd9327",
+      "batch": "planb_batch_4a_v153_story"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c2_prologue_1.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x443",
+      "pixel_multiplier": 6.9,
+      "bytes": 607094,
+      "sha256": "7d70a17112cd3cbb7366b757c952e30316a6e86597dcad9d0f02fd1fb3ba40d3",
+      "batch": "planb_batch_4a_v153_story"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c2_prologue_2.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x443",
+      "pixel_multiplier": 6.9,
+      "bytes": 568402,
+      "sha256": "97a930e2f875b21fe67e84b691cbc1a35e55e3708f133c456c97e69ad2340422",
+      "batch": "planb_batch_4a_v153_story"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c2_ending_1.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x443",
+      "pixel_multiplier": 6.9,
+      "bytes": 646836,
+      "sha256": "4d30e3223faaeca9abaae513c9e57fff4620e439510391c190c086bd392552d2",
+      "batch": "planb_batch_4a_v153_story"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c2_ending_2.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x443",
+      "pixel_multiplier": 6.9,
+      "bytes": 590204,
+      "sha256": "636abc37354d07950607adf53f7eac6cbf5b1a4cbd2dc54314115a1e10c03844",
+      "batch": "planb_batch_4a_v153_story"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c2_ending_3.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x443",
+      "pixel_multiplier": 6.9,
+      "bytes": 553990,
+      "sha256": "ca77eac2379aeca74d8b9a17257bdf885146fa56fbd1dee86ebe26ac365d595a",
+      "batch": "planb_batch_4a_v153_story"
     }
   ],
-  "total_hd_bytes": 55199126,
-  "total_hd_mib": 52.64
+  "total_hd_bytes": 61680504,
+  "total_hd_mib": 58.82
 }

@@ -15,9 +15,9 @@ on:
   workflow_dispatch:
     inputs:
       short_version:
-        description: "CFBundleShortVersionString (e.g. 1.5.2)"
+        description: "CFBundleShortVersionString (e.g. 1.5.3)"
         required: false
-        default: "1.5.2"
+        default: "1.5.3"
         type: string
       bundle_identifier:
         description: "iOS Bundle Identifier (e.g. com.quantumprediction.doggyknight)"

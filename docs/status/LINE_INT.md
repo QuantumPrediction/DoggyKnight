@@ -1,8 +1,15 @@
-# Integration checkpoint · `v1.5.2` Plan B Batch 3 (Final 12 Arenas -> 36/36 = 100% 2K Retina) on `feat/v152-planb-batch3-final-12-arenas` (Draft PR)
+# Integration checkpoint · `v1.5.3` Plan B Batch 4A (12 Ch.1-Ch.2 2K Story Panels -> 13/38 2K) on `feat/v153-planb-batch4a-story-ch1-ch2` (Draft PR)
 
-## 2026-12-23 · `1.5.2` · Plan B Batch 3 — 最終 12 張戰場交件（全遊戲 36／36 = 100% 2K 戰場，Draft PR 待審未合併）
+## 2026-12-24 · `1.5.3` · Plan B Batch 4A — 第 1–2 章 12 張 2K 繪本插畫交件（第 1 章 8／8 制霸含拔出石中劍，Draft PR 待審未合併）
 
-- **分支與授權狀態**：先依擁有人授權合併 [PR #84](https://github.com/QuantumPrediction/DoggyKnight/pull/84)（`6625f0c`）與 [PR #86](https://github.com/QuantumPrediction/DoggyKnight/pull/86)（`727e784`）至 `claude/sleepy-hawking-8cvkvl`；基於 `727e784` 建立 `feat/v152-planb-batch3-final-12-arenas`，維持 Draft 未合併、5 大 live SDK 旗標皆 `false`、v13 存檔與 `ART_ORDER_01`–`04` 零更動。
+- **分支與授權狀態**：先依擁有人授權合併 [PR #87](https://github.com/QuantumPrediction/DoggyKnight/pull/87)（`aeb9657`，Quality Gate CI `51360412800` PASS）至 `claude/sleepy-hawking-8cvkvl`；基於 `aeb9657` 建立 `feat/v153-planb-batch4a-story-ch1-ch2`，維持 Draft 未合併、5 大 live SDK 旗標皆 `false`、v13 存檔與 `ART_ORDER_01`–`04` 零更動。
+- **已完成**：全新手繪 **12 張 `1344×1008` `4:3` WebP Q94 2K 繪本插畫**（第 1 章剩餘 7 張 `prologue_1..4`/`ending_1..2`/`teaser_1` → **第 1 章 8／8 100% 2K**，同步升級開場互動 `ExcaliburPullOverlay` 主視覺 `prologue_2`；第 2 章核心 5 張 `c2_prologue_1..2`/`c2_ending_1..3`，`+6.18 MiB`，`HD_ART_MANIFEST.json` 增至 `208` 筆／`58.82 MiB`）；版本同步 `1.5.3`；`test_v130_planb_hd_visuals.gd` 升格驗證全 13 張 `1344×1008` 與 `batch_4a == 12`。
+- **實測**：`test_v130_planb_hd_visuals`（`4/4`）、`test_export_presets`（`11/11`）、Web（`32/32`）、`preflight_mobile.py`（`8/8 PASS`，估算 PCK `190.39 MiB < 500 MiB`）、Godot `core` + `mobile`（`317/317 PASS`）；4 組 `540×960` 實機 OpenGL 前後對比存檔於 [`docs/validation/v153-planb-batch4a/README.md`](../validation/v153-planb-batch4a/README.md)。
+- **下一步**：待擁有人審閱 4 組繪本對比並核可合併 PR #88；剩餘 25 格繪本（`teaser_2`＋Ch.3–6）可分 Batch 4B（12 張）與 Batch 4C（13 張）收尾，外部等待 Apple Secrets 觸發 TestFlight（F1）。
+
+## 2026-12-23 · `1.5.2` · Plan B Batch 3 — 最終 12 張戰場交件（[PR #87](https://github.com/QuantumPrediction/DoggyKnight/pull/87) 已合併 @ `aeb9657`，全遊戲 36／36 = 100% 2K 戰場）
+
+- **分支與授權狀態**：Quality Gate CI（`51360412800`）綠燈後已依擁有人授權合併至 `claude/sleepy-hawking-8cvkvl`（`aeb9657`），5 大 live SDK 旗標皆 `false`、v13 存檔與 `ART_ORDER_01`–`04` 零更動。
 - **已完成**：全新手繪最後 **12 張 `1080×1920` WebP Q94 2K 戰場**（Ch.4 `sunken_palace` ＋ Ch.5 全 6 關 `snowfield`/`ice_cave`/`hot_springs`/`avalanche_pass`/`volcano`/`dragon_nest` ＋ Ch.6 其餘 5 關 `camlann_field`/`shadow_camp`/`occupied_town`/`avalon_gate`/`avalon_hill`，`+7.36 MiB`，`HD_ART_MANIFEST.json` 增至 `196` 筆／`52.64 MiB`），正式達成 **36／36（100%）主線戰場＋4／4 邊境戰場＋8／8 英雄全面 2K Retina**；版本同步 `1.5.2`；`test_v130_planb_hd_visuals.gd` 改為強制驗證全 6 章 × 6 關 `1080×1920` 與 `batch_3 == 12`。
 - **實測**：`test_v130_planb_hd_visuals`（`4/4`）、`test_export_presets`（`11/11`）、Web（`32/32`）、`preflight_mobile.py`（`8/8 PASS`，估算 PCK `181.18 MiB < 500 MiB`）、Godot `core` + `mobile` 全綠；4 組 `540×960` 實機 OpenGL 前後對比存檔於 [`docs/validation/v152-planb-batch3/README.md`](../validation/v152-planb-batch3/README.md)。
 - **下一步**：待擁有人審閱 36/36 對比並核可合併 PR #87；後續視覺批次可針對剩餘 37 格繪本插畫推進，外部則等待 Apple Developer 4 組 Secrets 觸發 TestFlight（F1）與真人盲測（F2）。

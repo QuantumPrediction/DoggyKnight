@@ -22,9 +22,14 @@ func test_hd_title_and_ch1_arenas_resolve_at_2k_resolution() -> void:
 
 
 func test_hd_story_skins_and_knight_codex_resolve_with_scaled_crops() -> void:
-	var ending := StoryArt.story("ending_3")
-	assert_not_null(ending, "HD ending_3 storybook illustration must load")
-	assert_eq(ending.get_size(), Vector2(1344, 1008), "ending_3 must resolve at 1344x1008")
+	for panel_id: String in [
+		"prologue_1", "prologue_2", "prologue_3", "prologue_4",
+		"ending_1", "ending_2", "ending_3", "teaser_1",
+		"c2_prologue_1", "c2_prologue_2", "c2_ending_1", "c2_ending_2", "c2_ending_3",
+	]:
+		var panel := StoryArt.story(panel_id)
+		assert_not_null(panel, "HD story panel %s must load" % panel_id)
+		assert_eq(panel.get_size(), Vector2(1344, 1008), "Story panel %s must resolve at 1344x1008" % panel_id)
 
 	for sid: String in ["royal_coronation", "sakura_samurai", "starlight_astral"]:
 		var skin := WardrobeService.custom_art_texture(sid)
@@ -90,3 +95,5 @@ func test_ios_120hz_and_hd_manifest_integrity() -> void:
 	assert_eq(batch_2b.size(), 12, "Batch 2B must ship 12 verified 2K heroes + Ch.4 arenas")
 	var batch_3 := assets.filter(func(asset: Dictionary) -> bool: return String(asset.get("batch", "")) == "planb_batch_3_v152")
 	assert_eq(batch_3.size(), 12, "Batch 3 must ship 12 verified final Ch.4-6 2K arenas (36/36 complete)")
+	var batch_4a := assets.filter(func(asset: Dictionary) -> bool: return String(asset.get("batch", "")) == "planb_batch_4a_v153_story")
+	assert_eq(batch_4a.size(), 12, "Batch 4A must ship 12 verified Ch.1-Ch.2 2K story panels (13/38 total)")
