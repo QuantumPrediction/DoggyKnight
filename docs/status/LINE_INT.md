@@ -1,8 +1,15 @@
-# Integration checkpoint · `v1.5.2` Plan B Batch 3 (Final 12 Arenas -> 36/36 = 100% 2K Retina) on `feat/v152-planb-batch3-final-12-arenas` (Draft PR)
+# Integration checkpoint · `v1.5.2` Art Work Order 05 — ChatGPT 2K Storybook Turnkey Framework on `feat/v153-art-order-05-story-2k-framework` (Draft PR)
 
-## 2026-12-23 · `1.5.2` · Plan B Batch 3 — 最終 12 張戰場交件（全遊戲 36／36 = 100% 2K 戰場，Draft PR 待審未合併）
+## 2026-12-24 · `1.5.2` · Art Work Order 05 — ChatGPT 2K 繪本指揮框架交件（Draft PR 待審未合併）
 
-- **分支與授權狀態**：先依擁有人授權合併 [PR #84](https://github.com/QuantumPrediction/DoggyKnight/pull/84)（`6625f0c`）與 [PR #86](https://github.com/QuantumPrediction/DoggyKnight/pull/86)（`727e784`）至 `claude/sleepy-hawking-8cvkvl`；基於 `727e784` 建立 `feat/v152-planb-batch3-final-12-arenas`，維持 Draft 未合併、5 大 live SDK 旗標皆 `false`、v13 存檔與 `ART_ORDER_01`–`04` 零更動。
+- **分支與授權狀態**：先依擁有人授權合併 [PR #87](https://github.com/QuantumPrediction/DoggyKnight/pull/87)（`aeb9657`，36／36 全主線戰場 2K）；依擁有人風格審閱意見關閉並刪除風格偏淡彩的 PR #88；基於 `aeb9657` 建立純工程框架分支 `feat/v153-art-order-05-story-2k-framework`（零新增 AI 畫作、5 大 live SDK 旗標全數 `false`、v13 存檔與舊畫零更動）。
+- **已完成**：建立 [`docs/collab/ART_ORDER_05_STORY_2K_CANON.md`](../collab/ART_ORDER_05_STORY_2K_CANON.md)（含三波可直接複製給 ChatGPT 的指揮 Prompt、厚塗繪本風格聖經與 38 張清冊）、[`docs/collab/art_order_05_spec.json`](../collab/art_order_05_spec.json)（全 39 格 SSOT）、[`tools/art/story_2k_pipeline.py`](../../tools/art/story_2k_pipeline.py)（`--extract-refs`/`--install`/`--audit`/`--stitch`＋色彩飽和度風格守門）、[`tools/capture_story_2k_audit.tscn`](../../tools/capture_story_2k_audit.tscn)（全波次 OpenGL 前後截圖工具）與 `test_v130_planb_hd_visuals.gd` 資料驅動 2K 繪本回歸測試。
+- **實測**：`story_2k_pipeline.py --extract-refs`（`13+12+13=38` 參考圖）、`--audit`（PASS）、`capture_story_2k_audit.tscn --wave=all`（14 張代表頁實機 OpenGL 擷取成功）、`test_v130_planb_hd_visuals`（`5/5 PASS`）、`preflight_mobile.py`（`8/8 PASS`）。
+- **下一步**：擁有人可直接將工單 Prompt 貼給 ChatGPT 啟動 Wave 1（第 1–2 章 13 張 2K 繪本），同時授權合併本框架 Draft PR #89；ChatGPT 交付各波 Draft PR 後由 Antigravity 執行實機 OpenGL 審計。
+
+## 2026-12-23 · `1.5.2` · Plan B Batch 3 — 最終 12 張戰場交件（[PR #87](https://github.com/QuantumPrediction/DoggyKnight/pull/87) 已合併 @ `aeb9657`，全遊戲 36／36 = 100% 2K 戰場）
+
+- **分支與授權狀態**：Quality Gate CI（`51360412800`）綠燈後已依擁有人授權合併至 `claude/sleepy-hawking-8cvkvl`（`aeb9657`），5 大 live SDK 旗標皆 `false`、v13 存檔與 `ART_ORDER_01`–`04` 零更動。
 - **已完成**：全新手繪最後 **12 張 `1080×1920` WebP Q94 2K 戰場**（Ch.4 `sunken_palace` ＋ Ch.5 全 6 關 `snowfield`/`ice_cave`/`hot_springs`/`avalanche_pass`/`volcano`/`dragon_nest` ＋ Ch.6 其餘 5 關 `camlann_field`/`shadow_camp`/`occupied_town`/`avalon_gate`/`avalon_hill`，`+7.36 MiB`，`HD_ART_MANIFEST.json` 增至 `196` 筆／`52.64 MiB`），正式達成 **36／36（100%）主線戰場＋4／4 邊境戰場＋8／8 英雄全面 2K Retina**；版本同步 `1.5.2`；`test_v130_planb_hd_visuals.gd` 改為強制驗證全 6 章 × 6 關 `1080×1920` 與 `batch_3 == 12`。
 - **實測**：`test_v130_planb_hd_visuals`（`4/4`）、`test_export_presets`（`11/11`）、Web（`32/32`）、`preflight_mobile.py`（`8/8 PASS`，估算 PCK `181.18 MiB < 500 MiB`）、Godot `core` + `mobile` 全綠；4 組 `540×960` 實機 OpenGL 前後對比存檔於 [`docs/validation/v152-planb-batch3/README.md`](../validation/v152-planb-batch3/README.md)。
 - **下一步**：待擁有人審閱 36/36 對比並核可合併 PR #87；後續視覺批次可針對剩餘 37 格繪本插畫推進，外部則等待 Apple Developer 4 組 Secrets 觸發 TestFlight（F1）與真人盲測（F2）。

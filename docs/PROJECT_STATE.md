@@ -1,8 +1,23 @@
 # 《黃金騎士》目前進度
 
-## 2026-12-23 · `1.5.2` · Plan B Batch 3 — 最終 12 張戰場交件，全遊戲 36／36（100%）2K Retina 戰場制霸！（分支 `feat/v152-planb-batch3-final-12-arenas`，基準 `claude/sleepy-hawking-8cvkvl` @ `727e784`，Draft PR 待審未合併）
+## 2026-12-24 · `1.5.2` · Art Work Order 05 — ChatGPT 2K 繪本插畫完整指揮框架交件（分支 `feat/v153-art-order-05-story-2k-framework`，基準 `claude/sleepy-hawking-8cvkvl` @ `aeb9657`，Draft PR 待審未合併）
 
-依擁有人核可（「pls proceed」），已先將前輪 **Track 1（[PR #84](https://github.com/QuantumPrediction/DoggyKnight/pull/84) @ `6625f0c`）** 與 **Track 2＋Track 3（[PR #86](https://github.com/QuantumPrediction/DoggyKnight/pull/86) @ `727e784`）** 於 CI 全綠後安全合併至主線 `claude/sleepy-hawking-8cvkvl`；隨即於繪圖配額重置後完成 **Plan B Batch 3（`v1.5.2`）**，將最後 **12 張**戰場全數升級為手繪水彩繪本風 2K Retina（**5 大 live SDK 旗標全數維持 `false`**，v13 存檔與 `ART_ORDER_01`–`04` 零更動）：
+依擁有人視覺審閱裁決：先前試產之 Batch 4A（PR #88，淡彩墨線水彩風）與 ChatGPT 原先於 `story_1..6.png`、`round_table_homecoming.webp` 及 `ending_3.webp` 建立的「**溫潤金色厚塗水粉／油畫童話繪本風**」風格未對齊，已即時關閉並刪除 PR #88；並將 **PR #87（`v1.5.2` 全 36／36 戰場 2K 制霸）** 合併至主線（`@ aeb9657`），同時建立整套 **ChatGPT 專屬 2K 繪本自動化執行框架（Art Work Order 05）**，讓 ChatGPT 可零誤差完成剩餘全部 **38 張繪本原畫（含 `story_1..6.png` 37 格＋終幕 `round_table_homecoming`，達成全遊戲 39／39 繪本 100% 2K）**：
+
+- **單一事實來源規格與工單（[`docs/collab/ART_ORDER_05_STORY_2K_CANON.md`](collab/ART_ORDER_05_STORY_2K_CANON.md) ＋ [`docs/collab/art_order_05_spec.json`](collab/art_order_05_spec.json)）**：
+  - 鎖定完整 **風格基準聖經（Style Canon Bible）**、11 位主角／頭目造型連續性表（嚴禁人類五指手掌、`prologue_4` 農家金毛僅戴藍星領巾、嚴格保留 `ART_ORDER_03` 無劇透陣容），並規劃 3 波精準批次（**Wave 1 第 1–2 章 13 張** → **Wave 2 第 3–4 章 12 張** → **Wave 3 第 5–6 章與終幕 13 張**），工單頂端即附可直接複製貼上給 ChatGPT 的三波指揮 Prompt。
+- **一鍵自動化管線（[`tools/art/story_2k_pipeline.py`](../tools/art/story_2k_pipeline.py)）**：
+  - `--extract-refs` 自動由既有 `story_1..6.png` 與 `round_table_homecoming.webp` 裁出全部 38 格原圖參考（`<id>_ref.png`）＋風格基準圖 `_STYLE_ANCHOR_ending_3.png`＋各波 Prompt 清單；
+  - `--install` 自動檢核尺寸、以 `LANCZOS` 裁縮為精確 `1344×1008` RGB WebP Q94、產生 `mipmaps/generate=true` `.import` 檔並原子更新 `docs/HD_ART_MANIFEST.json`；
+  - `--audit` 除核對解析度／SHA-256／Manifest 外，並針對原畫比對色彩飽和度與明暗對比，防止再次漂移為淡彩風格；`--stitch` 一鍵合成前後對比圖。
+- **全章實機 OpenGL 擷取器與資料驅動回歸測試**：
+  - 新增 [`tools/capture_story_2k_audit.tscn`](../tools/capture_story_2k_audit.tscn)／[`.gd`](../tools/capture_story_2k_audit.gd) 讀取 `art_order_05_spec.json` 直接實機拍攝任意波次（涵蓋開場互動 `ExcaliburPullOverlay` 與第 1–6 章對話框）；
+  - [`tests/mobile/test_v130_planb_hd_visuals.gd`](../tests/mobile/test_v130_planb_hd_visuals.gd) 新增資料驅動測試 `test_art_order_05_spec_and_installed_hd_story_panels()`，往後 ChatGPT 每交一波即自動驗證全部已安裝 2K 繪本解析度與 Manifest，免動任何 GDScript 測試程式！
+- **驗證與安全狀態**：`story_2k_pipeline.py` `--extract-refs`（`13 + 12 + 13 = 38` 參考圖）與 `--audit`、`capture_story_2k_audit.tscn --wave=all` 實機 OpenGL 擷取、`test_v130_planb_hd_visuals`（`5/5 PASS`）、`preflight_mobile.py`（`8/8 PASS`）全數通過；**5 大 live SDK 旗標全數維持 `false`**。
+
+## 2026-12-23 · `1.5.2` · Plan B Batch 3 — 最終 12 張戰場交件，全遊戲 36／36（100%）2K Retina 戰場制霸！（[PR #87](https://github.com/QuantumPrediction/DoggyKnight/pull/87) 已合併至 `claude/sleepy-hawking-8cvkvl` @ `aeb9657`）
+
+依擁有人核可，已先將前輪 **Track 1（[PR #84](https://github.com/QuantumPrediction/DoggyKnight/pull/84) @ `6625f0c`）** 與 **Track 2＋Track 3（[PR #86](https://github.com/QuantumPrediction/DoggyKnight/pull/86) @ `727e784`）** 於 CI 全綠後安全合併至主線 `claude/sleepy-hawking-8cvkvl`；隨即完成 **Plan B Batch 3（`v1.5.2`）** 並於 Quality Gate CI（`51360412800`）綠燈後合併至 `aeb9657`（**5 大 live SDK 旗標全數維持 `false`**，v13 存檔與 `ART_ORDER_01`–`04` 零更動）：
 
 - **最後 12 張 2K 戰場全制霸（`1080×1920`，WebP Q94 `method=6`，`mipmaps/generate=true`，Git 增量 `+7.36 MiB`）**：
   - **第 4 章終章補齊（6／6）**：`sunken_palace`（海怪王座神殿）。
