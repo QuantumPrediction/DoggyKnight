@@ -90,3 +90,41 @@ func test_ios_120hz_and_hd_manifest_integrity() -> void:
 	assert_eq(batch_2b.size(), 12, "Batch 2B must ship 12 verified 2K heroes + Ch.4 arenas")
 	var batch_3 := assets.filter(func(asset: Dictionary) -> bool: return String(asset.get("batch", "")) == "planb_batch_3_v152")
 	assert_eq(batch_3.size(), 12, "Batch 3 must ship 12 verified final Ch.4-6 2K arenas (36/36 complete)")
+
+
+func test_art_order_05_spec_and_installed_hd_story_panels() -> void:
+	assert_true(FileAccess.file_exists("res://docs/collab/art_order_05_spec.json"), "Art Order 05 spec JSON must exist")
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://docs/collab/art_order_05_spec.json"))
+	assert_true(parsed is Dictionary, "art_order_05_spec.json must parse as Dictionary")
+	var panels: Array = (parsed as Dictionary).get("panels", [])
+	assert_eq(panels.size(), 39, "Art Order 05 spec must cover all 38 StoryArt.STORY panels + round_table_homecoming")
+
+	var manifest_parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://docs/HD_ART_MANIFEST.json"))
+	var manifest_files: Dictionary = {}
+	for entry in (manifest_parsed as Dictionary).get("assets", []):
+		if entry is Dictionary:
+			manifest_files[String(entry.get("file", ""))] = entry
+
+	var spec_ids: Dictionary = {}
+	var installed_count := 0
+	for item in panels:
+		assert_true(item is Dictionary)
+		var p: Dictionary = item
+		var pid := String(p.get("id", ""))
+		assert_false(pid.is_empty(), "Every Art Order 05 panel must have an id")
+		spec_ids[pid] = true
+		var hd_rel := "assets/illustrated/hd/story/%s.webp" % pid
+		if FileAccess.file_exists("res://" + hd_rel):
+			installed_count += 1
+			var tex := StoryArt.story(pid)
+			assert_not_null(tex, "Installed HD story panel %s must load via StoryArt.story()" % pid)
+			assert_eq(tex.get_size(), Vector2(1344, 1008), "Installed HD story panel %s must be exact 1344x1008" % pid)
+			assert_true(manifest_files.has(hd_rel), "Installed HD story panel %s must be registered in HD_ART_MANIFEST.json" % hd_rel)
+	assert_true(installed_count >= 1, "At least ending_3 style anchor must be installed")
+
+	# Every panel declared in StoryArt.STORY plus round_table_homecoming must be in art_order_05_spec.json
+	for chapter_panels in StoryArt.STORY:
+		for pid in chapter_panels:
+			assert_true(spec_ids.has(String(pid)), "StoryArt.STORY panel %s must appear in art_order_05_spec.json" % String(pid))
+	assert_true(spec_ids.has("round_table_homecoming"), "Grand epilogue round_table_homecoming must appear in art_order_05_spec.json")
+
