@@ -795,7 +795,9 @@ func _check_journal() -> bool:
 
 func _journal_region(tex: AtlasTexture) -> Dictionary:
 	var r := tex.region
-	return {"sheet": tex.atlas.resource_path.get_file(), "box": [r.position.x, r.position.y, r.end.x, r.end.y]}
+	# Preserve the exact subdirectory of HD paintings in the web journal.
+	var sheet := tex.atlas.resource_path.trim_prefix("res://assets/illustrated/")
+	return {"sheet": sheet, "box": [r.position.x, r.position.y, r.end.x, r.end.y]}
 
 func _check_morgana_spells() -> bool:
 	var sign_art := load("res://assets/illustrated/bosses/morgana_spell_seals.webp") as Texture2D
