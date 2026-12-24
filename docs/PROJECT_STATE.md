@@ -1,17 +1,31 @@
 # 《黃金騎士》目前進度
 
-## 2026-12-23 · `1.5.1` · Track 3 — Plan B Batch 2B：全 8／8 英雄 2K 圖鑑立繪 ＋ 第 4 章 5／6 戰場 2K 升級（疊加草稿 PR 分支 `feat/v151-planb-batch2b-heroes-and-ch4`，基準 `feat/v150-arc2-king-without-sword`，未合併）
+## 2026-12-23 · `1.5.2` · Plan B Batch 3 — 最終 12 張戰場交件，全遊戲 36／36（100%）2K Retina 戰場制霸！（分支 `feat/v152-planb-batch3-final-12-arenas`，基準 `claude/sleepy-hawking-8cvkvl` @ `727e784`，Draft PR 待審未合併）
 
-依擁有人指示依序推進 **1 → 2 → 3**，配額重置後立即執行 **Track 3（Plan B Batch 2B）**，一口氣用滿 12 張配額補齊 **全遊戲剩餘 7 位英雄 2K 立繪（達成 8／8 英雄 100% 2K）** 與 **第 4 章沉沒之國 5 張 2K 戰場**（**5 大 live SDK 旗標維持 `false`**，v13 存檔與 `ART_ORDER_01`–`04` 零更動）：
+依擁有人核可（「pls proceed」），已先將前輪 **Track 1（[PR #84](https://github.com/QuantumPrediction/DoggyKnight/pull/84) @ `6625f0c`）** 與 **Track 2＋Track 3（[PR #86](https://github.com/QuantumPrediction/DoggyKnight/pull/86) @ `727e784`）** 於 CI 全綠後安全合併至主線 `claude/sleepy-hawking-8cvkvl`；隨即於繪圖配額重置後完成 **Plan B Batch 3（`v1.5.2`）**，將最後 **12 張**戰場全數升級為手繪水彩繪本風 2K Retina（**5 大 live SDK 旗標全數維持 `false`**，v13 存檔與 `ART_ORDER_01`–`04` 零更動）：
+
+- **最後 12 張 2K 戰場全制霸（`1080×1920`，WebP Q94 `method=6`，`mipmaps/generate=true`，Git 增量 `+7.36 MiB`）**：
+  - **第 4 章終章補齊（6／6）**：`sunken_palace`（海怪王座神殿）。
+  - **第 5 章雪山熔岩全制霸（6／6）**：`snowfield`、`ice_cave`、`hot_springs`、`avalanche_pass`、`volcano`、`dragon_nest`（冰火雙龍聖殿）。
+  - **第 6 章卡姆蘭與阿瓦隆全制霸（6／6，含 Batch 1 `throne_hall`）**：`camlann_field`、`shadow_camp`、`occupied_town`、`avalon_gate`、`avalon_hill`（莫德雷德終局蘋果花聖丘）。
+  - 全遊戲 **第 1–6 章全 36／36 關（100%）** ＋ **第二部《無劍之王》第 7–10 章 4／4 關（100%）** ＋ **8／8 可操作英雄（100%）** 全面達成原生 2K Retina！[`docs/HD_ART_MANIFEST.json`](HD_ART_MANIFEST.json) 更新至 **`196` 筆（`52.64 MiB`）**。
+- **自動化回歸與實機 OpenGL 對比（[`docs/validation/v152-planb-batch3/README.md`](validation/v152-planb-batch3/README.md)）**：
+  - [`tests/mobile/test_v130_planb_hd_visuals.gd`](../tests/mobile/test_v130_planb_hd_visuals.gd) 升格為遍歷全 6 章 × 6 關強制驗證 **36／36 戰場原生 `1080×1920`** 與 `batch_3 == 12`（`4/4 PASS`）。
+  - `export/preflight_mobile.py` **`8 / 8 PASS`**（`2,040 / 2,040` 三語鍵，估算 PCK **`181.18 MiB < 500 MiB`**，尚餘 `318.8 MiB` 餘裕）、`test_export_presets` **`11 / 11 PASS`**、Web **`32 / 32 PASS`**、Godot `core` + `mobile` 全綠；4 組 `540×960` 實機 OpenGL 前後並排對比存檔於 `docs/validation/v152-planb-batch3/compare_*.png`。
+- **剩餘 Plan B 2K 清單**：僅餘 37 格舊版劇情繪本插畫（可依後續配額分批升級）；外部實機與上架閘門（F1–F5：Apple Developer 4 組 Secrets → TestFlight 真機 QA → 6–8 人盲測 → 授權開啟 5 大 SDK）維持紀錄於 [`docs/IMPOSSIBLE.md`](IMPOSSIBLE.md)。
+
+## 2026-12-23 · `1.5.1` · Track 3 — Plan B Batch 2B：全 8／8 英雄 2K 圖鑑立繪 ＋ 第 4 章 5／6 戰場 2K 升級（[PR #86](https://github.com/QuantumPrediction/DoggyKnight/pull/86) 已合併至 `claude/sleepy-hawking-8cvkvl` @ `727e784`）
+
+依擁有人指示依序推進 **1 → 2 → 3**，配額重置後立即執行 **Track 3（Plan B Batch 2B）**，一口氣用滿 12 張配額補齊 **全遊戲剩餘 7 位英雄 2K 立繪（達成 8／8 英雄 100% 2K）** 與 **第 4 章沉沒之國 5 張 2K 戰場**（**5 大 live SDK 旗標維持 `false`**，v13 存檔與 `ART_ORDER_01`–`04` 零更動；隨同補建 `StorySans.otf`／`StorySerif.otf` +42 個第二部字形達 0 Tofu，並更新 Card 2 商店截圖與 Sprint 11 2K 斷言，Quality Gate CI `51301352309` 綠燈後已併入 `727e784`）：
 
 - **12 張全新手繪 2K 原畫（WebP Q94 `method=6`，`mipmaps/generate=true`，Git 增量僅 `+6.55 MiB`）**：
   - **全 8／8 英雄圖鑑 100% 2K（`1440×810`，6.75×–8.90× 像素躍升）**：新增 `archer`、`mage`、`dawn_knight`、`shield_warden`、`storm_weaver`、`lancelot_shiba`、`tristan_corgi`（連同 Batch 1 `knight` 全數 2K）。
   - **第 4 章「沉沒之國」5／6 戰場 2K（`1080×1920`，7.93× 像素躍升）**：`golden_beach`、`sea_cliffs`、`pirate_ship`、`coral_reef`、`sunken_city` → 全遊戲累計 **24／36 戰場（66.7%）2K Retina**，且 **第二部《無劍之王》（第 7–10 章）全 4 個戰場 100% 2K**！[`docs/HD_ART_MANIFEST.json`](HD_ART_MANIFEST.json) 更新至 **`184` 筆（`45.28 MiB`）**。
 - **英雄選單零黑邊裁切修復（[`ui/screens/class_select.gd`](../ui/screens/class_select.gd)）**：修正 `_scaled_portrait_crop()` 於 `16:9` 2K 立繪自動維持原頭像寬高比，徹底消除 6 大主力英雄分頁頭像左右黑邊（連帶修復 Batch 1 `knight.webp`），並將插畫預覽高度由 `34px` 擴增至 `44px`；版本同步 `1.5.1`。
 - **實測驗證（[`docs/validation/v151-planb-batch2b/README.md`](validation/v151-planb-batch2b/README.md)）**：`test_v130_planb_hd_visuals`（`4/4`）、`test_story_and_class_input`（`4/4`）、`test_v150_arc2_story`（`5/5`）、`preflight_mobile.py`（**`8 / 8 PASS`**，`2,040 / 2,040` 三語鍵，估算 PCK `171.95 MiB < 500 MiB`）；4 組 `540×960` 實機 OpenGL 前後並排對比存檔於 `docs/validation/v151-planb-batch2b/compare_*.png`。
-- **剩餘 Plan B 2K 清單**：剩餘 12 張戰場（Ch.4 `sunken_palace` 1 張＋Ch.5 全 6 張＋Ch.6 其餘 5 張，剛好 **1 個 5 小時配額窗口即可讓全遊戲 36／36 戰場 100% 2K 制霸！**）與 37 格繪本插畫。
+- **剩餘 Plan B 2K 清單**：已由上述 `v1.5.2` Plan B Batch 3 全數完成最後 12 張戰場。
 
-## 2026-12-23 · `1.5.0` · Track 2 — 第二部《無劍之王》（第 7–10 章完整劇情、伏筆、舊王頭像與六英雄圖鑑來歷，[疊加草稿 PR #85](https://github.com/QuantumPrediction/DoggyKnight/pull/85)，分支 `feat/v150-arc2-king-without-sword`，基準 `feat/v142-storefront-2k-refresh`，未合併）
+## 2026-12-23 · `1.5.0` · Track 2 — 第二部《無劍之王》（第 7–10 章完整劇情、伏筆、舊王頭像與六英雄圖鑑來歷，已隨 [PR #86](https://github.com/QuantumPrediction/DoggyKnight/pull/86) 合併至 `claude/sleepy-hawking-8cvkvl` @ `727e784`）
 
 依擁有人核准解除原訂第 7 章門檻並依序推進 **1 → 2 → 3**，本分支完成 **Track 2（第二部《無劍之王》第 7–10 章）**，將現有四位邊境頭目完整編織成有頭有尾的四章故事，**零更動 v13 存檔結構與第一部 `CHAPTER_COUNT = 6`，5 大 live SDK 旗標維持 `false`**：
 
