@@ -1,0 +1,46 @@
+{
+  "assets/portraits/crow_king/normal.png": {
+    "source": "assets/illustrated/bosses/crow_king.webp",
+    "crop": [
+      36,
+      86,
+      260,
+      290
+    ],
+    "source_sha256": "468ffc92ea490e44c326b7517554fb3cfe319c5eeb466dacf2f71c5569e8548e",
+    "sha256": "c0087dc690e3efd1666396d8dfaffd4912b6fac9c58e7959b452b803398d620c"
+  },
+  "assets/portraits/moon_wolf/normal.png": {
+    "source": "assets/illustrated/bosses/moon_wolf.webp",
+    "crop": [
+      24,
+      80,
+      268,
+      300
+    ],
+    "source_sha256": "a2c0fe57b3f3ea06b64152bcf54c260430c9ddfcb2d9e30893012ccfcfa4b085",
+    "sha256": "ab5642ebebb096b9e47f9ad5d56162b88712445c8b1d4eb58eb02ce6afa23caf"
+  },
+  "assets/portraits/jellyfish_queen/normal.png": {
+    "source": "assets/illustrated/bosses/jellyfish_queen.webp",
+    "crop": [
+      42,
+      34,
+      242,
+      234
+    ],
+    "source_sha256": "55aa575eb69771cdbd4577b2b9c9c1fb9ec8cbd414abd0469709f3674145a5b8",
+    "sha256": "2220d0a0db1e5beb1d55dc62f9bd5ef5b7886c75a09a044131388e4693648a02"
+  },
+  "assets/portraits/azure_salamander/normal.png": {
+    "source": "assets/illustrated/bosses/azure_salamander.webp",
+    "crop": [
+      28,
+      86,
+      278,
+      306
+    ],
+    "source_sha256": "f857871ee42cdbdd6689dd376817795791524eea26bd59c2a5d3291f87d595fd",
+    "sha256": "0c5ac299d0ce0f98f44bdd780278ac51f9b842ebbfbe2b43f208dc6f2f99f210"
+  }
+}
