@@ -1,4 +1,19 @@
-# Integration checkpoint · 第 4–5 章三語劇情與 Wave 3 插畫
+# Integration checkpoint · 接住跳跳魚與四位舊王的頭像
+
+## 2026-12-24 · `fix/fish-catch-and-portrait-validation` · 基準 [#94](https://github.com/QuantumPrediction/DoggyKnight/pull/94)（`6b6aabf`）
+
+- `1c74533` 修正頭像驗收。原版 `test_art_v23` 在鴉王、月狼王、水母女皇、蒼焰蜥王上重現調色盤失敗。四張繪本頭像改驗原畫來源、雜湊、尺寸與實際對白圖集。保留全彩原圖，81 張像素圖維持逐像素檢查。
+- `0b6c715` 更新接魚動作、活動圖集、漁獲紀錄、暫停、結算和網頁預覽。維持原操作、落點判定、計分及獎勵。[24 組畫面](../validation/fish-catch/README.md)使用 Godot 4.7.2、X11、Mesa llvmpipe、OpenGL 3。兩版各取 20 張接魚畫面和 4 張對白畫面。iOS 預設資源包在 Linux 重播 24 張，與新版原始碼擷取的 21 張一致，另 3 張僅有接魚星光或翻頁動畫的時間差。
+- `f40c768` 修正網頁打包時圖鑑遺失高畫質插畫子目錄而中止的問題。以打包索引生成 36 張關卡縮圖、21 張不同的角色縮圖，拒絕 5 組無效路徑。全站建置通過，營地頁的接魚圖與新版預覽檔逐位元組一致。
+- Godot 匯入後用官方測試場景依目錄分成 9 組，覆蓋 186 個測試檔。初跑 1,536/1,537，音樂淡出釋放檢查失敗。重跑整組 `line_c` 232/232 和 `test_music_resource_lifetime` 6/6 通過，合計 1,537/1,537，無損壞檔或腳本錯誤。另以 `tools/run_tests.sh` 驗證接魚 19/19、頭像與插畫 7/7、第二部劇情 6/6、HD 5/5。單跑接魚原版、新版各兩次，兩版均有一次出現 Godot 結束時 6 個資源仍在使用的警告，另一次無警告。完整 `line_d` 與資源包檢查未重現。
+- `build_arc2_portraits.py --check` 4/4、繪本 39/39、行動預檢 8/8、網頁 32/32、Python 測試 9/9。iOS 預設與 Web 的資源包都通過 `PASTIMES_OK`、`JOURNAL_OK`、`PACK_OK`。尚未在實體 iOS 或 Android 裝置執行。正式 SDK 保持關閉，未簽署或上傳 TestFlight。下一步由擁有人審閱草稿，實機確認單指拖曳、左右邊緣、暫停與返回營地。未合併。
+
+### ASGA 治理裁決
+
+- 監證師 PASS　原版重現四張頭像失敗，兩種視窗的前後畫面可逐格比對。
+- 架構師 PASS　共用金魚徽章與原有判定規則，未更動存檔格式或平台旗標。
+- 代碼詩人 PASS　八格金毛動作演出，漁獲與舊靴清楚分開。
+- 審計師 PASS　測試重跑、OpenGL 畫面與打包檢查已核對。實機驗收待辦。
 
 ## 2026-12-24 · `fix/story-shared-feast-i18n` · 以 Wave 3 #93（`65d9eb8`）為基準
 

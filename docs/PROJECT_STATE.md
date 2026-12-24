@@ -1,5 +1,11 @@
 # 《黃金騎士》目前進度
 
+## 2026-12-24 · 接住跳跳魚與四位舊王頭像 · `fix/fish-catch-and-portrait-validation`
+
+從 [三語劇情 #94](https://github.com/QuantumPrediction/DoggyKnight/pull/94)（`6b6aabf`）分支。金毛沿岸跑動、躍起接魚，暫停與結算都以金魚作標記。營地網頁已換圖，舊版畫面留在驗收紀錄供對照。四位舊王保留繪本原色，依原畫和頭像檔案驗證。其餘 81 張像素圖繼續逐像素檢查。
+
+[24 組畫面對比](validation/fish-catch/README.md)與[整合紀錄](status/LINE_INT.md)已備妥。Godot 分組測試重跑後共 1,537/1,537 通過，繪本 39/39、行動預檢 8/8、網頁測試 32/32 通過。下一步由擁有人審閱獨立草稿，並在實機確認接魚手感與安全區。未合併、未啟用正式 SDK，未簽署或上傳 TestFlight。
+
 ## 2026-12-24 · 第 4–5 章三語劇情 · `fix/story-shared-feast-i18n`
 
 以 [Wave 3 #93](https://github.com/QuantumPrediction/DoggyKnight/pull/93)（`65d9eb8`）為基準，修訂繁中、英文、日文各 8 句劇情與 1 則接魚提示。金毛分出最後一根骨頭，章魚王歸還食物，大家在海邊分享。貝德維爾留下守城，金毛與蘭斯洛特上山。現行劇本、工單 05 的三格場景說明及營地網頁已同步。
