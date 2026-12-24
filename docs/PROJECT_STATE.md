@@ -1,5 +1,14 @@
 # 《黃金騎士》目前進度
 
+## 2026-12-24 · 1.5.2 · 首次離線 TestFlight 候選版
+
+修復分支 `fix/priority-1-testflight` 基於預設分支的 `aeb9657`，待草稿 PR 審查。美術工單 05 的第一批繪本另見 [PR #90](https://github.com/QuantumPrediction/DoggyKnight/pull/90)，未包含在本次匯出。
+
+- 修復崔斯坦在月光賢者尚未解鎖時無法出發的問題。提前解鎖需明確確認，存檔 v13 會一併保存支出和解鎖。進場失敗後可留在標題重試。
+- iPhone 首次啟動會依裝置選擇繁中、英文或日文，保留玩家手動設定。離線版可用遊戲資源兌換物品。通過第 1、2、3 章後，依序開放聖盾守衛、風暴術士、黎明騎士，此規則不會寫入付費權益。
+- 本機驗收通過 Godot 1544 項、Web 32 項、封裝測試 6 項及行動版預檢 8 項。已在 Linux 匯出未簽署 Xcode 專案並驗讀 180.72 MiB 的 iOS 資料包。[交接與驗證細節](status/LINE_INT.md)。
+- [下一步](../export/LAUNCH_RUNBOOK.md)為確認 Apple 帳號、App 紀錄及四項 GitHub Actions 密鑰，先在 macOS 簽署封存。上傳和 SDK 選項預設關閉。尚未簽署、上傳或完成 iPhone 真機驗收。
+
 ## 2026-12-23 · `1.5.2` · Plan B Batch 3 — 最終 12 張戰場交件，全遊戲 36／36（100%）2K Retina 戰場制霸！（分支 `feat/v152-planb-batch3-final-12-arenas`，基準 `claude/sleepy-hawking-8cvkvl` @ `727e784`，Draft PR 待審未合併）
 
 依擁有人核可（「pls proceed」），已先將前輪 **Track 1（[PR #84](https://github.com/QuantumPrediction/DoggyKnight/pull/84) @ `6625f0c`）** 與 **Track 2＋Track 3（[PR #86](https://github.com/QuantumPrediction/DoggyKnight/pull/86) @ `727e784`）** 於 CI 全綠後安全合併至主線 `claude/sleepy-hawking-8cvkvl`；隨即於繪圖配額重置後完成 **Plan B Batch 3（`v1.5.2`）**，將最後 **12 張**戰場全數升級為手繪水彩繪本風 2K Retina（**5 大 live SDK 旗標全數維持 `false`**，v13 存檔與 `ART_ORDER_01`–`04` 零更動）：
