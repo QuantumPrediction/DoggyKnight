@@ -21,6 +21,13 @@ func _check_pastimes() -> bool:
 		if artwork == null or artwork.get_width() <= 0:
 			push_error("Missing workshop painting in release: " + id)
 			return false
+	var angler := load("res://game/minigames/fish/fish_goldie.tres") as SpriteFrames
+	var fish_props := load("res://assets/illustrated/camp/pastime_props.png") as Texture2D
+	if angler == null or fish_props == null or fish_props.get_size() != Vector2(1536, 512):
+		return false
+	for pose in [&"idle", &"ready", &"catch", &"run", &"victory"]:
+		if not angler.has_animation(pose) or angler.get_frame_count(pose) != (4 if pose == &"run" else 1):
+			return false
 	var release_locale := TranslationServer.get_locale()
 	var translated_vows := {"zh_TW": "守護同伴", "en": "Guard friends", "ja": "仲間を守る"}
 	for language: String in translated_vows:
@@ -53,6 +60,9 @@ func _check_pastimes() -> bool:
 		var title := game.find_child("Activity", true, false) as Label
 		var expected: String = {"scroll": "王室卷軸", "wake": "叫醒騎士", "fish": "跳跳魚"}[id]
 		if back == null or title == null or stamp == null or back.text != "返回營地" or back.disabled or title.text != expected or stamp.texture.atlas != keepsakes:
+			scene.free()
+			return false
+		if id == "fish" and stamp.texture.region != Rect2(512, 0, 256, 256):
 			scene.free()
 			return false
 		back.pressed.emit()

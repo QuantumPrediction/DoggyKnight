@@ -1,0 +1,95 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/illustrated/camp/fish_goldie.webp" id="1_goldie"]
+
+[sub_resource type="AtlasTexture" id="Pose_0"]
+atlas = ExtResource("1_goldie")
+region = Rect2(0, 0, 384, 384)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Pose_1"]
+atlas = ExtResource("1_goldie")
+region = Rect2(384, 0, 384, 384)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Pose_2"]
+atlas = ExtResource("1_goldie")
+region = Rect2(768, 0, 384, 384)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Pose_3"]
+atlas = ExtResource("1_goldie")
+region = Rect2(1152, 0, 384, 384)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Pose_4"]
+atlas = ExtResource("1_goldie")
+region = Rect2(0, 384, 384, 384)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Pose_5"]
+atlas = ExtResource("1_goldie")
+region = Rect2(384, 384, 384, 384)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Pose_6"]
+atlas = ExtResource("1_goldie")
+region = Rect2(768, 384, 384, 384)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Pose_7"]
+atlas = ExtResource("1_goldie")
+region = Rect2(1152, 384, 384, 384)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Pose_0")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Pose_1")
+}],
+"loop": true,
+"name": &"ready",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Pose_2")
+}],
+"loop": true,
+"name": &"catch",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Pose_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Pose_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Pose_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Pose_6")
+}],
+"loop": true,
+"name": &"run",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Pose_7")
+}],
+"loop": true,
+"name": &"victory",
+"speed": 12.0
+}]

@@ -1,12 +1,29 @@
 {
-  "source": "Original GPT Image artwork generated for The Golden Knight on 2026-12-03.",
+  "source": "Original GPT Image artwork for The Golden Knight, packed in Godot 4.7.2.",
   "file": "pastime_props.png",
-  "source_size_px": [
-    1536,
-    1024
-  ],
+  "source_size_px": [1536, 1024],
+  "size_px": [1536, 512],
   "transparent_background": true,
-  "process": "Unmodified generated source. Six padded alpha bounds are cropped using AtlasTexture regions in game/minigames/camp_prop_art.gd; no image processing.",
-  "prompt": "Use case: illustration-story. Asset type: production game sprite atlas, one 1536 by 1024 sheet, transparent background. For The Golden Knight, a warm hand-painted storybook RPG about friendly canine knights in Arthurian castles. Create SIX separated objects arranged on a precise 3 columns x 2 rows grid of equal 512x512 cells. Each object wholly inside its own cell with generous transparent margins. Top row left: a silver-blue trout facing right, curled lively silhouette, fine painted scales, no water. Top row middle: a golden orange prize fish facing right with elegant flowing fins, no glow. Top row right: one worn brown leather boot with a little green seaweed, friendly readable silhouette. Bottom row left: a shallow antique brass dog bowl viewed slightly from above, horizontal ellipse with embossed paw crest, empty interior. Bottom row middle: a small round brass handbell with wood handle on a burgundy heraldic shield-shaped leather backing, viewed front on, used as the tappable wake-up signal. Bottom row right: a rolled cream parchment seal with burgundy wax and tiny brass nib, compact horizontal ornament. Style rich gouache watercolor, visible fine brush detail, clean cutout silhouettes, muted antique gold, warm paper, deep ink outlines; original game artwork, no copied franchise. No letters, labels, numbers, UI, frame grid, drop shadows, gradients, photographic texture or background. Actual alpha transparency. All six objects distinct, no overlap.",
-  "sha256": "83524004bba2b97c50c0c6305e1110a59907be7cf40ef9cd019761674308faf5"
+  "source_revision": "6b6aabfb6e7f1f59aa881d4adea182082d9ac427",
+  "source_sha256": "83524004bba2b97c50c0c6305e1110a59907be7cf40ef9cd019761674308faf5",
+  "process": "Retain the original top row of the December 3 prop sheet, including its transparent gutters. The three playable sprites are silver trout, golden prize fish and worn boot.",
+  "sha256": "732d32079d27e005a5b7ee6ed604382b33e0dd733a07f379fc3c0795d3483c33",
+  "new_art": {
+    "reference": "assets/illustrated/motion/knight.png",
+    "brief": "Unarmed Goldie fishing in his silver and gold armour, blue cape and furry paws. Eight right-facing poses and a single airborne orange fantail on a transparent 3 by 3 sheet.",
+    "source_size_px": [1254, 1254],
+    "source_sha256": "510bbe20e61eb56637590ebb3626dddd83bbbcbe659eb122fbafc181823f352c",
+    "file": "fish_goldie.webp",
+    "sha256": "96eef7cc8023d30ce2f1c8dde133e15843edaa627b6c51fca5e5b073503feb8e",
+    "grid": [4, 2],
+    "cell_size_px": [384, 384],
+    "feet_px": [192, 370],
+    "poses": ["idle", "ready", "catch", "run_1", "run_2", "run_3", "run_4", "victory"]
+  },
+  "keepsakes": {
+    "file": "pastime_keepsakes.webp",
+    "sha256": "1f2492647193d1d7eb27c87dc34907de7e1c1674476e6f876a0cc882610dec05",
+    "source_sha256": "6596d83e29ce8275ac5e894c3ad2e30d177e910e3bdb9404eb86db95efe9a3e1",
+    "process": "Reuse the first two 256 px keepsakes from the source revision unchanged. Pack the new ninth sprite into the third cell for both pause and results."
+  }
 }
