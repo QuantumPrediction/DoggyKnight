@@ -1,6 +1,6 @@
 # iPhone:建置、簽署、上傳 TestFlight(D10)
 
-最後更新:2026-11-15(D 線)。Android 的說明在 `export/README.md`。
+首次離線 TestFlight 建置請保留 iOS 預設的 `offline_ios`，五項 SDK 旗標維持關閉。Android 說明見 `export/README.md`。
 
 標示:✅ = 已在雲端(Linux)實際做過;⚠️ = 未驗證(需要 Mac、Xcode 與 Apple 開發者帳號)。
 
@@ -35,7 +35,7 @@ Apple 規定試玩版不可以放上 App Store,原型只用 **TestFlight** 給�
 | Short Version / Version | 0.1.0 / 1 | Version(建置號)每次上傳都要加 1 |
 | Export Method | 除錯:Development;正式:App Store | |
 | 簽署 | Code Sign Identity、Provisioning Profile 留空 | 交給 Xcode「自動管理簽署」 |
-| 圖示 | `assets/app_icon/icon.png`(佔位) | C 線(C13)提供 1024×1024、不透明的正式圖示後,執行 `export/tools/sync_icons.gd` |
+| 圖示 | `assets/app_icon/icon_1024.png` | 1024×1024、不透明 RGB |
 
 ---
 
@@ -67,17 +67,17 @@ godot --headless --path . --export-debug "iOS" export/build/ios/DoggyKnight.ipa
 2. Xcode →「Settings → Accounts」→ 加入你的 Apple ID(開發者帳號)。
 3. 安裝 Godot 4.7.2(macOS 版),「編輯器 → 管理匯出範本」下載 4.7.2 範本。
 4. 開發者網站 →「Certificates, Identifiers & Profiles → Identifiers」→ 新增 App ID,
-   Bundle ID 選「Explicit」,填入**已定案的**識別碼(目前佔位值 `com.doggyknight.prototype`)。
+   Bundle ID 選「Explicit」，填入已註冊的識別碼。手動工作流程預設為 `com.quantumprediction.doggyknight`，請先確認與 App Store Connect 記錄一致。
 5. App Store Connect(https://appstoreconnect.apple.com)→「我的 App → + → 新增 App」:
    平台 iOS、名稱「黃金騎士」(名稱不可與其他 App 重複)、主要語言「繁體中文」、選剛才的 Bundle ID、SKU 隨意(例如 `doggyknight`)。
 
 ### 4.2 每次建置
 
 1. 用 Godot 開啟專案 →「專案 → 匯出 → iOS」:
-   - **App Store Team ID** 填你的 Team ID(這個值存在 `export_presets.cfg`,Team ID 不是秘密,但提交前請和 D 線 / 整合工作階段確認)。
+   - 在本機副本填入 **App Store Team ID** 和已註冊的 **Bundle Identifier**，設定 **Short Version** 並勾選只匯出專案。不要提交簽署設定。
    - **Version**(建置號)比上次上傳的大(例如 1 → 2)。
 2. 按「匯出專案」,存到專案資料夾以外(例如 `~/DoggyKnight-ios/DoggyKnight.ipa`)。
-   Godot 會產生 Xcode 專案;在 Mac 上也可能直接做出 `.ipa`(視簽署是否已設定好)。
+   回到遊戲原始碼根目錄，執行 `python3 export/localize_ios.py ~/DoggyKnight-ios/DoggyKnight`。確認 `en.lproj`、`zh_TW.lproj` 和 `ja.lproj` 中的 `InfoPlist.strings` 分別顯示 The Golden Knight、黃金騎士、ゴールデンナイト。
 3. 用 Xcode 開啟 `DoggyKnight.xcodeproj`:
    - 左邊選專案 →「Signing & Capabilities」→ 勾選「Automatically manage signing」,Team 選你的帳號。
    - 上方裝置選「Any iOS Device (arm64)」。
@@ -104,7 +104,7 @@ iPhone 用線接 Mac,在 Xcode 上方選你的 iPhone,按「Run」(▶)。第一
 | --- | --- | --- |
 | 借用朋友的 Mac | 照第 4 節做;需要的時間不多(安裝 Xcode 約 1 小時,之後每次建置 10 分鐘) | ⚠️ |
 | 租用雲端 Mac | 按小時或按月租用遠端 Mac,用遠端桌面照第 4 節做 | ⚠️ |
-| **GitHub Actions 的 macOS 機器** | 範例在 `export/ci/ios-testflight.yml`:自動安裝 Godot、匯出 Xcode 專案、用 App Store Connect API 金鑰簽署並上傳 TestFlight。要啟用時把它複製到 `.github/workflows/`,並在 GitHub 加入 4 個 Secrets(檔案開頭有說明)。私人 repo 的 macOS 分鐘數以 10 倍計費 | ⚠️ 未驗證 |
+| **GitHub Actions 的 macOS 機器** | 已設置 [iOS TestFlight](../.github/workflows/ios-testflight.yml)。在 GitHub 設定 `APPLE_TEAM_ID`、`ASC_KEY_ID`、`ASC_ISSUER_ID`、`ASC_KEY_P8_BASE64`，手動執行。預設只簽署封存，勾選 `upload_to_testflight` 才會上傳。離線版保持 `allow_live_sdk` 關閉。 | ⚠️ 未驗證 |
 | 延後 | DEV_PLAN 允許 iOS 延到 M4;先用 Android 試玩 | — |
 
 用 GitHub Actions 時,你仍然要先完成第 4.1 節的第 4、5 步(在網頁上註冊 Bundle ID、建立 App),

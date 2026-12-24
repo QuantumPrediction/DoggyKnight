@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   quality-gate:
-    name: Godot 4.7.2 Import, Preflight (7 Gates), Core/Mobile/Preset & Web Tests
+    name: Godot 4.7.2 Import, iOS Pack, Preflight, Core/Mobile/Preset & Web Tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -50,8 +50,23 @@ jobs:
       - name: Install Python validation dependencies
         run: python3 -m pip install --quiet pillow fonttools
 
-      - name: Run 7-Gate Native Mobile Launch Preflight
-        run: python3 export/preflight_mobile.py
+      - name: Verify unsigned iOS pack and mobile preflight
+        env:
+          GODOT: /tmp/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64
+        run: |
+          set -eo pipefail
+          pack_dir="$(mktemp -d)"
+          "$GODOT" --headless --path . --export-pack "iOS" "$pack_dir/ios.pck"
+          python3 export/preflight_mobile.py --pck "$pack_dir/ios.pck"
+          python3 tests/tools/test_testflight.py
+          # An isolated working directory prevents resource lookup in the source tree.
+          verifier="$PWD/export/verify_packed_game.gd"
+          cd "$pack_dir"
+          XDG_DATA_HOME="$pack_dir/data" "$GODOT" --headless --main-pack "$pack_dir/ios.pck" \
+            --script "$verifier" 2>&1 | tee "$pack_dir/readback.log"
+          if grep -q "SCRIPT ERROR" "$pack_dir/readback.log" || ! grep -q "^PACK_OK:" "$pack_dir/readback.log"; then
+            exit 1
+          fi
 
       - name: Run Godot Core, Export Preset & Mobile Flagship Suites
         env:

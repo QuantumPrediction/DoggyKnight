@@ -7,8 +7,8 @@ Single Source of Truth inputs (zero hand-copy drift):
 - i18n/strings.csv                 (localized zh_TW / en / ja titles & descriptions)
 
 Outputs:
-- store/skus_google_play.csv       (Google Play Console in-app products batch import CSV)
-- store/skus_app_store.json        (App Store Connect structured 12-SKU manifest)
+- store/console/skus_google_play.csv  (Google Play Console in-app products batch import CSV)
+- store/console/skus_app_store.json   (App Store Connect structured 12-SKU manifest)
 """
 
 from __future__ import annotations
@@ -16,7 +16,6 @@ from __future__ import annotations
 import csv
 import json
 import re
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -115,6 +114,36 @@ def format_desc(strings: dict[str, dict[str, str]], product: dict, locale: str) 
     return clean_template_text(raw, product, locale).replace("\n", " ")
 
 
+def app_store_description(product: dict, title: str) -> str:
+    """Short English App Store copy. Keep the longer Google Play descriptions."""
+    if product["kind"] == "currency":
+        return f'{product["gems"]:,} Gems for forging, heroes and skins'
+    if product["kind"] == "hero":
+        return f"Unlock {title} permanently"
+    if product["id"] == "starter_pack":
+        return f'{product["coins"]} Coins, {product["gems"]} Gems and a Leaf Compass'
+    return {
+        "remove_ads": "Claim rewards without watching ads",
+        "all_heroes": "Unlock all 6 heroes, including Dawn Knight",
+        "growth_fund": "Earn 1,000 Gems and 3 Epic items as you play",
+    }[product["id"]]
+
+
+def validate_app_store_products(products: list[dict]) -> list[str]:
+    """Check the App Store Connect localized in-app purchase field limits."""
+    errors = []
+    for product in products:
+        for locale in ("en-US", "zh-Hant", "ja"):
+            fields = product.get("localizations", {}).get(locale, {})
+            for field, minimum, maximum in (("display_name", 2, 30), ("description", 1, 45)):
+                value = fields.get(field)
+                if (not isinstance(value, str) or len(value.strip()) < minimum
+                        or len(value) > maximum):
+                    errors.append(f"{product.get('product_id')} {locale} {field} must have "
+                                  f"{minimum}–{maximum} characters")
+    return errors
+
+
 def main() -> int:
     strings = load_strings()
     sku_map = load_sku_map()
@@ -168,7 +197,7 @@ def main() -> int:
             "type": "Consumable" if is_consumable else "Non-Consumable",
             "usd_reference_price": usd_price,
             "localizations": {
-                "en-US": {"display_name": t_en, "description": d_en},
+                "en-US": {"display_name": t_en, "description": app_store_description(prod, t_en)},
                 "zh-Hant": {"display_name": t_zh, "description": d_zh},
                 "ja": {"display_name": t_ja, "description": d_ja},
             },
@@ -178,6 +207,10 @@ def main() -> int:
                 "Non-consumable permanent entitlement; supports Restore Purchases in Shop and Settings."
             ),
         })
+
+    errors = validate_app_store_products(asc_items)
+    if errors:
+        raise ValueError("\n".join(errors))
 
     with OUT_GP_CSV.open("w", encoding="utf-8", newline="") as fh:
         writer = csv.writer(fh)
