@@ -14,10 +14,11 @@
     "batch_3_v152": "delivered (Ch.4-6 sunken_palace + Ch.5 6/6 + Ch.6 5/5 remaining arenas = 12 final 2K 1080x1920 arenas; 36/36 = 100% campaign arenas 2K Retina!)",
     "batch_4_v153_story": "superseded by batch_4_story_2k_canon (Art Order 05)",
     "art_order_05_wave1_ch1_ch2": "delivered (Wave 1: Ch.1 (7 remaining) + Ch.2 (6/6) = 13 panels)",
-    "batch_4_story_2k_canon": "in_progress (14/39 storybook panels 2K)"
+    "batch_4_story_2k_canon": "in_progress (26/39 storybook panels 2K)",
+    "art_order_05_wave2_ch3_ch4": "delivered (Wave 2: Ch.3 (6/6) + Ch.4 (6/6) = 12 panels)"
   },
-  "total_assets": 209,
-  "total_source_mib": 60.48,
+  "total_assets": 221,
+  "total_source_mib": 67.57,
   "assets": [
     {
       "file": "assets/illustrated/hd/title_art.webp",
@@ -2611,8 +2612,140 @@
       "bytes": 581708,
       "sha256": "6e6a03dbfa322852e2c0db982626d9b2f1d3903370eacef173a531d139992a49",
       "batch": "art_order_05_wave1_ch1_ch2"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c3_prologue_1.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "444x444",
+      "pixel_multiplier": 6.87,
+      "bytes": 551580,
+      "sha256": "19599dec6a3f0ac69a3a08b8b95f068202073f90390d84edca72eb8165b3f660",
+      "batch": "art_order_05_wave2_ch3_ch4"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c3_prologue_2.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x444",
+      "pixel_multiplier": 6.89,
+      "bytes": 626536,
+      "sha256": "75c31a98830b91b3c61ad7ef58973f9e0da1eca4dd20b6647fd2c39ee983d6ca",
+      "batch": "art_order_05_wave2_ch3_ch4"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c3_ending_1.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x444",
+      "pixel_multiplier": 6.89,
+      "bytes": 579128,
+      "sha256": "7b39b3b948fdf2145bd10e6e54ec15ab8d8409604df1ded6467c7c0f2747847e",
+      "batch": "art_order_05_wave2_ch3_ch4"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c3_ending_2.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "444x444",
+      "pixel_multiplier": 6.87,
+      "bytes": 630020,
+      "sha256": "958723dd637e7f83fe7139c564684fcd759839c01cd1b4358983cda30c1404cf",
+      "batch": "art_order_05_wave2_ch3_ch4"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c3_ending_3.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "444x443",
+      "pixel_multiplier": 6.89,
+      "bytes": 669746,
+      "sha256": "45a767855a83508a3361ff45a9673ae1ab14e31f6be043fba86714d8647ee98c",
+      "batch": "art_order_05_wave2_ch3_ch4"
+    },
+    {
+      "file": "assets/illustrated/hd/story/teaser_3.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x443",
+      "pixel_multiplier": 6.9,
+      "bytes": 558998,
+      "sha256": "5e7c7b9ac0cf2fca26aada67fb2f78c08d00a480727d830fd62ea8dc31a54335",
+      "batch": "art_order_05_wave2_ch3_ch4"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c4_prologue_1.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "444x444",
+      "pixel_multiplier": 6.87,
+      "bytes": 687626,
+      "sha256": "3399999341f41cdf5f7f13f16bfc55ab3832a29b1a4d32a130a80f30ab4c56ea",
+      "batch": "art_order_05_wave2_ch3_ch4"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c4_prologue_2.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x444",
+      "pixel_multiplier": 6.89,
+      "bytes": 645802,
+      "sha256": "6c6f5255393ac2d4b37fa36bc8236de260d9a7f4aab270c877be13ddc412f4b3",
+      "batch": "art_order_05_wave2_ch3_ch4"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c4_ending_1.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x444",
+      "pixel_multiplier": 6.89,
+      "bytes": 626780,
+      "sha256": "55b3a0786bc3e982e86249963e18def6dd7028b54087dc07fb1ebeaf16bac740",
+      "batch": "art_order_05_wave2_ch3_ch4"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c4_ending_2.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "444x444",
+      "pixel_multiplier": 6.87,
+      "bytes": 670468,
+      "sha256": "9407d71d0c809d97b39bcd716dc8130ce867d45c81640ddf03c5322ac95c44d8",
+      "batch": "art_order_05_wave2_ch3_ch4"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c4_ending_3.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "444x443",
+      "pixel_multiplier": 6.89,
+      "bytes": 517526,
+      "sha256": "fadae7e7a9fbbd4ec49b863ec356a7845d033c2690369c8072ed83fa53d52858",
+      "batch": "art_order_05_wave2_ch3_ch4"
+    },
+    {
+      "file": "assets/illustrated/hd/story/teaser_4.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x443",
+      "pixel_multiplier": 6.9,
+      "bytes": 666132,
+      "sha256": "d9c4c35a82c6c587db42783271b5f089cd6ba8ca5c5e1063e279c495fea555a7",
+      "batch": "art_order_05_wave2_ch3_ch4"
     }
   ],
-  "total_hd_bytes": 63420844,
-  "total_hd_mib": 60.48
+  "total_hd_bytes": 70851186,
+  "total_hd_mib": 67.57
 }
