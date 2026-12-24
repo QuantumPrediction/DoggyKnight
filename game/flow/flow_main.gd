@@ -139,7 +139,7 @@ const ENDLESS_MODE: StringName = &"endless"
 
 ## 平台名稱(只有 "Android" 會在標題按返回鍵時詢問離開)。測試可以改。
 var platform_name: String = OS.get_name()
-## 確定離開遊戲時呼叫;預設 get_tree().quit。測試可以換掉。
+## 確定離開遊戲時由 AppLifecycle 清理音訊並結束。測試可以換掉。
 var quit_handler: Callable
 ## 背景音樂(Music Autoload:play / stop / set_ducked / refresh)。留空就用 /root/Music;測試可以換掉。
 var music: Object
@@ -238,7 +238,7 @@ func _ready() -> void:
 	if endless_data == null:
 		endless_data = load(DEFAULT_ENDLESS) as EndlessData
 	if not quit_handler.is_valid():
-		quit_handler = get_tree().quit
+		quit_handler = AppLifecycle.request_quit
 	if music == null:
 		music = get_node_or_null(^"/root/Music")
 	if rng_seed != 0:

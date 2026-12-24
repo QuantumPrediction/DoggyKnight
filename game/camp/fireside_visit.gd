@@ -15,4 +15,4 @@ func _ready() -> void:
 	camp.open_companion()
 
 func _finish() -> void:
-	get_tree().quit()
+	AppLifecycle.request_quit()

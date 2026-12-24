@@ -60,7 +60,7 @@ static func stream_for(kind: StringName) -> AudioStream:
 
 ## 踏一步。傳回這一步有沒有發出聲音(關掉音效或踏得太密時不發聲)。
 static func step(kind: StringName = &"") -> bool:
-	if not GameState.sound_on:
+	if AppLifecycle.is_quitting() or not GameState.sound_on:
 		return false
 	var resolved := kind if kind != &"" else surface
 	var stream := stream_for(resolved)

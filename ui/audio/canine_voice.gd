@@ -69,7 +69,7 @@ static func clear_cache() -> void:
 
 ## Plays an expressive breed-matched canine vocal cue. Obeys GameState.sound_on and throttles rapid bursts.
 static func play(cue: StringName, breed: StringName = &"", volume_db: float = -4.5) -> bool:
-	if not GameState.sound_on:
+	if AppLifecycle.is_quitting() or not GameState.sound_on:
 		return false
 	var resolved_breed := breed if breed != &"" else active_breed()
 	var stream := stream_for(cue)

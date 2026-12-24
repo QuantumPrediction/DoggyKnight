@@ -71,7 +71,7 @@ func _select(id: StringName, listen: bool) -> void:
 	for button in _buttons:
 		button.set_pressed_no_signal(StringName(button.name) == id)
 	_preview.stop()
-	if listen and GameState.sound_on:
+	if listen and GameState.sound_on and not AppLifecycle.is_quitting():
 		_preview.stream = load("res://assets/sfx/%s.wav" % id)
 		_preview.volume_db = Sfx.ATTACK_CUE_GAIN_DB[id]
 		_preview.play()
