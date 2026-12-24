@@ -134,7 +134,7 @@ func _fish() -> void:
 		if ch != 6:
 			continue
 		_advance(4.55, true)
-		await _snap("fish-bowl")
+		await _snap("fish-catch")
 		game.pause_game()
 		await _snap("fish-pause")
 		game.resume_game()
