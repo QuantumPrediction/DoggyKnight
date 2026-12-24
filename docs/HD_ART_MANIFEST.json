@@ -12,10 +12,12 @@
     "batch_2a_v141_arenas": "delivered (Ch.2 6/6 + Ch.3 6/6 = 12 newly painted Ultra-HD 1080x1920 battle arenas; 19/36 total arenas now 2K)",
     "batch_2b_v151": "delivered (7 remaining 2K 1440x810 Hero Codex splashes -> 8/8 playable heroes 100% 2K + Ch.4 5/6 2K arenas; 24/36 total arenas)",
     "batch_3_v152": "delivered (Ch.4-6 sunken_palace + Ch.5 6/6 + Ch.6 5/5 remaining arenas = 12 final 2K 1080x1920 arenas; 36/36 = 100% campaign arenas 2K Retina!)",
-    "batch_4_v153_story": "planned (37 remaining legacy storybook panels -> 38/38 2K)"
+    "batch_4_v153_story": "superseded by batch_4_story_2k_canon (Art Order 05)",
+    "art_order_05_wave1_ch1_ch2": "delivered (Wave 1: Ch.1 (7 remaining) + Ch.2 (6/6) = 13 panels)",
+    "batch_4_story_2k_canon": "in_progress (14/39 storybook panels 2K)"
   },
-  "total_assets": 196,
-  "total_source_mib": 52.64,
+  "total_assets": 209,
+  "total_source_mib": 60.48,
   "assets": [
     {
       "file": "assets/illustrated/hd/title_art.webp",
@@ -2466,8 +2468,151 @@
       "bytes": 669880,
       "sha256": "e0cfb3c88a9782eb5e60f58f2feea2342d69d01dbd0a7da11c9b0b72f7bec59d",
       "batch": "planb_batch_3_v152"
+    },
+    {
+      "file": "assets/illustrated/hd/story/prologue_1.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "444x444",
+      "pixel_multiplier": 6.87,
+      "bytes": 594498,
+      "sha256": "1d88fbf9b255fc31f3bf658921bb4d8cd7d2e7d2f70dbf30bd5defcef7ebfdf2",
+      "batch": "art_order_05_wave1_ch1_ch2"
+    },
+    {
+      "file": "assets/illustrated/hd/story/prologue_2.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x444",
+      "pixel_multiplier": 6.89,
+      "bytes": 600962,
+      "sha256": "1dfb2b8334ac78a0cea5b8b3f650b14a344c6276754f2a7a46aa5d3ee0fe88ca",
+      "batch": "art_order_05_wave1_ch1_ch2"
+    },
+    {
+      "file": "assets/illustrated/hd/story/prologue_3.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x444",
+      "pixel_multiplier": 6.89,
+      "bytes": 702594,
+      "sha256": "a4e142e0b8814feade7eaa2b4efa1e4535e24f92cfccec9d0ee536a2a278fc17",
+      "batch": "art_order_05_wave1_ch1_ch2"
+    },
+    {
+      "file": "assets/illustrated/hd/story/prologue_4.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "444x444",
+      "pixel_multiplier": 6.87,
+      "bytes": 604692,
+      "sha256": "68f7383d6384d2b0e70b66f0ed4dcd3ab326b1549f52212b16377ffec2c0fec9",
+      "batch": "art_order_05_wave1_ch1_ch2"
+    },
+    {
+      "file": "assets/illustrated/hd/story/ending_1.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "444x443",
+      "pixel_multiplier": 6.89,
+      "bytes": 656006,
+      "sha256": "2a9197883eb09a3c7cc26ec86fd8e78a35d856571c697534e64ca65b9602cf30",
+      "batch": "art_order_05_wave1_ch1_ch2"
+    },
+    {
+      "file": "assets/illustrated/hd/story/ending_2.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x443",
+      "pixel_multiplier": 6.9,
+      "bytes": 556634,
+      "sha256": "391236fac682d35edf3aec67dc9d2befba45348e18c239ba429af9ad0490fb23",
+      "batch": "art_order_05_wave1_ch1_ch2"
+    },
+    {
+      "file": "assets/illustrated/hd/story/teaser_1.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "444x443",
+      "pixel_multiplier": 6.89,
+      "bytes": 669706,
+      "sha256": "b30c02e29c2ce93a9cbffa6bd379ae8194796be5f36a2ecb54b06b5844888177",
+      "batch": "art_order_05_wave1_ch1_ch2"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c2_prologue_1.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "444x444",
+      "pixel_multiplier": 6.87,
+      "bytes": 697540,
+      "sha256": "ea9a25ea3d62d42ee7efc116ab9fa43cf569f2faa2afa2733d6a4fcf7a086f7b",
+      "batch": "art_order_05_wave1_ch1_ch2"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c2_prologue_2.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x444",
+      "pixel_multiplier": 6.89,
+      "bytes": 609192,
+      "sha256": "dce82aecdaa771719e1689ea6dbebfb73d74903899002cf385e322f7338d2596",
+      "batch": "art_order_05_wave1_ch1_ch2"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c2_ending_1.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x444",
+      "pixel_multiplier": 6.89,
+      "bytes": 714288,
+      "sha256": "5576fb779926b5feacf0cb4eb77cd8f17a985c1795687113342c0fd57207b1b1",
+      "batch": "art_order_05_wave1_ch1_ch2"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c2_ending_2.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "444x444",
+      "pixel_multiplier": 6.87,
+      "bytes": 670968,
+      "sha256": "61514fc17f192b82ba52fd84b729717e6e0ed77b76430370adfe587c94bc3e0e",
+      "batch": "art_order_05_wave1_ch1_ch2"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c2_ending_3.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "444x443",
+      "pixel_multiplier": 6.89,
+      "bytes": 562930,
+      "sha256": "bd598a3c1294c2a7e1a6d22772f9e647ac5b15b5ae9ddd3166221f769163be9c",
+      "batch": "art_order_05_wave1_ch1_ch2"
+    },
+    {
+      "file": "assets/illustrated/hd/story/teaser_2.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x443",
+      "pixel_multiplier": 6.9,
+      "bytes": 581708,
+      "sha256": "6e6a03dbfa322852e2c0db982626d9b2f1d3903370eacef173a531d139992a49",
+      "batch": "art_order_05_wave1_ch1_ch2"
     }
   ],
-  "total_hd_bytes": 55199126,
-  "total_hd_mib": 52.64
+  "total_hd_bytes": 63420844,
+  "total_hd_mib": 60.48
 }
