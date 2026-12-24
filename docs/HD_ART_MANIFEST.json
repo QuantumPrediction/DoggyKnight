@@ -14,11 +14,12 @@
     "batch_3_v152": "delivered (Ch.4-6 sunken_palace + Ch.5 6/6 + Ch.6 5/5 remaining arenas = 12 final 2K 1080x1920 arenas; 36/36 = 100% campaign arenas 2K Retina!)",
     "batch_4_v153_story": "superseded by batch_4_story_2k_canon (Art Order 05)",
     "art_order_05_wave1_ch1_ch2": "delivered (Wave 1: Ch.1 (7 remaining) + Ch.2 (6/6) = 13 panels)",
-    "batch_4_story_2k_canon": "in_progress (26/39 storybook panels 2K)",
-    "art_order_05_wave2_ch3_ch4": "delivered (Wave 2: Ch.3 (6/6) + Ch.4 (6/6) = 12 panels)"
+    "batch_4_story_2k_canon": "delivered (39/39 = 100% storybook panels 2K)",
+    "art_order_05_wave2_ch3_ch4": "delivered (Wave 2: Ch.3 (6/6) + Ch.4 (6/6) = 12 panels)",
+    "art_order_05_wave3_ch5_ch6": "delivered (Wave 3: Ch.5 (6/6) + Ch.6 (6/6) + Epilogue (1) = 13 panels)"
   },
-  "total_assets": 221,
-  "total_source_mib": 67.57,
+  "total_assets": 234,
+  "total_source_mib": 75.75,
   "assets": [
     {
       "file": "assets/illustrated/hd/title_art.webp",
@@ -2686,8 +2687,8 @@
       "height": 1008,
       "legacy_dimensions": "444x444",
       "pixel_multiplier": 6.87,
-      "bytes": 687626,
-      "sha256": "3399999341f41cdf5f7f13f16bfc55ab3832a29b1a4d32a130a80f30ab4c56ea",
+      "bytes": 648924,
+      "sha256": "ba7643ead6be412a8f3945a24b8d13bd681fd23c3a3442849354d9a53d4a8054",
       "batch": "art_order_05_wave2_ch3_ch4"
     },
     {
@@ -2719,8 +2720,8 @@
       "height": 1008,
       "legacy_dimensions": "444x444",
       "pixel_multiplier": 6.87,
-      "bytes": 670468,
-      "sha256": "9407d71d0c809d97b39bcd716dc8130ce867d45c81640ddf03c5322ac95c44d8",
+      "bytes": 659400,
+      "sha256": "7b86f51f40f88242ce9fe79d0f51423ace3380a0053dd3c9aef00f3e4b82e508",
       "batch": "art_order_05_wave2_ch3_ch4"
     },
     {
@@ -2744,8 +2745,151 @@
       "bytes": 666132,
       "sha256": "d9c4c35a82c6c587db42783271b5f089cd6ba8ca5c5e1063e279c495fea555a7",
       "batch": "art_order_05_wave2_ch3_ch4"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c5_prologue_1.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "444x444",
+      "pixel_multiplier": 6.87,
+      "bytes": 634678,
+      "sha256": "fda9cd3d776cc897d5fbe723a0e39eb94a14e8e0b829b7b84ec8c52cd2168779",
+      "batch": "art_order_05_wave3_ch5_ch6"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c5_prologue_2.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x444",
+      "pixel_multiplier": 6.89,
+      "bytes": 635764,
+      "sha256": "aa34c56adc95f8f5b66a6952f450f5581f4928908f351c0b1f915272f5cfc1da",
+      "batch": "art_order_05_wave3_ch5_ch6"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c5_ending_1.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x444",
+      "pixel_multiplier": 6.89,
+      "bytes": 612442,
+      "sha256": "0bc8973654c90d1c93aba341a0c137bbf1394cc97c695a25bb7403eba7108a8c",
+      "batch": "art_order_05_wave3_ch5_ch6"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c5_ending_2.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "444x444",
+      "pixel_multiplier": 6.87,
+      "bytes": 679494,
+      "sha256": "cdb05d56642519744a7f17366555b0d2381a9a7dd963c83c108d5c477e265f6f",
+      "batch": "art_order_05_wave3_ch5_ch6"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c5_ending_3.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "444x443",
+      "pixel_multiplier": 6.89,
+      "bytes": 608952,
+      "sha256": "59f2ecb00d0ab8d22f7c803315b673c66a41b596ed49d96e773669ce9a244979",
+      "batch": "art_order_05_wave3_ch5_ch6"
+    },
+    {
+      "file": "assets/illustrated/hd/story/teaser_5.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x443",
+      "pixel_multiplier": 6.9,
+      "bytes": 650202,
+      "sha256": "91c2de8c19c5251ebf92017529cfb9245b9360fcf780afb8ce46bf857c86bb82",
+      "batch": "art_order_05_wave3_ch5_ch6"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c6_prologue_1.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "444x444",
+      "pixel_multiplier": 6.87,
+      "bytes": 652430,
+      "sha256": "1ce5b6a758dfde511388bb3b6e1252b0e74b69e64adf8ec0806044cb64a39569",
+      "batch": "art_order_05_wave3_ch5_ch6"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c6_prologue_2.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x444",
+      "pixel_multiplier": 6.89,
+      "bytes": 718686,
+      "sha256": "0bd88586490fef69cd2e28471fa1f021df7729477bd0db5d235b9e5d634ec5a8",
+      "batch": "art_order_05_wave3_ch5_ch6"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c6_ending_1.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x444",
+      "pixel_multiplier": 6.89,
+      "bytes": 731376,
+      "sha256": "7a22b44c2108b0278af40b822154d93753cafaf93263e2316a7d92acbc4e86bf",
+      "batch": "art_order_05_wave3_ch5_ch6"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c6_ending_2.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "444x444",
+      "pixel_multiplier": 6.87,
+      "bytes": 601998,
+      "sha256": "49e398cefe704f41b6e0b000412326a37e9f4366d54af8a17943a786bb436fd5",
+      "batch": "art_order_05_wave3_ch5_ch6"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c6_ending_3.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "444x443",
+      "pixel_multiplier": 6.89,
+      "bytes": 671926,
+      "sha256": "921378023fe1109bb10c1f8cbca5ab31e34dd9aa4c36f746b7a7512d79b71001",
+      "batch": "art_order_05_wave3_ch5_ch6"
+    },
+    {
+      "file": "assets/illustrated/hd/story/c6_ending_4.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "443x443",
+      "pixel_multiplier": 6.9,
+      "bytes": 667918,
+      "sha256": "717adc32942f17634fee962ead61f4882b6f828b0e8b06b495b8e792e55530f5",
+      "batch": "art_order_05_wave3_ch5_ch6"
+    },
+    {
+      "file": "assets/illustrated/hd/story/round_table_homecoming.webp",
+      "category": "story",
+      "width": 1344,
+      "height": 1008,
+      "legacy_dimensions": "640x480",
+      "pixel_multiplier": 4.41,
+      "bytes": 758644,
+      "sha256": "023c260d6c035ff4752b256a9f1e97d02708879cf6a5ac09fdc5eb9036af0369",
+      "batch": "art_order_05_wave3_ch5_ch6"
     }
   ],
-  "total_hd_bytes": 70851186,
-  "total_hd_mib": 67.57
+  "total_hd_bytes": 79425926,
+  "total_hd_mib": 75.75
 }
