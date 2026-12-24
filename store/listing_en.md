@@ -1,6 +1,6 @@
 # Store Listing Draft — English (App Store & Google Play Global ASO)
 
-Draft for v1.1.0. Check every claim against the signed build before submission.
+Offline iPhone draft for v1.5.2. Check every claim against the signed build before submission.
 
 ## Store Identity & Hard Character Limits
 
@@ -33,7 +33,7 @@ Draft for v1.1.0. Check every claim against the signed build before submission.
 > Journey from the Hill of Excalibur and sunlit wheatfields to Camelot's stone bridge, the Lady of the Lake's misty shrine, sunken pirate ruins, twin dragon peaks, and the final twilight of Avalon. Use battlefield hay bales, rune pillars, and healing fountains as tactical cover while mastering 6 memorable boss encounters.
 >
 > **SIX HEROES AND TWO ROUND TABLE RECRUITS**
-> Start with the Golden Knight. Try a different fighting style in a daily trial or unlock heroes as you progress.
+> Start with the Golden Knight. Clear the first three chapters to welcome Shield Warden, Storm Weaver and Dawn Knight, one at a time.
 > - **Golden Knight**: Balanced melee sweeps and Excalibur finisher.
 > - **Moon Sage**: Explosive arcane orbs for crowd control.
 > - **Forest Ranger**: Focus-aimed piercing arrows.

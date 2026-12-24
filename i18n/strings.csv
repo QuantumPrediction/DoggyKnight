@@ -1609,3 +1609,23 @@ UI_CHAR_FOREST_RANGER_LORE,來歷：鴉王撕毀欠帳頁後，贈予卡美洛�
 UI_CHAR_SHIELD_WARDEN_LORE,來歷：水母女皇沉睡前，以里昂尼斯歌聲凝成的泡泡護盾。,Origin: Bubble aegis woven from Lyonesse's lullaby by the Jellyfish Queen.,由来：眠りにつくクラゲの女王が子守唄で編んだ泡の護盾。
 UI_CHAR_STORM_WEAVER_LORE,來歷：圓桌爐火重燃時，蒼焰蜥王分出的溫柔星雷火花。,Origin: Gentle azure storm sparks shared when the Round Table hearth relit.,由来：円卓の炉火が灯った際、蒼炎の王が分け与えた星雷の火種。
 UI_CHAR_DAWN_KNIGHT_LORE,來歷：老犬王空盔甲卸任後，在蒼焰與晨光中傳承的黎明鎧。,Origin: Dawn plate passed on in azure hearthlight as the empty armor took its seat.,由来：役目を終えた空の鎧から蒼炎と朝光の中で受け継がれた暁の鎧。
+UI_CHAR_UNLOCK_CHAPTER,通關第 %d 章即可解鎖,Clear Chapter %d to unlock this hero.,第%d章をクリアすると解放されます。
+UI_DRILL_OFFLINE,練習不會改變冒險進度。,Practice leaves your story progress unchanged.,練習は冒険の進行に影響しません。
+UI_SHOP_TAB_FORGE,王室鍛造,Royal Forge,王室鍛造
+UI_ARMORY_HELP_OFFLINE,每章首次擊敗頭目可得 %d 寶石。史詩裝備可用金幣或寶石兌換。,Earn %d Gems the first time you defeat each chapter boss. Trade Coins or Gems for epic gear.,各章のボスを初めて倒すと%dジェム獲得。エピック装備はコインかジェムで交換できます。
+UI_IOS_PRIVACY,"《黃金騎士》隱私政策 (13+)
+QuantumPrediction
+遊戲不需要帳號。進度、設定與遊玩記錄只存在本機。遊戲不傳送個人資料，不追蹤玩家，沒有廣告、內購或雲端存檔。
+匿名分析預設關閉，開啟後最多保留 256 筆本機事件。關閉即可清除分析記錄。刪除遊戲會移除本機存檔與設定。
+以下連結由瀏覽器開啟。GitHub 留言公開，請勿提供個人資料。","The Golden Knight · Privacy (13+)
+QuantumPrediction
+No account is required. Progress and settings stay on your device. The game sends no personal data and has no tracking or ads. Purchases and cloud saves are disabled.
+Optional analytics are off by default. Turning them on keeps up to 256 events locally. Turn them off to clear those events. Deleting the app removes local saves and settings.
+Links open in your browser. GitHub issues are public. Never post personal details.","ゴールデンナイトのプライバシー (13+)
+QuantumPrediction
+アカウントは不要です。進行データと設定は端末内に保存します。個人情報の送信や追跡、広告、課金、クラウド保存はありません。
+分析は初期オフです。オンの間は最大256件の記録を端末内に保存し、オフにすると消去します。アプリを削除すると端末内のデータも消えます。
+リンクはブラウザで開きます。GitHub は公開の場です。個人情報を書かないでください。"
+UI_IOS_WEB_POLICY,隱私政策 (網頁),Privacy policy online,プライバシー (Web)
+UI_IOS_SUPPORT,支援 (GitHub),Support on GitHub,サポート (GitHub)
+UI_IOS_LINK_FAILED,無法開啟連結。,Could not open link.,リンクを開けません。
