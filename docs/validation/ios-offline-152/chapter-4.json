@@ -1,0 +1,619 @@
+{
+	"attempts": [
+		{
+			"best_stars": 3,
+			"build_tricks": [
+				"roll",
+				"fetch",
+				"zoomies",
+				"roll"
+			],
+			"can_revive": false,
+			"chapter": 4,
+			"chapter_count": 6,
+			"chapter_name": "CHAPTER_4",
+			"chapters_cleared": 3,
+			"combat_hero": "forest_ranger",
+			"damage_taken": 0,
+			"difficulty": "normal",
+			"equipment_reward": {
+				"coins": 40,
+				"duplicate": false,
+				"gems": 0,
+				"item": "",
+				"shards": 0
+			},
+			"event_tone": "merlin",
+			"game_complete": false,
+			"growth_rewards": [],
+			"guard_commands": 2,
+			"guard_prevented_damage": 0,
+			"guard_protected_hits": 0,
+			"hero_level": 4,
+			"is_final": false,
+			"journey_goal": "下一目標：月光賢者，還差 20 角色碎片。",
+			"journey_reward": {
+				"character_id": "forest_ranger",
+				"first": true,
+				"mastery": 1,
+				"rank_up": false,
+				"shards": 10,
+				"stage": "4-1"
+			},
+			"kills": 16,
+			"level_count": 6,
+			"level_id": "4-1",
+			"level_index": 0,
+			"level_name": "LEVEL_4_1",
+			"max_vigor": 95,
+			"melee_empty_swings": 0,
+			"mode": "story",
+			"moving_seconds": 5.0,
+			"new_best": false,
+			"next_chapter_unlocked": false,
+			"next_is_camp": false,
+			"recruit_target": "moon_sage",
+			"remaining_vigor": 95,
+			"revive_cost": 15,
+			"route": "",
+			"save_pending": false,
+			"snack_bonus": 17,
+			"snacks": 22,
+			"snacks_earned": 22,
+			"standing_seconds": 55.5000000000005,
+			"star_goals": [
+				{
+					"key": "STAR_CLEAR",
+					"met": true,
+					"text": "過關",
+					"value": 0
+				},
+				{
+					"key": "STAR_TIME",
+					"met": true,
+					"text": "72 秒內過關",
+					"value": 72
+				},
+				{
+					"key": "STAR_DAMAGE",
+					"met": true,
+					"text": "失去的活力不超過 28",
+					"value": 28
+				}
+			],
+			"stars": 3,
+			"time_sec": 58.9000000000006,
+			"tricks": [
+				"roll",
+				"fetch",
+				"zoomies",
+				"roll"
+			],
+			"victory": true
+		},
+		{
+			"best_stars": 3,
+			"build_tricks": [
+				"roll",
+				"fetch",
+				"zoomies",
+				"roll",
+				"fetch",
+				"dig",
+				"spin",
+				"wag"
+			],
+			"can_revive": false,
+			"chapter": 4,
+			"chapter_count": 6,
+			"chapter_name": "CHAPTER_4",
+			"chapters_cleared": 3,
+			"combat_hero": "forest_ranger",
+			"damage_taken": 0,
+			"difficulty": "normal",
+			"equipment_reward": {
+				"coins": 40,
+				"duplicate": false,
+				"gems": 0,
+				"item": "",
+				"shards": 0
+			},
+			"event_tone": "merlin",
+			"game_complete": false,
+			"growth_rewards": [],
+			"guard_commands": 4,
+			"guard_prevented_damage": 0,
+			"guard_protected_hits": 0,
+			"hero_level": 8,
+			"is_final": false,
+			"journey_goal": "下一目標：月光賢者，還差 10 角色碎片。",
+			"journey_reward": {
+				"character_id": "forest_ranger",
+				"first": true,
+				"mastery": 2,
+				"rank_up": false,
+				"shards": 10,
+				"stage": "4-2"
+			},
+			"kills": 18,
+			"level_count": 6,
+			"level_id": "4-2",
+			"level_index": 1,
+			"level_name": "LEVEL_4_2",
+			"max_vigor": 95,
+			"melee_empty_swings": 0,
+			"mode": "story",
+			"moving_seconds": 4.7,
+			"new_best": false,
+			"next_chapter_unlocked": false,
+			"next_is_camp": true,
+			"recruit_target": "moon_sage",
+			"remaining_vigor": 95,
+			"revive_cost": 23,
+			"route": "",
+			"save_pending": false,
+			"snack_bonus": 17,
+			"snacks": 52,
+			"snacks_earned": 30,
+			"standing_seconds": 68.7000000000004,
+			"star_goals": [
+				{
+					"key": "STAR_CLEAR",
+					"met": true,
+					"text": "過關",
+					"value": 0
+				},
+				{
+					"key": "STAR_TIME",
+					"met": true,
+					"text": "80 秒內過關",
+					"value": 80
+				},
+				{
+					"key": "STAR_DAMAGE",
+					"met": true,
+					"text": "失去的活力不超過 34",
+					"value": 34
+				}
+			],
+			"stars": 3,
+			"time_sec": 71.9000000000002,
+			"tricks": [
+				"fetch",
+				"dig",
+				"spin",
+				"wag"
+			],
+			"victory": true
+		},
+		{
+			"best_stars": 2,
+			"build_tricks": [
+				"roll",
+				"fetch",
+				"zoomies",
+				"roll",
+				"fetch",
+				"dig",
+				"spin",
+				"wag",
+				"shake",
+				"shake",
+				"bark",
+				"spin"
+			],
+			"can_revive": false,
+			"chapter": 4,
+			"chapter_count": 6,
+			"chapter_name": "CHAPTER_4",
+			"chapters_cleared": 3,
+			"combat_hero": "forest_ranger",
+			"damage_taken": 58,
+			"difficulty": "normal",
+			"equipment_reward": {
+				"coins": 40,
+				"duplicate": false,
+				"gems": 0,
+				"item": "",
+				"shards": 0
+			},
+			"event_tone": "merlin",
+			"game_complete": false,
+			"growth_rewards": [],
+			"guard_chances": 1,
+			"guard_commands": 5,
+			"guard_followups": 1,
+			"guard_prevented_damage": 6,
+			"guard_protected_hits": 1,
+			"hero_level": 11,
+			"is_final": false,
+			"journey_goal": "月光賢者 的碎片已足夠，選角時可解鎖。",
+			"journey_reward": {
+				"character_id": "forest_ranger",
+				"first": true,
+				"mastery": 3,
+				"rank_up": true,
+				"shards": 10,
+				"stage": "4-3"
+			},
+			"kills": 25,
+			"level_count": 6,
+			"level_id": "4-3",
+			"level_index": 2,
+			"level_name": "LEVEL_4_3",
+			"max_vigor": 95,
+			"melee_empty_swings": 0,
+			"mode": "story",
+			"moving_seconds": 12.2,
+			"new_best": false,
+			"next_chapter_unlocked": false,
+			"next_is_camp": false,
+			"recruit_target": "moon_sage",
+			"remaining_vigor": 62,
+			"revive_cost": 31,
+			"route": "",
+			"save_pending": false,
+			"snack_bonus": 13,
+			"snacks": 90,
+			"snacks_earned": 28,
+			"standing_seconds": 63.9000000000006,
+			"star_goals": [
+				{
+					"key": "STAR_CLEAR",
+					"met": true,
+					"text": "過關",
+					"value": 0
+				},
+				{
+					"key": "STAR_TIME",
+					"met": true,
+					"text": "84 秒內過關",
+					"value": 84
+				},
+				{
+					"key": "STAR_DAMAGE",
+					"met": false,
+					"text": "失去的活力不超過 40",
+					"value": 40
+				}
+			],
+			"stars": 2,
+			"time_sec": 74.5,
+			"tricks": [
+				"shake",
+				"bark",
+				"spin"
+			],
+			"victory": true
+		},
+		{
+			"best_stars": 2,
+			"build_tricks": [
+				"roll",
+				"zoomies",
+				"roll",
+				"dig",
+				"spin",
+				"wag",
+				"bark",
+				"spin",
+				"high_five",
+				"wag"
+			],
+			"can_revive": false,
+			"chapter": 4,
+			"chapter_count": 6,
+			"chapter_name": "CHAPTER_4",
+			"chapters_cleared": 3,
+			"combat_hero": "forest_ranger",
+			"damage_taken": 0,
+			"difficulty": "normal",
+			"equipment_reward": {
+				"coins": 40,
+				"duplicate": false,
+				"gems": 0,
+				"item": "",
+				"shards": 0
+			},
+			"event_tone": "merlin",
+			"game_complete": false,
+			"growth_rewards": [],
+			"guard_commands": 4,
+			"guard_prevented_damage": 0,
+			"guard_protected_hits": 0,
+			"hero_level": 13,
+			"is_final": false,
+			"journey_goal": "月光賢者 的碎片已足夠，選角時可解鎖。",
+			"journey_reward": {
+				"character_id": "forest_ranger",
+				"first": true,
+				"mastery": 4,
+				"rank_up": false,
+				"shards": 10,
+				"stage": "4-4"
+			},
+			"kills": 24,
+			"level_count": 6,
+			"level_id": "4-4",
+			"level_index": 3,
+			"level_name": "LEVEL_4_4",
+			"max_vigor": 95,
+			"melee_empty_swings": 0,
+			"mode": "story",
+			"moving_seconds": 4.1,
+			"new_best": false,
+			"next_chapter_unlocked": false,
+			"next_is_camp": true,
+			"recruit_target": "moon_sage",
+			"remaining_vigor": 95,
+			"revive_cost": 39,
+			"route": "",
+			"save_pending": false,
+			"snack_bonus": 13,
+			"snacks": 126,
+			"snacks_earned": 36,
+			"standing_seconds": 89.8999999999992,
+			"star_goals": [
+				{
+					"key": "STAR_CLEAR",
+					"met": true,
+					"text": "過關",
+					"value": 0
+				},
+				{
+					"key": "STAR_TIME",
+					"met": false,
+					"text": "88 秒內過關",
+					"value": 88
+				},
+				{
+					"key": "STAR_DAMAGE",
+					"met": true,
+					"text": "失去的活力不超過 44",
+					"value": 44
+				}
+			],
+			"stars": 2,
+			"time_sec": 92.399999999999,
+			"tricks": [
+				"shake",
+				"high_five",
+				"wag"
+			],
+			"victory": true
+		},
+		{
+			"best_stars": 1,
+			"build_tricks": [
+				"roll",
+				"zoomies",
+				"roll",
+				"dig",
+				"bark",
+				"high_five",
+				"tornado_tail",
+				"starfall"
+			],
+			"can_revive": false,
+			"chapter": 4,
+			"chapter_count": 6,
+			"chapter_name": "CHAPTER_4",
+			"chapters_cleared": 3,
+			"combat_hero": "forest_ranger",
+			"damage_taken": 62,
+			"difficulty": "normal",
+			"equipment_reward": {
+				"coins": 40,
+				"duplicate": false,
+				"gems": 0,
+				"item": "",
+				"shards": 0
+			},
+			"event_tone": "merlin",
+			"game_complete": false,
+			"growth_rewards": [],
+			"guard_chances": 1,
+			"guard_commands": 8,
+			"guard_followups": 1,
+			"guard_prevented_damage": 6,
+			"guard_protected_hits": 1,
+			"hero_level": 16,
+			"is_final": false,
+			"journey_goal": "月光賢者 的碎片已足夠，選角時可解鎖。",
+			"journey_reward": {
+				"character_id": "forest_ranger",
+				"first": true,
+				"mastery": 5,
+				"rank_up": false,
+				"shards": 10,
+				"stage": "4-5"
+			},
+			"kills": 35,
+			"level_count": 6,
+			"level_id": "4-5",
+			"level_index": 4,
+			"level_name": "LEVEL_4_5",
+			"max_vigor": 95,
+			"melee_empty_swings": 0,
+			"mode": "story",
+			"moving_seconds": 16.6,
+			"new_best": false,
+			"next_chapter_unlocked": false,
+			"next_is_camp": false,
+			"recruit_target": "moon_sage",
+			"remaining_vigor": 71,
+			"revive_cost": 47,
+			"route": "",
+			"save_pending": false,
+			"snack_bonus": 9,
+			"snacks": 167,
+			"snacks_earned": 35,
+			"standing_seconds": 81.4999999999996,
+			"star_goals": [
+				{
+					"key": "STAR_CLEAR",
+					"met": true,
+					"text": "過關",
+					"value": 0
+				},
+				{
+					"key": "STAR_TIME",
+					"met": false,
+					"text": "94 秒內過關",
+					"value": 94
+				},
+				{
+					"key": "STAR_DAMAGE",
+					"met": false,
+					"text": "失去的活力不超過 48",
+					"value": 48
+				}
+			],
+			"stars": 1,
+			"time_sec": 96.4999999999988,
+			"tricks": [
+				"spin",
+				"tornado_tail",
+				"starfall"
+			],
+			"victory": true
+		},
+		{
+			"best_stars": 2,
+			"build_tricks": [
+				"roll",
+				"zoomies",
+				"roll",
+				"dig",
+				"bark",
+				"high_five",
+				"tornado_tail",
+				"starfall",
+				"dig",
+				"roll",
+				"starfall"
+			],
+			"can_revive": false,
+			"chapter": 4,
+			"chapter_count": 6,
+			"chapter_name": "CHAPTER_4",
+			"chapters_cleared": 4,
+			"combat_hero": "forest_ranger",
+			"damage_taken": 20,
+			"difficulty": "normal",
+			"equipment_reward": {
+				"coins": 160,
+				"duplicate": false,
+				"gems": 20,
+				"item": "",
+				"shards": 2
+			},
+			"event_tone": "merlin",
+			"game_complete": false,
+			"growth_rewards": [],
+			"guard_commands": 11,
+			"guard_prevented_damage": 0,
+			"guard_protected_hits": 0,
+			"hero_level": 18,
+			"is_final": true,
+			"journey_goal": "月光賢者 的碎片已足夠，選角時可解鎖。",
+			"journey_reward": {
+				"character_id": "forest_ranger",
+				"first": true,
+				"mastery": 6,
+				"rank_up": false,
+				"shards": 10,
+				"stage": "4-6"
+			},
+			"kills": 19,
+			"level_count": 6,
+			"level_id": "4-6",
+			"level_index": 5,
+			"level_name": "LEVEL_4_6",
+			"max_vigor": 95,
+			"melee_empty_swings": 0,
+			"mode": "story",
+			"moving_seconds": 16.3,
+			"new_best": false,
+			"next_chapter_unlocked": true,
+			"next_is_camp": false,
+			"recruit_target": "moon_sage",
+			"remaining_vigor": 95,
+			"revive_cost": 55,
+			"route": "",
+			"save_pending": false,
+			"snack_bonus": 13,
+			"snacks": 213,
+			"snacks_earned": 46,
+			"standing_seconds": 114.399999999998,
+			"star_goals": [
+				{
+					"key": "STAR_CLEAR",
+					"met": true,
+					"text": "過關",
+					"value": 0
+				},
+				{
+					"key": "STAR_TIME",
+					"met": false,
+					"text": "74 秒內過關",
+					"value": 74
+				},
+				{
+					"key": "STAR_DAMAGE",
+					"met": true,
+					"text": "失去的活力不超過 46",
+					"value": 46
+				}
+			],
+			"stars": 2,
+			"time_sec": 129.099999999997,
+			"tricks": [
+				"dig",
+				"roll",
+				"starfall"
+			],
+			"victory": true
+		}
+	],
+	"build_policy": "route",
+	"chapter": 4,
+	"downs": 0,
+	"engine": "4.7.2-stable (official)",
+	"equipment_element": "default",
+	"equipment_preset": "common5",
+	"finished": true,
+	"guard_policy": "reactive",
+	"hard": false,
+	"hero": "archer",
+	"limits": "Staged gear, class-specific bot; first offered trick unless build_policy=route (eligible evolution, then route preference, then first), or techniques (fewest owned technique stacks, then route). Automatic dialogue skip and camp bot. Engineering evidence, not human balance or retention.",
+	"max_downs": 5,
+	"max_sim_seconds": 0.0,
+	"movement_policy": "cautious",
+	"outcome": "chapter_complete",
+	"route": "",
+	"route_choice": 0,
+	"schema": 3,
+	"seed": 7,
+	"seed_scope": "Global, flow, enemy spawn order, player crit, loot, equipment drops and minigames; cosmetic camp dialogue RNG is not seeded.",
+	"simulation_seconds": 554.300000000057,
+	"speed": 6.0,
+	"starting_equipment": {
+		"elements": {
+			"ash_bow": "wind",
+			"ranger_jacket": "wind"
+		},
+		"loadouts": {
+			"archer": {
+				"armor": "ranger_jacket",
+				"weapon": "ash_bow"
+			}
+		},
+		"owned": {
+			"ash_bow": 5,
+			"ranger_jacket": 5
+		}
+	},
+	"training": {},
+	"ultimates": 35
+}

@@ -2,7 +2,7 @@
 
 首次離線 TestFlight 建置請保留 iOS 預設的 `offline_ios`，五項 SDK 旗標維持關閉。Android 說明見 `export/README.md`。
 
-標示:✅ = 已在雲端(Linux)實際做過;⚠️ = 未驗證(需要 Mac、Xcode 與 Apple 開發者帳號)。
+本文說明建置途徑。逐次驗收結果和未完成事項以 [整合紀錄](../docs/status/LINE_INT.md) 為準。
 
 **重點:iPhone 版只能在 Mac 上(或雲端 Mac)做出安裝檔。** Linux 雲端環境只能產生 Xcode 專案,不能產生 `.ipa`。
 Apple 規定試玩版不可以放上 App Store,原型只用 **TestFlight** 給測試者。
@@ -22,44 +22,33 @@ Apple 規定試玩版不可以放上 App Store,原型只用 **TestFlight** 給�
 
 ---
 
-## 2. 匯出設定(已建立)✅
+## 2. 離線 iPhone 候選版
 
-`export_presets.cfg` 裡的「iOS」設定:
+| 設定 | 發行條件 |
+| --- | --- |
+| 識別碼 | 候選 `com.quantumprediction.doggyknight`。以 Apple 已註冊 App ID 及後台記錄為準。原型識別碼不可用於送審。 |
+| 版本 | 讀取 `project.godot` 的行銷版本。建置號需較相同版本已上傳的建置號大。 |
+| 私隱 | 無廣告或真實購買，不開啟追蹤。保留引擎使用的必要原因 API 清單，簽署前比對實際連結的所有 SDK。 |
+| 目標 | 直向 iPhone、iOS 15.0 起、Xcode 26 和 iOS 26 SDK 起。 |
+| 金鑰 | Git 不保存 Team ID、API 金鑰或描述檔。只在一次性工作目錄寫入簽署用資料。 |
 
-| 項目 | 值 | 說明 |
-| --- | --- | --- |
-| Bundle Identifier | `com.doggyknight.prototype` | **佔位值**,與 Android 相同。第一次上傳前要定案,之後不能改 |
-| App Store Team ID | (空白) | **你要在 Mac 上填入自己的 Team ID**;不填 Godot 會拒絕匯出 |
-| Targeted Device Family | iPhone | 只支援 iPhone(DEV_PLAN 第 2 節) |
-| 方向 | 直向 | 讀專案設定 `display/window/handheld/orientation` |
-| Short Version / Version | 0.1.0 / 1 | Version(建置號)每次上傳都要加 1 |
-| Export Method | 除錯:Development;正式:App Store | |
-| 簽署 | Code Sign Identity、Provisioning Profile 留空 | 交給 Xcode「自動管理簽署」 |
-| 圖示 | `assets/app_icon/icon_1024.png` | 1024×1024、不透明 RGB |
+## 3. 無憑證驗收
 
----
-
-## 3. 在 Linux 上試匯出的結果 ✅
-
-指令(雲端工作環境,暫時填入假的 Team ID `ABCDE12345`,試完已還原,沒有提交):
+在倉庫根目錄使用 Python 3.12、Pillow、fonttools、numpy、Godot 4.7.2 stable 及相同版本的 iOS 匯出範本。設定 `GODOT` 為引擎可執行檔的完整路徑。
 
 ```bash
-godot --headless --path . --export-debug "iOS" export/build/ios/DoggyKnight.ipa
+"$GODOT" --headless --path . --import
+python3 export/preflight_mobile.py
+python3 -m unittest discover -s tests/tools
+python3 -m unittest store.test_ios_listing
+python3 export/ios_candidate.py "$(mktemp -d)/ios"
 ```
 
-結果:
+最後一步只複製發行所需原始碼及資產。臨時專案使用明確的測試團隊代號，原始 `export_presets.cfg` 不會被改寫。匯出後會核對實際 Xcode 專案、三語名稱、1024 圖示、直向設定、必要原因 API、打包後的離線商店與關卡。檢查器遇到未預期的權限會停止。若要試其他版本，先更新專案與工作流程的行銷版本。
 
-- Team ID 空白時:匯出失敗,訊息「App Store Team ID not specified.」(所以你在 Mac 上一定要先填)。
-- 填入 Team ID 後:**成功產生 Xcode 專案**(`DoggyKnight.xcodeproj`、`DoggyKnight.pck`、`DoggyKnight.xcframework` 等),
-  並提示「.ipa can only be built on macOS」,沒有產生 `.ipa`。
-- 產生的 `Info.plist` 已核對:只有直向(`UIInterfaceOrientationPortrait`)、隱藏狀態列(`UIStatusBarHidden = true`)、
-  `TARGETED_DEVICE_FAMILY = 1`(iPhone)、`ITSAppUsesNonExemptEncryption = false`(上傳時不用回答加密出口問題)。
-- 隱私清單 `PrivacyInfo.xcprivacy` 由 Godot 自動產生:`NSPrivacyTracking = false`,沒有收集任何資料類型,
-  只列出引擎用到的「必要原因 API」(檔案時間、開機時間、磁碟空間)與其原因代碼。這符合「不收集資料」。
+在已安裝相同工具的 Mac 上可執行 `RUNNER_TEMP="$(mktemp -d)" bash export/ci/verify_iphone.sh`。此步會編譯未簽署的 iPhoneOS Release，檢查編譯後的 .app、各語言顯示名稱、版本、SDK 和 PCK 雜湊。拉取請求的 Quality Gate 使用同一程序，不讀 Apple 金鑰。
 
----
-
-## 4. 在 Mac 上建置並上傳 TestFlight ⚠️(全部未驗證)
+## 4. 簽署與 TestFlight
 
 ### 4.1 一次性準備
 
@@ -71,25 +60,20 @@ godot --headless --path . --export-debug "iOS" export/build/ios/DoggyKnight.ipa
 5. App Store Connect(https://appstoreconnect.apple.com)→「我的 App → + → 新增 App」:
    平台 iOS、名稱「黃金騎士」(名稱不可與其他 App 重複)、主要語言「繁體中文」、選剛才的 Bundle ID、SKU 隨意(例如 `doggyknight`)。
 
-### 4.2 每次建置
+### 4.2 建立並驗收簽署封存
 
-1. 用 Godot 開啟專案 →「專案 → 匯出 → iOS」:
-   - 在本機副本填入 **App Store Team ID** 和已註冊的 **Bundle Identifier**，設定 **Short Version** 並勾選只匯出專案。不要提交簽署設定。
-   - **Version**(建置號)比上次上傳的大(例如 1 → 2)。
-2. 按「匯出專案」,存到專案資料夾以外(例如 `~/DoggyKnight-ios/DoggyKnight.ipa`)。
-   回到遊戲原始碼根目錄，執行 `python3 export/localize_ios.py ~/DoggyKnight-ios/DoggyKnight`。確認 `en.lproj`、`zh_TW.lproj` 和 `ja.lproj` 中的 `InfoPlist.strings` 分別顯示 The Golden Knight、黃金騎士、ゴールデンナイト。
-3. 用 Xcode 開啟 `DoggyKnight.xcodeproj`:
-   - 左邊選專案 →「Signing & Capabilities」→ 勾選「Automatically manage signing」,Team 選你的帳號。
-   - 上方裝置選「Any iOS Device (arm64)」。
-4. 選單「Product → Archive」。完成後會開啟 Organizer。
-5. Organizer →「Distribute App」→「App Store Connect」(或「TestFlight Internal Only」)→「Upload」→ 一路按下一步。
-6. 等 App Store Connect 處理(通常 5 至 30 分鐘),之後會收到電郵。
+1. 確認 Apple 開發帳戶、Team ID、正式識別碼、App 記錄和版本。由已核准的原始碼執行，避免操作預設分支上的舊流程。
+2. 手動執行 iOS TestFlight，`upload_to_testflight` 維持關閉。核對團隊、版本和建置號。若工作流程執行序號小於已使用的建置號，先協調下一個可用編號。
+3. Xcode 完成 Archive 後，自動檢查簽章、封存內 .app 與原始資料包。工作流程不保存私鑰或發佈封存檔。未勾上傳的執行不會出現在 TestFlight。
+4. 只有擁有人決定上傳後才啟用上傳選項。重新執行會建立新封存並重驗。上傳成功仍要在 App Store Connect 檢查處理結果、私隱、出口合規和測試分發。提交 App Review 是另一個獨立操作。
+
+若改為本機簽署，從環境讀取 `APPLE_TEAM_ID`，以 `python3 export/ios_candidate.py "$OUTPUT" --signed-project --bundle "$BUNDLE_ID" --build "$BUILD_NUMBER"` 產生乾淨專案。用 Xcode 開啟，核對團隊與自動簽署，選擇實體 iOS 目標並封存，使用相同的 `--bundle`、`--build` 和 `--check-app` 檢查封存內的應用程式。
 
 ### 4.3 TestFlight 邀請測試者
 
 1. App Store Connect →「黃金騎士 → TestFlight」。
 2. **內部測試**:你帳號團隊內的成員(最多 100 人),建置處理完就可以測,不用審核。
-3. **外部測試**:任何人(用電郵或公開連結邀請),第一個建置要先通過 Beta App Review(通常一天內)。需要填寫測試資訊與聯絡電郵。
+3. **外部測試**:任何人(用電郵或公開連結邀請),第一個建置要先通過 Beta App Review。需要填寫測試資訊與聯絡電郵。
 4. 測試者在 iPhone 安裝「TestFlight」App,接受邀請後安裝遊戲。
 
 ### 4.4 不經 TestFlight,直接裝到自己的 iPhone
@@ -104,7 +88,7 @@ iPhone 用線接 Mac,在 Xcode 上方選你的 iPhone,按「Run」(▶)。第一
 | --- | --- | --- |
 | 借用朋友的 Mac | 照第 4 節做;需要的時間不多(安裝 Xcode 約 1 小時,之後每次建置 10 分鐘) | ⚠️ |
 | 租用雲端 Mac | 按小時或按月租用遠端 Mac,用遠端桌面照第 4 節做 | ⚠️ |
-| **GitHub Actions 的 macOS 機器** | 已設置 [iOS TestFlight](../.github/workflows/ios-testflight.yml)。在 GitHub 設定 `APPLE_TEAM_ID`、`ASC_KEY_ID`、`ASC_ISSUER_ID`、`ASC_KEY_P8_BASE64`，手動執行。預設只簽署封存，勾選 `upload_to_testflight` 才會上傳。離線版保持 `allow_live_sdk` 關閉。 | ⚠️ 未驗證 |
+| **GitHub Actions 的 macOS 機器** | 已設置 [iOS TestFlight](../.github/workflows/ios-testflight.yml)。在 GitHub 設定 `APPLE_TEAM_ID`、`ASC_KEY_ID`、`ASC_ISSUER_ID`、`ASC_KEY_P8_BASE64`，手動執行。預設只簽署封存，勾選 `upload_to_testflight` 才會上傳。離線匯出會檢查五項 SDK 旗標。 | ⚠️ 未驗證 |
 | 延後 | DEV_PLAN 允許 iOS 延到 M4;先用 Android 試玩 | — |
 
 用 GitHub Actions 時,你仍然要先完成第 4.1 節的第 4、5 步(在網頁上註冊 Bundle ID、建立 App),
@@ -112,14 +96,13 @@ iPhone 用線接 Mac,在 Xcode 上方選你的 iPhone,按「Run」(▶)。第一
 
 ---
 
-## 6. 已驗證與未驗證
+## 6. 送審前的 iPhone 測試
 
-| 步驟 | 狀態 |
-| --- | --- |
-| iOS 匯出設定(只支援 iPhone、直向、佔位 Bundle ID、空白 Team ID) | ✅ |
-| Linux 上產生 Xcode 專案(填 Team ID 後) | ✅ |
-| `Info.plist` 與隱私清單內容核對 | ✅ |
-| Mac 上用 Xcode 26 建置、簽署、Archive、上傳 | ⚠️ |
-| TestFlight 內部 / 外部測試 | ⚠️ |
-| GitHub Actions 工作流程 | ⚠️ |
-| iPhone 實機:靜音鍵、底部橫條、瀏海、切到背景 | ⚠️(相關專案設定的申請:`docs/requests/20261115-D-mobile-project-settings.md`) |
+以同一個簽署版本留下裝置型號、系統、版本、建置號、測試時間和結果。只附去識別化的證據。下列項目不能以桌面截圖或打包成功代替。
+
+- 全新安裝、升級保留存檔、離線冷啟動、繁中／日文／英文切換和重啟。
+- 小螢幕與動態島，手勢區、暫停、復起、重試、裝備、關卡結算和商店按鈕都可按。核對截圖與交付版本一致。
+- 鎖屏、回到前景、控制中心、音訊中斷與耳機切換。暫停中不可扣款、扣資源、重複發獎或自動恢復戰鬥。
+- 連續戰鬥及返回營地，記錄幀率、崩潰、記憶體、溫度及耗電。核對最低支援裝置與高更新率裝置。
+- 不實際付款即可完成主線。不得看到模擬收據、售價問卷、無效還原按鈕或廣告承諾。驗證關閉分析後清除事件並保留進度。
+- 未登入 Safari 可開啟政策與有效客服頁。核對 [商店資料](../store/app_privacy_answers.md)、內容使用權、年齡分級、聯絡方式、地區、定價及審核備註。

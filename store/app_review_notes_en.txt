@@ -1,0 +1,7 @@
+The Golden Knight is a single-player, offline iPhone game. No account, password, subscription, server access, invitation or review code is needed. The game supports English, Traditional Chinese and Japanese.
+
+To play, start Chapter 1 with the Golden Knight. Tap through the opening story. Drag to move out of marked attack areas and release to attack automatically. When offered three abilities, tap one to continue. Clearing stages opens the next encounters. Clearing the first three chapters unlocks additional heroes.
+
+This version has no real-money purchases, rewarded ads or external payment links. The in-game shop and forge use resources earned through play. Snacks spent on reviving a hero are earned in the game. No payment method is needed.
+
+Progress is stored on this device. There is no account or in-game cloud sync. Open Settings and select Privacy Info to read the policy in the game. Privacy policy online opens it in the browser. Optional analytics are off by default. Enabling them stores a limited event history on this device. Turning them off clears those events without deleting game progress.
