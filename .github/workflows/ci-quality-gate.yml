@@ -119,3 +119,26 @@ jobs:
       - run: python3 -m pip install --quiet pillow fonttools numpy
       - run: bash export/ci/install_ios_godot.sh
       - run: bash export/ci/verify_iphone.sh
+
+  ios-simulator:
+    name: iPhone Simulator fresh install and relaunch
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'fix/ios-')
+    runs-on: macos-26-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet pillow fonttools numpy
+      - run: bash export/ci/install_ios_godot.sh
+      - run: bash export/ci/ios_simulator_smoke.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-launch
+          path: ${{ runner.temp }}/ios-launch/*.png
+          if-no-files-found: warn
+          retention-days: 7
