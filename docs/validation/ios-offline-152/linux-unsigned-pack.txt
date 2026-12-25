@@ -1,4 +1,4 @@
-DoggyKnight.pck: 226,961,308 bytes (216.45 MiB)
+DoggyKnight.pck: 226,961,340 bytes (216.45 MiB)
 === Golden Knight Commercial Release Audit ===
 Payload breakdown: {'ctex_mb': 178.2, 'audio_fonts_imported_mb': 25.89, 'raw_icon_splash_mb': 3.72, 'icu_and_meta_mb': 5.6, 'code_data_mb': 3.5, 'estimated_pck_mb': 216.9}
 i18n stats: {'strings_total_keys': 1556, 'strings_en_translated': 1556, 'strings_ja_translated': 1556, 'story_total_keys': 493, 'story_en_translated': 493, 'story_ja_translated': 493}
@@ -20,4 +20,4 @@ FORM_LIGHT_PCK_OK: 25 form-light maps match their sheets, lit cells carry them, 
 BOSS_LIVING_PCK_OK: 12 bosses, 48 poses with sway data, living-paint shader and presence layer verified
 FRONTIER_HUNT_PCK_OK: 4 stages, 4 new bosses with scenes, data, HD art, living paint and trilingual names verified
 PACK_OK: 6 chapters, 36 levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, 29 illustrated textures, production UI, 24 music layers match the source audio packets; tests excluded
-IOS_PROJECT_OK unsigned 1.5.2 1 226961308 ce68f325cb70012e9b1ac6b93ca9d0a1f1e8656cc9cec7134efd96cd22f78a6a
+IOS_PROJECT_OK unsigned 1.5.2 1 226961340 dddc8bb1fd6499380cc9ea235855dc8b8e6cb12e5fb24a959ae156a8ad4660f9
