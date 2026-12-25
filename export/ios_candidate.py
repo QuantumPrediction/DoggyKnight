@@ -158,7 +158,9 @@ def godot(engine, folder, *args, isolated=False):
     result = subprocess.run([engine, "--headless", "--path", str(folder), *map(str, args)],
                             cwd=folder, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                             text=True, timeout=600)
-    errors = [line for line in result.stdout.splitlines() if "ERROR:" in line or "Parse Error" in line]
+    fatal = ("ERROR:", "Parse Error", "leaked at exit", "still in use at exit",
+             "Audio playback still referenced at shutdown")
+    errors = [line for line in result.stdout.splitlines() if any(err in line for err in fatal)]
     if result.returncode or errors:
         print("\n".join(errors[:20]), result.stdout[-2500:], file=sys.stderr)
         raise RuntimeError(f"Godot {args[0]} failed")
@@ -193,7 +195,7 @@ def export_project(folder, team, bundle, version, build):
         subprocess.run([sys.executable, ROOT / "export/release_audit.py", "--pck", pack], check=True)
         verify = Path(tmp) / "readback"
         verify.mkdir()
-        log = godot(engine, verify, "--main-pack", pack, "--script",
+        log = godot(engine, verify, "--main-pack", pack, "--verbose", "--script",
                     ROOT / "export/verify_packed_game.gd", isolated=True)
         for marker in ("MOBILE_SHOP_OK offline iOS", "PACK_OK:"):
             require(any(line.startswith(marker) for line in log.splitlines()), f"Missing {marker}")

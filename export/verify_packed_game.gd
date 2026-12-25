@@ -686,7 +686,9 @@ func _check() -> void:
 	print("PACK_OK: 6 chapters, %d levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, %d illustrated textures, production UI, %d music layers match the source audio packets; tests excluded" % [checked, art_count, score_layers])
 	pause.queue_free()
 	await process_frame
-	quit(0)
+	# Packed visits leave music and short effects playing. Like the actual game,
+	# let the mixer retire the last voices before tearing down the SceneTree.
+	root.get_node("AppLifecycle").call(&"request_quit", 0)
 
 func _check_offline_ios_shop() -> bool:
 	var flow = load("res://game/flow/main.tscn").instantiate()

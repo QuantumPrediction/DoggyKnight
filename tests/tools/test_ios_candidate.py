@@ -58,6 +58,16 @@ class OfflineRelease(TestCase):
             ios.main()
             self.assertEqual(run.call_args.args[1], ios.UNSIGNED_TEAM)
 
+    def test_exit_diagnostics_fail_even_if_pack_validation_succeeded(self):
+        for warning in ("8 ObjectDB instances were leaked at exit", "4 resources still in use at exit",
+                        "Audio playback still referenced at shutdown after mixer drain"):
+            with self.subTest(warning=warning), mock.patch("subprocess.run") as process, \
+                    mock.patch("sys.stderr"):
+                process.return_value.returncode = 0
+                process.return_value.stdout = "PACK_OK: 36 levels\nWARNING: " + warning
+                with self.assertRaisesRegex(RuntimeError, "--main-pack"):
+                    ios.godot("godot", ios.ROOT, "--main-pack", "candidate.pck")
+
     def test_no_accidental_loss_of_apple_checks(self):
         info = {"CADisableMinimumFrameDurationOnPhone": True,
                 "UISupportedInterfaceOrientations": ["UIInterfaceOrientationPortrait"]}
