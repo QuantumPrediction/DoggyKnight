@@ -512,13 +512,25 @@ func _apply_advisor(endless: bool) -> void:
 		_coach_card.visible = false
 
 
+func show_save_error() -> void:
+	revive_button.disabled = false
+	free_revive_button.disabled = false
+	revive_hint.text = tr("UI_JOURNEY_SAVE_PENDING")
+	revive_hint.show()
+	for button in [revive_button, free_revive_button]:
+		if button.visible:
+			button.accessibility_description = revive_hint.text
+	_layout.call_deferred()
+
+
 func _on_free_revive() -> void:
 	if not free_revive_button.visible or free_revive_button.disabled:
 		return
 	free_revive_button.disabled = true
 	revive_button.disabled = true
-	UiKit.play_sfx(&"revive")
 	free_revive_pressed.emit()
+	if revive_button.disabled:
+		UiKit.play_sfx(&"revive")
 
 
 func _on_revive() -> void:
@@ -526,8 +538,9 @@ func _on_revive() -> void:
 		return
 	revive_button.disabled = true
 	free_revive_button.disabled = true
-	UiKit.play_sfx(&"revive")
 	revive_pressed.emit()
+	if revive_button.disabled:
+		UiKit.play_sfx(&"revive")
 
 
 func _input(event: InputEvent) -> void:

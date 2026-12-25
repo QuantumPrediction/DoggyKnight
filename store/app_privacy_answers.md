@@ -1,49 +1,26 @@
-# Apple「App 隱私」標籤:建議答案
+# iPhone 離線版的 App Store Connect 資料
 
-位置:App Store Connect →「你的 App → App 隱私」。
-狀態:草稿,依 iPhone 離線版 v1.5.2。送審前由上架工作階段按當時的問卷核對。
+2026-12-25 核對，適用於 1.5.2 的離線候選版。以下是填寫依據。仍需以最終簽署檔、實機行為及當期表單確認，並由帳戶持有人送審。
 
-## 主要問題
+## 公開網址與私人聯絡
 
-| 問題(大意) | 建議答案 | 說明 |
-| --- | --- | --- |
-| 你或你的第三方合作夥伴是否會從此 App 收集資料? | **否,我們不會從此 App 收集資料** | 商店頁面會顯示「未收集資料」(Data Not Collected) |
-| 隱私權政策網址 | 合併後核對[公開政策](https://github.com/QuantumPrediction/DoggyKnight/blob/HEAD/store/privacy_policy_zh-Hant.md)，支援連結為 [GitHub Issues](https://github.com/QuantumPrediction/DoggyKnight/issues) | 必填 |
-| 使用者隱私選擇網址 | 留空 | 選填 |
+| 欄位 | 應填資料與檢查 |
+| --- | --- |
+| Privacy Policy URL | 使用對應語言的 [繁體中文](https://github.com/QuantumPrediction/DoggyKnight/blob/b74f566090aec825ba6d5f93185fa10316fcfbe8/store/privacy_policy_zh-Hant.md)、[English](https://github.com/QuantumPrediction/DoggyKnight/blob/b74f566090aec825ba6d5f93185fa10316fcfbe8/store/privacy_policy_en.md)、[日本語](https://github.com/QuantumPrediction/DoggyKnight/blob/b74f566090aec825ba6d5f93185fa10316fcfbe8/store/privacy_policy_ja.md) 政策。三語均固定至與離線版相符的內容。修改資料處理時，必須同時更新公開版本、App 入口及後台網址。 |
+| User Privacy Choices URL | 選填。本機分析開關設於遊戲設定，核對關閉後只清理分析紀錄。 |
+| Support URL | 提供有真實聯絡資料、可回報問題及提出建議的完整網址，按適用地區核對地址、電話及電郵要求。[GitHub Issues](https://github.com/QuantumPrediction/DoggyKnight/issues) 只供公開討論，切勿貼個資。正式客服方式及公開頁面尚待確認。 |
+| App Review Contact | 在後台私下填姓名、電郵及含國碼的電話。不得將私人審核聯絡人直接當成公開客服。 |
 
-Apple 的定義:「收集」是指資料**傳送出裝置**,而且保存的時間超過即時處理所需。
-本遊戲的存檔與遊玩記錄只存在 iPhone 上,所以可以選「不收集」。
+在預定發行地區使用未登入的 iPhone Safari 逐一開啟，核對遊戲內與後台連結。若改用自有網域，可依 [商店說明](README.md) 產生無外部依賴的三語靜態頁，先完成域名、聯絡方式、客服信件處理、網站日誌與資料保留方式核對，再公開及更新連結。
 
-## 追蹤與 App 追蹤透明度(ATT)
+## 離線版本的申報依據
 
-- 本遊戲不追蹤使用者、不讀取 IDFA,所以**不需要**「允許追蹤」的系統視窗,也不需要 `NSUserTrackingUsageDescription`。
-- iOS 匯出設定中 `privacy/tracking_enabled = false`,`privacy/tracking_domains` 為空。
+- 遊戲本身無須登入。存檔、偏好、戰績和戰績圖片保存在本機。使用者自行複製的內容和裝置備份另行管理。
+- 選用分析預設關閉。啟用後最多保留 256 筆本機事件，撤銷時清除分析緩衝區。另有本機關卡紀錄，勿把兩者混為一談。
+- 若最終簽署版及所有整合的第三方軟體均沒有把資料送出裝置並保留超過即時處理需要，才可按 Apple 定義回答「未收集資料」。另行檢查外部瀏覽器連結及所有發行平台的實際行為。
+- 目前沒有追蹤、IDFA 存取、雲端存檔、Game Center、廣告或付費。核對封存檔的隱私報告、PrivacyInfo.xcprivacy、必要原因 API、追蹤網域及實際網絡活動。觸感回饋僅使用系統震動功能。
+- 出口合規須以封存檔的 Info.plist 和實際加密用途為準。若加入 StoreKit、廣告、遙測、帳戶、雲端或新 SDK，重新查核蒐集、用途、保存、關聯、追蹤及同意條件。非個人化廣告不自動代表沒有追蹤。不要把本版政策沿用到已啟用線上服務的版本。
 
-## 隱私清單(privacy manifest,PrivacyInfo.xcprivacy)
+## 官方核對來源
 
-- Godot 4.7.2 的 iOS 匯出會自動產生(D 線已在 Linux 匯出 Xcode 專案並核對,✅):
-  `NSPrivacyTracking = false`;沒有任何「收集的資料類型」;
-  只列出引擎用到的「必要原因 API」:檔案時間(DDA9.1、C617.1)、開機時間(35F9.1)、磁碟空間(E174.1、85F4.1)。
-- 這與上面的答案一致。之後加入任何第三方 SDK,SDK 自己的隱私清單也要一起放進 App,並重填本問卷。
-
-## 震動(觸感回饋)
-
-- 遊戲在 iPhone 上用系統的觸感回饋(`Input.vibrate_handheld`),**不需要任何權限**,也不讀取或傳送任何資料,不影響上面的答案。
-- Android 版為此要求 `VIBRATE` 權限(見 `data_safety_answers.md`);Apple 沒有對應的權限或問卷項目。
-
-## 出口合規(加密)
-
-- Godot 產生的 `Info.plist` 已有 `ITSAppUsesNonExemptEncryption = false`(✅ 已核對),
-  上傳 TestFlight 時不會再詢問加密問題。本遊戲不使用網路,也沒有自訂加密。
-
-## 甚麼時候要重填
-
-與 Google Play 相同:加入廣告、分析、當機回報、雲端存檔、帳號、內購或任何網路功能時(見 `platform/README.md`)。
-
-## 商用 v1.0 上架更新清單（開啟 StoreKit 2 與激勵廣告後）
-
-- **年齡分級與專區**：**不勾選**「Made for Kids（兒童專區）」，目標受眾為 13+，實際分級以當期問卷為準。
-- **StoreKit 2 內購**：申報「購買項目（Purchases）— 與使用者無關聯，用於 App 功能與權益恢復」。
-- **自願激勵廣告與 ATT**：若接入 AdMob / AppLovin MAX 並請求個人化廣告，須補上 `NSUserTrackingUsageDescription`、合併廣告 SDK 的 `PrivacyInfo.xcprivacy`，並在 App 隱私標籤揭露第三方廣告資料類型；若僅投放非個人化廣告（NPA），則維持 `NSPrivacyTracking = false`。
-- **隱私權政策網址**：填入公開託管之 `store/privacy_policy_en.md` 網址。
-
+[Apple 隱私標籤](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy/) · [政策網址](https://developer.apple.com/help/app-store-connect/reference/app-information/app-privacy/) · [支援網址、聯絡及版本欄位](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/) · [審核準則 5.1.1](https://developer.apple.com/app-store/review/guidelines/)

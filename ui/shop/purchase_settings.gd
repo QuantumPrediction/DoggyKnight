@@ -23,7 +23,8 @@ var privacy_button: Button
 var _show_privacy := false
 var _busy := false
 const SUPPORT_URL := "https://github.com/QuantumPrediction/DoggyKnight/issues"
-const POLICY_BASE := "https://github.com/QuantumPrediction/DoggyKnight/blob/HEAD/store/privacy_policy_"
+# Keep the published policy available before and after merging this release.
+const POLICY_BASE := "https://github.com/QuantumPrediction/DoggyKnight/blob/b74f566090aec825ba6d5f93185fa10316fcfbe8/store/privacy_policy_"
 const MOCK_OUTCOMES := ["verified", "cancelled", "failed", "pending"]
 
 
@@ -287,10 +288,11 @@ func _toggle_analytics_consent() -> void:
 	if _busy:
 		return
 	var next_state := not PlatformAnalytics.load_saved_consent(consent_path)
-	PlatformAnalytics.apply_consent(next_state, consent_path)
+	var saved := PlatformAnalytics.apply_consent(next_state, consent_path)
 	UiKit.tap_sound()
 	_rebuild_contents()
-	_feedback.text = tr("UI_PRIVACY_CONSENT_SAVED_ON" if next_state else "UI_PRIVACY_CONSENT_SAVED_OFF")
+	var success_key := "UI_PRIVACY_CONSENT_SAVED_ON" if next_state else "UI_PRIVACY_CONSENT_SAVED_OFF"
+	_feedback.text = tr(success_key if saved else "UI_VALUE_SAVE")
 	_feedback.visible = true
 	analytics_button.grab_focus(true)
 	_layout()

@@ -23,6 +23,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from store.ios_listing import check_listings
 from store.generate_sku_pack import validate_app_store_products
 from store.screenshots.render_action import IPHONE_SHOTS, IPHONE_SIZES
 
@@ -105,7 +106,7 @@ def check_art_order_02() -> list[str]:
 
 
 def check_store_pack() -> list[str]:
-    errors: list[str] = []
+    errors = check_listings()
     gen_root = ROOT / "store/screenshots/generated"
     if not (gen_root / ".gdignore").is_file():
         errors.append("Missing store/screenshots/generated/.gdignore")

@@ -1855,9 +1855,9 @@ func _on_failure_revive() -> void:
 	if state != State.FAILURE or not _last_result.get("can_revive", false) or _session == null:
 		return
 	var cost := int(_last_result.get("revive_cost", 0))
-	if not _can_revive(cost) or not rewards.spend(cost):
+	if cost < 0 or not _can_revive(cost):
 		return
-	_perform_revive()
+	_perform_revive(cost)
 
 
 ## 失敗畫面的 free_revive_pressed:免廣告特權／激勵免費復活，不扣零食。
@@ -1867,12 +1867,30 @@ func _on_failure_free_revive() -> void:
 	_perform_revive()
 
 
-func _perform_revive() -> void:
+func _perform_revive(cost: int = 0) -> void:
+	# Write the wallet and the one-use endless permit together. A rejected write
+	# must not start combat, broadcast a spend, or discard the retry controls.
+	var result := SaveService.new(save_store).commit(_save_snapshot(), func(candidate: Dictionary) -> Dictionary:
+		# The live wallet can include treats earned since the story checkpoint.
+		candidate.snacks = maxi(0, int(candidate.snacks) - cost)
+		if not candidate.checkpoint.is_empty():
+			candidate.checkpoint.snacks = candidate.snacks
+		if is_endless() and not candidate.profile.endless_checkpoint.is_empty():
+			var run: Dictionary = candidate.profile.endless_checkpoint
+			run.downed = false
+			run.revive_used = true
+			run.progress.snacks = candidate.snacks
+		return {"ok": true})
+	if not result.ok:
+		if _screen.has_method(&"show_save_error"):
+			_screen.call(&"show_save_error")
+		return
 	_revive_used = true
-	if is_endless() and not GameState.profile.endless_checkpoint.is_empty():
-		GameState.profile.endless_checkpoint.downed = false
-		GameState.profile.endless_checkpoint.revive_used = true
-		GameState.profile.endless_checkpoint.progress.snacks = GameState.snacks
+	if is_endless():
+		GameState.profile.endless_checkpoint = result.saved.profile.endless_checkpoint
+	rewards.spend(cost)
+	if not _checkpoint.is_empty():
+		_checkpoint.snacks = result.saved.snacks
 	_free_node(_screen)
 	_screen = null
 	_freeze_world(false)
@@ -1887,7 +1905,8 @@ func _perform_revive() -> void:
 	_set_state(State.LEVEL)
 	FlowParts.call_if_present(_hud, &"resume_after_revive")
 	_music(&"play", [BOSS_MUSIC if _endless_boss_music else _level_track(_current_level())])
-	save_now()
+	if AppLifecycle.is_in_background():
+		_open_pause()
 
 
 ## 結算畫面的 2× 勝利金幣（免廣告特權直領／激勵廣告，每日上限 3 次，原子存檔）。
@@ -2121,6 +2140,8 @@ func _on_training_gone(node: Node) -> void:
 # --- EventBus ---
 
 func _on_back_requested() -> void:
+	if AppLifecycle.is_in_background():
+		return
 	if is_instance_valid(_commerce_panel):
 		_commerce_panel.call("back")
 		return
@@ -2170,7 +2191,7 @@ func _on_app_backgrounded() -> void:
 
 
 func _on_resume_requested() -> void:
-	if state == State.LEVEL:
+	if state == State.LEVEL and not AppLifecycle.is_in_background():
 		_close_pause()
 
 

@@ -8,16 +8,20 @@ var adopt: Callable
 var backend: MockPurchaseBackend
 var _busy := false
 
+func _allows_mock_save() -> bool:
+	return (not EntitlementResolver.offline_ios() and store is CommerceMockSaveStore
+			and store.path == CommerceMockSaveStore.MOCK_PATH)
+
 func _init(save: SaveStore, read_snapshot: Callable, adopt_snapshot: Callable, provider: MockPurchaseBackend = null) -> void:
 	store = save
 	snapshot = read_snapshot
 	adopt = adopt_snapshot
 	# Both the type AND fixed namespace must match. No mock override for a normal save.
-	if save is CommerceMockSaveStore and save.path == CommerceMockSaveStore.MOCK_PATH:
+	if _allows_mock_save():
 		backend = provider if provider != null else MockPurchaseBackend.new()
 
 func is_mock() -> bool:
-	return backend != null
+	return backend != null and _allows_mock_save()
 
 func is_busy() -> bool:
 	return _busy
@@ -101,6 +105,9 @@ func _deliver(receipt: Dictionary) -> Dictionary:
 	return result
 
 func _reconcile(info: Dictionary) -> Dictionary:
+	# Recheck the save after a pending restore before applying any rights.
+	if not is_mock():
+		return {"ok": false, "reason": "unavailable"}
 	if str(info.get("status", "")) != "verified" or not snapshot.is_valid() or not adopt.is_valid():
 		return {"ok": false, "reason": str(info.get("status", "failed"))}
 	var result := SaveService.new(store).commit(snapshot.call(), func(candidate: Dictionary) -> Dictionary:

@@ -18,39 +18,26 @@ Offline iPhone draft for v1.5.2. Check every claim against the signed build befo
 
 > A stick-chasing Golden Retriever just pulled Excalibur from the stone! Recruit Lancelot and Tristan across six chapters, forge epic gear, and battle the Black Knight.
 
-## App Store Keywords (<= 100 chars, comma-separated, no words duplicated from title)
+## App Store Keywords (<= 100 UTF-8 bytes, comma-separated, no words duplicated from title)
 
 > dog,puppy,retriever,arthur,excalibur,camelot,roguelite,action,rpg,one-hand,cozy,storybook,shiba
 
 ## Full Description (Google Play <= 4,000 chars / App Store Description)
 
-> Camelot has lost its king. High on a sunlit hill stands a gleaming sword in the stone: "Whoso pulleth out this sword is rightwise King of Camelot."
-> Proud knights tried and failed—until a cheerful Golden Retriever chasing a stick mistook the royal blade for a branch and yanked it right out.
+> All the knights in Camelot tried to pull the sword from the stone. Then a Golden Retriever came along looking for a stick.
 >
-> **The Golden Knight** is a hand-painted storybook action RPG built for effortless one-hand portrait play. Drag anywhere to dodge incoming red telegraphs, release to unleash sword sweeps, arcane bolts, or piercing arrows, and command loyal canine companions across an unforgettable Arthurian journey.
+> Drag to dodge and lift your finger to strike. Keep an eye on the scarecrow captain’s pitchfork. It comes back.
 >
-> **SIX HAND-PAINTED CHAPTERS & 36 STAGES**
-> Journey from the Hill of Excalibur and sunlit wheatfields to Camelot's stone bridge, the Lady of the Lake's misty shrine, sunken pirate ruins, twin dragon peaks, and the final twilight of Avalon. Use battlefield hay bales, rune pillars, and healing fountains as tactical cover while mastering 6 memorable boss encounters.
+> Six chapters, 36 stages
+> Cross the wheat fields, challenge the Black Knight on the bridge and climb into the snow to face the twin dragons. Every time you level up, pick one of three tricks. Send lightning from foe to foe, drop a comet into a crowd or slice through the back row with a disc of wind.
 >
-> **SIX HEROES AND TWO ROUND TABLE RECRUITS**
-> Start with the Golden Knight. Clear the first three chapters to welcome Shield Warden, Storm Weaver and Dawn Knight, one at a time.
-> - **Golden Knight**: Balanced melee sweeps and Excalibur finisher.
-> - **Moon Sage**: Explosive arcane orbs for crowd control.
-> - **Forest Ranger**: Focus-aimed piercing arrows.
-> - **Shield Warden**: Stop to raise a frontal parry shield for 1.7x counterstrikes.
-> - **Storm Weaver**: Build static charge on the move to unleash chain lightning.
-> - **Dawn Knight**: Charge radiant melee strikes into ranged solar sword waves.
+> A round table of dogs
+> Begin with the Golden Knight. Clear the first three chapters to welcome Shield Warden, Storm Weaver and Dawn Knight in turn. Lancelot the Shiba can lead the charge after Chapter 2, and Tristan the Corgi joins after Chapter 4.
 >
-> Clear Chapter 2 to field Lancelot the Shiba. Finish Chapter 4 to bring Tristan the Corgi into battle.
+> By the fire
+> Pet Goldie, talk to your companions or try one of three camp games. Follow the shadow of a leaping fish and dodge the old boots. Back in the armory, forge gear and choose an element for your next run.
 >
-> **CUTE TRICKS, EVOLUTIONS & ROYAL ARMORY**
-> Level up mid-run to combine playful doggy tricks—Sit, Wag, Fetch, Spin, Bark, Pounce—into evolved golden finishers. Between runs, visit the Royal Armory to forge and attune 18 weapons, armors, and legendary treasures across Earth, Water, Fire, and Wind resonances.
->
-> **COZY FIRESIDE CAMP & DAILY REWARDS**
-> Rest by the campfire between stages: pet Goldie's head under shooting stars, chat with Merlin the Shih Tzu wizard, play three tactile camp minigames, and collect supplies from the Royal Patrol.
->
-> **COZY, FAMILY-FRIENDLY ACTION (NO BLOOD)**
-> Dogs never get hurt—defeat simply means Goldie curls up for a quick nap! Listen to the original score and revisit your achievements in the journey journal.
+> Play offline without an account. Progress stays on this iPhone. Deleting the app removes the local save.
 
 ## Category & Audience Compliance
 - **Category**: Games → Action / Adventure

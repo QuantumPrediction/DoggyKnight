@@ -146,7 +146,7 @@ func _run() -> void:
 			"title_departures": title_departures, "clipped_result_controls": clipped_controls, "missing_rest": missing_rest,
 			"overlap_controls": overlap_controls, "epilogue_lines": epilogue_lines, "returned_title": final_title, "save": disk})
 	journal.close()
-	get_tree().quit(0 if complete else 1)
+	AppLifecycle.request_quit(0 if complete else 1)
 
 func _started(id: StringName) -> void:
 	_level_clock = 0.0
@@ -195,8 +195,15 @@ func _at_title() -> void:
 	if chooser == null or not chooser.is_visible_in_tree():
 		failure_reason = "class_chooser_did_not_open"
 		return
-	_click(chooser.choices[HeroClasses.IDS.find(hero_class)])
+	_click(chooser.choices[HeroClassSelect.SELECTION_IDS.find(hero_class)])
 	await _frames(12)
+	if chooser.selected != hero_class:
+		failure_reason = "selection_did_not_change_to_%s" % hero_class
+		return
+	# A fresh profile only owns the knight. Do not bypass the normal unlock path.
+	if chooser.confirm_button.disabled and not RunAccess.can_start(GameState.profile, Characters.valid_id(hero_class)):
+		failure_reason = "fresh_profile_hero_locked_%s" % hero_class
+		return
 	_click(chooser.confirm_button)
 	await _frames(18)
 	if is_instance_valid(title) and title.is_difficulty_open():

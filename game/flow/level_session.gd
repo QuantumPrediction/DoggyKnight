@@ -253,7 +253,9 @@ func _on_wave_began(index: int) -> void:
 
 
 func _on_wave_done(index: int) -> void:
-	if state != State.PLAYING:
+	# A resumed session already banked resume_wave. Ignore repeated, stale or
+	# out-of-order callbacks before forwarding any reward or event.
+	if state != State.PLAYING or index != waves_cleared + 1 or index != spawner.current_wave():
 		return
 	waves_cleared = index
 	wave_done.emit(index)

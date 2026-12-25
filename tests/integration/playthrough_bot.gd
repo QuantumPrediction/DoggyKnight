@@ -236,7 +236,8 @@ func _run() -> void:
 	for line in _level_lines:
 		print(line)
 	print("倒下 %d 次;必殺技 %d 次;略過對白 %d 段;最後活力 %d" % [_downs, _ultimates, _dialogues, GameState.vigor])
-	print("PLAYTHROUGH %s" % ("COMPLETE" if finished else "TIMEOUT"))
+	var summary := "COMPLETE" if finished else ("TIMEOUT" if _outcome == "wall_timeout" else _outcome.to_upper())
+	print("PLAYTHROUGH %s" % summary)
 	var report_ok := _write_report(finished)
 	SaveStore.new(SAVE_PATH).delete()
 	get_tree().quit(2 if not report_ok else (0 if finished else 1))
