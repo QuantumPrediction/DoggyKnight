@@ -3,11 +3,10 @@
 # Use a disposable simulator only. A fresh install and a cold relaunch must both stay alive.
 set -euo pipefail
 work="$(mktemp -d "$RUNNER_TEMP/simcheck.XXXXXXXX")"
-ios="$work/ios"
+ios="${1:?Pass the already verified project directory}"
 frames="$RUNNER_TEMP/ios-launch"
 mkdir -p "$frames"
-"$GODOT" --headless --path . --import
-python3 export/ios_candidate.py "$ios"
+test -s "$ios/DoggyKnight.pck"
 xcrun simctl list -j devices available > "$work/devices.json"
 read -r device runtime < <(python3 - "$work/devices.json" <<'PY'
 import json, sys, re
@@ -29,8 +28,8 @@ udid="$(xcrun simctl create GoldenKnightQA "$device" "$runtime")"
 trap 'xcrun simctl shutdown "$udid" || true; xcrun simctl delete "$udid" || true' EXIT
 xcrun simctl boot "$udid"
 xcodebuild -quiet -project "$ios/DoggyKnight.xcodeproj" -scheme DoggyKnight \
-  -configuration Release -sdk iphonesimulator -destination "platform=iOS Simulator,id=$udid" \
-  -derivedDataPath "$work/derived" ARCHS="$(uname -m)" ONLY_ACTIVE_ARCH=YES \
+  -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+  -derivedDataPath "$work/derived" ARCHS="$(uname -m)" ONLY_ACTIVE_ARCH=NO \
   CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM= \
   CONFIGURATION_BUILD_DIR="$work/products" build
 app="$work/products/DoggyKnight.app"

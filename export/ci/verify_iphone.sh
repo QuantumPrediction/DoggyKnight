@@ -12,3 +12,6 @@ xcodebuild -quiet -project "$ios/DoggyKnight.xcodeproj" -scheme DoggyKnight \
   -derivedDataPath "$root/derived" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
   DEVELOPMENT_TEAM= CONFIGURATION_BUILD_DIR="$root/products" build
 python3 export/ios_candidate.py "$ios" --check-app "$root/products/DoggyKnight.app"
+if [[ -n "${GITHUB_ENV:-}" ]]; then
+  echo "VERIFIED_IOS_PROJECT=$ios" >> "$GITHUB_ENV"
+fi
