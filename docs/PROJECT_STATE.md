@@ -1,5 +1,13 @@
 # 《黃金騎士》目前進度
 
+## 2026-12-25 · 1.5.2 · iPhone 離線送審準備
+
+工作分支 `fix/ios-release-readiness-152` 的[草稿 PR #97](https://github.com/QuantumPrediction/DoggyKnight/pull/97)整合 #91 與 #96（含先前美術、劇情、營地及音訊）。最後遊戲程式修正 `1f7baf1` 已通過 iPhoneOS 原生編譯。其後調整模擬器架構檢查，結果見草稿 PR。預設分支與試玩站不變。沒有上傳 TestFlight、送審或啟用付款。
+
+- [12 項驗收及證據](status/LINE_INT.md)已完成 8 項，暫緩送審。復活存檔失敗可重試、背景不會誤恢復、無盡試煉不重複發獎，高清場景和故事各只快取兩張。另修正同意與撤回分析、模擬付款入口、字幕物件釋放、三語商店內容及匯出驗收。
+- [全新騎士連續 36 關、獨立四場邊境戰和存檔](validation/ios-offline-152)均通過自動遊玩檢查。片尾修正後 Godot 1,563 項、Python 26 項、Web 32 項及手機預檢 8 項全數通過。機器人、桌面算繪和模擬器各有測試限制。
+- [準備簽署](../export/IOS.md)前確認 Apple 帳號、App 記錄與識別碼、四項 Actions secrets 和客服聯絡。其後需簽署封存、TestFlight 分發、iPhone 實機驗收、真人試玩及[後台聲明](../store/app_privacy_answers.md)。嚴禁在 PR 和存檔內放入私人聯絡或金鑰。
+
 ## 2026-12-24 · 1.5.2 · 首次離線 TestFlight 候選版
 
 修復分支 `fix/priority-1-testflight` 基於預設分支的 `aeb9657`，待草稿 PR 審查。美術工單 05 的第一批繪本另見 [PR #90](https://github.com/QuantumPrediction/DoggyKnight/pull/90)，未包含在本次匯出。
