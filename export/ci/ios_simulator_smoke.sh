@@ -7,6 +7,11 @@ ios="${1:?Pass the already verified project directory}"
 frames="$RUNNER_TEMP/ios-launch"
 mkdir -p "$frames"
 test -s "$ios/DoggyKnight.pck"
+# The template's Info.plist advertises two slices. Verify the archive itself.
+host_arch="$(uname -m)"
+sim_lib="$ios/DoggyKnight.xcframework/ios-arm64_x86_64-simulator/libgodot.a"
+xcrun lipo -info "$sim_lib"
+xcrun lipo "$sim_lib" -verify_arch "$host_arch"
 xcrun simctl list -j devices available > "$work/devices.json"
 read -r device runtime < <(python3 - "$work/devices.json" <<'PY'
 import json, sys, re
@@ -29,7 +34,7 @@ trap 'xcrun simctl shutdown "$udid" || true; xcrun simctl delete "$udid" || true
 xcrun simctl boot "$udid"
 xcodebuild -quiet -project "$ios/DoggyKnight.xcodeproj" -scheme DoggyKnight \
   -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-  -derivedDataPath "$work/derived" ARCHS="$(uname -m)" ONLY_ACTIVE_ARCH=NO \
+  -derivedDataPath "$work/derived" ARCHS="$host_arch" VALID_ARCHS="$host_arch" ONLY_ACTIVE_ARCH=NO \
   CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM= \
   CONFIGURATION_BUILD_DIR="$work/products" build
 app="$work/products/DoggyKnight.app"
