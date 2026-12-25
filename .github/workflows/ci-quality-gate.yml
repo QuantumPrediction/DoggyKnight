@@ -18,7 +18,7 @@ jobs:
   quality-gate:
     name: Godot 4.7.2 Import, iOS Pack, Preflight, Core/Mobile/Preset & Web Tests
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -48,7 +48,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python validation dependencies
-        run: python3 -m pip install --quiet pillow fonttools
+        run: python3 -m pip install --quiet pillow fonttools numpy
 
       - name: Verify unsigned iOS pack and mobile preflight
         env:
@@ -58,7 +58,8 @@ jobs:
           pack_dir="$(mktemp -d)"
           "$GODOT" --headless --path . --export-pack "iOS" "$pack_dir/ios.pck"
           python3 export/preflight_mobile.py --pck "$pack_dir/ios.pck"
-          python3 tests/tools/test_testflight.py
+          python3 -m unittest discover -s tests/tools
+          python3 -m unittest store.test_ios_listing
           # An isolated working directory prevents resource lookup in the source tree.
           verifier="$PWD/export/verify_packed_game.gd"
           cd "$pack_dir"
@@ -84,3 +85,37 @@ jobs:
 
       - name: Run Web Transport & Playtest Regression Suite
         run: node --test tests/web/*.test.cjs
+
+      - name: Check three languages at both phone sizes with OpenGL
+        env:
+          GODOT: /tmp/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64
+          REVIVE_FRAMES: ${{ runner.temp }}/revive-frames
+        run: |
+          mkdir -p "$REVIVE_FRAMES"
+          XDG_DATA_HOME="$(mktemp -d)" timeout 120 xvfb-run -a -s '-screen 0 1280x1024x24' \
+            "$GODOT" --path . --rendering-driver opengl3 --audio-driver Dummy \
+            --script res://tools/qa/ios_revive_probe.gd
+          test "$(find "$REVIVE_FRAMES" -name 'revive-*.png' | wc -l)" -eq 6
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-iphone-revive-frames
+          path: ${{ runner.temp }}/revive-frames/*.png
+          if-no-files-found: error
+          retention-days: 7
+
+  iphone-unsigned:
+    name: Compile and inspect the unsigned iPhone Release
+    runs-on: macos-26
+    timeout-minutes: 30
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet pillow fonttools numpy
+      - run: bash export/ci/install_ios_godot.sh
+      - run: bash export/ci/verify_iphone.sh
