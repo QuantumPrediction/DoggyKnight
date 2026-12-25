@@ -1218,7 +1218,7 @@ Non-Epic: 16-24 Star Iron + 240-360 Coins","エピック装備基礎確率：20%
 UI_PRIVACY_ANALYTICS_ON,匿名分析：開,Analytics: On,匿名分析：オン
 UI_PRIVACY_ANALYTICS_OFF,匿名分析：關,Analytics: Off,匿名分析：オフ
 UI_PRIVACY_POLICY_BTN,隱私與合規,Privacy Info,プライバシー
-UI_PRIVACY_POLICY_BODY,"適用對象：13 歲以上玩家
+UI_PRIVACY_POLICY_BODY,"適用對象：13+ 一般玩家
 隱私：匿名分析預設關閉，關閉後清除本機分析紀錄
 存檔：%s","Intended audience: ages 13 and up
 Privacy: Anonymous analytics off by default; turning it off clears only analytics events
