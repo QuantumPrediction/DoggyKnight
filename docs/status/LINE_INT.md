@@ -1,5 +1,21 @@
 # Integration checkpoint · 音訊生命週期與關閉測試
 
+## 2026-12-24 · iPhone 離線測試版交接
+
+`fix/priority-1-testflight` 從 `aeb9657` 分支，程式與打包提交為 `b74f566`、`6edff16`。未合併，未改動 `platform/` 或現有美術。工單 05 另在 [PR #90](https://github.com/QuantumPrediction/DoggyKnight/pull/90)。
+
+### 已驗證
+
+- Godot 4.7.2 全套 `TEST_TIMEOUT=1200 bash tools/run_tests.sh` 共 1544 項，失敗 0，損壞檔案 0。四位第二部首領的頭像按繪製流程驗證 RGB、48 × 48、不透明及色彩變化，其餘繼續嚴格驗證像素調色盤。Web 32/32，`python3 tests/tools/test_testflight.py` 6/6。
+- `python3 export/preflight_mobile.py --pck <DoggyKnight.pck>` 全部通過，2,048 個三語鍵齊備。`--allow-live-sdk` 的參數傳遞另有測試，五個 SDK 旗標均保持關閉。12 項商品的三語文案通過長度檢查，未開啟付款或廣告。
+- Linux 以測試用 Team ID 匯出 1.5.2 未簽署 Xcode 專案，iPhone 直向，最低 iOS 15，啟動畫面等比縮放，三語顯示名稱正確。ProMotion 設定只有一筆。資料包 189,497,716 位元組，在專案外以 `export/verify_packed_game.gd` 回讀，涵蓋 36 關、4 場邊境戰、離線商店與隱私入口。
+- 以新資料夾測試 en_US、ja_JP、zh_TW 首次啟動。另用只持有金毛、四章通關、300 寶石的存檔重開遊戲，崔斯坦可進入第五章，寶石不變。提前解鎖測試確認 240 寶石只扣一次，寫入失敗可重試。
+- [12 張遊戲截圖](../../store/screenshots/generated/iphone)涵蓋戰鬥與升級選擇、三種語言、1206 × 2622 和 1320 × 2868，使用 Godot OpenGL 與模擬安全區。
+
+### 仍待驗證
+
+GitHub 回覆 HTTP 403，無法確認四項 Actions 密鑰是否已設定。請依 [iOS 說明](../../export/IOS.md)核對 `com.quantumprediction.doggyknight` 與 App Store Connect 紀錄，先以兩個選項均關閉的新版工作流程進行簽署封存。合併後核對公開政策連結，確認 [GitHub Issues](https://github.com/QuantumPrediction/DoggyKnight/issues) 適合作為公開支援入口。經授權後再上傳內測，於實體 iPhone 檢查啟動圖、觸控、安全區、暫停與恢復、續玩、記憶體、發熱和穩定性。
+
 ## 2026-12-24 · `fix/audio-shutdown-and-crossfade` · 基準 [#95](https://github.com/QuantumPrediction/DoggyKnight/pull/95)（`1ac8a88`）
 
 - **重現**　#95 在第 9 次獨立重跑接魚測試時，Godot 詳細日誌列出 18 個物件與 6 個音效資源（`bark`、`ink`、`star`、`whoosh`、`perfect`、`countdown`）。交叉淡出時關閉另重現 22 個物件及 11 個資源，全部是音訊。將新測試套用於原版，淡出終點和立即停播兩項均失敗。

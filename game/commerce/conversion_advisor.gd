@@ -121,10 +121,10 @@ static func piggy_bank_summary(profile: Dictionary, wallet: Dictionary, pass_sta
 	var pass_st := KnightPass.pass_status(pass_state_path)
 	var pass_golden := OfferValue.pass_track(pass_st, true)
 	var pass_owned: bool = bool(pass_st.get("golden_unlocked", false))
-	var locked_fund_gems := 0 if fund_owned else int(fund_ready.get("gems", 0))
+	var locked_fund_gems := 0 if fund_owned or EntitlementResolver.offline_ios() else int(fund_ready.get("gems", 0))
 	var locked_pass_gems := 0 if pass_owned else int(pass_golden.get("ready", 0))
 	var starter_owned := CommerceCatalog.owned(profile, CommerceCatalog.product("starter_pack"))
-	var starter_ready := CommerceCatalog.starter_eligible(profile) and not starter_owned
+	var starter_ready := not EntitlementResolver.offline_ios() and CommerceCatalog.starter_eligible(profile) and not starter_owned
 	return {
 		"fund_owned": fund_owned,
 		"fund_ready_count": int(fund_ready.get("count", 0)),
@@ -182,7 +182,7 @@ static func defeat_prescription(result: Dictionary, profile: Dictionary, wallet:
 		target_id = &"growth"
 		reason = TranslationServer.translate("UI_ADVISOR_FUND_READY_REASON") % int(piggy.locked_fund_gems)
 		cta = TranslationServer.translate("UI_ADVISOR_CTA_FUND_CLAIM") % int(piggy.locked_fund_gems)
-	elif ch == 5 and not owns_counter:
+	elif ch == 5 and not owns_counter and not EntitlementResolver.offline_ios():
 		action_kind = &"shop"
 		target_id = &"heroes"
 		reason = TranslationServer.translate(spec.reason_key)

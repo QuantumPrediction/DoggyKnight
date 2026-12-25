@@ -93,16 +93,17 @@ func test_portraits_and_pages_are_opaque_palette_art() -> void:
 	for path in paths:
 		var img := _image(path)
 		assert_eq(img.detect_alpha(), Image.ALPHA_NONE, "%s 不透明" % path)
+		var bad := {}
+		for y in img.get_height():
+			for x in img.get_width():
+				var c := img.get_pixel(x, y).to_html(false)
+				if not pal.has(c):
+					bad[c] = true
 		if painted.has(path):
 			assert_eq(img.get_size(), Vector2i(48, 48), path)
 			assert_eq(img.get_format(), Image.FORMAT_RGB8, path)
+			assert_true(bad.size() > pal.size(), "%s should retain painted colour variation" % path)
 		else:
-			var bad := {}
-			for y in img.get_height():
-				for x in img.get_width():
-					var c := img.get_pixel(x, y).to_html(false)
-					if not pal.has(c):
-						bad[c] = true
 			assert_true(bad.is_empty(), "%s 只用調色盤:%s" % [path, bad.keys().slice(0, 4)])
 
 

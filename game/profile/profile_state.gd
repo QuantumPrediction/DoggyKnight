@@ -60,7 +60,9 @@ static func sanitize(raw: Variant) -> Dictionary:
 	var grants: Variant = raw.get("reward_grants", {})
 	if grants is Dictionary:
 		for key in grants:
-			if key is String and (key == "starter_pack" or key.begins_with("growth:")) and key.length() <= 80 and flag(grants[key]):
+			if not key is String or key.length() > 80 or not flag(grants[key]):
+				continue
+			if key == "starter_pack" or key.begins_with("growth:") or (key.begins_with("rt_unlock:") and RoundTableHeroes.known(StringName(key.substr(10)))):
 				out.reward_grants[key] = true
 	var trial: Variant = raw.get("daily_trial", {})
 	if trial is Dictionary:
@@ -96,7 +98,12 @@ static func clean_run(raw: Variant) -> Dictionary:
 	var id := str(raw.get("id", ""))
 	if id.is_empty() or id.length() > 96 or str(raw.get("mode", "")) not in ["story", "endless"]:
 		return {}
-	return {"id": id, "character_id": str(raw.character_id), "mode": str(raw.mode), "chapter": clampi(number(raw.get("chapter", 1)), 1, 6),
+	var run := {"id": id, "character_id": str(raw.character_id), "mode": str(raw.mode), "chapter": clampi(number(raw.get("chapter", 1)), 1, 6),
 		"trial": flag(raw.get("trial", false)), "status": "finished" if str(raw.get("status", "")) == "finished" else "active",
 		"cleared": stage_ids(raw.get("cleared", [])), "rewards": number(raw.get("rewards", 0), 15),
 		"endless_wave": number(raw.get("endless_wave", 0), 100000)}
+	# Older v13 saves have no vanguard. Validate access at resume after chapter progress loads.
+	if raw.has("round_table_id"):
+		var vanguard := StringName(str(raw.round_table_id))
+		run.round_table_id = String(vanguard) if RoundTableHeroes.known(vanguard) else ""
+	return run

@@ -652,7 +652,11 @@ func _retention_transaction(action: String, state_path: String = RetentionReward
 		if action.begins_with("rt_unlock:"):
 			var rt_id := StringName(action.substr(10))
 			var rt_path := path if path != RetentionRewards.STATE_PATH else RoundTableHeroes.STATE_PATH
-			return RoundTableHeroes.prepare_unlock(candidate, rt_id, GameState.chapters_cleared, rt_path)
+			var prepared := RoundTableHeroes.prepare_unlock(candidate, rt_id, GameState.chapters_cleared, rt_path)
+			if prepared.ok and rt_path == RoundTableHeroes.STATE_PATH:
+				# Survive termination after write_data but before the vanguard preference is saved.
+				candidate.profile.reward_grants[action] = true
+			return prepared
 		return {"ok": false, "reason": "invalid"}
 	var result: Dictionary
 	if action.begins_with("quest:") or action.begins_with("pass_"):
@@ -689,8 +693,13 @@ func _retention_transaction(action: String, state_path: String = RetentionReward
 			RoundTableHeroes.commit_unlock(result, rt_path)
 			if not result.ok:
 				# The main save already paid for the unlock. Compensate if the side file failed.
-				GameState.equipment.gems += int(result.cost_gems)
-				if not save_store.write_data(_save_snapshot()):
+				var refund := SaveStore.sanitize(_save_snapshot())
+				refund.equipment.gems += int(result.cost_gems)
+				refund.profile.reward_grants.erase(action)
+				if save_store.write_data(refund):
+					GameState.profile = refund.profile
+					GameState.equipment = refund.equipment
+				else:
 					result.reason = "refund_save_failed"
 				return result
 			if analytics != null:
@@ -716,17 +725,32 @@ func _on_quest_minigame_finished(_id: StringName, _score: int, _grade: int) -> v
 	KnightPass.record_event(&"camp_minigame", 1, _pass_path())
 
 
+func _reject_run(message: String) -> void:
+	# The transition has already entered SWITCHING. Keep the existing title usable
+	# and leave its previous checkpoint intact, including an unfinished handoff.
+	if _screen != null and _screen.has_signal(&"new_game_pressed"):
+		GameState.mode = STORY_MODE
+		GameState.select_character(_run_character_id)
+		GameState.chapter = _run_chapter
+		GameState.difficulty = _run_difficulty
+		_set_state(State.TITLE)
+	else:
+		show_title()
+	FlowParts.call_if_present(_screen, &"show_access_error", [message])
+
+
 func _begin_profile_run(mode: String, number: int) -> bool:
 	var id := GameState.current_character()
-	if not RunAccess.can_start(GameState.profile, id):
-		FlowParts.call_if_present(_screen, &"show_access_error", [tr("UI_CHAR_ACCESS_DENIED")])
+	var vanguard := RoundTableHeroes.active_hero()
+	if not RunAccess.can_start(GameState.profile, id, vanguard):
+		_reject_run(tr("UI_CHAR_ACCESS_DENIED"))
 		return false
 	var previous := GameState.profile.duplicate(true)
 	var old_run: Dictionary = GameState.profile.active_run
 	if not old_run.is_empty() and old_run.get("trial", false) and old_run.status == "active":
 		RunAccess.finish(GameState.profile, str(old_run.id))
 	var run_id := Crypto.new().generate_random_bytes(16).hex_encode()
-	var result := RunAccess.begin(GameState.profile, id, mode, number, run_id)
+	var result := RunAccess.begin(GameState.profile, id, mode, number, run_id, vanguard)
 	var snapshot := _save_snapshot()
 	if mode == "story":
 		snapshot.chapter = number
@@ -737,7 +761,7 @@ func _begin_profile_run(mode: String, number: int) -> bool:
 		snapshot.chapter_departure = 0
 	if not result.ok or not save_store.write_data(snapshot):
 		GameState.profile = previous
-		FlowParts.call_if_present(_screen, &"show_access_error", [tr("UI_CHAR_SAVE_FAILED")])
+		_reject_run(tr("UI_CHAR_SAVE_FAILED"))
 		return false
 	return true
 
@@ -825,7 +849,7 @@ func show_title() -> void:
 	FlowParts.connect_if_present(_screen, &"shop_pressed", _open_shop)
 	FlowParts.connect_if_present(_screen, &"settings_pressed", _open_purchase_settings)
 	FlowParts.connect_if_present(_screen, &"trial_pressed", _on_title_trial)
-	if purchases != null and purchases.is_mock():
+	if not EntitlementResolver.offline_ios() and purchases != null and purchases.is_mock():
 		FlowParts.call_if_present(_screen, &"show_access_error", [tr("UI_SHOP_MOCK_NOTICE")])
 	if _screen != null and _screen.has_signal(&"endless_pressed"):
 		_screen.connect(&"endless_pressed", _on_title_endless)
@@ -839,13 +863,14 @@ func show_title() -> void:
 ## v2.6:章用標題畫面設定的 GameState.chapter(只能選已解鎖的章,否則用最高可選的章)。
 ## 舊的進度立即作廢(開場繪本播到一半 App 被關掉,也不會「繼續」舊的那一輪)。
 func start_new_game() -> void:
-	_chapter_departure = 0
-	_start_chapter_run(GameState.chapter)
+	_start_chapter_run(GameState.chapter, true)
 
 
-func _start_chapter_run(number: int) -> void:
+func _start_chapter_run(number: int, new_game: bool = false) -> void:
 	if not _begin_profile_run("story", mini(number, max_selectable_chapter())):
 		return
+	if new_game:
+		_chapter_departure = 0
 	KingdomTrials.clear_active()
 	_run_character_id = GameState.current_character()
 	_checkpoint = {}
@@ -869,15 +894,30 @@ func _start_chapter_run(number: int) -> void:
 		_start_level(0)
 
 
+func _restore_vanguard(run: Dictionary) -> bool:
+	# The player may have picked a different hero on the title since this checkpoint.
+	var saved := StringName(str(run.get("round_table_id", "")))
+	if run.has("round_table_id") and not RoundTableHeroes.can_deploy(saved, run.character_id):
+		_reject_run(tr("UI_CHAR_ACCESS_DENIED"))
+		return false
+	if saved != RoundTableHeroes.active_hero() and not RoundTableHeroes.set_active_hero(saved).ok:
+		_reject_run(tr("UI_CHAR_SAVE_FAILED"))
+		return false
+	return true
+
+
 ## v8 繼續:還原最近的關卡檢查點；v1–v7 缺當局資料時沿用舊版相容行為。
 ## 存檔記錄了「應先進營地」(上一關過關後、進營地之前 App 被關掉)時,先回到那個營地。
 func continue_game() -> void:
 	if EndlessCheckpoint.resumable(GameState.profile):
-		_resume_endless()
+		if _restore_vanguard(GameState.profile.active_run):
+			_resume_endless()
 		return
 	var story_run: Dictionary = GameState.profile.story_run
 	if _chapter_departure == 0 and not story_run.is_empty() and not RunAccess.can_resume(GameState.profile, story_run):
-		FlowParts.call_if_present(_screen, &"show_access_error", [tr("UI_CHAR_ACCESS_DENIED")])
+		_reject_run(tr("UI_CHAR_ACCESS_DENIED"))
+		return
+	if not _restore_vanguard(story_run):
 		return
 	if not story_run.is_empty():
 		GameState.profile.active_run = story_run.duplicate(true)
@@ -1375,7 +1415,7 @@ func _finish_chapter(resuming: bool = false) -> void:
 
 func _depart_for_next_chapter() -> void:
 	GameState.select_character(_run_character_id)
-	if not RunAccess.can_start(GameState.profile, _run_character_id):
+	if not RunAccess.can_start(GameState.profile, _run_character_id, RoundTableHeroes.active_hero()):
 		show_title()
 		FlowParts.call_if_present(_screen, &"show_access_error", [tr("UI_CHAR_TRIAL_COMPLETE")])
 		return
@@ -2693,7 +2733,7 @@ func _close_commerce() -> void:
 			focus.grab_focus()
 
 func _switch_commerce_save() -> void:
-	if purchases.is_busy():
+	if EntitlementResolver.offline_ios() or purchases.is_busy():
 		return
 	if not save_now():
 		if _commerce_panel is ShopPanel:
@@ -2716,6 +2756,8 @@ func _mock_next_milestone() -> void:
 	_commerce_panel.show_result(result)
 
 func _queue_starter_invitation() -> void:
+	if EntitlementResolver.offline_ios():
+		return
 	var result_screen := _screen
 	await get_tree().create_timer(CommerceCatalog.RULES.starter_offer_delay_seconds).timeout
 	if not is_inside_tree() or not is_instance_valid(result_screen) or result_screen != _screen:
@@ -2727,7 +2769,7 @@ func _queue_starter_invitation() -> void:
 
 func _starter_available() -> bool:
 	var profile := GameState.profile
-	return (state == State.RESULTS and not _switching and _commerce_panel == null
+	return (not EntitlementResolver.offline_ios() and state == State.RESULTS and not _switching and _commerce_panel == null
 			and not _clear_record.get("save_pending", false)
 			and profile.commerce.completed_play_seconds >= CommerceCatalog.RULES.starter_offer_min_seconds
 			and not profile.commerce.starter_offer_seen and CommerceCatalog.starter_eligible(profile)

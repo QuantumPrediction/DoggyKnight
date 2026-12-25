@@ -25,15 +25,18 @@ on:
         default: "com.quantumprediction.doggyknight"
         type: string
       upload_to_testflight:
-        description: "Upload signed archive to App Store Connect / TestFlight (uncheck for archive dry-run)"
+        description: "Upload signed archive to App Store Connect / TestFlight (default is archive only)"
         required: false
-        default: true
+        default: false
         type: boolean
       allow_live_sdk:
         description: "Allow live Billing/Ads/Analytics/Cloud/GameCenter SDK flags during preflight (release branch only)"
         required: false
         default: false
         type: boolean
+
+permissions:
+  contents: read
 
 env:
   GODOT_VERSION: "4.7.2"
@@ -65,6 +68,10 @@ jobs:
 
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Select newest Xcode (prefer Xcode 26+)
         run: |
           ls -d /Applications/Xcode*.app
@@ -87,9 +94,9 @@ jobs:
           cp -R templates/* "$HOME/Library/Application Support/Godot/export_templates/${TEMPLATES_DIR}/"
           echo "GODOT=$RUNNER_TEMP/godot/Godot.app/Contents/MacOS/Godot" >> "$GITHUB_ENV"
 
-      - name: Import Godot project resources & Run 7-Gate Native Mobile Launch Preflight
+      - name: Import Godot resources and run mobile preflight
         run: |
-          "$GODOT" --headless --path . --import || true
+          "$GODOT" --headless --path . --import
           python3 -m pip install --quiet pillow fonttools
           PREFLIGHT_ARGS=()
           if [ "${{ inputs.allow_live_sdk }}" = "true" ]; then
@@ -112,11 +119,20 @@ jobs:
           short_ver = os.environ["SHORT_VERSION"].strip()
           bundle_id = os.environ["BUNDLE_ID"].strip()
           build_num = os.environ["GITHUB_RUN_NUMBER"].strip()
-          txt = re.sub(r'^application/app_store_team_id=".*"$', f'application/app_store_team_id="{team_id}"', txt, count=1, flags=re.M)
-          txt = re.sub(r'^application/bundle_identifier=".*"$', f'application/bundle_identifier="{bundle_id}"', txt, count=1, flags=re.M)
-          txt = re.sub(r'^application/short_version=".*"$', f'application/short_version="{short_ver}"', txt, count=1, flags=re.M)
-          txt = re.sub(r'^application/version=".*"$', f'application/version="{build_num}"', txt, count=1, flags=re.M)
-          txt = re.sub(r'^application/export_project_only=false$', 'application/export_project_only=true', txt, count=1, flags=re.M)
+          if not re.fullmatch(r"[A-Z0-9]{10}", team_id):
+              raise SystemExit("Invalid Apple team ID")
+          if not re.fullmatch(r"[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+", bundle_id):
+              raise SystemExit("Invalid bundle identifier")
+          if not re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,2}", short_ver):
+              raise SystemExit("Invalid short version")
+          settings = {"app_store_team_id": f'"{team_id}"', "bundle_identifier": f'"{bundle_id}"',
+                      "short_version": f'"{short_ver}"', "version": f'"{build_num}"',
+                      "export_project_only": "true"}
+          for key, value in settings.items():
+              path = f"application/{key}"
+              txt, changed = re.subn(rf'^{path}=.*$', f'{path}={value}', txt, flags=re.M)
+              if changed != 1:
+                  raise SystemExit(f"Expected exactly one {path} in export_presets.cfg")
           p.write_text(txt, encoding="utf-8")
           PY
 
@@ -124,6 +140,9 @@ jobs:
         run: |
           mkdir -p build/ios
           "$GODOT" --headless --path . --export-release "iOS" build/ios/DoggyKnight.ipa
+          python3 export/localize_ios.py build/ios/DoggyKnight
+          plutil -lint build/ios/DoggyKnight/*.lproj/InfoPlist.strings
+          python3 export/release_audit.py --pck build/ios/DoggyKnight.pck
           ls -lh build/ios
 
       - name: Write App Store Connect API key

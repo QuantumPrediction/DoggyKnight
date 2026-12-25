@@ -1,5 +1,14 @@
 # 《黃金騎士》目前進度
 
+## 2026-12-24 · 1.5.2 · 首次離線 TestFlight 候選版
+
+修復分支 `fix/priority-1-testflight` 基於預設分支的 `aeb9657`，待草稿 PR 審查。美術工單 05 的第一批繪本另見 [PR #90](https://github.com/QuantumPrediction/DoggyKnight/pull/90)，未包含在本次匯出。
+
+- 修復崔斯坦在月光賢者尚未解鎖時無法出發的問題。提前解鎖需明確確認，存檔 v13 會一併保存支出和解鎖。進場失敗後可留在標題重試。
+- iPhone 首次啟動會依裝置選擇繁中、英文或日文，保留玩家手動設定。離線版可用遊戲資源兌換物品。通過第 1、2、3 章後，依序開放聖盾守衛、風暴術士、黎明騎士，此規則不會寫入付費權益。
+- 本機驗收通過 Godot 1544 項、Web 32 項、封裝測試 6 項及行動版預檢 8 項。已在 Linux 匯出未簽署 Xcode 專案並驗讀 180.72 MiB 的 iOS 資料包。[交接與驗證細節](status/LINE_INT.md)。
+- [下一步](../export/LAUNCH_RUNBOOK.md)為確認 Apple 帳號、App 紀錄及四項 GitHub Actions 密鑰，先在 macOS 簽署封存。上傳和 SDK 選項預設關閉。尚未簽署、上傳或完成 iPhone 真機驗收。
+
 ## 2026-12-24 · 關閉時的音訊釋放與交叉淡出 · `fix/audio-shutdown-and-crossfade`
 
 從 [#95](https://github.com/QuantumPrediction/DoggyKnight/pull/95)（`1ac8a88`）分支，修正離開遊戲時混音器仍持有播放物件、零秒停播延遲，以及淡出剛好到達終點時的釋放時序。手機切到背景仍同步存檔，回到前景可繼續遊戲。詳見[整合紀錄](status/LINE_INT.md)。
