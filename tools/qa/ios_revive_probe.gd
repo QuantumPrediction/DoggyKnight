@@ -37,7 +37,7 @@ func _exercise() -> void:
 			var safe: Rect2 = area.get_safe_rect()
 			var name := "revive-%s-%dx%d.png" % [locale, view.x, view.y]
 			var hint := screen.get("revive_hint") as Label
-			if revive.disabled or hint.text != tr("UI_JOURNEY_SAVE_PENDING") or hint.text == "UI_JOURNEY_SAVE_PENDING":
+			if revive.disabled or hint.text != tr("UI_REVIVE_SAVE_FAILED") or hint.text == "UI_REVIVE_SAVE_FAILED":
 				push_error(name + " missing localized retry")
 				quit(1)
 				return

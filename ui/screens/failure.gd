@@ -369,6 +369,8 @@ func _apply() -> void:
 	_budget.visible = _result.has("snacks") or any_revive
 	_pouch.visible = _result.has("snacks")
 	_pouch.text = tr("UI_RECOVERY_POUCH") % wallet
+	revive_hint.add_theme_color_override(&"font_color", Color("655d50"))
+	_notes.get_node("JourneyProgressKept").show()
 	revive_hint.text = ""
 	if can_free and is_vip:
 		revive_hint.text = tr("UI_REVIVE_FREE_HINT")
@@ -515,7 +517,10 @@ func _apply_advisor(endless: bool) -> void:
 func show_save_error() -> void:
 	revive_button.disabled = false
 	free_revive_button.disabled = false
-	revive_hint.text = tr("UI_JOURNEY_SAVE_PENDING")
+	_notes.get_node("JourneyProgressKept").hide()
+	_wallet_meter.hide()
+	revive_hint.add_theme_color_override(&"font_color", Color("762819"))
+	revive_hint.text = tr("UI_REVIVE_SAVE_FAILED")
 	revive_hint.show()
 	for button in [revive_button, free_revive_button]:
 		if button.visible:

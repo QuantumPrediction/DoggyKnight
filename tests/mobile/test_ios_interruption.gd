@@ -94,11 +94,17 @@ func test_real_failure_screen_preserves_retry_on_storage_error() -> void:
 	screen.call("show_save_error")
 	await wait_frames(4)
 	assert_false(button.disabled)
-	assert_eq(hint.text, tr("UI_JOURNEY_SAVE_PENDING"))
+	assert_eq(hint.text, tr("UI_REVIVE_SAVE_FAILED"))
 	assert_true(hint.is_visible_in_tree())
+	assert_eq(button.accessibility_description, hint.text)
+	var kept := screen.find_child("JourneyProgressKept", true, false) as Label
+	assert_false(kept.is_visible_in_tree())
 	assert_true(SafeArea.get_safe_rect().encloses(hint.get_global_rect()))
 	button.pressed.emit()
 	assert_eq(requests.count, 2)
+	screen.call("setup", report)
+	assert_true(kept.is_visible_in_tree())
+	assert_ne(hint.text, tr("UI_REVIVE_SAVE_FAILED"))
 	screen.free()
 
 

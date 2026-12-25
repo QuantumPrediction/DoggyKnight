@@ -268,6 +268,7 @@ UI_ENDLESS_WAVE,第 %d 波,Wave %d,第 %d 波
 UI_ENDLESS_BEST,最佳 %d,Best %d,ベスト %d
 UI_ENDLESS_NEW_BEST,新紀錄！第 %d 波,New Best! Wave %d,新記録！第 %d 波
 UI_REVIVE,用 %d 個零食復活,Revive (%d Snacks),おやつ %d個で復活
+UI_REVIVE_SAVE_FAILED,復活未能儲存，未扣零食。請再試一次。,Revive failed to save. No snacks spent. Try again.,復活を保存できません。おやつは未使用です。再試行してください。
 UI_REVIVE_HINT,金毛吃了零食就會醒來！,A tasty snack wakes Goldie right up!,おやつを食べればすぐ起きるよ！
 CHAPTER_2,第二章 圓桌騎士,Ch.2 Knights of the Round,第2章 円卓の騎士
 CHAPTER_3,第三章 湖中仙女,Ch.3 Lady of the Lake,第3章 湖の乙女
