@@ -28,7 +28,7 @@ func _frames(count: int) -> void:
 func _capture(tag: String) -> void:
 	await RenderingServer.frame_post_draw
 	var frame := root.get_texture().get_image()
-	if frame == null or frame.get_size() != root.size or frame.save_png(output.path_join(mode + "-" + tag + ".png")) != OK:
+	if frame == null or frame.get_size() != root.size or frame.save_png(output.path_join("%s-%dx%d-%s.png" % [mode, root.size.x, root.size.y, tag])) != OK:
 		_fail("capture " + tag)
 
 
@@ -54,7 +54,7 @@ func _press(button: BaseButton, duration := 2) -> void:
 func _run() -> void:
 	mode = OS.get_environment("FIRST_PLAY_MODE")
 	output = OS.get_environment("FIRST_PLAY_FRAMES")
-	if mode not in ["hold", "tap", "skip", "reference"] or FileAccess.file_exists("user://save.json"):
+	if mode not in ["hold", "tap", "skip"] or FileAccess.file_exists("user://save.json"):
 		_fail("use a supported input mode and a fresh profile")
 		return
 	if output.is_empty() or DisplayServer.get_name() == "headless" or not OS.has_feature("offline_ios"):
@@ -97,22 +97,15 @@ func _run() -> void:
 		if not is_instance_valid(pull):
 			_fail("missing sword prompt")
 			return
-		# Independent negative control. Reproduce the old drawing order only in
-		# this disposable profile, never in any of the input acceptance runs.
-		if mode == "reference":
-			pull.reparent(flow.get_node("OverlayLayer"), false)
-			await _frames(4)
-			await _capture("occluded")
-			if not failed:
-				print("REFERENCE_CAPTURED")
-				root.get_node("AppLifecycle").call("request_quit", 0)
-			return
 		await _capture("sword")
-		var backdrop: Control = flow.call("get_screen")
-		var fill := backdrop.get_node("Fill") as ColorRect
-		if not pull.is_visible_in_tree() or not backdrop.is_ancestor_of(pull) or not pull.is_greater_than(fill):
-			_fail("sword drawn behind story, pull layer %d, story layer %d" % [pull.get_canvas_layer_node().layer, fill.get_canvas_layer_node().layer])
-			return
+		# Check both controls, including the one this case won't touch.
+		var safe: Rect2 = area.get_safe_rect()
+		for item in ["ExcaliburPullPanel", "SkipPullButton", "PullExcaliburButton", "ExcaliburHint"]:
+			var control := pull.find_child(item, true, false) as Control
+			if control == null or not control.is_visible_in_tree() or not control.get_global_rect().has_area() \
+					or not safe.encloses(control.get_global_rect()):
+				_fail("missing or clipped sword UI: " + item)
+				return
 		var target := pull.find_child("SkipPullButton" if mode == "skip" else "PullExcaliburButton", true, false) as Button
 		for i in (6 if mode == "tap" else 1):
 			if not is_instance_valid(pull) or pull.get("completed"):

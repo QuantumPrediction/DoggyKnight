@@ -1676,8 +1676,7 @@ func _play_page_story() -> void:
 	if script.id == &"prologue" and DisplayServer.get_name() != "headless" and not GameState.story_seen.get(&"excalibur_pull", false):
 		var pull := ExcaliburPullOverlay.new()
 		pull.name = "ExcaliburPullOverlay"
-		# Draw after the opaque story fill (layer 30), not behind it on the HUD overlay (20).
-		# The prompt also leaves the tree with this particular story page.
+		# Keep the prompt and its input lifetime scoped to this story page.
 		_screen.add_child(pull)
 		var finish_pull := func() -> void:
 			if state != State.STORY or not is_instance_valid(_screen) or not _screen.is_ancestor_of(pull) \
