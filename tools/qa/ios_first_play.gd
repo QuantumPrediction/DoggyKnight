@@ -63,6 +63,9 @@ func _run() -> void:
 	var view := OS.get_environment("FIRST_PLAY_VIEW")
 	root.size = Vector2i(390, 844) if view == "390x844" else Vector2i(360, 640)
 	await _frames(3)
+	# The pack runs in a desktop host. Select the same hints as on a touchscreen.
+	var kit: Script = load("res://ui/common/ui_kit.gd")
+	kit.force_touch_hints = true
 	area = load("res://core/safe_area.gd")
 	area.simulate_notch = root.size.x == 390
 	var locale := OS.get_environment("FIRST_PLAY_LOCALE")
@@ -76,6 +79,15 @@ func _run() -> void:
 		_fail("no title")
 		return
 	await _capture("title")
+	var shop := title.find_child("ShopButton", true, false) as Button
+	if shop == null or shop.text != tr("UI_SHOP_SHORT") or shop.text == "UI_SHOP_SHORT":
+		_fail("missing shop caption")
+		return
+	var text_width := shop.get_theme_font(&"font").get_string_size(shop.text,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, shop.get_theme_font_size(&"font_size")).x
+	if text_width > shop.size.x - shop.get_theme_stylebox(&"normal").get_minimum_size().x:
+		_fail("clipped shop caption")
+		return
 	await _press(title.get("new_game_button"))
 	await _frames(22)
 	var chooser: Node = title.call("get_class_select")
@@ -126,6 +138,15 @@ func _run() -> void:
 		_fail("incorrect local achievement")
 		return
 	await _capture("level")
+	var lesson: Control = flow.call("get_tutorial")
+	var readout: Control = flow.call("get_hud").get("combat_readout")
+	if not is_instance_valid(lesson) or not lesson.is_visible_in_tree() or readout.is_visible_in_tree():
+		_fail("expected the opening touch lesson without the routine attack readout")
+		return
+	var bubble: Control = lesson.get("bubble")
+	if lesson.get("bubble_label").text != tr("UI_TUTORIAL_MOVE") or not area.get_safe_rect().encloses(bubble.get_global_rect()):
+		_fail("missing or clipped movement prompt")
+		return
 	if not failed:
 		print("FIRST_PLAY_OK ", mode, " ", TranslationServer.get_locale(), " ", root.size, " ", started)
 		root.get_node("AppLifecycle").call("request_quit", 0)

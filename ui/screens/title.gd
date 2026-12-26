@@ -225,7 +225,7 @@ func _ready() -> void:
 	commerce_row.add_theme_constant_override(&"separation", int(UiKit.GAP))
 	_buttons.add_child(commerce_row)
 	for id in ["SHOP", "PASS", "SETTINGS"]:
-		var key: StringName = &"UI_SHOP_TITLE" if id == "SHOP" else (&"UI_JOURNEY_TAB_PASS" if id == "PASS" else &"UI_SHOP_SETTINGS")
+		var key: StringName = &"UI_SHOP_SHORT" if id == "SHOP" else (&"UI_JOURNEY_TAB_PASS" if id == "PASS" else &"UI_SHOP_SETTINGS")
 		var button := _menu_button(key, &"ButtonAlt", Vector2(44, 26))
 		button.name = "ShopButton" if id == "SHOP" else ("PassShortcutButton" if id == "PASS" else "SettingsButton")
 		button.add_theme_font_size_override(&"font_size", 7)

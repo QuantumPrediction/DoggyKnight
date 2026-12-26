@@ -1747,6 +1747,8 @@ func _maybe_show_tutorial() -> void:
 		return
 	_tutorial.name = "Tutorial"
 	_overlay_layer.add_child(_tutorial)
+	if is_instance_valid(_hud) and "combat_readout" in _hud and _tutorial is Control:
+		_hud.combat_readout.follow_tutorial(_tutorial)
 	_overlay_layer.move_child(_tutorial, 0)     # 在把戲選擇與暫停畫面之下
 	FlowParts.connect_if_present(_tutorial, &"finished", _on_tutorial_finished)
 

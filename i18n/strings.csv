@@ -122,8 +122,8 @@ UI_HAPTICS_ON,震動・開,Haptics · On,振動・オン
 UI_HAPTICS_OFF,震動・關,Haptics · Off,振動・オフ
 UI_TRICK_NEW,新招,NEW,新ワザ
 UI_TRICK_LEVEL,%d級,Lv.%d,Lv.%d
-UI_TUTORIAL_MOVE,輕推慢走，推遠快跑,"Drag gently to walk, further to run",軽く引いて歩き、大きく引いて走る
-UI_TUTORIAL_ATTACK,放手!金毛會自動揮劍,Release! Goldie swings automatically,指を離すと自動で剣を振るよ！
+UI_TUTORIAL_MOVE,輕推慢走，推遠快跑,"Drag to walk, farther to run",軽く引くと歩き、大きく引くと走る
+UI_TUTORIAL_ATTACK,放手!金毛會自動揮劍,Release to swing your sword,指を離すと自動で剣を振るよ！
 UI_TUTORIAL_DONE,做得好!,Well done!,よくできました！
 UI_SLEEPING,呼嚕…呼嚕…,Zzz… Zzz…,すやすや…
 UI_TAP_ANYWHERE,點一下繼續,Tap to Continue,タップでつづく
@@ -428,7 +428,7 @@ UI_CLASS_VIGOR,活力,Vigor,元気
 UI_CLASS_RANGE,射程,Range,射程
 UI_CLASS_FINISHER,必殺技,Finisher,必殺技
 UI_CLASS_DEPART,以此職業出征,Embark,この騎士で出撃
-UI_TUTORIAL_RANGED,停步自動瞄準，移動避開攻擊,Stop to aim automatically; move to dodge,止まると自動照準、動いて回避
+UI_TUTORIAL_RANGED,停步自動瞄準，移動避開攻擊,Stop to aim. Move to dodge.,止まると自動照準、動いて回避
 UI_GUARD_READY_PC,Q 護陣,Q Guard,Q 護衛
 UI_GUARD_READY,呼喚護陣,Call Guard,護衛を呼ぶ
 UI_GUARD_APPROACH,趕來中,Incoming,駆けつけ中
@@ -804,6 +804,7 @@ UI_CHAR_TRIAL_BADGE,本局試玩,Trial,お試し
 UI_CHAR_CONTINUE_ENDLESS,繼續無盡試煉,Continue Endless,試練をつづける
 UI_CHAR_COIN_GAP,金幣還差 %d,Need %d more Coins,コインあと %d
 UI_SHOP_TITLE,王室商店,Royal Shop,王室ショップ
+UI_SHOP_SHORT,王室商店,Shop,ショップ
 UI_SHOP_SETTINGS,設定,Settings,設定
 UI_SHOP_ARMORY,軍械工坊,Armory,武器工房
 UI_SHOP_MOCK_NOTICE,獨立模擬存檔 · 所有購買均不收費,Isolated Mock Save · No real charges,独立模擬セーブ · 実際の課金はありません
