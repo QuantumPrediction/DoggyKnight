@@ -1,5 +1,14 @@
 # 《黃金騎士》目前進度
 
+## 2026-12-26 · 1.5.2 · iPhone 首次遊玩
+
+[草稿 PR #97](https://github.com/QuantumPrediction/DoggyKnight/pull/97) 的 `fix/ios-release-readiness-152` 分支以 [d020120](https://github.com/QuantumPrediction/DoggyKnight/commit/d0201200205ba38e31cabb5d6b7ec3251a0dcb0f) 作為本輪遊戲版本。沒有合併、改動試玩站、啟用線上服務、簽署或上傳。候選識別碼 `com.quantumprediction.doggyknight` 及正式客服聯絡均待確認。
+
+- 渲染畫面推翻了故事背景覆蓋按鈕的推測，確認窄螢幕的翻譯換行會把拔劍按鈕推到畫面外。面板現依實際字寬重排並保留按鈕高度。24 組版面檢查涵蓋三語、兩個尺寸、模擬瀏海與成功狀態。另從遊戲包用模擬觸控驗證[首次遊玩與重開進度](validation/ios-offline-152/README.md)。
+- 最初 Intel 模擬器的四張圖全部只見啟動插畫。已將驗收從程序存活改為每次啟動連續兩張選單畫面。[首次通過加強檢查](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/51867719293/job/160357258344)後，d020120 亦通過未簽署原生編譯和模擬器兩次開啟。見[模擬器重開原圖](validation/ios-offline-152/iphone17-relaunch.png)。原生建置、模擬器、桌面遊玩和真機各自記錄。見[最新驗收與待辦](status/LINE_INT.md)及[GitHub 檢查](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/51872799414)。
+- 英日文商店名改用短標籤，移動教學讓路給危險警告。主選單不再為插畫後三個隱藏角色載入戰鬥圖。[匯出包對照](validation/ios-offline-152/title-memory.json)中，Linux 的 Godot 記憶體讀數在主選單減少 128.2 MiB，第一波時減少 26.0 MiB。真機差異未知。
+- [本輪驗收](status/LINE_INT.md)完成 8/12 項，繼續暫緩送審。簽署前需確認 Apple 團隊、正式 App 記錄與識別碼及四項 Actions 密鑰。公開客服仍待指定。其後按[實機檢查](../export/IOS.md)驗收安裝、首局、切換、音訊、長局效能與新手體驗，核對私隱、授權、分級和後台申報。
+
 ## 2026-12-25 · 1.5.2 · iPhone 離線送審準備
 
 工作分支 `fix/ios-release-readiness-152` 的[草稿 PR #97](https://github.com/QuantumPrediction/DoggyKnight/pull/97)整合 #91 與 #96（含先前美術、劇情、營地及音訊）。最後遊戲程式修正 `1f7baf1` 已通過 iPhoneOS 原生編譯。其後調整模擬器架構檢查，結果見草稿 PR。預設分支與試玩站不變。沒有上傳 TestFlight、送審或啟用付款。

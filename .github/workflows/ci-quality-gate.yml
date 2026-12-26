@@ -123,7 +123,8 @@ jobs:
     name: Compile and inspect the unsigned iPhone Release
     # Godot 4.7.2 supplies an x86_64-only simulator static library. Device builds stay arm64.
     runs-on: macos-26-intel
-    timeout-minutes: 30
+    # Leave time for both Xcode builds and simulator cleanup. The launch check has its own deadline.
+    timeout-minutes: 40
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     steps:
       - uses: actions/checkout@v4

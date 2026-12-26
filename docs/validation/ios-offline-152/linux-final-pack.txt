@@ -1,0 +1,39 @@
+Game revision d0201200205ba38e31cabb5d6b7ec3251a0dcb0f
+Godot 4.7.2 stable Linux, iOS --export-pack
+SHA-256 8459d0990612fdcf864ef0398100c7a0f48d5a9081989d032573e905d469c160
+
+=== Golden Knight Native Mobile Launch Preflight ===
+  [PASS] Store Icons & Adaptive Safe Circle
+  [PASS] ART_ORDER_02 Part 2 Deliverables
+  [PASS] ART_ORDER_03 Story Continuity & Round Table Heroes
+  [PASS] ART_ORDER_04 Flagship Painted Juice & Medals
+  [PASS] Plan B Ultra-HD Storybook Tier (HD_ART_MANIFEST)
+  [PASS] Trilingual Storefront Promos & iPhone Gameplay
+  [PASS] Store Console Kit (iOS CI, HTTPS Privacy & 12 SKUs)
+  [PASS] Pre-Launch Fail-Closed SDK Flags
+ios.pck: 226,962,652 bytes (216.45 MiB)
+=== Golden Knight Commercial Release Audit ===
+Payload breakdown: {'ctex_mb': 178.2, 'audio_fonts_imported_mb': 25.89, 'raw_icon_splash_mb': 3.72, 'icu_and_meta_mb': 5.6, 'code_data_mb': 3.5, 'estimated_pck_mb': 216.91}
+i18n stats: {'strings_total_keys': 1557, 'strings_en_translated': 1557, 'strings_ja_translated': 1557, 'story_total_keys': 493, 'story_en_translated': 493, 'story_ja_translated': 493}
+AUDIT PASS: Local payload and metadata checks only. Signing, device validation and App Store submission are separate.
+
+PREFLIGHT PASS: Local checks passed. Signing and device tests are separate.
+
+Isolated readback
+MOBILE_ROSTER_OK six characters, nine premium artworks and six equipped revival sheets, v13 disk roundtrip, earned unlock and isolated preview
+MOBILE_SHOP_OK offline iOS, earned exchanges, policy and support, no mock or purchase UI
+SPELL_OK: two distinct translated cues and atlas cells, then a clean dismissal
+FIELD_VISITS_OK three real room 1-2 departures, six emblems and isolated saves
+TRAINING_OK packed five-stat manual, 25 to 15, one permanent rank, isolated visit and return
+PASTIMES_OK 3 packed activities, 11 workshop textures, trilingual captions, return and isolated camp saves
+JOURNAL_OK: 36 packed chapter names, locations and first waves
+PLANB_HD_PCK_OK: 25/25 Batch 1 + Batch 2A Ultra-HD assets verified in packed mobile PCK
+PHASE2_FEEL_PCK_OK: 6 footstep surfaces across 36 stages, light pools, 10 weather kinds and 3 haptic patterns verified
+CHARACTER_HD_PCK_OK: 44 combat sprite sheets at exactly 2x, sharp cells and motion rig verified
+MOTION_FLOW_PCK_OK: 15 motion-flow sheets (24-phase side run, 8-phase front/rear run, diagonal and attack in-betweens) verified
+CAST_FLOW_PCK_OK: 11 cast-flow sheets (4 companions, 13 minions, 3 premium characters, 3 diagonal walkers) verified
+ULTIMATE_CINEMA_PCK_OK: energy + screen + cut-in shaders, 8 HD cut-in paintings, scene light globals, tuning (zoom 1.42, 6 palettes) verified
+FORM_LIGHT_PCK_OK: 25 form-light maps match their sheets, lit cells carry them, 6 chapter lights and shader globals verified
+BOSS_LIVING_PCK_OK: 12 bosses, 48 poses with sway data, living-paint shader and presence layer verified
+FRONTIER_HUNT_PCK_OK: 4 stages, 4 new bosses with scenes, data, HD art, living paint and trilingual names verified
+PACK_OK: 6 chapters, 36 levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, 29 illustrated textures, production UI, 24 music layers match the source audio packets; tests excluded
