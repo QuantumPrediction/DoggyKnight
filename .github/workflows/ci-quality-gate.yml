@@ -56,6 +56,7 @@ jobs:
         run: |
           set -eo pipefail
           pack_dir="$(mktemp -d)"
+          echo "FIRST_PLAY_PACK=$pack_dir/ios.pck" >> "$GITHUB_ENV"
           "$GODOT" --headless --path . --export-pack "iOS" "$pack_dir/ios.pck"
           python3 export/preflight_mobile.py --pck "$pack_dir/ios.pck"
           python3 -m unittest discover -s tests/tools
@@ -96,6 +97,20 @@ jobs:
             "$GODOT" --path . --rendering-driver opengl3 --audio-driver Dummy \
             --script res://tools/qa/ios_revive_probe.gd
           test "$(find "$REVIVE_FRAMES" -name 'revive-*.png' | wc -l)" -eq 6
+
+      - name: Play the packed prologue and draw the sword through touch input
+        env:
+          GODOT: /tmp/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64
+          FIRST_PLAY_FRAMES: ${{ runner.temp }}/first-play
+        run: bash export/ci/first_play.sh "$FIRST_PLAY_PACK"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-first-play
+          path: ${{ runner.temp }}/first-play/*.png
+          if-no-files-found: warn
+          retention-days: 7
 
       - uses: actions/upload-artifact@v4
         with:
