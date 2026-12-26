@@ -25,6 +25,7 @@ func test_first_sword_prompt_and_success_fit_every_phone_language() -> void:
 					for control: Control in [prompt._title, prompt._skip_button, prompt._hint, prompt._pull_button]:
 						var bounds := control.get_global_rect()
 						assert_true(control.is_visible_in_tree() and bounds.has_area() and panel.encloses(bounds) and safe.encloses(bounds), str(control.name) + " " + context)
+					assert_eq(prompt._title.get_line_count(), 1, "Keep the title and its punctuation together: " + context)
 					assert_false(prompt._title.get_global_rect().intersects(prompt._skip_button.get_global_rect()), context)
 					assert_false(prompt._hint.get_global_rect().intersects(prompt._pull_button.get_global_rect()), context)
 				prompt.free()

@@ -1321,8 +1321,8 @@ UI_RT_UNLOCK_HINT,通關第 %d 章免費解鎖，或備妥 %d 寶石提前上陣
 UI_RT_UNLOCKED_MSG,已提前解鎖並切換出戰：%s！,Unlocked & deployed early: %s!,先行解放＆出撃切替：%s！
 UI_RT_EQUIPPED_MSG,已切換出戰英雄：%s！,Active hero switched to %s!,出撃ヒーローを%sに切替！
 UI_RT_RESTORED_GOLDIE,已切回金毛騎士團職業出戰。,Switched back to Golden Knight classes.,金毛騎士団のクラス出撃に戻しました。
-UI_EXCALIBUR_PULL_TITLE,拔出石中劍！,Draw Excalibur!,石中剣を引き抜け！
-UI_EXCALIBUR_PULL_HINT,長按或連點下方按鈕，將王者之劍拔出青苔巨石！,Hold or tap repeatedly to draw Excalibur free from the mossy stone!,下のボタンを長押し・連打して王者之剣を引き抜こう！
+UI_EXCALIBUR_PULL_TITLE,拔出石中劍！,Draw Excalibur!,岩から剣を抜け！
+UI_EXCALIBUR_PULL_HINT,長按或連點下方按鈕，拔出石中劍！,Hold or tap repeatedly to draw Excalibur free from the mossy stone!,長押しか連打で剣を抜こう！
 UI_EXCALIBUR_PULL_BTN,用力拔劍！,PULL EXCALIBUR!,剣を引き抜く！
 UI_EXCALIBUR_PULL_DONE,★ 王者之劍回應了你！ ★,★ Excalibur Answers You! ★,★ 王者之剣が応えた！ ★
 UI_GREEN_WINDUP,藤鞭將至・橫移,Root lash · Sidestep,ツルの一撃・横へ
