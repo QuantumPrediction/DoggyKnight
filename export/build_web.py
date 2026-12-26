@@ -146,7 +146,8 @@ def package(raw, site, journal_index):
     fieldbook = site / "fieldbook"
     fieldbook.mkdir()
     shutil.copy2(WEB / "fieldbook/index.html", fieldbook / "index.html")
-    for scene in ("victory", "camp", "trick", "event", "recovery"):
+    shutil.copy2(ROOT / "docs/validation/ios-offline-152/growth/upgrade-360.jpg", fieldbook / "growth.jpg")
+    for scene in ("victory", "camp", "event", "recovery"):
         image = scene + ".webp"
         shutil.copy2(ROOT / "docs/validation/campaign-fieldbook/frames" / image, fieldbook / image)
     for name in ("pause", "guide", "difficulty", "credits"):

@@ -18,7 +18,7 @@ jobs:
   quality-gate:
     name: Godot 4.7.2 Import, iOS Pack, Preflight, Core/Mobile/Preset & Web Tests
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -163,7 +163,8 @@ jobs:
         if: always() && (startsWith(github.head_ref, 'fix/ios-') || github.event_name == 'workflow_dispatch')
         env:
           GODOT: /tmp/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64
-          TEST_TIMEOUT: "600"
+          # The full suite took 550 s on a shared runner. Keep all checks enabled.
+          TEST_TIMEOUT: "900"
         run: bash tools/run_tests.sh
 
   iphone-unsigned:

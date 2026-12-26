@@ -1,5 +1,13 @@
 # 《黃金騎士》目前進度
 
+## 2026-12-26 · 1.5.2 · 戰鬥自動進化
+
+[草稿 PR #97](https://github.com/QuantumPrediction/DoggyKnight/pull/97) · `fix/ios-release-readiness-152` · 遊戲版本 [2d35209](https://github.com/QuantumPrediction/DoggyKnight/commit/2d352094c6fee4870a85a17726cf2952d1412a13) · [畫面、逐關記錄和重跑方法](validation/ios-offline-152/README.md) · [發行清單](status/LINE_INT.md)
+
+- 升級、戰鬥寶箱及事件選定後的把戲自動套用。進化圖示移入左上角盾牌，名稱在零食旁顯示約 1.6 秒。走位與閃避繼續，玩家仍可暫停、選流派和決定旅途事件。復起和重試的教學次序已分開。旅途圖鑑及 12 張商店截圖同步更新。
+- [自動遊玩](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/51963383716/job/160661525078)的三職業六條流派各完成首章。全新騎士連續通過 36 關、6 個頭目和片尾，118 次把戲發放含 2 次進化，手動選卡 0 次。另用新程序驗證存檔。兩種手機尺寸的 OpenGL 對照和無盡試煉見上方紀錄。提交的測試也涵蓋待播提示及過往波次不會再次發獎。
+- [iPhone 工作](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/51963383716/job/160661525373)和 [Linux 檢查](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/51963383716/job/160661525078)的範圍分列於發行清單。維持離線 8/12，暫緩送審。主線、公開試玩站和既有下載均未變動。未啟用正式服務，未簽署或上傳。下一步須確認 Apple 團隊、App 記錄、候選識別碼及正式客服，再進入簽署、真機及真人驗證，最後核對後台申報。
+
 ## 2026-12-26 · 1.5.2 · iPhone 首次遊玩
 
 [草稿 PR #97](https://github.com/QuantumPrediction/DoggyKnight/pull/97) 的 `fix/ios-release-readiness-152` 分支以 [d020120](https://github.com/QuantumPrediction/DoggyKnight/commit/d0201200205ba38e31cabb5d6b7ec3251a0dcb0f) 作為本輪遊戲版本。沒有合併、改動試玩站、啟用線上服務、簽署或上傳。候選識別碼 `com.quantumprediction.doggyknight` 及正式客服聯絡均待確認。

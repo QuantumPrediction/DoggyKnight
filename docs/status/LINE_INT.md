@@ -10,26 +10,32 @@
 
 ## 1.5.2 發行檢查 · 8/12 · 暫緩送審
 
-[草稿 #97](https://github.com/QuantumPrediction/DoggyKnight/pull/97) · [遊戲修正 d020120](https://github.com/QuantumPrediction/DoggyKnight/commit/d0201200205ba38e31cabb5d6b7ec3251a0dcb0f) · [打包及渲染](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/51872799414/job/160373731089) · [iPhone 建置](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/51872799414/job/160373730762)
+[草稿 #97](https://github.com/QuantumPrediction/DoggyKnight/pull/97) · 遊戲修正 [2d35209](https://github.com/QuantumPrediction/DoggyKnight/commit/2d352094c6fee4870a85a17726cf2952d1412a13) · [打包、戰役及回歸](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/51963383716/job/160661525078) · [iPhone 建置](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/51963383716/job/160661525373) · [上一輪首局建置](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/51872799414)
 
 以下 12 項按證據等權計算，用於決定可否送審。比例不代表工時、玩家滿意度或 Apple 通過率。有未完成的必要項目仍須暫緩送審。這次只評估離線 iPhone 版本。正式課金、廣告及其他線上服務不在範圍內。
 
 | 項目 | 結果 | 證據或下一步 |
 | --- | --- | --- |
-| 1. 主線與素材 | 通過 | 新帳戶連續通關及[分章紀錄](../validation/ios-offline-152/chapters.json)均為 36/36。39 張故事原畫、4 張第二部頭像通過檢查。[4 場邊境戰](../validation/ios-offline-152/frontier.json)逐場通過，直接載入關卡，不含從旅途選單解鎖的操作。 |
+| 1. 主線與素材 | 通過 | [自動進化版本的六章連跑](../validation/ios-offline-152/growth/campaign.jsonl)及[原分章紀錄](../validation/ios-offline-152/chapters.json)均為 36/36。39 張故事原畫、4 張第二部頭像通過檢查。[4 場邊境戰](../validation/ios-offline-152/frontier.json)逐場通過，直接載入關卡，不含從旅途選單解鎖的操作。 |
 | 2. 中斷、恢復與結算 | 通過 | 儲存失敗不扣零食、恢復按鍵、無盡試煉的重複訊號和背景暫停回歸。手機尺寸和三語復活提示均可操作。 |
 | 3. 離線功能及資料選擇 | 通過 | 正式 SDK 五項保持關閉。包內商店用遊玩所得資源。拒絕、同意和撤回分析均有測試，撤回清除本機事件並保留進度。 |
-| 4. 文案與截圖檔案 | 通過 | 2,050 個三語鍵與字型、15 個上架文字欄位，英文／日文／繁中關鍵字 95／99／94 位元組。12 張圖符合兩種 iPhone 檔案規格。均為桌面 Godot 模擬，須與簽署版對照。 |
+| 4. 文案與截圖檔案 | 通過 | 三語鍵與字型、15 個上架文字欄位，英文／日文／繁中關鍵字 95／99／94 位元組。[12 張戰鬥及自動升級圖](../../store/screenshots/generated/iphone)符合兩種 iPhone 檔案規格。均為桌面 Godot 模擬，須與簽署版對照。 |
 | 5. 私隱政策 | 通過 | [三語政策](../../store/app_privacy_answers.md)可公開讀取，對照固定版本內容及遊戲內入口。仍需以發行地區的 iPhone 瀏覽器驗收。 |
 | 6. 發行包與專案 | 通過 | 乾淨目錄匯出、隔離回讀、圖示、圖像比例、直向 iPhone、必要原因 API 和多餘權限檢查。 |
-| 7. 自動回歸 | 通過 | [Godot 1,566 項](../validation/ios-offline-152/regression-final.json)、Python 29 項、Web 32 項、行動預檢 8 項全數通過。音訊退出路徑每輪 3 種，共兩輪。 |
-| 8. 原生建置 | 通過 | d020120 的 [iPhoneOS 驗收](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/51872799414/job/160373730762)已完成未簽署 Release 1.5.2 (1) 的編譯、版本及包內資料比對。Xcode 26.6 與 iPhoneOS 26.5。這次 Mac 匯出和 .app 內 PCK 的 SHA-256 均為 `3e2ee0b59a62051600946515932ac7ec2c1d15ca47181ef4f2f27a7000ff8e91`。此項只計算裝置目標編譯和驗讀，模擬器另列，真機尚待測試。 |
+| 7. 自動回歸 | 通過 | [2d35209 完整回歸](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/51963383716/job/160661525078)共 1,575 項，0 失敗及 0 壞檔。Python 29 項、Web 32 項及手機預檢通過。另見[連跑、無盡及重開紀錄](../validation/ios-offline-152/README.md)。 |
+| 8. 原生建置 | 通過 | 2d35209 的 [iPhoneOS 驗收](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/51963383716/job/160661525373)通過未簽署 Release 1.5.2 (1) 編譯及包內資料比對。Xcode 26.6、iPhoneOS 26.5。匯出與裝置包 PCK 的 SHA-256 均為 `3f5de761ace138b1b504821cca859318c5f1260ecba46c778bdcab3ff5aabdec`。[模擬器重開畫面](../validation/ios-offline-152/growth/iphone17.png)另列，真機仍待驗。 |
 | 9. 簽署和分發 | 待驗 | 核對開發團隊、註冊識別碼、App 記錄與版本。按[建置說明](../../export/IOS.md)先驗簽署封存。核准後再上傳、處理和分發 TestFlight。 |
 | 10. iPhone 與真人 | 待驗 | 相同建置號測小螢幕和動態島、首次開啟和升級、鎖屏及切換音訊、離線進度、長局崩潰和幀率、耗電及記憶體。另讓新玩家無提示完成首局，記錄卡點。 |
 | 11. 支援與審核聯絡 | 待確認 | 取得核准公開的客服方法，產生[客服頁](../../store/README.md)、公開並確認收到測試查詢。私人審核聯絡只填在 App Store Connect。 |
 | 12. 後台申報 | 待確認 | 核對正式 App 記錄、私隱及 SDK、分級、出口合規、美術音樂權利、地區、售價、協議、截圖與[審核員備註](../../store/app_review_notes_en.txt)。 |
 
 TestFlight 和新玩家試玩是本專案的驗收步驟。Apple 對應資料見[送審準則](https://developer.apple.com/app-store/review/guidelines/)、[工具版本](https://developer.apple.com/news/upcoming-requirements/)、[商店欄位](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/)與[截圖規格](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)。
+
+### 2026-12-26 戰鬥自動進化
+
+[實測及雙尺寸對照](../validation/ios-offline-152/README.md)涵蓋普通升級、四種進化、旅途事件、首關復起、重試、無盡試煉和片尾重開。移除手動選卡後，舊版進化圖示仍蓋住角色。現在演出收進等級盾牌，左右手操作仍可使用。原有手動選卡元件僅供獨立介面預覽。沒有改動玩家主動暫停和事件抉擇。
+
+下一步按第 9 至 12 項完成簽署與分發確認、真機和真人試玩、客服及後台申報。用同一個已簽署版本檢查進化中持續拖曳、遇敵閃避、音效與觸感、切換背景及重開存檔。簽署前維持候選識別碼和客服待填，沒有改動試玩站或啟用線上服務。
 
 ### 2026-12-26 首次遊玩與退出檢查
 

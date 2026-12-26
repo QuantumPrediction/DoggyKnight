@@ -35,8 +35,8 @@ def campaign(output):
         raise RuntimeError("Campaign completion and save readback do not match")
     upgrades = [row for row in rows if row["type"] == "upgrade"]
     evolutions = [row for row in rows if row["type"] == "evolution"]
-    if not upgrades or any(row["paused"] and not row["event"] for row in upgrades):
-        raise RuntimeError("Missing upgrades or paused outside of a player decision")
+    if not upgrades or not evolutions or any(row["paused"] and not row["event"] for row in upgrades):
+        raise RuntimeError("Missing upgrades/evolutions or paused outside of a player decision")
     print("CAMPAIGN_OK", end["rooms_won"], end["chapter_boss_wins"], "grants", len(upgrades),
           "during decisions", sum(row["event"] for row in upgrades), "evolutions", len(evolutions), flush=True)
 

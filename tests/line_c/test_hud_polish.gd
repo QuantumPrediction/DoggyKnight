@@ -144,6 +144,17 @@ func test_trick_gain_shows_applied_rank_then_restores_boss_header() -> void:
 	EventBus.trick_chosen.emit(&"lion_roar")
 	assert_true((hud.get("evolution") as EvolutionShow).is_playing())
 	assert_false(pop.visible, "進化已有演出，不重複顯示把戲等級")
+	GameState.active_tricks.append(&"dig")
+	EventBus.trick_chosen.emit(&"dig")
+	assert_false(pop.visible, "連升時讓進化演出先完成")
+	var animation := (hud.get("evolution") as EvolutionShow)._tween
+	animation.pause()
+	animation.custom_step(2.0)
+	assert_true(pop.visible)
+	assert_eq(pop.text, tr("TRICK_DIG_NAME") + " " + (tr("UI_TRICK_LEVEL") % 1))
+	assert_true(String(hud.get("_pending_growth")).is_empty())
+	EventBus.level_started.emit(&"2-1")
+	assert_false(pop.visible)
 	GameState.active_tricks.assign(previous)
 	GameState.mode = mode
 

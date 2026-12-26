@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[platform/analytics] log_event(session_start) consent=false
+
+== 無盡試煉 ==
+第  1 波  17.9 秒  活力 100  等級  1
+第  2 波  14.0 秒  活力  94  等級  2
+第  3 波  16.7 秒  活力  94  等級  3
+第  4 波  16.0 秒  活力  94  等級  3
+  頭目 scarecrow_captain
+第  5 波  33.3 秒  活力  66  等級  4
+第  6 波  11.8 秒  活力  36  等級  5
+第  7 波  23.6 秒  活力  30  等級  6
+第  8 波  16.0 秒  活力  23  等級  7
+第  9 波  24.0 秒  活力   9  等級  7
+  頭目 black_knight
+清了 9 波;最佳紀錄 9;零食 98;等級 8;事件 0;進化 0;把戲 [&"gale_disc", &"arc_rune", &"starfall", &"bark", &"wag", &"starfall", &"wag", &"bark", &"wag", &"roll", &"gale_disc", &"arc_rune", &"zoomies", &"bark"]
+ENDLESS DONE

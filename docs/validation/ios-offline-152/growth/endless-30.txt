@@ -1,0 +1,49 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[platform/analytics] log_event(session_start) consent=false
+
+== 無盡試煉 ==
+第  1 波   8.0 秒  活力 100  等級  1
+第  2 波   8.6 秒  活力 100  等級  2
+第  3 波  12.1 秒  活力 100  等級  3
+第  4 波  16.6 秒  活力 100  等級  4
+  頭目 scarecrow_captain
+第  5 波  15.1 秒  活力 100  等級  5
+第  6 波  13.0 秒  活力 100  等級  5
+第  7 波  12.9 秒  活力 100  等級  6
+第  8 波  13.0 秒  活力 100  等級  7
+第  9 波   8.1 秒  活力 100  等級  7
+  頭目 black_knight
+第 10 波   4.9 秒  活力 100  等級  7
+  事件 wheat_cart
+第 11 波  17.1 秒  活力 100  等級  9
+第 12 波  12.2 秒  活力 100  等級  9
+第 13 波   9.0 秒  活力 100  等級 10
+第 14 波   7.6 秒  活力 100  等級 10
+  頭目 scarecrow_captain
+  進化 tornado_tail
+第 15 波  19.6 秒  活力 100  等級 11
+第 16 波  17.1 秒  活力 100  等級 12
+第 17 波   9.1 秒  活力 100  等級 12
+第 18 波  18.0 秒  活力 100  等級 13
+  進化 meteor_pounce
+  進化 lion_roar
+第 19 波  14.1 秒  活力 100  等級 14
+  頭目 black_knight
+第 20 波  15.6 秒  活力 100  等級 14
+  事件 purple_feather
+第 21 波  16.6 秒  活力 100  等級 15
+  進化 high_five
+第 22 波  16.9 秒  活力 100  等級 16
+第 23 波  12.6 秒  活力 100  等級 17
+第 24 波   8.5 秒  活力 100  等級 18
+  頭目 scarecrow_captain
+第 25 波  19.6 秒  活力 100  等級 19
+第 26 波  12.4 秒  活力 100  等級 19
+第 27 波  14.1 秒  活力 100  等級 20
+第 28 波   8.5 秒  活力 100  等級 21
+第 29 波  14.0 秒  活力 100  等級 22
+  頭目 black_knight
+第 30 波  19.6 秒  活力 100  等級 23
+清了 30 波;最佳紀錄 0;零食 819;等級 23;事件 2;進化 4;把戲 [&"gale_disc", &"arc_rune", &"starfall", &"starfall", &"roll", &"gale_disc", &"arc_rune", &"arc_rune", &"gale_disc", &"play_dead", &"dig", &"starfall", &"tornado_tail", &"dig", &"roll", &"roll", &"dig", &"meteor_pounce", &"lion_roar", &"sniff", &"sniff", &"sniff", &"high_five"]
+ENDLESS DONE

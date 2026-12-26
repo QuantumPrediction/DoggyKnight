@@ -115,11 +115,7 @@ func test_resumed_endless_run_does_not_repay_a_replayed_wave() -> void:
 	flow.start_endless()
 	assert_true(await wait_until(in_level))
 	var first := flow.get_session()
-	assert_true(await wait_until(func() -> bool:
-		if first.waves_cleared >= 1:
-			return true
-		_auto_step()
-		return false))
+	await _clear_endless_wave(first, 1)
 	var banked := read_save()
 	assert_eq(banked.profile.endless_checkpoint.completed, 1)
 	flow.queue_free()
@@ -139,10 +135,20 @@ func test_resumed_endless_run_does_not_repay_a_replayed_wave() -> void:
 	assert_eq(GameState.snacks, balance)
 	assert_eq(resumed.waves_cleared, 1)
 	assert_eq(read_save().profile.endless_checkpoint.get("completed", -1), 1)
-	assert_true(await wait_until(func() -> bool:
-		if resumed.waves_cleared >= 2:
-			return true
-		_auto_step()
-		return false))
+	await _clear_endless_wave(resumed, 2)
 	assert_eq(read_save().profile.endless_checkpoint.completed, 2)
 	assert_true(GameState.snacks > balance)
+
+
+func _clear_endless_wave(session: LevelSession, target: int) -> void:
+	# Groups arrive 4.5 game seconds apart. Keep the five-second gameplay budget
+	# even when a loaded host schedules fewer frames. Bound stalled clocks too.
+	var start := session.time_sec
+	var advanced := await wait_until(func() -> bool:
+		if session.waves_cleared >= target or session.time_sec - start > 5.0:
+			return true
+		_auto_step()
+		return false, 15.0)
+	assert_true(advanced, "Endless clock stalled while waiting for wave %d" % target)
+	assert_eq(session.waves_cleared, target)
+	assert_true(session.time_sec - start <= 5.0, "Endless wave exceeded five seconds of play")
