@@ -1,8 +1,67 @@
 # 《黃金騎士》目前進度
 
-## 2026-12-23 · `1.5.2` · Plan B Batch 3 — 最終 12 張戰場交件，全遊戲 36／36（100%）2K Retina 戰場制霸！（分支 `feat/v152-planb-batch3-final-12-arenas`，基準 `claude/sleepy-hawking-8cvkvl` @ `727e784`，Draft PR 待審未合併）
+## 2026-12-26 · 1.5.2 · iPhone 首次遊玩
 
-依擁有人核可（「pls proceed」），已先將前輪 **Track 1（[PR #84](https://github.com/QuantumPrediction/DoggyKnight/pull/84) @ `6625f0c`）** 與 **Track 2＋Track 3（[PR #86](https://github.com/QuantumPrediction/DoggyKnight/pull/86) @ `727e784`）** 於 CI 全綠後安全合併至主線 `claude/sleepy-hawking-8cvkvl`；隨即於繪圖配額重置後完成 **Plan B Batch 3（`v1.5.2`）**，將最後 **12 張**戰場全數升級為手繪水彩繪本風 2K Retina（**5 大 live SDK 旗標全數維持 `false`**，v13 存檔與 `ART_ORDER_01`–`04` 零更動）：
+[草稿 PR #97](https://github.com/QuantumPrediction/DoggyKnight/pull/97) 的 `fix/ios-release-readiness-152` 分支以 [d020120](https://github.com/QuantumPrediction/DoggyKnight/commit/d0201200205ba38e31cabb5d6b7ec3251a0dcb0f) 作為本輪遊戲版本。沒有合併、改動試玩站、啟用線上服務、簽署或上傳。候選識別碼 `com.quantumprediction.doggyknight` 及正式客服聯絡均待確認。
+
+- 渲染畫面推翻了故事背景覆蓋按鈕的推測，確認窄螢幕的翻譯換行會把拔劍按鈕推到畫面外。面板現依實際字寬重排並保留按鈕高度。24 組版面檢查涵蓋三語、兩個尺寸、模擬瀏海與成功狀態。另從遊戲包用模擬觸控驗證[首次遊玩與重開進度](validation/ios-offline-152/README.md)。
+- 最初 Intel 模擬器的四張圖全部只見啟動插畫。已將驗收從程序存活改為每次啟動連續兩張選單畫面。[首次通過加強檢查](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/51867719293/job/160357258344)後，d020120 亦通過未簽署原生編譯和模擬器兩次開啟。見[模擬器重開原圖](validation/ios-offline-152/iphone17-relaunch.png)。原生建置、模擬器、桌面遊玩和真機各自記錄。見[最新驗收與待辦](status/LINE_INT.md)及[GitHub 檢查](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/51872799414)。
+- 英日文商店名改用短標籤，移動教學讓路給危險警告。主選單不再為插畫後三個隱藏角色載入戰鬥圖。[匯出包對照](validation/ios-offline-152/title-memory.json)中，Linux 的 Godot 記憶體讀數在主選單減少 128.2 MiB，第一波時減少 26.0 MiB。真機差異未知。
+- [本輪驗收](status/LINE_INT.md)完成 8/12 項，繼續暫緩送審。簽署前需確認 Apple 團隊、正式 App 記錄與識別碼及四項 Actions 密鑰。公開客服仍待指定。其後按[實機檢查](../export/IOS.md)驗收安裝、首局、切換、音訊、長局效能與新手體驗，核對私隱、授權、分級和後台申報。
+
+## 2026-12-25 · 1.5.2 · iPhone 離線送審準備
+
+工作分支 `fix/ios-release-readiness-152` 的[草稿 PR #97](https://github.com/QuantumPrediction/DoggyKnight/pull/97)整合 #91 與 #96（含先前美術、劇情、營地及音訊）。最後遊戲程式修正 `1f7baf1` 已通過 iPhoneOS 原生編譯。其後調整模擬器架構檢查，結果見草稿 PR。預設分支與試玩站不變。沒有上傳 TestFlight、送審或啟用付款。
+
+- [12 項驗收及證據](status/LINE_INT.md)已完成 8 項，暫緩送審。復活存檔失敗可重試、背景不會誤恢復、無盡試煉不重複發獎，高清場景和故事各只快取兩張。另修正同意與撤回分析、模擬付款入口、字幕物件釋放、三語商店內容及匯出驗收。
+- [全新騎士連續 36 關、獨立四場邊境戰和存檔](validation/ios-offline-152)均通過自動遊玩檢查。片尾修正後 Godot 1,563 項、Python 26 項、Web 32 項及手機預檢 8 項全數通過。機器人、桌面算繪和模擬器各有測試限制。
+- [準備簽署](../export/IOS.md)前確認 Apple 帳號、App 記錄與識別碼、四項 Actions secrets 和客服聯絡。其後需簽署封存、TestFlight 分發、iPhone 實機驗收、真人試玩及[後台聲明](../store/app_privacy_answers.md)。嚴禁在 PR 和存檔內放入私人聯絡或金鑰。
+
+## 2026-12-24 · 1.5.2 · 首次離線 TestFlight 候選版
+
+修復分支 `fix/priority-1-testflight` 基於預設分支的 `aeb9657`，待草稿 PR 審查。美術工單 05 的第一批繪本另見 [PR #90](https://github.com/QuantumPrediction/DoggyKnight/pull/90)，未包含在本次匯出。
+
+- 修復崔斯坦在月光賢者尚未解鎖時無法出發的問題。提前解鎖需明確確認，存檔 v13 會一併保存支出和解鎖。進場失敗後可留在標題重試。
+- iPhone 首次啟動會依裝置選擇繁中、英文或日文，保留玩家手動設定。離線版可用遊戲資源兌換物品。通過第 1、2、3 章後，依序開放聖盾守衛、風暴術士、黎明騎士，此規則不會寫入付費權益。
+- 本機驗收通過 Godot 1544 項、Web 32 項、封裝測試 6 項及行動版預檢 8 項。已在 Linux 匯出未簽署 Xcode 專案並驗讀 180.72 MiB 的 iOS 資料包。[交接與驗證細節](status/LINE_INT.md)。
+- [下一步](../export/LAUNCH_RUNBOOK.md)為確認 Apple 帳號、App 紀錄及四項 GitHub Actions 密鑰，先在 macOS 簽署封存。上傳和 SDK 選項預設關閉。尚未簽署、上傳或完成 iPhone 真機驗收。
+
+## 2026-12-24 · 關閉時的音訊釋放與交叉淡出 · `fix/audio-shutdown-and-crossfade`
+
+從 [#95](https://github.com/QuantumPrediction/DoggyKnight/pull/95)（`1ac8a88`）分支，修正離開遊戲時混音器仍持有播放物件、零秒停播延遲，以及淡出剛好到達終點時的釋放時序。手機切到背景仍同步存檔，回到前景可繼續遊戲。詳見[整合紀錄](status/LINE_INT.md)。
+
+Godot 全套 1,538/1,538 通過。另跑接魚測試 12 輪、音樂測試 8 輪、主選單與關窗等退出檢查 15 次，均未重現殘留警告。下一步由擁有人審閱獨立草稿，再於 iPhone 驗證背景恢復、音訊中斷和快速切換場景。未啟用正式 SDK，未上傳 TestFlight，未合併。
+
+## 2026-12-24 · 接住跳跳魚與四位舊王頭像 · `fix/fish-catch-and-portrait-validation`
+
+從 [三語劇情 #94](https://github.com/QuantumPrediction/DoggyKnight/pull/94)（`6b6aabf`）分支。金毛沿岸跑動、躍起接魚，暫停與結算都以金魚作標記。營地網頁已換圖，舊版畫面留在驗收紀錄供對照。四位舊王保留繪本原色，依原畫和頭像檔案驗證。其餘 81 張像素圖繼續逐像素檢查。
+
+[24 組畫面對比](validation/fish-catch/README.md)與[整合紀錄](status/LINE_INT.md)已備妥。Godot 分組測試重跑後共 1,537/1,537 通過，繪本 39/39、行動預檢 8/8、網頁測試 32/32 通過。下一步由擁有人審閱獨立草稿，並在實機確認接魚手感與安全區。未合併、未啟用正式 SDK，未簽署或上傳 TestFlight。
+
+## 2026-12-24 · 第 4–5 章三語劇情 · `fix/story-shared-feast-i18n`
+
+以 [Wave 3 #93](https://github.com/QuantumPrediction/DoggyKnight/pull/93)（`65d9eb8`）為基準，修訂繁中、英文、日文各 8 句劇情與 1 則接魚提示。金毛分出最後一根骨頭，章魚王歸還食物，大家在海邊分享。貝德維爾留下守城，金毛與蘭斯洛特上山。現行劇本、工單 05 的三格場景說明及營地網頁已同步。
+
+三語四種視窗的 96 次對白與 12 次提示檢查通過，插畫 39/39、行動預檢 8/8、網頁 32/32 通過。Godot 全套 1533/1534 通過，既有四張頭像的調色盤測試在 #93 同樣失敗，詳見[整合紀錄](status/LINE_INT.md)。下一步由擁有人審閱獨立文字草稿，另處理頭像檢查與接魚舊圖。尚未合併或在 iOS 裝置上驗收。
+
+## 2026-12-24 · `1.5.2` · Art Work Order 05 — ChatGPT 2K 繪本插畫完整指揮框架交件（分支 `feat/v153-art-order-05-story-2k-framework`，基準 `claude/sleepy-hawking-8cvkvl` @ `aeb9657`，Draft PR 待審未合併）
+
+依擁有人視覺審閱裁決：先前試產之 Batch 4A（PR #88，淡彩墨線水彩風）與 ChatGPT 原先於 `story_1..6.png`、`round_table_homecoming.webp` 及 `ending_3.webp` 建立的「**溫潤金色厚塗水粉／油畫童話繪本風**」風格未對齊，已即時關閉並刪除 PR #88；並將 **PR #87（`v1.5.2` 全 36／36 戰場 2K 制霸）** 合併至主線（`@ aeb9657`），同時建立整套 **ChatGPT 專屬 2K 繪本自動化執行框架（Art Work Order 05）**，讓 ChatGPT 可零誤差完成剩餘全部 **38 張繪本原畫（含 `story_1..6.png` 37 格＋終幕 `round_table_homecoming`，達成全遊戲 39／39 繪本 100% 2K）**：
+
+- **單一事實來源規格與工單（[`docs/collab/ART_ORDER_05_STORY_2K_CANON.md`](collab/ART_ORDER_05_STORY_2K_CANON.md) ＋ [`docs/collab/art_order_05_spec.json`](collab/art_order_05_spec.json)）**：
+  - 鎖定完整 **風格基準聖經（Style Canon Bible）**、11 位主角／頭目造型連續性表（嚴禁人類五指手掌、`prologue_4` 農家金毛僅戴藍星領巾、嚴格保留 `ART_ORDER_03` 無劇透陣容），並規劃 3 波精準批次（**Wave 1 第 1–2 章 13 張** → **Wave 2 第 3–4 章 12 張** → **Wave 3 第 5–6 章與終幕 13 張**），工單頂端即附可直接複製貼上給 ChatGPT 的三波指揮 Prompt。
+- **一鍵自動化管線（[`tools/art/story_2k_pipeline.py`](../tools/art/story_2k_pipeline.py)）**：
+  - `--extract-refs` 自動由既有 `story_1..6.png` 與 `round_table_homecoming.webp` 裁出全部 38 格原圖參考（`<id>_ref.png`）＋風格基準圖 `_STYLE_ANCHOR_ending_3.png`＋各波 Prompt 清單；
+  - `--install` 自動檢核尺寸、以 `LANCZOS` 裁縮為精確 `1344×1008` RGB WebP Q94、產生 `mipmaps/generate=true` `.import` 檔並原子更新 `docs/HD_ART_MANIFEST.json`；
+  - `--audit` 除核對解析度／SHA-256／Manifest 外，並針對原畫比對色彩飽和度與明暗對比，防止再次漂移為淡彩風格；`--stitch` 一鍵合成前後對比圖。
+- **全章實機 OpenGL 擷取器與資料驅動回歸測試**：
+  - 新增 [`tools/capture_story_2k_audit.tscn`](../tools/capture_story_2k_audit.tscn)／[`.gd`](../tools/capture_story_2k_audit.gd) 讀取 `art_order_05_spec.json` 直接實機拍攝任意波次（涵蓋開場互動 `ExcaliburPullOverlay` 與第 1–6 章對話框）；
+  - [`tests/mobile/test_v130_planb_hd_visuals.gd`](../tests/mobile/test_v130_planb_hd_visuals.gd) 新增資料驅動測試 `test_art_order_05_spec_and_installed_hd_story_panels()`，往後 ChatGPT 每交一波即自動驗證全部已安裝 2K 繪本解析度與 Manifest，免動任何 GDScript 測試程式！
+- **驗證與安全狀態**：`story_2k_pipeline.py` `--extract-refs`（`13 + 12 + 13 = 38` 參考圖）與 `--audit`、`capture_story_2k_audit.tscn --wave=all` 實機 OpenGL 擷取、`test_v130_planb_hd_visuals`（`5/5 PASS`）、`preflight_mobile.py`（`8/8 PASS`）全數通過；**5 大 live SDK 旗標全數維持 `false`**。
+
+## 2026-12-23 · `1.5.2` · Plan B Batch 3 — 最終 12 張戰場交件，全遊戲 36／36（100%）2K Retina 戰場制霸！（[PR #87](https://github.com/QuantumPrediction/DoggyKnight/pull/87) 已合併至 `claude/sleepy-hawking-8cvkvl` @ `aeb9657`）
+
+依擁有人核可，已先將前輪 **Track 1（[PR #84](https://github.com/QuantumPrediction/DoggyKnight/pull/84) @ `6625f0c`）** 與 **Track 2＋Track 3（[PR #86](https://github.com/QuantumPrediction/DoggyKnight/pull/86) @ `727e784`）** 於 CI 全綠後安全合併至主線 `claude/sleepy-hawking-8cvkvl`；隨即完成 **Plan B Batch 3（`v1.5.2`）** 並於 Quality Gate CI（`51360412800`）綠燈後合併至 `aeb9657`（**5 大 live SDK 旗標全數維持 `false`**，v13 存檔與 `ART_ORDER_01`–`04` 零更動）：
 
 - **最後 12 張 2K 戰場全制霸（`1080×1920`，WebP Q94 `method=6`，`mipmaps/generate=true`，Git 增量 `+7.36 MiB`）**：
   - **第 4 章終章補齊（6／6）**：`sunken_palace`（海怪王座神殿）。

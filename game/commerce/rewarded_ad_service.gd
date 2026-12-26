@@ -59,18 +59,20 @@ static func can_offer(profile: Dictionary, placement: StringName, ads_available:
 		path: String = STATE_PATH, day_override: String = "") -> bool:
 	if DAILY_CAPS.has(placement) and remaining_today(placement, path, day_override) <= 0:
 		return false
-	return is_ad_free(profile) or ads_available
+	return not EntitlementResolver.offline_ios() and (is_ad_free(profile) or ads_available)
 
 
 static func can_offer_daily_supply(profile: Dictionary, ads_available: bool = PlatformAds.ENABLED,
 		path: String = STATE_PATH, day_override: String = "") -> bool:
 	# Show daily supply card when player is Ad-Free VIP (even if remaining=0 so they see Done Today)
 	# OR when live rewarded ads are enabled.
-	return is_ad_free(profile) or ads_available
+	return not EntitlementResolver.offline_ios() and (is_ad_free(profile) or ads_available)
 
 
 static func claim_daily_supply(snapshot: Dictionary, ads_available: bool = PlatformAds.ENABLED,
 		ad_completed: bool = false, path: String = STATE_PATH, day_override: String = "") -> Dictionary:
+	if EntitlementResolver.offline_ios():
+		return {"ok": false, "reason": "unavailable"}
 	var profile: Dictionary = snapshot.get("profile", {})
 	var equipment: Dictionary = snapshot.get("equipment", {})
 	if remaining_today(PLACEMENT_DAILY_SUPPLY, path, day_override) <= 0:
@@ -97,7 +99,7 @@ static func can_offer_revive(profile: Dictionary, revive_used: bool,
 		ads_available: bool = PlatformAds.ENABLED) -> bool:
 	if revive_used:
 		return false
-	return is_ad_free(profile) or ads_available
+	return not EntitlementResolver.offline_ios() and (is_ad_free(profile) or ads_available)
 
 
 static func claim_double_victory(snapshot: Dictionary, base_coins: int,
@@ -105,6 +107,8 @@ static func claim_double_victory(snapshot: Dictionary, base_coins: int,
 		path: String = STATE_PATH, day_override: String = "") -> Dictionary:
 	if base_coins <= 0:
 		return {"ok": false, "reason": "no_reward"}
+	if EntitlementResolver.offline_ios():
+		return {"ok": false, "reason": "unavailable"}
 	var profile: Dictionary = snapshot.get("profile", {})
 	var equipment: Dictionary = snapshot.get("equipment", {})
 	if remaining_today(PLACEMENT_DOUBLE_VICTORY, path, day_override) <= 0:

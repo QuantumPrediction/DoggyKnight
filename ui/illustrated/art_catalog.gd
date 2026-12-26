@@ -247,17 +247,9 @@ static func world(chapter: int, level: int) -> Texture2D:
 	var c := clampi(chapter, 1, 6)
 	var rooms: Array = WORLDS[c - 1]
 	var l := clampi(level, 0, rooms.size() - 1)
-	var hd_key := "hd_world:%d:%d" % [c, l]
-	if _cells.has(hd_key):
-		return _cells[hd_key] as Texture2D
-	var hd_sheet := HdArt.arena(String(rooms[l]))
-	if hd_sheet != null:
-		var wrapped := AtlasTexture.new()
-		wrapped.atlas = hd_sheet
-		wrapped.region = Rect2(Vector2.ZERO, hd_sheet.get_size())
-		wrapped.filter_clip = true
-		_cells[hd_key] = wrapped
-		return wrapped
+	var hd_page := HdArt.arena_page(String(rooms[l]))
+	if hd_page != null:
+		return hd_page
 	return cell("chapter_%d" % c, l % 3, l / 3, 3, 2)
 
 const HUD_EMBLEMS: Dictionary = {

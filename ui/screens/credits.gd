@@ -304,6 +304,7 @@ func _heading(text: String, width: float) -> Control:
 	ribbon.theme_type_variation = &"Ribbon"
 	var l := UiKit.label(text, &"LabelLight")
 	if l.get_minimum_size().x > width - 24.0:
+		l.free()  # The unparented measuring label is not owned by the ribbon.
 		l = UiKit.wrapped_label(text, width - 24.0, &"LabelLight", HORIZONTAL_ALIGNMENT_CENTER)
 	ribbon.add_child(l)
 	var row := CenterContainer.new()

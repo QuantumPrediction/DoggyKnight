@@ -301,7 +301,7 @@ func close() -> void:
 	hide()
 	closed.emit()
 	if get_tree().current_scene == self:
-		get_tree().quit()
+		AppLifecycle.request_quit()
 	else:
 		queue_free()
 

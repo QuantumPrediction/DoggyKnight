@@ -67,7 +67,7 @@ func _good_items() -> Array[Dictionary]:
 	return _game.items.filter(func(it: Dictionary) -> bool: return int(it["kind"]) != FishMinigame.Kind.BOOT)
 
 
-func test_victory_card_stays_above_the_bowl_while_goldie_jumps() -> void:
+func test_victory_card_stays_above_goldie_while_he_jumps() -> void:
 	_start_playing()
 	_bot_play()
 	_game.step(_game.config.results_delay_sec + 0.01)
@@ -79,7 +79,32 @@ func test_victory_card_stays_above_the_bowl_while_goldie_jumps() -> void:
 	for i in 60:
 		_game.step(FRAME)
 		assert_eq(card.get_rect(), panel)
-		assert_true(panel.end.y < _game.bowl_center().y)
+		assert_true(panel.end.y < _game.catch_center().y)
+
+
+func test_fish_props_and_goldfish_result_stamp_use_their_own_atlases() -> void:
+	assert_eq(CampPropArt.SHEET.get_size(), Vector2(1536, 512))
+	assert_eq(CampPropArt.REGIONS.size(), 3)
+	for kind in [FishMinigame.Kind.FISH, FishMinigame.Kind.GOLDEN, FishMinigame.Kind.BOOT]:
+		var prop := CampPropArt.prop(kind) as AtlasTexture
+		assert_not_null(prop)
+		if prop != null:
+			assert_eq(prop.atlas, CampPropArt.SHEET)
+			assert_true(prop.region.has_area())
+			assert_true(Rect2(Vector2.ZERO, CampPropArt.SHEET.get_size()).encloses(prop.region))
+	assert_null(CampPropArt.prop(3), "An invalid index must not silently select another prop")
+	_start_playing()
+	_game.step(_game.time_left)
+	_game.step(_game.config.results_delay_sec + 0.01)
+	var keepsake := _game.find_child("Keepsake", true, false) as TextureRect
+	assert_not_null(keepsake)
+	if keepsake == null:
+		return
+	var stamp := keepsake.texture as AtlasTexture
+	assert_not_null(stamp)
+	if stamp != null:
+		assert_eq(stamp.atlas, CampResultCard.ART)
+		assert_eq(stamp.region, Rect2(512, 0, 256, 256))
 
 
 func _rng(seed: int) -> RandomNumberGenerator:
@@ -179,7 +204,7 @@ func test_bot_catches_everything_for_100_and_three_stars() -> void:
 	assert_eq(GameState.next_level_bonus, 0.15, "和其他小遊戲一樣影響下一關加成(MinigameGrading)")
 	assert_true(GameState.vigor > 10, "活力回復")
 	assert_eq(_game.rewards.get("snacks", 0), 10, "零食")
-	assert_eq(_game.goldie_animation(), &"victory", "三星:金毛舉著碗歡呼")
+	assert_eq(_game.goldie_animation(), &"victory", "三星：金毛跳起來歡呼")
 
 
 func test_bot_wins_on_every_seed() -> void:
@@ -209,12 +234,18 @@ func test_catch_window_perfect_good_miss() -> void:
 	assert_eq(_game.points, base_points + cfg.perfect_bonus)
 	var second := good[1]
 	var points_before := _game.points
-	assert_eq(_hold_until_judged(second, _game.item_x(second) + cfg.perfect_half_width + 3.0), FishMinigame.Hit.GOOD, "碗邊:好!")
+	var midpoint := (_game.goldie_range().x + _game.goldie_range().y) * 0.5
+	var edge := _game.item_x(second) + (cfg.catch_half_width if _game.item_x(second) <= midpoint else -cfg.catch_half_width)
+	assert_eq(_hold_until_judged(second, edge), FishMinigame.Hit.GOOD, "接魚範圍邊緣：好！")
 	var second_points := cfg.golden_points if int(second["kind"]) == FishMinigame.Kind.GOLDEN else cfg.fish_points
 	assert_eq(_game.points - points_before, second_points, "好!沒有完美的加分")
 	assert_eq(_game.combo, 2)
 	var third := good[2]
-	assert_eq(_hold_until_judged(third, _game.item_x(third) + cfg.catch_half_width + 3.0), FishMinigame.Hit.MISS, "差太遠:噗通!")
+	var recent := _game._recent_catches.duplicate()
+	var outside := _game.item_x(third) + (cfg.catch_half_width + 1.0) * (1 if _game.item_x(third) <= midpoint else -1)
+	assert_eq(_hold_until_judged(third, outside), FishMinigame.Hit.MISS, "差太遠:噗通!")
+	assert_eq(_game._recent_catches, recent)
+	assert_ne(_game.goldie_animation(), &"catch")
 	assert_eq(_game.misses, 1)
 	assert_eq(_game.combo, 0, "漏接打斷連續")
 	assert_eq(_game.caught, 2)
@@ -252,9 +283,12 @@ func test_boot_catch_is_cute_and_breaks_combo() -> void:
 			break
 	_bot_play(float(boot["land"]) - 0.1)
 	var combo_before := _game.combo
+	var recent := _game._recent_catches.duplicate()
 	assert_true(combo_before > 0, "靴子之前已經接到幾條魚")
 	assert_eq(_hold_until_judged(boot, _game.item_x(boot)), FishMinigame.Hit.BOOT, "站在靴子下面:接到靴子")
 	assert_eq(_game.boots, 1)
+	assert_eq(_game._recent_catches, recent)
+	assert_ne(_game.goldie_animation(), &"catch")
 	assert_eq(_game.combo, 0, "呸!連續中斷")
 	assert_eq(Haptics.last_kind, &"light", "輕震(不是受傷)")
 	assert_eq(_game.caught + _game.misses, _good_items().filter(func(it: Dictionary) -> bool:
@@ -362,9 +396,12 @@ func test_layout_fits_every_phone() -> void:
 				"%s:金毛離左右邊緣夠遠(%s)" % [label, range_x])
 			for x: float in [range_x.x, range_x.y]:
 				_game.goldie_x = x
-				var bowl := _game.bowl_center()
-				assert_true(safe.grow(-2.0).has_point(bowl + Vector2(-12, 0)) and safe.grow(-2.0).has_point(bowl + Vector2(12, 0)),
-					"%s:碗在安全區內" % label)
+				var center := _game.catch_center()
+				assert_eq(center, Vector2(x, _game.catch_y()))
+				assert_almost_eq(center.y, _game._feet_y - 65.0)
+				var edge := Vector2(cfg.catch_half_width, 0)
+				assert_true(safe.grow(-2.0).has_point(center - edge) and safe.grow(-2.0).has_point(center + edge),
+					"%s：接魚範圍在安全區內" % label)
 			var zone := _game.touch_zone()
 			assert_true(safe.encloses(zone), "%s:拖曳範圍在安全區內" % label)
 			assert_true(zone.end.y <= safe.end.y - cfg.touch_bottom_margin + 0.01, "%s:避開底部手勢區" % label)
@@ -448,7 +485,37 @@ func test_every_minigame_can_play_itself_with_bot_step() -> void:
 		await wait_frames(1)
 
 
-func test_painted_bowl_uses_only_actual_catches_and_forgets_the_previous_run() -> void:
+func test_goldie_catches_on_landing_and_pauses_mid_catch() -> void:
+	_start_playing()
+	var fish := _good_items()
+	assert_eq(_game.goldie_animation(), &"idle")
+	assert_eq(_hold_until_judged(fish[0], _game.item_x(fish[0])), FishMinigame.Hit.PERFECT)
+	assert_eq(_game.goldie_animation(), &"catch")
+	assert_eq(_game._recent_catches, [fish[0].kind])
+	var elapsed := _game.play_elapsed
+	var pose := _game._goldie.frame
+	var progress := _game._goldie.frame_progress
+	_game.pause_game()
+	_game.step(1.0)
+	await wait_frames(2)
+	assert_eq(_game.play_elapsed, elapsed)
+	assert_eq(_game.goldie_animation(), &"catch")
+	assert_eq(_game._goldie.frame, pose)
+	assert_almost_eq(_game._goldie.frame_progress, progress)
+	_game.resume_game()
+	_game.step(0.1)
+	assert_eq(_game.goldie_animation(), &"catch")
+	_game.step(0.2)
+	assert_eq(_game.goldie_animation(), &"idle")
+	assert_eq(_game.caught, 1)
+	assert_eq(_hold_until_judged(fish[1], _game.item_x(fish[1])), FishMinigame.Hit.PERFECT)
+	assert_eq(_game.goldie_animation(), &"catch")
+	_game.start()
+	assert_eq(_game.goldie_animation(), &"idle")
+	assert_true(_game._recent_catches.is_empty())
+
+
+func test_recent_catches_show_only_the_latest_six_fish_and_reset() -> void:
 	_start_playing()
 	_game.items.clear()
 	for kind: int in [1, 0, 0, 0, 0, 1, 2, 0, 1]:
@@ -456,11 +523,11 @@ func test_painted_bowl_uses_only_actual_catches_and_forgets_the_previous_run() -
 			"kind": kind, "result": FishMinigame.Hit.NONE, "judged_at": -1.0}
 		_game.items.append(item)
 		_game._judge(_game.items.size() - 1, _game.item_x(item))
-	assert_eq(_game._bowl_kinds, [0, 0, 0, 1, 0, 1])
+	assert_eq(_game._recent_catches, [0, 0, 0, 1, 0, 1])
 	assert_eq(_game.goldens, 3)
 	assert_eq(_game.caught, 8)
 	_game.start()
-	assert_true(_game._bowl_kinds.is_empty())
+	assert_true(_game._recent_catches.is_empty())
 
 
 func test_moving_catch_is_sampled_when_the_fish_lands_at_different_frame_rates() -> void:

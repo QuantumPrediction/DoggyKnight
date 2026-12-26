@@ -95,11 +95,40 @@ func test_arc1_four_foreshadowing_lines_are_compiled_and_localized() -> void:
 			assert_ne(_tr_in(lang, key), key, "%s 有 %s 譯文" % [key, lang])
 
 
-func test_old_king_portraits_and_hero_lore_origins() -> void:
+func test_old_king_portraits_resolve_their_own_painted_idle_frames() -> void:
+	# The dialogue box reuses one TextureRect when the speaker changes.
+	var portrait := UiKit.texture_rect(null)
+	portrait.size = Vector2(48, 48)
+	add_child(portrait)
 	for boss_id in OLD_KINGS:
 		var tex := load("res://assets/portraits/%s/normal.png" % boss_id) as Texture2D
 		assert_not_null(tex, "%s 頭像可載入" % boss_id)
+		if tex == null:
+			continue
 		assert_eq(tex.get_size(), Vector2(48, 48), "%s 頭像為 48x48" % boss_id)
+		portrait.texture = tex
+		await wait_frames(2)
+		var surface := portrait.get_node_or_null("IllustratedSurface")
+		assert_not_null(surface, boss_id)
+		if surface == null:
+			continue
+		assert_eq(surface.get("_kind"), "portrait", boss_id)
+		var idle := surface.get("_tex") as AtlasTexture
+		assert_not_null(idle, boss_id)
+		if idle == null:
+			continue
+		assert_eq(idle, StoryArt.actor(boss_id, 0), boss_id)
+		assert_eq(idle.atlas.resource_path, "res://assets/illustrated/bosses/%s.webp" % boss_id)
+		assert_eq(idle.atlas.get_size(), Vector2(1280, 320), boss_id)
+		var sharp := StoryArt.fine(idle) as AtlasTexture
+		assert_not_null(sharp, boss_id)
+		if sharp != null:
+			assert_eq(sharp.atlas.resource_path, "res://assets/illustrated/hd/sprites/bosses/%s.webp" % boss_id)
+			assert_eq(sharp.region, Rect2(idle.region.position * 2, idle.region.size * 2), boss_id)
+	portrait.free()
+
+
+func test_hero_lore_origins() -> void:
 	for cid in Characters.IDS:
 		var data := Characters.get_data(cid)
 		assert_true(data.lore_key != "", "%s 有圖鑑來歷鍵" % cid)

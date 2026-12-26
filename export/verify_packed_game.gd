@@ -21,6 +21,13 @@ func _check_pastimes() -> bool:
 		if artwork == null or artwork.get_width() <= 0:
 			push_error("Missing workshop painting in release: " + id)
 			return false
+	var angler := load("res://game/minigames/fish/fish_goldie.tres") as SpriteFrames
+	var fish_props := load("res://assets/illustrated/camp/pastime_props.png") as Texture2D
+	if angler == null or fish_props == null or fish_props.get_size() != Vector2(1536, 512):
+		return false
+	for pose in [&"idle", &"ready", &"catch", &"run", &"victory"]:
+		if not angler.has_animation(pose) or angler.get_frame_count(pose) != (4 if pose == &"run" else 1):
+			return false
 	var release_locale := TranslationServer.get_locale()
 	var translated_vows := {"zh_TW": "守護同伴", "en": "Guard friends", "ja": "仲間を守る"}
 	for language: String in translated_vows:
@@ -53,6 +60,9 @@ func _check_pastimes() -> bool:
 		var title := game.find_child("Activity", true, false) as Label
 		var expected: String = {"scroll": "王室卷軸", "wake": "叫醒騎士", "fish": "跳跳魚"}[id]
 		if back == null or title == null or stamp == null or back.text != "返回營地" or back.disabled or title.text != expected or stamp.texture.atlas != keepsakes:
+			scene.free()
+			return false
+		if id == "fish" and stamp.texture.region != Rect2(512, 0, 256, 256):
 			scene.free()
 			return false
 		back.pressed.emit()
@@ -676,9 +686,64 @@ func _check() -> void:
 	print("PACK_OK: 6 chapters, %d levels with opening and aftermath, illustrated epilogue, 4 companions and shield echo, %d illustrated textures, production UI, %d music layers match the source audio packets; tests excluded" % [checked, art_count, score_layers])
 	pause.queue_free()
 	await process_frame
-	quit(0)
+	# Packed visits leave music and short effects playing. Like the actual game,
+	# let the mixer retire the last voices before tearing down the SceneTree.
+	root.get_node("AppLifecycle").call(&"request_quit", 0)
+
+func _check_offline_ios_shop() -> bool:
+	var flow = load("res://game/flow/main.tscn").instantiate()
+	root.add_child(flow)
+	await process_frame
+	var valid: bool = not flow.purchases.is_mock()
+	for launcher in ["ShopButton", "SettingsButton"]:
+		var button := flow.get_screen().find_child(launcher, true, false) as Button
+		if button == null or button.disabled:
+			valid = false
+			break
+		button.pressed.emit()
+		await process_frame
+		var panel: Control = flow._commerce_panel
+		if panel == null:
+			valid = false
+			break
+		for name in ["RestorePurchases", "MockOutcome", "Tab_featured", "Tab_heroes", "Product_*"]:
+			if panel.find_child(name, true, false) != null:
+				push_error("Unexpected offline control: " + name)
+				valid = false
+		for child in panel.find_children("*", "Button", true, false):
+			if child.text == tr("UI_SHOP_TRY_MOCK"):
+				valid = false
+		if launcher == "ShopButton":
+			for tab in ["Tab_currency", "Tab_growth"]:
+				var option := panel.find_child(tab, true, false) as Button
+				if option == null or not option.visible:
+					valid = false
+					break
+				option.pressed.emit()
+				await process_frame
+				valid = valid and panel.find_child("Product_*", true, false) == null
+		else:
+			var policy := panel.find_child("PrivacyPolicyButton", true, false) as Button
+			if policy == null:
+				valid = false
+				break
+			policy.pressed.emit()
+			await process_frame
+			for name in ["PrivacyInfoCard", "OnlinePrivacyPolicy", "PublicSupport"]:
+				valid = valid and panel.find_child(name, true, false) != null
+		flow._close_commerce()
+		await process_frame
+		valid = valid and flow._commerce_panel == null
+	flow.free()
+	await process_frame
+	if valid:
+		print("MOBILE_SHOP_OK offline iOS, earned exchanges, policy and support, no mock or purchase UI")
+	return valid
+
 
 func _check_mobile_shop() -> bool:
+	if OS.has_feature("ios") or OS.has_feature("offline_ios"):
+		return await _check_offline_ios_shop()
 	var catalog = load("res://game/commerce/commerce_catalog.gd")
 	var mock_store = load("res://game/flow/commerce_mock_save_store.gd")
 	var store_type = load("res://game/flow/save_store.gd")
@@ -785,7 +850,9 @@ func _check_journal() -> bool:
 
 func _journal_region(tex: AtlasTexture) -> Dictionary:
 	var r := tex.region
-	return {"sheet": tex.atlas.resource_path.get_file(), "box": [r.position.x, r.position.y, r.end.x, r.end.y]}
+	# Preserve the exact subdirectory of HD paintings in the web journal.
+	var sheet := tex.atlas.resource_path.trim_prefix("res://assets/illustrated/")
+	return {"sheet": sheet, "box": [r.position.x, r.position.y, r.end.x, r.end.y]}
 
 func _check_morgana_spells() -> bool:
 	var sign_art := load("res://assets/illustrated/bosses/morgana_spell_seals.webp") as Texture2D

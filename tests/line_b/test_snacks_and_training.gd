@@ -132,6 +132,7 @@ func test_normal_chest_heals_or_gives_snacks() -> void:
 	make_flow()
 	await wait_frames(1)
 	assert_true(await start_new_game())
+	var chosen := watch_signal(EventBus.trick_chosen)
 	var e := _economy()
 	GameState.snacks = 0
 	EventBus.chest_collected.emit(0)
@@ -148,26 +149,34 @@ func test_normal_chest_heals_or_gives_snacks() -> void:
 		elif GameState.snacks > snacks:
 			snacked += 1
 	assert_true(healed > 0 and snacked > 0, "回復與零食都會出現(%d / %d)" % [healed, snacked])
-	assert_false(flow.is_trick_choice_open(), "普通寶箱不給把戲")
+	assert_eq(chosen.count, 0, "普通寶箱不給把戲")
+	assert_true(GameState.active_tricks.is_empty())
+	assert_false(get_tree().paused)
 
 
-func test_elite_chest_offers_a_trick_choice() -> void:
+func test_elite_and_boss_chests_apply_upgrades_without_pausing() -> void:
 	make_flow()
 	await wait_frames(1)
 	assert_true(await start_new_game())
 	var offered := watch_signal(EventBus.trick_offered)
+	var chosen := watch_signal(EventBus.trick_chosen)
+	var expected_count := 0
+	var snacks := 0
 	GameState.snacks = 0
-	EventBus.chest_collected.emit(1)
-	assert_true(flow.is_trick_choice_open(), "精英寶箱:把戲三選一")
-	assert_true(get_tree().paused)
-	await wait_frames(1)
-	assert_eq(offered.count, 1)
-	assert_eq(GameState.snacks, _economy().chest_snack_amount(1))
-	var options: Array = offered.last_args()[0]
-	EventBus.trick_chosen.emit((options[0] as TrickData).id)
-	assert_false(flow.is_trick_choice_open())
+	for tier in [1, 2]:
+		EventBus.chest_collected.emit(tier)
+		expected_count += _economy().chest_choice_count(tier)
+		snacks += _economy().chest_snack_amount(tier)
+		assert_eq(chosen.count, expected_count)
+		assert_eq(GameState.snacks, snacks)
+		assert_eq(flow.progression.tricks_this_level.size(), expected_count)
+		assert_eq(GameState.active_tricks, flow.progression.tricks_this_level)
+		assert_false(get_tree().paused)
+		assert_false(flow.is_choice_open())
+	await wait_frames(2)
+	assert_eq(chosen.count, 2)
+	assert_eq(offered.count, 0)
 	assert_false(get_tree().paused)
-	assert_eq(flow.progression.tricks_this_level.size(), 1)
 
 
 func test_chest_outside_a_level_is_ignored() -> void:
@@ -269,10 +278,12 @@ func test_boss_chest_after_the_fight_becomes_snacks() -> void:
 	rewards.setup(_economy(), progression, 5)
 	add_child(rewards)
 	rewards.begin_level()         # 寶箱還算(結算畫面之前)
-	progression.end_level()       # 但已經不能選把戲
+	progression.end_level()       # 戰鬥結束後把戲獎勵改發零食
+	var chosen := watch_signal(EventBus.trick_chosen)
 	GameState.snacks = 0
 	EventBus.chest_collected.emit(2)
-	assert_false(progression.is_choice_open())
+	assert_eq(chosen.count, 0)
+	assert_true(progression.tricks_this_level.is_empty())
 	assert_eq(GameState.snacks, _economy().chest_snack_amount(2) * 2, "把戲換成零食")
 	EventBus.snack_collected.emit(1)
 	assert_eq(GameState.vigor, GameState.player_stats.max_vigor, "B 線不做挖寶的回復(A 線做)")

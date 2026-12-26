@@ -41,6 +41,6 @@ func _ready() -> void:
 		adventure.start_endless()
 		adventure.state_changed.connect(func(state: FlowMain.State) -> void:
 			if state == FlowMain.State.TITLE and get_tree().current_scene == self:
-				get_tree().quit())
+				AppLifecycle.request_quit())
 	else:
 		adventure.continue_game()

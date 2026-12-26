@@ -136,7 +136,8 @@ def package(raw, site, journal_index):
     shutil.copy2(WEB / "camp/index.html", camp / "index.html")
     for image in ("company.webp", "tristan.webp", "merlin.webp", "round-table.webp"):
         shutil.copy2(ROOT / "docs/validation/camp-company/frames" / image, camp / image)
-    for activity in ("scroll", "wake", "fish"):
+    shutil.copy2(WEB / "camp/fish.webp", camp / "fish.webp")
+    for activity in ("scroll", "wake"):
         image = activity + ".webp"
         shutil.copy2(ROOT / "docs/validation/camp-workshop-v33/frames" / image, camp / image)
     shutil.copy2(ROOT / "docs/validation/camp-workshop-v33/frames/battle-motion.webp", camp / "battle-motion.webp")

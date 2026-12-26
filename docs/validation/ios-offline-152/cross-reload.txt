@@ -1,0 +1,24 @@
+Game d020120. Isolated Linux PCK with offline_ios, Godot 4.7.2 headless.
+Three earlier test profiles from the 5385864 first-play probe.
+Each process opened its own copy and clicked Continue once.
+Columns: initial action, requested resolution, requested locale, result.
+This verifies progress and local achievement only. No native iPhone install or visual check.
+
+hold  360x640  zh_TW  REOPEN true started=["1-1"] dialogs=["l1_before"] trophy=true
+hold  360x640  en     REOPEN true started=["1-1"] dialogs=["l1_before"] trophy=true
+hold  360x640  ja     REOPEN true started=["1-1"] dialogs=["l1_before"] trophy=true
+hold  390x844  zh_TW  REOPEN true started=["1-1"] dialogs=["l1_before"] trophy=true
+hold  390x844  en     REOPEN true started=["1-1"] dialogs=["l1_before"] trophy=true
+hold  390x844  ja     REOPEN true started=["1-1"] dialogs=["l1_before"] trophy=true
+skip  360x640  zh_TW  REOPEN true started=["1-1"] dialogs=["l1_before"] trophy=false
+skip  360x640  en     REOPEN true started=["1-1"] dialogs=["l1_before"] trophy=false
+skip  360x640  ja     REOPEN true started=["1-1"] dialogs=["l1_before"] trophy=false
+skip  390x844  zh_TW  REOPEN true started=["1-1"] dialogs=["l1_before"] trophy=false
+skip  390x844  en     REOPEN true started=["1-1"] dialogs=["l1_before"] trophy=false
+skip  390x844  ja     REOPEN true started=["1-1"] dialogs=["l1_before"] trophy=false
+tap   360x640  zh_TW  REOPEN true started=["1-1"] dialogs=["l1_before"] trophy=true
+tap   360x640  en     REOPEN true started=["1-1"] dialogs=["l1_before"] trophy=true
+tap   360x640  ja     REOPEN true started=["1-1"] dialogs=["l1_before"] trophy=true
+tap   390x844  zh_TW  REOPEN true started=["1-1"] dialogs=["l1_before"] trophy=true
+tap   390x844  en     REOPEN true started=["1-1"] dialogs=["l1_before"] trophy=true
+tap   390x844  ja     REOPEN true started=["1-1"] dialogs=["l1_before"] trophy=true

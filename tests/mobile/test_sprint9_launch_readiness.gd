@@ -142,6 +142,17 @@ func test_shop_forge_odds_disclosure_card_toggles_cleanly_in_all_locales() -> vo
 		assert_null(shop.find_child("ForgeOddsCard", true, false), "Second toggle must collapse ForgeOddsCard in %s" % loc)
 
 
+func test_offline_policy_links_use_the_current_language() -> void:
+	var previous := LocaleService.current_locale()
+	for code: String in ["zh_TW", "en", "ja"]:
+		LocaleService.apply_locale(code, false)
+		var suffix := "zh-Hant" if code == "zh_TW" else code
+		assert_true(PurchaseSettings.policy_url().ends_with("/store/privacy_policy_" + suffix + ".md"))
+		assert_true(tr("UI_IOS_PRIVACY").contains("256"))
+		assert_true(tr("UI_IOS_PRIVACY").contains("GitHub"))
+	LocaleService.apply_locale(previous, false)
+
+
 func test_purchase_settings_privacy_consent_and_policy_fit_safe_areas() -> void:
 	var store := CommerceMockSaveStore.new()
 	store.delete()

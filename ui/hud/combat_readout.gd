@@ -17,6 +17,7 @@ var accent := Color("b8ddcd")
 var warning_active: bool = false
 var counter_active: bool = false
 var _ended: bool = false
+var _tutorial: Control
 var _hero: StringName = &""
 var _panel := StyleBoxFlat.new()
 
@@ -49,6 +50,21 @@ func _label(at: Vector2, font_size: int = 6, row_height: float = 8.0) -> Label:
 	# otherwise leaves a taller control even after the font is made smaller.
 	label.size = Vector2(WIDTH - 8, row_height)
 	return label
+
+# The movement lesson uses the same space as the routine attack readout.
+# Urgent warnings and counters must still be shown, even with a compact HUD.
+func follow_tutorial(prompt: Control) -> void:
+	_tutorial = prompt
+	prompt.tree_exiting.connect(_end_tutorial, CONNECT_ONE_SHOT)
+	if not status.is_empty():
+		_render()
+
+
+func _end_tutorial() -> void:
+	_tutorial = null
+	if not status.is_empty():
+		_render()
+
 
 func _on_status(value: Dictionary) -> void:
 	status = value.duplicate()
@@ -126,7 +142,10 @@ func _render() -> void:
 		_: dodge.text = tr("UI_TACTIC_ROLL_READY")
 	if warning_active and status.roll in [&"absent", &"moving"]:
 		dodge.text = tr("UI_EVADE_RESUME")
-	visible = not ControlsConfig.compact_hud() or warning_active or counter_active
+	var urgent := warning_active or counter_active
+	if is_instance_valid(_tutorial):
+		_tutorial.visible = not urgent
+	visible = urgent or (not is_instance_valid(_tutorial) and not ControlsConfig.compact_hud())
 	queue_redraw()
 	if was_warning != warning_active:
 		warning_changed.emit(warning_active)

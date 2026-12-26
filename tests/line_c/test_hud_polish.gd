@@ -119,6 +119,71 @@ func test_level_up_pop_text() -> void:
 	assert_eq(pop.text, tr("UI_LEVEL_POP") % 7)
 
 
+func test_trick_gain_shows_applied_rank_then_restores_boss_header() -> void:
+	var previous := GameState.active_tricks.duplicate()
+	var mode := GameState.mode
+	GameState.mode = &"story"
+	EventBus.level_started.emit(&"1-6")
+	EventBus.boss_hp_changed.emit(300, 300)
+	EventBus.leveled_up.emit(6)
+	GameState.active_tricks.assign([&"bark", &"bark"])
+	EventBus.trick_chosen.emit(&"bark")
+	var pop: Label = hud.get("level_pop")
+	var character: Label = hud.get("character_label")
+	assert_true(pop.visible)
+	assert_eq(pop.text, tr("TRICK_BARK_NAME") + " " + (tr("UI_TRICK_LEVEL") % 2))
+	assert_eq(pop.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	assert_false(character.visible)
+	var fade: Tween = hud.get("_pop_tween")
+	fade.pause()
+	fade.custom_step(2.0)
+	assert_false(pop.visible)
+	assert_true(character.visible)
+	GameState.active_tricks.assign([&"lion_roar"])
+	EventBus.trick_evolved.emit(&"lion_roar")
+	EventBus.trick_chosen.emit(&"lion_roar")
+	assert_true((hud.get("evolution") as EvolutionShow).is_playing())
+	assert_false(pop.visible, "進化已有演出，不重複顯示把戲等級")
+	GameState.active_tricks.assign(previous)
+	GameState.mode = mode
+
+
+func test_localized_trick_gain_fits_wallet_without_covering_warnings() -> void:
+	var previous := GameState.active_tricks.duplicate()
+	var old_mode := GameState.mode
+	var old_locale := TranslationServer.get_locale()
+	GameState.active_tricks.assign([&"dig", &"dig", &"dig"])
+	var pop: Label = hud.get("level_pop")
+	var plate: Control = hud.get("_plate")
+	for mode: StringName in [&"story", &"endless"]:
+		GameState.mode = mode
+		EventBus.level_started.emit(&"endless" if mode == &"endless" else &"1-4")
+		if mode == &"endless":
+			EventBus.wave_started.emit(121, 0)
+		EventBus.boss_hp_changed.emit(500, 500)
+		EventBus.boss_intent_changed.emit(&"scarecrow_captain", &"throw", 1.0)
+		for locale: String in ["zh_TW", "ja", "en"]:
+			TranslationServer.set_locale(locale)
+			EventBus.trick_chosen.emit(&"dig")
+			assert_eq(pop.text, tr("TRICK_DIG_NAME") + " " + (tr("UI_TRICK_LEVEL") % 3))
+			for total: int in [999, 1234567]:
+				hud.call("set_snacks", total, false)
+				hud.call("apply_layout", Rect2(0, 24, 180, 286), Rect2(0, 0, 180, 320))
+				assert_true(pop.visible and plate.get_rect().encloses(pop.get_rect()))
+				var font := pop.get_theme_font(&"font")
+				var point := pop.get_theme_font_size(&"font_size")
+				assert_true(font.get_string_size(pop.text, HORIZONTAL_ALIGNMENT_LEFT, -1, point).x <= pop.size.x)
+				for field in ["vigor_bar", "exp_bar", "loyalty_bar", "snack_label", "snack_icon",
+						"wave_label", "wave_icon", "best_label", "best_icon", "pause_button",
+						"character_label", "boss_bar", "boss_tactic", "combat_readout"]:
+					var other := hud.get(field) as Control
+					if other.visible:
+						assert_false(pop.get_rect().intersects(other.get_rect()), "%s / %s / %s" % [mode, locale, field])
+	TranslationServer.set_locale(old_locale)
+	GameState.active_tricks.assign(previous)
+	GameState.mode = old_mode
+
+
 func test_vigor_ghost_and_low_vigor_heartbeat() -> void:
 	var vigor: PixelBar = hud.get("vigor_bar")
 	EventBus.vigor_changed.emit(100, 100)

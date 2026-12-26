@@ -76,7 +76,7 @@ STORY_TIP_03,連擊越多，忠誠度漲得越快，王者之劍就越快能用�
 STORY_TIP_04,弓兵怕近身，衝過去打就對了！,Archers hate close range—rush right in!,弓兵は接近戦が苦手。一気に近づいて倒そう！
 STORY_TIP_05,空盔甲兵很硬又推不動，小心牠的衝撞！,Hollow Armors are heavy and immovable—watch their dash!,空っぽの鎧兵は頑丈で押せないよ。突進に注意！
 STORY_TIP_06,營地的小遊戲拿高分，下一關攻擊會變強。,High scores in camp games boost your attack next stage.,キャンプのミニゲームで高得点を取ると次の攻撃力が上がるよ。
-STORY_TIP_07,同一個把戲可以疊加，越選越強喔！,Pick the same trick again to stack and power it up!,同じワザを重ねて選ぶと、どんどん強くなるよ！
+STORY_TIP_07,同一個把戲再學一次，就會自動變強喔！,Your tricks get stronger each time you learn them again!,同じワザが重なると、自動で強くなるよ！
 STORY_TIP_08,黑騎士舉起大劍時，就是逃跑的時機！,"When the Black Knight raises his greatsword, run clear!",黒騎士が大剣を振り上げたら、今が逃げどき！
 SPEAKER_LANCELOT,蘭斯洛特,Lancelot,ランスロット
 SPEAKER_GARGOYLE,石像鬼統領,Gargoyle Captain,ガーゴイル統領
@@ -220,8 +220,8 @@ SPEAKER_RED_DRAGON,紅龍,Red Dragon,赤竜
 SPEAKER_WHITE_DRAGON,白龍,White Dragon,白竜
 SPEAKER_MORDRED,莫德雷德,Mordred,モードレッド
 STORY_C4_PROLOGUE_01,金毛當上國王之後，卡美洛過著快樂的日子。,"With Goldie as king, Camelot enjoyed peaceful, joyful days.",ゴールデンが王になってから、キャメロットは楽しい毎日を過ごしていました。
-STORY_C4_PROLOGUE_02,直到有一天，全國的狗碗一夜之間都空了。,"Until one morning, every dog bowl in the kingdom woke up empty.",ところがある朝、国じゅうの犬ボウルが一晩で空っぽに。
-STORY_C4_PROLOGUE_03,糧倉裡的骨頭和香腸，全都不見了。,Every bone and sausage in the pantry had vanished.,食料庫の骨もソーセージも、ぜんぶ消えてしまったのです。
+STORY_C4_PROLOGUE_02,有天一早，狗狗們東聞西聞，卻聞不到半點香味。,"One morning, the dogs sniffed and sniffed. Not a whiff of food!",ある朝、くんくん、くんくん。食べ物のにおいがしません。
+STORY_C4_PROLOGUE_03,糧倉裡的骨頭和香腸，一夜之間全不見了！,Every bone and sausage in the granary had vanished overnight!,一晩で、食料庫の骨もソーセージもすっかり消えていたのです！
 STORY_C4_PROLOGUE_04,這時，一隻柯基坐著小船，漂到了岸邊。,"Just then, a Corgi drifted ashore in a tiny boat.",ちょうどそのとき、小さな船に乗ったコーギーが岸へ流れ着きました。
 STORY_C4L1_BEFORE_01,呼……終於到了。這裡是卡美洛嗎？,Phew… made it! Is this Camelot?,ふう……やっと着いた。ここがキャメロット？
 STORY_C4L1_BEFORE_02,歡迎！我是金毛！你是誰？,Welcome! I'm Goldie! Who are you?,ようこそ！ぼくゴールデン！きみは？
@@ -243,7 +243,7 @@ STORY_C4_CAMP1_01,里昂尼斯以前是一座美麗的海上之國。,Lyonesse w
 STORY_C4_CAMP1_02,有一天，海水突然把整個國家吞沒了。,"One day, the sea suddenly swallowed the whole realm.",ある日、海が突然その国をまるごと飲み込んでしまった。
 STORY_C4_CAMP1_03,那裡的狗狗呢？,What happened to the dogs there?,そこにいた犬たちはどうなったの？
 STORY_C4_CAMP1_04,傳說他們還住在海底的大泡泡裡。,Legend says they still live inside giant ocean bubbles.,伝説では、今も海底の大きな泡の中で暮らしているそうだよ。
-STORY_C4_CAMP1_05,那裡還藏著傳說中的「黃金狗碗」。,"And the fabled ""Golden Dog Bowl"" lies hidden there too.",そこには伝説の「黄金の犬ボウル」も眠っているんだって。
+STORY_C4_CAMP1_05,那兒的狗狗連最後一口都會分著吃。願他們平安。,They'd share their very last bite. I hope they're safe.,最後のひと口まで分け合う子たちじゃ。みな無事かのう。
 STORY_C4L3_BEFORE_01,找到了！那艘就是海盜船！,Found it! That's the pirate ship!,見つけた！あれが海賊船だ！
 STORY_C4L3_BEFORE_02,船上一定有香腸的味道！,I bet it smells like sausages onboard!,きっとソーセージのにおいがするよ！
 STORY_C4L3_BEFORE_03,甲板上全是螃蟹和水母，小心！,The deck is swarming with crabs and jellyfish—watch out!,甲板はカニとクラゲだらけだ、気をつけて！
@@ -275,17 +275,17 @@ STORY_C4L6_BEFORE_04,小心觸手！地上出現紅線就閃開！,Watch the ten
 STORY_C4L6_BEFORE_05,汪！,Woof!,ワン！
 STORY_C4L6_AFTER_01,章魚王身上的黑色紋章碎了，牠縮成了一團。,"The black emblem cracked off King Kraken, and he curled up small.",大ダコ王の黒い紋章が砕け、小さく丸まりました。
 STORY_C4L6_AFTER_02,咕嚕……對不起。我只是……肚子很餓。,Blub… Sorry. I was just… really hungry.,ごぼ……ごめんなさい。ただ……すごくおなかが空いてて。
-STORY_C4L6_AFTER_03,那一起吃吧！食物要大家分著吃才好吃！,Then let's eat together! Food tastes better shared!,じゃあ一緒に食べよう！ごはんはみんなで分けると美味しいよ！
-STORY_C4L6_AFTER_04,宮殿深處，大家找到了閃閃發光的黃金狗碗。,"Deep in the palace, they found the shining Golden Dog Bowl.",宮殿の奥で、ピカピカ光る黄金の犬ボウルを見つけました。
-STORY_C4L6_AFTER_05,吃不完的狗碗！全國都不會餓肚子了！,A bottomless bowl! Nobody in the kingdom will go hungry!,食べても尽きない犬ボウルだ！もう国じゅうおなかが空かないね！
+STORY_C4L6_AFTER_03,我只剩這根骨頭了。來，分你一半！,"This is my last bone. Here, you can have half!",これがぼくの最後の骨だよ。ねえ、半分こしよう！
+STORY_C4L6_AFTER_04,章魚王歸還了食物，大家在海邊大吃了一頓！,King Kraken gave the food back. They feasted by the sea!,大ダコ王が食べ物を返すと、浜辺にごちそうが並びました！
+STORY_C4L6_AFTER_05,有魚、有麵包，還有蘋果！大家都有份！,"Fish, bread and apples! There's enough for everyone!",お魚にパンにりんご！みんなの分があるよ！
 STORY_C4L6_AFTER_06,遠方的懸崖上，一個黑色身影靜靜看著。,"On a distant cliff, a dark silhouette watched in silence.",遠くの崖の上で、黒い影が静かに見つめていました。
 STORY_C4L6_AFTER_07,一隻撿樹枝的狗……也配當國王？,A stick-chasing dog… dares wear the crown?,木の枝を追う犬ごときが……王を名乗るだと？
 STORY_C4_TEASER_01,第五章「紅龍與白龍」已經開啟！,"Chapter 5 ""Red & White Dragons"" is now unlocked!",第5章「赤竜と白竜」が開放されました！
-STORY_C5_PROLOGUE_01,黃金狗碗回到了卡美洛，全國又熱鬧起來。,"With the Golden Bowl home, Camelot bustled with cheer again.",黄金の犬ボウルが戻り、キャメロットはまたにぎやかになりました。
+STORY_C5_PROLOGUE_01,卡美洛的糧倉又滿了，街上也有了笑聲。,"Food filled Camelot's granary again, and laughter filled the streets.",キャメロットの食料庫に食べ物が、町に笑い声が戻りました。
 STORY_C5_PROLOGUE_02,可是不久，大地開始搖晃，北方的山冒出了煙。,"Soon, though, the earth trembled and northern peaks smoked.",けれど間もなく大地が揺れ、北の山から煙が上がりました。
 STORY_C5_PROLOGUE_03,山的一邊下著大雪，另一邊噴出火焰。,Blizzards raged on one slope while flames roared on the other.,山の片側は大雪、もう片側は炎を噴き上げています。
 STORY_C5_PROLOGUE_04,不好……山裡沉睡的兩條龍，醒過來了。,Oh dear… the two sleeping dragons in the mountain have woken.,いかん……山で眠っていた二頭の竜が目を覚ましたのじゃ。
-STORY_C5_PROLOGUE_05,貝德維爾留下看守狗碗，金毛和蘭斯洛特出發了。,Bedivere guarded the bowl as Goldie and Lancelot set forth.,ベディヴィアがボウルを守り、ゴールデンとランスロットが出発しました。
+STORY_C5_PROLOGUE_05,貝德維爾留下守城，揮爪送金毛和蘭斯洛特上山。,Bedivere stood guard as Goldie and Lancelot took the mountain trail.,ベディヴィアは城を守り、ゴールデンとランスロットは山へ向かいました。
 STORY_C5L1_BEFORE_01,喂——！你們是從卡美洛來的嗎？,Hey there—! Are you travelers from Camelot?,おーい！キャメロットから来たのかい？
 STORY_C5L1_BEFORE_02,好大的狗狗！你脖子上掛著小木桶耶！,What a huge dog! You've got a little barrel on your neck!,わあ、おおきな犬！首に小樽がついてる！
 STORY_C5L1_BEFORE_03,我是山之騎士高文，專門救援迷路的旅人。,"I'm Gawain, Knight of the Peaks, rescuer of lost travelers.",僕は山の騎士ガウェイン、迷子の旅人を助けるのが仕事さ。

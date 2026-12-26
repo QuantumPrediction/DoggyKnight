@@ -8,7 +8,6 @@ extends RefCounted
 
 const ARENA: String = "res://game/combat/arena.tscn"
 const HUD: String = "res://ui/hud/hud.tscn"
-const TRICK_CHOICE: String = "res://ui/trick_choice/trick_choice.tscn"
 const PAUSE: String = "res://ui/pause/pause.tscn"
 const TITLE: String = "res://ui/screens/title.tscn"
 const RESULTS: String = "res://ui/screens/results.tscn"
@@ -31,7 +30,6 @@ const STUB_DIR: String = "res://game/flow/stubs"
 const STAND_INS: Dictionary = {
 	ARENA: STUB_DIR + "/stub_arena.tscn",
 	HUD: STUB_DIR + "/stub_hud.tscn",
-	TRICK_CHOICE: STUB_DIR + "/stub_trick_choice.tscn",
 	PAUSE: STUB_DIR + "/stub_pause.tscn",
 	TITLE: STUB_DIR + "/stub_title.tscn",
 	RESULTS: STUB_DIR + "/stub_results.tscn",

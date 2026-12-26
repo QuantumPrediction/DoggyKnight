@@ -16,9 +16,9 @@ permissions:
 
 jobs:
   quality-gate:
-    name: Godot 4.7.2 Import, Preflight (7 Gates), Core/Mobile/Preset & Web Tests
+    name: Godot 4.7.2 Import, iOS Pack, Preflight, Core/Mobile/Preset & Web Tests
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -48,10 +48,45 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python validation dependencies
-        run: python3 -m pip install --quiet pillow fonttools
+        run: python3 -m pip install --quiet pillow fonttools numpy
 
-      - name: Run 7-Gate Native Mobile Launch Preflight
-        run: python3 export/preflight_mobile.py
+      - name: Verify live automatic upgrades on compact and iPhone layouts
+        env:
+          GODOT: /tmp/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64
+        run: |
+          mkdir -p "$RUNNER_TEMP/growth-bin"
+          ln -s "$GODOT" "$RUNNER_TEMP/growth-bin/godot"
+          export PATH="$RUNNER_TEMP/growth-bin:$PATH"
+          xvfb-run -a -s '-screen 0 1440x3000x24' python3 store/screenshots/render_action.py \
+            --iphone --include-small "$RUNNER_TEMP/auto-growth"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auto-growth
+          path: ${{ runner.temp }}/auto-growth/**/*.jpg
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Verify unsigned iOS pack and mobile preflight
+        env:
+          GODOT: /tmp/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64
+        run: |
+          set -eo pipefail
+          pack_dir="$(mktemp -d)"
+          echo "FIRST_PLAY_PACK=$pack_dir/ios.pck" >> "$GITHUB_ENV"
+          "$GODOT" --headless --path . --export-pack "iOS" "$pack_dir/ios.pck"
+          python3 export/preflight_mobile.py --pck "$pack_dir/ios.pck"
+          python3 -m unittest discover -s tests/tools
+          python3 -m unittest store.test_ios_listing
+          # An isolated working directory prevents resource lookup in the source tree.
+          verifier="$PWD/export/verify_packed_game.gd"
+          cd "$pack_dir"
+          XDG_DATA_HOME="$pack_dir/data" "$GODOT" --headless --main-pack "$pack_dir/ios.pck" \
+            --script "$verifier" 2>&1 | tee "$pack_dir/readback.log"
+          if grep -q "SCRIPT ERROR" "$pack_dir/readback.log" || ! grep -q "^PACK_OK:" "$pack_dir/readback.log"; then
+            exit 1
+          fi
 
       - name: Run Godot Core, Export Preset & Mobile Flagship Suites
         env:
@@ -69,3 +104,63 @@ jobs:
 
       - name: Run Web Transport & Playtest Regression Suite
         run: node --test tests/web/*.test.cjs
+
+      - name: Check three languages at both phone sizes with OpenGL
+        env:
+          GODOT: /tmp/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64
+          REVIVE_FRAMES: ${{ runner.temp }}/revive-frames
+        run: |
+          mkdir -p "$REVIVE_FRAMES"
+          XDG_DATA_HOME="$(mktemp -d)" timeout 120 xvfb-run -a -s '-screen 0 1280x1024x24' \
+            "$GODOT" --path . --rendering-driver opengl3 --audio-driver Dummy \
+            --script res://tools/qa/ios_revive_probe.gd
+          test "$(find "$REVIVE_FRAMES" -name 'revive-*.png' | wc -l)" -eq 6
+
+      - name: Play the packed prologue and draw the sword through touch input
+        env:
+          GODOT: /tmp/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64
+          FIRST_PLAY_FRAMES: ${{ runner.temp }}/first-play
+        run: bash export/ci/first_play.sh "$FIRST_PLAY_PACK"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-first-play
+          path: ${{ runner.temp }}/first-play/*.png
+          if-no-files-found: warn
+          retention-days: 7
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-iphone-revive-frames
+          path: ${{ runner.temp }}/revive-frames/*.png
+          if-no-files-found: error
+          retention-days: 7
+
+  iphone-unsigned:
+    name: Compile and inspect the unsigned iPhone Release
+    # Godot 4.7.2 supplies an x86_64-only simulator static library. Device builds stay arm64.
+    runs-on: macos-26-intel
+    # Leave time for both Xcode builds and simulator cleanup. The launch check has its own deadline.
+    timeout-minutes: 40
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet pillow fonttools numpy
+      - run: bash export/ci/install_ios_godot.sh
+      - run: bash export/ci/verify_iphone.sh
+      - name: iPhone Simulator fresh install and relaunch
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'fix/ios-')
+        run: bash export/ci/ios_simulator_smoke.sh "$VERIFIED_IOS_PROJECT"
+      - uses: actions/upload-artifact@v4
+        if: always() && (github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'fix/ios-'))
+        with:
+          name: ios-launch
+          path: ${{ runner.temp }}/ios-launch/*.png
+          if-no-files-found: warn
+          retention-days: 7

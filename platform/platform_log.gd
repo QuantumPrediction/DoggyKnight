@@ -7,9 +7,10 @@ static var recent: PackedStringArray = []
 
 
 static func note(service: String, message: String) -> void:
+	if not OS.is_debug_build():
+		return
 	var line := "[platform/%s] %s" % [service, message]
 	recent.append(line)
 	if recent.size() > 20:
 		recent = recent.slice(recent.size() - 20)
-	if OS.is_debug_build():
-		print(line)
+	print(line)

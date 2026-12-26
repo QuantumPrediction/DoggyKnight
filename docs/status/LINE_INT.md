@@ -1,8 +1,134 @@
-# Integration checkpoint · `v1.5.2` Plan B Batch 3 (Final 12 Arenas -> 36/36 = 100% 2K Retina) on `feat/v152-planb-batch3-final-12-arenas` (Draft PR)
+# iPhone 離線版整合驗收 · 2026-12-26
 
-## 2026-12-23 · `1.5.2` · Plan B Batch 3 — 最終 12 張戰場交件（全遊戲 36／36 = 100% 2K 戰場，Draft PR 待審未合併）
+工作分支 `fix/ios-release-readiness-152`。主線 `aeb9657` 及兩份待審草稿 #91 和 #96 在本分支匯合為 [`16d6cdb`](https://github.com/QuantumPrediction/DoggyKnight/commit/16d6cdb2ce5fb4c6a4c8ad8af4b50d8868134f07)。保持主線、現有公開版本、上傳與五項線上服務的狀態不變。
 
-- **分支與授權狀態**：先依擁有人授權合併 [PR #84](https://github.com/QuantumPrediction/DoggyKnight/pull/84)（`6625f0c`）與 [PR #86](https://github.com/QuantumPrediction/DoggyKnight/pull/86)（`727e784`）至 `claude/sleepy-hawking-8cvkvl`；基於 `727e784` 建立 `feat/v152-planb-batch3-final-12-arenas`，維持 Draft 未合併、5 大 live SDK 旗標皆 `false`、v13 存檔與 `ART_ORDER_01`–`04` 零更動。
+## 驗收範圍
+
+- 玩家可由三語首次開場進入戰鬥、結算、養成，再安全地中斷和返回。關卡只結算一次，存檔失敗不可扣資源，背景不應繼續戰鬥。
+- #91 已處理離線角色、付款和語言，#96 已處理音訊及繪本。合併兩組頭像檢查，保留原畫來源、雜湊及成品顏色驗證。逐項重跑及讀回 iOS 包。
+- 目前上傳與簽署的環境要求阻止無帳戶驗收。使用同一個乾淨的發行匯出程序，隔離簽署與無簽署檢查。核對最終 iPhone 目標、版本、私隱及離線狀態。Apple 帳戶、簽署、真機體感和後台聲明各自保留，任何一項不能用桌面測試代替。
+
+## 1.5.2 發行檢查 · 8/12 · 暫緩送審
+
+[草稿 #97](https://github.com/QuantumPrediction/DoggyKnight/pull/97) · [遊戲修正 d020120](https://github.com/QuantumPrediction/DoggyKnight/commit/d0201200205ba38e31cabb5d6b7ec3251a0dcb0f) · [打包及渲染](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/51872799414/job/160373731089) · [iPhone 建置](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/51872799414/job/160373730762)
+
+以下 12 項按證據等權計算，用於決定可否送審。比例不代表工時、玩家滿意度或 Apple 通過率。有未完成的必要項目仍須暫緩送審。這次只評估離線 iPhone 版本。正式課金、廣告及其他線上服務不在範圍內。
+
+| 項目 | 結果 | 證據或下一步 |
+| --- | --- | --- |
+| 1. 主線與素材 | 通過 | 新帳戶連續通關及[分章紀錄](../validation/ios-offline-152/chapters.json)均為 36/36。39 張故事原畫、4 張第二部頭像通過檢查。[4 場邊境戰](../validation/ios-offline-152/frontier.json)逐場通過，直接載入關卡，不含從旅途選單解鎖的操作。 |
+| 2. 中斷、恢復與結算 | 通過 | 儲存失敗不扣零食、恢復按鍵、無盡試煉的重複訊號和背景暫停回歸。手機尺寸和三語復活提示均可操作。 |
+| 3. 離線功能及資料選擇 | 通過 | 正式 SDK 五項保持關閉。包內商店用遊玩所得資源。拒絕、同意和撤回分析均有測試，撤回清除本機事件並保留進度。 |
+| 4. 文案與截圖檔案 | 通過 | 2,050 個三語鍵與字型、15 個上架文字欄位，英文／日文／繁中關鍵字 95／99／94 位元組。12 張圖符合兩種 iPhone 檔案規格。均為桌面 Godot 模擬，須與簽署版對照。 |
+| 5. 私隱政策 | 通過 | [三語政策](../../store/app_privacy_answers.md)可公開讀取，對照固定版本內容及遊戲內入口。仍需以發行地區的 iPhone 瀏覽器驗收。 |
+| 6. 發行包與專案 | 通過 | 乾淨目錄匯出、隔離回讀、圖示、圖像比例、直向 iPhone、必要原因 API 和多餘權限檢查。 |
+| 7. 自動回歸 | 通過 | [Godot 1,566 項](../validation/ios-offline-152/regression-final.json)、Python 29 項、Web 32 項、行動預檢 8 項全數通過。音訊退出路徑每輪 3 種，共兩輪。 |
+| 8. 原生建置 | 通過 | d020120 的 [iPhoneOS 驗收](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/51872799414/job/160373730762)已完成未簽署 Release 1.5.2 (1) 的編譯、版本及包內資料比對。Xcode 26.6 與 iPhoneOS 26.5。這次 Mac 匯出和 .app 內 PCK 的 SHA-256 均為 `3e2ee0b59a62051600946515932ac7ec2c1d15ca47181ef4f2f27a7000ff8e91`。此項只計算裝置目標編譯和驗讀，模擬器另列，真機尚待測試。 |
+| 9. 簽署和分發 | 待驗 | 核對開發團隊、註冊識別碼、App 記錄與版本。按[建置說明](../../export/IOS.md)先驗簽署封存。核准後再上傳、處理和分發 TestFlight。 |
+| 10. iPhone 與真人 | 待驗 | 相同建置號測小螢幕和動態島、首次開啟和升級、鎖屏及切換音訊、離線進度、長局崩潰和幀率、耗電及記憶體。另讓新玩家無提示完成首局，記錄卡點。 |
+| 11. 支援與審核聯絡 | 待確認 | 取得核准公開的客服方法，產生[客服頁](../../store/README.md)、公開並確認收到測試查詢。私人審核聯絡只填在 App Store Connect。 |
+| 12. 後台申報 | 待確認 | 核對正式 App 記錄、私隱及 SDK、分級、出口合規、美術音樂權利、地區、售價、協議、截圖與[審核員備註](../../store/app_review_notes_en.txt)。 |
+
+TestFlight 和新玩家試玩是本專案的驗收步驟。Apple 對應資料見[送審準則](https://developer.apple.com/app-store/review/guidelines/)、[工具版本](https://developer.apple.com/news/upcoming-requirements/)、[商店欄位](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/)與[截圖規格](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)。
+
+### 2026-12-26 首次遊玩與退出檢查
+
+- 無畫面通關略過互動拔劍。早期以圖層編號推測舊版故事背景遮擋按鈕，但[對照實驗](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/51868398019/job/160359400987)還原舊層次時，提示仍然可見。因此撤回這項推論和對照組必須呈現空白的錯誤斷言。保留由故事頁管理提示的做法，關頁時同時移除提示，過期或重複訊號不能再次進關。
+- 5385864 的日文 360 × 640 截圖清楚顯示畫面下方截斷了拔劍按鈕。雖然「略過」可進關，另一個按鈕仍然有問題。重現原因是換行字寬尚未確定時，面板最小高度被放大，重新排版後未再縮小。英文小螢幕亦見越界。712b331 重新量度面板，以剩餘高度排插畫。測試在選定任一操作前都會檢查整個面板和兩個按鈕。三語、兩個尺寸、有無模擬瀏海、拔劍前後合計 24 組版面。[首局操作與結果](../validation/ios-offline-152/README.md)
+- 7109406 針對窄螢幕的選單改用英文 Shop 及日文「ショップ」，商店頁保留原全名。移動教學暫時收起一般戰鬥提示，出現危險或反擊機會時優先顯示警告。實機需檢查玩家會否錯過短暫收起的教學。在[首局圖例](../validation/ios-offline-152/first-play)比較修正前後。
+- bff96aa 修正標題畫面為三個隱藏角色載入戰鬥圖的問題。新測試在修正前失敗，之後 6 項均通過。最後文字修改後亦以 d020120 重測。Linux 的匯出包各啟動三次，主選單經過 91 個畫面更新後的 Godot 記憶體讀數由 298.2 降至 170.0 MiB。另測實際進入第一波時角色仍有插畫，記憶體差距縮為 26.0 MiB。這些數字不含 iPhone 圖形記憶體，也未證明開場加速。[對照資料](../validation/ios-offline-152/title-memory.json)
+- 第一次 Intel [建置 77de8ef](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/51792345160/job/160116405423)雖通過，iPhone 17 模擬器首次及重開後第 12、24 秒的四張圖卻全是啟動插畫，SHA-256 均為 `160fefa2d838ae167ae9c8b0d381aeda6ea329878986d009ac2b35b4d59e35e6`。只證明程序存活。新檢查要求每次連續兩張截圖能識別左右捷徑及金色長按鈕，測過兩張標題、六張復活畫面、開場原圖及上述四個失敗樣本。[9fe89b7 的驗收](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/51867719293/job/160357258344)首次符合新條件。已檢視畫面，能讀出「開始冒險」、旅途圖鑑及軍械工坊。自動判斷的 101 秒和 93 秒包括輪詢、截圖和結束程序的時間。這是雲端 Intel 模擬器，不能推算真機首幀或首次點按的延遲。
+- [d020120 建置及畫面紀錄](../validation/ios-offline-152/iphone-build.json)已通過。iPhone 17 模擬器使用 iOS 26.5，安裝及重開各有兩張連續主選單。兩輪驗收分別記錄 117 秒與 78 秒，包含輪詢、截圖及結束程序，不是實機啟動時間。[重開原圖](../validation/ios-offline-152/iphone17-relaunch.png)可見 1.5.2 主選單。首局觸控另以桌面 Godot 模擬。
+- [7109406 的 Mac 驗收](https://github.com/QuantumPrediction/DoggyKnight/actions/runs/51870901525/job/160367622141)曾在兩次選單檢查後約八秒，接近 30 分鐘總時限時被取消。該次不計為成功。d020120 已在原時限內完整通過。後續僅把 Mac 工作總時限設為 40 分鐘，為建置和清理保留餘裕。遊戲啟動仍使用 120 秒的輪詢窗口，每次要求兩張有效畫面。
+- [最新遊戲包](../validation/ios-offline-152/linux-final-pack.txt)在 Linux 直接匯出 226,962,652 位元組，隔離讀回 36 關、4 場邊境戰、英雄及離線商店。這是 PCK 大小，不能推算 App Store 下載量。
+- [無畫面逐場紀錄](../validation/ios-offline-152/campaign-final.jsonl)與[重開核對](../validation/ios-offline-152/reopened-final.json)保留最新遊戲版本。[三份舊進度的 18 次重開](../validation/ios-offline-152/cross-reload.txt)都保留拔劍的實際決定。兩輪主線共用相同操作策略和種子，重複測試用於檢查結果一致性，不能推算真人勝率。
+- 片尾修正後重跑的兩次完整通關的退出日誌均未見物件或資源警告。詳細模式仍列出 38 個內建類型名稱。新包的三種正常退出路徑各跑兩輪均通過。另在 5385864 用 `--quit-after 120` 強制引擎在標題畫面結束，繞過應用的音訊清理流程，觀察到 4 個物件和 2 個音訊資源未釋放。這個控制案例與正常退出分開記錄，真機中斷仍需實測。[退出細節](../validation/ios-offline-152/exit-final.txt)
+
+### 修正與反例
+
+- 故事和無盡復活改為先寫存檔，確認後才改變戰鬥狀態。模擬寫入失敗後可再按復活。儲存後分別重開三次，故事零食由 500 變 485、無盡由 507 變 487，後者已消耗一次復活機會。失敗提示說明未扣零食，隱藏相衝的進度提示。已排除模擬付款入口。調整三語字型覆蓋和商店關鍵字。
+- 原實作只在離開遊戲時清空高清圖，兩個物件釋放測試均失敗。現改為保留最近兩張背景和兩張劇情圖。兩項修正後通過，畫面使用中仍持有舊圖，最後一個使用者釋放後可回收。另通過五項圖像測試。這些檢查不量度 iPhone GPU 或記憶體峰值。
+- [分章記錄](../validation/ios-offline-152)使用 Godot 4.7.2、60 固定幀、6 倍速度、種子 7、每章最多倒下五次。第一章為無裝騎士，第二至六章為普通 5 級弓和外套的弓手，採取防禦和避讓。每章各有六勝，倒下次數分別是 0、0、2、0、0、4。以無裝騎士高速壓測，第二、三、五、六章曾達到倒下次數上限。已修正測試工具將此誤記為超時的問題。保留原本難度，交由新玩家驗證。
+- 首次連續測試在 5-3 遇上主機時限。使用新資料夾和更新後的程式自選角開始，[無預設裝備的騎士](../validation/ios-offline-152/campaign.jsonl)完成六章共 36 關、六個章末戰和結尾，再經名單回到標題。3-4、5-2、5-6、6-4 各復活一次。共 40 次結果按鈕檢查，均在安全區內。另一個程序[重開同一存檔](../validation/ios-offline-152/reopened.json)後仍為六章通關，雜湊相同。這次自動化略過圖形版拔劍動畫，該流程另用匯出包的圖形測試驗證。
+- 連續通關的程序在片尾退出時記錄兩個畫布物件殘留。360 × 640 的片尾流程重現兩個未加入場景的標題，分別為字型及引擎授權。換行前釋放量度用的標籤後，實際重開片尾、返回標題和結束程序保持 628 個內容項目，未留孤立節點或退出警告。在[新 iOS 包的三語和兩個尺寸](../validation/ios-offline-152/credits-release-check.txt)重複進出片尾，六次均有相同結果。新增測試在修正前重複三次留下三個標籤，修正後為零。片尾修正及拔劍修正後均從新帳戶重跑完整六章，見上方首次遊玩紀錄。
+- [1f7baf1 Linux 發行包回讀](../validation/ios-offline-152/linux-unsigned-pack.txt)涵蓋 36 關、邊境、商店、英雄、結尾和遊戲素材。遊戲包 226,961,340 位元組。桌面和 Mac 的獨立匯出並非完全相同的位元組，不可交叉套用雜湊或推算 App Store 下載及安裝大小。兩輪測試分別檢查儲存退出、暫停關窗、指定退出碼。
+- [三語復活錯誤畫面](../validation/ios-offline-152/revive)由 GitHub Actions 的 Godot OpenGL 在 360 × 640 和 390 × 844 擷取。逐張覆核錯誤提示與三個操作鍵。小螢幕的附加說明區可捲動，主要操作保持顯示。
+
+- 首輪驗收發現繁中缺字，調整措辭後三語均通過。第二輪與匯出同時執行時被系統終止，未計入通過。較早的 1f7baf1 完成 1,563 項，0 失敗，0 損壞檔案。測試刻意令備份路徑不可寫，確認主要存檔仍完整，預期會記錄一次無法開啟備份。
+- 乾淨工作區首次匯入時，Godot 會在按鈕圖片匯入前解析主題，留下 `button_normal.png` 路徑錯誤。發行工具另開臨時專案，在素材匯入後再跑第二次匯入，會拒絕仍有錯誤的版本。最終回讀、渲染和建置均通過。
+- Mac 另一次驗收曾在輸出 PACK_OK 後被檢查器攔截，退出時仍有八個物件和四項資源。原先驗證程式未經遊戲退出流程便關閉場景樹，現在統一呼叫 AppLifecycle 停止音訊並等待混音器釋放。新增退出診斷測試，洩漏即使只記為警告也會阻止放行。以同一份資料包連跑三個新程序均通過。此變更只影響打包驗證，不影響玩家端程式。
+- iOS 模擬器第一次無法解析臨時裝置 ID。改用通用目標後，ARM Mac 的連結器找不到程式入口。核查 4.7.2 正式範本，實機的 libgodot.a 為 arm64，模擬器 Info.plist 雖列出 arm64 與 x86_64，模擬器實際封存只有 x86_64 物件。驗收改用 Intel Mac，先用 lipo 檢查，再由同一份 iOS 專案建置兩種目標。第 8 項只計算 iPhoneOS 裝置編譯和驗讀，模擬器及真機分開記錄。
+
+### 治理裁決
+
+- 實證以可重現的失敗、修正後的自動結果及實機紀錄分開判斷。
+- 架構將無憑證驗收、簽署、選擇上傳和送審分開。候選識別碼須經確認。
+- 實作已在獨立草稿分支，保留舊 PR 和試玩站，未變更預設分支和商業服務。
+- 審計暫緩送審。下一步由帳戶持有人確認 Apple 團隊、App 記錄和正式客服管道，再進行簽署及真機測試。
+
+## 2026-12-24 · iPhone 離線測試版交接
+
+`fix/priority-1-testflight` 從 `aeb9657` 分支，程式與打包提交為 `b74f566`、`6edff16`。未合併，未改動 `platform/` 或現有美術。工單 05 另在 [PR #90](https://github.com/QuantumPrediction/DoggyKnight/pull/90)。
+
+### 已驗證
+
+- Godot 4.7.2 全套 `TEST_TIMEOUT=1200 bash tools/run_tests.sh` 共 1544 項，失敗 0，損壞檔案 0。四位第二部首領的頭像按繪製流程驗證 RGB、48 × 48、不透明及色彩變化，其餘繼續嚴格驗證像素調色盤。Web 32/32，`python3 tests/tools/test_testflight.py` 6/6。
+- `python3 export/preflight_mobile.py --pck <DoggyKnight.pck>` 全部通過，2,048 個三語鍵齊備。`--allow-live-sdk` 的參數傳遞另有測試，五個 SDK 旗標均保持關閉。12 項商品的三語文案通過長度檢查，未開啟付款或廣告。
+- Linux 以測試用 Team ID 匯出 1.5.2 未簽署 Xcode 專案，iPhone 直向，最低 iOS 15，啟動畫面等比縮放，三語顯示名稱正確。ProMotion 設定只有一筆。資料包 189,497,716 位元組，在專案外以 `export/verify_packed_game.gd` 回讀，涵蓋 36 關、4 場邊境戰、離線商店與隱私入口。
+- 以新資料夾測試 en_US、ja_JP、zh_TW 首次啟動。另用只持有金毛、四章通關、300 寶石的存檔重開遊戲，崔斯坦可進入第五章，寶石不變。提前解鎖測試確認 240 寶石只扣一次，寫入失敗可重試。
+- [12 張遊戲截圖](../../store/screenshots/generated/iphone)涵蓋戰鬥與升級選擇、三種語言、1206 × 2622 和 1320 × 2868，使用 Godot OpenGL 與模擬安全區。
+
+### 仍待驗證
+
+GitHub 回覆 HTTP 403，無法確認四項 Actions 密鑰是否已設定。請依 [iOS 說明](../../export/IOS.md)核對 `com.quantumprediction.doggyknight` 與 App Store Connect 紀錄，先以兩個選項均關閉的新版工作流程進行簽署封存。合併後核對公開政策連結，確認 [GitHub Issues](https://github.com/QuantumPrediction/DoggyKnight/issues) 適合作為公開支援入口。經授權後再上傳內測，於實體 iPhone 檢查啟動圖、觸控、安全區、暫停與恢復、續玩、記憶體、發熱和穩定性。
+
+## 2026-12-24 · `fix/audio-shutdown-and-crossfade` · 基準 [#95](https://github.com/QuantumPrediction/DoggyKnight/pull/95)（`1ac8a88`）
+
+- **重現**　#95 在第 9 次獨立重跑接魚測試時，Godot 詳細日誌列出 18 個物件與 6 個音效資源（`bark`、`ink`、`star`、`whoosh`、`perfect`、`countdown`）。交叉淡出時關閉另重現 22 個物件及 11 個資源，全部是音訊。將新測試套用於原版，淡出終點和立即停播兩項均失敗。
+- **修復**　`0f40696` 統一關閉視窗、標題確認、獨立試玩場景與測試結束的退出流程。先停止新播放，解除音訊串流，再檢查混音器是否已處理下一批音訊及播放物件是否釋放。等候迴圈有 500 毫秒的實時間上限，保留原退出碼。手機進入背景仍同步存檔並可繼續。
+- **回歸**　`2f7720a` 以實際 Tween 核對 80 毫秒淡出的中點和終點，並用實際播放狀態與快取判定短曲和章節音樂的釋放。一般測試指令遇到關閉時殘留物件或資源會回報失敗。匯入後可用 `python3 tools/audio/check_shutdown.py --repeat 2` 或加上 `--pack <PCK 路徑>` 在隔離存檔環境複驗。
+- **重複執行**　Godot 4.7.2，Linux。接魚 12 輪各 19/19，音樂 8 輪各 7/7（固定 5、10、30、60、120 FPS），每輪回標題時章節音軌殘留 0/24。專案與 iOS 預設 PCK 各跑兩輪，涵蓋模擬 Android 標題確認、暫停中關窗及指定退出碼 23，加上從網站成品還原的 Web PCK 一輪，共 15 次。全部通過，未見物件外洩、資源未釋放或混音逾時警告。
+- **整體驗收**　`TEST_TIMEOUT=2400 bash tools/run_tests.sh` 單次跑完 186 個檔，1,538/1,538 通過，沒有損壞檔、腳本錯誤或關閉殘留警告。全套執行期間另補上主選單預設退出回呼，完成後針對 `test_flow.gd` 再驗 19/19，並重新建置兩種資源包。既有備份失敗測試刻意觸發的檔案開啟錯誤符合預期。行動預檢 8/8、Web 32/32、Python 9/9、繪本 39/39、四位舊王 4/4。另於獨立工作目錄檢查 61 個 OpenGL 畫面。iOS 預設資源包與 Web 整站建置通過。兩份資源包均在 Linux 通過 `PACK_OK`，並核對 Web 分片還原後的雜湊。
+- **尚待驗證**　實體 iOS、Android 裝置與系統強制終止未測。未調整正式 SDK、存檔格式或音訊素材。保留獨立草稿，待擁有人審閱。下一步在 iPhone 連續切換戰鬥、標題、鎖屏與恢復，確認耳機中斷和回前景的實際聲音，再安排簽署建置。
+
+### ASGA 治理裁決
+
+- 監證師 PASS　詳細日誌確認殘留類型。原版可重現新測試檢出的兩個邊界錯誤。
+- 架構師 PASS　視窗、標題、獨立試玩和測試共用關閉流程，保留同步存檔與退出碼。
+- 代碼詩人 PASS　音樂淡出與即時停播使用明確的完成條件，未增加玩家操作。
+- 審計師 PASS　測試與封裝結果如上，實體裝置另驗。
+
+## 2026-12-24 · `fix/fish-catch-and-portrait-validation` · 基準 [#94](https://github.com/QuantumPrediction/DoggyKnight/pull/94)（`6b6aabf`）
+
+- `1c74533` 修正頭像驗收。原版 `test_art_v23` 在鴉王、月狼王、水母女皇、蒼焰蜥王上重現調色盤失敗。四張繪本頭像改驗原畫來源、雜湊、尺寸與實際對白圖集。保留全彩原圖，81 張像素圖維持逐像素檢查。
+- `0b6c715` 更新接魚動作、活動圖集、漁獲紀錄、暫停、結算和網頁預覽。維持原操作、落點判定、計分及獎勵。[24 組畫面](../validation/fish-catch/README.md)使用 Godot 4.7.2、X11、Mesa llvmpipe、OpenGL 3。兩版各取 20 張接魚畫面和 4 張對白畫面。iOS 預設資源包在 Linux 重播 24 張，與新版原始碼擷取的 21 張一致，另 3 張僅有接魚星光或翻頁動畫的時間差。
+- `f40c768` 修正網頁打包時圖鑑遺失高畫質插畫子目錄而中止的問題。以打包索引生成 36 張關卡縮圖、21 張不同的角色縮圖，拒絕 5 組無效路徑。全站建置通過，營地頁的接魚圖與新版預覽檔逐位元組一致。
+- Godot 匯入後用官方測試場景依目錄分成 9 組，覆蓋 186 個測試檔。初跑 1,536/1,537，音樂淡出釋放檢查失敗。重跑整組 `line_c` 232/232 和 `test_music_resource_lifetime` 6/6 通過，合計 1,537/1,537，無損壞檔或腳本錯誤。另以 `tools/run_tests.sh` 驗證接魚 19/19、頭像與插畫 7/7、第二部劇情 6/6、HD 5/5。單跑接魚原版、新版各兩次，兩版均有一次出現 Godot 結束時 6 個資源仍在使用的警告，另一次無警告。完整 `line_d` 與資源包檢查未重現。
+- `build_arc2_portraits.py --check` 4/4、繪本 39/39、行動預檢 8/8、網頁 32/32、Python 測試 9/9。iOS 預設與 Web 的資源包都通過 `PASTIMES_OK`、`JOURNAL_OK`、`PACK_OK`。尚未在實體 iOS 或 Android 裝置執行。正式 SDK 保持關閉，未簽署或上傳 TestFlight。下一步由擁有人審閱草稿，實機確認單指拖曳、左右邊緣、暫停與返回營地。未合併。
+
+### ASGA 治理裁決
+
+- 監證師 PASS　原版重現四張頭像失敗，兩種視窗的前後畫面可逐格比對。
+- 架構師 PASS　共用金魚徽章與原有判定規則，未更動存檔格式或平台旗標。
+- 代碼詩人 PASS　八格金毛動作演出，漁獲與舊靴清楚分開。
+- 審計師 PASS　測試重跑、OpenGL 畫面與打包檢查已核對。實機驗收待辦。
+
+## 2026-12-24 · `fix/story-shared-feast-i18n` · 以 Wave 3 #93（`65d9eb8`）為基準
+
+- 三語 27 個欄位通過字型檢查。493 個劇情鍵、1,547 個介面鍵、說話者與觸發順序不變。接魚程式僅改註解，舊圖示和既有截圖保留。
+- Godot 4.7.2 在 360×640、390×844（模擬瀏海）、768×1024 以 OpenGL 播放，在 540×960 以無頭模式核對，共 96 次對白及 12 次提示檢查通過。HD 5/5、接魚 17/17、插畫 39/39、行動預檢 8/8、網頁 32/32 通過。
+- 全套 Godot 測試 1533/1534 通過。`bash tools/run_tests.sh test_art_v23` 於原始基準亦重現 `test_portraits_and_pages_are_opaque_palette_art` 失敗。`azure_salamander`、`crow_king`、`jellyfish_queen`、`moon_wolf` 四張頭像超出舊調色盤。待獨立檢討繪本頭像與舊像素規格，保留原測試與素材。文字草稿待審，未合併。
+
+## 2026-12-24 · `1.5.2` · Art Work Order 05 — ChatGPT 2K 繪本指揮框架交件（Draft PR 待審未合併）
+
+- **分支與授權狀態**：先依擁有人授權合併 [PR #87](https://github.com/QuantumPrediction/DoggyKnight/pull/87)（`aeb9657`，36／36 全主線戰場 2K）；依擁有人風格審閱意見關閉並刪除風格偏淡彩的 PR #88；基於 `aeb9657` 建立純工程框架分支 `feat/v153-art-order-05-story-2k-framework`（零新增 AI 畫作、5 大 live SDK 旗標全數 `false`、v13 存檔與舊畫零更動）。
+- **已完成**：建立 [`docs/collab/ART_ORDER_05_STORY_2K_CANON.md`](../collab/ART_ORDER_05_STORY_2K_CANON.md)（含三波可直接複製給 ChatGPT 的指揮 Prompt、厚塗繪本風格聖經與 38 張清冊）、[`docs/collab/art_order_05_spec.json`](../collab/art_order_05_spec.json)（全 39 格 SSOT）、[`tools/art/story_2k_pipeline.py`](../../tools/art/story_2k_pipeline.py)（`--extract-refs`/`--install`/`--audit`/`--stitch`＋色彩飽和度風格守門）、[`tools/capture_story_2k_audit.tscn`](../../tools/capture_story_2k_audit.tscn)（全波次 OpenGL 前後截圖工具）與 `test_v130_planb_hd_visuals.gd` 資料驅動 2K 繪本回歸測試。
+- **實測**：`story_2k_pipeline.py --extract-refs`（`13+12+13=38` 參考圖）、`--audit`（PASS）、`capture_story_2k_audit.tscn --wave=all`（14 張代表頁實機 OpenGL 擷取成功）、`test_v130_planb_hd_visuals`（`5/5 PASS`）、`preflight_mobile.py`（`8/8 PASS`）。
+- **下一步**：擁有人可直接將工單 Prompt 貼給 ChatGPT 啟動 Wave 1（第 1–2 章 13 張 2K 繪本），同時授權合併本框架 Draft PR #89；ChatGPT 交付各波 Draft PR 後由 Antigravity 執行實機 OpenGL 審計。
+
+## 2026-12-23 · `1.5.2` · Plan B Batch 3 — 最終 12 張戰場交件（[PR #87](https://github.com/QuantumPrediction/DoggyKnight/pull/87) 已合併 @ `aeb9657`，全遊戲 36／36 = 100% 2K 戰場）
+
+- **分支與授權狀態**：Quality Gate CI（`51360412800`）綠燈後已依擁有人授權合併至 `claude/sleepy-hawking-8cvkvl`（`aeb9657`），5 大 live SDK 旗標皆 `false`、v13 存檔與 `ART_ORDER_01`–`04` 零更動。
 - **已完成**：全新手繪最後 **12 張 `1080×1920` WebP Q94 2K 戰場**（Ch.4 `sunken_palace` ＋ Ch.5 全 6 關 `snowfield`/`ice_cave`/`hot_springs`/`avalanche_pass`/`volcano`/`dragon_nest` ＋ Ch.6 其餘 5 關 `camlann_field`/`shadow_camp`/`occupied_town`/`avalon_gate`/`avalon_hill`，`+7.36 MiB`，`HD_ART_MANIFEST.json` 增至 `196` 筆／`52.64 MiB`），正式達成 **36／36（100%）主線戰場＋4／4 邊境戰場＋8／8 英雄全面 2K Retina**；版本同步 `1.5.2`；`test_v130_planb_hd_visuals.gd` 改為強制驗證全 6 章 × 6 關 `1080×1920` 與 `batch_3 == 12`。
 - **實測**：`test_v130_planb_hd_visuals`（`4/4`）、`test_export_presets`（`11/11`）、Web（`32/32`）、`preflight_mobile.py`（`8/8 PASS`，估算 PCK `181.18 MiB < 500 MiB`）、Godot `core` + `mobile` 全綠；4 組 `540×960` 實機 OpenGL 前後對比存檔於 [`docs/validation/v152-planb-batch3/README.md`](../validation/v152-planb-batch3/README.md)。
 - **下一步**：待擁有人審閱 36/36 對比並核可合併 PR #87；後續視覺批次可針對剩餘 37 格繪本插畫推進，外部則等待 Apple Developer 4 組 Secrets 觸發 TestFlight（F1）與真人盲測（F2）。

@@ -1,5 +1,5 @@
 extends "res://tests/line_b/flow_test_base.gd"
-## B4 經驗與升級:門檻(第 2 級 5,之後每級 +3)、exp_mult 的小數、一次升好幾級時排隊選把戲。
+## B4 經驗與升級：檢查經驗門檻、倍率小數及多級獎勵即時到帳。
 
 var progression: RunProgression
 
@@ -62,73 +62,90 @@ func test_exp_collected_applies_exp_mult_and_emits_exp_changed() -> void:
 	assert_eq(changed.last_args(), [3, 5], "2 × 1.5 = 3")
 
 
-func test_level_up_emits_signal_and_offers_tricks() -> void:
+func test_level_up_applies_one_trick_immediately_without_a_prompt() -> void:
 	var leveled := watch_signal(EventBus.leveled_up)
 	var offered := watch_signal(EventBus.trick_offered)
-	var opened := [0]
-	progression.choice_opened.connect(func() -> void: opened[0] += 1)
+	var chosen := watch_signal(EventBus.trick_chosen)
 	EventBus.exp_collected.emit(5)
 	assert_eq(leveled.count, 1)
 	assert_eq(leveled.last_args(), [2])
 	assert_eq(GameState.hero_level, 2)
-	assert_eq(opened[0], 1, "要求暫停")
-	assert_true(progression.is_choice_open())
-	await wait_frames(1)
-	assert_eq(offered.count, 1)
-	var options: Array = offered.last_args()[0]
-	assert_eq(options.size(), 3)
-	for option: Variant in options:
-		assert_true(option is TrickData)
+	assert_eq(chosen.count, 1)
+	assert_eq(GameState.active_tricks, chosen.last_args())
+	assert_eq(progression.tricks_this_level, GameState.active_tricks)
+	if chosen.count == 1:
+		assert_true(progression.get_deck().has_trick(chosen.last_args()[0]))
+	await wait_frames(2)
+	assert_eq(chosen.count, 1, "沒有延遲重複發獎")
+	assert_eq(offered.count, 0)
 
 
-func test_multiple_level_ups_queue_one_choice_each() -> void:
+func test_multiple_level_ups_apply_each_opening_lesson_in_order() -> void:
+	progression.opening_lesson = true
 	var leveled := watch_signal(EventBus.leveled_up)
 	var offered := watch_signal(EventBus.trick_offered)
-	var closed := [0]
-	progression.choice_closed.connect(func() -> void: closed[0] += 1)
+	var chosen := watch_signal(EventBus.trick_chosen)
 	EventBus.exp_collected.emit(5 + 5 + (load(DIFFICULTY) as DifficultyData).exp_step_per_level)     # 剛好升到第 3 級
 	assert_eq(leveled.count, 2)
-	assert_eq(leveled.calls[0], [2])
-	assert_eq(leveled.calls[1], [3])
-	await wait_frames(1)
-	assert_eq(offered.count, 1, "一次只出一組")
-	EventBus.trick_chosen.emit((offered.last_args()[0][0] as TrickData).id)
-	assert_eq(closed[0], 0, "還有一次升級沒選")
-	assert_true(progression.is_choice_open())
-	await wait_frames(1)
-	assert_eq(offered.count, 2, "第二組")
-	EventBus.trick_chosen.emit((offered.last_args()[0][1] as TrickData).id)
-	assert_eq(closed[0], 1)
-	assert_false(progression.is_choice_open())
+	assert_eq(leveled.calls, [[2], [3]])
+	assert_eq(chosen.count, 2, "同一次拾取逐級發獎")
 	assert_eq(GameState.active_tricks.size(), 2)
-	assert_eq(progression.tricks_this_level.size(), 2)
+	assert_eq(progression.tricks_this_level, GameState.active_tricks)
+	assert_eq(chosen.calls, [[&"arc_rune"], [&"bark"]])
+	assert_eq(GameState.active_tricks, [&"arc_rune", &"bark"])
+	await wait_frames(2)
+	assert_eq(chosen.count, 2)
+	assert_eq(offered.count, 0)
 
 
-func test_trick_chosen_outside_an_offer_is_ignored() -> void:
+func test_trick_notifications_cannot_grant_or_replay_an_upgrade() -> void:
 	EventBus.trick_chosen.emit(&"sit")
 	assert_eq(GameState.active_tricks.size(), 0)
 	EventBus.exp_collected.emit(5)
-	await wait_frames(1)
+	var learned := GameState.active_tricks.duplicate()
+	assert_eq(learned.size(), 1)
+	if not learned.is_empty():
+		EventBus.trick_chosen.emit(learned[0])
 	EventBus.trick_chosen.emit(&"not_offered_trick")
-	assert_eq(GameState.active_tricks.size(), 0, "不在選項內")
-	assert_true(progression.is_choice_open())
+	assert_eq(GameState.active_tricks, learned)
+	assert_eq(progression.tricks_this_level, learned)
 
 
 func test_exp_outside_a_level_is_ignored() -> void:
 	progression.end_level()
 	var changed := watch_signal(EventBus.exp_changed)
+	var chosen := watch_signal(EventBus.trick_chosen)
 	EventBus.exp_collected.emit(50)
 	assert_eq(changed.count, 0)
 	assert_eq(GameState.hero_level, 1)
+	assert_false(progression.offer_bonus_choice())
+	assert_eq(chosen.count, 0)
+
+
+func test_exhausted_pool_awards_no_extra_stacks_and_exp_still_levels_up() -> void:
+	var curve := progression.difficulty.duplicate() as DifficultyData
+	curve.trick_pool = [&"bark"]
+	progression.setup(curve, 99)
+	progression.reset_run()
+	progression.begin_level()
+	var chosen := watch_signal(EventBus.trick_chosen)
+	var offered := watch_signal(EventBus.trick_offered)
+	assert_false(progression.offer_bonus_choice(0))
+	assert_true(progression.offer_bonus_choice(3))
+	assert_false(progression.offer_bonus_choice())
+	EventBus.exp_collected.emit(5)
+	assert_eq(GameState.hero_level, 2)
+	assert_eq(chosen.count, 3)
+	assert_eq(GameState.active_tricks, [&"bark", &"bark", &"bark"])
+	assert_eq(progression.tricks_this_level, GameState.active_tricks)
+	assert_eq(offered.count, 0)
 
 
 func test_snapshot_restores_level_exp_stats_and_tricks() -> void:
 	EventBus.exp_collected.emit(3)
 	var snapshot := progression.take_snapshot()
 	EventBus.exp_collected.emit(2)
-	await wait_frames(1)
-	var offer := progression.get_current_offer()
-	EventBus.trick_chosen.emit(offer[0].id)
+	assert_eq(GameState.active_tricks.size(), 1)
 	GameState.player_stats.move_speed = 999.0
 	progression.restore_snapshot(snapshot)
 	assert_eq(GameState.hero_level, 1)

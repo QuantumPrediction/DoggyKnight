@@ -46,24 +46,41 @@ static func load_saved_consent(path: String = CONSENT_PATH) -> bool:
 	var cfg := ConfigFile.new()
 	if cfg.load(path) != OK:
 		return false
-	return bool(cfg.get_value("privacy", "analytics_consent", false))
+	var saved: Variant = cfg.get_value("privacy", "analytics_consent", false)
+	return saved is bool and saved
 
 
-static func apply_consent(granted: bool, path: String = CONSENT_PATH) -> void:
-	if active_instance != null and is_instance_valid(active_instance) and active_instance.consent_path == path:
-		active_instance.set_consent(granted)
-		return
+static func _queue_for(path: String) -> String:
+	return QUEUE_PATH if path == CONSENT_PATH else path + ".telemetry_queue.jsonl"
+
+
+static func _purge_queue(path: String) -> bool:
+	var queue := _queue_for(path)
+	return not FileAccess.file_exists(queue) or DirAccess.remove_absolute(ProjectSettings.globalize_path(queue)) == OK
+
+
+static func _save_consent(granted: bool, path: String) -> bool:
 	var cfg := ConfigFile.new()
 	cfg.load(path)
 	cfg.set_value("privacy", "analytics_consent", granted)
-	cfg.save(path)
-	if not granted and FileAccess.file_exists(QUEUE_PATH):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(QUEUE_PATH))
+	var saved := cfg.save(path) == OK
+	if not granted:
+		# Even on a failed settings save, stop collection and try to remove the queue.
+		return _purge_queue(path) and saved
+	return saved
+
+
+static func apply_consent(granted: bool, path: String = CONSENT_PATH) -> bool:
+	if is_instance_valid(active_instance) and active_instance.consent_path == path:
+		return active_instance.set_consent(granted)
+	return _save_consent(granted, path)
 
 
 func _ready() -> void:
 	_session_id = "s_%d" % int(Time.get_unix_time_from_system())
 	_consent = load_saved_consent(consent_path)
+	if not _consent:
+		_purge_queue(consent_path)
 	active_instance = self
 
 
@@ -73,7 +90,7 @@ func _exit_tree() -> void:
 
 
 func is_available() -> bool:
-	return ENABLED and _provider != null
+	return ENABLED and is_instance_valid(_provider)
 
 
 func has_consent() -> bool:
@@ -81,29 +98,28 @@ func has_consent() -> bool:
 
 
 func register_provider(provider: Object) -> void:
-	_provider = provider
-	if _provider != null and _provider.has_method(&"set_consent"):
+	_provider = provider if ENABLED else null
+	if is_available() and _provider.has_method(&"set_consent"):
 		_provider.call(&"set_consent", _consent)
 
 
 ## 玩家是否同意分析(接真實服務時,未同意前不得送出任何事件;撤回同意時清空暫存)。
-func set_consent(granted: bool) -> void:
-	_consent = granted
-	var cfg := ConfigFile.new()
-	cfg.load(consent_path)
-	cfg.set_value("privacy", "analytics_consent", granted)
-	cfg.save(consent_path)
+func set_consent(granted: bool) -> bool:
+	var saved := _save_consent(granted, consent_path)
+	_consent = granted and saved
 	if not _consent:
 		_buffer.clear()
-		if FileAccess.file_exists(QUEUE_PATH):
-			DirAccess.remove_absolute(ProjectSettings.globalize_path(QUEUE_PATH))
-	if _provider != null and _provider.has_method(&"set_consent"):
-		_provider.call(&"set_consent", granted)
-	PlatformLog.note("analytics", "set_consent(%s) live=%s" % [granted, is_available()])
+	if is_available() and _provider.has_method(&"set_consent"):
+		_provider.call(&"set_consent", _consent)
+	return saved
 
 
 func log_event(event_name: StringName, params: Dictionary = {}) -> void:
 	if event_name == &"":
+		return
+	if OS.is_debug_build():
+		PlatformLog.note("analytics", "log_event(%s) consent=%s" % [event_name, _consent])
+	if not _consent:
 		return
 	var sanitized := _sanitize_params(params)
 	var record := {
@@ -114,14 +130,12 @@ func log_event(event_name: StringName, params: Dictionary = {}) -> void:
 		"version": str(ProjectSettings.get_setting("application/config/version", "1.0.0")),
 		"params": sanitized,
 	}
-	if _consent:
-		_buffer.append(record)
-		while _buffer.size() > MAX_BUFFERED_EVENTS:
-			_buffer.pop_front()
-		_flush_local_ring()
-		if is_available() and _provider.has_method(&"log_event"):
-			_provider.call(&"log_event", String(event_name), sanitized)
-	PlatformLog.note("analytics", "log_event(%s, %s) consent=%s" % [event_name, sanitized, _consent])
+	_buffer.append(record)
+	while _buffer.size() > MAX_BUFFERED_EVENTS:
+		_buffer.pop_front()
+	_flush_local_ring()
+	if is_available() and _provider.has_method(&"log_event"):
+		_provider.call(&"log_event", String(event_name), sanitized)
 
 
 func recent_events() -> Array[Dictionary]:
@@ -151,7 +165,7 @@ func _sanitize_params(raw: Dictionary) -> Dictionary:
 
 
 func _flush_local_ring() -> void:
-	var file := FileAccess.open(QUEUE_PATH, FileAccess.WRITE)
+	var file := FileAccess.open(_queue_for(consent_path), FileAccess.WRITE)
 	if file == null:
 		return
 	for rec in _buffer:

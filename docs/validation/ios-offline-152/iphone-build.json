@@ -1,0 +1,25 @@
+{
+  "revision": "d0201200205ba38e31cabb5d6b7ec3251a0dcb0f",
+  "xcode": "26.6",
+  "sdk": "26.5",
+  "mode": "Unsigned Release 1.5.2 (1)",
+  "bundle_candidate": "com.quantumprediction.doggyknight",
+  "sha": "3e2ee0b59a62051600946515932ac7ec2c1d15ca47181ef4f2f27a7000ff8e91",
+  "body": "PCK SHA-256 matches the exported project and the device app in this job. The simulator build used the same project and checked its PCK byte-for-byte.",
+  "job": "https://github.com/QuantumPrediction/DoggyKnight/actions/runs/51872799414/job/160373730762",
+  "device": "iPhone 17 Simulator, iOS 26.5, x86_64",
+  "simulator_check_elapsed_seconds": {
+    "install": 117,
+    "relaunch": 78
+  },
+  "timing_note": "Includes polling, screenshots, classification and termination. Does not measure the time to a first usable frame on an iPhone.",
+  "signed": false,
+  "on_device": false,
+  "simulator_touch_test": false,
+  "frame_sha256": {
+    "install-1.png": "6fdeb83d893d908a73eabf5880e57c2a5284bce2f630fbc10ab2eeab787393e5",
+    "install-2.png": "f1371971bdb76bb82274df773919fa7cfdac5750c98555cc5f9b382ffb8735ba",
+    "relaunch-1.png": "4b1526a93742fd80035693f2528cc2e0a84bcbf5801cf561966618e5d539bf12",
+    "relaunch-2.png": "7ca40d7efbbf80408d64df5b6beb8f7c907bbdd22e39803d5bbf33298eb496d3"
+  }
+}

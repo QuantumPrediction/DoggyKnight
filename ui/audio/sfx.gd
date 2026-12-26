@@ -73,7 +73,7 @@ func _ready() -> void:
 
 
 func play_attack_cue(id: StringName, source: Node2D) -> void:
-	if not GameState.sound_on or get_tree().paused:
+	if AppLifecycle.is_quitting() or not GameState.sound_on or get_tree().paused:
 		return
 	var voice: AudioStreamPlayer = _attack_voices.get(id)
 	var frame := Engine.get_physics_frames()
@@ -91,7 +91,7 @@ func _stop_attack_cues() -> void:
 
 
 func play(id: StringName, volume_db: float = 0.0, pitch: float = 1.0) -> void:
-	if not GameState.sound_on:
+	if AppLifecycle.is_quitting() or not GameState.sound_on:
 		return
 	var stream := _stream(id)
 	if stream == null:

@@ -1,5 +1,5 @@
 extends "res://tests/line_b/flow_test_base.gd"
-## B1、B7、B8 流程:暫停與切到背景、返回鍵、結算資料、下一關加成、失敗重試、升級暫停。
+## B1、B7、B8 流程:暫停與切到背景、返回鍵、結算資料、下一關加成、失敗重試、升級不中斷戰鬥。
 
 const RESULT_KEYS: Array[String] = [
 	"level_id", "level_name", "victory", "time_sec", "kills", "tricks", "hero_level", "next_is_camp", "is_final",
@@ -41,7 +41,7 @@ func test_level_uses_layers_10_and_20_and_emits_level_started() -> void:
 	assert_eq(started.last_args(), [&"1-1"])
 	assert_eq(exp_changed.last_args(), [0, 5], "HUD 拿到經驗初始值")
 	assert_eq((flow.get_hud().get_parent() as CanvasLayer).layer, 10)
-	assert_eq((flow.get_trick_choice().get_parent() as CanvasLayer).layer, 20)
+	assert_null(flow.get_trick_choice())
 	assert_eq((flow.get_pause_screen().get_parent() as CanvasLayer).layer, 20)
 	assert_not_null(flow.get_arena())
 	assert_eq(GameState.vigor, GameState.player_stats.max_vigor, "新遊戲活力全滿")
@@ -110,28 +110,37 @@ func test_back_button_in_level_toggles_pause() -> void:
 	assert_eq(paused.count, 2)
 
 
-func test_back_is_ignored_while_choosing_a_trick() -> void:
+func test_level_up_keeps_combat_running_and_pause_controls_available() -> void:
 	make_flow()
 	await wait_frames(1)
 	assert_true(await start_new_game())
 	var paused := watch_signal(EventBus.game_paused)
 	var offered := watch_signal(EventBus.trick_offered)
+	var chosen := watch_signal(EventBus.trick_chosen)
+	var session := flow.get_session()
+	var before := session.time_sec
 	EventBus.exp_collected.emit(5)
-	assert_true(flow.is_choice_open())
-	assert_true(get_tree().paused, "升級時戰鬥暫停")
-	await wait_frames(1)
-	assert_eq(offered.count, 1)
+	assert_false(flow.is_choice_open())
+	assert_null(flow.get_trick_choice())
+	assert_false(get_tree().paused)
+	assert_eq(chosen.count, 1)
+	assert_eq(GameState.active_tricks, chosen.last_args())
+	assert_true(await wait_until(func() -> bool: return session.time_sec > before), "升級後戰鬥繼續計時")
+	assert_eq(offered.count, 0)
+	assert_eq(paused.count, 0)
 	AppLifecycle.simulate_back()
-	assert_false(flow.is_pause_open(), "選把戲時返回鍵無效")
-	assert_eq(paused.count, 0, "選把戲不發 game_paused")
-	AppLifecycle.simulate_background()
-	assert_false(flow.is_pause_open(), "選把戲時切到背景:只存檔,不疊暫停選單")
+	assert_true(flow.is_pause_open())
 	assert_true(get_tree().paused)
+	AppLifecycle.simulate_back()
+	assert_false(flow.is_pause_open())
+	AppLifecycle.simulate_background()
+	assert_true(flow.is_pause_open())
 	AppLifecycle.simulate_foreground()
-	var options: Array = offered.last_args()[0]
-	EventBus.trick_chosen.emit((options[0] as TrickData).id)
-	assert_false(get_tree().paused, "選完繼續")
-	assert_eq(GameState.active_tricks, [(options[0] as TrickData).id] as Array[StringName])
+	assert_true(get_tree().paused)
+	EventBus.resume_requested.emit()
+	assert_false(get_tree().paused)
+	assert_eq(paused.count, 4)
+	assert_eq(chosen.count, 1)
 
 
 func test_back_on_title_is_ignored_off_android() -> void:
@@ -215,16 +224,14 @@ func test_results_have_exactly_the_contract_keys() -> void:
 
 func test_failure_flow_and_retry_restores_snapshot() -> void:
 	make_flow()
+	flow.difficulty.trick_pool = [&"wag"]
 	await wait_frames(1)
 	assert_true(await start_new_game())
 	GameState.next_level_bonus = 0.1
-	# 這一關內升級並學會「搖尾巴」,之後倒下
 	EventBus.exp_collected.emit(5)
-	await wait_frames(1)
-	var wag: TrickData = null
-	for option in flow.progression.get_current_offer():
-		wag = option
-	EventBus.trick_chosen.emit(wag.id)
+	assert_eq(GameState.active_tricks, [&"wag"])
+	assert_true(GameState.player_stats.move_speed > 70.0)
+	assert_false(get_tree().paused)
 	assert_eq(GameState.hero_level, 2)
 	var failed := watch_signal(EventBus.level_failed)
 	flow.get_arena().call(&"debug_down_player")
@@ -233,6 +240,7 @@ func test_failure_flow_and_retry_restores_snapshot() -> void:
 	assert_eq(failed.last_args(), [&"1-1"])
 	var result := flow.get_last_result()
 	assert_eq(result["victory"], false)
+	assert_eq(result["tricks"], [&"wag"])
 	assert_eq(result["is_final"], false)
 	assert_eq(result["next_is_camp"], false)
 	var started := watch_signal(EventBus.level_started)

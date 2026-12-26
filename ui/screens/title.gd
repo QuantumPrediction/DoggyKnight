@@ -225,7 +225,7 @@ func _ready() -> void:
 	commerce_row.add_theme_constant_override(&"separation", int(UiKit.GAP))
 	_buttons.add_child(commerce_row)
 	for id in ["SHOP", "PASS", "SETTINGS"]:
-		var key: StringName = &"UI_SHOP_TITLE" if id == "SHOP" else (&"UI_JOURNEY_TAB_PASS" if id == "PASS" else &"UI_SHOP_SETTINGS")
+		var key: StringName = &"UI_SHOP_SHORT" if id == "SHOP" else (&"UI_JOURNEY_TAB_PASS" if id == "PASS" else &"UI_SHOP_SETTINGS")
 		var button := _menu_button(key, &"ButtonAlt", Vector2(44, 26))
 		button.name = "ShopButton" if id == "SHOP" else ("PassShortcutButton" if id == "PASS" else "SettingsButton")
 		button.add_theme_font_size_override(&"font_size", 7)
@@ -240,7 +240,7 @@ func _ready() -> void:
 			else:
 				settings_pressed.emit())
 		commerce_row.add_child(button)
-		if id == "SHOP":
+		if id == "SHOP" and not EntitlementResolver.offline_ios():
 			_shop_button = button
 			_shop_badge = PanelContainer.new()
 			_shop_badge.name = "ShopPiggyBadge"
@@ -462,6 +462,9 @@ func _cast_box(code: String, flip: bool) -> Control:
 	var box := UiKit.sprite_box(path, &"idle", 2)
 	var spr := box.get_node_or_null(^"Sprite") as AnimatedSprite2D
 	if spr != null:
+		# The cover replaces this cast. Skip ArtDirector's combat textures on
+		# these hidden sprites only. The party in the arena still gets its skin.
+		spr.set_meta(&"illustrated", true)
 		spr.flip_h = flip
 	return box
 
@@ -517,7 +520,9 @@ func _brief_line(box: Container, id: String) -> Label:
 func _update_brief() -> void:
 	var chapter := chosen_chapter()
 	var chapter_data := load("res://data/levels/chapter_%d.tres" % chapter) as ChapterData
-	_departure.present("%s · %s" % [tr(chapter_data.display_name), tr(HeroClasses.get_data(_departing_class if _departing_class != &"" else GameState.hero_class).display_name)], chapter, 0)
+	var vanguard := RoundTableHeroes.active_hero()
+	var hero_name := RoundTableHeroes.short_name(vanguard) if vanguard != &"" else tr(HeroClasses.get_data(_departing_class if _departing_class != &"" else GameState.hero_class).display_name)
+	_departure.present("%s · %s" % [tr(chapter_data.display_name), hero_name], chapter, 0)
 	for mode: StringName in [&"normal", &"hard"]:
 		var stars := 0
 		for room in chapter_data.levels:
@@ -613,8 +618,8 @@ func _start(difficulty: StringName) -> void:
 	GameState.difficulty = difficulty
 	GameState.mode = &"story"
 	GameState.chapter = chosen_chapter()
-	difficulty_panel.visible = false
-	_buttons.visible = true
+	if difficulty_panel.visible:
+		show_difficulty(false)
 	new_game_pressed.emit()
 
 
@@ -791,6 +796,7 @@ func _open_class_select(endless: bool) -> void:
 	_class_select = HeroClassSelect.new()
 	_class_select.name = "ClassSelect"
 	_class_select.transact = character_action
+	_class_select.retention_action = retention_action
 	if journey_pass_path == CommerceMockSaveStore.PASS_PATH:
 		_class_select.wardrobe_state_path = CommerceMockSaveStore.WARDROBE_PATH
 	_class_select.mock_allowed = character_mock_allowed
@@ -804,13 +810,8 @@ func _open_class_select(endless: bool) -> void:
 func _confirm_class(id: StringName, reinforced: bool = false) -> void:
 	if not is_instance_valid(_class_select):
 		return
-	var active_rt := RoundTableHeroes.active_hero()
-	if active_rt != &"":
-		_departing_class = RoundTableHeroes.archetype(active_rt)
-		_departing_character = Characters.valid_id(_departing_class)
-	else:
-		_departing_character = Characters.valid_id(id)
-		_departing_class = Characters.archetype(id)
+	_departing_character = Characters.valid_id(id)
+	_departing_class = Characters.archetype(id)
 	close_class_select()
 	if _class_endless:
 		GameState.select_character(_departing_character if _departing_character != &"" else _departing_class)
