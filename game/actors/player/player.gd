@@ -1092,6 +1092,9 @@ func _on_trick_chosen(trick_id: StringName) -> void:
 		_apply_evolution(trick_id)
 		return
 	if abilities.add_trick(trick_id):
+		# 事件加成可一次獲得多級能力,只播放一次特效。
+		for i in range(abilities.stacks(trick_id), GameState.active_tricks.count(trick_id)):
+			abilities.add_trick(trick_id)
 		CombatFx.ring(self, global_position, 2.0, 16.0, 0.3, Color(1.0, 0.95, 0.6, 0.9), 1.0)
 		_sync_tornado_fx()
 
@@ -1354,7 +1357,7 @@ func _on_level_completed(_level_id: StringName) -> void:
 func _on_leveled_up(_new_level: int) -> void:
 	if not is_inside_tree() or _downed:
 		return
-	# 升級時腳下升起光柱。升級後流程會暫停遊戲讓玩家選把戲,這個特效在暫停時也繼續播。
+	# 升級時腳下升起光柱,移動與戰鬥照常。
 	var fx := CombatFx.particles(self, &"level_up_pillar", global_position + Vector2(0, _frame_size.y * 0.4), false, true)
 	if fx != null:
 		fx.process_mode = Node.PROCESS_MODE_ALWAYS

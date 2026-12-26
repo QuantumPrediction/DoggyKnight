@@ -15,7 +15,7 @@ func test_tutorial_shows_on_first_1_1_and_never_blocks() -> void:
 	assert_true(await wait_until(_tutorial_visible, 2.0), "1-1 第一次玩:第一波開始時出現教學")
 	var tutorial := flow.get_tutorial()
 	assert_eq((tutorial.get_parent() as CanvasLayer).layer, 20, "第 20 層")
-	assert_eq(tutorial.get_index(), 0, "在把戲選擇與暫停畫面之下")
+	assert_eq(tutorial.get_index(), 0, "在旅途事件與暫停畫面之下")
 	assert_false(get_tree().paused, "教學不暫停遊戲")
 	assert_eq((tutorial as Control).mouse_filter, Control.MOUSE_FILTER_IGNORE, "不吃掉觸控")
 	assert_true(flow.get_session().is_playing())

@@ -29,8 +29,8 @@ signal level_completed(level_id: StringName)
 signal level_failed(level_id: StringName)
 signal exp_changed(current: int, needed: int)
 signal leveled_up(new_level: int)
-signal trick_offered(options: Array)        # Array[TrickData]
-signal trick_chosen(trick_id: StringName)   # 由 C 線的選擇介面發出
+signal trick_offered(options: Array)        # 獨立介面預覽用,正式戰鬥不發送
+signal trick_chosen(trick_id: StringName)   # 戰鬥中把戲已套用,通知角色與 HUD
 signal game_paused(paused: bool)            # B 線發出;C 線暫停畫面聽這個
 signal trick_evolved(evolution_id: StringName)   # v2.4:把戲進化(C 線演出;A 線改用進化後的能力)
 signal event_offered(event_id: StringName, options: Array)   # v2.4:關卡中途的抉擇事件;options 是 Array[Dictionary]

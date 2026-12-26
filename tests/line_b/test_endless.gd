@@ -96,15 +96,19 @@ func test_endless_run_goes_on_and_records_best() -> void:
 	var started := watch_signal(EventBus.level_started)
 	assert_true(await _start_endless())
 	assert_true(flow.is_endless())
+	var offered := watch_signal(EventBus.trick_offered)
+	var chosen := watch_signal(EventBus.trick_chosen)
+	EventBus.exp_collected.emit(flow.progression.get_exp_needed())
+	assert_eq(chosen.count, 1)
+	assert_false(get_tree().paused)
 	assert_eq(GameState.mode, &"endless")
 	assert_eq(started.last_args(), [&"endless"])
 	assert_eq(read_save()["level_index"], 0, "故事進度不受影響")
 	assert_true(await wait_until(func() -> bool:
-		if flow.is_trick_choice_open():
-			EventBus.trick_chosen.emit(flow.progression.get_current_offer()[0].id)
-		elif flow.state == FlowMain.State.LEVEL:
+		if flow.state == FlowMain.State.LEVEL:
 			flow.get_arena().call(&"debug_kill_all")
 		return flow.get_session().waves_cleared >= 6, 20.0), "一波接一波")
+	assert_eq(offered.count, 0)
 	assert_eq(waves.last_args()[1], 0, "無盡試煉的 total = 0")
 	assert_true(flow.get_session().level.waves.size() > 6, "永遠有下一波")
 	assert_eq(GameState.endless_best, 1, "倒下之前不改 GameState.endless_best(HUD 比較新紀錄)")
@@ -135,12 +139,11 @@ func test_endless_event_every_ten_waves() -> void:
 	var offered := watch_signal(EventBus.event_offered)
 	assert_true(await _start_endless())
 	assert_true(await wait_until(func() -> bool:
-		if flow.is_trick_choice_open():
-			EventBus.trick_chosen.emit(flow.progression.get_current_offer()[0].id)
-		elif flow.state == FlowMain.State.LEVEL and not flow.is_event_open():
+		if flow.state == FlowMain.State.LEVEL and not flow.is_event_open():
 			flow.get_arena().call(&"debug_kill_all")
 		return flow.is_event_open() or flow.get_session().waves_cleared > 10, 30.0))
 	assert_true(flow.is_event_open(), "第 10 波後有事件")
+	assert_true(get_tree().paused)
 	assert_eq(flow.get_session().waves_cleared, 10)
 	assert_eq(offered.count, 1, "前 9 波沒有事件")
 	assert_true(LevelEventTable.load_default().endless_pool.has(offered.last_args()[0]))
@@ -159,7 +162,7 @@ func test_endless_retry_starts_a_new_run_and_title_button_needs_chapter_cleared(
 	assert_eq(GameState.mode, &"story")
 	assert_true(await _start_endless())
 	flow.get_arena().call(&"debug_kill_all")
-	EventBus.trick_chosen.emit(&"none")
+	assert_false(get_tree().paused)
 	flow.get_arena().call(&"debug_down_player")
 	assert_true(await wait_until(func() -> bool: return flow.state == FlowMain.State.FAILURE))
 	var old_session := flow.get_session()

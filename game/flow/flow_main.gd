@@ -2,7 +2,7 @@ class_name FlowMain
 extends Node
 ## 整個遊戲的流程(B1、B7、B8、B9;M3 打磨 BP1 至 BP6)。game/flow/main.tscn 的根節點;開機後顯示標題。
 ##
-## 流程:標題 →(新遊戲:開場繪本 prologue)→ 關卡 →(升級選把戲)→ 過關結算 →(1-2、1-4 之後)營地 → 下一關
+## 流程:標題 →(新遊戲:開場繪本 prologue)→ 關卡 →(戰鬥中自動強化)→ 過關結算 →(1-2、1-4 之後)營地 → 下一關
 ##       金毛倒下 → 失敗結算 → 再試一次(立即回到戰鬥,不重播對白)或回標題
 ##       打敗這一章的頭目(N-6)→ 結局對白 → 結算(is_final = true)→ 這一章的預告 → 回標題
 ## 所有畫面切換都在這個檔案裡,而且都經過轉場(_go:蓋住 → 換畫面 → 露出;見 FlowTransition)。
@@ -34,14 +34,14 @@ extends Node
 ##   ├─ World         PROCESS_MODE_PAUSABLE;放 LevelSession → 場地(arena)
 ##   ├─ Camp          PROCESS_MODE_PAUSABLE;營地場景放這裡
 ##   ├─ HudLayer      CanvasLayer 第 10 層:HUD
-##   ├─ OverlayLayer  CanvasLayer 第 20 層:教學提示(最底)、把戲選擇、暫停畫面
+##   ├─ OverlayLayer  CanvasLayer 第 20 層:教學提示(最底)、抉擇事件、暫停畫面
 ##   ├─ ScreenLayer   CanvasLayer 第 30 層:標題、結算、失敗、製作名單、離開確認
 ##   └─ TransitionHost 轉場(ui/transition/transition.tscn,CanvasLayer 第 100 層;不存在就不播)
 ##
 ## 別線的零件按路徑載入(FlowParts),找不到就用 game/flow/stubs/ 的替身。
 ## 介面場景實例化、加進 CanvasLayer 之後才呼叫 setup(...)(所以 setup 可以用 @onready 節點)。
 ##
-## 暫停(DEV_PLAN 4.9):get_tree().paused = 暫停選單開著 或 正在選把戲。
+## 暫停(DEV_PLAN 4.9):get_tree().paused = 暫停選單開著 或 正在選擇事件。
 ## 只有暫停選單會發 game_paused;暫停選單開著時音樂壓低(Music.set_ducked)。
 ##
 ## 音樂(BP5,DEV_PLAN 4.10):標題 title;每關開始 field(頭目關 boss);過關 victory
@@ -172,7 +172,6 @@ var _last_snack_balance: int = 0
 var _last_result: Dictionary = {}
 var _clear_record: Dictionary = {}
 var _pause_open: bool = false
-var _choice_open: bool = false
 var _switch_serial: int = 0
 var _switching: bool = false
 var _session_waiting: bool = false
@@ -210,7 +209,6 @@ var _screen_layer: CanvasLayer
 
 var _session: LevelSession
 var _hud: Node
-var _trick_choice: Node
 var _pause: Node
 var _tutorial: Node
 var _screen: Node
@@ -252,8 +250,6 @@ func _ready() -> void:
 	progression = RunProgression.new()
 	progression.name = "Progression"
 	progression.setup(difficulty, rng_seed, meta_table)
-	progression.choice_opened.connect(_on_choice_opened)
-	progression.choice_closed.connect(_on_choice_closed)
 	add_child(progression)
 
 	rewards = RunRewards.new()
@@ -381,16 +377,9 @@ func get_hud() -> Node:
 	return _hud
 
 
-## 目前要玩家選擇的介面:平常是把戲選擇;v2.4 抉擇事件開著時傳回事件介面(有 choose(index),
-## 讓只會「點第一張卡」的試玩機器人與整合測試也能繼續)。只要把戲選擇介面:get_trick_choice_ui()。
+## 保留試玩工具的入口,只會傳回當前的旅途事件。
 func get_trick_choice() -> Node:
-	if _event_open and _event_ui != null and is_instance_valid(_event_ui):
-		return _event_ui
-	return _trick_choice
-
-
-func get_trick_choice_ui() -> Node:
-	return _trick_choice
+	return _event_ui if _event_open and is_instance_valid(_event_ui) else null
 
 
 func get_pause_screen() -> Node:
@@ -413,15 +402,9 @@ func is_pause_open() -> bool:
 	return _pause_open
 
 
-## 正在選擇(升級或寶箱的把戲三選一,或 v2.4 的抉擇事件;遊戲暫停中)。
-## 只問把戲:is_trick_choice_open();只問事件:is_event_open()。
+## 只有旅途抉擇需要停下來等玩家。
 func is_choice_open() -> bool:
-	return _choice_open or _event_open
-
-
-func is_trick_choice_open() -> bool:
-	return _choice_open
-
+	return _event_open
 
 
 ## 正在轉場(由按下按鈕到新畫面完全露出)。
@@ -1018,9 +1001,6 @@ func _open_session(level: LevelData, index: int, arriving: Array[StringName], en
 	_revive_used = false
 	# 介面先建立,才收得到主角進場時發出的 vigor_changed。
 	_hud = _add_ui(FlowParts.HUD, _hud_layer)
-	_trick_choice = _add_ui(FlowParts.TRICK_CHOICE, _overlay_layer)
-	if _trick_choice is TrickChoiceMenu:
-		_trick_choice.progression = progression
 	var event_scene := FlowParts.optional_scene(FlowParts.EVENT_CHOICE, use_stand_ins)
 	_event_ui = event_scene.instantiate() if event_scene != null else null
 	if _event_ui != null:
@@ -1465,7 +1445,6 @@ func _leave_current() -> void:
 		EventBus.game_paused.emit(false)
 		_music(&"set_ducked", [false])
 	_pause_open = false
-	_choice_open = false
 	_session_waiting = false
 	_story_before_pending = false
 	_page_story = null
@@ -1476,14 +1455,13 @@ func _leave_current() -> void:
 		_session.teardown()
 		_free_node(_session)
 		_session = null
-	for node in [_commerce_panel, _equipment_screen, _hud, _trick_choice, _pause, _tutorial, _screen, _credits, _quit_dialog, _camp, _event_ui, _training]:
+	for node in [_commerce_panel, _equipment_screen, _hud, _pause, _tutorial, _screen, _credits, _quit_dialog, _camp, _event_ui, _training]:
 		_free_node(node)
 	_equipment_screen = null
 	_commerce_panel = null
 	_event_ui = null
 	_training = null
 	_hud = null
-	_trick_choice = null
 	_pause = null
 	_tutorial = null
 	_screen = null
@@ -1749,7 +1727,7 @@ func _maybe_show_tutorial() -> void:
 	_overlay_layer.add_child(_tutorial)
 	if is_instance_valid(_hud) and "combat_readout" in _hud and _tutorial is Control:
 		_hud.combat_readout.follow_tutorial(_tutorial)
-	_overlay_layer.move_child(_tutorial, 0)     # 在把戲選擇與暫停畫面之下
+	_overlay_layer.move_child(_tutorial, 0)     # 在抉擇事件與暫停畫面之下
 	FlowParts.connect_if_present(_tutorial, &"finished", _on_tutorial_finished)
 
 
@@ -1763,11 +1741,11 @@ func _on_tutorial_finished() -> void:
 # --- 暫停 ---
 
 func _apply_pause() -> void:
-	get_tree().paused = state == State.LEVEL and (_pause_open or _choice_open or _event_open)
+	get_tree().paused = state == State.LEVEL and (_pause_open or _event_open)
 
 
 func _open_pause() -> void:
-	if state != State.LEVEL or _pause_open or _choice_open or _event_open:
+	if state != State.LEVEL or _pause_open or _event_open:
 		return
 	_pause_open = true
 	_apply_pause()
@@ -1783,18 +1761,6 @@ func _close_pause() -> void:
 	EventBus.game_paused.emit(false)
 	_music(&"set_ducked", [false])
 	save_now()            # 暫停畫面可能改了音效、音樂、震動開關
-
-
-func _on_choice_opened() -> void:
-	PlayLog.visit_choice(true)
-	_choice_open = true
-	_apply_pause()
-
-
-func _on_choice_closed() -> void:
-	PlayLog.visit_choice(false)
-	_choice_open = false
-	_apply_pause()
 
 
 func _can_offer_echo() -> bool:
@@ -2171,8 +2137,8 @@ func _on_back_requested() -> void:
 				_open_quit_dialog()
 			# iOS 與桌面:沒有「離開」這回事,略過。
 		State.LEVEL:
-			if _choice_open or _event_open:
-				return            # 正在選把戲或抉擇事件:返回鍵無效
+			if _event_open:
+				return            # 正在選擇事件:返回鍵無效
 			if _pause_open:
 				if _pause != null and _pause.has_method(&"back_from_guide") and _pause.call(&"back_from_guide"):
 					return
@@ -2186,7 +2152,7 @@ func _on_back_requested() -> void:
 func _on_app_backgrounded() -> void:
 	# 先存檔(同步完成),再暫停。
 	save_now()
-	if state == State.LEVEL and not _choice_open and not _event_open:
+	if state == State.LEVEL and not _event_open:
 		_open_pause()
 	elif state == State.SWITCHING:
 		_pause_when_ready = true        # 轉場完成、進入關卡時立即暫停

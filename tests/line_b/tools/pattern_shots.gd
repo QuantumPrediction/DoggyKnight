@@ -113,7 +113,7 @@ func _clear_until_wave(wave: int) -> void:
 		return session != null and session.spawner != null and session.spawner.current_wave() >= wave)
 
 
-## 一直擊倒可擊倒的敵人、選第一張把戲卡,直到 condition 成立。
+## 一直擊倒可擊倒的敵人、選第一個旅途事件選項，直到 condition 成立。
 func _clear_until(condition: Callable) -> void:
 	var limit := Time.get_ticks_msec() + 120000
 	while not condition.call() and Time.get_ticks_msec() < limit:

@@ -5,7 +5,6 @@ extends Node
 ## offer(event):發 EventBus.event_offered(事件 id, 選項),本地訊號 event_opened(FlowMain 暫停遊戲),
 ## 等 C 線的事件介面(ui/event_choice/event_choice.tscn)發 EventBus.event_chosen(事件 id, 選項索引);
 ## 套用選項的效果(EventOption.effects)之後發 event_closed(繼續遊戲)。
-## 正在選把戲時不會同時出現:等把戲選完(RunProgression.choice_closed)才出現。
 ## 沒有事件介面(has_ui = false)時,等 auto_pick_delay 秒(真實時間)自動選第一項(梅林的祝福)。
 ## 效果裡的「立即學把戲」會在事件關閉前排好把戲選擇,所以遊戲一直維持暫停,直到把戲也選完。
 
@@ -23,14 +22,12 @@ var auto_pick_delay: float = 0.5
 var last_choice: Dictionary = {}
 
 var _open: LevelEvent
-var _queued: LevelEvent
 var _serial: int = 0
 
 
 func setup(run_progression: RunProgression, run_rewards: RunRewards) -> void:
 	progression = run_progression
 	rewards = run_rewards
-	progression.choice_closed.connect(_on_choice_closed)
 
 
 func _enter_tree() -> void:
@@ -57,16 +54,12 @@ func get_open_id() -> StringName:
 func offer(event: LevelEvent) -> void:
 	if event == null or event.options.is_empty() or _open != null:
 		return
-	if progression != null and progression.is_choice_open():
-		_queued = event
-		return
 	_show(event)
 
 
 ## 離開關卡或關卡結束:收起事件(不套用任何效果)。
 func cancel() -> void:
 	_serial += 1
-	_queued = null
 	if _open != null:
 		_open = null
 		event_closed.emit()
@@ -128,19 +121,6 @@ func _show(event: LevelEvent) -> void:
 	await get_tree().create_timer(maxf(0.0, auto_pick_delay), true, false, true).timeout
 	if serial == _serial and _open == event:
 		choose(0)
-
-
-func _on_choice_closed() -> void:
-	if _queued != null and _open == null:
-		var event := _queued
-		_queued = null
-		_show_queued.call_deferred(event, _serial)
-
-
-func _show_queued(event: LevelEvent, serial: int) -> void:
-	# 中途 cancel()(關卡結束、離開畫面)時 _serial 已改變:不再出現。
-	if serial == _serial and _open == null and not (progression != null and progression.is_choice_open()):
-		_show(event)
 
 
 func _on_event_chosen(event_id: StringName, option_index: int) -> void:

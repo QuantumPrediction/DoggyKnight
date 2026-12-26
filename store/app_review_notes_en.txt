@@ -2,7 +2,7 @@ The Golden Knight is a single-player, offline iPhone game. No account, password,
 
 On the title screen, tap Start Adventure, choose the Golden Knight and tap Embark. Tap through the opening story. When prompted, hold PULL EXCALIBUR! until the sword comes free, or tap Skip. If a difficulty choice appears on a later run, select Normal.
 
-In battle, drag to move out of marked attack areas and release to attack automatically. When offered three abilities, tap one to continue. Clearing stages opens the next encounters. Clearing the first three chapters unlocks additional heroes.
+In battle, drag to move out of marked attack areas and release to attack automatically. On level-up, your knight automatically learns or upgrades a trick without pausing combat. Eligible trick evolutions take priority. Separate journey events still let you choose an outcome. Clearing stages opens the next encounters. Clearing the first three chapters unlocks additional heroes.
 
 This version has no real-money purchases, rewarded ads or external payment links. The in-game shop and forge use resources earned through play. Snacks spent on reviving a hero are earned in the game. No payment method is needed.
 

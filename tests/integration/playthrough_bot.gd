@@ -2,7 +2,7 @@ extends Node
 ## 整合試玩機器人(擁有者:整合工作階段)。不是自動化測試,而是 M2/M3 的工具。
 ##
 ## 用「全部正式零件」(A 線戰鬥、B 線流程、C 線介面、D 線營地)從標題玩到打敗黑騎士:
-## 走向最近的敵人、停下自動攻擊、看到預警就閃開;升級時點第一張把戲卡;
+## 走向最近的敵人、停下自動攻擊、看到預警就閃開;升級時繼續戰鬥;
 ## 忠誠度滿就按必殺技按鈕;營地裡玩一次卷軸小遊戲再繼續冒險。
 ## 每關印出用時、擊倒數、等級、把戲與剩餘活力,最後印出總結。
 ##
@@ -36,7 +36,7 @@ var equipment_element: String = "default"
 var movement_policy: String = "original"
 var guard_policy: String = "off"
 var route_choice: int = 0
-var build_policy: String = "first"
+var build_policy: String = "automatic"
 var _moving_seconds: float = 0.0
 var _standing_seconds: float = 0.0
 var _empty_swings: int = 0
@@ -102,7 +102,7 @@ func _ready() -> void:
 		elif arg.begins_with("--route="):
 			route_choice = clampi(int(arg.trim_prefix("--route=")), 0, 1)
 		elif arg in ["--build=route", "--build=techniques"]:
-			build_policy = arg.trim_prefix("--build=")
+			pass  # Accepted for older scripts. The game now handles every upgrade.
 		elif arg.begins_with("--report="):
 			report_path = arg.trim_prefix("--report=")
 		elif arg.begins_with("--max-downs="):
@@ -291,7 +291,7 @@ func _write_report(finished: bool) -> bool:
 		"finished": finished, "outcome": _outcome, "downs": _downs, "ultimates": _ultimates,
 		"simulation_seconds": _sim_seconds, "attempts": _attempts,
 		"seed_scope": "Global, flow, enemy spawn order, player crit, loot, equipment drops and minigames; cosmetic camp dialogue RNG is not seeded.",
-		"limits": "Staged gear, class-specific bot; first offered trick unless build_policy=route (eligible evolution, then route preference, then first), or techniques (fewest owned technique stacks, then route). Automatic dialogue skip and camp bot. Engineering evidence, not human balance or retention."}, "\t") + "\n")
+		"limits": "Staged gear, class-specific bot; production automatic upgrades. Automatic dialogue skip and camp bot. Engineering evidence, not human balance or retention."}, "\t") + "\n")
 	file.close()
 	return true
 
@@ -300,7 +300,7 @@ func _play_level() -> void:
 	if flow.is_pause_open():
 		return
 	if flow.is_choice_open():
-		await _shot_once("trick_choice", "02_trick_choice")
+		await _shot_once("event_choice", "02_event_choice")
 		var choice := flow.get_trick_choice()
 		if choice != null and choice.visible:
 			choice.call(&"choose", _build_choice_index())
@@ -316,33 +316,7 @@ func _play_level() -> void:
 	_steer()
 
 func _build_choice_index() -> int:
-	if flow.is_event_open():
-		return route_choice if BuildRoutes.is_route_event(flow.level_events.get_open_id()) else 0
-	if build_policy == "techniques":
-		var available := flow.progression.get_current_offer()
-		var best := -1
-		var best_count := 4
-		for i in available.size():
-			var count := TrickDeck.count_in(GameState.active_tricks, available[i].id)
-			if AttackTechniques.IDS.has(available[i].id) and count < best_count:
-				best = i
-				best_count = count
-		if best >= 0:
-			return best
-	if build_policy == "first":
-		return 0
-	var route := BuildRoutes.get_route(GameState.run_route)
-	var offer := flow.progression.get_current_offer()
-	if route == null:
-		return 0
-	for i in offer.size():
-		if offer[i].is_evolution:
-			return i
-	for id in route.preferred:
-		for i in offer.size():
-			if offer[i].id == id:
-				return i
-	return 0
+	return route_choice if BuildRoutes.is_route_event(flow.level_events.get_open_id()) else 0
 
 
 func _press_ultimate_if_ready() -> void:

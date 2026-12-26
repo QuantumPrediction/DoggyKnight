@@ -29,7 +29,7 @@ Offline iPhone draft for v1.5.2. Check every claim against the signed build befo
 > Drag to dodge and lift your finger to strike. Keep an eye on the scarecrow captain’s pitchfork. It comes back.
 >
 > Six chapters and 36 stages in the first adventure
-> Cross the wheat fields, challenge the Black Knight on the bridge and climb into the snow to face the twin dragons. Every time you level up, pick one of three tricks. Send lightning from foe to foe, drop a comet into a crowd or slice through the back row with a disc of wind.
+> Cross the wheat fields, challenge the Black Knight on the bridge and climb into the snow to face the twin dragons. Keep dodging as you level up. Your knight automatically learns or upgrades tricks to suit your fighting style. If two tricks can combine, their evolution takes priority. Send lightning from foe to foe, drop a comet into a crowd or slice through the back row with a disc of wind.
 > Four more battles await in King Without a Sword. Open the Crow King’s ledger and challenge four old kings on the frontier.
 >
 > A round table of dogs

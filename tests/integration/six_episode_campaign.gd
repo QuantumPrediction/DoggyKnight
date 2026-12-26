@@ -80,6 +80,13 @@ func _run() -> void:
 	Engine.time_scale = 1.0
 	get_tree().node_added.connect(_seed_added_node)
 	EventBus.level_started.connect(_started)
+	EventBus.trick_offered.connect(func(_options: Array) -> void:
+		failure_reason = "unexpected_manual_upgrade")
+	EventBus.trick_chosen.connect(func(id: StringName) -> void:
+		_entry("upgrade", {"id": String(id), "level": GameState.hero_level, "paused": get_tree().paused,
+				"event": flow.is_event_open(), "chapter": GameState.chapter}))
+	EventBus.trick_evolved.connect(func(id: StringName) -> void:
+		_entry("evolution", {"id": String(id), "chapter": GameState.chapter}))
 	EventBus.event_offered.connect(func(id: StringName, options: Array) -> void:
 		_entry("event_offered", {"id": String(id), "options": options.size(), "chapter": GameState.chapter}))
 	EventBus.event_chosen.connect(func(id: StringName, index: int) -> void:

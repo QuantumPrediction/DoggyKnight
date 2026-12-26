@@ -50,6 +50,24 @@ jobs:
       - name: Install Python validation dependencies
         run: python3 -m pip install --quiet pillow fonttools numpy
 
+      - name: Verify live automatic upgrades on compact and iPhone layouts
+        env:
+          GODOT: /tmp/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64
+        run: |
+          mkdir -p "$RUNNER_TEMP/growth-bin"
+          ln -s "$GODOT" "$RUNNER_TEMP/growth-bin/godot"
+          export PATH="$RUNNER_TEMP/growth-bin:$PATH"
+          xvfb-run -a -s '-screen 0 1440x3000x24' python3 store/screenshots/render_action.py \
+            --iphone --include-small "$RUNNER_TEMP/auto-growth"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auto-growth
+          path: ${{ runner.temp }}/auto-growth/**/*.jpg
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Verify unsigned iOS pack and mobile preflight
         env:
           GODOT: /tmp/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64

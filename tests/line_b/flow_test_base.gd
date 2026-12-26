@@ -164,7 +164,7 @@ func in_level() -> bool:
 	return flow.is_level_running()
 
 
-## 一直打倒敵人、選第一個把戲,直到這一關結束(結算或失敗畫面出現)。
+## 一直打倒敵人，遇到旅途事件就選第一項，直到這一關結束。
 func play_until_level_ends(timeout_sec: float = 10.0) -> bool:
 	return await wait_until(func() -> bool:
 		if flow.state == FlowMain.State.LEVEL:
@@ -175,12 +175,6 @@ func play_until_level_ends(timeout_sec: float = 10.0) -> bool:
 func _auto_step() -> void:
 	if flow.is_event_open():
 		EventBus.event_chosen.emit(flow.get_open_event_id(), 0)
-		return
-	if flow.is_trick_choice_open():
-
-		var offer := flow.progression.get_current_offer()
-		if not offer.is_empty():
-			EventBus.trick_chosen.emit(offer[0].id)
 		return
 	var arena := flow.get_arena()
 	if arena != null and arena.has_method(&"debug_kill_all"):

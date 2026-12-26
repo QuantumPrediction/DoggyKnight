@@ -4,6 +4,7 @@ var output := OS.get_environment("FIRST_OUT")
 var frames := PackedInt64Array()
 var previous := 0
 var cards := []
+var upgrades := []
 var milestones := {}
 var waiting := false
 var seconds := [1, 5, 15, 30]
@@ -14,6 +15,9 @@ func _ready() -> void:
 	SafeArea.simulate_notch = get_window().size.x == 390
 	if rendered:
 		RenderingServer.render_loop_enabled = false
+	EventBus.trick_chosen.connect(func(id: StringName) -> void:
+		if flow != null and flow.is_level_running() and not flow.is_event_open():
+			upgrades.append({"time": flow.get_session().time_sec, "id": String(id), "paused": get_tree().paused}))
 	super()
 
 func _process(_delta: float) -> void:
@@ -54,26 +58,23 @@ func snap(file: String) -> void:
 	get_viewport().get_texture().get_image().save_png(output + "/" + file + ".png")
 
 func _play_level() -> void:
-	if flow.is_choice_open() and not waiting:
+	if flow.is_event_open() and not waiting:
 		var data := {"time": flow.get_session().time_sec, "kills": flow.get_session().kills,
-				"kind": String(flow.get_open_event_id()) if flow.is_event_open() else "upgrade", "options": []}
-		if not flow.is_event_open():
-			for t in flow.progression.get_current_offer():
-				data.options.append(String(t.id))
+				"kind": String(flow.get_open_event_id()), "options": []}
 		cards.append(data)
 		if rendered:
 			for i in 38:
 				await get_tree().process_frame
 			snap("card%d" % cards.size())
-			var menu := flow.get_event_ui() if flow.is_event_open() else flow.get_trick_choice()
+			var menu := flow.get_event_ui()
 			for card in menu.cards:
 				var label := card.get_node("Description") as Label
 				print("COPY ", JSON.stringify({"text": label.text, "length": label.text.length()}))
-	waiting = flow.is_choice_open()
+	waiting = flow.is_event_open()
 	await super()
 
 func _on_results() -> void:
 	frames.sort()
-	print("TRACE ", JSON.stringify({"cards": cards, "kills": milestones, "frames": frames.size(),
+	print("TRACE ", JSON.stringify({"cards": cards, "upgrades": upgrades, "kills": milestones, "frames": frames.size(),
 			"p99_us": frames[ceili(frames.size() * 0.99) - 1], "time": flow.get_last_result().time_sec}))
 	get_tree().quit()
