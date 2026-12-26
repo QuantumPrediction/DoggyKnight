@@ -228,6 +228,31 @@ func test_revive_spends_snacks_and_returns_to_the_same_fight() -> void:
 	assert_true(flow.get_last_result()["can_revive"], "重試 = 新的一次")
 
 
+func test_opening_upgrades_resume_after_revive_and_restart_on_retry() -> void:
+	make_flow(false, 1234, false, true)
+	GameState.snacks = 100
+	assert_true(await start_new_game())
+	var offered := watch_signal(EventBus.trick_offered)
+	var chosen := watch_signal(EventBus.trick_chosen)
+	EventBus.exp_collected.emit(flow.progression.get_exp_needed())
+	assert_eq(GameState.active_tricks, [&"arc_rune"])
+	assert_true(await _down_and_wait_failure())
+	flow.get_screen().emit_signal(&"revive_pressed")
+	assert_true(flow.is_level_running())
+	assert_true(flow.progression.opening_lesson)
+	EventBus.exp_collected.emit(flow.progression.get_exp_needed())
+	assert_eq(GameState.active_tricks, [&"arc_rune", &"bark"])
+	assert_false(get_tree().paused)
+	assert_true(await _down_and_wait_failure())
+	flow.get_screen().emit_signal(&"retry_pressed")
+	assert_true(await wait_until(in_level))
+	assert_true(GameState.active_tricks.is_empty())
+	EventBus.exp_collected.emit(flow.progression.get_exp_needed())
+	assert_eq(chosen.calls, [[&"arc_rune"], [&"bark"], [&"arc_rune"]])
+	assert_eq(offered.count, 0)
+	assert_false(get_tree().paused)
+
+
 func test_cannot_revive_without_enough_snacks() -> void:
 	make_flow()
 	await wait_frames(1)

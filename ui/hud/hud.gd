@@ -83,6 +83,7 @@ var _last_screen_size: Vector2
 var _last_left_handed: bool
 var _time: float = 0.0
 var _pop_tween: Tween
+var _pending_growth := ""
 var _celebration_tween: Tween
 var _celebrating: bool = false
 var _snacks: int = -1
@@ -414,9 +415,7 @@ func _build() -> void:
 	achievement_toast = AchievementToast.new()
 	achievement_toast.name = "AchievementToast"
 	add_child(achievement_toast)
-	boss_bar.visibility_changed.connect(func() -> void:
-		if is_instance_valid(achievement_toast):
-			achievement_toast.set_blocked(boss_bar.visible))
+	boss_bar.visibility_changed.connect(_sync_achievement_visibility)
 
 	cut_in = CutIn.new()
 	cut_in.name = "CutIn"
@@ -426,6 +425,7 @@ func _build() -> void:
 	evolution = EvolutionShow.new()
 	evolution.name = "Evolution"
 	add_child(evolution)
+	evolution.changed.connect(_on_evolution_changed)
 	guard_coach = GuardCoach.new()
 	guard_coach.name = "GuardCoach"
 	add_child(guard_coach)
@@ -488,6 +488,7 @@ func apply_layout(safe: Rect2, game: Rect2) -> void:
 	var pad_x := MARGIN + DisplayProfile.tablet_hud_inset(safe)
 	var top_left := (safe.position + Vector2(pad_x, MARGIN)).floor()
 	level_badge.position = top_left
+	evolution.place_badge(level_badge.get_rect())
 	level_label.size = level_badge.size
 
 	pause_button.size = pause_button.custom_minimum_size
@@ -511,11 +512,11 @@ func apply_layout(safe: Rect2, game: Rect2) -> void:
 		y += 8.0
 	_plate.position = Vector2(bar_x - 3, top_left.y - 2)
 	var plate_width := bar_w + icon_w + 6.0
-	var bottom := _layout_info_row(bar_x, y, _plate.position.x + plate_width - INFO_INSET)
+	var bottom := _layout_info_row(bar_x, y, _plate.position.x + plate_width - INFO_INSET - 3.0)
 	_plate.size = Vector2(plate_width, ceilf(bottom + INFO_INSET - _plate.position.y))
 	character_label.size = character_label.get_minimum_size()
 	var shares_row := boss_bar.visible and not is_endless()
-	character_label.visible = not (level_pop.visible if shares_row else boss_tactic.visible)
+	character_label.visible = not ((level_pop.visible or evolution.is_playing()) if shares_row else boss_tactic.visible)
 	if shares_row:
 		# Keep both counters on the same row above the optional instruction.
 		character_label.position = Vector2(_plate.get_rect().end.x - character_label.size.x - INFO_INSET,
@@ -591,17 +592,18 @@ func _layout_info_row(x: float, y: float, right: float) -> float:
 	var wave_x := right - best_label.size.x - 14.0 - wave_label.size.x - 10.0
 	var left := ceilf(snack_label.get_rect().end.x + INFO_INSET)
 	var wrap_counters := wave_icon.visible and wave_x < left
-	if level_pop.visible:
-		var font := level_pop.get_theme_font(&"font")
-		var needed := font.get_string_size(level_pop.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 6).x
+	var caption := evolution.name_label if evolution.is_playing() else level_pop
+	if caption.visible:
+		var font := caption.get_theme_font(&"font")
+		var needed := font.get_string_size(caption.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 6).x
 		# Keep the full caption even when a long wallet or wave count fills the row.
 		if right - left < needed:
 			y += row_height
 			left = x
 		wrap_counters = wave_icon.visible and wave_x - INFO_INSET - left < needed
 		var edge := wave_x - INFO_INSET if wave_icon.visible and not wrap_counters else right
-		preload("res://ui/illustrated/fieldcraft_art.gd").fit_label(level_pop, level_pop.text, edge - left, 8, 6)
-		level_pop.position = Vector2(left, floorf(y + (row_height - level_pop.size.y) * 0.5))
+		preload("res://ui/illustrated/fieldcraft_art.gd").fit_label(caption, caption.text, edge - left, 8, 6)
+		caption.position = Vector2(left, floorf(y + (row_height - caption.size.y) * 0.5))
 	# Full counters in unusually long endless runs can share a second line.
 	if wrap_counters:
 		y += row_height
@@ -663,11 +665,35 @@ func _on_trick_chosen(id: StringName) -> void:
 		_show_growth(tr(trick.display_name) + " " + (tr("UI_TRICK_LEVEL") % rank))
 
 
+func _sync_achievement_visibility() -> void:
+	if is_instance_valid(achievement_toast):
+		achievement_toast.set_blocked(boss_bar.visible or level_pop.visible or (is_instance_valid(evolution) and evolution.is_playing()))
+
+
+func _on_evolution_changed() -> void:
+	level_label.visible = not evolution.is_playing()
+	if not evolution.is_playing() and not _pending_growth.is_empty():
+		var caption := _pending_growth
+		_pending_growth = ""
+		_show_growth(caption)
+		return
+	_sync_achievement_visibility()
+	if evolution.is_playing():
+		if _pop_tween != null:
+			_pop_tween.kill()
+		level_pop.hide()
+	relayout()
+
+
 func _show_growth(caption: String) -> void:
+	if evolution.is_playing():
+		_pending_growth = caption
+		return
 	if _pop_tween != null:
 		_pop_tween.kill()
 	level_pop.text = caption
 	level_pop.visible = true
+	_sync_achievement_visibility()
 	level_pop.modulate.a = 1.0
 	relayout()
 	_pop_tween = create_tween().set_ignore_time_scale(true)
@@ -678,6 +704,7 @@ func _show_growth(caption: String) -> void:
 
 func _clear_growth() -> void:
 	level_pop.hide()
+	_sync_achievement_visibility()
 	relayout()
 
 
@@ -798,9 +825,11 @@ func _on_combo_changed(count: int) -> void:
 
 
 func _on_level_started(level_id: StringName) -> void:
+	_pending_growth = ""
 	if _pop_tween != null:
 		_pop_tween.kill()
 	level_pop.hide()
+	_sync_achievement_visibility()
 	if _vigor_loss_tween != null:
 		_vigor_loss_tween.kill()
 	vigor_loss.hide()
@@ -863,7 +892,7 @@ func set_snacks(total: int, animate: bool) -> void:
 	var old_length := snack_label.text.length()
 	_snacks = total
 	snack_label.text = str(maxi(total, 0))
-	if old_length != snack_label.text.length() or level_pop.visible:
+	if old_length != snack_label.text.length() or level_pop.visible or evolution.is_playing():
 		relayout()
 	if _snack_tween != null:
 		_snack_tween.kill()

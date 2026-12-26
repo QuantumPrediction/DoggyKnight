@@ -61,11 +61,11 @@ func _disk() -> Dictionary:
 func _run() -> void:
 	if report_path.is_empty() or FileAccess.file_exists(report_path) or SaveStore.new(CAMPAIGN_SAVE).exists():
 		push_error("A fresh profile and a new --report=... JSONL path are required.")
-		get_tree().quit(2)
+		AppLifecycle.request_quit(2)
 		return
 	journal = FileAccess.open(report_path, FileAccess.WRITE)
 	if journal == null:
-		get_tree().quit(2)
+		AppLifecycle.request_quit(2)
 		return
 	strict_handoffs = not OS.get_cmdline_user_args().has("--reference-title-handoffs")
 	verify_epilogue = OS.get_cmdline_user_args().has("--verify-epilogue")
@@ -73,7 +73,7 @@ func _run() -> void:
 	await get_tree().process_frame
 	if SafeArea.get_screen_size() != Vector2(180, 320):
 		_entry("end", {"complete": false, "reason": "portrait_viewport_unavailable", "actual": str(SafeArea.get_screen_size())})
-		get_tree().quit(2)
+		AppLifecycle.request_quit(2)
 		return
 	seed(rng_seed)
 	Loot.seed_rng(rng_seed + 200)

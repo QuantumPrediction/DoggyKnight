@@ -7,7 +7,7 @@ extends Node
 ##   --speed=N     倍速(預設 4)
 ##   --kill=N      不玩,直接擊倒敵人,檢查前 N 波(頭目波、事件、困難倍數)都能正常進行(預設 0 = 用機器人玩)
 ## 機器人的走法與 tests/integration/playthrough_bot.gd 相同(走向最近的敵人、停下攻擊、看到預警閃開);
-## 升級、寶箱、事件都選第一項,忠誠度滿就放必殺技;倒下(不復活)就結束,印出每一波的用時與最後的紀錄。
+## 升級和寶箱自動生效，旅途事件選第一項,忠誠度滿就放必殺技;倒下(不復活)就結束,印出每一波的用時與最後的紀錄。
 
 const SAVE_PATH: String = "user://endless_bot_save.json"
 const TIMEOUT_MS: int = 900000
@@ -66,8 +66,8 @@ func _run() -> void:
 		if flow.state != FlowMain.State.LEVEL:
 			continue
 		_wave_clock += get_process_delta_time()
-		if flow.is_choice_open():
-			var choice := flow.get_trick_choice()
+		if flow.is_event_open():
+			var choice := flow.get_event_ui()
 			if choice != null and choice.visible:
 				choice.call(&"choose", 0)
 			continue
@@ -91,7 +91,7 @@ func _run() -> void:
 			GameState.snacks, GameState.hero_level, _events, _evolutions, GameState.active_tricks])
 	print("ENDLESS %s" % ("DONE" if finished else "TIMEOUT"))
 	SaveStore.new(SAVE_PATH).delete()
-	get_tree().quit(0 if finished else 1)
+	AppLifecycle.request_quit(0 if finished else 1)
 
 
 func _on_wave_cleared(index: int) -> void:

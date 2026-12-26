@@ -29,7 +29,8 @@ def capture(frames: Path, lang: str, role: str, resolution: str, *, iphone=False
                                FIRST_IPHONE="1" if iphone else "0", XDG_DATA_HOME=save),
             capture_output=True, text=True, timeout=300)
     trace = next((s for s in result.stdout.splitlines() if s.startswith("PROMO ")), None)
-    if result.returncode or "ERROR:" in result.stderr or trace is None:
+    errors = ("ERROR:", "leaked at exit", "still in use at exit", "Audio playback still referenced")
+    if result.returncode or any(message in result.stderr for message in errors) or trace is None:
         raise RuntimeError(result.stdout[-1000:] + result.stderr[:1500])
     if role == "knight":
         growth = [s for s in result.stdout.splitlines() if s.startswith("GROWTH ")]

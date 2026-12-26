@@ -45,7 +45,7 @@
 
 ## iPhone 截圖
 
-每個尺寸先展示開局戰鬥（`01_combat.jpg`），再展示自動升級時的戰鬥畫面（`02_growth.jpg`）。圖檔來自 `screenshots/generated/iphone/`，使用繁中 `zh_TW` 子目錄。簽署版若改了操作提示、介面或戰鬥外觀，須重新核對。
+每個尺寸先展示開局戰鬥（`01_combat.jpg`），再展示自動升級時的戰鬥畫面（`02_choice.jpg`）。圖檔來自 `screenshots/generated/iphone/`，使用繁中 `zh_TW` 子目錄。簽署版若改了操作提示、介面或戰鬥外觀，須重新核對。
 
 ## 分類
 

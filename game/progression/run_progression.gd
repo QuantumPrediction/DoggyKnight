@@ -43,6 +43,7 @@ func _exit_tree() -> void:
 
 ## 新的一輪(新遊戲或「繼續」):經驗歸零,等級跟隨 GameState.hero_level;事件加成清空。
 func reset_run() -> void:
+	opening_lesson = false
 	GameState.run_route = &""
 	# Rebuild the offer pool for the selected weapon; pounce is melee-only.
 	var pool: Array[StringName] = difficulty.trick_pool.duplicate()
@@ -70,7 +71,7 @@ func resume_level() -> void:
 
 
 func end_level() -> void:
-	opening_lesson = false
+	# 倒下後仍可原地復起。保留本關教學，下一關開始時由 FlowMain 重新指定。
 	accepting_exp = false
 
 

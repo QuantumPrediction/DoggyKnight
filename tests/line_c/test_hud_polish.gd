@@ -246,3 +246,43 @@ func test_ultimate_folio_respects_boss_and_safe_insets() -> void:
 	assert_true(not slot.has_area() or (safe.encloses(slot) and not slot.intersects(Layout.ARENA_RECT)))
 	busy.append(Rect2(0, 288, 180, 32))
 	assert_false(CutIn.available_rect(safe, game, busy).has_area(), "沒有空位時保留頭目意圖與觸控位置")
+
+
+func test_evolution_stays_in_shield_and_caption_row_while_other_rewards_wait() -> void:
+	var show: EvolutionShow = hud.get("evolution")
+	var toast: AchievementToast = hud.get("achievement_toast")
+	var plate: Control = hud.get("_plate")
+	var badge: Control = hud.get("level_badge")
+	var level: Label = hud.get("level_label")
+	var previous := TranslationServer.get_locale()
+	var mode := GameState.mode
+	for locale in ["zh_TW", "en", "ja"]:
+		TranslationServer.set_locale(locale)
+		for id: StringName in [&"lion_roar", &"high_five", &"tornado_tail", &"meteor_pounce"]:
+			EventBus.trick_evolved.emit(id)
+			var tween := show._tween
+			tween.pause()
+			tween.custom_step(0.5)
+			assert_true(show.result_icon.is_visible_in_tree())
+			assert_false(level.visible)
+			assert_false(toast.is_showing())
+			assert_true(show.name_label.text.contains(tr(EvolutionInfo.name_key(id))))
+			for kind: StringName in [&"story", &"endless"]:
+				GameState.mode = kind
+				hud.call("_refresh_endless", 121)
+				hud.call("set_snacks", 1234567, false)
+				hud.call("apply_layout", Rect2(0, 24, 180, 286), Rect2(0, 0, 180, 320))
+				assert_true(badge.get_global_rect().encloses(show.result_icon.get_global_rect()))
+				assert_true(plate.get_global_rect().encloses(show.name_label.get_global_rect()))
+				var font := show.name_label.get_theme_font(&"font")
+				var point := show.name_label.get_theme_font_size(&"font_size")
+				assert_true(font.get_string_size(show.name_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, point).x <= show.name_label.size.x)
+				for field in ["snack_label", "wave_icon", "best_icon", "pause_button", "character_label", "boss_tactic"]:
+					var other := hud.get(field) as Control
+					if other.visible:
+						assert_false(show.name_label.get_global_rect().intersects(other.get_global_rect()), field)
+			tween.custom_step(2.0)
+			assert_true(level.visible)
+			assert_false(show.visible)
+	GameState.mode = mode
+	TranslationServer.set_locale(previous)

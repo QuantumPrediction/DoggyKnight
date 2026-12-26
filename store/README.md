@@ -8,7 +8,7 @@
 
 - 執行 `python3 store/ios_listing.py`，核對三語顯示名稱、30 字副標、170 字宣傳文字、4,000 字說明及 100 **UTF-8 位元組**關鍵字。加上 `--out "$HOME/golden-knight-ios-152"`，會在儲存庫外的新目錄輸出 15 個可貼入後台的純文字欄位。請選擇未存在的資料夾。
 - 如已取得可供公開的客服電郵，以環境變數 `STORE_SUPPORT_EMAIL` 提供，執行上項輸出指令時加上 `--support`，可另產生 `web/index.html` 及 `web/support.html`。這只建立檔案，未代為公開或驗證收件。只應發布已核准的 `web/` 內容，請勿上傳原始範本、私密聯絡或後台資料。依[後台資料表](app_privacy_answers.md)核對發行地區、客服方式與網址。
-- 截圖採用 `screenshots/generated/iphone/{1206x2622,1320x2868}/{zh_TW,en,ja}/` 的 `01_combat.jpg` 和 `02_choice.jpg`，共 12 張。這些是以 Godot 桌面 OpenGL 及模擬安全區截取的操作畫面，尚未由 iPhone 真機驗證。兩種尺寸分別對應中型與大型動態島顯示器。若支援 iPad，另備 13 吋版。宣傳卡和預告片不可代替這組截圖。
+- 截圖採用 `screenshots/generated/iphone/{1206x2622,1320x2868}/{zh_TW,en,ja}/` 的 `01_combat.jpg` 和 `02_choice.jpg`，共 12 張。第二張保留舊檔名，畫面顯示戰鬥中自動升級。這些是以 Godot 桌面 OpenGL 及模擬安全區截取的操作畫面，尚未由 iPhone 真機驗證。兩種尺寸分別對應中型與大型動態島顯示器。若支援 iPad，另備 13 吋版。宣傳卡和預告片不可代替這組截圖。
 - 重新取圖需已匯入專案的 Godot 4.7.2，於儲存庫根目錄執行 `xvfb-run -a -s "-screen 0 1440x3000x24" python3 store/screenshots/render_action.py --iphone`。發行前逐語核對觸控提示、裁切、功能與簽署版一致。
 - 執行 `python3 -m unittest store.test_ios_listing` 及 `python3 export/preflight_mobile.py`。兩者都不能取代簽署、實機、公開網址及 App Store Connect 驗收。
 

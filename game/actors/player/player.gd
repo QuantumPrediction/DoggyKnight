@@ -1103,15 +1103,13 @@ func _on_trick_evolved(evolution_id: StringName) -> void:
 	_apply_evolution(evolution_id)
 
 
-## 進化(v2.4):換成進化把戲;第一次換時有演出(光柱、閃光、音效)。重複收到不會疊加。
+## 進化(v2.4):換成進化把戲;角色立即亮起，合體聲和震動由 EvolutionShow 同步播放。
 func _apply_evolution(evolution_id: StringName) -> void:
 	if not abilities.evolve(evolution_id):
 		return
 	_sync_tornado_fx()
 	if not is_inside_tree():
 		return
-	CombatFx.sfx(&"evolve", &"level_up")
-	CombatFx.haptic(&"medium")
 	var pillar := CombatFx.particles(self, &"level_up_pillar", global_position + Vector2(0, _frame_size.y * 0.4), false, true)
 	if pillar != null:
 		pillar.process_mode = Node.PROCESS_MODE_ALWAYS

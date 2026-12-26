@@ -60,11 +60,19 @@ jobs:
           xvfb-run -a -s '-screen 0 1440x3000x24' python3 store/screenshots/render_action.py \
             --iphone --include-small "$RUNNER_TEMP/auto-growth"
 
+          for size in 360x640 390x844; do
+            export FIRST_OUT="$RUNNER_TEMP/auto-growth/$size"
+            XDG_DATA_HOME="$(mktemp -d)" FIRST_LANG=zh_TW xvfb-run -a "$GODOT" --path . \
+              --rendering-driver opengl3 --audio-driver Dummy --fixed-fps 60 --resolution "$size" \
+              res://tools/qa/auto_evolution.tscn -- --speed=1 --policy=cautious --seed=7 --max-sim-seconds=50
+            test -s "$FIRST_OUT/evolution.png"
+          done
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: auto-growth
-          path: ${{ runner.temp }}/auto-growth/**/*.jpg
+          path: ${{ runner.temp }}/auto-growth/
           if-no-files-found: error
           retention-days: 7
 
@@ -136,6 +144,27 @@ jobs:
           path: ${{ runner.temp }}/revive-frames/*.png
           if-no-files-found: error
           retention-days: 7
+
+      - name: Check all six first-chapter routes, credits and save continuity
+        if: always() && (startsWith(github.head_ref, 'fix/ios-') || github.event_name == 'workflow_dispatch')
+        env:
+          GODOT: /tmp/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64
+        run: python3 tools/qa/check_battle_growth.py "$RUNNER_TEMP/battle-growth"
+
+      - uses: actions/upload-artifact@v4
+        if: always() && (startsWith(github.head_ref, 'fix/ios-') || github.event_name == 'workflow_dispatch')
+        with:
+          name: battle-growth
+          path: ${{ runner.temp }}/battle-growth/
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Verify the full project on iPhone candidates
+        if: always() && (startsWith(github.head_ref, 'fix/ios-') || github.event_name == 'workflow_dispatch')
+        env:
+          GODOT: /tmp/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64
+          TEST_TIMEOUT: "600"
+        run: bash tools/run_tests.sh
 
   iphone-unsigned:
     name: Compile and inspect the unsigned iPhone Release

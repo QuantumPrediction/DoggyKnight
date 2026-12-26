@@ -47,4 +47,4 @@ func _on_results() -> void:
 	_outcome = "opening_complete"
 	var saved := _write_report(true)
 	SaveStore.new(SAVE_PATH).delete()
-	get_tree().quit(0 if saved else 2)
+	AppLifecycle.request_quit(0 if saved else 2)

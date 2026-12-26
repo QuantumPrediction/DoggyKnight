@@ -87,7 +87,7 @@ func _ready() -> void:
 				hero_class = Characters.archetype(audit_hero)
 			else:
 				push_error("Unknown audit hero")
-				get_tree().quit(2)
+				AppLifecycle.request_quit(2)
 				return
 		elif arg == "--stop-after-chapter":
 			stop_after_chapter = true
@@ -111,7 +111,7 @@ func _ready() -> void:
 			max_sim_seconds = maxf(0.0, float(arg.trim_prefix("--max-sim-seconds=")))
 	if not ["original", "cautious", "escape"].has(movement_policy) or not ["off", "reactive"].has(guard_policy) or not preload("res://tests/integration/equipment_profiles.gd").PRESETS.has(equipment_preset) or (equipment_element != "default" and not EquipmentInventory.ELEMENTS.has(equipment_element)):
 		push_error("Unknown equipment preset: " + equipment_preset)
-		get_tree().quit(2)
+		AppLifecycle.request_quit(2)
 		return
 	if not shots_dir.is_empty():
 		DirAccess.make_dir_recursive_absolute(shots_dir)
@@ -158,7 +158,7 @@ func _run() -> void:
 	if RoundTableHeroes.known(audit_hero):
 		if not RoundTableHeroes.set_active_hero(audit_hero, GameState.CHAPTER_COUNT).ok:
 			push_error("Cannot equip audit hero")
-			get_tree().quit(2)
+			AppLifecycle.request_quit(2)
 			return
 	elif audit_hero != &"":
 		test_character = audit_hero
@@ -171,7 +171,7 @@ func _run() -> void:
 		var purchase := HeroUnlocks.purchase(GameState.profile, GameState.equipment, test_character, "hero_shards")
 		if not purchase.get("ok", false):
 			push_error("Playthrough could not unlock %s: %s" % [test_character, purchase.get("reason", "")])
-			get_tree().quit(2)
+			AppLifecycle.request_quit(2)
 			return
 	GameState.select_character(test_character)
 	_starting_equipment = EquipmentInventory.loadout(GameState.equipment, equipment_key)
@@ -189,6 +189,8 @@ func _run() -> void:
 	var finished := false
 	while Time.get_ticks_msec() - started < TIMEOUT_MS:
 		await get_tree().process_frame
+		if AppLifecycle.is_quitting():
+			return
 		_sim_seconds += get_process_delta_time()
 		if max_sim_seconds > 0.0 and _sim_seconds >= max_sim_seconds:
 			_outcome = "simulation_limit"
@@ -240,7 +242,7 @@ func _run() -> void:
 	print("PLAYTHROUGH %s" % summary)
 	var report_ok := _write_report(finished)
 	SaveStore.new(SAVE_PATH).delete()
-	get_tree().quit(2 if not report_ok else (0 if finished else 1))
+	AppLifecycle.request_quit(2 if not report_ok else (0 if finished else 1))
 
 func _seed_added_node(node: Node) -> void:
 	if node is EnemyBase:

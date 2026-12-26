@@ -77,4 +77,4 @@ func _on_results() -> void:
 	frames.sort()
 	print("TRACE ", JSON.stringify({"cards": cards, "upgrades": upgrades, "kills": milestones, "frames": frames.size(),
 			"p99_us": frames[ceili(frames.size() * 0.99) - 1], "time": flow.get_last_result().time_sec}))
-	get_tree().quit()
+	AppLifecycle.request_quit()

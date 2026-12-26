@@ -25,7 +25,7 @@ func snap(file: String) -> void:
 		var scale: int = ScreenFit.compute_scale(size)
 		if frame.get_size() != ScreenFit.compute_viewport_size(size) * scale:
 			push_error("Unexpected viewport size %s for %s" % [frame.get_size(), size])
-			get_tree().quit(1)
+			AppLifecycle.request_quit(1)
 			return
 		var window := Image.create(size.x, size.y, false, frame.get_format())
 		window.fill(Color.BLACK)
@@ -33,18 +33,19 @@ func snap(file: String) -> void:
 		window.blit_rect(frame, Rect2i(Vector2i.ZERO, frame.get_size()), offset)
 		frame = window
 	if frame.save_png(output.path_join(file + ".png")) != OK:
-		get_tree().quit(1)
+		push_error("Could not write gameplay frame: " + file)
+		AppLifecycle.request_quit(1)
 		return
 	if captured and file == "growth1":
 		_finish_capture()
 
 func _finish_capture() -> void:
 	set_process(false)
-	flow._leave_current()
-	await _frames(4)
-	get_tree().quit()
+	AppLifecycle.request_quit()
 
 func _process(delta: float) -> void:
+	if AppLifecycle.is_quitting():
+		return
 	super(delta)
 	if flow == null or not flow.is_level_running() or get_tree().paused:
 		return
@@ -60,7 +61,7 @@ func _process(delta: float) -> void:
 		if growth.paused or flow.is_choice_open() or pop == null or not pop.is_visible_in_tree() \
 				or not pop.text.contains(tr(trick.display_name)):
 			push_error("Automatic upgrade must show the learned trick during live gameplay")
-			get_tree().quit(2)
+			AppLifecycle.request_quit(2)
 			return
 		growth_shots += 1
 		print("GROWTH ", growth.id, " ", pop.text, " ", room.time_sec)
@@ -85,4 +86,4 @@ func _process(delta: float) -> void:
 		_finish_capture()
 
 func _on_results() -> void:
-	get_tree().quit(0 if captured and growth_shots >= (1 if iphone else 2) else 2)
+	AppLifecycle.request_quit(0 if captured and growth_shots >= (1 if iphone else 2) else 2)

@@ -6,7 +6,7 @@ extends Node
 ## 等 C 線的事件介面(ui/event_choice/event_choice.tscn)發 EventBus.event_chosen(事件 id, 選項索引);
 ## 套用選項的效果(EventOption.effects)之後發 event_closed(繼續遊戲)。
 ## 沒有事件介面(has_ui = false)時,等 auto_pick_delay 秒(真實時間)自動選第一項(梅林的祝福)。
-## 效果裡的「立即學把戲」會在事件關閉前排好把戲選擇,所以遊戲一直維持暫停,直到把戲也選完。
+## 選項附送的把戲在事件關閉前自動套用，無需再選一次。
 
 signal event_opened()
 signal choice_applied(event_id: StringName)
