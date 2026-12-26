@@ -128,3 +128,14 @@ func test_art_order_05_spec_and_installed_hd_story_panels() -> void:
 			assert_true(spec_ids.has(String(pid)), "StoryArt.STORY panel %s must appear in art_order_05_spec.json" % String(pid))
 	assert_true(spec_ids.has("round_table_homecoming"), "Grand epilogue round_table_homecoming must appear in art_order_05_spec.json")
 
+
+func test_hidden_title_cast_does_not_request_combat_art() -> void:
+	var title := preload("res://ui/screens/title.tscn").instantiate()
+	add_child(title)
+	await wait_frames(3) # ArtDirector installs skins on a deferred call.
+	assert_true(title.get("new_game_button").is_visible_in_tree())
+	for role: String in ["Goldie", "Bulldog", "Merlin"]:
+		var sprite := title.get_node_or_null(role + "/Sprite") as AnimatedSprite2D
+		if sprite != null and not sprite.is_visible_in_tree():
+			assert_false(sprite.has_node("IllustratedActor"), role + " is hidden behind the cover")
+	title.free()

@@ -462,6 +462,9 @@ func _cast_box(code: String, flip: bool) -> Control:
 	var box := UiKit.sprite_box(path, &"idle", 2)
 	var spr := box.get_node_or_null(^"Sprite") as AnimatedSprite2D
 	if spr != null:
+		# The cover replaces this cast. Skip ArtDirector's combat textures on
+		# these hidden sprites only. The party in the arena still gets its skin.
+		spr.set_meta(&"illustrated", true)
 		spr.flip_h = flip
 	return box
 
