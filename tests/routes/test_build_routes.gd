@@ -264,6 +264,11 @@ func test_six_signatures_arrive_by_six_upgrades_and_feed_a_combo() -> void:
 					assert_false(GameState.active_tricks.has(source.evolution_partner))
 			assert_true(GameState.active_tricks.count(route.techniques[0]) >= 2)
 			assert_true(GameState.active_tricks.has(route.techniques[1]))
+			# No chain or piercing hit can bounce onto the only enemy left.
+			if not route.techniques.has(&"starfall"):
+				if not GameState.active_tricks.has(&"starfall"):
+					assert_true(progression._grant_upgrade(8))
+				assert_true(GameState.active_tricks.has(&"starfall"))
 			assert_eq(progression.tricks_this_level.count(route.signature_evolution()), 1)
 			if route.hero != &"knight":
 				assert_false(GameState.active_tricks.has(&"pounce"))

@@ -293,7 +293,7 @@
       "meteor_pounce",
       "gale_disc",
       "arc_rune",
-      "arc_rune"
+      "starfall"
     ],
     "evolution_on_award": 5,
     "first_evolution": "meteor_pounce",
@@ -308,7 +308,7 @@
       "meteor_pounce",
       "gale_disc",
       "arc_rune",
-      "arc_rune"
+      "starfall"
     ]
   },
   {
@@ -317,7 +317,7 @@
       "meteor_pounce",
       "gale_disc",
       "arc_rune",
-      "fetch"
+      "starfall"
     ],
     "evolution_on_award": 5,
     "first_evolution": "meteor_pounce",
@@ -332,7 +332,7 @@
       "meteor_pounce",
       "gale_disc",
       "arc_rune",
-      "fetch"
+      "starfall"
     ]
   },
   {
@@ -341,7 +341,7 @@
       "meteor_pounce",
       "gale_disc",
       "arc_rune",
-      "arc_rune"
+      "starfall"
     ],
     "evolution_on_award": 5,
     "first_evolution": "meteor_pounce",
@@ -356,7 +356,7 @@
       "meteor_pounce",
       "gale_disc",
       "arc_rune",
-      "arc_rune"
+      "starfall"
     ]
   },
   {
@@ -389,7 +389,7 @@
       "meteor_pounce",
       "gale_disc",
       "arc_rune",
-      "gale_disc"
+      "starfall"
     ],
     "evolution_on_award": 5,
     "first_evolution": "meteor_pounce",
@@ -404,7 +404,7 @@
       "meteor_pounce",
       "gale_disc",
       "arc_rune",
-      "gale_disc"
+      "starfall"
     ]
   },
   {
@@ -437,7 +437,7 @@
       "meteor_pounce",
       "gale_disc",
       "arc_rune",
-      "arc_rune"
+      "starfall"
     ],
     "evolution_on_award": 5,
     "first_evolution": "meteor_pounce",
@@ -452,7 +452,7 @@
       "meteor_pounce",
       "gale_disc",
       "arc_rune",
-      "arc_rune"
+      "starfall"
     ]
   },
   {
@@ -461,7 +461,7 @@
       "meteor_pounce",
       "gale_disc",
       "arc_rune",
-      "gale_disc"
+      "starfall"
     ],
     "evolution_on_award": 5,
     "first_evolution": "meteor_pounce",
@@ -476,7 +476,7 @@
       "meteor_pounce",
       "gale_disc",
       "arc_rune",
-      "gale_disc"
+      "starfall"
     ]
   },
   {
@@ -485,7 +485,7 @@
       "meteor_pounce",
       "gale_disc",
       "arc_rune",
-      "shake"
+      "starfall"
     ],
     "evolution_on_award": 5,
     "first_evolution": "meteor_pounce",
@@ -500,7 +500,7 @@
       "meteor_pounce",
       "gale_disc",
       "arc_rune",
-      "shake"
+      "starfall"
     ]
   },
   {
@@ -509,7 +509,7 @@
       "meteor_pounce",
       "gale_disc",
       "arc_rune",
-      "sit"
+      "starfall"
     ],
     "evolution_on_award": 5,
     "first_evolution": "meteor_pounce",
@@ -524,7 +524,7 @@
       "meteor_pounce",
       "gale_disc",
       "arc_rune",
-      "sit"
+      "starfall"
     ]
   },
   {
@@ -533,7 +533,7 @@
       "meteor_pounce",
       "gale_disc",
       "arc_rune",
-      "gale_disc"
+      "starfall"
     ],
     "evolution_on_award": 5,
     "first_evolution": "meteor_pounce",
@@ -548,7 +548,7 @@
       "meteor_pounce",
       "gale_disc",
       "arc_rune",
-      "gale_disc"
+      "starfall"
     ]
   },
   {
@@ -557,7 +557,7 @@
       "meteor_pounce",
       "gale_disc",
       "arc_rune",
-      "wag"
+      "starfall"
     ],
     "evolution_on_award": 5,
     "first_evolution": "meteor_pounce",
@@ -572,7 +572,7 @@
       "meteor_pounce",
       "gale_disc",
       "arc_rune",
-      "wag"
+      "starfall"
     ]
   },
   {
@@ -1445,7 +1445,8 @@
       "gale_disc",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ],
     "evolution_on_award": 6,
     "first_evolution": "tornado_tail",
@@ -1460,7 +1461,8 @@
       "wag",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ]
   },
   {
@@ -1469,7 +1471,8 @@
       "gale_disc",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ],
     "evolution_on_award": 6,
     "first_evolution": "tornado_tail",
@@ -1484,7 +1487,8 @@
       "wag",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ]
   },
   {
@@ -1493,7 +1497,8 @@
       "gale_disc",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ],
     "evolution_on_award": 6,
     "first_evolution": "tornado_tail",
@@ -1508,7 +1513,8 @@
       "wag",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ]
   },
   {
@@ -1517,7 +1523,8 @@
       "gale_disc",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ],
     "evolution_on_award": 6,
     "first_evolution": "tornado_tail",
@@ -1532,7 +1539,8 @@
       "wag",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ]
   },
   {
@@ -1541,7 +1549,8 @@
       "gale_disc",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ],
     "evolution_on_award": 6,
     "first_evolution": "tornado_tail",
@@ -1556,7 +1565,8 @@
       "wag",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ]
   },
   {
@@ -1565,7 +1575,8 @@
       "gale_disc",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ],
     "evolution_on_award": 6,
     "first_evolution": "tornado_tail",
@@ -1580,7 +1591,8 @@
       "wag",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ]
   },
   {
@@ -1589,7 +1601,8 @@
       "gale_disc",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ],
     "evolution_on_award": 6,
     "first_evolution": "tornado_tail",
@@ -1604,7 +1617,8 @@
       "wag",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ]
   },
   {
@@ -1613,7 +1627,8 @@
       "gale_disc",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ],
     "evolution_on_award": 6,
     "first_evolution": "tornado_tail",
@@ -1628,7 +1643,8 @@
       "wag",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ]
   },
   {
@@ -1637,7 +1653,8 @@
       "gale_disc",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ],
     "evolution_on_award": 6,
     "first_evolution": "tornado_tail",
@@ -1652,7 +1669,8 @@
       "wag",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ]
   },
   {
@@ -1661,7 +1679,8 @@
       "gale_disc",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ],
     "evolution_on_award": 6,
     "first_evolution": "tornado_tail",
@@ -1676,7 +1695,8 @@
       "wag",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ]
   },
   {
@@ -1685,7 +1705,8 @@
       "gale_disc",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ],
     "evolution_on_award": 6,
     "first_evolution": "tornado_tail",
@@ -1700,7 +1721,8 @@
       "wag",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ]
   },
   {
@@ -1709,7 +1731,8 @@
       "gale_disc",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ],
     "evolution_on_award": 6,
     "first_evolution": "tornado_tail",
@@ -1724,7 +1747,8 @@
       "wag",
       "tornado_tail",
       "arc_rune",
-      "gale_disc"
+      "gale_disc",
+      "starfall"
     ]
   }
 ]

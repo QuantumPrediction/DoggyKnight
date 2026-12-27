@@ -89,7 +89,7 @@ static func _next_step(route: BuildRouteData, deck: TrickDeck, owned: Array, fro
 		if available.has(source.evolution_partner) and not owned.has(source.evolution_partner):
 			return deck.get_trick(source.evolution_partner)
 	# One rank of each combo partner, then one extra rank of the signature
-	# technique. After that, return to the normal weighted draw for variety.
+	# technique. Leave the rest of the weighted draw intact.
 	for technique in route.techniques:
 		if not owned.has(technique) and available.has(technique):
 			return deck.get_trick(technique)
@@ -97,4 +97,9 @@ static func _next_step(route: BuildRouteData, deck: TrickDeck, owned: Array, fro
 		var focus := route.techniques[0]
 		if TrickDeck.count_in(owned, focus) == 1 and available.has(focus):
 			return deck.get_trick(focus)
+	# Chain and disc both exclude the primary target. Once their identity
+	# is established, secure a single-target follow-up against lone bosses.
+	if route.techniques.has(&"arc_rune") and route.techniques.has(&"gale_disc") \
+			and not owned.has(&"starfall") and available.has(&"starfall"):
+		return deck.get_trick(&"starfall")
 	return null
