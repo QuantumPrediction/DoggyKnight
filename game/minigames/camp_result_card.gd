@@ -59,6 +59,10 @@ func _label(id: StringName, points: int, ink: Color, align := HORIZONTAL_ALIGNME
 	add_child(label)
 	return label
 
+func keepsake_texture() -> Texture2D:
+	return _keepsake.texture
+
+
 func set_activity(id: StringName) -> void:
 	if VARIANTS.has(id):
 		var variant: Array = VARIANTS[id]

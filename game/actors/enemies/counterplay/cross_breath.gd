@@ -37,6 +37,7 @@ func _breathe_hits() -> void:
 	_crossed = true
 	var at := partner.global_position
 	partner.take_damage(scaled_damage(breath_damage))
+	partner.offer_riposte(_phase_left + _rest_time(breath_recover))
 	_cue.mark(at, body_radius + 3, &"BOSS_TWIN_STEAM", true)
 	CombatFx.particles(self, &"dust", at, true)
 

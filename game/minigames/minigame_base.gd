@@ -622,7 +622,7 @@ func _draw_overlay() -> void:
 			_overlay.draw_texture_rect(CampWorkshopArt.texture("pause_page"), panel, false)
 			var token: Texture2D
 			match config.minigame_id:
-				&"fish": token = CampPropArt.prop(3)
+				&"fish": token = _results_box.keepsake_texture()
 				&"wake": token = CampWorkshopArt.prop(8)
 				_: token = CampWorkshopArt.prop(6)
 			CampWorkshopArt.fit(_overlay, token, Rect2(center - Vector2(21, 47), Vector2(42, 36)))

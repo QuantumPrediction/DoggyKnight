@@ -2,14 +2,14 @@ class_name FishMinigame
 extends MinigameBase
 ## 小遊戲「接住跳跳魚」(v2.7 DW3):第四至六章的營地和「拉扯王室卷軸」「叫醒騎士」輪流出現。
 ##
-## 第四章全國的狗碗被偷空了。魚從上面的海裡一條一條跳出來,落向沙灘;金毛頭上頂著黃金狗碗,
+## 第四章卡美洛的糧倉被搬空了，金毛來接魚和夥伴分享。魚一條條躍出水面，落向岸邊。
 ## 玩家在畫面上左右拖曳(或按一下),金毛就跑過去接。魚要落下的地方先在沙灘上出現影子。
 ## 金魚分數多;舊靴子不要接(接到會「呸!」、連續中斷,很可愛,不會受傷)。越後面魚越多、飛得越快。
-## 接到的魚堆在碗裡;時間到時評價 2 以上,金毛舉著滿滿的碗歡呼「汪!」。
+## 金毛跳起接魚，下方依序顯示最近接到的魚。時間到時評價 2 以上，金毛就會歡呼「汪！」。
 ##
 ## 分數:點數 ÷ 這一局最多能拿的點數 × 100(0 至 100 分);評價與獎勵和其他小遊戲一樣(MinigameGrading)。
 ## 只用觸控(只認第一根手指);直向 180×320 起,依 SafeArea 排版;拖曳範圍避開底部的系統手勢區,
-## 金毛離左右邊緣 edge_margin,手指不用拖到螢幕邊緣。全部用程式畫(金毛用 C 線的 goldie_frames)。
+## 金毛離左右邊緣 edge_margin,手指不用拖到螢幕邊緣。金毛的接魚動畫以腳底為基準。
 ##
 ## 給測試與自動試玩機器人用的方法:
 ## - move_to(x):讓金毛往畫面上的 x 走(和手指按在 x 一樣)。
@@ -18,14 +18,16 @@ extends MinigameBase
 ## - next_catch():下一條要接的魚 {"x", "time", "kind"};items:整份時間表。
 ## 時間表保證:每條魚都接得到(reach_factor),靴子不會落在「從上一條魚走到下一條魚」的路上。
 
-const GOLDIE_FRAMES_PATH: String = "res://assets/sprites/goldie/goldie_frames.tres"
-## 魚與靴子畫幾倍大(整數,像素保持方正)。
-const ITEM_SCALE: float = 2.0
+const GOLDIE_FRAMES := preload("res://game/minigames/fish/fish_goldie.tres")
+const LEAP_SEC := 0.24
+const READY_SEC := 0.10
+const FOOT_PIVOT := 178.0  # y=370 on each 384 px cell, relative to its center.
+const MUZZLE := Vector2(94, -257)  # Relative to the feet in the airborne pose.
 
 enum Kind { FISH, GOLDEN, BOOT }
 enum Hit { NONE, PERFECT, GOOD, MISS, BOOT, DODGED }
 
-## 時間表:{"land": 落到碗的高度的時間(開始後幾秒), "flight": 飛行秒數, "u": 落點(0 至 1,左到右),
+## 時間表:{"land": 落到接魚高度的時間(開始後幾秒), "flight": 飛行秒數, "u": 落點(0 至 1,左到右),
 ## "launch_u": 跳出水面的位置(0 至 1), "kind": Kind, "result": Hit, "judged_at": 判定的時間}
 var items: Array[Dictionary] = []
 var points: int = 0
@@ -38,7 +40,7 @@ var misses: int = 0
 var boots: int = 0
 var combo: int = 0
 var best_combo: int = 0
-## 金毛(碗)的中心 x 與要去的 x(畫面邏輯像素)。
+## 金毛的中心 x 與要去的 x(畫面邏輯像素)。
 var goldie_x: float = 90.0
 var target_x: float = 90.0
 
@@ -56,11 +58,11 @@ var _finger: int = -1
 var _popups: Array[Dictionary] = []
 ## 水花:{"pos", "age"}
 var _splashes: Array[Dictionary] = []
-var _bowl_kinds: Array[int] = []
+var _recent_catches: Array[int] = []
 var _arrival := Vector2.ZERO
 var _arrival_age := 1.0
 var _shake: float = 0.0
-var _catch_pop: float = 0.0
+var _running := false
 var _score_bump: float = 0.0
 var _cheer: bool = false
 var _face_left: bool = false
@@ -69,11 +71,9 @@ var _decor: int = 0
 var _sea_top: float = 26.0
 var _shore_y: float = 110.0
 var _feet_y: float = 280.0
-var _goldie_y: float = 248.0
 var _x_min: float = 22.0
 var _x_max: float = 158.0
 var _zone: Rect2 = Rect2()
-var _frame_size: Vector2 = Vector2(32, 32)
 
 
 func _on_build() -> void:
@@ -84,24 +84,19 @@ func _on_build() -> void:
 		config = _cfg
 	if _cfg.minigame_id == &"":
 		_cfg.minigame_id = &"fish"
-	if _cfg.goldie_frames == null and ResourceLoader.exists(GOLDIE_FRAMES_PATH):
-		_cfg = _cfg.duplicate() as FishMinigameConfig
-		_cfg.goldie_frames = load(GOLDIE_FRAMES_PATH) as SpriteFrames
-		config = _cfg
 	_decor = int(_cfg.chapter_decor.get(GameState.chapter, 0))
 	_goldie = AnimatedSprite2D.new()
 	_goldie.name = "Goldie"
-	_goldie.sprite_frames = _cfg.goldie_frames
+	_goldie.sprite_frames = GOLDIE_FRAMES
+	_goldie.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_goldie.offset.y = -FOOT_PIVOT
 	_goldie.scale = Vector2.ONE * _cfg.goldie_scale
-	if _cfg.goldie_frames != null and _cfg.goldie_frames.has_animation(&"idle"):
-		var tex := _cfg.goldie_frames.get_frame_texture(&"idle", 0)
-		if tex != null:
-			_frame_size = tex.get_size()
 	add_child(_goldie)
-	_play_goldie(&"idle")
-	# 碗、魚、跳出的字畫在金毛前面
+	_goldie.play(&"idle")
+	# 魚和得分提示畫在金毛前面。
 	_front = Node2D.new()
 	_front.name = "Front"
+	_front.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_front.draw.connect(_draw_front)
 	add_child(_front)
 	_fx_layer = Node2D.new()
@@ -127,7 +122,6 @@ func _on_layout() -> void:
 	var bottom := safe.end.y
 	_shore_y = roundf(_sea_top + (bottom - _sea_top) * _cfg.sea_ratio)
 	_feet_y = roundf(bottom - _cfg.feet_bottom_margin)
-	_goldie_y = roundf(_feet_y - _frame_size.y * _cfg.goldie_scale * 0.5)
 	_x_min = roundf(safe.position.x + _cfg.edge_margin)
 	_x_max = roundf(safe.end.x - _cfg.edge_margin)
 	_zone = Rect2(safe.position.x, _sea_top, safe.size.x, bottom - _cfg.touch_bottom_margin - _sea_top)
@@ -138,7 +132,7 @@ func _on_layout() -> void:
 	_combo_label.size = Vector2(80, 12)
 	_combo_label.position = Vector2(safe.position.x + 4.0, safe.position.y + 46.0)
 	_hint_label.size = Vector2(safe.size.x - 8.0, 14.0)
-	# Reserve the footer below the touch area, clear of every fish arc and the bowl.
+	# The hint and recent catches take turns below the touch area.
 	_hint_label.position = Vector2(safe.position.x + 4.0, safe.end.y - _hint_label.size.y - 3.0)
 	_place_goldie()
 
@@ -155,9 +149,10 @@ func _on_reset() -> void:
 	boots = 0
 	combo = 0
 	best_combo = 0
-	_bowl_kinds.clear()
+	_recent_catches.clear()
 	_arrival_age = 1.0
-	_catch_pop = 0.0
+	_running = false
+	_anim_time = 0.0
 	_score_bump = 0.0
 	_shake = 0.0
 	_cheer = false
@@ -167,7 +162,7 @@ func _on_reset() -> void:
 	goldie_x = roundf((_x_min + _x_max) * 0.5)
 	target_x = goldie_x
 	_face_left = false
-	_play_goldie(&"idle")
+	_goldie.play(&"idle")
 	_place_goldie()
 	_update_labels()
 
@@ -290,28 +285,23 @@ func bot_step(_delta: float) -> void:
 		move_to(bot_target_x())
 
 
-## 金毛目前的動畫(測試用):idle、run,評價 2 以上時 victory。
+## 金毛目前的動畫(測試用):idle、run、ready、catch，評價 2 以上時 victory。
 func goldie_animation() -> StringName:
 	return _goldie.animation if _goldie != null else &""
 
 
-## 碗的中心(畫面邏輯像素)。
-func bowl_center() -> Vector2:
-	var offset := _cfg.bowl_offset
-	if _face_left:
-		offset.x = -offset.x
-	var shake := sin(_shake * 36.0) * 4.0 * _shake
-	return Vector2(goldie_x + offset.x + shake, _goldie_y + offset.y + _bob())
+## 判定點不隨金毛的跳躍或朝向移動。
+func catch_center() -> Vector2:
+	return Vector2(goldie_x, catch_y())
 
 
-## 碗接東西的高度(畫面邏輯像素)。
 func catch_y() -> float:
-	return _goldie_y + _cfg.bowl_offset.y
+	return _feet_y - _cfg.catch_height
 
 
 func _results_panel_rect() -> Rect2:
 	var panel := super._results_panel_rect()
-	# Allow for the victory hop, the fish tails and the paper shadow. Use the
+	# Allow for the victory hop and the paper shadow. Use the
 	# resting catch height so the return button stays still while Goldie jumps.
 	panel.position.y = maxf(SafeArea.get_safe_rect().position.y + 4.0,
 			minf(panel.position.y, floorf(catch_y() - 12.0 - panel.size.y)))
@@ -323,7 +313,7 @@ func touch_zone() -> Rect2:
 	return _zone
 
 
-## 金毛可以走的範圍(碗的中心 x)。
+## 金毛可以走的範圍(判定中心 x)。
 func goldie_range() -> Vector2:
 	return Vector2(_x_min, _x_max)
 
@@ -384,17 +374,15 @@ func _on_play_process(delta: float) -> void:
 	# 金毛跑向手指的位置
 	var before := goldie_x
 	goldie_x = move_toward(goldie_x, target_x, _cfg.goldie_speed * delta)
-	if absf(goldie_x - before) > 0.01:
+	_running = absf(goldie_x - before) > 0.01
+	if _running:
 		_face_left = goldie_x < before
-		_play_goldie(&"run")
-	else:
-		_play_goldie(&"idle")
 	# 跳出水面的水花
 	for item in items:
 		if not item.has("splashed") and _now() >= float(item["land"]) - float(item["flight"]):
 			item["splashed"] = true
 			_splashes.append({"pos": Vector2(lerpf(_x_min, _x_max, float(item["launch_u"])), _launch_y(item)), "age": 0.0})
-	# 落到碗的高度:判定
+	# 落到接魚高度:判定
 	for i in items.size():
 		if int(items[i]["result"]) == Hit.NONE and play_elapsed >= float(items[i]["land"]):
 			var until_landing := clampf(float(items[i]["land"]) - (play_elapsed - delta), 0.0, delta)
@@ -420,14 +408,15 @@ func _on_paused(paused: bool) -> void:
 
 
 func _on_play_ended(_final_score: int, final_grade: int) -> void:
-	# 評價 2 以上:金毛舉著滿滿的碗歡呼「汪!」
+	# 評價 2 以上:金毛跳起來歡呼「汪!」
 	_cheer = final_grade >= 2
 	_finger = -1
-	_play_goldie(&"victory" if _cheer else &"idle")
+	_running = false
+	_place_goldie()
 	if _cheer:
 		Sfx.play(_cfg.cheer_sfx)
-		_popups.append({"text": tr("MINIGAME_FISH_CHEER"), "pos": bowl_center() + Vector2(0, -22), "age": 0.0, "color": MinigameUi.WHITE, "big": true})
-		_spawn_fx(_cfg.catch_fx, bowl_center() + Vector2(0, -8))
+		_popups.append({"text": tr("MINIGAME_FISH_CHEER"), "pos": catch_center() + Vector2(0, -22), "age": 0.0, "color": MinigameUi.WHITE, "big": true})
+		_spawn_fx(_cfg.catch_fx, catch_center() + Vector2(0, -8))
 
 
 func _judge(index: int, at_landing: float) -> void:
@@ -443,7 +432,7 @@ func _judge(index: int, at_landing: float) -> void:
 			_shake = 0.5
 			Sfx.play(_cfg.boot_sfx)
 			Haptics.play(&"light")
-			_popups.append({"text": tr("MINIGAME_FISH_BOOT"), "pos": bowl_center() + Vector2(0, -16), "age": 0.0, "color": Color("c8b8a0"), "big": false})
+			_popups.append({"text": tr("MINIGAME_FISH_BOOT"), "pos": catch_center() + Vector2(0, -16), "age": 0.0, "color": Color("c8b8a0"), "big": false})
 		else:
 			item["result"] = Hit.DODGED
 		_update_labels()
@@ -460,13 +449,11 @@ func _judge(index: int, at_landing: float) -> void:
 	caught += 1
 	combo += 1
 	best_combo = maxi(best_combo, combo)
-	if _cfg.bowl_pile_max > 0:
-		_bowl_kinds.append(kind)
-		if _bowl_kinds.size() > _cfg.bowl_pile_max:
-			_bowl_kinds.pop_front()
-		_arrival = Vector2(item_x(item), catch_y())
-		_arrival_age = 0.0
-	_catch_pop = 0.25
+	_recent_catches.append(kind)
+	if _recent_catches.size() > _cfg.history_limit:
+		_recent_catches.pop_front()
+	_arrival = Vector2(item_x(item), catch_y())
+	_arrival_age = 0.0
 	_score_bump = 0.3
 	var golden := kind == Kind.GOLDEN
 	points += _cfg.golden_points if golden else _cfg.fish_points
@@ -480,9 +467,9 @@ func _judge(index: int, at_landing: float) -> void:
 	Sfx.play(_cfg.golden_sfx if golden else (_cfg.perfect_sfx if perfect else _cfg.catch_sfx))
 	Haptics.play(&"light")
 	var text := tr("MINIGAME_PERFECT") if perfect else tr("MINIGAME_GOOD")
-	_popups.append({"text": text, "pos": bowl_center() + Vector2(0, -18), "age": 0.0,
+	_popups.append({"text": text, "pos": catch_center() + Vector2(0, -18), "age": 0.0,
 		"color": Color("ffe066") if perfect or golden else Color("bfe36d"), "big": perfect or golden})
-	_spawn_fx(_cfg.catch_fx, bowl_center() + Vector2(0, -4))
+	_spawn_fx(_cfg.catch_fx, catch_center() + Vector2(0, -4))
 	_update_labels()
 
 
@@ -511,7 +498,6 @@ func _tick(delta: float) -> void:
 	_arrival_age = minf(1.0, _arrival_age + delta)
 	_anim_time += delta
 	_shake = maxf(0.0, _shake - delta)
-	_catch_pop = maxf(0.0, _catch_pop - delta)
 	_score_bump = maxf(0.0, _score_bump - delta)
 	for p: Dictionary in _popups:
 		p["age"] = float(p["age"]) + delta
@@ -529,25 +515,42 @@ func _tick(delta: float) -> void:
 func _place_goldie() -> void:
 	if _goldie == null:
 		return
-	_goldie.position = Vector2(goldie_x, _goldie_y + _bob())
-	_goldie.scale = Vector2(-_cfg.goldie_scale if _face_left else _cfg.goldie_scale, _cfg.goldie_scale)
-
-
-## 金毛跳一下:接到魚時、歡呼時。
-func _bob() -> float:
+	var pose := &"run" if _running else &"idle"
+	var rise := 0.0
 	if _cheer:
-		return -3.0 * pow(absf(sin(_anim_time * 5.0)), 1.5)
-	if _catch_pop > 0.0:
-		return -sin(_catch_pop / 0.25 * PI) * 2.0
-	return 0.0
+		pose = &"victory"
+		rise = 4.0 * absf(sin(_anim_time * 5.0))
+	elif state == State.PLAYING:
+		if _arrival_age < LEAP_SEC:
+			pose = &"catch"
+			var t := _arrival_age / LEAP_SEC
+			rise = 4.0 * t * (1.0 - t) * _cfg.jump_height
+		else:
+			# Anticipate a nearby fish without changing movement or judging early.
+			for item in items:
+				if int(item["result"]) != Hit.NONE:
+					continue
+				if int(item["kind"]) != Kind.BOOT and float(item["land"]) - play_elapsed < READY_SEC \
+						and absf(item_x(item) - goldie_x) <= _cfg.catch_half_width:
+					pose = &"ready"
+				break
+	# Let a mid-air reversal move the player without flipping the fish across the face.
+	if pose != &"catch" or _goldie.animation != pose:
+		_goldie.flip_h = _face_left
+	if _goldie.animation != pose:
+		_goldie.play(pose)
+	var x := goldie_x + sin(_shake * 36.0) * 4.0 * _shake
+	var safe := SafeArea.get_safe_rect()
+	# The running cape extends past the idle silhouette. Keep the hit window unchanged.
+	var half := (160.0 if pose == &"run" else 138.0) * _cfg.goldie_scale
+	_goldie.position = Vector2(clampf(x, safe.position.x + half, safe.end.x - half), _feet_y - rise)
 
 
-func _play_goldie(anim: StringName) -> void:
-	if _goldie == null or _goldie.sprite_frames == null:
-		return
-	var pick := anim if _goldie.sprite_frames.has_animation(anim) else &"idle"
-	if _goldie.sprite_frames.has_animation(pick) and _goldie.animation != pick:
-		_goldie.play(pick)
+func _muzzle() -> Vector2:
+	var offset := MUZZLE * _cfg.goldie_scale
+	if _goldie.flip_h:
+		offset.x = -offset.x
+	return _goldie.position + offset
 
 
 func _update_labels() -> void:
@@ -597,6 +600,9 @@ func _draw_backdrop(screen: Vector2) -> void:
 
 
 func _draw_shadows() -> void:
+	draw_set_transform(Vector2(goldie_x, _feet_y), 0.0, Vector2(1.0, 0.23))
+	draw_circle(Vector2.ZERO, 16.0, Color("39231c40"), true, -1.0, true)
+	draw_set_transform_matrix(Transform2D.IDENTITY)
 	var now := _now()
 	for item in items:
 		var flight := float(item["flight"])
@@ -616,6 +622,14 @@ func _draw_shadows() -> void:
 		if kind == Kind.BOOT:
 			for dy: float in [-1.0, 1.0]:
 				draw_line(center - Vector2(3, 2 * dy), center + Vector2(3, 2 * dy), Color("f4b593"), 1.1, true)
+	# Place the two catch limits and the perfect zone beside the landing shadow.
+	if state == State.PLAYING:
+		var foot := Vector2(goldie_x, _feet_y + 5.0)
+		for side in [-1.0, 1.0]:
+			var edge := foot + Vector2(side * _cfg.catch_half_width, 0)
+			draw_line(edge - Vector2(0, 3), edge, Color("fff0cb"), 1.0, true)
+		var perfect := Vector2(_cfg.perfect_half_width, 0)
+		draw_line(foot - perfect, foot + perfect, Color("ffe190"), 1.5, true)
 	# Touch selection persists until the running dog reaches it.
 	if state == State.PLAYING and controls.mode == "touch" and absf(target_x - goldie_x) > 3.0:
 		draw_set_transform(Vector2(target_x, _feet_y + 4.0), 0, Vector2(1, 0.4))
@@ -627,8 +641,9 @@ func _draw_front() -> void:
 	if _cfg == null:
 		return
 	_draw_splashes()
-	_draw_bowl()
-	_draw_items()
+	_draw_catches()
+	if state != State.RESULTS:
+		_draw_items()
 	_draw_popups()
 	if state == State.COUNTDOWN:
 		_draw_hint()
@@ -648,24 +663,34 @@ func _draw_splashes() -> void:
 			_front.draw_circle(at, lerpf(1.2, 0.45, t), foam, true, -1.0, true)
 
 
-## Each fish in the painted bowl comes from a successful catch in this run.
-func _draw_bowl() -> void:
-	var c := bowl_center()
-	_front.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	for i in _bowl_kinds.size():
-		var resting := c + Vector2(-6.5 + (i * 5) % 14, -6.5 - floorf(i / 3.0) * 3.2)
-		var t := smoothstep(0.0, 0.15, _arrival_age) if i == _bowl_kinds.size() - 1 else 1.0
-		var at := _arrival.lerp(resting, t) - Vector2(0, sin(t * PI) * 3.0)
-		var extent := Vector2(25, 20).lerp(Vector2(13, 10), t)
-		CampWorkshopArt.fit(_front, CampPropArt.prop(_bowl_kinds[i]), Rect2(at - extent * 0.5, extent))
-	CampWorkshopArt.fit(_front, CampPropArt.prop(3), Rect2(c - Vector2(18, 10), Vector2(36, 20)))
-	if state == State.PLAYING:
-		var y := catch_y() - 1
-		for side: float in [-1.0, 1.0]:
-			var edge := Vector2(goldie_x + side * _cfg.catch_half_width, y)
-			_front.draw_line(edge + Vector2(0, -2), edge + Vector2(0, 1), Color("f4dfbbdb"), 0.8, true)
-		var perfect := Vector2(_cfg.perfect_half_width, 0)
-		_front.draw_line(Vector2(goldie_x, y) - perfect, Vector2(goldie_x, y) + perfect, Color("ffe190"), 1.2, true)
+## The fish follows the leaping muzzle, then its species joins the catch record.
+func _draw_catches() -> void:
+	var leaping := _arrival_age < LEAP_SEC and not _recent_catches.is_empty()
+	if leaping:
+		var t := smoothstep(0.0, 0.085, _arrival_age)
+		var at := _arrival.lerp(_muzzle(), t)
+		var extent := Vector2(26, 22).lerp(Vector2(17, 14), t)
+		var bounds := SafeArea.get_safe_rect()
+		at.x = clampf(at.x, bounds.position.x + extent.x * 0.5, bounds.end.x - extent.x * 0.5)
+		var alpha := 1.0 - smoothstep(LEAP_SEC - 0.06, LEAP_SEC, _arrival_age)
+		_front.draw_set_transform(at, 0.0, Vector2(-1 if _goldie.flip_h else 1, 1))
+		CampWorkshopArt.fit(_front, CampPropArt.prop(_recent_catches.back()),
+				Rect2(-extent * 0.5, extent), Color(1, 1, 1, alpha))
+		_front.draw_set_transform_matrix(Transform2D.IDENTITY)
+	if _hint_label.visible or _recent_catches.is_empty():
+		return
+	var safe := SafeArea.get_safe_rect()
+	var count := _recent_catches.size()
+	var spacing := minf(17.0, (safe.size.x - 12.0) / count)
+	var center := Vector2(safe.get_center().x, safe.end.y - 12.0)
+	var row := Rect2(center - Vector2(count * spacing * 0.5 + 3, 9), Vector2(count * spacing + 6, 18))
+	_front.draw_rect(row, Color("132e2cda"))
+	_front.draw_rect(row, Color("cead6e"), false, 0.6)
+	for i in count:
+		var pos := center + Vector2((i - (count - 1) * 0.5) * spacing, 0)
+		var reveal := smoothstep(0.0, LEAP_SEC, _arrival_age) if i == count - 1 else 1.0
+		CampWorkshopArt.fit(_front, CampPropArt.prop(_recent_catches[i]),
+				Rect2(pos - Vector2(8, 7), Vector2(16, 14)), Color(1, 1, 1, reveal))
 
 
 func _draw_items() -> void:
@@ -679,7 +704,7 @@ func _draw_items() -> void:
 		var since := now - float(item["judged_at"]) if result != Hit.NONE else 0.0
 		match result:
 			Hit.PERFECT, Hit.GOOD:
-				continue   # 進了碗(碗裡的魚另外畫)
+				continue   # 已接到，交由 _draw_catches 處理
 			Hit.MISS, Hit.DODGED:
 				# 繼續落到沙灘上,彈兩下,淡出
 				var fall := minf(since * 220.0, _feet_y - 4.0 - catch_y())
@@ -690,7 +715,7 @@ func _draw_items() -> void:
 					p.y -= absf(sin(since * 14.0)) * 3.0 * maxf(0.0, 1.0 - since)
 				_draw_item(kind, p, 0.0 if kind == Kind.BOOT else sin(since * 20.0) * 0.6, clampf((0.9 - since) / 0.3, 0.0, 1.0))
 			Hit.BOOT:
-				# 被碗彈飛、轉著飛出去
+				# 舊靴彈開、轉著飛出去
 				if since > 0.7:
 					continue
 				var side := -1.0 if item_x(item) > (_x_min + _x_max) * 0.5 else 1.0
@@ -710,7 +735,6 @@ func _draw_items() -> void:
 
 ## 畫一條魚、一條金魚或一隻舊靴子(中心在 at,轉 angle;dir = -1 時左右翻過來,魚頭朝左)。
 func _draw_item(kind: int, at: Vector2, angle: float, alpha: float, dir: float = 1.0) -> void:
-	_front.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_front.draw_set_transform(at, angle, Vector2(dir, 1))
 	var prop := CampPropArt.prop(kind)
 	var extent := prop.get_size() * (28.0 / maxf(prop.get_width(), prop.get_height()))
@@ -737,10 +761,10 @@ func _draw_popups() -> void:
 		_front.draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
-## 倒數時的提示:手指左右拖,一條示範的魚落進碗裡。
+## 倒數時的提示:跟著爪印左右移動，示範的魚跳向金毛。
 func _draw_hint() -> void:
 	var t := fposmod(_anim_time, 1.75) / 1.75
-	var c := bowl_center()
+	var c := catch_center()
 	var from := Vector2(clampf(c.x + 30.0, _x_min, _x_max), _shore_y - 10)
 	var u := smoothstep(0.04, 0.86, t)
 	var p := from.lerp(c - Vector2(0, 3), u) - Vector2(0, 4.0 * 24.0 * u * (1.0 - u))

@@ -10,4 +10,5 @@ title = "ROUTE_VANGUARD_NAME"
 description = "ROUTE_VANGUARD_DESC"
 starter = &"pounce"
 preferred = Array[StringName]([&"pounce", &"zoomies"])
+techniques = Array[StringName]([&"arc_rune", &"gale_disc"])
 modifiers = {"move_speed": 0.1, "damage_taken_mult": 0.1}

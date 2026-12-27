@@ -10,4 +10,5 @@ title = "ROUTE_MARKSMAN_NAME"
 description = "ROUTE_MARKSMAN_DESC"
 starter = &"sniff"
 preferred = Array[StringName]([&"sniff", &"shake", &"fetch"])
+techniques = Array[StringName]([&"arc_rune", &"starfall"])
 modifiers = {"attack_range": 0.15, "attack_interval": 0.1}

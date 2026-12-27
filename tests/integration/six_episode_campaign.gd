@@ -61,11 +61,11 @@ func _disk() -> Dictionary:
 func _run() -> void:
 	if report_path.is_empty() or FileAccess.file_exists(report_path) or SaveStore.new(CAMPAIGN_SAVE).exists():
 		push_error("A fresh profile and a new --report=... JSONL path are required.")
-		get_tree().quit(2)
+		AppLifecycle.request_quit(2)
 		return
 	journal = FileAccess.open(report_path, FileAccess.WRITE)
 	if journal == null:
-		get_tree().quit(2)
+		AppLifecycle.request_quit(2)
 		return
 	strict_handoffs = not OS.get_cmdline_user_args().has("--reference-title-handoffs")
 	verify_epilogue = OS.get_cmdline_user_args().has("--verify-epilogue")
@@ -73,14 +73,22 @@ func _run() -> void:
 	await get_tree().process_frame
 	if SafeArea.get_screen_size() != Vector2(180, 320):
 		_entry("end", {"complete": false, "reason": "portrait_viewport_unavailable", "actual": str(SafeArea.get_screen_size())})
-		get_tree().quit(2)
+		AppLifecycle.request_quit(2)
 		return
 	seed(rng_seed)
 	Loot.seed_rng(rng_seed + 200)
 	Engine.time_scale = 1.0
 	get_tree().node_added.connect(_seed_added_node)
 	EventBus.level_started.connect(_started)
+	EventBus.trick_offered.connect(func(_options: Array) -> void:
+		failure_reason = "unexpected_manual_upgrade")
+	EventBus.trick_chosen.connect(func(id: StringName) -> void:
+		_entry("upgrade", {"id": String(id), "level": GameState.hero_level, "paused": get_tree().paused,
+				"event": flow.is_event_open(), "chapter": GameState.chapter}))
+	EventBus.trick_evolved.connect(func(id: StringName) -> void:
+		_entry("evolution", {"id": String(id), "chapter": GameState.chapter}))
 	EventBus.event_offered.connect(func(id: StringName, options: Array) -> void:
+		failure_reason = "unexpected_manual_event"
 		_entry("event_offered", {"id": String(id), "options": options.size(), "chapter": GameState.chapter}))
 	EventBus.event_chosen.connect(func(id: StringName, index: int) -> void:
 		_entry("event_chosen", {"id": String(id), "option": index, "chapter": GameState.chapter}))
@@ -96,6 +104,9 @@ func _run() -> void:
 	flow.use_stand_ins = false
 	flow.rng_seed = rng_seed
 	add_child(flow)
+	flow.level_events.supply_applied.connect(func(id: StringName, index: int) -> void:
+		_entry("supply", {"id": String(id), "option": index, "chapter": GameState.chapter,
+				"level": String(flow.get_session().level.id), "paused": get_tree().paused}))
 	_entry("start", {"fresh": not flow.save_store.exists(), "class": hero_class, "seed": rng_seed, "movement": movement_policy,
 			"logical_viewport": [180, 320], "window": [360, 640], "guard": guard_policy, "build": build_policy, "route": route_choice, "require_direct_handoffs": strict_handoffs, "verify_epilogue": verify_epilogue, "engine": Engine.get_version_info().string})
 	await _frames(65)
@@ -146,7 +157,7 @@ func _run() -> void:
 			"title_departures": title_departures, "clipped_result_controls": clipped_controls, "missing_rest": missing_rest,
 			"overlap_controls": overlap_controls, "epilogue_lines": epilogue_lines, "returned_title": final_title, "save": disk})
 	journal.close()
-	get_tree().quit(0 if complete else 1)
+	AppLifecycle.request_quit(0 if complete else 1)
 
 func _started(id: StringName) -> void:
 	_level_clock = 0.0
@@ -195,8 +206,21 @@ func _at_title() -> void:
 	if chooser == null or not chooser.is_visible_in_tree():
 		failure_reason = "class_chooser_did_not_open"
 		return
-	_click(chooser.choices[HeroClasses.IDS.find(hero_class)])
+	_click(chooser.choices[HeroClassSelect.SELECTION_IDS.find(hero_class)])
 	await _frames(12)
+	if chooser.selected != hero_class:
+		failure_reason = "selection_did_not_change_to_%s" % hero_class
+		return
+	_click(chooser.route_buttons[route_choice])
+	await _frames(6)
+	var route := BuildRoutes.event_for(hero_class).get_option(route_choice)
+	if chooser.selected_route != StringName(route.effects.route):
+		failure_reason = "style_selection_did_not_change"
+		return
+	# A fresh profile only owns the knight. Do not bypass the normal unlock path.
+	if chooser.confirm_button.disabled and not RunAccess.can_start(GameState.profile, Characters.valid_id(hero_class)):
+		failure_reason = "fresh_profile_hero_locked_%s" % hero_class
+		return
 	_click(chooser.confirm_button)
 	await _frames(18)
 	if is_instance_valid(title) and title.is_difficulty_open():

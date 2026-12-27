@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/actors/enemies/counterplay/riposte_mark.gd" id="1"]
+
+[node name="Riposte" type="Node2D"]
+z_index = 11
+z_as_relative = false
+script = ExtResource("1")
+damage_cap_fraction = 0.035
+confirm_seconds = 0.32

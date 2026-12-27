@@ -47,8 +47,40 @@ func test_new_sprites_have_exact_cells_and_loop_flags() -> void:
 		assert_true(frames.get_animation_loop(&"default"), "%s 循環" % fx_name)
 
 
+# Arc 2 的 normal.png 是從頭目原畫裁出的全彩頭像。只有原畫和成品都符合
+# build_arc2_portraits.py 的索引才歸入這組，其他表情和繪本頁仍逐像素檢查。
+func _verified_painted_portraits() -> Dictionary:
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://tools/art/arc2_portraits.json"))
+	assert_true(parsed is Dictionary, "第二部頭像索引必須可讀")
+	if not parsed is Dictionary:
+		return {}
+	var index: Dictionary = parsed
+	var verified := {}
+	var seen := {}
+	for stage in KingdomTrials.FRONTIER_STAGES:
+		var id := String(stage.boss)
+		var rel := "assets/portraits/%s/normal.png" % id
+		var source := "assets/illustrated/bosses/%s.webp" % id
+		var entry: Dictionary = index.get(rel, {})
+		var path := "res://" + rel
+		var digest := FileAccess.get_sha256(path)
+		var source_digest := FileAccess.get_sha256("res://" + source)
+		assert_eq(entry.get("source"), source, "%s 頭像原畫" % id)
+		assert_eq(entry.get("source_sha256"), source_digest, "%s 原畫內容" % id)
+		assert_eq(entry.get("sha256"), digest, "%s 頭像內容" % id)
+		assert_false(seen.has(digest), "%s 不可複用其他舊王頭像" % id)
+		seen[digest] = true
+		if not digest.is_empty() and not source_digest.is_empty() and entry.get("source") == source \
+				and entry.get("source_sha256") == source_digest and entry.get("sha256") == digest:
+			verified[path] = true
+	assert_eq(index.size(), verified.size(), "索引只列出經核對的邊境頭像")
+	assert_eq(verified.size(), 4, "四位舊王都有可追溯的全彩頭像")
+	return verified
+
+
 func test_portraits_and_pages_are_opaque_palette_art() -> void:
 	var pal := _palette()
+	var painted := _verified_painted_portraits()
 	var paths: Array[String] = []
 	for dir in DirAccess.get_directories_at("res://assets/portraits"):
 		for f in DirAccess.get_files_at("res://assets/portraits/" + dir):
@@ -57,7 +89,7 @@ func test_portraits_and_pages_are_opaque_palette_art() -> void:
 	for f in DirAccess.get_files_at("res://assets/story"):
 		if f.ends_with(".png"):
 			paths.append("res://assets/story/" + f)
-	assert_true(paths.size() >= 24, "16 張頭像 + 8 張插畫(實際 %d)" % paths.size())
+	assert_true(paths.size() - painted.size() >= 81, "至少 43 張像素頭像 + 38 張像素插畫")
 	for path in paths:
 		var img := _image(path)
 		assert_eq(img.detect_alpha(), Image.ALPHA_NONE, "%s 不透明" % path)
@@ -67,7 +99,12 @@ func test_portraits_and_pages_are_opaque_palette_art() -> void:
 				var c := img.get_pixel(x, y).to_html(false)
 				if not pal.has(c):
 					bad[c] = true
-		assert_true(bad.is_empty(), "%s 只用調色盤:%s" % [path, bad.keys().slice(0, 4)])
+		if painted.has(path):
+			assert_eq(img.get_size(), Vector2i(48, 48), path)
+			assert_eq(img.get_format(), Image.FORMAT_RGB8, path)
+			assert_true(bad.size() > pal.size(), "%s should retain painted colour variation" % path)
+		else:
+			assert_true(bad.is_empty(), "%s 只用調色盤:%s" % [path, bad.keys().slice(0, 4)])
 
 
 func test_portrait_designs_differ_per_expression() -> void:

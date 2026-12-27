@@ -76,6 +76,13 @@ func _enter(s: Step) -> void:
 			UiKit.play_sfx(&"star")
 			_burst()
 			_finish_after(0.9)
+	# Keep touch instructions on one line inside the small phone's safe area.
+	var font := bubble_label.get_theme_font(&"font")
+	var points := bubble_label.get_theme_font_size(&"font_size", &"LabelLight")
+	var text_width := SafeArea.get_safe_rect().size.x - 24.0
+	while points > 8 and font.get_string_size(bubble_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x > text_width:
+		points -= 1
+	bubble_label.add_theme_font_size_override(&"font_size", points)
 	bubble.size = bubble.get_minimum_size()
 	bubble.pivot_offset = bubble.size * 0.5
 	bubble.scale = Vector2(0.6, 0.6)

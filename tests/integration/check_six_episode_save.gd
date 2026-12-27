@@ -33,4 +33,4 @@ func _check() -> void:
 	passed = passed and not result.chapter_6_locked and not result.continue_visible and not result.credits_open and before == after
 	result["passed"] = passed
 	print("SAVED_CAMPAIGN ", JSON.stringify(result))
-	quit(0 if passed else 1)
+	root.get_node("AppLifecycle").call("request_quit", 0 if passed else 1)

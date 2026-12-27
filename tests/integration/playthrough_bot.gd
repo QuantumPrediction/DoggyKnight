@@ -2,7 +2,7 @@ extends Node
 ## 整合試玩機器人(擁有者:整合工作階段)。不是自動化測試,而是 M2/M3 的工具。
 ##
 ## 用「全部正式零件」(A 線戰鬥、B 線流程、C 線介面、D 線營地)從標題玩到打敗黑騎士:
-## 走向最近的敵人、停下自動攻擊、看到預警就閃開;升級時點第一張把戲卡;
+## 走向最近的敵人、停下自動攻擊、看到預警就閃開;升級時繼續戰鬥;
 ## 忠誠度滿就按必殺技按鈕;營地裡玩一次卷軸小遊戲再繼續冒險。
 ## 每關印出用時、擊倒數、等級、把戲與剩餘活力,最後印出總結。
 ##
@@ -36,7 +36,7 @@ var equipment_element: String = "default"
 var movement_policy: String = "original"
 var guard_policy: String = "off"
 var route_choice: int = 0
-var build_policy: String = "first"
+var build_policy: String = "automatic"
 var _moving_seconds: float = 0.0
 var _standing_seconds: float = 0.0
 var _empty_swings: int = 0
@@ -87,7 +87,7 @@ func _ready() -> void:
 				hero_class = Characters.archetype(audit_hero)
 			else:
 				push_error("Unknown audit hero")
-				get_tree().quit(2)
+				AppLifecycle.request_quit(2)
 				return
 		elif arg == "--stop-after-chapter":
 			stop_after_chapter = true
@@ -102,7 +102,7 @@ func _ready() -> void:
 		elif arg.begins_with("--route="):
 			route_choice = clampi(int(arg.trim_prefix("--route=")), 0, 1)
 		elif arg in ["--build=route", "--build=techniques"]:
-			build_policy = arg.trim_prefix("--build=")
+			pass  # Accepted for older scripts. The game now handles every upgrade.
 		elif arg.begins_with("--report="):
 			report_path = arg.trim_prefix("--report=")
 		elif arg.begins_with("--max-downs="):
@@ -111,7 +111,7 @@ func _ready() -> void:
 			max_sim_seconds = maxf(0.0, float(arg.trim_prefix("--max-sim-seconds=")))
 	if not ["original", "cautious", "escape"].has(movement_policy) or not ["off", "reactive"].has(guard_policy) or not preload("res://tests/integration/equipment_profiles.gd").PRESETS.has(equipment_preset) or (equipment_element != "default" and not EquipmentInventory.ELEMENTS.has(equipment_element)):
 		push_error("Unknown equipment preset: " + equipment_preset)
-		get_tree().quit(2)
+		AppLifecycle.request_quit(2)
 		return
 	if not shots_dir.is_empty():
 		DirAccess.make_dir_recursive_absolute(shots_dir)
@@ -158,7 +158,7 @@ func _run() -> void:
 	if RoundTableHeroes.known(audit_hero):
 		if not RoundTableHeroes.set_active_hero(audit_hero, GameState.CHAPTER_COUNT).ok:
 			push_error("Cannot equip audit hero")
-			get_tree().quit(2)
+			AppLifecycle.request_quit(2)
 			return
 	elif audit_hero != &"":
 		test_character = audit_hero
@@ -171,7 +171,7 @@ func _run() -> void:
 		var purchase := HeroUnlocks.purchase(GameState.profile, GameState.equipment, test_character, "hero_shards")
 		if not purchase.get("ok", false):
 			push_error("Playthrough could not unlock %s: %s" % [test_character, purchase.get("reason", "")])
-			get_tree().quit(2)
+			AppLifecycle.request_quit(2)
 			return
 	GameState.select_character(test_character)
 	_starting_equipment = EquipmentInventory.loadout(GameState.equipment, equipment_key)
@@ -183,12 +183,16 @@ func _run() -> void:
 		flow._go(flow.start_frontier_hunt.bind(frontier))
 	else:
 		print("== 第 %d 章%s / %s ==" % [chapter, "(困難)" if hard else "", hero_class])
+		var route := BuildRoutes.event_for(GameState.hero_class).get_option(route_choice)
+		flow.get_screen().set(&"departure_route", StringName(route.effects.route))
 		flow.get_screen().emit_signal(&"new_game_pressed")
 	Engine.time_scale = speed
 	var started := Time.get_ticks_msec()
 	var finished := false
 	while Time.get_ticks_msec() - started < TIMEOUT_MS:
 		await get_tree().process_frame
+		if AppLifecycle.is_quitting():
+			return
 		_sim_seconds += get_process_delta_time()
 		if max_sim_seconds > 0.0 and _sim_seconds >= max_sim_seconds:
 			_outcome = "simulation_limit"
@@ -236,10 +240,11 @@ func _run() -> void:
 	for line in _level_lines:
 		print(line)
 	print("倒下 %d 次;必殺技 %d 次;略過對白 %d 段;最後活力 %d" % [_downs, _ultimates, _dialogues, GameState.vigor])
-	print("PLAYTHROUGH %s" % ("COMPLETE" if finished else "TIMEOUT"))
+	var summary := "COMPLETE" if finished else ("TIMEOUT" if _outcome == "wall_timeout" else _outcome.to_upper())
+	print("PLAYTHROUGH %s" % summary)
 	var report_ok := _write_report(finished)
 	SaveStore.new(SAVE_PATH).delete()
-	get_tree().quit(2 if not report_ok else (0 if finished else 1))
+	AppLifecycle.request_quit(2 if not report_ok else (0 if finished else 1))
 
 func _seed_added_node(node: Node) -> void:
 	if node is EnemyBase:
@@ -290,7 +295,7 @@ func _write_report(finished: bool) -> bool:
 		"finished": finished, "outcome": _outcome, "downs": _downs, "ultimates": _ultimates,
 		"simulation_seconds": _sim_seconds, "attempts": _attempts,
 		"seed_scope": "Global, flow, enemy spawn order, player crit, loot, equipment drops and minigames; cosmetic camp dialogue RNG is not seeded.",
-		"limits": "Staged gear, class-specific bot; first offered trick unless build_policy=route (eligible evolution, then route preference, then first), or techniques (fewest owned technique stacks, then route). Automatic dialogue skip and camp bot. Engineering evidence, not human balance or retention."}, "\t") + "\n")
+		"limits": "Staged gear, class-specific bot; production automatic upgrades. Automatic dialogue skip and camp bot. Engineering evidence, not human balance or retention."}, "\t") + "\n")
 	file.close()
 	return true
 
@@ -299,10 +304,8 @@ func _play_level() -> void:
 	if flow.is_pause_open():
 		return
 	if flow.is_choice_open():
-		await _shot_once("trick_choice", "02_trick_choice")
-		var choice := flow.get_trick_choice()
-		if choice != null and choice.visible:
-			choice.call(&"choose", _build_choice_index())
+		push_error("Unexpected blocking choice during combat")
+		AppLifecycle.request_quit(2)
 		return
 	var level_id := String(flow.get_session().level.id) if flow.get_session() != null else ""
 	if _level_clock > 6.0:
@@ -313,35 +316,6 @@ func _play_level() -> void:
 		await _shot_once("level_late_" + level_id, "01_level_%s_late" % level_id)
 	_press_ultimate_if_ready()
 	_steer()
-
-func _build_choice_index() -> int:
-	if flow.is_event_open():
-		return route_choice if BuildRoutes.is_route_event(flow.level_events.get_open_id()) else 0
-	if build_policy == "techniques":
-		var available := flow.progression.get_current_offer()
-		var best := -1
-		var best_count := 4
-		for i in available.size():
-			var count := TrickDeck.count_in(GameState.active_tricks, available[i].id)
-			if AttackTechniques.IDS.has(available[i].id) and count < best_count:
-				best = i
-				best_count = count
-		if best >= 0:
-			return best
-	if build_policy == "first":
-		return 0
-	var route := BuildRoutes.get_route(GameState.run_route)
-	var offer := flow.progression.get_current_offer()
-	if route == null:
-		return 0
-	for i in offer.size():
-		if offer[i].is_evolution:
-			return i
-	for id in route.preferred:
-		for i in offer.size():
-			if offer[i].id == id:
-				return i
-	return 0
 
 
 func _press_ultimate_if_ready() -> void:

@@ -85,6 +85,9 @@ func test_portrait_only() -> void:
 
 func test_ios_preset() -> void:
 	assert_eq(_cfg.get_value(_section_of("iOS"), "platform"), "iOS")
+	for section in _cfg.get_sections():
+		var features := String(_cfg.get_value(section, "custom_features", "")).split(",")
+		assert_eq("offline_ios" in features, section == _section_of("iOS"), section)
 	assert_eq(_opt("iOS", "application/bundle_identifier"), PACKAGE, "與 Android 用同一個識別碼")
 	assert_eq(_opt("iOS", "application/app_store_team_id"), "", "Team ID 由擁有人在 Mac 上填")
 	assert_eq(_opt("iOS", "application/short_version"), "0.1.0")

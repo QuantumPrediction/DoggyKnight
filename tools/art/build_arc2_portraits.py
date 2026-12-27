@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""Build 48x48 RGB dialogue portraits for the 4 Arc 2 Old Kings from their painted boss sheets."""
+"""Build Arc 2 dialogue portraits and their source index, or verify both with --check."""
 
 from __future__ import annotations
 
+import argparse
+import hashlib
+import json
 from pathlib import Path
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 BOSS_DIR = ROOT / "assets/illustrated/bosses"
 OUT_DIR = ROOT / "assets/portraits"
+INDEX = Path(__file__).with_name("arc2_portraits.json")
 
-# Idle-frame portrait focal crops (x, y, w, h) within each 1280x320 boss sprite sheet,
+# Idle-frame portrait focal crops (left, top, right, bottom) within each 1280x320 boss sprite sheet,
 # paired with an atmospheric storybook vignette tone matching each Old King's chapter.
 SPECS = {
     "crow_king": {
@@ -79,10 +83,34 @@ def build_portrait(boss_id: str, spec: dict) -> Path:
     return out_path
 
 
+def portrait_index() -> dict:
+    """Bind each full-colour fallback to its source sheet and the selected idle crop."""
+    entries = {}
+    for boss_id, spec in SPECS.items():
+        source = BOSS_DIR / f"{boss_id}.webp"
+        portrait = OUT_DIR / boss_id / "normal.png"
+        entries[portrait.relative_to(ROOT).as_posix()] = {
+            "source": source.relative_to(ROOT).as_posix(),
+            "crop": list(spec["crop"]),
+            "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+            "sha256": hashlib.sha256(portrait.read_bytes()).hexdigest(),
+        }
+    return entries
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Verify the committed index without writing files")
+    if parser.parse_args().check:
+        if portrait_index() != json.loads(INDEX.read_text(encoding="utf-8")):
+            raise SystemExit("Arc 2 portrait, source or crop differs from the committed index")
+        print(f"Verified {len(SPECS)} Arc 2 portraits and their source sheets")
+        return 0
+
     for boss_id, spec in SPECS.items():
         p = build_portrait(boss_id, spec)
         print(f"Built portrait: {p.relative_to(ROOT)}")
+    INDEX.write_text(json.dumps(portrait_index(), indent=2) + "\n", encoding="utf-8")
     return 0
 
 

@@ -187,45 +187,81 @@ func test_first_chapter_route_and_upgrade_resume_the_real_flow() -> void:
 	flow.difficulty = fast_difficulty()
 	add_child(flow)
 	GameState.profile.ownership.legacy = ["golden_knight", "moon_sage", "forest_ranger"]
-	GameState.select_character(&"forest_ranger")
-	flow.start_new_game()
+	var title := flow.get_screen()
+	title.call(&"_open_class_select", false)
+	var chooser: HeroClassSelect = title.call(&"get_class_select")
+	chooser.select(&"forest_ranger")
+	await wait_frames(5)
+	chooser.route_buttons[1].grab_focus()
+	_tap(KEY_ENTER)
+	assert_eq(chooser.selected_route, &"outrider")
+	chooser.confirm_button.grab_focus()
+	_tap(KEY_ENTER)
 	assert_true(await wait_until(func() -> bool: return flow.progression.accepting_exp))
 	# Stage only the opportunities. The real flow resolves data, pause, UI and rewards.
 	flow.get_session().event_due.emit(0)
 	assert_false(flow.is_event_open())
 	assert_eq(GameState.run_route, &"")
-	var old_menu := flow.get_event_ui()
+	assert_eq(flow.get_event_ui(), null)
 	flow._start_level(1)
-	assert_false(EventBus.event_offered.is_connected(old_menu.show_event))
-	assert_true(await wait_until(flow.is_event_open))
+	assert_eq(flow.get_event_ui(), null)
+	assert_true(await wait_until(in_level))
 	assert_eq(flow.get_session().level.id, &"1-2")
-	assert_eq(flow.get_open_event_id(), &"route_archer")
-	assert_true(get_tree().paused)
-	await _settle()
-	_tap(KEY_DOWN)
-	_tap(KEY_ENTER)
+	assert_false(flow.is_event_open())
 	assert_eq(GameState.run_route, &"outrider", "the second route changes the actual run")
 	assert_true(GameState.active_tricks.has(&"roll"))
 	assert_false(get_tree().paused, "the fight resumes after a route choice")
 	if flow.is_event_open():
 		return
-	assert_true(flow.progression.offer_bonus_choice(1))
-	await wait_frames(2)
-	assert_true(get_tree().paused)
-	var offered := flow.progression.get_current_offer()
-	assert_eq(offered.size(), 3)
-	if offered.size() != 3:
-		return
-	var chosen_id := offered[2].id
-	var prior_count := GameState.active_tricks.count(chosen_id)
+	var offered := watch_signal(EventBus.trick_offered)
+	var chosen := watch_signal(EventBus.trick_chosen)
 	var ultimate := watch_signal(EventBus.ultimate_requested)
-	await _settle()
-	_tap(KEY_UP)
-	_tap(KEY_SPACE)
-	assert_eq(GameState.active_tricks.count(chosen_id), prior_count + 1, "the selected upgrade is applied once")
-	assert_eq(ultimate.count, 0, "confirming the card with Space must not trigger a combat ultimate")
-	assert_false(flow.is_trick_choice_open())
+	var elapsed := flow.get_session().time_sec
+	assert_true(flow.progression.offer_bonus_choice(1))
 	assert_false(get_tree().paused)
+	assert_eq(chosen.count, 1)
+	await wait_frames(8)
+	assert_true(flow.get_session().time_sec > elapsed)
+	assert_eq(offered.count, 0)
+	assert_eq(chosen.count, 1)
+	assert_eq(ultimate.count, 0)
+	assert_false(flow.is_choice_open())
+	assert_eq(flow.get_trick_choice(), null)
+	assert_false(get_tree().paused)
+
+
+func test_evolution_does_not_interrupt_movement_or_take_focus() -> void:
+	flow = (load(MAIN_SCENE) as PackedScene).instantiate() as FlowMain
+	flow.save_path = SAVE_PATH
+	flow.rng_seed = 7
+	flow.chapter = fast_chapter()
+	flow.chapters = [flow.chapter]
+	flow.difficulty = fast_difficulty()
+	add_child(flow)
+	flow.start_new_game()
+	assert_true(await wait_until(func() -> bool: return flow.progression.accepting_exp))
+	var player := flow.get_session().get_player() as GoldiePlayer
+	for id in [&"bark", &"bark", &"bark", &"sit"]:
+		flow.progression.apply_trick(TrickDeck.load_trick(id))
+	player.abilities.rebuild(GameState.active_tricks)
+	var offered := watch_signal(EventBus.trick_offered)
+	var evolved := watch_signal(EventBus.trick_evolved)
+	var chosen := watch_signal(EventBus.trick_chosen)
+	var start := player.global_position
+	player.set_move_override(Vector2.RIGHT)
+	EventBus.exp_collected.emit(flow.progression.get_exp_needed())
+	assert_eq(chosen.count, 1)
+	assert_eq(evolved.count, 1)
+	assert_eq(player.abilities.stacks(&"lion_roar"), 1)
+	assert_eq(player.abilities.stacks(&"bark"), 0)
+	assert_false(GameState.active_tricks.has(&"sit"))
+	assert_false(get_tree().paused)
+	await wait_frames(10)
+	assert_true(player.global_position.x > start.x, "held movement survives the evolution")
+	assert_eq(offered.count, 0)
+	assert_false(flow.is_choice_open())
+	assert_false(get_tree().paused)
+	assert_eq(flow.find_children("*", "TrickChoiceMenu", true, false).size(), 0)
 
 
 func test_shield_echo_toggles_independently_and_resets_for_each_offer() -> void:

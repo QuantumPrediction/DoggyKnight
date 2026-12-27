@@ -1,0 +1,13 @@
+{
+  "after_sha256": "0fa9c9368fdcb150b6b2e4710fbd79ee2fe623cf558fe54f6da7f0b511ab521a",
+  "before_sha256": "0fa9c9368fdcb150b6b2e4710fbd79ee2fe623cf558fe54f6da7f0b511ab521a",
+  "chapter": 6,
+  "chapter_6_locked": false,
+  "chapters_cleared": 6,
+  "class": "knight",
+  "continue_visible": false,
+  "credits_open": false,
+  "departure": 0,
+  "passed": true,
+  "selected": 6
+}

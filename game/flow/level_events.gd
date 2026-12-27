@@ -5,10 +5,12 @@ extends Node
 ## offer(event):發 EventBus.event_offered(事件 id, 選項),本地訊號 event_opened(FlowMain 暫停遊戲),
 ## 等 C 線的事件介面(ui/event_choice/event_choice.tscn)發 EventBus.event_chosen(事件 id, 選項索引);
 ## 套用選項的效果(EventOption.effects)之後發 event_closed(繼續遊戲)。
-## 正在選把戲時不會同時出現:等把戲選完(RunProgression.choice_closed)才出現。
 ## 沒有事件介面(has_ui = false)時,等 auto_pick_delay 秒(真實時間)自動選第一項(梅林的祝福)。
-## 效果裡的「立即學把戲」會在事件關閉前排好把戲選擇,所以遊戲一直維持暫停,直到把戲也選完。
+## 選項附送的把戲在事件關閉前自動套用，無需再選一次。
 
+## Production supplies never open the legacy modal. Index -1 means both
+## options carry a price and the player did not opt in on the last report.
+signal supply_applied(event_id: StringName, index: int)
 signal event_opened()
 signal choice_applied(event_id: StringName)
 signal event_closed()
@@ -22,15 +24,14 @@ var auto_pick_delay: float = 0.5
 ## 這一關選過的事件:{"id": 事件 id, "option": 索引, "tone": "merlin"|"morgana"}(結算用;沒有時為空)。
 var last_choice: Dictionary = {}
 
+var _settled_wave: int = -1
 var _open: LevelEvent
-var _queued: LevelEvent
 var _serial: int = 0
 
 
 func setup(run_progression: RunProgression, run_rewards: RunRewards) -> void:
 	progression = run_progression
 	rewards = run_rewards
-	progression.choice_closed.connect(_on_choice_closed)
 
 
 func _enter_tree() -> void:
@@ -57,16 +58,12 @@ func get_open_id() -> StringName:
 func offer(event: LevelEvent) -> void:
 	if event == null or event.options.is_empty() or _open != null:
 		return
-	if progression != null and progression.is_choice_open():
-		_queued = event
-		return
 	_show(event)
 
 
 ## 離開關卡或關卡結束:收起事件(不套用任何效果)。
 func cancel() -> void:
 	_serial += 1
-	_queued = null
 	if _open != null:
 		_open = null
 		event_closed.emit()
@@ -76,6 +73,52 @@ func cancel() -> void:
 func reset_level() -> void:
 	cancel()
 	last_choice = {}
+	_settled_wave = -1
+
+
+## Only known benefits qualify. Never infer consent from the first slot or tone.
+static func safe_option(event: LevelEvent) -> int:
+	for index in event.options.size():
+		var option := event.get_option(index)
+		if option != null and option.tone == "merlin" and _free_effects(option.effects):
+			return index
+	return -1
+
+
+static func _free_effects(effects: Dictionary, stats: bool = false) -> bool:
+	if effects.is_empty():
+		return false
+	for key in effects:
+		var value: Variant = effects[key]
+		if not stats and key == "stats" and value is Dictionary:
+			if not _free_effects(value, true):
+				return false
+			continue
+		if not (value is int or value is float) or not is_finite(float(value)):
+			return false
+		if stats and key in ["attack_interval", "damage_taken_mult"]:
+			if value > 0:
+				return false
+			continue
+		var allowed := ["attack_damage", "attack_range", "move_speed", "exp_mult", "pickup_radius", "max_vigor"] \
+				if stats else ["heal_ratio", "snacks", "bonus_trick_levels", "trick_choices"]
+		if key not in allowed or value < 0:
+			return false
+	return true
+
+
+## An explicit choice belongs to the next encounter only. Otherwise a safe
+## option is applied automatically. Ignore duplicate or out-of-order callbacks.
+func resolve_supply(event: LevelEvent, planned: int, wave: int) -> void:
+	if event == null or wave <= _settled_wave or _open != null:
+		return
+	_settled_wave = wave
+	var index := planned if event.get_option(planned) != null else safe_option(event)
+	var option := event.get_option(index)
+	if option != null:
+		last_choice = {"id": event.id, "option": index, "tone": option.tone}
+		apply(option)
+	supply_applied.emit(event.id, index)
 
 
 ## 選一個選項(測試、沙盒與試玩機器人也可以直接呼叫)。傳回是否有套用。
@@ -128,19 +171,6 @@ func _show(event: LevelEvent) -> void:
 	await get_tree().create_timer(maxf(0.0, auto_pick_delay), true, false, true).timeout
 	if serial == _serial and _open == event:
 		choose(0)
-
-
-func _on_choice_closed() -> void:
-	if _queued != null and _open == null:
-		var event := _queued
-		_queued = null
-		_show_queued.call_deferred(event, _serial)
-
-
-func _show_queued(event: LevelEvent, serial: int) -> void:
-	# 中途 cancel()(關卡結束、離開畫面)時 _serial 已改變:不再出現。
-	if serial == _serial and _open == null and not (progression != null and progression.is_choice_open()):
-		_show(event)
 
 
 func _on_event_chosen(event_id: StringName, option_index: int) -> void:

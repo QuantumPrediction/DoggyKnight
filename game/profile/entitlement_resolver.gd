@@ -1,5 +1,14 @@
 class_name EntitlementResolver
 extends RefCounted
+
+# The iOS build has no billing provider. Story clears give access only in
+# this build and never become verified purchases or legacy save grants.
+const OFFLINE_HERO_CHAPTERS := {"shield_warden": 1, "storm_weaver": 2, "dawn_knight": 3}
+static var _offline_ios_for_tests := false
+
+static func offline_ios() -> bool:
+	return OS.has_feature("ios") or OS.has_feature("offline_ios") or (OS.has_feature("editor") and _offline_ios_for_tests)
+
 static func resolve(profile: Dictionary) -> Dictionary:
 	var p := ProfileState.sanitize(profile)
 	var unlocked: Array[String] = ["golden_knight"]
@@ -11,6 +20,11 @@ static func resolve(profile: Dictionary) -> Dictionary:
 		unlocked.assign(Characters.IDS)
 	elif p.store.growth_fund_owned and not unlocked.has("dawn_knight"):
 		unlocked.append("dawn_knight")
+	if offline_ios():
+		for id: String in OFFLINE_HERO_CHAPTERS:
+			var boss := "%d-%d" % [OFFLINE_HERO_CHAPTERS[id], ProfileState.ROOMS_PER_CHAPTER]
+			if p.journey.seen_stages.has(boss) and not unlocked.has(id):
+				unlocked.append(id)
 	return {"ad_free": p.store.ad_free, "unlocked_characters": unlocked,
 		"growth_fund_owned": p.store.growth_fund_owned, "starter_pack_claimed": p.reward_grants.has("starter_pack") or p.store.starter_pack_owned}
 

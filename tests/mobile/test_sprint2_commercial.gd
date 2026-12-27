@@ -16,6 +16,17 @@ func after_each() -> void:
 			DirAccess.remove_absolute(abs_path)
 
 
+func test_first_launch_device_locale_yields_to_explicit_preference() -> void:
+	for code in ["en_US", "en-GB", "ja_JP", "ja-JP", "zh-Hant-TW", "fr_CA", "invalid"]:
+		var expected := "en" if code.begins_with("en") else "ja" if code.begins_with("ja") else "zh_TW"
+		assert_eq(LocaleService.load_saved_locale(TEST_LOCALE_PATH, code), expected, code)
+	assert_false(FileAccess.file_exists(TEST_LOCALE_PATH), "Automatic selection must not pin the language")
+	LocaleService.save_locale("ja", TEST_LOCALE_PATH)
+	assert_eq(LocaleService.load_saved_locale(TEST_LOCALE_PATH, "en_US"), "ja")
+	LocaleService.save_locale("zh_TW", TEST_LOCALE_PATH)
+	assert_eq(LocaleService.load_saved_locale(TEST_LOCALE_PATH, "ja_JP"), "zh_TW")
+
+
 func test_locale_service_switches_and_persists_zh_tw_and_en() -> void:
 	var supported := LocaleService.supported_locales()
 	assert_true(supported.has("zh_TW"), "zh_TW is supported")

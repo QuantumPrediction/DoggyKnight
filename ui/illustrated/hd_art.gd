@@ -9,6 +9,10 @@ const LEGACY_SKIN_SIZE := Vector2(512.0, 256.0)
 const LEGACY_CORE_HERO_SIZE := Vector2(720.0, 240.0)
 const LEGACY_PHASE_HERO_SIZE := Vector2(512.0, 256.0)
 
+const RECENT_PAGE_LIMIT := 2
+
+static var _arenas: Dictionary = {}
+static var _stories: Dictionary = {}
 static var _cache: Dictionary = {}
 static var _known: Dictionary = {}
 ## 對照用:設成 false 之後建立的角色格子不帶高清版(前後對比截圖與測試使用)。
@@ -31,16 +35,45 @@ static func title_art() -> Texture2D:
 	return _load_hd("title_art.webp")
 
 
-static func arena(world_id: String) -> Texture2D:
+## The arena wrapper and its atlas share one cache entry. Eviction drops only
+## our reference, so screens still displaying an older page keep it alive.
+static func _recent_page(path: String, pages: Dictionary, wrap: bool = false) -> Texture2D:
+	var page := pages.get(path) as Texture2D
+	if page != null:
+		# Dictionaries preserve insertion order. Move a hit to the newest slot.
+		pages.erase(path)
+	else:
+		var full := HD_ROOT + path
+		page = load(full) as Texture2D if ResourceLoader.exists(full) else null
+		if page == null:
+			return null
+		if wrap:
+			var wrapped := AtlasTexture.new()
+			wrapped.atlas = page
+			wrapped.region = Rect2(Vector2.ZERO, page.get_size())
+			wrapped.filter_clip = true
+			page = wrapped
+		if pages.size() >= RECENT_PAGE_LIMIT:
+			pages.erase(pages.keys()[0])
+	pages[path] = page
+	return page
+
+
+static func arena_page(world_id: String) -> AtlasTexture:
 	if world_id.is_empty():
 		return null
-	return _load_hd("arenas/%s.webp" % world_id)
+	return _recent_page("arenas/%s.webp" % world_id, _arenas, true) as AtlasTexture
+
+
+static func arena(world_id: String) -> Texture2D:
+	var page := arena_page(world_id)
+	return page.atlas if page != null else null
 
 
 static func story(panel_id: String) -> Texture2D:
 	if panel_id.is_empty():
 		return null
-	return _load_hd("story/%s.webp" % panel_id)
+	return _recent_page("story/%s.webp" % panel_id, _stories)
 
 
 static func skin(skin_id: String) -> Texture2D:
@@ -132,6 +165,8 @@ static func scale_region(legacy_region: Rect2, legacy_size: Vector2, texture: Te
 
 
 static func clear_cache() -> void:
+	_arenas.clear()
+	_stories.clear()
 	_cache.clear()
 	_known.clear()
 	_lit.clear()

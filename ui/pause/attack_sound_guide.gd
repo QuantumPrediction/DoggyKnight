@@ -50,6 +50,10 @@ func _ready() -> void:
 		button.pressed.connect(_select.bind(id, true))
 		add_child(button)
 		_buttons.append(button)
+	var counter := UiKit.wrapped_label(tr("UI_THREAT_SWORD_STAR"), 0, &"LabelSoft", HORIZONTAL_ALIGNMENT_CENTER)
+	counter.name = "SwordStar"
+	counter.add_theme_font_size_override(&"font_size", 8)
+	add_child(counter)
 	_muted = UiKit.label(tr("UI_DESK_MUTED"), &"LabelSoft")
 	_muted.add_theme_font_size_override(&"font_size", 9)
 	add_child(_muted)
@@ -71,7 +75,7 @@ func _select(id: StringName, listen: bool) -> void:
 	for button in _buttons:
 		button.set_pressed_no_signal(StringName(button.name) == id)
 	_preview.stop()
-	if listen and GameState.sound_on:
+	if listen and GameState.sound_on and not AppLifecycle.is_quitting():
 		_preview.stream = load("res://assets/sfx/%s.wav" % id)
 		_preview.volume_db = Sfx.ATTACK_CUE_GAIN_DB[id]
 		_preview.play()

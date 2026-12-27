@@ -22,6 +22,7 @@ var blade_hits := 0
 var age := 0.0
 var stars: Array[Dictionary] = []
 var arcs: Array[Dictionary] = []
+var _synergy_chimed := false
 
 
 static func launch(hero: GoldiePlayer, contact: Vector2, primary_id: int, direction: Vector2,
@@ -34,12 +35,12 @@ static func launch(hero: GoldiePlayer, contact: Vector2, primary_id: int, direct
 	volley.global_position = contact
 	volley.blade_at = contact
 	volley.blade_seen.append(primary_id)
-	if levels.y > 0:
+	if volley.ranks.y > 0:
 		volley._mark(contact, false)
-	if levels.z > 0:
-		volley.travel_left = 42.0 + 7.0 * (levels.z - 1)
-	if levels.x > 0:
-		volley._chain(hero, contact, [primary_id], 2 if levels.z > 0 else 1)
+	if volley.ranks.z > 0:
+		volley.travel_left = 42.0 + 7.0 * (volley.ranks.z - 1)
+	if volley.ranks.x > 0:
+		volley._chain(hero, contact, [primary_id], 2 if volley.ranks.z > 0 else 1)
 	return volley
 
 
@@ -94,20 +95,27 @@ func _near(hero: GoldiePlayer, at: Vector2, radius: float, excluded: Array[int])
 
 
 ## A valid target can still block the hit. Observe HP around the original strike.
-func _hit(hero: GoldiePlayer, enemy: Node2D, multiplier: float) -> bool:
+func _hit(hero: GoldiePlayer, enemy: Node2D, multiplier: float, paint_impact := false) -> bool:
 	var body := enemy as EnemyBase
 	var before := body.hp if body != null else 0
 	var tri_force := ranks.x > 0 and ranks.y > 0 and ranks.z > 0
 	var syn_bonus := 1.0 + float(KingdomTrials.active_modifiers().get("synergy_mult", 0.0)) if KingdomTrials.is_trial_active() else 1.0
 	if tri_force:
 		syn_bonus *= 1.25
+	hero.ability_hit(enemy, hero.ability_base_damage(multiplier * syn_bonus), 0.0, paint_impact)
+	if not is_instance_valid(body) or body.hp >= before:
+		return false
+	if tri_force:
 		hero.synergy_triggers[&"avalon_overdrive"] = int(hero.synergy_triggers.get(&"avalon_overdrive", 0)) + 1
 		KingdomTrials.record_discovered_synergy(&"avalon_overdrive")
-	hero.ability_hit(enemy, hero.ability_base_damage(multiplier * syn_bonus), 0.0, false)
-	return is_instance_valid(body) and body.hp < before
+	return true
 
 
 func _confirm(hero: GoldiePlayer, pair: StringName) -> StringName:
+	# One chime on the first confirmed hit, even with the decorative brush disabled.
+	if not _synergy_chimed:
+		_synergy_chimed = true
+		Sfx.play_fanfare(&"synergy")
 	var counts := hero.abilities.landed_pairs
 	if counts.is_empty():
 		GameCenterService.unlock("synergy_spark")
@@ -135,24 +143,28 @@ func _chain(hero: GoldiePlayer, origin: Vector2, excluded: Array[int], hops: int
 		origin = at
 
 
+func star_radius(echo: bool) -> float:
+	return (18.0 + 3.0 * (ranks.y - 1)) * (0.75 if echo else 1.0)
+
+
 func _land(hero: GoldiePlayer, at: Vector2, echo: bool) -> StringName:
-	var radius := (18.0 + 3.0 * (ranks.y - 1)) * (0.75 if echo else 1.0)
-	var targets := _near(hero, at, radius, [])
+	var targets := _near(hero, at, star_radius(echo), [])
 	var ids: Array[int] = []
 	var first_at := at
 	var damaged := false
 	for enemy in targets.slice(0, 2 if echo else 3):
 		if not hero._is_valid_target(enemy) or enemy.is_queued_for_deletion():
 			continue
-		if ids.is_empty():
-			first_at = enemy.global_position
+		var hit_at: Vector2 = enemy.global_position
 		ids.append(enemy.get_instance_id())
 		var mult := (0.65 + 0.16 * (ranks.y - 1)) * (0.55 if echo else 1.0)
 		if _hit(hero, enemy, mult):
+			if not damaged:
+				first_at = hit_at
 			damaged = true
 	if damaged and RoyalSynergies.has_synergy(GameState.active_tricks, &"sanctuary_star"):
 		hero.trigger_sanctuary_star()
-	if not echo and ranks.x > 0 and not ids.is_empty():
+	if not echo and ranks.x > 0 and damaged:
 		_chain(hero, first_at, ids, 1, true)
 	if echo and damaged:
 		return _confirm(hero, &"gale_star")
@@ -176,16 +188,11 @@ func _fly(hero: GoldiePlayer, distance: float) -> void:
 			continue
 		blade_seen.append(enemy.get_instance_id())
 		blade_hits += 1
-		var syn_bonus := 1.0 + float(KingdomTrials.active_modifiers().get("synergy_mult", 0.0)) if KingdomTrials.is_trial_active() else 1.0
-		if ranks.x > 0 and ranks.y > 0 and ranks.z > 0:
-			syn_bonus *= 1.25
-			hero.synergy_triggers[&"avalon_overdrive"] = int(hero.synergy_triggers.get(&"avalon_overdrive", 0)) + 1
-			KingdomTrials.record_discovered_synergy(&"avalon_overdrive")
-		hero.ability_hit(enemy, hero.ability_base_damage((0.46 + 0.13 * (ranks.z - 1)) * syn_bonus), 0.0)
-		if RoyalSynergies.has_synergy(GameState.active_tricks, &"tailwind_blessing"):
-			hero.trigger_tailwind_blessing()
-		if blade_hits == 1 and ranks.y > 0:
-			_mark(at, true)
+		if _hit(hero, enemy, 0.46 + 0.13 * (ranks.z - 1), true):
+			if RoyalSynergies.has_synergy(GameState.active_tricks, &"tailwind_blessing"):
+				hero.trigger_tailwind_blessing()
+			if blade_hits == 1 and ranks.y > 0:
+				_mark(at, true)
 		if blade_hits == 2:
 			travel_left = 0.0
 			return
@@ -194,19 +201,26 @@ func _fly(hero: GoldiePlayer, distance: float) -> void:
 
 
 func _draw() -> void:
+	# This layer also carries the complete attack in low-flash mode. Grow the
+	# painted core with rank, keeping each centre on the actual contact.
 	for arc in arcs:
 		var a := to_local(arc.from)
 		var b := to_local(arc.to)
 		var kink := a.lerp(b, 0.55) + (b - a).orthogonal().normalized() * 3.0
 		var line := PackedVector2Array([a, kink, b])
-		draw_polyline(line, Color("3079ae"), 2.5, true)
-		draw_polyline(line, Color("c5f7ff"), 1.0, true)
-		_draw_impact(ARC, Rect2(b - Vector2(5, 5), Vector2(10, 10)), arc.pair)
+		var charge := float(ranks.x - 1)
+		var glow := smoothstep(0.0, ARC_LIFE * 0.65, float(arc.until) - age)
+		draw_polyline(line, Color("3079ae", glow), 2.5 + charge * 0.55, true)
+		draw_polyline(line, Color("c5f7ff", glow), 1.0 + charge * 0.25, true)
+		var half := Vector2.ONE * (5.0 + charge * 1.25)
+		_draw_impact(ARC, Rect2(b - half, half * 2.0), arc.pair, glow)
 	for mark in stars:
 		_draw_star(mark)
 	if travel_left > 0.0:
-		draw_set_transform(to_local(blade_at), heading.angle() + age * 14.0)
-		draw_texture_rect(DISC, Rect2(-7, -7, 14, 14), false)
+		var half := Vector2.ONE * (7.0 + (ranks.z - 1) * 1.25)
+		var spin := 0.0 if ControlsConfig.reduce_motion() else age * 14.0
+		draw_set_transform(to_local(blade_at), heading.angle() + spin)
+		draw_texture_rect(DISC, Rect2(-half, half * 2.0), false)
 		draw_set_transform(Vector2.ZERO)
 
 
@@ -222,7 +236,7 @@ func _draw_star(mark: Dictionary) -> void:
 	var elapsed := age - float(mark.due)
 	var progress := clampf(1.0 + elapsed / STAR_DELAY, 0.0, 1.0)
 	var after := clampf(elapsed / STAR_FLASH, 0.0, 1.0)
-	var power := 0.74 if mark.echo else 1.0
+	var power := star_radius(mark.echo) / 18.0
 	var tip := _star_position(at, progress)
 	var tangent := tip - _star_position(at, progress - 0.01)
 	var tint := Color("d5efff") if mark.echo else Color.WHITE
@@ -243,8 +257,9 @@ func _draw_star(mark: Dictionary) -> void:
 			draw_texture_rect_region(AttackTechniques.MARKS, bounds.grow(-1.0), AttackTechniques.mark_region(pair), Color(tint, sin(PI * after) * 0.9))
 
 
-func _draw_impact(base: Texture2D, bounds: Rect2, pair: StringName) -> void:
+func _draw_impact(base: Texture2D, bounds: Rect2, pair: StringName, alpha: float) -> void:
+	var tint := Color(Color.WHITE, alpha)
 	if pair == &"":
-		draw_texture_rect(base, bounds, false)
+		draw_texture_rect(base, bounds, false, tint)
 	else:
-		draw_texture_rect_region(AttackTechniques.MARKS, bounds, AttackTechniques.mark_region(pair))
+		draw_texture_rect_region(AttackTechniques.MARKS, bounds, AttackTechniques.mark_region(pair), tint)

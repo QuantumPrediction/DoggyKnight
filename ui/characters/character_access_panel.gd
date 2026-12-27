@@ -52,6 +52,8 @@ func present(id: StringName) -> void:
 		_note(JourneyProgression.shard_clear_hint(profile, data.shards))
 		var target := _button(tr("UI_CHAR_TARGET_SET") if profile.journey.target_character == String(character_id) else tr("UI_CHAR_TARGET"), _set_target)
 		target.disabled = not transact.is_valid() or profile.journey.target_character == String(character_id)
+	elif EntitlementResolver.offline_ios() and EntitlementResolver.OFFLINE_HERO_CHAPTERS.has(character_id):
+		_note(tr("UI_CHAR_UNLOCK_CHAPTER") % EntitlementResolver.OFFLINE_HERO_CHAPTERS[character_id])
 	elif data.access == &"premium":
 		_trial_hint = _note("")
 		refresh_time()

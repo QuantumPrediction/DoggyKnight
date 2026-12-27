@@ -7,7 +7,7 @@ extends Control
 ## - 右上:暫停按鈕(等同 Android 返回鍵:AppLifecycle.simulate_back())
 ## - 上方:頭目血條(boss_hp_changed;第二階段變紅)、波次/頭目橫幅、連擊數(combo_changed)
 ## - 畫面中段:關卡標題卡(level_started)、過關紋章旗幟(level_completed)、
-##   必殺技切入畫面(ultimate_used)、「等級 N!」彈出文字(leveled_up)
+##   必殺技切入畫面(ultimate_used)。升級和取得把戲時在零食旁短暫顯示名稱與等級。
 ## - 戰鬥區右下角:必殺技按鈕(忠誠度滿時出現,按下發 ultimate_requested)
 ## v2.4(CV2、CV5):底板最下一行是零食數(snacks_changed,拾取時點亮);無盡試煉
 ##   (GameState.mode == &"endless")時同一行右邊顯示目前波數與最佳紀錄,波次橫幅改成「第 N 波」,
@@ -83,6 +83,7 @@ var _last_screen_size: Vector2
 var _last_left_handed: bool
 var _time: float = 0.0
 var _pop_tween: Tween
+var _pending_growth := ""
 var _celebration_tween: Tween
 var _celebrating: bool = false
 var _snacks: int = -1
@@ -108,6 +109,7 @@ func _ready() -> void:
 	EventBus.vigor_changed.connect(_on_vigor_changed)
 	EventBus.exp_changed.connect(_on_exp_changed)
 	EventBus.leveled_up.connect(_on_leveled_up)
+	EventBus.trick_chosen.connect(_on_trick_chosen)
 	EventBus.loyalty_changed.connect(_on_loyalty_changed)
 	EventBus.ultimate_used.connect(_on_ultimate_used)
 	EventBus.wave_started.connect(_on_wave_started)
@@ -386,8 +388,9 @@ func _build() -> void:
 	combo.tiers = CONFIG.combo_tiers
 	add_child(combo)
 
-	level_pop = UiKit.label("", &"LabelPop")
+	level_pop = UiKit.label("", &"LabelLight", HORIZONTAL_ALIGNMENT_RIGHT)
 	level_pop.name = "LevelPop"
+	level_pop.add_theme_color_override(&"font_color", Color("ffe198"))
 	level_pop.visible = false
 	add_child(level_pop)
 
@@ -412,9 +415,7 @@ func _build() -> void:
 	achievement_toast = AchievementToast.new()
 	achievement_toast.name = "AchievementToast"
 	add_child(achievement_toast)
-	boss_bar.visibility_changed.connect(func() -> void:
-		if is_instance_valid(achievement_toast):
-			achievement_toast.set_blocked(boss_bar.visible))
+	boss_bar.visibility_changed.connect(_sync_achievement_visibility)
 
 	cut_in = CutIn.new()
 	cut_in.name = "CutIn"
@@ -424,6 +425,7 @@ func _build() -> void:
 	evolution = EvolutionShow.new()
 	evolution.name = "Evolution"
 	add_child(evolution)
+	evolution.changed.connect(_on_evolution_changed)
 	guard_coach = GuardCoach.new()
 	guard_coach.name = "GuardCoach"
 	add_child(guard_coach)
@@ -486,6 +488,7 @@ func apply_layout(safe: Rect2, game: Rect2) -> void:
 	var pad_x := MARGIN + DisplayProfile.tablet_hud_inset(safe)
 	var top_left := (safe.position + Vector2(pad_x, MARGIN)).floor()
 	level_badge.position = top_left
+	evolution.place_badge(level_badge.get_rect())
 	level_label.size = level_badge.size
 
 	pause_button.size = pause_button.custom_minimum_size
@@ -509,10 +512,12 @@ func apply_layout(safe: Rect2, game: Rect2) -> void:
 		y += 8.0
 	_plate.position = Vector2(bar_x - 3, top_left.y - 2)
 	var plate_width := bar_w + icon_w + 6.0
-	var bottom := _layout_info_row(bar_x, y, _plate.position.x + plate_width - INFO_INSET)
+	var bottom := _layout_info_row(bar_x, y, _plate.position.x + plate_width - INFO_INSET - 3.0)
 	_plate.size = Vector2(plate_width, ceilf(bottom + INFO_INSET - _plate.position.y))
 	character_label.size = character_label.get_minimum_size()
-	if boss_bar.visible and not is_endless():
+	var shares_row := boss_bar.visible and not is_endless()
+	character_label.visible = not ((level_pop.visible or evolution.is_playing()) if shares_row else boss_tactic.visible)
+	if shares_row:
 		# Keep both counters on the same row above the optional instruction.
 		character_label.position = Vector2(_plate.get_rect().end.x - character_label.size.x - INFO_INSET,
 				snack_label.get_rect().get_center().y - character_label.size.y * 0.5).floor()
@@ -585,8 +590,22 @@ func _layout_info_row(x: float, y: float, right: float) -> float:
 	snack_icon.position = Vector2(x, floorf(y + (row_height - snack_icon.size.y) * 0.5))
 	snack_label.position = Vector2(x + 11.0, floorf(y + (row_height - snack_label.size.y) * 0.5))
 	var wave_x := right - best_label.size.x - 14.0 - wave_label.size.x - 10.0
+	var left := ceilf(snack_label.get_rect().end.x + INFO_INSET)
+	var wrap_counters := wave_icon.visible and wave_x < left
+	var caption := evolution.name_label if evolution.is_playing() else level_pop
+	if caption.visible:
+		var font := caption.get_theme_font(&"font")
+		var needed := font.get_string_size(caption.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 6).x
+		# Keep the full caption even when a long wallet or wave count fills the row.
+		if right - left < needed:
+			y += row_height
+			left = x
+		wrap_counters = wave_icon.visible and wave_x - INFO_INSET - left < needed
+		var edge := wave_x - INFO_INSET if wave_icon.visible and not wrap_counters else right
+		preload("res://ui/illustrated/fieldcraft_art.gd").fit_label(caption, caption.text, edge - left, 8, 6)
+		caption.position = Vector2(left, floorf(y + (row_height - caption.size.y) * 0.5))
 	# Full counters in unusually long endless runs can share a second line.
-	if wave_icon.visible and wave_x < snack_label.get_rect().end.x + INFO_INSET:
+	if wrap_counters:
 		y += row_height
 	best_label.position = Vector2(floorf(right - best_label.size.x), floorf(y + (row_height - best_label.size.y) * 0.5))
 	best_icon.position = Vector2(best_label.position.x - 10.0, floorf(y + (row_height - best_icon.size.y) * 0.5))
@@ -632,25 +651,61 @@ func _on_leveled_up(new_level: int) -> void:
 	show_level_pop(new_level)
 
 
-## 「等級 N!」從徽章旁邊彈出、往上飄、淡出;徽章冒出閃光。
 func show_level_pop(new_level: int) -> void:
-	level_pop.text = tr("UI_LEVEL_POP") % new_level
-	level_pop.size = level_pop.get_minimum_size()
-	level_pop.visible = true
-	level_pop.modulate.a = 1.0
-	level_pop.pivot_offset = level_pop.size * 0.5
-	var start := level_badge.position + Vector2(level_badge.size.x + 2, level_badge.size.y - 2)
-	level_pop.position = start.floor()
-	level_pop.scale = Vector2(0.4, 0.4)
-	if _pop_tween != null and _pop_tween.is_valid():
-		_pop_tween.kill()
-	_pop_tween = create_tween().set_ignore_time_scale(true)
-	_pop_tween.tween_property(level_pop, "scale", Vector2(1.25, 1.25), 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_pop_tween.tween_property(level_pop, "scale", Vector2.ONE, 0.1)
-	_pop_tween.parallel().tween_property(level_pop, "position", start + Vector2(0, 8), CONFIG.level_pop_time).set_trans(Tween.TRANS_SINE)
-	_pop_tween.parallel().tween_property(level_pop, "modulate:a", 0.0, 0.35).set_delay(CONFIG.level_pop_time - 0.35)
-	_pop_tween.tween_callback(func() -> void: level_pop.visible = false)
+	_show_growth(tr("UI_LEVEL_POP") % new_level)
 	_spawn_fx(SPARKLE, level_badge.position + level_badge.size * 0.5)
+
+
+func _on_trick_chosen(id: StringName) -> void:
+	var trick := TrickDeck.load_trick(id)
+	if trick == null or trick.is_evolution:
+		return # EvolutionShow already presents the result.
+	var rank := TrickDeck.count_in(GameState.active_tricks, id)
+	if rank > 0:
+		_show_growth(tr(trick.display_name) + " " + (tr("UI_TRICK_LEVEL") % rank))
+
+
+func _sync_achievement_visibility() -> void:
+	if is_instance_valid(achievement_toast):
+		achievement_toast.set_blocked(boss_bar.visible or level_pop.visible or (is_instance_valid(evolution) and evolution.is_playing()))
+
+
+func _on_evolution_changed() -> void:
+	level_label.visible = not evolution.is_playing()
+	if not evolution.is_playing() and not _pending_growth.is_empty():
+		var caption := _pending_growth
+		_pending_growth = ""
+		_show_growth(caption)
+		return
+	_sync_achievement_visibility()
+	if evolution.is_playing():
+		if _pop_tween != null:
+			_pop_tween.kill()
+		level_pop.hide()
+	relayout()
+
+
+func _show_growth(caption: String) -> void:
+	if evolution.is_playing():
+		_pending_growth = caption
+		return
+	if _pop_tween != null:
+		_pop_tween.kill()
+	level_pop.text = caption
+	level_pop.visible = true
+	_sync_achievement_visibility()
+	level_pop.modulate.a = 1.0
+	relayout()
+	_pop_tween = create_tween().set_ignore_time_scale(true)
+	_pop_tween.tween_interval(CONFIG.level_pop_time)
+	_pop_tween.tween_property(level_pop, "modulate:a", 0.0, 0.25)
+	_pop_tween.tween_callback(_clear_growth)
+
+
+func _clear_growth() -> void:
+	level_pop.hide()
+	_sync_achievement_visibility()
+	relayout()
 
 
 func _set_level(level: int) -> void:
@@ -770,6 +825,11 @@ func _on_combo_changed(count: int) -> void:
 
 
 func _on_level_started(level_id: StringName) -> void:
+	_pending_growth = ""
+	if _pop_tween != null:
+		_pop_tween.kill()
+	level_pop.hide()
+	_sync_achievement_visibility()
 	if _vigor_loss_tween != null:
 		_vigor_loss_tween.kill()
 	vigor_loss.hide()
@@ -832,7 +892,7 @@ func set_snacks(total: int, animate: bool) -> void:
 	var old_length := snack_label.text.length()
 	_snacks = total
 	snack_label.text = str(maxi(total, 0))
-	if old_length != snack_label.text.length():
+	if old_length != snack_label.text.length() or level_pop.visible or evolution.is_playing():
 		relayout()
 	if _snack_tween != null:
 		_snack_tween.kill()

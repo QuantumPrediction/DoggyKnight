@@ -47,16 +47,57 @@ func test_all_six_routes_grant_the_actual_player_ability_and_tradeoff() -> void:
 		progression.queue_free()
 		await wait_frames(1)
 
-func test_route_choice_rejects_wrong_class_duplicate_and_open_upgrade() -> void:
+func test_route_choice_rejects_wrong_class_and_duplicate_but_accepts_after_an_upgrade() -> void:
 	make_run()
 	assert_false(progression.choose_route(&"marksman"))
 	assert_false(progression.choose_route(&"unknown"))
-	progression.offer_bonus_choice()
-	assert_false(progression.choose_route(&"bulwark"))
-	progression.cancel_choices()
+	assert_true(progression.offer_bonus_choice())
+	assert_eq(GameState.active_tricks.size(), 1)
+	var existing_bark := GameState.active_tricks.count(&"bark")
 	assert_true(progression.choose_route(&"bulwark"))
 	assert_false(progression.choose_route(&"vanguard"))
-	assert_eq(GameState.active_tricks.count(&"bark"), 1)
+	assert_eq(GameState.active_tricks.count(&"bark"), existing_bark + 1)
+
+func test_automatic_upgrade_prefers_route_but_evolves_first() -> void:
+	make_run()
+	assert_true(progression.choose_route(&"bulwark"))
+	assert_true(progression.offer_bonus_choice())
+	assert_eq(progression.tricks_this_level.size(), 2)
+	assert_true(BuildRoutes.get_route(&"bulwark").preferred.has(progression.tricks_this_level.back()))
+	for id: StringName in [&"spin", &"spin", &"spin", &"wag"]:
+		progression.apply_trick(TrickDeck.load_trick(id))
+	assert_true(progression.offer_bonus_choice())
+	assert_eq(progression.tricks_this_level.back(), &"tornado_tail")
+	assert_true(GameState.active_tricks.has(&"tornado_tail"))
+	assert_false(GameState.active_tricks.has(&"wag"))
+	assert_false(GameState.active_tricks.has(&"spin"))
+
+func test_live_route_ability_gains_both_bonus_levels_then_evolves_once() -> void:
+	make_run()
+	var curve := progression.difficulty.duplicate() as DifficultyData
+	curve.trick_pool = [&"bark", &"sit"]
+	progression.setup(curve, 73)
+	progression.reset_run()
+	progression.begin_level()
+	var arena := preload("res://game/combat/arena.tscn").instantiate() as CombatArena
+	add_child(arena)
+	nodes.append(arena)
+	var player := arena.get_player()
+	player.set_physics_process(false)
+	assert_true(progression.choose_route(&"bulwark"))
+	progression.bonus_trick_levels = 1
+	var chosen := watch_signal(EventBus.trick_chosen)
+	var evolved := watch_signal(EventBus.trick_evolved)
+	assert_true(progression.offer_bonus_choice())
+	assert_eq(GameState.active_tricks.count(&"bark"), 3)
+	assert_eq(player.abilities.stacks(&"bark"), 3)
+	assert_eq(chosen.count, 1)
+	assert_true(progression.offer_bonus_choice(2))
+	assert_eq(chosen.calls, [[&"bark"], [&"sit"], [&"lion_roar"]])
+	assert_eq(evolved.calls, [[&"lion_roar"]])
+	assert_eq(GameState.active_tricks, [&"lion_roar"])
+	assert_eq(player.abilities.stacks(&"bark"), 0)
+	assert_eq(player.abilities.stacks(&"lion_roar"), 1)
 
 func test_starter_respects_caps_evolution_and_pending_bonus() -> void:
 	make_run()
@@ -149,6 +190,14 @@ func test_evolutions_and_exhausted_preferred_skills_are_preserved() -> void:
 
 func test_three_encounters_have_real_costs_rewards_and_single_resolution() -> void:
 	make_run()
+	# Isolate encounter stat changes from the automatically granted reward.
+	var curve := progression.difficulty.duplicate() as DifficultyData
+	curve.trick_pool = [&"bark"]
+	progression.setup(curve, 73)
+	progression.reset_run()
+	progression.begin_level()
+	var offered := watch_signal(EventBus.trick_offered)
+	var chosen := watch_signal(EventBus.trick_chosen)
 	var rewards := RunRewards.new()
 	add_child(rewards)
 	nodes.append(rewards)
@@ -167,9 +216,13 @@ func test_three_encounters_have_real_costs_rewards_and_single_resolution() -> vo
 	assert_eq(GameState.snacks, 25)
 	events.offer(BuildRoutes.encounter_for(&"1-3"))
 	assert_true(events.choose(1))
-	assert_true(progression.is_choice_open())
+	assert_false(events.choose(1))
+	assert_eq(chosen.count, 1)
+	assert_eq(chosen.last_args(), [&"bark"])
+	assert_eq(GameState.active_tricks, [&"bark"])
+	assert_eq(progression.tricks_this_level, [&"bark"])
+	assert_eq(offered.count, 0)
 	assert_almost_eq(GameState.player_stats.damage_taken_mult, 1.1, 0.001)
-	progression.cancel_choices()
 	events.offer(BuildRoutes.encounter_for(&"1-5"))
 	assert_true(events.choose(0))
 	assert_almost_eq(GameState.player_stats.damage_taken_mult, 0.95, 0.001)
@@ -184,3 +237,62 @@ func after_each() -> void:
 	progression = null
 	GameState.reset_run()
 	await wait_frames(2)
+
+
+func test_six_signatures_arrive_by_six_upgrades_and_feed_a_combo() -> void:
+	var offered := watch_signal(EventBus.trick_offered)
+	for id in BuildRoutes.IDS:
+		var route := BuildRoutes.get_route(id)
+		var source := route.signature_source()
+		assert_not_null(source, String(id))
+		assert_eq(route.techniques.size(), 2)
+		assert_ne(route.techniques[0], route.techniques[1])
+		make_run(route.hero)
+		for seed_value in range(1, 13):
+			GameState.reset_run()
+			progression.reset_run()
+			progression.begin_level()
+			progression.rng.seed = seed_value
+			assert_true(progression.choose_route(id))
+			for page in 8:
+				assert_true(progression._grant_upgrade(page))
+				if page == 0:
+					assert_eq(progression.tricks_this_level.back(), route.techniques[0])
+				if page == 5:
+					assert_eq(GameState.active_tricks.count(route.signature_evolution()), 1, String(id))
+					assert_false(GameState.active_tricks.has(source.id))
+					assert_false(GameState.active_tricks.has(source.evolution_partner))
+			assert_true(GameState.active_tricks.count(route.techniques[0]) >= 2)
+			assert_true(GameState.active_tricks.has(route.techniques[1]))
+			# No chain or piercing hit can bounce onto the only enemy left.
+			if not route.techniques.has(&"starfall"):
+				if not GameState.active_tricks.has(&"starfall"):
+					assert_true(progression._grant_upgrade(8))
+				assert_true(GameState.active_tricks.has(&"starfall"))
+			assert_eq(progression.tricks_this_level.count(route.signature_evolution()), 1)
+			if route.hero != &"knight":
+				assert_false(GameState.active_tricks.has(&"pounce"))
+		remove_child(progression)
+		progression.queue_free()
+		await wait_frames(1)
+	assert_eq(offered.count, 0)
+
+
+func test_route_uses_actual_inventory_after_a_chest_checkpoint_and_xp_grant() -> void:
+	make_run()
+	assert_true(progression.choose_route(&"vanguard"))
+	EventBus.exp_collected.emit(progression.get_exp_needed())
+	assert_eq(GameState.active_tricks.count(&"arc_rune"), 1)
+	progression.bonus_trick_levels = 1
+	assert_true(progression.offer_bonus_choice())
+	assert_eq(GameState.active_tricks.count(&"pounce"), 3)
+	var checkpoint := AdventureCheckpoint.sanitize(progression.export_checkpoint())
+	GameState.reset_run()
+	progression.reset_run()
+	progression.import_checkpoint(checkpoint)
+	progression.begin_level()
+	var chosen := watch_signal(EventBus.trick_chosen)
+	EventBus.exp_collected.emit(progression.get_exp_needed())
+	EventBus.exp_collected.emit(progression.get_exp_needed())
+	assert_eq(chosen.calls, [[&"zoomies"], [&"meteor_pounce"]])
+	assert_eq(GameState.active_tricks, [&"arc_rune", &"meteor_pounce"])

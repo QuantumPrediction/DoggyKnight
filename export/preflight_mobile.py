@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""One-command Native Mobile (Android AAB + iOS Xcode) Store Submission Preflight Validator.
+"""Local Android AAB and iOS Xcode export preflight.
 
-Verifies every hard technical & store-compliance gate before signed native exports:
+Checks project inputs before signed native exports:
 1. Export presets: Android AAB (API 36, Gradle, portrait-only, vibrate-only, zero secrets) & iOS Xcode.
 2. App Store ITMS-90717 & Google Play icon family (100% opaque RGB 1024/512/feature graphic + safe-circle Adaptive).
 3. All ART_ORDER_02 Part 1 & Part 2 commercial art deliverables + Lossy WebP q=0.90 compression.
-4. All 18 generated storefront assets (15 portrait 1080x1920 + 3 localized 1024x500 RGB opaque PNGs).
+4. 18 storefront promos and localized iPhone gameplay screenshots at two display sizes.
 5. NativeStoreBridge 12/12 SKU parity with CommerceCatalog & fail-closed safety flags.
 6. Delegates to export/release_audit.py for 500 MiB PCK budget and 100% trilingual i18n parity.
 """
 
 from __future__ import annotations
 
+import configparser
 import json
 import math
 import re
@@ -21,6 +22,10 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from store.ios_listing import check_listings
+from store.generate_sku_pack import validate_app_store_products
+from store.screenshots.render_action import IPHONE_SHOTS, IPHONE_SIZES
 
 
 def check_icons() -> list[str]:
@@ -101,7 +106,7 @@ def check_art_order_02() -> list[str]:
 
 
 def check_store_pack() -> list[str]:
-    errors: list[str] = []
+    errors = check_listings()
     gen_root = ROOT / "store/screenshots/generated"
     if not (gen_root / ".gdignore").is_file():
         errors.append("Missing store/screenshots/generated/.gdignore")
@@ -128,6 +133,17 @@ def check_store_pack() -> list[str]:
             with Image.open(fg) as im:
                 if im.size != (1024, 500) or im.mode != "RGB":
                     errors.append(f"Feature graphic {fg.relative_to(ROOT)} invalid: {im.size} {im.mode}")
+        for width, height in IPHONE_SIZES:
+            for name in IPHONE_SHOTS.values():
+                p = gen_root / "iphone" / f"{width}x{height}" / loc / name
+                try:
+                    with Image.open(p) as im:
+                        im.load()
+                        if im.format != "JPEG" or im.mode != "RGB" or im.size != (width, height):
+                            errors.append(f"Invalid iPhone capture {p.relative_to(ROOT)}: "
+                                          f"{im.format} {im.mode} {im.size}")
+                except OSError as exc:
+                    errors.append(f"Unreadable iPhone capture {p.relative_to(ROOT)}: {exc}")
     return errors
 
 
@@ -177,6 +193,14 @@ def check_art_order_03() -> list[str]:
 
 def check_safety_flags() -> list[str]:
     errors: list[str] = []
+    presets = configparser.ConfigParser(interpolation=None)
+    presets.read(ROOT / "export_presets.cfg", encoding="utf-8")
+    for section in presets.sections():
+        preset = presets[section]
+        if preset.get("name") == '"iOS"':
+            features = preset.get("custom_features", "").strip('"').split(",")
+            if "offline_ios" not in features:
+                errors.append("iOS preset missing offline_ios for the offline TestFlight build")
     checks = [
         ("platform/native_store_bridge.gd", r"const\s+LIVE_BILLING_ENABLED:\s*bool\s*=\s*false"),
         ("platform/ads.gd", r"const\s+ENABLED:\s*bool\s*=\s*false"),
@@ -200,6 +224,9 @@ def check_launch_kit() -> list[str]:
         errors.append("Missing .github/workflows/ios-testflight.yml")
     else:
         wtxt = wf.read_text(encoding="utf-8")
+        template = ROOT / "export/ci/ios-testflight.yml"
+        if not template.is_file() or template.read_text(encoding="utf-8") != wtxt:
+            errors.append("export/ci/ios-testflight.yml differs from the active workflow")
         if "workflow_dispatch:" not in wtxt:
             errors.append("ios-testflight.yml must be manual workflow_dispatch")
         if "BEGIN PRIVATE KEY" in wtxt:
@@ -247,9 +274,13 @@ def check_launch_kit() -> list[str]:
         errors.append("Missing store/console/skus_app_store.json")
     else:
         asc_data = json.loads(asc_json.read_text(encoding="utf-8"))
-        asc_skus = {p.get("product_id", "") for p in asc_data.get("products", [])}
+        products = asc_data.get("products", [])
+        asc_skus = {p.get("product_id", "") for p in products}
+        if len(asc_skus) != len(products) or asc_data.get("sku_count") != len(products):
+            errors.append("skus_app_store.json duplicate IDs or incorrect sku_count")
         if asc_skus != expected_skus:
             errors.append(f"skus_app_store.json SKU mismatch: diff={sorted(asc_skus ^ expected_skus)}")
+        errors.extend(validate_app_store_products(products))
 
     gc_json = ROOT / "store/console/game_center_manifest.json"
     if not gc_json.is_file():
@@ -348,7 +379,7 @@ def main(argv: list[str] | None = None) -> int:
         ("ART_ORDER_03 Story Continuity & Round Table Heroes", check_art_order_03),
         ("ART_ORDER_04 Flagship Painted Juice & Medals", check_art_order_04),
         ("Plan B Ultra-HD Storybook Tier (HD_ART_MANIFEST)", check_planb_hd_art),
-        ("18 Trilingual Storefront Promo Assets", check_store_pack),
+        ("Trilingual Storefront Promos & iPhone Gameplay", check_store_pack),
         ("Store Console Kit (iOS CI, HTTPS Privacy & 12 SKUs)", check_launch_kit),
     ]
     if not allow_live_sdk:
@@ -362,17 +393,18 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  [{status}] {name}")
         all_errors.extend(errs)
 
-    res = subprocess.run([sys.executable, str(ROOT / "export/release_audit.py"), *sys.argv[1:]], capture_output=True, text=True)
+    audit_args = [arg for arg in args if arg != "--allow-live-sdk"]
+    res = subprocess.run([sys.executable, str(ROOT / "export/release_audit.py"), *audit_args], capture_output=True, text=True)
     print(res.stdout.strip())
     if res.returncode != 0:
-        all_errors.append(f"release_audit.py failed: {res.stderr.strip()}")
+        all_errors.append(f"release_audit.py failed (exit {res.returncode}) {res.stderr.strip()}".rstrip())
 
     if all_errors:
         print("\nPREFLIGHT FAILED:")
         for e in all_errors:
             print(f"  - {e}")
         return 1
-    print("\nPREFLIGHT PASS: Native Android AAB & iOS Xcode store package ready for signed export.")
+    print("\nPREFLIGHT PASS: Local checks passed. Signing and device tests are separate.")
     return 0
 
 

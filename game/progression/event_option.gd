@@ -9,7 +9,7 @@ extends Resource
 ##   "heal_ratio": float          回復活力上限的這個比例(1.0 = 回滿)。
 ##   "snacks": int                得到零食。
 ##   "bonus_trick_levels": int    下一個選的把戲多升這麼多級(不超過上限)。
-##   "trick_choices": int         立即給這麼多次把戲三選一(可能出現進化)。
+##   "trick_choices": int         立即給這麼多次自動強化(可能出現進化)。
 
 const KEYS: Array[String] = ["stats", "vigor_keep_ratio", "heal_ratio", "snacks", "bonus_trick_levels",
 		"trick_choices", "route"]

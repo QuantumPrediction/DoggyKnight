@@ -1040,7 +1040,8 @@ func _help() -> void:
 	_details.add_child(_label(tr("UI_ARMORY_HELP_2"), 8))
 	_details.add_child(_label(tr("UI_ARMORY_HELP_3"), 9))
 	_details.add_child(_label(tr("UI_ARMORY_HELP_4"), 9))
-	_details.add_child(_label(tr("UI_ARMORY_HELP_5"), 9))
+	var gem_hint := tr("UI_ARMORY_HELP_OFFLINE") % EquipmentInventory.RULES.first_clear_gems if EntitlementResolver.offline_ios() else tr("UI_ARMORY_HELP_5")
+	_details.add_child(_label(gem_hint, 9))
 	_details.add_child(_label(tr("UI_ARMORY_HELP_6"), 9))
 	_sync_navigation.call_deferred()
 

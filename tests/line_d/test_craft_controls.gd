@@ -59,10 +59,12 @@ func test_fish_held_motion_stops_on_release_and_touch_reclaims_control() -> void
 	fish._input(_key(KEY_D))
 	fish.step(0.05)
 	assert_true(fish.goldie_x > x)
+	assert_eq(fish.goldie_animation(), &"run")
 	fish._input(_key(KEY_D, false))
 	x = fish.goldie_x
 	fish.step(0.05)
 	assert_almost_eq(fish.goldie_x, x)
+	assert_eq(fish.goldie_animation(), &"idle")
 	var touch := InputEventScreenTouch.new()
 	touch.pressed = true
 	touch.position = Vector2(fish._x_min, fish.catch_y())
@@ -71,7 +73,7 @@ func test_fish_held_motion_stops_on_release_and_touch_reclaims_control() -> void
 	assert_eq(fish.controls.mode, "touch")
 	assert_true(fish.goldie_x < x)
 
-func test_controller_deadzone_keeps_bowl_still_then_allows_analog_motion() -> void:
+func test_controller_deadzone_keeps_goldie_still_then_allows_analog_motion() -> void:
 	var fish := _make("fish") as FishMinigame
 	var event := InputEventJoypadMotion.new()
 	event.axis = JOY_AXIS_LEFT_X

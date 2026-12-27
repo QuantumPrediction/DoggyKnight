@@ -47,7 +47,7 @@ if __name__ == "__main__":
     hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
         for folder in ["core", "game", "data", "ui", "tests/integration"] for p in sorted((ROOT/folder).rglob("*")) if p.suffix in [".gd", ".tscn", ".tres"]}
     (OUT/"manifest.json").write_text(json.dumps({"engine": engine, "cases": cases, "source_sha256": hashes,
-        "rules": "Fixed 60Hz/speed1. Common1 earth purchased for 240 of 250 coins, no training/upgrades. Cautious movement/reactive guard; route-aware choices prefer evolution, then ordered route skills, then first. Other events choose index0. Isolated saves. No tuning or rejected-seed replacement. This is functional coverage, not a paired balance claim."}, indent=2)+"\n")
+        "rules": "Fixed 60Hz/speed1. Common1 earth purchased for 240 of 250 coins, no training/upgrades. Cautious movement/reactive guard; chosen route guides automatic grants. Only free supplies are taken, otherwise skipped. Isolated saves. No tuning or rejected-seed replacement. This is functional coverage, not a paired balance claim."}, indent=2)+"\n")
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         rows = list(pool.map(run, cases))
     (OUT/"summary.json").write_text(json.dumps(rows, indent=2)+"\n")

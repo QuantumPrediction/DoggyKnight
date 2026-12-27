@@ -19,6 +19,7 @@ const PORTRAIT_CROPS := {
 const SELECTION_IDS: Array[StringName] = [&"knight", &"mage", &"archer", &"shield_warden", &"storm_weaver", &"dawn_knight"]
 var selected: StringName = &"knight"
 var transact: Callable
+var retention_action: Callable
 var mock_allowed: bool = false
 var access_panel: CharacterAccessPanel
 var _goal: Label
@@ -49,6 +50,13 @@ var _wardrobe_note: Label
 var _wardrobe_buttons: Array[Button] = []
 var _rt_row: HBoxContainer
 var _rt_buttons: Array[Button] = []
+var _preview_rt: StringName = &""
+var route_buttons: Array[Button] = []
+var selected_route: StringName = &""
+var _route_notes: Label
+var _route_options: Array[EventOption] = []
+var _route_preview: Dictionary = {}
+var _notes_scroll: ScrollContainer
 
 const PAD_ACTIONS := {
 	JOY_BUTTON_A: &"ui_accept", JOY_BUTTON_DPAD_LEFT: &"ui_left", JOY_BUTTON_DPAD_RIGHT: &"ui_right",
@@ -89,6 +97,7 @@ func _ready() -> void:
 	page.add_child(_portrait)
 	# Keep every departure reachable on short displays; only the written field notes scroll.
 	var scroll := ScrollContainer.new()
+	_notes_scroll = scroll
 	scroll.name = "FieldNotes"
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -107,6 +116,29 @@ func _ready() -> void:
 	notes.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	notes.add_theme_constant_override(&"separation", 2)
 	scroll.add_child(notes)
+	# Styles are available without a second modal or an extra confirmation.
+	var style_row := HBoxContainer.new()
+	style_row.name = "BattleStyles"
+	style_row.add_theme_constant_override(&"separation", 4)
+	notes.add_child(style_row)
+	for i in 2:
+		var style := UiKit.button("", &"ButtonAlt", Vector2(0, 24))
+		style.name = "Style%d" % i
+		style.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		style.add_theme_font_size_override(&"font_size", 8)
+		style.add_theme_constant_override(&"icon_max_width", 13)
+		style.add_theme_constant_override(&"h_separation", 2)
+		style.pressed.connect(_pick_route.bind(i))
+		style_row.add_child(style)
+		route_buttons.append(style)
+	_route_notes = UiKit.wrapped_label("", 0, &"LabelSoft", HORIZONTAL_ALIGNMENT_CENTER)
+	_route_notes.name = "StyleDescription"
+	_route_notes.add_theme_font_size_override(&"font_size", 8)
+	notes.add_child(_route_notes)
+	var style_end := HSeparator.new()
+	style_end.custom_minimum_size.y = 9
+	style_end.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	notes.add_child(style_end)
 	_rt_row = HBoxContainer.new()
 	_rt_row.name = "RoundTableBar"
 	_rt_row.add_theme_constant_override(&"separation", 3)
@@ -164,12 +196,7 @@ func _ready() -> void:
 	access_panel.focus_changed.connect(_bind_focus)
 	notes.add_child(access_panel)
 	confirm_button = UiKit.button(tr("UI_CLASS_DEPART"), &"", Vector2(0, 26))
-	confirm_button.pressed.connect(func() -> void:
-		if is_instance_valid(practice):
-			return
-		var active_rt := RoundTableHeroes.active_hero(rt_state_path)
-		if (active_rt != &"" and RoundTableHeroes.is_unlocked(active_rt, GameState.chapters_cleared, rt_state_path)) or RunAccess.can_start(GameState.profile, Characters.valid_id(selected)):
-			confirmed.emit(selected))
+	confirm_button.pressed.connect(_confirm_pick)
 	if offer_reinforcements:
 		var hint := UiKit.wrapped_label(tr("UI_REINFORCED_HINT"), 132, &"LabelSoft", HORIZONTAL_ALIGNMENT_CENTER)
 		hint.name = "ReinforcementRule"
@@ -188,10 +215,7 @@ func _ready() -> void:
 		reinforced_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		reinforced_button.add_theme_font_size_override(&"font_size", 9)
 		reinforced_button.pressed.connect(func() -> void:
-			if is_instance_valid(practice):
-				return
-			var active_rt := RoundTableHeroes.active_hero(rt_state_path)
-			if (active_rt != &"" and RoundTableHeroes.is_unlocked(active_rt, GameState.chapters_cleared, rt_state_path)) or RunAccess.can_start(GameState.profile, Characters.valid_id(selected)):
+			if _can_depart():
 				reinforced_confirmed.emit(selected))
 		departures.add_child(reinforced_button)
 	else:
@@ -219,6 +243,7 @@ func _ready() -> void:
 
 func _bind_focus() -> void:
 	var order: Array[Button] = choices.duplicate()
+	order.append_array(route_buttons)
 	# 圓桌英雄的按鈕也要能用手把的十字鍵走到(v1.4)。
 	if _rt_row != null and _rt_row.visible:
 		for rt_button in _rt_buttons:
@@ -390,17 +415,46 @@ func _fact_value(title: String) -> Label:
 	contents.add_child(value)
 	return value
 
+func _show_routes(hero: StringName) -> void:
+	_route_options = BuildRoutes.event_for(hero).options
+	var saved: StringName = _route_preview.get(hero, ProfileState.preferred_route(GameState.profile, hero))
+	_pick_route(1 if StringName(_route_options[1].effects.route) == saved else 0)
+	_notes_scroll.scroll_vertical = 0
+
+
+func _pick_route(index: int) -> void:
+	var option := _route_options[index]
+	selected_route = StringName(option.effects.route)
+	_route_preview[BuildRoutes.get_route(selected_route).hero] = selected_route
+	var evolution := BuildRoutes.get_route(selected_route).signature_evolution()
+	_route_notes.text = tr(option.desc)
+	if evolution != &"":
+		_route_notes.text += "\n→  " + tr(EvolutionInfo.name_key(evolution))
+	for i in route_buttons.size():
+		var button := route_buttons[i]
+		var item := _route_options[i]
+		button.theme_type_variation = &"" if i == index else &"ButtonAlt"
+		button.text = ("✓ " if i == index else "") + tr(item.title)
+		button.icon = load(item.icon) if not item.icon.is_empty() else null
+		button.accessibility_name = tr("UI_ROUTE_TITLE") + " · " + button.text + " · " + tr(item.desc)
+
+
 func select(id: StringName) -> void:
-	if not RoundTableHeroes.known(id):
-		RoundTableHeroes.clear_active(rt_state_path)
-	selected = StringName(Characters.equipment_key(id)) if not RoundTableHeroes.known(id) else StringName(RoundTableHeroes.archetype(id))
-	var active_rt := id if RoundTableHeroes.known(id) else RoundTableHeroes.active_hero(rt_state_path)
+	var active_rt := id if RoundTableHeroes.known(id) else &""
+	var unlocked := RoundTableHeroes.is_unlocked(active_rt, GameState.chapters_cleared, rt_state_path)
+	if (active_rt == &"" or unlocked) and RoundTableHeroes.active_hero(rt_state_path) != active_rt:
+		if not RoundTableHeroes.set_active_hero(active_rt, GameState.chapters_cleared, rt_state_path).ok:
+			_tactic.text = tr("UI_CHAR_SAVE_FAILED")
+			return
+	_preview_rt = active_rt
+	selected = StringName(Characters.equipment_key(id)) if active_rt == &"" else RoundTableHeroes.archetype(id)
 	var current_tab: Button = choices[SELECTION_IDS.find(selected)]
 	confirm_button.focus_neighbor_top = confirm_button.get_path_to(current_tab)
 	if reinforced_button != null:
 		reinforced_button.focus_neighbor_top = reinforced_button.get_path_to(current_tab)
 	var character := Characters.get_data(selected)
 	var data := HeroClasses.get_data(character.archetype)
+	_show_routes(character.archetype)
 	if active_rt != &"" and RoundTableHeroes.has_art(active_rt):
 		var sp := RoundTableHeroes.spec(active_rt)
 		_portrait.texture = RoundTableHeroes.banner_texture(active_rt)
@@ -415,11 +469,13 @@ func select(id: StringName) -> void:
 		_refresh_rt_bar(active_rt)
 		_wardrobe_box.visible = false
 		access_panel.visible = false
-		var unlocked := RoundTableHeroes.is_unlocked(active_rt, GameState.chapters_cleared, rt_state_path)
-		confirm_button.disabled = not unlocked
-		confirm_button.text = tr("UI_CLASS_DEPART") if unlocked else (tr("UI_RT_UNLOCK_BTN") % [int(sp.get("unlock_chapter", 2)), int(sp.get("early_gems", 180))])
+		var cost := int(sp.early_gems)
+		if not unlocked:
+			_tactic.text = tr("UI_RT_UNLOCK_HINT") % [int(sp.unlock_chapter), cost]
+		confirm_button.disabled = not unlocked and (not retention_action.is_valid() or GameState.equipment.gems < cost)
+		confirm_button.text = tr("UI_CLASS_DEPART") if unlocked else tr("UI_SKIN_UNLOCK_GEMS") % cost
 		if reinforced_button != null:
-			reinforced_button.disabled = confirm_button.disabled
+			reinforced_button.disabled = not unlocked
 	else:
 		access_panel.visible = true
 		_wardrobe_box.visible = true
@@ -442,7 +498,7 @@ func select(id: StringName) -> void:
 		access_panel.present(character.id)
 		var owned := EntitlementResolver.owns(GameState.profile, character.id)
 		confirm_button.disabled = not RunAccess.can_start(GameState.profile, character.id)
-		confirm_button.text = tr("UI_CLASS_DEPART") if owned else tr("UI_CHAR_START_TRIAL")
+		confirm_button.text = tr("UI_CLASS_DEPART") if owned or EntitlementResolver.offline_ios() else tr("UI_CHAR_START_TRIAL")
 		if reinforced_button != null:
 			reinforced_button.disabled = confirm_button.disabled
 	for i in choices.size():
@@ -476,7 +532,7 @@ func _refresh_rt_bar(current_rt: StringName) -> void:
 	for hid in available:
 		var unlocked := RoundTableHeroes.is_unlocked(hid, GameState.chapters_cleared, rt_state_path)
 		var is_cur := current_rt == hid
-		var label := ("✓ " if is_cur else ("★ " if unlocked else "🔒 ")) + RoundTableHeroes.short_name(hid)
+		var label := ("✓ " if is_cur and unlocked else ("★ " if unlocked else "🔒 ")) + RoundTableHeroes.short_name(hid)
 		var btn := UiKit.button(label, &"" if is_cur else &"ButtonAlt", Vector2(0, 22))
 		btn.name = "RtPick_" + String(hid)
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -489,26 +545,35 @@ func _refresh_rt_bar(current_rt: StringName) -> void:
 
 
 func _on_rt_pick_pressed(hid: StringName) -> void:
-	if RoundTableHeroes.active_hero(rt_state_path) == hid:
-		RoundTableHeroes.clear_active(rt_state_path)
-		select(selected)
+	# Previewing a locked hero never spends gems or changes the previous vanguard.
+	select(&"knight" if _preview_rt == hid else hid)
+
+
+func _can_depart() -> bool:
+	if not _panel.is_visible_in_tree() or _preview_rt != RoundTableHeroes.active_hero(rt_state_path):
+		return false
+	var id := Characters.valid_id(selected)
+	if _preview_rt != &"":
+		return RoundTableHeroes.can_deploy(_preview_rt, id, rt_state_path)
+	return RunAccess.can_start(GameState.profile, id)
+
+
+func _confirm_pick() -> void:
+	if confirm_button.disabled or not _panel.is_visible_in_tree():
 		return
-	if RoundTableHeroes.is_unlocked(hid, GameState.chapters_cleared, rt_state_path):
-		RoundTableHeroes.set_active_hero(hid, GameState.chapters_cleared, rt_state_path)
-		UiKit.play_sfx(&"clear")
-		select(hid)
+	if _can_depart():
+		confirmed.emit(selected)
 		return
-	var snap := {"profile": GameState.profile, "equipment": GameState.equipment}
-	var res := RoundTableHeroes.unlock_early(snap, hid, GameState.chapters_cleared, rt_state_path)
+	if _preview_rt == &"" or not retention_action.is_valid() or RoundTableHeroes.is_unlocked(_preview_rt, GameState.chapters_cleared, rt_state_path):
+		return
+	var hid := _preview_rt
+	var res: Dictionary = retention_action.call("rt_unlock:" + String(hid), rt_state_path)
+	select(hid)
 	if bool(res.get("ok", false)):
 		UiKit.play_fanfare(&"epic")
-		RoundTableHeroes.set_active_hero(hid, GameState.chapters_cleared, rt_state_path)
-		select(hid)
 		_tactic.text = tr("UI_RT_UNLOCKED_MSG") % RoundTableHeroes.display_name(hid)
-	else:
-		select(hid)
-		var sp := RoundTableHeroes.spec(hid)
-		_tactic.text = tr("UI_RT_UNLOCK_HINT") % [int(sp.get("unlock_chapter", 2)), int(sp.get("early_gems", 180))]
+	elif res.get("reason") == "save_failed":
+		_tactic.text = tr("UI_CHAR_SAVE_FAILED")
 
 
 func _refresh_wardrobe() -> void:

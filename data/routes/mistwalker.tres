@@ -10,4 +10,5 @@ title = "ROUTE_MISTWALKER_NAME"
 description = "ROUTE_MISTWALKER_DESC"
 starter = &"roll"
 preferred = Array[StringName]([&"roll", &"bark", &"sit"])
+techniques = Array[StringName]([&"gale_disc", &"starfall"])
 modifiers = {"attack_range": 0.12, "attack_damage": -0.1}

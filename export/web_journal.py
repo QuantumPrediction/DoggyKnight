@@ -20,10 +20,12 @@ def build_journal(site, index_path):
 
     def write_crop(region, name, limit):
         sheet = region["sheet"]
-        if Path(sheet).name != sheet or not sheet.endswith((".webp", ".png")):
-            raise ValueError(f"Invalid journal atlas: {sheet}")
         if sheet not in sheets:
-            sheets[sheet] = Image.open(ART / sheet)
+            path = (ART / sheet).resolve()
+            if (Path(sheet).is_absolute() or ".." in Path(sheet).parts
+                    or not path.is_relative_to(ART.resolve()) or path.suffix not in (".webp", ".png")):
+                raise ValueError(f"Invalid journal atlas: {sheet}")
+            sheets[sheet] = Image.open(path)
         image = sheets[sheet]
         box = region["box"]
         width, height = box[2] - box[0], box[3] - box[1]

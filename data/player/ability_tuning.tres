@@ -27,6 +27,7 @@ pounce_range_per_stack = 8.0
 pounce_min_distance = 22.0
 pounce_time = 0.16
 pounce_stop_distance = 12.0
+pounce_landing_guard = 0.16
 pounce_cooldown = 1.6
 pounce_cooldown_stack_mult = 0.85
 pounce_cooldown_min = 0.8

@@ -1,28 +1,30 @@
 {
   "title": {
-    "bpm": 92,
-    "bars": 32,
-    "form": "A / B / interlude / reprise",
-    "mode": "major",
-    "lead": "flute",
+    "title": "初照圓桌",
+    "source": "Original instrumental · Sound",
+    "sample_rate": 44100,
+    "take_sha256": "0d4025ca0a8b0e989cf2e9f23329d326caa78f6b290066efaa67df49b9ba3996",
     "core": {
-      "seconds": 83.4783,
-      "peak": 0.42977,
-      "rms": 0.09929,
-      "seam_jump": 0.00499
+      "seconds": 68.57,
+      "frames": 3023937,
+      "peak": 0.42881,
+      "rms": 0.09926,
+      "seam_jump": 0.01062,
+      "sha256": "7f13caf5fe7a5edafa246f7a879f3bb47d5f5975433138e51a5153e0f7590df3"
     }
   },
   "camp": {
-    "bpm": 76,
-    "bars": 32,
-    "form": "A / B / interlude / reprise",
-    "mode": "major",
-    "lead": "pluck",
+    "title": "爐火旁的晚風",
+    "source": "Original instrumental · Sound",
+    "sample_rate": 44100,
+    "take_sha256": "b06da97d688340cd8a872490e916ab8f29c0d2e6b144191367e7892dd9b5e5ca",
     "core": {
-      "seconds": 101.0526,
-      "peak": 0.33275,
-      "rms": 0.0602,
-      "seam_jump": 0.00024
+      "seconds": 81.46,
+      "frames": 3592386,
+      "peak": 0.47651,
+      "rms": 0.0785,
+      "seam_jump": 0.004851,
+      "sha256": "e3f52044f8979fd027af2c1e4d5115fc094cdc57ad14e3d0c6f1bd74d78e3271"
     }
   },
   "story": {
@@ -39,62 +41,47 @@
     }
   },
   "field": {
-    "title": "小徑上的金色腳印",
-    "bpm": 90,
-    "bpm_unit": "quarter note",
-    "bars": 32,
-    "meter": "6/8",
-    "grouping_in_eighths": [
-      3,
-      3
-    ],
-    "form": "A / a / B / b / C / C / A / Z",
-    "mode": "D major",
-    "lead": "flute, violin, clarinet",
+    "title": "迎風追麥浪",
+    "source": "Original instrumental · Sound",
     "sample_rate": 44100,
-    "core": {
-      "seconds": 64.0,
-      "frames": 2822400,
-      "peak": 0.67899,
-      "rms": 0.115,
-      "seam_jump": 0.00439
-    },
+    "take_sha256": "3f0e399e4af6791fcd1d5cedc10cc2ddb3b3f4962853795d62b4e53488e9c1bb",
     "pressure": {
-      "seconds": 64.0,
-      "frames": 2822400,
-      "peak": 0.5215,
-      "rms": 0.063,
-      "seam_jump": 0.0048
+      "seconds": 78.06,
+      "frames": 3442446,
+      "peak": 0.22549,
+      "rms": 0.03626,
+      "seam_jump": 0.003284,
+      "sha256": "f0cabac8d2a1ae76a2b5159894e3ba78fb4f580de8d7f5fe7df0f57c6c3d7ec2"
+    },
+    "core": {
+      "seconds": 78.06,
+      "frames": 3442446,
+      "peak": 0.43543,
+      "rms": 0.07606,
+      "seam_jump": 0.004547,
+      "sha256": "f0c96cde94d8b64affd1f340541959439e2ec10cb0e8cb71cc8240ed358bfcb7"
     }
   },
   "boss": {
-    "title": "空盔甲的三聲叩問",
-    "bpm": 113,
-    "bpm_unit": "quarter note",
-    "bars": 32,
-    "meter": "4/4",
-    "grouping_in_eighths": [
-      3,
-      3,
-      2
-    ],
-    "form": "A / a / B / b / C / C / A / Z",
-    "mode": "D minor",
-    "lead": "horn, cello, violin, bassoon",
+    "title": "黑橋交鋒",
+    "source": "Original instrumental · Sound",
     "sample_rate": 44100,
-    "core": {
-      "seconds": 67.9646,
-      "frames": 2997239,
-      "peak": 0.62826,
-      "rms": 0.115,
-      "seam_jump": 0.0007
-    },
+    "take_sha256": "e57c4512fca72a9b7b2f560a4dbba2f299a5e578d4ea8a8e2df2feb652523af9",
     "pressure": {
-      "seconds": 67.9646,
-      "frames": 2997239,
-      "peak": 0.58236,
-      "rms": 0.063,
-      "seam_jump": 0.00357
+      "seconds": 74.78,
+      "frames": 3297798,
+      "peak": 0.24121,
+      "rms": 0.04579,
+      "seam_jump": 0.001837,
+      "sha256": "401f9826d2b02bf60d38d69087b691561b6aa9e6525594ef4d31578ed714a466"
+    },
+    "core": {
+      "seconds": 74.78,
+      "frames": 3297798,
+      "peak": 0.43294,
+      "rms": 0.09057,
+      "seam_jump": 0.005485,
+      "sha256": "f720b0da0e590db017059060de5ff6312139e3d514f4df01f6f9f1a2fbf773a9"
     }
   },
   "field_2": {
@@ -159,34 +146,25 @@
     }
   },
   "field_3": {
-    "title": "霧面上的倒影",
-    "bpm": 102,
-    "bpm_unit": "quarter note",
-    "bars": 32,
-    "meter": "5/4",
-    "grouping_in_eighths": [
-      3,
-      3,
-      2,
-      2
-    ],
-    "form": "A / a / C / B / b / C / A / Z",
-    "mode": "A Dorian",
-    "lead": "flute, clarinet, violin",
+    "title": "月落琉璃湖",
+    "source": "Original instrumental · Sound",
     "sample_rate": 44100,
-    "core": {
-      "seconds": 94.1176,
-      "frames": 4150588,
-      "peak": 0.59309,
-      "rms": 0.115,
-      "seam_jump": 0.00399
-    },
+    "take_sha256": "1be50c3546dee7ceb3a3cd9e6678ce64a2abf69b17976318d801d8d149c78f98",
     "pressure": {
-      "seconds": 94.1176,
-      "frames": 4150588,
-      "peak": 0.4445,
-      "rms": 0.063,
-      "seam_jump": 0.00136
+      "seconds": 83.55,
+      "frames": 3684555,
+      "peak": 0.17666,
+      "rms": 0.02027,
+      "seam_jump": 0.001321,
+      "sha256": "a26936b4c8c43b4c081e7ac83894aed96dea7104118df9826838698196b0f821"
+    },
+    "core": {
+      "seconds": 83.55,
+      "frames": 3684555,
+      "peak": 0.41345,
+      "rms": 0.07705,
+      "seam_jump": 0.002031,
+      "sha256": "e53913a7cc180659ee9b8edea0de52810a3819448edb1b99ea738e2a709d1143"
     }
   },
   "boss_3": {
@@ -369,33 +347,25 @@
     }
   },
   "boss_6": {
-    "title": "阿瓦隆的誓約",
-    "bpm": 118,
-    "bpm_unit": "quarter note",
-    "bars": 32,
-    "meter": "4/4",
-    "grouping_in_eighths": [
-      3,
-      3,
-      2
-    ],
-    "form": "A / a / C / B / b / C / A / Z",
-    "mode": "D minor, with a D major window",
-    "lead": "horn, cello, violin, clarinet",
+    "title": "王冠與誓言",
+    "source": "Original instrumental · Sound",
     "sample_rate": 44100,
-    "core": {
-      "seconds": 65.0847,
-      "frames": 2870237,
-      "peak": 0.62354,
-      "rms": 0.115,
-      "seam_jump": 0.00415
-    },
+    "take_sha256": "eb087d133123f43f9d7d1ec2ae61f17eb9f70c82367638f34ef892e604e36a40",
     "pressure": {
-      "seconds": 65.0847,
-      "frames": 2870237,
-      "peak": 0.5442,
-      "rms": 0.063,
-      "seam_jump": 0.00112
+      "seconds": 100.26,
+      "frames": 4421466,
+      "peak": 0.29981,
+      "rms": 0.04016,
+      "seam_jump": 0.005314,
+      "sha256": "f90673307074ed4559f406d42adeb426ff23a6dbcc6c0b62acaf821e30bf131b"
+    },
+    "core": {
+      "seconds": 100.26,
+      "frames": 4421466,
+      "peak": 0.57886,
+      "rms": 0.09306,
+      "seam_jump": 0.002369,
+      "sha256": "0abbb72dc1ed712b17b727f016ed44a2084f5aec6a37b9d4bfd0909ed6d5b290"
     }
   }
 }

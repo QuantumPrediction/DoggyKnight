@@ -1,5 +1,5 @@
 extends "res://tests/line_b/flow_test_base.gd"
-## 從新遊戲一路玩到打敗黑騎士(headless):用替身場地打倒敵人、經 EventBus 選把戲、
+## 從新遊戲一路玩到打敗黑騎士(headless):用替身場地打倒敵人、自動學會把戲、
 ## 經 EventBus 離開營地,直到最後的結算(is_final)並進入第二章。六關、兩次營地。
 
 
@@ -12,6 +12,7 @@ func test_new_game_to_final_results() -> void:
 	var camps := watch_signal(EventBus.camp_entered)
 	var leveled := watch_signal(EventBus.leveled_up)
 	var offered := watch_signal(EventBus.trick_offered)
+	var chosen := watch_signal(EventBus.trick_chosen)
 	var results: Array[Dictionary] = []
 	var in_camp_after: Array[int] = []
 
@@ -48,8 +49,21 @@ func test_new_game_to_final_results() -> void:
 		assert_eq(results[i]["next_is_camp"], i == 1 or i == 3, "%s next_is_camp" % ids[i])
 		assert_eq(results[i]["is_final"], i == 5, "%s is_final" % ids[i])
 		assert_eq(results[i]["victory"], true)
-	assert_eq(leveled.count, offered.count, "每升一級都有一次把戲選擇")
-	assert_eq(GameState.active_tricks.size(), leveled.count, "每次選擇都記進 active_tricks")
+	assert_eq(offered.count, 0)
+	assert_eq(chosen.count, leveled.count, "每升一級即時學會一個把戲")
+	var recorded: Array[StringName] = []
+	for summary in results:
+		recorded.append_array(summary["tricks"])
+	assert_eq(recorded.size(), leveled.count, "各關結算均記錄自動升級")
+	var expected: Array[StringName] = []
+	for i in recorded.size():
+		var id := recorded[i]
+		assert_eq(chosen.calls[i], [id])
+		for source in flow.progression.get_deck().sources_of(id):
+			while expected.has(source):
+				expected.erase(source)
+		expected.append(id)
+	assert_eq(GameState.active_tricks, expected, "保留進化結果並移除已消耗的把戲")
 	assert_true(leveled.count >= 6 and leveled.count <= 12, "整章升 %d 級(一關 1 至 2 級)" % leveled.count)
 	flow.get_screen().emit_signal(&"continue_pressed")
 	assert_true(await wait_until(func() -> bool: return flow.get_run_chapter() == 2 and flow.is_level_running()))

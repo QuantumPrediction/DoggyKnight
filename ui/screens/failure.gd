@@ -369,6 +369,8 @@ func _apply() -> void:
 	_budget.visible = _result.has("snacks") or any_revive
 	_pouch.visible = _result.has("snacks")
 	_pouch.text = tr("UI_RECOVERY_POUCH") % wallet
+	revive_hint.add_theme_color_override(&"font_color", Color("655d50"))
+	_notes.get_node("JourneyProgressKept").show()
 	revive_hint.text = ""
 	if can_free and is_vip:
 		revive_hint.text = tr("UI_REVIVE_FREE_HINT")
@@ -512,13 +514,28 @@ func _apply_advisor(endless: bool) -> void:
 		_coach_card.visible = false
 
 
+func show_save_error() -> void:
+	revive_button.disabled = false
+	free_revive_button.disabled = false
+	_notes.get_node("JourneyProgressKept").hide()
+	_wallet_meter.hide()
+	revive_hint.add_theme_color_override(&"font_color", Color("762819"))
+	revive_hint.text = tr("UI_REVIVE_SAVE_FAILED")
+	revive_hint.show()
+	for button in [revive_button, free_revive_button]:
+		if button.visible:
+			button.accessibility_description = revive_hint.text
+	_layout.call_deferred()
+
+
 func _on_free_revive() -> void:
 	if not free_revive_button.visible or free_revive_button.disabled:
 		return
 	free_revive_button.disabled = true
 	revive_button.disabled = true
-	UiKit.play_sfx(&"revive")
 	free_revive_pressed.emit()
+	if revive_button.disabled:
+		UiKit.play_sfx(&"revive")
 
 
 func _on_revive() -> void:
@@ -526,8 +543,9 @@ func _on_revive() -> void:
 		return
 	revive_button.disabled = true
 	free_revive_button.disabled = true
-	UiKit.play_sfx(&"revive")
 	revive_pressed.emit()
+	if revive_button.disabled:
+		UiKit.play_sfx(&"revive")
 
 
 func _input(event: InputEvent) -> void:

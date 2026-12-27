@@ -197,3 +197,23 @@ func test_late_warning_appears_and_cancels_before_the_next_player_tick() -> void
 	assert_eq(readout.status.warning_count, 0)
 	assert_false(readout.warning_active)
 	assert_eq(GameState.vigor, vigor)
+
+func test_first_move_lesson_only_yields_to_urgent_combat_hints() -> void:
+	var lesson := Control.new()
+	add_child(lesson)
+	player._publish_tactics()
+	var was_visible := readout.visible
+	readout.follow_tutorial(lesson)
+	assert_true(lesson.visible)
+	assert_false(readout.visible)
+	var enemy := soldier()
+	player._publish_tactics()
+	assert_false(lesson.visible)
+	assert_true(readout.visible)
+	assert_true(readout.warning_active)
+	enemy._cancel_attack()
+	player._publish_tactics()
+	assert_true(lesson.visible)
+	assert_false(readout.visible)
+	lesson.free()
+	assert_eq(readout.visible, was_visible)

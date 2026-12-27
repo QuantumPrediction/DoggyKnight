@@ -91,8 +91,13 @@ func _physics_process(delta: float) -> void:
 	for enemy in candidates:
 		if not host._is_valid_target(enemy):
 			continue
+		var empowered := false
 		if hits == 0:
+			# Shake and its evolution advance on the first impact. A critical,
+			# a ricochet or a splash alone must not repeat their shockwave.
+			var prior := host.abilities.shake.triggers + host.abilities.high_five.triggers
 			damage = host.projectile_impact_damage(multiplier, ultimate)
+			empowered = host.abilities.shake.triggers + host.abilities.high_five.triggers > prior
 		var at := enemy.global_position
 		var basic_contact := hits == 0 and not ultimate
 		var primary_id := enemy.get_instance_id()
@@ -118,6 +123,8 @@ func _physics_process(delta: float) -> void:
 		if basic_contact:
 			host.abilities.primary_impact(host, at, primary_id, direction)
 			host.character_behavior.on_contact(at, primary_id)
+			if empowered:
+				host.trigger_comet_quake(at)
 		if basic_contact and _dodge_counter and loadout.id == &"archer" and hits < MAX_SPLASH_TARGETS and _turn_toward_next(host, at):
 			return # Recompute the swept segment along the new heading next tick.
 		if loadout.splash_radius > 0.0 or hits >= loadout.max_hits:

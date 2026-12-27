@@ -13,7 +13,7 @@
       "localizations": {
         "en-US": {
           "display_name": "Starter Pack",
-          "description": "400 Coins + 120 Gems + Leaf Compass (one-time starter bundle)"
+          "description": "400 Coins, 120 Gems and a Leaf Compass"
         },
         "zh-Hant": {
           "display_name": "初征禮包",
@@ -35,7 +35,7 @@
       "localizations": {
         "en-US": {
           "display_name": "Permanent Ad-Free",
-          "description": "Permanent pass. Claim daily hero trials, free supplies, revives, and 2× coins with zero ad wait."
+          "description": "Claim rewards without watching ads"
         },
         "zh-Hant": {
           "display_name": "永久免廣告",
@@ -57,7 +57,7 @@
       "localizations": {
         "en-US": {
           "display_name": "Moon Sage",
-          "description": "Unlock permanently, or earn free with Coins or Hero Shards."
+          "description": "Unlock Moon Sage permanently"
         },
         "zh-Hant": {
           "display_name": "月光賢者",
@@ -79,7 +79,7 @@
       "localizations": {
         "en-US": {
           "display_name": "Forest Ranger",
-          "description": "Unlock permanently, or earn free with Coins or Hero Shards."
+          "description": "Unlock Forest Ranger permanently"
         },
         "zh-Hant": {
           "display_name": "森林遊俠",
@@ -101,7 +101,7 @@
       "localizations": {
         "en-US": {
           "display_name": "Shield Warden",
-          "description": "Unlock permanently, or try daily via Hero Select."
+          "description": "Unlock Shield Warden permanently"
         },
         "zh-Hant": {
           "display_name": "聖盾守衛",
@@ -123,7 +123,7 @@
       "localizations": {
         "en-US": {
           "display_name": "Storm Weaver",
-          "description": "Unlock permanently, or try daily via Hero Select."
+          "description": "Unlock Storm Weaver permanently"
         },
         "zh-Hant": {
           "display_name": "風暴術士",
@@ -145,7 +145,7 @@
       "localizations": {
         "en-US": {
           "display_name": "All-Heroes Bundle",
-          "description": "Permanently unlocks all 6 heroes, including Dawn Knight. Excludes Ad-Free and Growth Fund."
+          "description": "Unlock all 6 heroes, including Dawn Knight"
         },
         "zh-Hant": {
           "display_name": "全角色組合",
@@ -167,7 +167,7 @@
       "localizations": {
         "en-US": {
           "display_name": "Journey Growth Fund",
-          "description": "Unlock 10 chapter milestones totaling 1,000 Gems + 3 Epic gear pieces"
+          "description": "Earn 1,000 Gems and 3 Epic items as you play"
         },
         "zh-Hant": {
           "display_name": "旅程成長基金",
@@ -189,7 +189,7 @@
       "localizations": {
         "en-US": {
           "display_name": "120 Gems",
-          "description": "Instant 120 Gems for Royal Forge, heroes, and cosmetic unlocks"
+          "description": "120 Gems for forging, heroes and skins"
         },
         "zh-Hant": {
           "display_name": "120 寶石",
@@ -211,7 +211,7 @@
       "localizations": {
         "en-US": {
           "display_name": "360 Gems",
-          "description": "Instant 360 Gems for Royal Forge, heroes, and cosmetic unlocks"
+          "description": "360 Gems for forging, heroes and skins"
         },
         "zh-Hant": {
           "display_name": "360 寶石",
@@ -233,7 +233,7 @@
       "localizations": {
         "en-US": {
           "display_name": "800 Gems",
-          "description": "Instant 800 Gems for Royal Forge, heroes, and cosmetic unlocks"
+          "description": "800 Gems for forging, heroes and skins"
         },
         "zh-Hant": {
           "display_name": "800 寶石",
@@ -255,7 +255,7 @@
       "localizations": {
         "en-US": {
           "display_name": "1800 Gems",
-          "description": "Instant 1800 Gems for Royal Forge, heroes, and cosmetic unlocks"
+          "description": "1,800 Gems for forging, heroes and skins"
         },
         "zh-Hant": {
           "display_name": "1800 寶石",

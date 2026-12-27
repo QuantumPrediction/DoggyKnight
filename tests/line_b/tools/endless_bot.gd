@@ -7,7 +7,7 @@ extends Node
 ##   --speed=N     倍速(預設 4)
 ##   --kill=N      不玩,直接擊倒敵人,檢查前 N 波(頭目波、事件、困難倍數)都能正常進行(預設 0 = 用機器人玩)
 ## 機器人的走法與 tests/integration/playthrough_bot.gd 相同(走向最近的敵人、停下攻擊、看到預警閃開);
-## 升級、寶箱、事件都選第一項,忠誠度滿就放必殺技;倒下(不復活)就結束,印出每一波的用時與最後的紀錄。
+## 升級和寶箱自動生效，旅途事件選第一項,忠誠度滿就放必殺技;倒下(不復活)就結束,印出每一波的用時與最後的紀錄。
 
 const SAVE_PATH: String = "user://endless_bot_save.json"
 const TIMEOUT_MS: int = 900000
@@ -45,9 +45,9 @@ func _run() -> void:
 	flow.rng_seed = rng_seed
 	add_child(flow)
 	EventBus.wave_cleared.connect(_on_wave_cleared)
-	EventBus.event_offered.connect(func(id: StringName, _o: Array) -> void:
+	flow.level_events.supply_applied.connect(func(id: StringName, _index: int) -> void:
 		_events += 1
-		_lines.append("  事件 %s" % id))
+		_lines.append("  補給 %s" % id))
 	EventBus.trick_evolved.connect(func(id: StringName) -> void:
 		_evolutions += 1
 		_lines.append("  進化 %s" % id))
@@ -67,10 +67,9 @@ func _run() -> void:
 			continue
 		_wave_clock += get_process_delta_time()
 		if flow.is_choice_open():
-			var choice := flow.get_trick_choice()
-			if choice != null and choice.visible:
-				choice.call(&"choose", 0)
-			continue
+			push_error("Unexpected blocking choice in endless combat")
+			AppLifecycle.request_quit(2)
+			return
 		if kill_waves > 0:
 			if flow.get_session().waves_cleared >= kill_waves:
 				finished = true
@@ -87,11 +86,11 @@ func _run() -> void:
 		print(line)
 	var session := flow.get_session()
 	var cleared := session.waves_cleared if session != null else 0
-	print("清了 %d 波;最佳紀錄 %d;零食 %d;等級 %d;事件 %d;進化 %d;把戲 %s" % [cleared, GameState.endless_best,
+	print("清了 %d 波;最佳紀錄 %d;零食 %d;等級 %d;補給 %d;進化 %d;把戲 %s" % [cleared, GameState.endless_best,
 			GameState.snacks, GameState.hero_level, _events, _evolutions, GameState.active_tricks])
 	print("ENDLESS %s" % ("DONE" if finished else "TIMEOUT"))
 	SaveStore.new(SAVE_PATH).delete()
-	get_tree().quit(0 if finished else 1)
+	AppLifecycle.request_quit(0 if finished else 1)
 
 
 func _on_wave_cleared(index: int) -> void:

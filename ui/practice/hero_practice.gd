@@ -137,7 +137,7 @@ func intro() -> void:
 	_note(tr("UI_DRILL_EXPLAIN"))
 	_card(&"shield_warden", _pair.bind(&"shield_warden"), tr("UI_DRILL_SHIELD"))
 	_card(&"storm_weaver", _pair.bind(&"storm_weaver"), tr("UI_DRILL_STORM"))
-	_note(tr("UI_DRILL_LOCAL"), 8)
+	_note(tr("UI_DRILL_OFFLINE" if EntitlementResolver.offline_ios() else "UI_DRILL_LOCAL"), 8)
 	_button("Return", tr("UI_BACK"), close)
 
 func _pair(id: StringName) -> void:
@@ -172,7 +172,7 @@ func pause_round() -> void:
 		return
 	_start_page(Page.PAUSED, tr("UI_PAUSED"))
 	_note(Characters.display_name(field.drill.id))
-	_note(tr("UI_DRILL_LOCAL"), 8)
+	_note(tr("UI_DRILL_OFFLINE" if EntitlementResolver.offline_ios() else "UI_DRILL_LOCAL"), 8)
 	_button("Resume", tr("UI_RESUME"), _resume, true)
 	_button("Leave", tr("UI_DRILL_EXIT"), close)
 
@@ -223,12 +223,13 @@ func _review() -> void:
 			&"storm_weaver": _note(tr("UI_DRILL_STORM_STATS") % [r.charges, r.turns, r.multi, r.jumps], 8)
 			&"moon_sage": _note(tr("UI_DRILL_ARC_STATS") % [r.attacks, r.jumps])
 			_: _note(tr("UI_DRILL_BASE_STATS") % [r.attacks, r.dodges])
-	_button("Info", tr("UI_DRILL_VIEW"), _prices)
+	if not EntitlementResolver.offline_ios():
+		_button("Info", tr("UI_DRILL_VIEW"), _prices)
 	_button("Again", tr("UI_DRILL_AGAIN"), intro)
 	_button("Leave", tr("UI_DRILL_EXIT"), close)
 
 func _prices() -> void:
-	if results.size() < 2 or replay_choice == &"" or not price_choice.is_empty():
+	if EntitlementResolver.offline_ios() or results.size() < 2 or replay_choice == &"" or not price_choice.is_empty():
 		return
 	_start_page(Page.PRICES, tr("UI_DRILL_STUDY"))
 	_note(tr("UI_DRILL_NO_CHARGE"), 8)

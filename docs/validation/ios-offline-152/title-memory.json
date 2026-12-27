@@ -1,0 +1,188 @@
+{
+  "runtime": "Godot 4.7.2 stable official, Linux, 360x640, headless, 60 fixed frames per second, offline_ios PCK, fresh profile per process",
+  "measurement": "OS.get_static_memory_usage bytes. Peak from OS.get_static_memory_peak_usage in the separate entry probe. Not RSS, GPU memory or a device measurement. No startup time inference.",
+  "runs": [
+    {
+      "revision": "71094060f583ed7cf2831b042875851aebe1841e",
+      "pck_sha256": "8bb428af88fb92391729991598ef3c4f854de7f105f856fca222152c1e6dcd9f",
+      "title_samples": [
+        {
+          "bytes": 312700329,
+          "frames": 91,
+          "hidden_skins": 3,
+          "menu_visible": true,
+          "resources": 2193
+        },
+        {
+          "bytes": 312700329,
+          "frames": 91,
+          "hidden_skins": 3,
+          "menu_visible": true,
+          "resources": 2193
+        },
+        {
+          "bytes": 312700329,
+          "frames": 91,
+          "hidden_skins": 3,
+          "menu_visible": true,
+          "resources": 2193
+        }
+      ],
+      "entry_sample": [
+        {
+          "bytes": 312722030,
+          "peak": 319719544,
+          "phase": "title",
+          "resources": 2193
+        },
+        {
+          "bytes": 355188284,
+          "peak": 355241676,
+          "phase": "chooser",
+          "resources": 2202
+        },
+        {
+          "bytes": 359163527,
+          "peak": 364595620,
+          "phase": "prologue",
+          "resources": 2163
+        },
+        {
+          "bytes": 438168349,
+          "peak": 445354866,
+          "phase": "l1_before",
+          "resources": 2219
+        },
+        {
+          "bytes": 496566247,
+          "peak": 502832047,
+          "phase": "first_wave",
+          "resources": 2263
+        }
+      ],
+      "first_wave_illustrated_player": true
+    },
+    {
+      "revision": "bff96aa671faea1e851998a844d321b7dd31a7d4",
+      "pck_sha256": "2ad4fd0f96986443af347d57fca2ce5e3cb88bfe18f3655fccc2546cb3c1fc30",
+      "title_samples": [
+        {
+          "bytes": 178221624,
+          "frames": 91,
+          "hidden_skins": 0,
+          "menu_visible": true,
+          "resources": 2172
+        },
+        {
+          "bytes": 178221624,
+          "frames": 91,
+          "hidden_skins": 0,
+          "menu_visible": true,
+          "resources": 2172
+        },
+        {
+          "bytes": 178221624,
+          "frames": 91,
+          "hidden_skins": 0,
+          "menu_visible": true,
+          "resources": 2172
+        }
+      ],
+      "entry_sample": [
+        {
+          "bytes": 178243325,
+          "peak": 215079590,
+          "phase": "title",
+          "resources": 2172
+        },
+        {
+          "bytes": 220709251,
+          "peak": 220762643,
+          "phase": "chooser",
+          "resources": 2181
+        },
+        {
+          "bytes": 224708554,
+          "peak": 230136393,
+          "phase": "prologue",
+          "resources": 2142
+        },
+        {
+          "bytes": 410892416,
+          "peak": 419282538,
+          "phase": "l1_before",
+          "resources": 2216
+        },
+        {
+          "bytes": 469287654,
+          "peak": 475553454,
+          "phase": "first_wave",
+          "resources": 2260
+        }
+      ],
+      "first_wave_illustrated_player": true
+    },
+    {
+      "revision": "d0201200205ba38e31cabb5d6b7ec3251a0dcb0f",
+      "pck_sha256": "8459d0990612fdcf864ef0398100c7a0f48d5a9081989d032573e905d469c160",
+      "title_samples": [
+        {
+          "bytes": 178221575,
+          "frames": 91,
+          "hidden_skins": 0,
+          "menu_visible": true,
+          "resources": 2172
+        },
+        {
+          "bytes": 178221575,
+          "frames": 91,
+          "hidden_skins": 0,
+          "menu_visible": true,
+          "resources": 2172
+        },
+        {
+          "bytes": 178221575,
+          "frames": 91,
+          "hidden_skins": 0,
+          "menu_visible": true,
+          "resources": 2172
+        }
+      ],
+      "entry_sample": [
+        {
+          "bytes": 178243276,
+          "peak": 215079541,
+          "phase": "title",
+          "resources": 2172
+        },
+        {
+          "bytes": 220709202,
+          "peak": 220762594,
+          "phase": "chooser",
+          "resources": 2181
+        },
+        {
+          "bytes": 224708505,
+          "peak": 230140598,
+          "phase": "prologue",
+          "resources": 2142
+        },
+        {
+          "bytes": 410892371,
+          "peak": 419282493,
+          "phase": "l1_before",
+          "resources": 2216
+        },
+        {
+          "bytes": 469287609,
+          "peak": 475553409,
+          "phase": "first_wave",
+          "resources": 2260
+        }
+      ],
+      "first_wave_illustrated_player": true
+    }
+  ],
+  "title_bytes_saved": 134478754,
+  "wave_bytes_saved": 27278638
+}

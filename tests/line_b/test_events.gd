@@ -9,14 +9,10 @@ const LEVELS: Array[String] = [
 
 func _wait_event() -> bool:
 	return await wait_until(func() -> bool:
-		if flow.state == FlowMain.State.LEVEL and not flow.is_event_open() and not flow.is_trick_choice_open():
+		if flow.state == FlowMain.State.LEVEL and not flow.is_event_open():
 			var arena := flow.get_arena()
 			if arena != null:
 				arena.call(&"debug_kill_all")
-		if flow.is_trick_choice_open():
-			var offer := flow.progression.get_current_offer()
-			if not offer.is_empty():
-				EventBus.trick_chosen.emit(offer[0].id)
 		return flow.is_event_open())
 
 
@@ -103,9 +99,8 @@ func test_event_appears_between_waves_and_pauses_until_chosen() -> void:
 	await wait_frames(5)
 	assert_true(flow.is_event_open(), "有介面時不會自動選")
 	GameState.vigor = 5
-	# 只會「點第一張卡」的試玩機器人:is_choice_open() 與 get_trick_choice() 也涵蓋事件
+	# 既有試玩程式使用的查詢仍可操作旅途事件。
 	assert_true(flow.is_choice_open())
-	assert_false(flow.is_trick_choice_open())
 	assert_eq(flow.get_trick_choice(), flow.get_event_ui())
 	flow.get_trick_choice().call(&"choose", 0)
 	assert_false(flow.is_event_open())
@@ -146,31 +141,33 @@ func _next_level() -> bool:
 	return await wait_until(in_level)
 
 
-func test_event_waits_for_trick_choice_and_can_give_tricks() -> void:
+func test_event_pauses_but_its_trick_reward_needs_no_second_menu() -> void:
 	make_flow(false, 1234, false, true)
 	# Generic legacy-event contract; production route selection has separate coverage.
 	flow.events = LevelEventTable.load_default().duplicate(true)
 	await wait_frames(1)
 	assert_true(await start_new_game())
 	var session := flow.get_session()
-	# 正在選把戲時事件排隊
-	flow.progression.offer_bonus_choice(1)
-	await wait_frames(1)
-	assert_true(flow.is_trick_choice_open())
-	var event := LevelEventTable.load_default().get_event(&"sausage")
-	flow.level_events.offer(event)
-	assert_false(flow.is_event_open(), "把戲選完才出現")
-	EventBus.trick_chosen.emit(flow.progression.get_current_offer()[0].id)
-	assert_true(await wait_until(flow.is_event_open), "接著出現事件")
+	var offered := watch_signal(EventBus.trick_offered)
+	var chosen := watch_signal(EventBus.trick_chosen)
+	assert_true(flow.progression.offer_bonus_choice(1))
+	assert_false(get_tree().paused)
+	assert_eq(chosen.count, 1)
+	flow.level_events.offer(LevelEventTable.load_default().get_event(&"sausage"))
+	assert_true(flow.is_event_open())
 	assert_true(get_tree().paused)
 	EventBus.event_chosen.emit(&"sausage", 0)
 	assert_false(flow.is_event_open())
-	assert_true(flow.is_trick_choice_open(), "梅林:馬上學一個把戲(遊戲維持暫停)")
-	assert_true(get_tree().paused)
-	await wait_frames(1)
-	EventBus.trick_chosen.emit(flow.progression.get_current_offer()[0].id)
+	assert_null(flow.get_trick_choice())
 	assert_false(get_tree().paused)
+	assert_eq(chosen.count, 2, "選完事件即時學會獎勵把戲")
 	assert_eq(flow.progression.tricks_this_level.size(), 2)
+	assert_eq(flow.progression.tricks_this_level, GameState.active_tricks)
+	EventBus.event_chosen.emit(&"sausage", 0)
+	await wait_frames(2)
+	assert_eq(chosen.count, 2)
+	assert_eq(offered.count, 0)
+	assert_false(get_tree().paused)
 	assert_eq(flow.get_session(), session)
 
 

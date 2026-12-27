@@ -10,4 +10,5 @@ title = "ROUTE_SPELLWEAVER_NAME"
 description = "ROUTE_SPELLWEAVER_DESC"
 starter = &"shake"
 preferred = Array[StringName]([&"shake", &"fetch"])
+techniques = Array[StringName]([&"starfall", &"gale_disc"])
 modifiers = {"attack_interval": -0.1, "move_speed": -0.08}

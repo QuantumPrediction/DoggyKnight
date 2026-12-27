@@ -346,7 +346,9 @@ def measure(frames, checks, reference):
         else:
             assert labels == result["C3"][lang]
         print("Rendered", lang, size, flush=True)
-    ids = next(c["options"] for c in result["knight"][0]["cards"] if c["kind"] == "upgrade")
+    upgrades = result["knight"][0]["upgrades"]
+    assert upgrades and not any(row["paused"] for row in upgrades)
+    ids = list(dict.fromkeys(row["id"] for row in upgrades))
     result["C5"] = casts(ids, frames/"cast")
     result["F2"] = {"1-1": result["C5"]}
     for stage in (2, 3):

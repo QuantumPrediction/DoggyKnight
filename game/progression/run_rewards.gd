@@ -7,9 +7,9 @@ extends Node
 ##   都由 A 線自己做(B 線不重複回復)。
 ## - enemy_died:每 kills_per_snack 隻 +1 零食。
 ## - chest_collected(tier)(A 線):普通寶箱 = 回復活力(chest_heal_ratio)或零食(活力已滿一定是零食);
-##   精英、頭目寶箱 = 零食 + 一次把戲三選一(RunProgression.offer_bonus_choice,可能出現進化)。
-##   頭目寶箱可能在 level_completed 之後約 1 秒才被撿到:結算畫面出現之前都照樣給(遊戲暫停到選完);
-##   已經不能選把戲時,把戲換成同樣數目的零食。
+##   精英、頭目寶箱 = 零食 + 一次自動強化(RunProgression.offer_bonus_choice,可能出現進化)。
+##   頭目寶箱可能在 level_completed 之後約 1 秒才被撿到:結算畫面出現之前都照樣即時發放;
+##   已經不能強化時,把戲換成同樣數目的零食。
 ## - 零食每次改變都發 EventBus.snacks_changed(總數);關卡開始時也發一次,讓 HUD 有初始值。
 ## 存檔由 FlowMain 負責(過關、切到背景等)。
 
@@ -137,5 +137,5 @@ func _on_chest_collected(tier: int) -> void:
 	add_snacks(economy.chest_snack_amount(tier))
 	var choices := economy.chest_choice_count(tier)
 	if choices > 0 and (progression == null or not progression.offer_bonus_choice(choices)):
-		add_snacks(economy.chest_snack_amount(tier) * choices)     # 不能選把戲了:換成零食
+		add_snacks(economy.chest_snack_amount(tier) * choices)     # 不能強化了:換成零食
 

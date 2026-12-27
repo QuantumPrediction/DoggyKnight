@@ -391,9 +391,21 @@ func test_controller_focus_chain_includes_the_round_table_heroes() -> void:
 		assert_false(chip.focus_next.is_empty(), "%s 在手把的焦點順序裡" % chip.name)
 		assert_true(chip.get_node_or_null(chip.focus_neighbor_bottom) is Button, "%s 往下有按鈕" % chip.name)
 		assert_true(chip.get_node_or_null(chip.focus_neighbor_top) is Button, "%s 往上有按鈕" % chip.name)
-	# 從第二排職業往下,先到圓桌英雄(就在職業格子的正下方)。
-	var below := picker.choices[3].get_node_or_null(picker.choices[3].focus_neighbor_bottom) as Button
-	assert_eq(below, chips[0] as Button, "職業格子往下先到圓桌英雄")
+	# Follow the visible order through both new style buttons. The original
+	# round-table hero must remain reachable, including reverse navigation.
+	assert_eq(picker.route_buttons.size(), 2)
+	for i in range(3, 6):
+		var tab := picker.choices[i]
+		assert_eq(tab.get_node_or_null(tab.focus_neighbor_bottom), picker.route_buttons[0])
+	var previous: Button = picker.choices[5]
+	for next in [picker.route_buttons[0], picker.route_buttons[1], chips[0]]:
+		var button := next as Button
+		assert_true(button.is_visible_in_tree() and not button.disabled)
+		assert_eq(previous.get_node_or_null(previous.focus_neighbor_bottom), button)
+		assert_eq(previous.get_node_or_null(previous.focus_next), button)
+		assert_eq(button.get_node_or_null(button.focus_neighbor_top), previous)
+		assert_eq(button.get_node_or_null(button.focus_previous), previous)
+		previous = button
 	picker.queue_free()
 	await wait_frames(1)
 	if FileAccess.file_exists("user://test_v140_round_table.cfg"):

@@ -2,7 +2,7 @@ extends Node
 ## 背景音樂(Autoload 名稱:Music)。DEV_PLAN 4.10、CP6。擁有者:C 線。
 ##
 ## 用法(任何線):Music.play(&"field")、Music.stop()、Music.set_ducked(true)、Music.refresh()
-## 六章戰鬥曲:tools/audio/render_chapter_scores.py;標題、營地與故事曲:tools/audio/compose_score.py。
+## 曲目來源見 assets/music/score_manifest.json。新錄音由 tools/audio/master_battle_loops.py 混音。
 ## 戰鬥另有等長的 <id>_pressure.ogg;舊 WAV 保留作相容後備與短曲。
 ## 找不到檔案時安靜略過,所以各線不必等 C 線。
 ##
@@ -67,6 +67,8 @@ func _exit_tree() -> void:
 
 ## 換曲(同一首正在播就不重來)。fade < 0 時用設定檔的交叉淡入淡出秒數。
 func play(track: StringName, fade: float = -1.0) -> void:
+	if AppLifecycle.is_quitting():
+		return
 	if fade < 0.0:
 		fade = jingle_fade_out if JINGLES.has(track) else crossfade
 	if track == current and _players[_active].playing:
@@ -181,6 +183,13 @@ func _kill_tween(index: int) -> void:
 
 func _fade(index: int, to_db: float, duration: float, stop_after: bool, force: bool = false) -> void:
 	var player := _players[index]
+	if duration <= 0.0:
+		_kill_tween(index)
+		if stop_after:
+			_release_deck(index)
+		else:
+			player.volume_db = to_db
+		return
 	if not player.playing and not force:
 		if stop_after:
 			_kill_tween(index)
@@ -192,7 +201,8 @@ func _fade(index: int, to_db: float, duration: float, stop_after: bool, force: b
 	tween.tween_property(player, "volume_db", to_db, maxf(duration, 0.01))
 	if stop_after:
 		tween.parallel().tween_property(_rhythm[index], "volume_db", SILENT_DB, maxf(duration, 0.01))
-		tween.tween_callback(_release_deck.bind(index))
+		# Finish both lanes in the same step, including an exact frame boundary.
+		tween.finished.connect(_release_deck.bind(index))
 	_tweens[index] = tween
 
 

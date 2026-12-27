@@ -21,6 +21,8 @@ var _scroll: ScrollContainer
 var _feedback: Label
 var _wallet: Label
 var _tabs: Array[Button] = []
+var _tab_ids: Array[String] = ["featured", "heroes", "growth", "currency"]
+var _offline := EntitlementResolver.offline_ios()
 var restore_button: Button
 var back_button: Button
 
@@ -39,8 +41,18 @@ var _monthly_review := false
 var _monthly_action: Button
 
 
+func _tab_label(id: String) -> String:
+	if _offline:
+		return tr("UI_SHOP_TAB_FORGE" if id == "currency" else "UI_MONTHLY_TITLE")
+	return tr("UI_SHOP_TAB_" + id.to_upper())
+
+
 func _ready() -> void:
-	if service.is_mock() and monthly_path == MonthlyBlessing.STATE_PATH:
+	if _offline:
+		_tab_ids = ["currency", "growth"]
+		if group not in _tab_ids:
+			group = "currency"
+	elif service.is_mock() and monthly_path == MonthlyBlessing.STATE_PATH:
 		monthly_path = CommerceMockSaveStore.MONTHLY_PATH
 	UiKit.setup_root(self)
 	set_anchors_preset(Control.PRESET_TOP_LEFT)
@@ -70,8 +82,9 @@ func _ready() -> void:
 	page.add_theme_constant_override(&"separation", 3)
 	paper.add_child(page)
 
-	var notice := _note(page, tr("UI_SHOP_MOCK_NOTICE") if service.is_mock() else tr("UI_SHOP_PREVIEW_NOTICE"), 7)
-	notice.add_theme_color_override(&"font_color", Color("b7c9be"))
+	if not _offline:
+		var notice := _note(page, tr("UI_SHOP_MOCK_NOTICE") if service.is_mock() else tr("UI_SHOP_PREVIEW_NOTICE"), 7)
+		notice.add_theme_color_override(&"font_color", Color("b7c9be"))
 
 	var wallet_bar := PanelContainer.new()
 	var w_style := StyleBoxFlat.new()
@@ -88,13 +101,12 @@ func _ready() -> void:
 	var tabs := HBoxContainer.new()
 	tabs.add_theme_constant_override(&"separation", 3)
 	page.add_child(tabs)
-	var tab_ids := ["featured", "heroes", "growth", "currency"]
 	var max_tab_len := 0
-	for id in tab_ids:
-		max_tab_len = maxi(max_tab_len, tr("UI_SHOP_TAB_" + id.to_upper()).length())
+	for id in _tab_ids:
+		max_tab_len = maxi(max_tab_len, _tab_label(id).length())
 	var tab_font_size := 6 if max_tab_len >= 6 else 8
-	for id in tab_ids:
-		var button := _button(tabs, tr("UI_SHOP_TAB_" + id.to_upper()), select_group.bind(id))
+	for id in _tab_ids:
+		var button := _button(tabs, _tab_label(id), select_group.bind(id))
 		button.name = "Tab_" + id
 		button.clip_text = true
 		button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -120,8 +132,9 @@ func _ready() -> void:
 	var footer := HBoxContainer.new()
 	footer.add_theme_constant_override(&"separation", 4)
 	page.add_child(footer)
-	restore_button = _button(footer, tr("UI_SHOP_RESTORE"), _restore)
-	restore_button.name = "RestorePurchases"
+	if not _offline:
+		restore_button = _button(footer, tr("UI_SHOP_RESTORE"), _restore)
+		restore_button.name = "RestorePurchases"
 	back_button = _button(footer, tr("UI_BACK"), back)
 	back_button.name = "ShopBack"
 
@@ -382,7 +395,7 @@ func _card_button(parent: Node, card_name: String, title_text: String, subtitle_
 
 
 func select_group(id: String) -> void:
-	if _busy:
+	if _busy or id not in _tab_ids:
 		return
 	if id != "currency":
 		_last_forge_reveal = {}
@@ -404,7 +417,7 @@ func _price(id: String) -> String:
 
 
 func _available(entry: Dictionary) -> bool:
-	if entry.is_empty() or not service.is_mock() or CommerceCatalog.owned(GameState.profile, entry):
+	if _offline or entry.is_empty() or not service.is_mock() or CommerceCatalog.owned(GameState.profile, entry):
 		return false
 	if entry.kind == "bundle" and OfferValue.roster(GameState.profile).prefer_separate:
 		return false
@@ -414,7 +427,7 @@ func _available(entry: Dictionary) -> bool:
 func render() -> void:
 	_render_revision += 1
 	for index in _tabs.size():
-		_tabs[index].set_pressed_no_signal(["featured", "heroes", "growth", "currency"][index] == group)
+		_tabs[index].set_pressed_no_signal(_tab_ids[index] == group)
 	# Keep the wallet and Back visible. A product sheet uses the space otherwise
 	# occupied by the category strip and the merchant illustration.
 	_tabs[0].get_parent().visible = selected_id.is_empty() and not _monthly_review
@@ -429,13 +442,19 @@ func render() -> void:
 		int(GameState.profile.hero_shards),
 	]
 	_monthly_action = null
+	if group == "currency" and selected_id.is_empty() and not _last_forge_reveal.is_empty():
+		_build_forge_reveal_card(_last_forge_reveal)
 	if _monthly_review:
 		_review_blessing()
+	elif _offline:
+		# Keep only the exchanges paid for with in-game rewards.
+		if group == "growth":
+			_build_monthly_blessing_card()
+		else:
+			_forge_exchange_section()
 	elif selected_id != "":
 		_details(CommerceCatalog.product(selected_id))
 	else:
-		if group == "currency" and not _last_forge_reveal.is_empty():
-			_build_forge_reveal_card(_last_forge_reveal)
 		if group == "growth" and ResourceLoader.exists(GROWTH_BANNER_PATH):
 			var banner := TextureRect.new()
 			banner.texture = load(GROWTH_BANNER_PATH) as Texture2D
@@ -479,7 +498,7 @@ func render() -> void:
 			_forge_exchange_section()
 		if group == "featured":
 			_button(_body, tr("UI_SHOP_RETURN_NORMAL") if service.is_mock() else tr("UI_SHOP_TRY_MOCK"), func() -> void: switch_save_requested.emit())
-	if service.is_mock() and not service.backend.pending_receipts().is_empty():
+	if not _offline and service.is_mock() and not service.backend.pending_receipts().is_empty():
 		_note(_body, tr("UI_SHOP_PENDING_DELIVERY"))
 		_button(_body, tr("UI_SHOP_RETRY_DELIVERY"), _recover)
 	_sync_focus.call_deferred()
@@ -753,7 +772,7 @@ func _redeem_forge(offer_id: String, revision: int = -1) -> void:
 
 
 func show_product(id: String) -> void:
-	if _busy or CommerceCatalog.product(id).is_empty():
+	if _offline or _busy or CommerceCatalog.product(id).is_empty():
 		return
 	service.recordProductView(id)
 	selected_id = id
@@ -943,7 +962,7 @@ func _purchase() -> void:
 
 
 func _restore() -> void:
-	if _busy:
+	if _offline or _busy:
 		return
 	_set_busy(true)
 	var result := await service.restorePurchases()
@@ -955,7 +974,7 @@ func _restore() -> void:
 
 
 func _recover() -> void:
-	if _busy:
+	if _offline or _busy:
 		return
 	show_result(service.init(), true)
 	render()
@@ -1025,11 +1044,10 @@ func _input(event: InputEvent) -> void:
 		back()
 	elif event is InputEventJoypadButton:
 		var pad := event as InputEventJoypadButton
-		var tab_ids: Array[String] = ["featured", "heroes", "growth", "currency"]
 		if pad.pressed and not pad.is_echo() and pad.button_index in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:
-			var idx := tab_ids.find(group)
+			var idx := _tab_ids.find(group)
 			var step := 1 if pad.button_index == JOY_BUTTON_RIGHT_SHOULDER else -1
-			select_group(tab_ids[posmod(idx + step, tab_ids.size())])
+			select_group(_tab_ids[posmod(idx + step, _tab_ids.size())])
 			get_viewport().set_input_as_handled()
 		elif not pad.pressed and pad.button_index == JOY_BUTTON_B:
 			get_viewport().set_input_as_handled()

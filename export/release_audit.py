@@ -242,7 +242,7 @@ def main() -> int:
         for e in all_errors:
             print("  -", e)
         return 1
-    print("AUDIT PASS: All pre-submission commercial gates satisfied.")
+    print("AUDIT PASS: Local payload and metadata checks only. Signing, device validation and App Store submission are separate.")
     return 0
 
 

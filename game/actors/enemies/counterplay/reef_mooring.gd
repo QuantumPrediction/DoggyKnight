@@ -35,6 +35,7 @@ func _on_landed(slam: TentacleSlam) -> void:
 		return
 	_tentacles_left = 0
 	_start_recover(tentacle_recover + snag_recovery_bonus)
+	offer_riposte(_phase_left)
 	_cue.mark(_mooring, mooring_radius, &"BOSS_REEF_OPEN", true)
 
 func _start_recover(seconds: float) -> void:

@@ -2,8 +2,8 @@ class_name RoundTableHeroes
 extends RefCounted
 ## Playable Multi-Breed Round Table Hero service & ART_ORDER_03 Batch 2 loader
 ## (Sir Lancelot Shiba Inu Lancer & Sir Tristan Corgi Bard Knight).
-## Persists unlock & active vanguard state in user://round_table_heroes.cfg so
-## Characters.IDS (size == 6) and save schema v13 stay 100% untouched.
+## The side file keeps the active vanguard and legacy unlocks. New purchases
+## persist the grant with the gem debit in the existing v13 profile.
 
 const CODEX_DIR := "res://assets/illustrated/class_codex"
 const MANIFEST_PATH := "res://assets/illustrated/class_codex/art_round_table_heroes.json"
@@ -178,14 +178,25 @@ static func ultimate_name(hero_id: StringName) -> String:
 	return TranslationServer.translate(key) if not key.is_empty() else ""
 
 
-static func is_unlocked(hero_id: StringName, chapters_cleared: int = -1, state_path: String = STATE_PATH) -> bool:
+static func is_unlocked(hero_id: StringName, chapters_cleared: int = -1, state_path: String = STATE_PATH,
+		profile: Dictionary = GameState.profile) -> bool:
 	if not SPECS.has(hero_id):
 		return false
 	var cleared := chapters_cleared if chapters_cleared >= 0 else GameState.chapters_cleared
 	if cleared >= int(SPECS[hero_id].get("unlock_chapter", 99)):
 		return true
+	if state_path == STATE_PATH and profile.get("reward_grants", {}).get("rt_unlock:" + String(hero_id), false):
+		return true
 	var st := _read_state(state_path)
 	return bool((st.unlocked as Dictionary).get(hero_id, false))
+
+
+static func can_deploy(hero_id: StringName, character: Variant, state_path: String = STATE_PATH,
+		profile: Dictionary = GameState.profile) -> bool:
+	# Match the exact loadout, not every hero sharing its class (e.g. Storm Weaver).
+	return known(hero_id) and Characters.known(character) \
+		and Characters.valid_id(archetype(hero_id)) == StringName(character) \
+		and is_unlocked(hero_id, GameState.chapters_cleared, state_path, profile)
 
 
 static func active_hero(state_path: String = STATE_PATH) -> StringName:
@@ -197,7 +208,8 @@ static func active_hero(state_path: String = STATE_PATH) -> StringName:
 
 static func set_active_hero(hero_id: StringName, chapters_cleared: int = -1, state_path: String = STATE_PATH) -> Dictionary:
 	if hero_id == &"":
-		clear_active(state_path)
+		if not clear_active(state_path):
+			return {"ok": false, "reason": "save_failed"}
 		return {"ok": true, "active": &""}
 	if not SPECS.has(hero_id):
 		return {"ok": false, "reason": "unknown_hero"}
@@ -211,11 +223,11 @@ static func set_active_hero(hero_id: StringName, chapters_cleared: int = -1, sta
 	return {"ok": true, "active": hero_id}
 
 
-static func clear_active(state_path: String = STATE_PATH) -> void:
+static func clear_active(state_path: String = STATE_PATH) -> bool:
 	var st := _read_state(state_path)
-	if st.active == &"" and state_path == STATE_PATH and _state_loaded:
-		return
-	_write_state(&"", st.unlocked, state_path)
+	if st.active == &"":
+		return true
+	return _write_state(&"", st.unlocked, state_path)
 
 
 static func prepare_unlock(snapshot: Dictionary, hero_id: StringName, chapters_cleared: int = -1,
@@ -242,7 +254,9 @@ static func commit_unlock(res: Dictionary, state_path: String = STATE_PATH) -> v
 		return
 	var st := _read_state(state_path)
 	var unlocked: Dictionary = st.unlocked
-	unlocked[hero_id] = true
+	# A save-backed purchase belongs to its profile, including in mock sessions.
+	if state_path != STATE_PATH or not GameState.profile.reward_grants.has("rt_unlock:" + String(hero_id)):
+		unlocked[hero_id] = true
 	if not _write_state(hero_id, unlocked, state_path):
 		res.ok = false
 		res.reason = "save_failed"

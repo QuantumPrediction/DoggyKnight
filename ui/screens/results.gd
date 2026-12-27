@@ -63,6 +63,8 @@ var hard_badge: NinePatchRect
 
 var _result: Dictionary = {}
 var _panel: PanelContainer
+const SupplyPlan := preload("res://ui/screens/supply_plan.gd")
+var supply_plan: SupplyPlan
 var _report: VBoxContainer
 var _scroll: ScrollContainer
 var _actions: HBoxContainer
@@ -156,6 +158,11 @@ func _ready() -> void:
 		star.pivot_offset = star.size * 0.5
 		stars_row.add_child(star)
 		star_rects.append(star)
+
+	supply_plan = SupplyPlan.new()
+	supply_plan.name = "SupplyPlan"
+	supply_plan.hide()
+	box.add_child(supply_plan)
 
 	goals_box = VBoxContainer.new()
 	goals_box.name = "Goals"
@@ -268,6 +275,27 @@ func _ready() -> void:
 
 
 ## 由 B 線呼叫,傳入這一關的結算資料。
+func set_supply_plan(level: StringName, event: LevelEvent, with_shield: bool) -> void:
+	supply_plan.setup(level, event, with_shield)
+	supply_plan.opener.toggled.connect(_scroll_to_supplies)
+
+
+func _scroll_to_supplies(open: bool) -> void:
+	# Wait for the report to reflow, then put the price descriptions in view
+	# without moving keyboard focus or hiding the fixed departure action.
+	await get_tree().process_frame
+	if not is_inside_tree():
+		return
+	if open:
+		_scroll.scroll_vertical = int(supply_plan.position.y)
+	else:
+		_scroll.scroll_vertical = 0
+
+
+func get_supply_plan() -> Dictionary:
+	return supply_plan.orders()
+
+
 func setup(result: Dictionary) -> void:
 	_result = result
 	_confirming_recruit = false

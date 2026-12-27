@@ -17,12 +17,13 @@ function room(play) {
     element({ cue: 'boss_3', chapter: 3, place: '湖中仙女', kind: '頭目', title: '鏡塔裡的兩個名字' }),
     element({ cue: 'field_6', chapter: 6, place: '卡姆蘭之戰', kind: '探索', title: '旗影下的歸途' }),
     element({ cue: 'bow_lock', sample: 'true', place: '遠射', kind: '箭線固定', title: '弓兵鎖定' }),
+    element({ cue: 'camp', cover: '../camp/company.webp', place: '旅途小憩', kind: '營火', title: '爐火旁的晚風' }),
   ];
   const nodes = Object.fromEntries(['audio', 'art', 'place', 'name', 'error'].map(key => [key, element()]));
   nodes.audio.play = play;
   nodes.audio.src = 'field.mp3';
   vm.runInNewContext(script, { document: {
-    querySelector: id => nodes[id.slice(1)], querySelectorAll: () => songs,
+    querySelector: id => nodes[id.slice(1)], querySelectorAll: () => [songs[4], ...songs.slice(0, 4)],
   } });
   return {songs, ...nodes};
 }
@@ -72,4 +73,15 @@ test('a combat sample replays from its onset, then yields the same player to the
   assert.equal(r.audio.src, 'field.mp3');
   assert.equal(r.art.className, '');
   assert.equal(r.songs[3].attributes['aria-pressed'], 'false');
+});
+
+test('the opening selection matches the player even with the quiet pieces listed first', () => {
+  const r = room(() => Promise.resolve());
+  assert.equal(r.songs[0].attributes['aria-pressed'], 'true');
+  r.songs[4].click();
+  assert.equal(r.audio.src, 'camp.mp3');
+  assert.equal(r.art.src, '../camp/company.webp');
+  assert.equal(r.songs[0].attributes['aria-pressed'], 'false');
+  r.songs[1].click();
+  assert.equal(r.art.src, 'chapter-3.webp');
 });

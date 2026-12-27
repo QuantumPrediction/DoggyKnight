@@ -39,10 +39,8 @@ func _run() -> void:
 				if box != null and box.call(&"is_active"):
 					box.call(&"skip")
 			FlowMain.State.LEVEL:
-				if flow.is_choice_open():
-					var offer := flow.progression.get_current_offer()
-					if not offer.is_empty():
-						EventBus.trick_chosen.emit(offer[0].id)
+				if flow.is_event_open():
+					EventBus.event_chosen.emit(flow.get_open_event_id(), 0)
 				else:
 					_steer()
 			FlowMain.State.RESULTS:

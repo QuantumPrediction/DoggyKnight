@@ -12,12 +12,19 @@ extends Node
 ## 測試或沙盒場景要模擬這些事件時,呼叫 simulate_background()、
 ## simulate_foreground()、simulate_back()。
 
+## A suspended or unavailable audio driver must never prevent closing the game.
+const AUDIO_DRAIN_LIMIT_USEC: int = 500_000
+
 var _in_background: bool = false
+var _quitting: bool = false
 
 
 func _ready() -> void:
 	# 遊戲暫停時仍要收到系統通知與返回鍵。
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	# FlowMain still receives the close notification and saves synchronously.
+	get_tree().auto_accept_quit = false
+	get_tree().root.close_requested.connect(request_quit)
 	DisplayProfile.apply_refresh_preference()
 
 
@@ -39,6 +46,49 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func is_in_background() -> bool:
 	return _in_background
+
+
+func is_quitting() -> bool:
+	return _quitting
+
+
+## Only for a final exit. Focus loss, suspension and Android Back remain resumable.
+func request_quit(exit_code: int = 0) -> void:
+	if _quitting:
+		return
+	_quitting = true
+	var tree := get_tree()
+	var pending := _stop_audio(tree.root)
+	var stopped := Time.get_ticks_usec()
+	# stop() detaches players immediately. The mixer retires their playbacks in
+	# its next block, then AudioServer drops its references on the main thread.
+	# Include already stopped/replaced voices that no longer have a player.
+	while Time.get_ticks_usec() - stopped < AUDIO_DRAIN_LIMIT_USEC:
+		await tree.process_frame
+		var elapsed := Time.get_ticks_usec() - stopped
+		if elapsed > AudioServer.get_time_since_last_mix() * 1_000_000.0 \
+				and not pending.any(_playback_alive):
+			break
+	await tree.process_frame
+	if pending.any(_playback_alive):
+		push_warning("Audio playback still referenced at shutdown after mixer drain")
+	tree.quit(exit_code)
+
+
+func _playback_alive(playback: WeakRef) -> bool:
+	return playback.get_ref() != null
+
+
+func _stop_audio(root: Window) -> Array[WeakRef]:
+	var pending: Array[WeakRef] = []
+	# Include the guide preview, ad-hoc paw/voice players and both music decks.
+	for player: AudioStreamPlayer in root.find_children("*", "AudioStreamPlayer", true, false):
+		if player.has_stream_playback():
+			pending.append(weakref(player.get_stream_playback()))
+		player.stop()
+		player.stream = null
+	Music.stop(0.0)
+	return pending
 
 
 func simulate_background() -> void:

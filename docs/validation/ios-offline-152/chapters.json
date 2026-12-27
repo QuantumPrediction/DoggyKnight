@@ -1,0 +1,91 @@
+{
+  "scope": "independent staged chapter starts; no player retention/balance or continuous progression claim",
+  "runtime": "4.7.2-stable headless --fixed-fps 60 --speed=6 --max-downs=5 --stop-after-chapter --seed=7",
+  "starts": [
+    {
+      "chapter": 1,
+      "hero": "golden_knight",
+      "gear": {},
+      "outcome": "chapter_complete",
+      "victories": 6,
+      "defeats": [],
+      "ultimates": 20,
+      "sha256": "2b9a680fc553c936cf062c124296ff413279eb1e8e05d07092d456622a8315eb"
+    },
+    {
+      "chapter": 2,
+      "hero": "forest_ranger",
+      "gear": {
+        "ash_bow": 5,
+        "ranger_jacket": 5
+      },
+      "outcome": "chapter_complete",
+      "victories": 6,
+      "defeats": [],
+      "ultimates": 18,
+      "sha256": "a41749f0fa342d27b3d41493283e530848d0775c8ddb4b5db77cf039cb45f3df"
+    },
+    {
+      "chapter": 3,
+      "hero": "forest_ranger",
+      "gear": {
+        "ash_bow": 5,
+        "ranger_jacket": 5
+      },
+      "outcome": "chapter_complete",
+      "victories": 6,
+      "defeats": [
+        "3-3",
+        "3-3"
+      ],
+      "ultimates": 26,
+      "sha256": "3449d5d507f338bafc6856d97b1ded7f35639b3438df45d79f12b0142faa7366"
+    },
+    {
+      "chapter": 4,
+      "hero": "forest_ranger",
+      "gear": {
+        "ash_bow": 5,
+        "ranger_jacket": 5
+      },
+      "outcome": "chapter_complete",
+      "victories": 6,
+      "defeats": [],
+      "ultimates": 35,
+      "sha256": "d451fe9206c62b718e02345f865596cc7b0f1402be183a6a9c5e80b51bc20455"
+    },
+    {
+      "chapter": 5,
+      "hero": "forest_ranger",
+      "gear": {
+        "ash_bow": 5,
+        "ranger_jacket": 5
+      },
+      "outcome": "chapter_complete",
+      "victories": 6,
+      "defeats": [],
+      "ultimates": 31,
+      "sha256": "138ddf2d1f9e42309b00b0843c4d7e730096af4b1cfeeaec43493a665c338650"
+    },
+    {
+      "chapter": 6,
+      "hero": "forest_ranger",
+      "gear": {
+        "ash_bow": 5,
+        "ranger_jacket": 5
+      },
+      "outcome": "chapter_complete",
+      "victories": 6,
+      "defeats": [
+        "6-2",
+        "6-2",
+        "6-3",
+        "6-3"
+      ],
+      "ultimates": 76,
+      "sha256": "208ef1271e0dd58a0b46e851fb7ef4619ab81f9015ecfca2fe98be43979c475e"
+    }
+  ],
+  "won": 36,
+  "purpose": "AI movement, simulated campaign state per chapter, no live billing or signed phone. SHA-256 refers to chapter-N.json in this directory."
+}

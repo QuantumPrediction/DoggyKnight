@@ -22,6 +22,9 @@ var analytics_button: Button
 var privacy_button: Button
 var _show_privacy := false
 var _busy := false
+const SUPPORT_URL := "https://github.com/QuantumPrediction/DoggyKnight/issues"
+# Keep the published policy available before and after merging this release.
+const POLICY_BASE := "https://github.com/QuantumPrediction/DoggyKnight/blob/b74f566090aec825ba6d5f93185fa10316fcfbe8/store/privacy_policy_"
 const MOCK_OUTCOMES := ["verified", "cancelled", "failed", "pending"]
 
 
@@ -52,9 +55,10 @@ func _rebuild_contents() -> void:
 		_page.remove_child(child)
 		child.queue_free()
 	_page.add_child(UiKit.label(tr("UI_SHOP_SETTINGS"), &"LabelHeading"))
-	var notice := UiKit.wrapped_label(tr("UI_SHOP_MOCK_NOTICE") if service.is_mock() else tr("UI_SHOP_PREVIEW_NOTICE"), 150, &"LabelSoft")
-	notice.add_theme_font_size_override(&"font_size", 8)
-	_page.add_child(notice)
+	if not EntitlementResolver.offline_ios():
+		var notice := UiKit.wrapped_label(tr("UI_SHOP_MOCK_NOTICE") if service.is_mock() else tr("UI_SHOP_PREVIEW_NOTICE"), 150, &"LabelSoft")
+		notice.add_theme_font_size_override(&"font_size", 8)
+		_page.add_child(notice)
 
 	var toggles := HBoxContainer.new()
 	toggles.add_theme_constant_override(&"separation", 3)
@@ -181,24 +185,29 @@ func _rebuild_contents() -> void:
 		pstyle.set_content_margin_all(4)
 		pcard.add_theme_stylebox_override(&"panel", pstyle)
 		var cloud_txt := tr("UI_PRIVACY_CLOUD_LIVE" if CloudSaveBridge.LIVE_CLOUD_ENABLED else "UI_PRIVACY_CLOUD_OFFLINE")
-		var plbl := UiKit.wrapped_label(tr("UI_PRIVACY_POLICY_BODY") % cloud_txt, 146, &"LabelLight")
+		var policy := tr("UI_IOS_PRIVACY") if EntitlementResolver.offline_ios() else tr("UI_PRIVACY_POLICY_BODY") % cloud_txt
+		var plbl := UiKit.wrapped_label(policy, 146, &"LabelLight")
 		plbl.add_theme_font_size_override(&"font_size", 7)
 		plbl.add_theme_color_override(&"font_color", Color("d7ebe0"))
 		pcard.add_child(plbl)
 		_page.add_child(pcard)
+		if EntitlementResolver.offline_ios():
+			_button(tr("UI_IOS_WEB_POLICY"), _open_link.bind(policy_url()), 22).name = "OnlinePrivacyPolicy"
+			_button(tr("UI_IOS_SUPPORT"), _open_link.bind(SUPPORT_URL), 22).name = "PublicSupport"
 
-	restore_button = _button(tr("UI_SHOP_RESTORE"), _restore, 20)
-	restore_button.name = "RestorePurchases"
-	if service.is_mock():
-		var mode := OptionButton.new()
-		mode.name = "MockOutcome"
-		mode.custom_minimum_size.y = 20
-		mode.add_theme_font_size_override(&"font_size", 8)
-		for key in MOCK_OUTCOMES:
-			mode.add_item(tr("UI_SHOP_MOCK_" + key.to_upper()))
-		mode.select(maxi(0, MOCK_OUTCOMES.find(service.backend.next_outcome)))
-		mode.item_selected.connect(func(index: int) -> void: service.backend.next_outcome = MOCK_OUTCOMES[index])
-		_page.add_child(mode)
+	if not EntitlementResolver.offline_ios():
+		restore_button = _button(tr("UI_SHOP_RESTORE"), _restore, 20)
+		restore_button.name = "RestorePurchases"
+		if service.is_mock():
+			var mode := OptionButton.new()
+			mode.name = "MockOutcome"
+			mode.custom_minimum_size.y = 20
+			mode.add_theme_font_size_override(&"font_size", 8)
+			for key in MOCK_OUTCOMES:
+				mode.add_item(tr("UI_SHOP_MOCK_" + key.to_upper()))
+			mode.select(maxi(0, MOCK_OUTCOMES.find(service.backend.next_outcome)))
+			mode.item_selected.connect(func(index: int) -> void: service.backend.next_outcome = MOCK_OUTCOMES[index])
+			_page.add_child(mode)
 	_feedback = UiKit.wrapped_label(_restore_message(), 150, &"LabelSoft")
 	_feedback.name = "RestoreFeedback"
 	_feedback.add_theme_font_size_override(&"font_size", 7)
@@ -279,13 +288,27 @@ func _toggle_analytics_consent() -> void:
 	if _busy:
 		return
 	var next_state := not PlatformAnalytics.load_saved_consent(consent_path)
-	PlatformAnalytics.apply_consent(next_state, consent_path)
+	var saved := PlatformAnalytics.apply_consent(next_state, consent_path)
 	UiKit.tap_sound()
 	_rebuild_contents()
-	_feedback.text = tr("UI_PRIVACY_CONSENT_SAVED_ON" if next_state else "UI_PRIVACY_CONSENT_SAVED_OFF")
+	var success_key := "UI_PRIVACY_CONSENT_SAVED_ON" if next_state else "UI_PRIVACY_CONSENT_SAVED_OFF"
+	_feedback.text = tr(success_key if saved else "UI_VALUE_SAVE")
 	_feedback.visible = true
 	analytics_button.grab_focus(true)
 	_layout()
+
+
+static func policy_url() -> String:
+	var code := LocaleService.current_locale()
+	var language := "zh-Hant" if code == "zh_TW" else code
+	return POLICY_BASE + language + ".md"
+
+
+func _open_link(url: String) -> void:
+	if OS.shell_open(url) != OK:
+		_feedback.text = tr("UI_IOS_LINK_FAILED")
+		_feedback.show()
+		_layout()
 
 
 func _toggle_privacy_info() -> void:
@@ -315,7 +338,7 @@ func _button(copy: String, action: Callable, height: float = 24.0) -> Button:
 
 
 func _restore() -> void:
-	if _busy:
+	if EntitlementResolver.offline_ios() or _busy:
 		return
 	_busy = true
 	restore_button.disabled = true

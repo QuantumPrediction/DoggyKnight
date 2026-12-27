@@ -1,5 +1,5 @@
 extends "res://tests/integration/six_episode_campaign.gd"
-## Use a fresh profile and --build=techniques. Capture the first qualifying card
+## Use a fresh profile. Capture the first technique learned automatically
 ## and the first two effects during normal combat. The campaign harness owns inputs.
 
 var directory := ""
@@ -17,13 +17,12 @@ func _run() -> void:
 
 
 func _play_level() -> void:
-	if not pictures.has("skill-card") and flow.is_trick_choice_open():
-		for card in flow.progression.get_current_offer():
-			if not GameState.active_tricks.has(card.id) and not AttackTechniques.pair_hints(card.id, GameState.active_tricks).is_empty():
-				await _frames(30)
-				await _capture("skill-card")
-				break
 	if not flow.is_choice_open() and not get_tree().paused:
+		if not pictures.has("skill-growth"):
+			for id in AttackTechniques.IDS:
+				if id in GameState.active_tricks:
+					await _capture("skill-growth")
+					break
 		for node in get_tree().get_nodes_in_group(&"friendly_technique"):
 			var volley := node as TechniqueVolley
 			if volley.is_queued_for_deletion():

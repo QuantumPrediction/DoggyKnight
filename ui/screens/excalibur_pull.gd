@@ -50,6 +50,9 @@ func _ready() -> void:
 	var top_bar := HBoxContainer.new()
 	col.add_child(top_bar)
 	_title = UiKit.wrapped_label(tr("UI_EXCALIBUR_PULL_TITLE"), 0, &"LabelHeading")
+	# Reserve the skip action even when the localized heading is longer.
+	_title.add_theme_font_size_override(&"font_size", 12)
+	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top_bar.add_child(_title)
 	_skip_button = UiKit.button(tr("UI_SKIP"), &"ButtonAlt", Vector2(44, 22))
@@ -60,7 +63,9 @@ func _ready() -> void:
 
 	_art_frame = Panel.new()
 	_art_frame.name = "ExcaliburArtFrame"
-	_art_frame.custom_minimum_size = Vector2(0, 128)
+	# Let artwork take the remaining height after both action rows and the hint.
+	_art_frame.custom_minimum_size = Vector2(0, 64)
+	_art_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var af := StyleBoxFlat.new()
 	af.bg_color = Color("132a2e")
 	af.border_color = Color("e2b968")
@@ -93,6 +98,7 @@ func _ready() -> void:
 
 	_pull_button = UiKit.button(tr("UI_EXCALIBUR_PULL_BTN"), &"", Vector2(0, 30))
 	_pull_button.name = "PullExcaliburButton"
+	_pull_button.add_theme_font_size_override(&"font_size", 10)
 	_pull_button.button_down.connect(_on_pull_down)
 	_pull_button.button_up.connect(_on_pull_up)
 	col.add_child(_pull_button)
@@ -104,6 +110,9 @@ func _ready() -> void:
 	add_child(_flash)
 	_flash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
+	# Wrapped labels temporarily request many lines before VBox assigns their
+	# width. Fit the panel again once the translated text has its final width.
+	_panel.minimum_size_changed.connect(_layout, CONNECT_DEFERRED)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 	_pull_button.grab_focus()
@@ -113,7 +122,7 @@ func _layout() -> void:
 	size = SafeArea.get_screen_size()
 	var safe := DisplayProfile.storybook_panel_rect(UiKit.safe_rect(), 6.0, 212.0)
 	var w := minf(200.0 if DisplayProfile.is_tablet_aspect(SafeArea.get_screen_size()) else 168.0, safe.size.x)
-	var h := minf(284.0 if DisplayProfile.is_tablet_aspect(SafeArea.get_screen_size()) else 276.0, safe.size.y)
+	var h := minf(302.0, safe.size.y)
 	_panel.position = Vector2(floorf(safe.get_center().x - w * 0.5), floorf(safe.get_center().y - h * 0.5))
 	_panel.size = Vector2(w, h)
 

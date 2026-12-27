@@ -42,8 +42,14 @@ func test_checked_trial_stays_in_one_session_and_retry_opens_without_it() -> voi
 	assert_false(flow._can_offer_echo())
 	assert_true(await play_until_level_ends())
 	assert_eq(GameState.run_route, &"")
+	# The stand-in report has no UI. Exercise the same one-shot order returned
+	# by the real report and leave time to inspect the pre-wave contract.
+	flow.difficulty.first_wave_delay = 0.2
+	flow._next_plan = {"level": &"1-2", "event": &"chapter1_supply", "choice": -1, "shield": true}
 	flow.get_screen().emit_signal(&"continue_pressed")
-	assert_true(await wait_until(flow.is_event_open))
+	assert_true(await wait_until(in_level))
+	assert_false(flow.is_event_open())
+	assert_false(get_tree().paused)
 	var first := flow.get_session()
 	assert_eq(first.level.id, &"1-2")
 	assert_true(flow._can_offer_echo())
@@ -54,8 +60,7 @@ func test_checked_trial_stays_in_one_session_and_retry_opens_without_it() -> voi
 	assert_false(flow._can_offer_echo())
 	first.endless = false
 	first.difficulty_mode = FlowMain.NORMAL
-	first.spawner.borrow_shield = true
-	flow.choose_event(0)
+	assert_true(first.spawner.borrow_shield)
 	assert_true(await wait_until(func() -> bool:
 		if first.spawner.current_wave() < 2:
 			_auto_step()

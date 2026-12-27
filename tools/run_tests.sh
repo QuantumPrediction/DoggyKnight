@@ -67,4 +67,9 @@ if [ "$status" -ne 0 ]; then
 	echo "測試失敗。" >&2
 	exit "$status"
 fi
+# Godot can return success and print resource diagnostics after the test summary.
+if grep -qE 'ObjectDB instances (were )?leaked at exit|resources? still in use at exit|Audio playback still referenced at shutdown' "$TEST_LOG"; then
+	echo "測試結束時仍有物件或資源未釋放。" >&2
+	exit 1
+fi
 echo "全部測試通過。"

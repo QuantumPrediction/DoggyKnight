@@ -1,5 +1,5 @@
 extends "res://tests/line_b/flow_test_base.gd"
-## v2.4 BV1:新把戲與進化的資料檔、上限、進化規則、進化選項出現在三選一、選了進化換掉兩個來源。
+## v2.4 BV1:新把戲與進化的資料檔、上限、進化規則、自動進化換掉兩個來源。
 
 const BASE_TRICKS: Array[StringName] = [&"sit", &"wag", &"fetch", &"shake", &"spin", &"bark",
 		&"pounce", &"roll", &"dig", &"sniff", &"play_dead", &"zoomies"]
@@ -130,7 +130,7 @@ func test_evolution_never_appears_in_normal_draws() -> void:
 			assert_false(t.is_evolution, "沒到條件時不會抽到進化")
 
 
-func test_choosing_evolution_replaces_both_sources() -> void:
+func test_applying_evolution_replaces_both_sources() -> void:
 	var evolved := watch_signal(EventBus.trick_evolved)
 	for id: StringName in [&"spin", &"spin", &"wag", &"wag", &"sit"]:
 		progression.apply_trick(TrickDeck.load_trick(id))
@@ -148,24 +148,57 @@ func test_choosing_evolution_replaces_both_sources() -> void:
 		assert_false(ids.has(&"spin") or ids.has(&"wag") or ids.has(&"tornado_tail"), "進化之後來源與進化都不再出現")
 
 
-func test_level_up_offer_includes_evolution_and_choosing_it_emits_trick_evolved() -> void:
+func test_level_up_auto_evolves_before_granting_another_basic_trick() -> void:
 	for id: StringName in [&"shake", &"shake", &"shake", &"fetch"]:
 		progression.apply_trick(TrickDeck.load_trick(id))
 	progression.begin_level()
 	var offered := watch_signal(EventBus.trick_offered)
 	var evolved := watch_signal(EventBus.trick_evolved)
+	var chosen := watch_signal(EventBus.trick_chosen)
 	EventBus.exp_collected.emit(5)
-	await wait_frames(1)
-	assert_eq(offered.count, 1)
-	var options: Array = offered.last_args()[0]
-	assert_eq((options[0] as TrickData).id, &"high_five", "升級三選一有進化(介面標「進化!」:is_evolution)")
-	assert_true((options[0] as TrickData).is_evolution)
-	EventBus.trick_chosen.emit(&"high_five")
+	assert_eq(offered.count, 0)
+	assert_eq(chosen.count, 1)
+	assert_eq(chosen.last_args(), [&"high_five"])
+	assert_eq(evolved.count, 1)
 	assert_eq(evolved.last_args(), [&"high_five"])
 	assert_eq(GameState.active_tricks, [&"high_five"] as Array[StringName])
 	assert_eq(progression.tricks_this_level, [&"high_five"] as Array[StringName])
 	assert_almost_eq(GameState.player_stats.pickup_radius, 24.0 * 2.5, 0.01)
 	assert_almost_eq(GameState.player_stats.exp_mult, 1.6, 0.001)
+	await wait_frames(2)
+	assert_eq(offered.count, 0)
+	assert_eq(chosen.count, 1)
+	assert_eq(evolved.count, 1)
+
+
+func test_bonus_upgrades_resolve_two_evolutions_and_keep_the_basic_trick_bonus() -> void:
+	var curve := progression.difficulty.duplicate() as DifficultyData
+	curve.trick_pool = [&"shake", &"fetch", &"spin", &"wag", &"bark"]
+	progression.setup(curve, 5)
+	progression.reset_run()
+	for id: StringName in [&"shake", &"shake", &"shake", &"fetch", &"spin", &"spin", &"spin", &"wag"]:
+		progression.apply_trick(TrickDeck.load_trick(id))
+	progression.begin_level()
+	progression.bonus_trick_levels = 1
+	var chosen := watch_signal(EventBus.trick_chosen)
+	var evolved := watch_signal(EventBus.trick_evolved)
+	var offered := watch_signal(EventBus.trick_offered)
+	assert_true(progression.offer_bonus_choice(2))
+	assert_eq(chosen.count, 2)
+	assert_eq(evolved.count, 2)
+	assert_eq(GameState.active_tricks.size(), 2)
+	assert_true(GameState.active_tricks.has(&"high_five"))
+	assert_true(GameState.active_tricks.has(&"tornado_tail"))
+	assert_eq(progression.tricks_this_level, GameState.active_tricks)
+	assert_eq(progression.bonus_trick_levels, 1, "進化不消耗基本把戲的額外等級")
+	assert_true(progression.offer_bonus_choice())
+	assert_eq(progression.bonus_trick_levels, 0)
+	assert_eq(GameState.active_tricks.size(), 4)
+	assert_eq(GameState.active_tricks.count(&"bark"), 2)
+	assert_eq(progression.tricks_this_level.size(), 3)
+	assert_eq(chosen.count, 3)
+	assert_eq(evolved.count, 2)
+	assert_eq(offered.count, 0)
 
 
 func test_bonus_trick_levels_add_copies_up_to_the_cap() -> void:

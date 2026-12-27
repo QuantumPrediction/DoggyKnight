@@ -1,0 +1,1754 @@
+[
+  {
+    "equipped": [
+      "starfall",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "arc_rune"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "lion_roar",
+    "route": "bulwark",
+    "seed": 1,
+    "starter_and_awards": [
+      "bark",
+      "starfall",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "arc_rune"
+    ]
+  },
+  {
+    "equipped": [
+      "starfall",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "starfall"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "lion_roar",
+    "route": "bulwark",
+    "seed": 2,
+    "starter_and_awards": [
+      "bark",
+      "starfall",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "starfall",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "arc_rune"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "lion_roar",
+    "route": "bulwark",
+    "seed": 3,
+    "starter_and_awards": [
+      "bark",
+      "starfall",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "arc_rune"
+    ]
+  },
+  {
+    "equipped": [
+      "starfall",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "starfall"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "lion_roar",
+    "route": "bulwark",
+    "seed": 4,
+    "starter_and_awards": [
+      "bark",
+      "starfall",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "starfall",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "sniff"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "lion_roar",
+    "route": "bulwark",
+    "seed": 5,
+    "starter_and_awards": [
+      "bark",
+      "starfall",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "sniff"
+    ]
+  },
+  {
+    "equipped": [
+      "starfall",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "starfall"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "lion_roar",
+    "route": "bulwark",
+    "seed": 6,
+    "starter_and_awards": [
+      "bark",
+      "starfall",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "starfall",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "arc_rune"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "lion_roar",
+    "route": "bulwark",
+    "seed": 7,
+    "starter_and_awards": [
+      "bark",
+      "starfall",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "arc_rune"
+    ]
+  },
+  {
+    "equipped": [
+      "starfall",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "gale_disc"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "lion_roar",
+    "route": "bulwark",
+    "seed": 8,
+    "starter_and_awards": [
+      "bark",
+      "starfall",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "gale_disc"
+    ]
+  },
+  {
+    "equipped": [
+      "starfall",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "spin"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "lion_roar",
+    "route": "bulwark",
+    "seed": 9,
+    "starter_and_awards": [
+      "bark",
+      "starfall",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "spin"
+    ]
+  },
+  {
+    "equipped": [
+      "starfall",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "wag"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "lion_roar",
+    "route": "bulwark",
+    "seed": 10,
+    "starter_and_awards": [
+      "bark",
+      "starfall",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "wag"
+    ]
+  },
+  {
+    "equipped": [
+      "starfall",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "starfall"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "lion_roar",
+    "route": "bulwark",
+    "seed": 11,
+    "starter_and_awards": [
+      "bark",
+      "starfall",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "starfall",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "fetch"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "lion_roar",
+    "route": "bulwark",
+    "seed": 12,
+    "starter_and_awards": [
+      "bark",
+      "starfall",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "arc_rune",
+      "starfall",
+      "fetch"
+    ]
+  },
+  {
+    "equipped": [
+      "arc_rune",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "meteor_pounce",
+    "route": "vanguard",
+    "seed": 1,
+    "starter_and_awards": [
+      "pounce",
+      "arc_rune",
+      "pounce",
+      "pounce",
+      "zoomies",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "arc_rune",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "meteor_pounce",
+    "route": "vanguard",
+    "seed": 2,
+    "starter_and_awards": [
+      "pounce",
+      "arc_rune",
+      "pounce",
+      "pounce",
+      "zoomies",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "arc_rune",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "meteor_pounce",
+    "route": "vanguard",
+    "seed": 3,
+    "starter_and_awards": [
+      "pounce",
+      "arc_rune",
+      "pounce",
+      "pounce",
+      "zoomies",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "arc_rune",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "meteor_pounce",
+    "route": "vanguard",
+    "seed": 4,
+    "starter_and_awards": [
+      "pounce",
+      "arc_rune",
+      "pounce",
+      "pounce",
+      "zoomies",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "arc_rune",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "meteor_pounce",
+    "route": "vanguard",
+    "seed": 5,
+    "starter_and_awards": [
+      "pounce",
+      "arc_rune",
+      "pounce",
+      "pounce",
+      "zoomies",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "arc_rune",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "meteor_pounce",
+    "route": "vanguard",
+    "seed": 6,
+    "starter_and_awards": [
+      "pounce",
+      "arc_rune",
+      "pounce",
+      "pounce",
+      "zoomies",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "arc_rune",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "meteor_pounce",
+    "route": "vanguard",
+    "seed": 7,
+    "starter_and_awards": [
+      "pounce",
+      "arc_rune",
+      "pounce",
+      "pounce",
+      "zoomies",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "arc_rune",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "meteor_pounce",
+    "route": "vanguard",
+    "seed": 8,
+    "starter_and_awards": [
+      "pounce",
+      "arc_rune",
+      "pounce",
+      "pounce",
+      "zoomies",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "arc_rune",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "meteor_pounce",
+    "route": "vanguard",
+    "seed": 9,
+    "starter_and_awards": [
+      "pounce",
+      "arc_rune",
+      "pounce",
+      "pounce",
+      "zoomies",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "arc_rune",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "meteor_pounce",
+    "route": "vanguard",
+    "seed": 10,
+    "starter_and_awards": [
+      "pounce",
+      "arc_rune",
+      "pounce",
+      "pounce",
+      "zoomies",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "arc_rune",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "meteor_pounce",
+    "route": "vanguard",
+    "seed": 11,
+    "starter_and_awards": [
+      "pounce",
+      "arc_rune",
+      "pounce",
+      "pounce",
+      "zoomies",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "arc_rune",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "meteor_pounce",
+    "route": "vanguard",
+    "seed": 12,
+    "starter_and_awards": [
+      "pounce",
+      "arc_rune",
+      "pounce",
+      "pounce",
+      "zoomies",
+      "meteor_pounce",
+      "gale_disc",
+      "arc_rune",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "starfall",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "spin"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "high_five",
+    "route": "spellweaver",
+    "seed": 1,
+    "starter_and_awards": [
+      "shake",
+      "starfall",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "spin"
+    ]
+  },
+  {
+    "equipped": [
+      "starfall",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "arc_rune"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "high_five",
+    "route": "spellweaver",
+    "seed": 2,
+    "starter_and_awards": [
+      "shake",
+      "starfall",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "arc_rune"
+    ]
+  },
+  {
+    "equipped": [
+      "starfall",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "starfall"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "high_five",
+    "route": "spellweaver",
+    "seed": 3,
+    "starter_and_awards": [
+      "shake",
+      "starfall",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "starfall",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "sniff"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "high_five",
+    "route": "spellweaver",
+    "seed": 4,
+    "starter_and_awards": [
+      "shake",
+      "starfall",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "sniff"
+    ]
+  },
+  {
+    "equipped": [
+      "starfall",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "wag"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "high_five",
+    "route": "spellweaver",
+    "seed": 5,
+    "starter_and_awards": [
+      "shake",
+      "starfall",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "wag"
+    ]
+  },
+  {
+    "equipped": [
+      "starfall",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "arc_rune"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "high_five",
+    "route": "spellweaver",
+    "seed": 6,
+    "starter_and_awards": [
+      "shake",
+      "starfall",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "arc_rune"
+    ]
+  },
+  {
+    "equipped": [
+      "starfall",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "starfall"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "high_five",
+    "route": "spellweaver",
+    "seed": 7,
+    "starter_and_awards": [
+      "shake",
+      "starfall",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "starfall",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "gale_disc"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "high_five",
+    "route": "spellweaver",
+    "seed": 8,
+    "starter_and_awards": [
+      "shake",
+      "starfall",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "gale_disc"
+    ]
+  },
+  {
+    "equipped": [
+      "starfall",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "starfall"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "high_five",
+    "route": "spellweaver",
+    "seed": 9,
+    "starter_and_awards": [
+      "shake",
+      "starfall",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "starfall",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "play_dead"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "high_five",
+    "route": "spellweaver",
+    "seed": 10,
+    "starter_and_awards": [
+      "shake",
+      "starfall",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "play_dead"
+    ]
+  },
+  {
+    "equipped": [
+      "starfall",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "sit"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "high_five",
+    "route": "spellweaver",
+    "seed": 11,
+    "starter_and_awards": [
+      "shake",
+      "starfall",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "sit"
+    ]
+  },
+  {
+    "equipped": [
+      "starfall",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "zoomies"
+    ],
+    "evolution_on_award": 5,
+    "first_evolution": "high_five",
+    "route": "spellweaver",
+    "seed": 12,
+    "starter_and_awards": [
+      "shake",
+      "starfall",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "gale_disc",
+      "starfall",
+      "zoomies"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "lion_roar",
+    "route": "mistwalker",
+    "seed": 1,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "bark",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "lion_roar",
+    "route": "mistwalker",
+    "seed": 2,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "bark",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "lion_roar",
+    "route": "mistwalker",
+    "seed": 3,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "bark",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "lion_roar",
+    "route": "mistwalker",
+    "seed": 4,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "bark",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "lion_roar",
+    "route": "mistwalker",
+    "seed": 5,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "bark",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "lion_roar",
+    "route": "mistwalker",
+    "seed": 6,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "bark",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "lion_roar",
+    "route": "mistwalker",
+    "seed": 7,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "bark",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "lion_roar",
+    "route": "mistwalker",
+    "seed": 8,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "bark",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "lion_roar",
+    "route": "mistwalker",
+    "seed": 9,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "bark",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "lion_roar",
+    "route": "mistwalker",
+    "seed": 10,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "bark",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "lion_roar",
+    "route": "mistwalker",
+    "seed": 11,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "bark",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "lion_roar",
+    "route": "mistwalker",
+    "seed": 12,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "bark",
+      "bark",
+      "bark",
+      "sit",
+      "lion_roar",
+      "starfall",
+      "gale_disc"
+    ]
+  },
+  {
+    "equipped": [
+      "sniff",
+      "arc_rune",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "high_five",
+    "route": "marksman",
+    "seed": 1,
+    "starter_and_awards": [
+      "sniff",
+      "arc_rune",
+      "shake",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ]
+  },
+  {
+    "equipped": [
+      "sniff",
+      "arc_rune",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "high_five",
+    "route": "marksman",
+    "seed": 2,
+    "starter_and_awards": [
+      "sniff",
+      "arc_rune",
+      "shake",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ]
+  },
+  {
+    "equipped": [
+      "sniff",
+      "arc_rune",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "high_five",
+    "route": "marksman",
+    "seed": 3,
+    "starter_and_awards": [
+      "sniff",
+      "arc_rune",
+      "shake",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ]
+  },
+  {
+    "equipped": [
+      "sniff",
+      "arc_rune",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "high_five",
+    "route": "marksman",
+    "seed": 4,
+    "starter_and_awards": [
+      "sniff",
+      "arc_rune",
+      "shake",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ]
+  },
+  {
+    "equipped": [
+      "sniff",
+      "arc_rune",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "high_five",
+    "route": "marksman",
+    "seed": 5,
+    "starter_and_awards": [
+      "sniff",
+      "arc_rune",
+      "shake",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ]
+  },
+  {
+    "equipped": [
+      "sniff",
+      "arc_rune",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "high_five",
+    "route": "marksman",
+    "seed": 6,
+    "starter_and_awards": [
+      "sniff",
+      "arc_rune",
+      "shake",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ]
+  },
+  {
+    "equipped": [
+      "sniff",
+      "arc_rune",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "high_five",
+    "route": "marksman",
+    "seed": 7,
+    "starter_and_awards": [
+      "sniff",
+      "arc_rune",
+      "shake",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ]
+  },
+  {
+    "equipped": [
+      "sniff",
+      "arc_rune",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "high_five",
+    "route": "marksman",
+    "seed": 8,
+    "starter_and_awards": [
+      "sniff",
+      "arc_rune",
+      "shake",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ]
+  },
+  {
+    "equipped": [
+      "sniff",
+      "arc_rune",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "high_five",
+    "route": "marksman",
+    "seed": 9,
+    "starter_and_awards": [
+      "sniff",
+      "arc_rune",
+      "shake",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ]
+  },
+  {
+    "equipped": [
+      "sniff",
+      "arc_rune",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "high_five",
+    "route": "marksman",
+    "seed": 10,
+    "starter_and_awards": [
+      "sniff",
+      "arc_rune",
+      "shake",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ]
+  },
+  {
+    "equipped": [
+      "sniff",
+      "arc_rune",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "high_five",
+    "route": "marksman",
+    "seed": 11,
+    "starter_and_awards": [
+      "sniff",
+      "arc_rune",
+      "shake",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ]
+  },
+  {
+    "equipped": [
+      "sniff",
+      "arc_rune",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "high_five",
+    "route": "marksman",
+    "seed": 12,
+    "starter_and_awards": [
+      "sniff",
+      "arc_rune",
+      "shake",
+      "shake",
+      "shake",
+      "fetch",
+      "high_five",
+      "starfall",
+      "arc_rune"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "tornado_tail",
+    "route": "outrider",
+    "seed": 1,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "spin",
+      "spin",
+      "spin",
+      "wag",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "tornado_tail",
+    "route": "outrider",
+    "seed": 2,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "spin",
+      "spin",
+      "spin",
+      "wag",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "tornado_tail",
+    "route": "outrider",
+    "seed": 3,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "spin",
+      "spin",
+      "spin",
+      "wag",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "tornado_tail",
+    "route": "outrider",
+    "seed": 4,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "spin",
+      "spin",
+      "spin",
+      "wag",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "tornado_tail",
+    "route": "outrider",
+    "seed": 5,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "spin",
+      "spin",
+      "spin",
+      "wag",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "tornado_tail",
+    "route": "outrider",
+    "seed": 6,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "spin",
+      "spin",
+      "spin",
+      "wag",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "tornado_tail",
+    "route": "outrider",
+    "seed": 7,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "spin",
+      "spin",
+      "spin",
+      "wag",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "tornado_tail",
+    "route": "outrider",
+    "seed": 8,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "spin",
+      "spin",
+      "spin",
+      "wag",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "tornado_tail",
+    "route": "outrider",
+    "seed": 9,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "spin",
+      "spin",
+      "spin",
+      "wag",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "tornado_tail",
+    "route": "outrider",
+    "seed": 10,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "spin",
+      "spin",
+      "spin",
+      "wag",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "tornado_tail",
+    "route": "outrider",
+    "seed": 11,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "spin",
+      "spin",
+      "spin",
+      "wag",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ]
+  },
+  {
+    "equipped": [
+      "roll",
+      "gale_disc",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ],
+    "evolution_on_award": 6,
+    "first_evolution": "tornado_tail",
+    "route": "outrider",
+    "seed": 12,
+    "starter_and_awards": [
+      "roll",
+      "gale_disc",
+      "spin",
+      "spin",
+      "spin",
+      "wag",
+      "tornado_tail",
+      "arc_rune",
+      "gale_disc",
+      "starfall"
+    ]
+  }
+]

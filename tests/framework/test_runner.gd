@@ -61,7 +61,7 @@ func _run() -> void:
 	print("\n%d tests, %d failed, %d broken files" % [total, failed, broken])
 	if total == 0:
 		print("No tests found.")
-	get_tree().quit(1 if failed > 0 or broken > 0 or total == 0 else 0)
+	AppLifecycle.request_quit(1 if failed > 0 or broken > 0 or total == 0 else 0)
 
 
 func _test_methods(script: GDScript) -> PackedStringArray:

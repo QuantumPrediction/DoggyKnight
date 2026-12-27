@@ -2,7 +2,7 @@ class_name FlowMain
 extends Node
 ## 整個遊戲的流程(B1、B7、B8、B9;M3 打磨 BP1 至 BP6)。game/flow/main.tscn 的根節點;開機後顯示標題。
 ##
-## 流程:標題 →(新遊戲:開場繪本 prologue)→ 關卡 →(升級選把戲)→ 過關結算 →(1-2、1-4 之後)營地 → 下一關
+## 流程:標題 →(新遊戲:開場繪本 prologue)→ 關卡 →(戰鬥中自動強化)→ 過關結算 →(1-2、1-4 之後)營地 → 下一關
 ##       金毛倒下 → 失敗結算 → 再試一次(立即回到戰鬥,不重播對白)或回標題
 ##       打敗這一章的頭目(N-6)→ 結局對白 → 結算(is_final = true)→ 這一章的預告 → 回標題
 ## 所有畫面切換都在這個檔案裡,而且都經過轉場(_go:蓋住 → 換畫面 → 露出;見 FlowTransition)。
@@ -34,14 +34,14 @@ extends Node
 ##   ├─ World         PROCESS_MODE_PAUSABLE;放 LevelSession → 場地(arena)
 ##   ├─ Camp          PROCESS_MODE_PAUSABLE;營地場景放這裡
 ##   ├─ HudLayer      CanvasLayer 第 10 層:HUD
-##   ├─ OverlayLayer  CanvasLayer 第 20 層:教學提示(最底)、把戲選擇、暫停畫面
+##   ├─ OverlayLayer  CanvasLayer 第 20 層:教學提示(最底)、抉擇事件、暫停畫面
 ##   ├─ ScreenLayer   CanvasLayer 第 30 層:標題、結算、失敗、製作名單、離開確認
 ##   └─ TransitionHost 轉場(ui/transition/transition.tscn,CanvasLayer 第 100 層;不存在就不播)
 ##
 ## 別線的零件按路徑載入(FlowParts),找不到就用 game/flow/stubs/ 的替身。
 ## 介面場景實例化、加進 CanvasLayer 之後才呼叫 setup(...)(所以 setup 可以用 @onready 節點)。
 ##
-## 暫停(DEV_PLAN 4.9):get_tree().paused = 暫停選單開著 或 正在選把戲。
+## 暫停(DEV_PLAN 4.9):get_tree().paused = 暫停選單開著 或 正在選擇事件。
 ## 只有暫停選單會發 game_paused;暫停選單開著時音樂壓低(Music.set_ducked)。
 ##
 ## 音樂(BP5,DEV_PLAN 4.10):標題 title;每關開始 field(頭目關 boss);過關 victory
@@ -57,14 +57,14 @@ extends Node
 ## v2.4 玩法深度(DEV_PLAN 4.12、第 17 節):
 ##   - 把戲進化:RunProgression / TrickDeck。數值在每關開始時重算(基準 → 營地訓練 → 把戲 → 事件)。
 ##   - 寶箱與零食:RunRewards(data/progression/economy.tres);過關依星數給零食。
-##   - 抉擇事件:LevelEvents(data/levels/events.tres),每關一次,在中段兩波之間;遊戲暫停到選完
-##     (state 仍是 LEVEL,is_event_open() = true)。沒有事件介面時自動選第一項。
+##   - 中途補給:LevelEvents(data/levels/events.tres)。依上關結算的選擇或免費選項自動套用。
+##     只有自訂測試事件表會使用舊的暫停選單。
 ##   - 復活:失敗結算的 revive_pressed(result["can_revive"])→ 扣零食、主角 revive()、回到同一關
 ##     (不重發 level_started;每關一次)。
 ##   - 營地訓練:標題的 training_pressed 打開 game/camp/training.tscn(D 線;不存在就略過),
 ##     它發 closed 時收起並存檔。
 ##   - 無盡試煉:標題的 endless_pressed(GameState.mode = &"endless",通關後才有)→ start_endless():
-##     EndlessWaves 一波接一波產生,每 5 波頭目、每 10 波抉擇事件;倒下(沒有復活)就結束,
+##     EndlessWaves 一波接一波產生,每 5 波頭目、每 10 波自動補給;倒下(沒有復活)就結束,
 ##     「再試一次」= 新的一輪無盡試煉。每清一波就把最佳波數存檔；本局入場前的紀錄留給 HUD 與結算比較。
 ##
 ## v2.6 三章(DEV_PLAN 4.13、第 19 節 BV3 至 BV6):
@@ -139,7 +139,7 @@ const ENDLESS_MODE: StringName = &"endless"
 
 ## 平台名稱(只有 "Android" 會在標題按返回鍵時詢問離開)。測試可以改。
 var platform_name: String = OS.get_name()
-## 確定離開遊戲時呼叫;預設 get_tree().quit。測試可以換掉。
+## 確定離開遊戲時由 AppLifecycle 清理音訊並結束。測試可以換掉。
 var quit_handler: Callable
 ## 背景音樂(Music Autoload:play / stop / set_ducked / refresh)。留空就用 /root/Music;測試可以換掉。
 var music: Object
@@ -172,7 +172,6 @@ var _last_snack_balance: int = 0
 var _last_result: Dictionary = {}
 var _clear_record: Dictionary = {}
 var _pause_open: bool = false
-var _choice_open: bool = false
 var _switch_serial: int = 0
 var _switching: bool = false
 var _session_waiting: bool = false
@@ -186,6 +185,10 @@ var _run_character_id: StringName = &"golden_knight"
 ## 這一關開打前要先播 story_before(新的一關、繼續冒險;重試時為 false)。
 var _knows_legend := false
 var _story_before_pending: bool = false
+# Optional next-room orders expire on retry, quit or mode change. They are
+# intentionally never a saved permission to charge the player.
+var _next_plan: Dictionary = {}
+var _supply_choice := -1
 ## 轉場露出後要播的整頁故事(開場繪本、預告),與播完之後要做的事。
 var _page_story: DialogueScript
 var _page_story_then: Callable = Callable()
@@ -210,7 +213,6 @@ var _screen_layer: CanvasLayer
 
 var _session: LevelSession
 var _hud: Node
-var _trick_choice: Node
 var _pause: Node
 var _tutorial: Node
 var _screen: Node
@@ -238,7 +240,7 @@ func _ready() -> void:
 	if endless_data == null:
 		endless_data = load(DEFAULT_ENDLESS) as EndlessData
 	if not quit_handler.is_valid():
-		quit_handler = get_tree().quit
+		quit_handler = AppLifecycle.request_quit
 	if music == null:
 		music = get_node_or_null(^"/root/Music")
 	if rng_seed != 0:
@@ -252,8 +254,6 @@ func _ready() -> void:
 	progression = RunProgression.new()
 	progression.name = "Progression"
 	progression.setup(difficulty, rng_seed, meta_table)
-	progression.choice_opened.connect(_on_choice_opened)
-	progression.choice_closed.connect(_on_choice_closed)
 	add_child(progression)
 
 	rewards = RunRewards.new()
@@ -381,16 +381,9 @@ func get_hud() -> Node:
 	return _hud
 
 
-## 目前要玩家選擇的介面:平常是把戲選擇;v2.4 抉擇事件開著時傳回事件介面(有 choose(index),
-## 讓只會「點第一張卡」的試玩機器人與整合測試也能繼續)。只要把戲選擇介面:get_trick_choice_ui()。
+## 保留試玩工具的入口,只會傳回當前的旅途事件。
 func get_trick_choice() -> Node:
-	if _event_open and _event_ui != null and is_instance_valid(_event_ui):
-		return _event_ui
-	return _trick_choice
-
-
-func get_trick_choice_ui() -> Node:
-	return _trick_choice
+	return _event_ui if _event_open and is_instance_valid(_event_ui) else null
 
 
 func get_pause_screen() -> Node:
@@ -413,15 +406,9 @@ func is_pause_open() -> bool:
 	return _pause_open
 
 
-## 正在選擇(升級或寶箱的把戲三選一,或 v2.4 的抉擇事件;遊戲暫停中)。
-## 只問把戲:is_trick_choice_open();只問事件:is_event_open()。
+## 只有旅途抉擇需要停下來等玩家。
 func is_choice_open() -> bool:
-	return _choice_open or _event_open
-
-
-func is_trick_choice_open() -> bool:
-	return _choice_open
-
+	return _event_open
 
 
 ## 正在轉場(由按下按鈕到新畫面完全露出)。
@@ -652,7 +639,11 @@ func _retention_transaction(action: String, state_path: String = RetentionReward
 		if action.begins_with("rt_unlock:"):
 			var rt_id := StringName(action.substr(10))
 			var rt_path := path if path != RetentionRewards.STATE_PATH else RoundTableHeroes.STATE_PATH
-			return RoundTableHeroes.prepare_unlock(candidate, rt_id, GameState.chapters_cleared, rt_path)
+			var prepared := RoundTableHeroes.prepare_unlock(candidate, rt_id, GameState.chapters_cleared, rt_path)
+			if prepared.ok and rt_path == RoundTableHeroes.STATE_PATH:
+				# Survive termination after write_data but before the vanguard preference is saved.
+				candidate.profile.reward_grants[action] = true
+			return prepared
 		return {"ok": false, "reason": "invalid"}
 	var result: Dictionary
 	if action.begins_with("quest:") or action.begins_with("pass_"):
@@ -689,8 +680,13 @@ func _retention_transaction(action: String, state_path: String = RetentionReward
 			RoundTableHeroes.commit_unlock(result, rt_path)
 			if not result.ok:
 				# The main save already paid for the unlock. Compensate if the side file failed.
-				GameState.equipment.gems += int(result.cost_gems)
-				if not save_store.write_data(_save_snapshot()):
+				var refund := SaveStore.sanitize(_save_snapshot())
+				refund.equipment.gems += int(result.cost_gems)
+				refund.profile.reward_grants.erase(action)
+				if save_store.write_data(refund):
+					GameState.profile = refund.profile
+					GameState.equipment = refund.equipment
+				else:
 					result.reason = "refund_save_failed"
 				return result
 			if analytics != null:
@@ -716,17 +712,47 @@ func _on_quest_minigame_finished(_id: StringName, _score: int, _grade: int) -> v
 	KnightPass.record_event(&"camp_minigame", 1, _pass_path())
 
 
-func _begin_profile_run(mode: String, number: int) -> bool:
+func _reject_run(message: String) -> void:
+	# The transition has already entered SWITCHING. Keep the existing title usable
+	# and leave its previous checkpoint intact, including an unfinished handoff.
+	if _screen != null and _screen.has_signal(&"new_game_pressed"):
+		GameState.mode = STORY_MODE
+		GameState.select_character(_run_character_id)
+		GameState.chapter = _run_chapter
+		GameState.difficulty = _run_difficulty
+		_set_state(State.TITLE)
+	else:
+		show_title()
+	FlowParts.call_if_present(_screen, &"show_access_error", [message])
+
+
+func _begin_profile_run(mode: String, number: int, inherit_route: bool = false) -> bool:
 	var id := GameState.current_character()
-	if not RunAccess.can_start(GameState.profile, id):
-		FlowParts.call_if_present(_screen, &"show_access_error", [tr("UI_CHAR_ACCESS_DENIED")])
+	var vanguard := RoundTableHeroes.active_hero()
+	if not RunAccess.can_start(GameState.profile, id, vanguard):
+		_reject_run(tr("UI_CHAR_ACCESS_DENIED"))
 		return false
 	var previous := GameState.profile.duplicate(true)
+	var hero := Characters.archetype(id)
+	var route := &""
+	if inherit_route:
+		route = BuildRoutes.valid_id(GameState.profile.story_run.get("route"), hero)
+		if route == &"":
+			route = BuildRoutes.valid_id(_checkpoint.get("route"), hero)
+	elif _screen != null and "departure_route" in _screen:
+		route = BuildRoutes.valid_id(_screen.departure_route, hero)
+	if route == &"":
+		route = ProfileState.preferred_route(GameState.profile, hero)
+	ProfileState.remember_route(GameState.profile, hero, route)
 	var old_run: Dictionary = GameState.profile.active_run
 	if not old_run.is_empty() and old_run.get("trial", false) and old_run.status == "active":
 		RunAccess.finish(GameState.profile, str(old_run.id))
 	var run_id := Crypto.new().generate_random_bytes(16).hex_encode()
-	var result := RunAccess.begin(GameState.profile, id, mode, number, run_id)
+	var result := RunAccess.begin(GameState.profile, id, mode, number, run_id, vanguard)
+	if result.ok:
+		GameState.profile.active_run.route = String(route)
+		if mode == "story":
+			GameState.profile.story_run.route = String(route)
 	var snapshot := _save_snapshot()
 	if mode == "story":
 		snapshot.chapter = number
@@ -737,7 +763,7 @@ func _begin_profile_run(mode: String, number: int) -> bool:
 		snapshot.chapter_departure = 0
 	if not result.ok or not save_store.write_data(snapshot):
 		GameState.profile = previous
-		FlowParts.call_if_present(_screen, &"show_access_error", [tr("UI_CHAR_SAVE_FAILED")])
+		_reject_run(tr("UI_CHAR_SAVE_FAILED"))
 		return false
 	return true
 
@@ -801,6 +827,7 @@ func _load_save() -> void:
 # --- 畫面切換 ---
 
 func show_title() -> void:
+	_next_plan = {}
 	if _has_unbanked_level():
 		GameState.snacks = int(_checkpoint.get("snacks", GameState.snacks))
 	if is_endless() and not GameState.profile.active_run.is_empty():
@@ -825,7 +852,7 @@ func show_title() -> void:
 	FlowParts.connect_if_present(_screen, &"shop_pressed", _open_shop)
 	FlowParts.connect_if_present(_screen, &"settings_pressed", _open_purchase_settings)
 	FlowParts.connect_if_present(_screen, &"trial_pressed", _on_title_trial)
-	if purchases != null and purchases.is_mock():
+	if not EntitlementResolver.offline_ios() and purchases != null and purchases.is_mock():
 		FlowParts.call_if_present(_screen, &"show_access_error", [tr("UI_SHOP_MOCK_NOTICE")])
 	if _screen != null and _screen.has_signal(&"endless_pressed"):
 		_screen.connect(&"endless_pressed", _on_title_endless)
@@ -839,13 +866,14 @@ func show_title() -> void:
 ## v2.6:章用標題畫面設定的 GameState.chapter(只能選已解鎖的章,否則用最高可選的章)。
 ## 舊的進度立即作廢(開場繪本播到一半 App 被關掉,也不會「繼續」舊的那一輪)。
 func start_new_game() -> void:
-	_chapter_departure = 0
-	_start_chapter_run(GameState.chapter)
+	_start_chapter_run(GameState.chapter, true)
 
 
-func _start_chapter_run(number: int) -> void:
-	if not _begin_profile_run("story", mini(number, max_selectable_chapter())):
+func _start_chapter_run(number: int, new_game: bool = false) -> void:
+	if not _begin_profile_run("story", mini(number, max_selectable_chapter()), not new_game):
 		return
+	if new_game:
+		_chapter_departure = 0
 	KingdomTrials.clear_active()
 	_run_character_id = GameState.current_character()
 	_checkpoint = {}
@@ -869,15 +897,30 @@ func _start_chapter_run(number: int) -> void:
 		_start_level(0)
 
 
+func _restore_vanguard(run: Dictionary) -> bool:
+	# The player may have picked a different hero on the title since this checkpoint.
+	var saved := StringName(str(run.get("round_table_id", "")))
+	if run.has("round_table_id") and not RoundTableHeroes.can_deploy(saved, run.character_id):
+		_reject_run(tr("UI_CHAR_ACCESS_DENIED"))
+		return false
+	if saved != RoundTableHeroes.active_hero() and not RoundTableHeroes.set_active_hero(saved).ok:
+		_reject_run(tr("UI_CHAR_SAVE_FAILED"))
+		return false
+	return true
+
+
 ## v8 繼續:還原最近的關卡檢查點；v1–v7 缺當局資料時沿用舊版相容行為。
 ## 存檔記錄了「應先進營地」(上一關過關後、進營地之前 App 被關掉)時,先回到那個營地。
 func continue_game() -> void:
 	if EndlessCheckpoint.resumable(GameState.profile):
-		_resume_endless()
+		if _restore_vanguard(GameState.profile.active_run):
+			_resume_endless()
 		return
 	var story_run: Dictionary = GameState.profile.story_run
 	if _chapter_departure == 0 and not story_run.is_empty() and not RunAccess.can_resume(GameState.profile, story_run):
-		FlowParts.call_if_present(_screen, &"show_access_error", [tr("UI_CHAR_ACCESS_DENIED")])
+		_reject_run(tr("UI_CHAR_ACCESS_DENIED"))
+		return
+	if not _restore_vanguard(story_run):
 		return
 	if not story_run.is_empty():
 		GameState.profile.active_run = story_run.duplicate(true)
@@ -900,6 +943,11 @@ func continue_game() -> void:
 	GameState.difficulty = _run_difficulty         # 沿用存檔那一輪的難度
 	if not _checkpoint.is_empty():
 		progression.import_checkpoint(_checkpoint)
+		if GameState.run_route != &"" and not GameState.profile.story_run.has("route"):
+			# Migrate pre-style profiles without re-granting their checkpoint starter.
+			ProfileState.remember_route(GameState.profile, GameState.hero_class, GameState.run_route)
+			if not GameState.profile.story_run.is_empty():
+				GameState.profile.story_run.route = String(GameState.run_route)
 		_spawn_rng.state = int(_checkpoint.spawn_rng)
 		_event_rng.state = int(_checkpoint.event_rng)
 		_equipment_rng.state = int(_checkpoint.equipment_rng)
@@ -978,10 +1026,7 @@ func _open_session(level: LevelData, index: int, arriving: Array[StringName], en
 	_revive_used = false
 	# 介面先建立,才收得到主角進場時發出的 vigor_changed。
 	_hud = _add_ui(FlowParts.HUD, _hud_layer)
-	_trick_choice = _add_ui(FlowParts.TRICK_CHOICE, _overlay_layer)
-	if _trick_choice is TrickChoiceMenu:
-		_trick_choice.progression = progression
-	var event_scene := FlowParts.optional_scene(FlowParts.EVENT_CHOICE, use_stand_ins)
+	var event_scene: PackedScene = null if _production_events() else FlowParts.optional_scene(FlowParts.EVENT_CHOICE, use_stand_ins)
 	_event_ui = event_scene.instantiate() if event_scene != null else null
 	if _event_ui != null:
 		_event_ui.name = "EventChoice"
@@ -1001,7 +1046,8 @@ func _open_session(level: LevelData, index: int, arriving: Array[StringName], en
 	_session.boss_wave_started.connect(_on_boss_wave_started)
 	_session.event_due.connect(_on_event_due)
 	if endless:
-		_session.event_every = endless_data.event_every
+		# Automatic rewards are settled before the wave checkpoint below.
+		_session.event_every = 0 if _production_events() else endless_data.event_every
 		_session.wave_began.connect(_on_endless_wave_began)
 		_session.wave_done.connect(_on_endless_wave_done)
 	elif KingdomTrials.is_trial_active():
@@ -1057,16 +1103,27 @@ func _begin_level() -> void:
 		_set_state(State.LEVEL)
 	level_events.reset_level()
 	rewards.begin_level(not is_endless() and not KingdomTrials.is_trial_active() and difficulty.formation_rules.has(String(session.level.id)))
-	var production := not session.endless and not KingdomTrials.is_trial_active() and events != null and events.resource_path == LevelEventTable.DEFAULT_PATH
-	progression.opening_lesson = production and session.level.id == &"1-1"
+	var production := not KingdomTrials.is_trial_active() and _production_events()
+	progression.opening_lesson = production and not session.endless and session.level.id == &"1-1"
+	var planned: bool = production and not session.endless and _next_plan.get("level") == session.level.id
+	_supply_choice = -1
+	if planned:
+		var encounter := _story_event(session.level.id)
+		if encounter != null and _next_plan.get("event") == encounter.id:
+			_supply_choice = int(_next_plan.get("choice", -1))
+	var borrow: bool = planned and bool(_next_plan.get("shield", false))
+	_next_plan = {}
 	session.begin(progression)
+	if borrow and _can_offer_echo():
+		session.spawner.borrow_shield = true
+	if production and not progression.opening_lesson and GameState.run_route == &"":
+		var route := BuildRoutes.valid_id(GameState.profile.active_run.get("route"), GameState.hero_class)
+		if route == &"":
+			route = ProfileState.preferred_route(GameState.profile, GameState.hero_class)
+		progression.choose_route(route)
 	_start_attempt()
 	if PlayLog.first_visit:
 		PlayLog.visit_control(session.get_player())
-	# The first room has already banked its rewards. Pause before 1-2's first
-	# formation so that the normal mid-room supply encounter still happens.
-	if production and session.level.id == &"1-2" and GameState.run_route == &"":
-		level_events.offer(BuildRoutes.event_for(GameState.hero_class))
 
 
 func _on_boss_wave_started(_index: int) -> void:
@@ -1179,6 +1236,7 @@ func _on_level_finished(victory: bool) -> void:
 		if _screen != null and "recruit_action" in _screen:
 			_screen.set(&"recruit_action", _recruit_from_report)
 		FlowParts.call_if_present(_screen, &"setup", [_last_result.duplicate(true)])
+		_offer_supply_plan()
 		FlowParts.connect_if_present(_screen, &"continue_pressed", _on_results_continue)
 		FlowParts.connect_if_present(_screen, &"rest_pressed", _on_results_rest)
 		_queue_starter_invitation()
@@ -1375,7 +1433,7 @@ func _finish_chapter(resuming: bool = false) -> void:
 
 func _depart_for_next_chapter() -> void:
 	GameState.select_character(_run_character_id)
-	if not RunAccess.can_start(GameState.profile, _run_character_id):
+	if not RunAccess.can_start(GameState.profile, _run_character_id, RoundTableHeroes.active_hero()):
 		show_title()
 		FlowParts.call_if_present(_screen, &"show_access_error", [tr("UI_CHAR_TRIAL_COMPLETE")])
 		return
@@ -1425,7 +1483,6 @@ func _leave_current() -> void:
 		EventBus.game_paused.emit(false)
 		_music(&"set_ducked", [false])
 	_pause_open = false
-	_choice_open = false
 	_session_waiting = false
 	_story_before_pending = false
 	_page_story = null
@@ -1436,14 +1493,13 @@ func _leave_current() -> void:
 		_session.teardown()
 		_free_node(_session)
 		_session = null
-	for node in [_commerce_panel, _equipment_screen, _hud, _trick_choice, _pause, _tutorial, _screen, _credits, _quit_dialog, _camp, _event_ui, _training]:
+	for node in [_commerce_panel, _equipment_screen, _hud, _pause, _tutorial, _screen, _credits, _quit_dialog, _camp, _event_ui, _training]:
 		_free_node(node)
 	_equipment_screen = null
 	_commerce_panel = null
 	_event_ui = null
 	_training = null
 	_hud = null
-	_trick_choice = null
 	_pause = null
 	_tutorial = null
 	_screen = null
@@ -1636,14 +1692,14 @@ func _play_page_story() -> void:
 	if script.id == &"prologue" and DisplayServer.get_name() != "headless" and not GameState.story_seen.get(&"excalibur_pull", false):
 		var pull := ExcaliburPullOverlay.new()
 		pull.name = "ExcaliburPullOverlay"
-		_overlay_layer.add_child(pull)
-		var done := false
+		# Keep the prompt and its input lifetime scoped to this story page.
+		_screen.add_child(pull)
 		var finish_pull := func() -> void:
-			if done:
+			if state != State.STORY or not is_instance_valid(_screen) or not _screen.is_ancestor_of(pull) \
+					or GameState.story_seen.get(&"excalibur_pull", false):
 				return
-			done = true
 			GameState.story_seen[&"excalibur_pull"] = true
-			if state == State.STORY and then.is_valid():
+			if then.is_valid():
 				then.call()
 		pull.pulled.connect(finish_pull)
 		pull.skipped.connect(finish_pull)
@@ -1707,7 +1763,9 @@ func _maybe_show_tutorial() -> void:
 		return
 	_tutorial.name = "Tutorial"
 	_overlay_layer.add_child(_tutorial)
-	_overlay_layer.move_child(_tutorial, 0)     # 在把戲選擇與暫停畫面之下
+	if is_instance_valid(_hud) and "combat_readout" in _hud and _tutorial is Control:
+		_hud.combat_readout.follow_tutorial(_tutorial)
+	_overlay_layer.move_child(_tutorial, 0)     # 在抉擇事件與暫停畫面之下
 	FlowParts.connect_if_present(_tutorial, &"finished", _on_tutorial_finished)
 
 
@@ -1721,11 +1779,11 @@ func _on_tutorial_finished() -> void:
 # --- 暫停 ---
 
 func _apply_pause() -> void:
-	get_tree().paused = state == State.LEVEL and (_pause_open or _choice_open or _event_open)
+	get_tree().paused = state == State.LEVEL and (_pause_open or _event_open)
 
 
 func _open_pause() -> void:
-	if state != State.LEVEL or _pause_open or _choice_open or _event_open:
+	if state != State.LEVEL or _pause_open or _event_open:
 		return
 	_pause_open = true
 	_apply_pause()
@@ -1741,18 +1799,6 @@ func _close_pause() -> void:
 	EventBus.game_paused.emit(false)
 	_music(&"set_ducked", [false])
 	save_now()            # 暫停畫面可能改了音效、音樂、震動開關
-
-
-func _on_choice_opened() -> void:
-	PlayLog.visit_choice(true)
-	_choice_open = true
-	_apply_pause()
-
-
-func _on_choice_closed() -> void:
-	PlayLog.visit_choice(false)
-	_choice_open = false
-	_apply_pause()
 
 
 func _can_offer_echo() -> bool:
@@ -1786,26 +1832,54 @@ func _on_event_closed() -> void:
 	_apply_pause()
 
 
-## LevelSession:該出抉擇事件了。
-func _on_event_due(_index: int) -> void:
+func _production_events() -> bool:
+	return events != null and events.resource_path == LevelEventTable.DEFAULT_PATH
+
+
+func _story_event(level_id: StringName) -> LevelEvent:
+	if _production_events():
+		if level_id == &"1-1":
+			return null
+		var encounter := BuildRoutes.encounter_for(level_id)
+		if encounter != null:
+			return encounter
+	return events.event_for_level(level_id)
+
+
+## Keep optional bargains on the existing victory screen. The Continue button
+## always works without opening this panel or choosing a price.
+func _offer_supply_plan() -> void:
+	if not _production_events() or KingdomTrials.is_trial_active() or is_endless():
+		return
+	var next := chapter.get_level(_level_index + 1)
+	if next == null and not is_final_chapter(_run_chapter):
+		var following := get_chapter_data(_run_chapter + 1)
+		if following != null:
+			next = following.get_level(0)
+	if next == null or events.trigger_wave(next) < 0:
+		return
+	var encounter := _story_event(next.id)
+	if encounter != null:
+		var shield := next.id == &"1-2" and _run_difficulty != HARD and next.waves.size() > 1 \
+				and not next.waves[1].shield_echo_spawns.is_empty()
+		FlowParts.call_if_present(_screen, &"set_supply_plan", [next.id, encounter, shield])
+
+
+func _on_event_due(index: int) -> void:
 	if state != State.LEVEL or events == null or _session == null:
 		return
-	var event: LevelEvent = null
+	var event: LevelEvent
 	if is_endless():
 		event = events.random_endless(_event_rng, _last_endless_event)
 		if event != null:
 			_last_endless_event = event.id
 	else:
-		event = events.event_for_level(_session.level.id)
-		# Override only the production first-chapter table. Custom test/lab tables
-		# and later chapters/endless keep their existing event contract.
-		if events.resource_path == LevelEventTable.DEFAULT_PATH:
-			if _session.level.id == &"1-1":
-				return
-			var encounter := BuildRoutes.encounter_for(_session.level.id)
-			if encounter != null:
-				event = encounter
-	level_events.offer(event)
+		event = _story_event(_session.level.id)
+	if _production_events():
+		level_events.resolve_supply(event, _supply_choice, index if is_endless() else 0)
+	else:
+		# Custom lab tables still exercise the manual event UI.
+		level_events.offer(event)
 
 
 # --- 復活(v2.4 BV4) ---
@@ -1815,9 +1889,9 @@ func _on_failure_revive() -> void:
 	if state != State.FAILURE or not _last_result.get("can_revive", false) or _session == null:
 		return
 	var cost := int(_last_result.get("revive_cost", 0))
-	if not _can_revive(cost) or not rewards.spend(cost):
+	if cost < 0 or not _can_revive(cost):
 		return
-	_perform_revive()
+	_perform_revive(cost)
 
 
 ## 失敗畫面的 free_revive_pressed:免廣告特權／激勵免費復活，不扣零食。
@@ -1827,12 +1901,30 @@ func _on_failure_free_revive() -> void:
 	_perform_revive()
 
 
-func _perform_revive() -> void:
+func _perform_revive(cost: int = 0) -> void:
+	# Write the wallet and the one-use endless permit together. A rejected write
+	# must not start combat, broadcast a spend, or discard the retry controls.
+	var result := SaveService.new(save_store).commit(_save_snapshot(), func(candidate: Dictionary) -> Dictionary:
+		# The live wallet can include treats earned since the story checkpoint.
+		candidate.snacks = maxi(0, int(candidate.snacks) - cost)
+		if not candidate.checkpoint.is_empty():
+			candidate.checkpoint.snacks = candidate.snacks
+		if is_endless() and not candidate.profile.endless_checkpoint.is_empty():
+			var run: Dictionary = candidate.profile.endless_checkpoint
+			run.downed = false
+			run.revive_used = true
+			run.progress.snacks = candidate.snacks
+		return {"ok": true})
+	if not result.ok:
+		if _screen.has_method(&"show_save_error"):
+			_screen.call(&"show_save_error")
+		return
 	_revive_used = true
-	if is_endless() and not GameState.profile.endless_checkpoint.is_empty():
-		GameState.profile.endless_checkpoint.downed = false
-		GameState.profile.endless_checkpoint.revive_used = true
-		GameState.profile.endless_checkpoint.progress.snacks = GameState.snacks
+	if is_endless():
+		GameState.profile.endless_checkpoint = result.saved.profile.endless_checkpoint
+	rewards.spend(cost)
+	if not _checkpoint.is_empty():
+		_checkpoint.snacks = result.saved.snacks
 	_free_node(_screen)
 	_screen = null
 	_freeze_world(false)
@@ -1847,7 +1939,8 @@ func _perform_revive() -> void:
 	_set_state(State.LEVEL)
 	FlowParts.call_if_present(_hud, &"resume_after_revive")
 	_music(&"play", [BOSS_MUSIC if _endless_boss_music else _level_track(_current_level())])
-	save_now()
+	if AppLifecycle.is_in_background():
+		_open_pause()
 
 
 ## 結算畫面的 2× 勝利金幣（免廣告特權直領／激勵廣告，每日上限 3 次，原子存檔）。
@@ -1989,6 +2082,8 @@ func _on_endless_wave_done(index: int) -> void:
 	rewards.add_snacks(amount)
 	if endless_data.hard_from_wave > 0 and index + 1 >= endless_data.hard_from_wave:
 		GameState.difficulty = HARD        # 之後出場的敵人用困難模式的倍數(A 線)
+	if _production_events() and endless_data.event_every > 0 and index % endless_data.event_every == 0:
+		_on_event_due(index)
 	EndlessSeason.record_wave(index)
 	_capture_endless_checkpoint(index)
 	save_now()                             # 存檔記下這一輪的波數(GameState.endless_best 倒下才更新)
@@ -2081,6 +2176,8 @@ func _on_training_gone(node: Node) -> void:
 # --- EventBus ---
 
 func _on_back_requested() -> void:
+	if AppLifecycle.is_in_background():
+		return
 	if is_instance_valid(_commerce_panel):
 		_commerce_panel.call("back")
 		return
@@ -2108,8 +2205,8 @@ func _on_back_requested() -> void:
 				_open_quit_dialog()
 			# iOS 與桌面:沒有「離開」這回事,略過。
 		State.LEVEL:
-			if _choice_open or _event_open:
-				return            # 正在選把戲或抉擇事件:返回鍵無效
+			if _event_open:
+				return            # 正在選擇事件:返回鍵無效
 			if _pause_open:
 				if _pause != null and _pause.has_method(&"back_from_guide") and _pause.call(&"back_from_guide"):
 					return
@@ -2123,14 +2220,14 @@ func _on_back_requested() -> void:
 func _on_app_backgrounded() -> void:
 	# 先存檔(同步完成),再暫停。
 	save_now()
-	if state == State.LEVEL and not _choice_open and not _event_open:
+	if state == State.LEVEL and not _event_open:
 		_open_pause()
 	elif state == State.SWITCHING:
 		_pause_when_ready = true        # 轉場完成、進入關卡時立即暫停
 
 
 func _on_resume_requested() -> void:
-	if state == State.LEVEL:
+	if state == State.LEVEL and not AppLifecycle.is_in_background():
 		_close_pause()
 
 
@@ -2471,6 +2568,8 @@ func _on_results_continue() -> void:
 	if KingdomTrials.is_trial_active():
 		_go(show_title)
 		return
+	if _screen != null and _screen.has_method(&"get_supply_plan"):
+		_next_plan = _screen.call(&"get_supply_plan")
 	if _last_result.get("is_final", false):
 		_go(_finish_chapter)
 	elif _last_result.get("next_is_camp", false):
@@ -2693,7 +2792,7 @@ func _close_commerce() -> void:
 			focus.grab_focus()
 
 func _switch_commerce_save() -> void:
-	if purchases.is_busy():
+	if EntitlementResolver.offline_ios() or purchases.is_busy():
 		return
 	if not save_now():
 		if _commerce_panel is ShopPanel:
@@ -2716,6 +2815,8 @@ func _mock_next_milestone() -> void:
 	_commerce_panel.show_result(result)
 
 func _queue_starter_invitation() -> void:
+	if EntitlementResolver.offline_ios():
+		return
 	var result_screen := _screen
 	await get_tree().create_timer(CommerceCatalog.RULES.starter_offer_delay_seconds).timeout
 	if not is_inside_tree() or not is_instance_valid(result_screen) or result_screen != _screen:
@@ -2727,7 +2828,7 @@ func _queue_starter_invitation() -> void:
 
 func _starter_available() -> bool:
 	var profile := GameState.profile
-	return (state == State.RESULTS and not _switching and _commerce_panel == null
+	return (not EntitlementResolver.offline_ios() and state == State.RESULTS and not _switching and _commerce_panel == null
 			and not _clear_record.get("save_pending", false)
 			and profile.commerce.completed_play_seconds >= CommerceCatalog.RULES.starter_offer_min_seconds
 			and not profile.commerce.starter_offer_seen and CommerceCatalog.starter_eligible(profile)

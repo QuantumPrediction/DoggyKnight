@@ -26,6 +26,7 @@
     .controls { display: flex; flex-direction: column; justify-content: center; padding: clamp(1rem,3vw,2rem); min-width: 0; }
     h2 { line-height: 1.25; font-size: clamp(1.5rem,3.5vw,2.25rem); margin: .4rem 0 1rem; }
     audio { width: 100%; min-width: 0; }
+    .rest { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .4rem 1.5rem; margin-top: 1rem; }
     .shelf { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
     .chapter { min-width: 0; }
     .chapter header { gap: .8rem; padding-bottom: .6rem; border-bottom: 1px solid var(--line); }
@@ -54,7 +55,7 @@
 <body>
   <main>
     <nav><span class="brand">黃金騎士</span><a href="../">進入遊戲</a></nav>
-    <div class="intro"><h1>六章配樂</h1><p>探索與頭目戰的十二首樂曲，另附<a href="#combat">戰鬥聲音試聽</a>。</p></div>
+    <div class="intro"><h1>六章配樂</h1><p>在營火旁聽一段笛聲，或重溫六章冒險與頭目交鋒。另有<a href="#combat">戰鬥聲音試聽</a>。</p></div>
     <section class="player" aria-label="試聽播放器">
       <img id="art" src="chapter-1.webp" alt="">
       <div class="controls">
@@ -63,6 +64,7 @@
         <p id="error" class="error" role="status"></p>
       </div>
     </section>
+    <section class="rest" aria-label="休息與出發">{{REST}}</section>
     <div class="shelf" aria-label="六章曲目">{{TRACKS}}</div>
     <section id="combat" aria-labelledby="combat-name">
       <h2 id="combat-name">戰鬥聲音</h2><p>點一下聽原聲，再點一次可重聽。遊戲中也可暫停試聽。</p>
@@ -76,7 +78,7 @@
     const audio = document.querySelector('#audio');
     const error = document.querySelector('#error');
     const songs = [...document.querySelectorAll('[data-cue]')];
-    let selected = songs[0];
+    let selected = songs.find(song => song.dataset.cue === 'field');
     selected.setAttribute('aria-pressed', 'true');
     for (const song of songs) {
       song.addEventListener('click', () => {
@@ -87,7 +89,7 @@
           song.setAttribute('aria-pressed', 'true');
           const {cue, chapter, place, kind, title} = song.dataset;
           const art = document.querySelector('#art');
-          art.src = (sample ? cue : 'chapter-' + chapter) + '.webp';
+          art.src = song.dataset.cover || (sample ? cue : 'chapter-' + chapter) + '.webp';
           art.className = sample ? 'pose' : '';
           document.querySelector('#place').textContent = place + ' · ' + kind;
           document.querySelector('#name').textContent = title;

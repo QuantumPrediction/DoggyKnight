@@ -2,12 +2,12 @@ class_name FishMinigameConfig
 extends MinigameConfig
 ## 「接住跳跳魚」的可調數值(v2.7 DW3)。實際數值在 fish_config.tres。
 ##
-## 玩法:魚從上面的海裡跳出來,落向沙灘;金毛頭上頂著黃金狗碗,玩家左右拖曳讓金毛去接。
+## 魚一條條躍出水面，玩家跟著魚影左右拖曳，讓金毛跑去接魚。
 ## 魚要落下的地方先出現影子(看影子就知道要去哪裡)。金色的魚分數多;舊靴子不要接(接到會「呸!」、連續中斷)。
 ## 分數 = 得到的點數 ÷ 這一局最多能拿的點數 × 100(0 至 100 分),所以每局魚的數目不同也公平。
 
 @export_group("魚的時間表")
-## 第一條魚在開始後幾秒落到碗的高度。
+## 第一條魚在開始後幾秒落到接魚高度。
 @export var first_land_sec: float = 1.8
 ## 最後一條魚離時間到至少幾秒(時間到之前全部落地)。
 @export var last_land_margin_sec: float = 0.4
@@ -37,9 +37,9 @@ extends MinigameConfig
 @export_group("金毛與判定")
 ## 金毛左右移動的最快速度(邏輯像素/秒)。
 @export var goldie_speed: float = 260.0
-## 金毛離安全區左右邊緣至少多遠(碗不會出畫面;也不用把手指拖到系統手勢區)。
+## 金毛離安全區左右邊緣至少多遠(讓落點留在畫面內，也不用把手指拖到系統手勢區)。
 @export var edge_margin: float = 22.0
-## 魚落到碗的高度時,和碗的中心相差多少以內算接到;更近算「完美!」。
+## 魚落到接魚高度時,和金毛的中心相差多少以內算接到;更近算「完美!」。
 @export var catch_half_width: float = 13.0
 @export var perfect_half_width: float = 4.0
 @export var fish_points: int = 10
@@ -57,10 +57,11 @@ extends MinigameConfig
 @export var feet_bottom_margin: float = 40.0
 ## 可以拖曳的範圍離安全區底邊多遠。
 @export var touch_bottom_margin: float = 24.0
-@export var goldie_frames: SpriteFrames
-@export var goldie_scale: float = 2.0
-## 碗相對金毛圖中心的位置(頂在頭上)。
-@export var bowl_offset: Vector2 = Vector2(0, -27)
+## 金毛接魚圖集的每格為 384 像素，預設顯示為 64 邏輯像素。
+@export var goldie_scale: float = 1.0 / 6.0
+## 固定判定高度與動作分開，跳躍不會改變落點或計分。
+@export var catch_height: float = 65.0
+@export var jump_height: float = 13.0
 
 @export_group("演出")
 @export var catch_sfx: StringName = &"snack"
@@ -72,8 +73,8 @@ extends MinigameConfig
 @export var catch_fx: PackedScene
 ## 開始後幾秒內還顯示「怎樣玩」的提示文字。
 @export var hint_play_sec: float = 2.0
-## 碗裡最多畫幾條魚(接越多堆越高)。
-@export var bowl_pile_max: int = 6
+## 畫面下方保留最近接到的魚。
+@export_range(1, 6) var history_limit: int = 6
 
 @export_group("場景(依章)")
 ## 依章換顏色與裝飾:章 → {欄位: 顏色}。欄位:sky_color、sea_color、sea_light_color、sand_color、
