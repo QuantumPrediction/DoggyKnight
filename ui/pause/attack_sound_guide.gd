@@ -50,6 +50,10 @@ func _ready() -> void:
 		button.pressed.connect(_select.bind(id, true))
 		add_child(button)
 		_buttons.append(button)
+	var counter := UiKit.wrapped_label(tr("UI_THREAT_SWORD_STAR"), 0, &"LabelSoft", HORIZONTAL_ALIGNMENT_CENTER)
+	counter.name = "SwordStar"
+	counter.add_theme_font_size_override(&"font_size", 8)
+	add_child(counter)
 	_muted = UiKit.label(tr("UI_DESK_MUTED"), &"LabelSoft")
 	_muted.add_theme_font_size_override(&"font_size", 9)
 	add_child(_muted)

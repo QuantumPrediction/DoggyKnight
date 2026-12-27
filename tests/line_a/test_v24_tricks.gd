@@ -307,3 +307,58 @@ func test_evolution_has_a_visual_flourish() -> void:
 	assert_true(get_tree().get_nodes_in_group(RingFx.GROUP).size() > rings_before, "進化時有光圈")
 	assert_eq(player.abilities.stacks(&"bark"), 0)
 	assert_eq(player.abilities.stacks(&"lion_roar"), 1)
+
+
+func test_auto_pounce_waits_out_warning_and_protects_actual_landing() -> void:
+	for id: StringName in [&"pounce", &"meteor_pounce"]:
+		GameState.active_tricks.assign([id])
+		make_arena()
+		player.set_physics_process(false)
+		player.set_move_override(Vector2.ZERO)
+		var start := player.global_position
+		var enemy := spawn(&"scarecrow_elite", start + Vector2(0, -54))
+		enemy.set_physics_process(false)
+		var warning := AttackTelegraph.make_circle(9.0)
+		arena.add_child(warning)
+		warning.global_position = enemy.global_position + Vector2(0, 14)
+		assert_false(player._try_pounce())
+		assert_true(player.abilities.active_pounce().is_ready())
+		assert_eq(player.global_position, start)
+		warning.hide()
+		assert_true(player._try_pounce())
+		assert_false(player.abilities.active_pounce().is_ready())
+		# Land with no remaining airborne protection.
+		player._tick_feedback(0.4)
+		player._tick_pounce(0.4)
+		assert_true(player.global_position.distance_to(start) > 20.0)
+		var before := GameState.vigor
+		player.take_damage(10)
+		assert_eq(GameState.vigor, before)
+		assert_eq(player.perfect_dodge_count, 0)
+		player._tick_feedback(TUNING.pounce_landing_guard + STEP)
+		player.take_damage(10)
+		assert_true(GameState.vigor < before)
+		remove_child(arena)
+		arena.queue_free()
+		GameState.reset_run()
+		await wait_frames(1)
+
+
+func test_dash_breaks_recoil_on_first_tick_without_resetting_attack_or_enemy() -> void:
+	make_arena()
+	player.set_physics_process(false)
+	var start := player.global_position
+	var enemy := spawn(&"scarecrow_elite", start + Vector2(0, -18))
+	enemy.set_physics_process(false)
+	player._attack_target = enemy
+	player._swing()
+	assert_true(player._hitstop_left > 0.0)
+	var cooldown := player._attack_cooldown
+	player.set_move_override(Vector2.RIGHT)
+	assert_true(player.request_dash())
+	assert_eq(player._attack_cooldown, cooldown)
+	assert_eq(player._hitstop_left, 0.0)
+	assert_true(enemy._hitstop_left > 0.0)
+	player._physics_process(STEP)
+	assert_true(player.global_position.x > start.x)
+	assert_false(player.request_dash())

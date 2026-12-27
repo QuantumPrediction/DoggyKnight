@@ -9,7 +9,6 @@ const RESPONSE_TICKS: int = 96
 
 var response: String = "skip"
 var borrow: bool = false
-var route_tested: bool = false
 var epoch: int = -1
 var first: Dictionary = {}
 var counts: Dictionary = {}
@@ -77,6 +76,14 @@ func _run() -> void:
 	var chooser: HeroClassSelect = title.get_class_select()
 	_click_control(chooser.choices[HeroClasses.IDS.find(hero_class)])
 	await _frames(12)
+	_note("route_prompt")
+	_click_control(chooser.route_buttons[route_choice])
+	await _frames(4)
+	if chooser.selected_route != StringName(BuildRoutes.event_for(hero_class).get_option(route_choice).effects.route):
+		push_error("Style button did not accept the viewport click")
+		get_tree().quit(2)
+		return
+	_note("route_confirmed")
 	_note("class_confirm")
 	_click_control(chooser.reinforced_button if OS.get_cmdline_user_args().has("--reinforced") else chooser.confirm_button)
 	while _tick() < MAX_TICKS:
@@ -101,6 +108,8 @@ func _run() -> void:
 					final_outcome = "third_room_complete"
 					break
 				else:
+					if result.level_id == &"1-1":
+						await _plan_shield()
 					await super._on_results()
 			FlowMain.State.CAMP:
 				await _play_camp()
@@ -340,40 +349,26 @@ func _click_control(button: BaseButton) -> void:
 		button.get_viewport().push_input(event, true)
 
 
-func _play_level() -> void:
-	if not route_tested and flow.is_event_open() and BuildRoutes.is_route_event(flow.level_events.get_open_id()):
-		route_tested = true
-		var menu := flow.get_trick_choice()
-		_note("route_prompt")
-		# Normal route cards reject clicks for 0.45 wall seconds. At fixed FPS the
-		# engine can run faster than wall time. Give *both* clocks time to settle.
-		await _frames(36)
-		OS.delay_msec(470)
-		var toggle := menu.find_child("ShieldEcho", true, false) as BaseButton
-		if toggle != null and toggle.is_visible_in_tree():
-			_note("borrow_offered", "on" if toggle.button_pressed else "off")
-			await _frames(1)
-			if borrow and not toggle.button_pressed:
-				_click_control(toggle)
-				if toggle.button_pressed:
-					_note("borrow_checked")
-		else:
-			await _frames(1)
-		var card := menu.find_child("Card" + str(route_choice), true, false) as BaseButton
-		if toggle != null and toggle.is_visible_in_tree() and borrow and not toggle.button_pressed:
+func _plan_shield() -> void:
+	await _frames(45)
+	var plan := flow.get_screen().get("supply_plan") as VBoxContainer
+	var opener := plan.find_child("NextSupplies", true, false) as BaseButton
+	_click_control(opener)
+	await _frames(8)
+	var toggle := plan.find_child("ShieldEcho", true, false) as BaseButton
+	if toggle == null or not toggle.is_visible_in_tree():
+		push_error("Missing shield option on the first report")
+		get_tree().quit(2)
+		return
+	_note("borrow_offered", "on" if toggle.button_pressed else "off")
+	if borrow:
+		_click_control(toggle)
+		await _frames(2)
+		if not toggle.button_pressed:
 			push_error("Shield option did not accept the viewport click")
 			get_tree().quit(2)
 			return
-		await _frames(1) # Render the selected toggle before the normal route card closes.
-		if card != null and card.is_visible_in_tree():
-			_click_control(card)
-		if not flow.is_event_open():
-			_note("route_confirmed")
-		else:
-			push_error("Route button did not accept the viewport click")
-			get_tree().quit(2)
-		return
-	await super()
+		_note("borrow_checked")
 
 
 func _steer() -> void:

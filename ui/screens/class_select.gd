@@ -51,6 +51,12 @@ var _wardrobe_buttons: Array[Button] = []
 var _rt_row: HBoxContainer
 var _rt_buttons: Array[Button] = []
 var _preview_rt: StringName = &""
+var route_buttons: Array[Button] = []
+var selected_route: StringName = &""
+var _route_notes: Label
+var _route_options: Array[EventOption] = []
+var _route_preview: Dictionary = {}
+var _notes_scroll: ScrollContainer
 
 const PAD_ACTIONS := {
 	JOY_BUTTON_A: &"ui_accept", JOY_BUTTON_DPAD_LEFT: &"ui_left", JOY_BUTTON_DPAD_RIGHT: &"ui_right",
@@ -91,6 +97,7 @@ func _ready() -> void:
 	page.add_child(_portrait)
 	# Keep every departure reachable on short displays; only the written field notes scroll.
 	var scroll := ScrollContainer.new()
+	_notes_scroll = scroll
 	scroll.name = "FieldNotes"
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -109,6 +116,29 @@ func _ready() -> void:
 	notes.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	notes.add_theme_constant_override(&"separation", 2)
 	scroll.add_child(notes)
+	# Styles are available without a second modal or an extra confirmation.
+	var style_row := HBoxContainer.new()
+	style_row.name = "BattleStyles"
+	style_row.add_theme_constant_override(&"separation", 4)
+	notes.add_child(style_row)
+	for i in 2:
+		var style := UiKit.button("", &"ButtonAlt", Vector2(0, 24))
+		style.name = "Style%d" % i
+		style.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		style.add_theme_font_size_override(&"font_size", 8)
+		style.add_theme_constant_override(&"icon_max_width", 13)
+		style.add_theme_constant_override(&"h_separation", 2)
+		style.pressed.connect(_pick_route.bind(i))
+		style_row.add_child(style)
+		route_buttons.append(style)
+	_route_notes = UiKit.wrapped_label("", 0, &"LabelSoft", HORIZONTAL_ALIGNMENT_CENTER)
+	_route_notes.name = "StyleDescription"
+	_route_notes.add_theme_font_size_override(&"font_size", 8)
+	notes.add_child(_route_notes)
+	var style_end := HSeparator.new()
+	style_end.custom_minimum_size.y = 9
+	style_end.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	notes.add_child(style_end)
 	_rt_row = HBoxContainer.new()
 	_rt_row.name = "RoundTableBar"
 	_rt_row.add_theme_constant_override(&"separation", 3)
@@ -213,6 +243,7 @@ func _ready() -> void:
 
 func _bind_focus() -> void:
 	var order: Array[Button] = choices.duplicate()
+	order.append_array(route_buttons)
 	# 圓桌英雄的按鈕也要能用手把的十字鍵走到(v1.4)。
 	if _rt_row != null and _rt_row.visible:
 		for rt_button in _rt_buttons:
@@ -384,6 +415,30 @@ func _fact_value(title: String) -> Label:
 	contents.add_child(value)
 	return value
 
+func _show_routes(hero: StringName) -> void:
+	_route_options = BuildRoutes.event_for(hero).options
+	var saved: StringName = _route_preview.get(hero, ProfileState.preferred_route(GameState.profile, hero))
+	_pick_route(1 if StringName(_route_options[1].effects.route) == saved else 0)
+	_notes_scroll.scroll_vertical = 0
+
+
+func _pick_route(index: int) -> void:
+	var option := _route_options[index]
+	selected_route = StringName(option.effects.route)
+	_route_preview[BuildRoutes.get_route(selected_route).hero] = selected_route
+	var evolution := BuildRoutes.get_route(selected_route).signature_evolution()
+	_route_notes.text = tr(option.desc)
+	if evolution != &"":
+		_route_notes.text += "\n→  " + tr(EvolutionInfo.name_key(evolution))
+	for i in route_buttons.size():
+		var button := route_buttons[i]
+		var item := _route_options[i]
+		button.theme_type_variation = &"" if i == index else &"ButtonAlt"
+		button.text = ("✓ " if i == index else "") + tr(item.title)
+		button.icon = load(item.icon) if not item.icon.is_empty() else null
+		button.accessibility_name = tr("UI_ROUTE_TITLE") + " · " + button.text + " · " + tr(item.desc)
+
+
 func select(id: StringName) -> void:
 	var active_rt := id if RoundTableHeroes.known(id) else &""
 	var unlocked := RoundTableHeroes.is_unlocked(active_rt, GameState.chapters_cleared, rt_state_path)
@@ -399,6 +454,7 @@ func select(id: StringName) -> void:
 		reinforced_button.focus_neighbor_top = reinforced_button.get_path_to(current_tab)
 	var character := Characters.get_data(selected)
 	var data := HeroClasses.get_data(character.archetype)
+	_show_routes(character.archetype)
 	if active_rt != &"" and RoundTableHeroes.has_art(active_rt):
 		var sp := RoundTableHeroes.spec(active_rt)
 		_portrait.texture = RoundTableHeroes.banner_texture(active_rt)

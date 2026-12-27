@@ -8,6 +8,9 @@ extends Node
 ## 沒有事件介面(has_ui = false)時,等 auto_pick_delay 秒(真實時間)自動選第一項(梅林的祝福)。
 ## 選項附送的把戲在事件關閉前自動套用，無需再選一次。
 
+## Production supplies never open the legacy modal. Index -1 means both
+## options carry a price and the player did not opt in on the last report.
+signal supply_applied(event_id: StringName, index: int)
 signal event_opened()
 signal choice_applied(event_id: StringName)
 signal event_closed()
@@ -21,6 +24,7 @@ var auto_pick_delay: float = 0.5
 ## 這一關選過的事件:{"id": 事件 id, "option": 索引, "tone": "merlin"|"morgana"}(結算用;沒有時為空)。
 var last_choice: Dictionary = {}
 
+var _settled_wave: int = -1
 var _open: LevelEvent
 var _serial: int = 0
 
@@ -69,6 +73,52 @@ func cancel() -> void:
 func reset_level() -> void:
 	cancel()
 	last_choice = {}
+	_settled_wave = -1
+
+
+## Only known benefits qualify. Never infer consent from the first slot or tone.
+static func safe_option(event: LevelEvent) -> int:
+	for index in event.options.size():
+		var option := event.get_option(index)
+		if option != null and option.tone == "merlin" and _free_effects(option.effects):
+			return index
+	return -1
+
+
+static func _free_effects(effects: Dictionary, stats: bool = false) -> bool:
+	if effects.is_empty():
+		return false
+	for key in effects:
+		var value: Variant = effects[key]
+		if not stats and key == "stats" and value is Dictionary:
+			if not _free_effects(value, true):
+				return false
+			continue
+		if not (value is int or value is float) or not is_finite(float(value)):
+			return false
+		if stats and key in ["attack_interval", "damage_taken_mult"]:
+			if value > 0:
+				return false
+			continue
+		var allowed := ["attack_damage", "attack_range", "move_speed", "exp_mult", "pickup_radius", "max_vigor"] \
+				if stats else ["heal_ratio", "snacks", "bonus_trick_levels", "trick_choices"]
+		if key not in allowed or value < 0:
+			return false
+	return true
+
+
+## An explicit choice belongs to the next encounter only. Otherwise a safe
+## option is applied automatically. Ignore duplicate or out-of-order callbacks.
+func resolve_supply(event: LevelEvent, planned: int, wave: int) -> void:
+	if event == null or wave <= _settled_wave or _open != null:
+		return
+	_settled_wave = wave
+	var index := planned if event.get_option(planned) != null else safe_option(event)
+	var option := event.get_option(index)
+	if option != null:
+		last_choice = {"id": event.id, "option": index, "tone": option.tone}
+		apply(option)
+	supply_applied.emit(event.id, index)
 
 
 ## 選一個選項(測試、沙盒與試玩機器人也可以直接呼叫)。傳回是否有套用。

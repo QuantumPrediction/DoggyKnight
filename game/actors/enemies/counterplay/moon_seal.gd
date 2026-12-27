@@ -29,6 +29,7 @@ func _arrive() -> void:
 	_reader = null
 	if sealed:
 		_phase_left += rest(seal_recovery_bonus)
+		offer_riposte(_phase_left)
 		_cue.mark(global_position, body_radius + 4, &"BOSS_SEAL_OPEN", true)
 	else:
 		_cue.clear()

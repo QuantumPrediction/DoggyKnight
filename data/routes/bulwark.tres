@@ -10,4 +10,5 @@ title = "ROUTE_BULWARK_NAME"
 description = "ROUTE_BULWARK_DESC"
 starter = &"bark"
 preferred = Array[StringName]([&"bark", &"sit"])
+techniques = Array[StringName]([&"starfall", &"arc_rune"])
 modifiers = {"damage_taken_mult": -0.1, "move_speed": -0.08}

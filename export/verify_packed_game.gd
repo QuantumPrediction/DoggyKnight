@@ -225,6 +225,15 @@ func _check() -> void:
 			push_error("Packed enemy cue differs from the original: " + path)
 			quit(1)
 			return
+	for location: String in ["title", "camp", "story"]:
+		var cue_file := "assets/music/%s.ogg" % location
+		var included := load("res://" + cue_file) as AudioStreamOggVorbis
+		var reference_cue := AudioStreamOggVorbis.load_from_file(source_root.path_join(cue_file))
+		if included == null or reference_cue == null or not _same_audio(included, reference_cue):
+			push_error("Packed rest music differs from the master: " + cue_file)
+			quit(1)
+			return
+		score_layers += 1
 	for chapter in range(1, 7):
 		var suffix := "" if chapter == 1 else "_%d" % chapter
 		for kind: String in ["field", "boss"]:

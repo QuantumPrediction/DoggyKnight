@@ -85,6 +85,7 @@ func test_returning_lash_retargets_then_rewards_a_late_sidestep() -> void:
 	boss._lash()
 	boss._ai(boss.whip_travel_time + 0.001)
 	assert_eq(boss._whip_cue, &"", "no opening between the two lashes")
+	assert_false(boss.is_priority_target())
 	player.global_position += Vector2(0, 24)
 	player.invuln_left = 0.0
 	boss._ai(boss._phase_left + 0.001)
@@ -97,6 +98,7 @@ func test_returning_lash_retargets_then_rewards_a_late_sidestep() -> void:
 	boss._ai(boss.whip_travel_time)
 	assert_eq(GameState.vigor, vigor, "even after release the distant tip can be evaded")
 	assert_eq(boss._whip_cue, &"opening")
+	assert_true(boss.is_priority_target())
 	assert_almost_eq(boss._phase_left, boss.rest(boss.whip_recover) + boss.rest(boss.missed_return_opening))
 	boss._ai(boss._phase_left + 0.001)
 	assert_eq(boss._whip_cue, &"")

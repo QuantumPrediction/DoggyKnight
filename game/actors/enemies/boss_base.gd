@@ -31,6 +31,10 @@ var boss_phase: int = 1
 var defeated: bool = false                       ## 生命歸零,正在播倒下演出(或已經倒下)
 var appeared: bool = false                       ## 已經發過 boss_appeared
 
+const RiposteMark := preload("res://game/actors/enemies/counterplay/riposte_mark.gd")
+const RIPOSTE_SCENE := preload("res://game/actors/enemies/counterplay/riposte_mark.tscn")
+var _riposte: RiposteMark
+var _interrupting_for_stun := false
 var _summons: Array[Node] = []
 var _defeat_left: float = -1.0
 var _defeat_total: float = 0.85
@@ -85,10 +89,22 @@ func is_targetable() -> bool:
 	return super() and not is_invulnerable()
 
 
+## A critical number rises about 14 px and needs 10 px for its ink. Keep the
+## arc below the boss bar even when a tall sprite reaches the top rail.
+func number_anchor() -> Vector2:
+	var point := super()
+	point.y = maxf(point.y, Layout.ARENA_RECT.position.y + 24.0)
+	return point
+
+
 func stun(duration: float) -> void:
 	if defeated:
 		return
+	# Gawain's hammer hits and then stuns. It may interrupt the boss, but must
+	# not erase an earned counter while the hero is moving into melee range.
+	_interrupting_for_stun = true
 	super(duration * (1.0 - stun_resist))
+	_interrupting_for_stun = false
 
 
 func apply_hitstop(duration: float) -> void:
@@ -105,6 +121,45 @@ func _tell_time(base: float) -> float:
 ## 第二階段的動作速度倍數(不含難度;資料裡的 move_speed 已經乘過難度)。
 func _speed_mult() -> float:
 	return phase2_speed_mult if boss_phase >= 2 else 1.0
+
+
+## One hero strike can cash in a successful manoeuvre. Pet attacks, hazards and
+## the dragons' reflected breath must not consume it. Use the normal damage path,
+## so a phase threshold, defeat, loot and boss bar update still happen only once.
+func offer_riposte(seconds: float) -> void:
+	if not is_targetable() or seconds <= 0.0:
+		return
+	if _riposte == null:
+		_riposte = RIPOSTE_SCENE.instantiate() as RiposteMark
+		add_child(_riposte)
+	_riposte.arm(seconds, global_position)
+	_riposte.advance(0.0, global_position, body_radius)
+
+
+func is_priority_target() -> bool:
+	return _riposte != null and _riposte.left > 0.0 and is_targetable()
+
+
+func hit(amount: int, from_position: Vector2, knockback_speed: float,
+		style: DamageNumber.Style = DamageNumber.Style.NORMAL) -> void:
+	if amount <= 0 or style == DamageNumber.Style.ALLY or not is_priority_target():
+		super(amount, from_position, knockback_speed, style)
+		return
+	var extra := _riposte.spend(amount, max_hp)
+	_on_riposte()
+	super(amount + extra, from_position, knockback_speed, DamageNumber.Style.CRIT)
+	CombatFx.particles(self, &"star_burst", global_position - Vector2(0, body_radius))
+	CombatFx.sfx(&"crit", &"hit", -4.0)
+
+
+func _on_riposte() -> void:
+	pass
+
+
+func _cancel_attack() -> void:
+	if _riposte != null and not _interrupting_for_stun:
+		_riposte.clear()
+	super()
 
 
 # --- 生命與第二階段 -----------------------------------------------------------------
@@ -161,6 +216,8 @@ func _tick_custom(delta: float) -> bool:
 	if defeated:
 		_tick_defeat()
 		return true
+	if _riposte != null and _riposte.visible:
+		_riposte.advance(delta, global_position, body_radius)
 	return _tick_boss(delta)
 
 

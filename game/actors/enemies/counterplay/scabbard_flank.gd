@@ -24,6 +24,9 @@ func hit(amount: int, from_position: Vector2, knockback_speed: float, style: Dam
 		amount += roundi(amount * flank_shield_bonus)
 	super(amount, from_position, knockback_speed, style)
 	if flank:
+		_end_shield_call()
+		if not shield_up and is_break_stunned():
+			offer_riposte(_phase_left)
 		_feedback_left = 0.65
 		_cue.mark(global_position, body_radius + 3, &"BOSS_FLANK_CHIP" if shield_up else &"BOSS_FLANK_BREAK", true)
 
@@ -34,7 +37,7 @@ func _tick_boss(delta: float) -> bool:
 	_feedback_left = maxf(0.0, _feedback_left - delta)
 	if _feedback_left > 0.0:
 		return busy
-	if not shield_up:
+	if not shield_up or is_instance_valid(_shield_call):
 		_cue.clear()
 		return busy
 	var nearest: Node2D

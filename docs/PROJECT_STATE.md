@@ -1,5 +1,13 @@
 # 《黃金騎士》目前進度
 
+## 2026-12-27 · 1.5.2 · 六流派與劍星反擊
+
+[草稿 #97](https://github.com/QuantumPrediction/DoggyKnight/pull/97) 延續 `fix/ios-release-readiness-152` 的 960a479。[本輪驗證及實拍](validation/knight-tempo/README.md)記錄兩階段的操作、配樂與測試範圍。下文 12 月 26 日的旅途事件及升級統計為舊版基準。
+
+- 出征可預選流派，跨章延續。戰鬥時升級、進化及免費補給直接套用。需要付出代價的選項只在前一關結算時主動選取。
+- 六流派各十二組固定獎勵通過。六章頭目各有反擊窗口，已檢查兩個直屏尺寸。新配樂覆蓋王城、營火、麥田、石橋、琉璃湖及終章頭目。完整關卡及回歸以本次提交的 CI 結果為準。
+- 試玩範圍包括原公開站及限定站，維持原權限。保留舊版指定驗收入口。未合併、未簽署、未上架。待真人試玩校準難度與聽感，實機及商店前置條件沿用下方紀錄。
+
 ## 2026-12-26 · 1.5.2 · 戰鬥自動進化
 
 [草稿 PR #97](https://github.com/QuantumPrediction/DoggyKnight/pull/97) · `fix/ios-release-readiness-152` · 遊戲版本 [2d35209](https://github.com/QuantumPrediction/DoggyKnight/commit/2d352094c6fee4870a85a17726cf2952d1412a13) · [畫面、逐關記錄和重跑方法](validation/ios-offline-152/README.md) · [發行清單](status/LINE_INT.md)

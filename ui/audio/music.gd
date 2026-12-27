@@ -2,7 +2,7 @@ extends Node
 ## 背景音樂(Autoload 名稱:Music)。DEV_PLAN 4.10、CP6。擁有者:C 線。
 ##
 ## 用法(任何線):Music.play(&"field")、Music.stop()、Music.set_ducked(true)、Music.refresh()
-## 六章戰鬥曲:tools/audio/render_chapter_scores.py;標題、營地與故事曲:tools/audio/compose_score.py。
+## 曲目來源見 assets/music/score_manifest.json。新錄音由 tools/audio/master_battle_loops.py 混音。
 ## 戰鬥另有等長的 <id>_pressure.ogg;舊 WAV 保留作相容後備與短曲。
 ## 找不到檔案時安靜略過,所以各線不必等 C 線。
 ##

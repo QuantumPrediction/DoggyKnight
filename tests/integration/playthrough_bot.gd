@@ -183,6 +183,8 @@ func _run() -> void:
 		flow._go(flow.start_frontier_hunt.bind(frontier))
 	else:
 		print("== 第 %d 章%s / %s ==" % [chapter, "(困難)" if hard else "", hero_class])
+		var route := BuildRoutes.event_for(GameState.hero_class).get_option(route_choice)
+		flow.get_screen().set(&"departure_route", StringName(route.effects.route))
 		flow.get_screen().emit_signal(&"new_game_pressed")
 	Engine.time_scale = speed
 	var started := Time.get_ticks_msec()
@@ -302,10 +304,8 @@ func _play_level() -> void:
 	if flow.is_pause_open():
 		return
 	if flow.is_choice_open():
-		await _shot_once("event_choice", "02_event_choice")
-		var choice := flow.get_trick_choice()
-		if choice != null and choice.visible:
-			choice.call(&"choose", _build_choice_index())
+		push_error("Unexpected blocking choice during combat")
+		AppLifecycle.request_quit(2)
 		return
 	var level_id := String(flow.get_session().level.id) if flow.get_session() != null else ""
 	if _level_clock > 6.0:
@@ -316,9 +316,6 @@ func _play_level() -> void:
 		await _shot_once("level_late_" + level_id, "01_level_%s_late" % level_id)
 	_press_ultimate_if_ready()
 	_steer()
-
-func _build_choice_index() -> int:
-	return route_choice if BuildRoutes.is_route_event(flow.level_events.get_open_id()) else 0
 
 
 func _press_ultimate_if_ready() -> void:

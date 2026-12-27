@@ -137,18 +137,21 @@ func test_endless_event_every_ten_waves() -> void:
 	make_flow(false, 1234, false, true)
 	await wait_frames(1)
 	var offered := watch_signal(EventBus.event_offered)
+	var supply := watch_signal(flow.level_events.supply_applied)
+	ProfileState.remember_route(GameState.profile, GameState.hero_class, &"vanguard")
 	assert_true(await _start_endless())
+	assert_eq(GameState.run_route, &"vanguard")
 	assert_true(await wait_until(func() -> bool:
 		if flow.state == FlowMain.State.LEVEL and not flow.is_event_open():
 			flow.get_arena().call(&"debug_kill_all")
-		return flow.is_event_open() or flow.get_session().waves_cleared > 10, 30.0))
-	assert_true(flow.is_event_open(), "第 10 波後有事件")
-	assert_true(get_tree().paused)
-	assert_eq(flow.get_session().waves_cleared, 10)
-	assert_eq(offered.count, 1, "前 9 波沒有事件")
-	assert_true(LevelEventTable.load_default().endless_pool.has(offered.last_args()[0]))
-	EventBus.event_chosen.emit(offered.last_args()[0], 0)
+		return supply.count > 0 or flow.is_event_open() or flow.get_session().waves_cleared > 10, 30.0))
+	assert_false(flow.is_event_open())
 	assert_false(get_tree().paused)
+	assert_eq(flow.get_session().waves_cleared, 10)
+	assert_eq(offered.count, 0)
+	assert_eq(supply.count, 1)
+	assert_true(LevelEventTable.load_default().endless_pool.has(supply.last_args()[0]))
+	assert_eq(supply.last_args()[1], 0)
 
 
 func test_endless_retry_starts_a_new_run_and_title_button_needs_chapter_cleared() -> void:

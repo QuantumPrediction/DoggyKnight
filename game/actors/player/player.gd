@@ -363,6 +363,10 @@ func request_dash() -> bool:
 		return false
 	if _dash_left > 0.0 or _dash_cooldown > 0.0:
 		return false
+	# Dash breaks the attacker's recoil immediately. Keep the hit enemy frozen
+	# and the normal interval between attacks intact.
+	_hitstop_left = 0.0
+	sprite.speed_scale = CombatFx.time_scale
 	_cancel_windup()
 	_cancel_pounce()
 	var move_in := get_move_input()
@@ -723,8 +727,8 @@ func _swing() -> void:
 	character_behavior.on_contact(contact, primary_id)
 	if did_crit:
 		_maybe_trigger_fire_solar_flare(contact)
-	if power and RoyalSynergies.has_synergy(GameState.active_tricks, &"comet_quake"):
-		_trigger_synergy_proc(&"comet_quake", contact, Color("ffba6b"), 32.0, 0.55)
+	if power:
+		trigger_comet_quake(contact)
 	add_loyalty(tuning.loyalty_per_hit * hits.size())
 	_hitstop_left = stop
 	sprite.speed_scale = 0.0
@@ -1141,24 +1145,31 @@ func _try_pounce() -> bool:
 	var target := _nearest_enemy(ability.reach())
 	if target == null:
 		return false
-	var distance := global_position.distance_to(target.global_position) - _radius_of(target)
+	var offset := target.global_position - global_position
+	var radius := _radius_of(target)
+	var distance := offset.length() - radius
+	var stop := ability_tuning.pounce_stop_distance + radius * 0.5
+	var landing := CombatMath.clamp_to_bounds(target.global_position - offset.normalized() * stop, _arena_margin)
+	# Auto pursuit must not spend its cooldown to carry a stationary player
+	# into a visible damage mark. Ordinary in-range swings can still proceed.
+	if get_tree().has_group(&"attack_warnings") and AttackTelegraph.warning_counts(
+			get_tree(), landing, tuning.body_radius).x > 0:
+		return false
 	if not ability.try_pounce(distance):
 		return false
-	_begin_pounce(target, ability)
+	_begin_pounce(target, ability, landing)
 	return true
 
 
-func _begin_pounce(target: Node2D, ability: PounceAbility) -> void:
+func _begin_pounce(target: Node2D, ability: PounceAbility, landing: Vector2) -> void:
 	_clear_stride()
 	_pounce_ability = ability
 	_pounce_target = target
 	_pounce_from = global_position
-	var dir := (target.global_position - global_position).normalized()
-	var stop := ability_tuning.pounce_stop_distance + _radius_of(target) * 0.5
-	_pounce_to = CombatMath.clamp_to_bounds(target.global_position - dir * stop, _arena_margin)
+	_pounce_to = landing
 	_pounce_total = maxf(0.05, ability.dash_time())
 	_pounce_left = _pounce_total
-	facing = dir
+	facing = _pounce_from.direction_to(target.global_position)
 	velocity = Vector2.ZERO
 	invuln_left = maxf(invuln_left, _pounce_total)
 	_cancel_windup()
@@ -1191,6 +1202,8 @@ func _land_pounce() -> void:
 	var ability := _pounce_ability
 	_pounce_ability = null
 	if ability != null:
+		# Cover the landing swing and the first step out. This is not a dodge.
+		invuln_left = maxf(invuln_left, ability_tuning.pounce_landing_guard)
 		ability.on_land()
 	if RoyalSynergies.has_synergy(GameState.active_tricks, &"thunder_pounce"):
 		_trigger_synergy_proc(&"thunder_pounce", global_position, Color("6fe6ff"), 44.0, 0.62)
@@ -1991,6 +2004,11 @@ func _trigger_synergy_proc(id: StringName, origin: Vector2, color: Color, radius
 		_record_synergy(id)
 		if not ControlsConfig.reduce_flashes():
 			CombatFx.ring(self, origin, 4.0, radius, 0.30, color, 1.6, true)
+
+
+func trigger_comet_quake(contact: Vector2) -> void:
+	if RoyalSynergies.has_synergy(GameState.active_tricks, &"comet_quake"):
+		_trigger_synergy_proc(&"comet_quake", contact, Color("ffba6b"), 32.0, 0.55)
 
 
 func trigger_sanctuary_star() -> void:

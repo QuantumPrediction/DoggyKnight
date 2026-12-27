@@ -91,6 +91,7 @@ var _slash_lengths: Array[float] = []
 var _marks: Array[Node2D] = []
 var _echo_points: Array[Vector2] = []
 var _shield_time: float = 0.0
+var _shield_call: SpeechBubble
 var _shield_cooldown_left: float = 0.0
 var _stun_dizzy: Node2D
 var _style: DamageNumber.Style = DamageNumber.Style.NORMAL
@@ -183,6 +184,7 @@ func _ai(delta: float) -> void:
 			queue_redraw()
 			if _phase_left <= 0.0:
 				_go_idle()
+				_request_help()
 		Phase.STUNNED:
 			desired_velocity = Vector2.ZERO
 			anim_state = &"hurt"
@@ -388,13 +390,28 @@ func raise_shield() -> void:
 	_play(&"guard", true)
 	CombatFx.ring(self, global_position, 6.0, 30.0, 0.4, Color(SCABBARD, 0.9), 2.0)
 	CombatFx.sfx(&"magic", &"boss_warning")
-	_say(tr(&"BOSS_MORDRED_SHIELD"), 1.2, self)
-	# 同伴喊一聲「交給我們!」:告訴玩家要靠同伴破盾。
+	_end_shield_call()
+	_shield_call = _say(tr(&"BOSS_MORDRED_SHIELD"), shield_raise_time, self)
+	queue_redraw()
+
+
+## Close allies used to answer over the boss and the first flank cue. Let them
+## answer when the guard can take damage, and yield to any successful impact.
+func _request_help() -> void:
+	_end_shield_call()
+	if not shield_up:
+		return
 	for node in get_tree().get_nodes_in_group(COMPANION_GROUP):
 		if node is Node2D:
-			_say(tr(&"COMPANION_SHIELD_CALL"), 1.2, node as Node2D)
+			_shield_call = _say(tr(&"COMPANION_SHIELD_CALL"), 1.2, node as Node2D)
 			break
-	queue_redraw()
+
+
+func _end_shield_call() -> void:
+	if is_instance_valid(_shield_call):
+		_shield_call.hide()
+		_shield_call.queue_free()
+	_shield_call = null
 
 
 func has_companions() -> bool:
@@ -417,6 +434,7 @@ func _tick_shield(delta: float) -> void:
 func _drop_shield(broken: bool) -> void:
 	if not shield_up:
 		return
+	_end_shield_call()
 	shield_up = false
 	shield_left = 0
 	_shield_cooldown_left = shield_regen_time
@@ -637,9 +655,9 @@ func is_fleeing() -> bool:
 
 # --- 共用 -----------------------------------------------------------------------
 
-func _say(text: String, lifetime: float, who: Node2D) -> void:
+func _say(text: String, lifetime: float, who: Node2D) -> SpeechBubble:
 	if who == null or not who.is_inside_tree():
-		return
+		return null
 	var bubble := SpeechBubble.new()
 	bubble.text = text
 	bubble.lifetime = lifetime
@@ -647,6 +665,7 @@ func _say(text: String, lifetime: float, who: Node2D) -> void:
 	var h := (size as Vector2).y if size is Vector2 else 24.0
 	bubble.position = Vector2(0, -h * 0.55)
 	who.add_child(bubble)
+	return bubble
 
 
 func _uses_separation() -> bool:
@@ -680,6 +699,7 @@ func stun(duration: float) -> void:
 
 
 func _on_defeat_started() -> void:
+	_end_shield_call()
 	_clear_marks()
 	shield_up = false
 	_play(&"down", true)

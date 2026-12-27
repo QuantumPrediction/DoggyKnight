@@ -147,10 +147,12 @@ def package(raw, site, journal_index):
     fieldbook.mkdir()
     shutil.copy2(WEB / "fieldbook/index.html", fieldbook / "index.html")
     shutil.copy2(ROOT / "docs/validation/ios-offline-152/growth/upgrade-360.jpg", fieldbook / "growth.jpg")
-    for scene in ("victory", "camp", "event", "recovery"):
+    for image in ("departure.png", "supply.png", "bridge.png", "combo.png", "guide.png"):
+        shutil.copy2(ROOT / "docs/validation/knight-tempo" / image, fieldbook / image)
+    for scene in ("camp", "recovery"):
         image = scene + ".webp"
         shutil.copy2(ROOT / "docs/validation/campaign-fieldbook/frames" / image, fieldbook / image)
-    for name in ("pause", "guide", "difficulty", "credits"):
+    for name in ("pause", "difficulty", "credits"):
         image = name + ".webp"
         shutil.copy2(ROOT / "docs/validation/knight-chronicle/views" / image, fieldbook / image)
     return sum(p.stat().st_size for p in site.rglob("*") if p.is_file())

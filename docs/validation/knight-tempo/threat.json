@@ -1,0 +1,71 @@
+{
+  "file_sha256": {
+    "field": "f0c96cde94d8b64affd1f340541959439e2ec10cb0e8cb71cc8240ed358bfcb7",
+    "field_pressure": "f0cabac8d2a1ae76a2b5159894e3ba78fb4f580de8d7f5fe7df0f57c6c3d7ec2",
+    "straw_windup": "868c974bffc1d8f6f98a1dfb09879597d93bef2a5101cfee411df8ac9b9fe43a",
+    "bow_lock": "6564ecee4661f299ecb0c21938c4cf60ad34868ce1db8eeab9c5b8d94a8b388e"
+  },
+  "native_sample_sha256": {
+    "straw_windup": "09c6dac6e012311c49e0837c2ddce02ffc17f60d54b3783b19a7cee16b548a89",
+    "bow_lock": "ad42b20cd2d58da30f19a542f896d1451fddbd48b878c743b9200f9d057fb042"
+  },
+  "engine": "4.7.2-stable (official)",
+  "driver": "Dummy",
+  "rate_hz": 44100,
+  "pressure": 1.0,
+  "gain_db": {
+    "field": -9.0,
+    "field_pressure": -12.0,
+    "straw_windup": -4.0,
+    "bow_lock": -7.0
+  },
+  "loop_frames": 3442446,
+  "band_hz": [
+    300,
+    4000
+  ],
+  "cue_window_ms": 50,
+  "quietest_required_margin_db": 0,
+  "hottest_200ms_starts_s": 23.018005,
+  "hottest_50ms_starts_s": 63.803061,
+  "cues": {
+    "straw_windup": {
+      "strongest_50ms_start_ms_from_signal": 78.21,
+      "strongest_50ms_margin_db": {
+        "worst": 5.411,
+        "median": 15.544
+      },
+      "first_50ms_margin_db": {
+        "worst": 2.414,
+        "median": 12.547
+      },
+      "native_solo_sample_peak_dbfs": -7.365
+    },
+    "bow_lock": {
+      "strongest_50ms_start_ms_from_signal": 56.96,
+      "strongest_50ms_margin_db": {
+        "worst": 8.263,
+        "median": 18.396
+      },
+      "first_50ms_margin_db": {
+        "worst": 3.374,
+        "median": 13.507
+      },
+      "native_solo_sample_peak_dbfs": -10.327
+    }
+  },
+  "muted_control": {
+    "sample_peak": 0.0,
+    "passes_cue_margin": false
+  },
+  "both_cues_native": {
+    "sample_peak_dbfs": -5.088,
+    "clipped_samples": 0,
+    "bus_sum_max_error": 1.862645149230957e-08,
+    "reference_correlation": 1.0,
+    "measured_music_seek_error_ms": -1.497
+  },
+  "one_of_each_plus_bed_arbitrary_alignment_upper_bound_dbfs": -0.896,
+  "engine_warnings": [],
+  "pass": true
+}

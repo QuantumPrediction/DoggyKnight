@@ -45,9 +45,9 @@ func _run() -> void:
 	flow.rng_seed = rng_seed
 	add_child(flow)
 	EventBus.wave_cleared.connect(_on_wave_cleared)
-	EventBus.event_offered.connect(func(id: StringName, _o: Array) -> void:
+	flow.level_events.supply_applied.connect(func(id: StringName, _index: int) -> void:
 		_events += 1
-		_lines.append("  事件 %s" % id))
+		_lines.append("  補給 %s" % id))
 	EventBus.trick_evolved.connect(func(id: StringName) -> void:
 		_evolutions += 1
 		_lines.append("  進化 %s" % id))
@@ -66,11 +66,10 @@ func _run() -> void:
 		if flow.state != FlowMain.State.LEVEL:
 			continue
 		_wave_clock += get_process_delta_time()
-		if flow.is_event_open():
-			var choice := flow.get_event_ui()
-			if choice != null and choice.visible:
-				choice.call(&"choose", 0)
-			continue
+		if flow.is_choice_open():
+			push_error("Unexpected blocking choice in endless combat")
+			AppLifecycle.request_quit(2)
+			return
 		if kill_waves > 0:
 			if flow.get_session().waves_cleared >= kill_waves:
 				finished = true
@@ -87,7 +86,7 @@ func _run() -> void:
 		print(line)
 	var session := flow.get_session()
 	var cleared := session.waves_cleared if session != null else 0
-	print("清了 %d 波;最佳紀錄 %d;零食 %d;等級 %d;事件 %d;進化 %d;把戲 %s" % [cleared, GameState.endless_best,
+	print("清了 %d 波;最佳紀錄 %d;零食 %d;等級 %d;補給 %d;進化 %d;把戲 %s" % [cleared, GameState.endless_best,
 			GameState.snacks, GameState.hero_level, _events, _evolutions, GameState.active_tricks])
 	print("ENDLESS %s" % ("DONE" if finished else "TIMEOUT"))
 	SaveStore.new(SAVE_PATH).delete()

@@ -9,5 +9,6 @@ hero = &"archer"
 title = "ROUTE_OUTRIDER_NAME"
 description = "ROUTE_OUTRIDER_DESC"
 starter = &"roll"
-preferred = Array[StringName]([&"roll", &"wag", &"zoomies"])
+preferred = Array[StringName]([&"roll", &"spin", &"wag"])
+techniques = Array[StringName]([&"gale_disc", &"arc_rune"])
 modifiers = {"move_speed": 0.1, "attack_range": -0.1}

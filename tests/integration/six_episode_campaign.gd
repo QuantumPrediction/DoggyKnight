@@ -88,6 +88,7 @@ func _run() -> void:
 	EventBus.trick_evolved.connect(func(id: StringName) -> void:
 		_entry("evolution", {"id": String(id), "chapter": GameState.chapter}))
 	EventBus.event_offered.connect(func(id: StringName, options: Array) -> void:
+		failure_reason = "unexpected_manual_event"
 		_entry("event_offered", {"id": String(id), "options": options.size(), "chapter": GameState.chapter}))
 	EventBus.event_chosen.connect(func(id: StringName, index: int) -> void:
 		_entry("event_chosen", {"id": String(id), "option": index, "chapter": GameState.chapter}))
@@ -103,6 +104,9 @@ func _run() -> void:
 	flow.use_stand_ins = false
 	flow.rng_seed = rng_seed
 	add_child(flow)
+	flow.level_events.supply_applied.connect(func(id: StringName, index: int) -> void:
+		_entry("supply", {"id": String(id), "option": index, "chapter": GameState.chapter,
+				"level": String(flow.get_session().level.id), "paused": get_tree().paused}))
 	_entry("start", {"fresh": not flow.save_store.exists(), "class": hero_class, "seed": rng_seed, "movement": movement_policy,
 			"logical_viewport": [180, 320], "window": [360, 640], "guard": guard_policy, "build": build_policy, "route": route_choice, "require_direct_handoffs": strict_handoffs, "verify_epilogue": verify_epilogue, "engine": Engine.get_version_info().string})
 	await _frames(65)
@@ -206,6 +210,12 @@ func _at_title() -> void:
 	await _frames(12)
 	if chooser.selected != hero_class:
 		failure_reason = "selection_did_not_change_to_%s" % hero_class
+		return
+	_click(chooser.route_buttons[route_choice])
+	await _frames(6)
+	var route := BuildRoutes.event_for(hero_class).get_option(route_choice)
+	if chooser.selected_route != StringName(route.effects.route):
+		failure_reason = "style_selection_did_not_change"
 		return
 	# A fresh profile only owns the knight. Do not bypass the normal unlock path.
 	if chooser.confirm_button.disabled and not RunAccess.can_start(GameState.profile, Characters.valid_id(hero_class)):

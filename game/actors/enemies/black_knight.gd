@@ -55,7 +55,6 @@ const MAGIC_LIGHT := Color(0.8, 0.55, 1.0)
 @export var slam_telegraph: float = 0.9
 @export var slam_radius: float = 44.0
 @export var slam_recover: float = 0.75
-@export var slam_hit_margin: float = 2.0         ## 角色中心離圓圈邊緣多近也算打中(畫出來的圓圈就是打中範圍)
 @export_group("劍氣(第二階段,AS4)")
 @export var sword_wave: ProjectileData = SWORD_WAVE
 @export var wave_from_phase: int = 2             ## 從第幾階段開始,重劈之後放劍氣
@@ -88,6 +87,7 @@ var _charge_traveled: float = 0.0
 var _stagger_duration: float = 0.0
 var _charge_into_wall: bool = false
 var _charge_hit: Array[Node2D] = []
+var _charge_struck_hero := false
 var _summon_points: Array[Vector2] = []
 var _summon_marks: Array[AttackTelegraph] = []
 var _walking: bool = false
@@ -96,6 +96,7 @@ var _walk_to: Vector2 = Vector2.ZERO
 var _walk_t: float = 0.0
 var _step_left: float = 0.0
 var _roar_ring_left: float = 0.0
+var _slam_bait: GoldiePlayer
 var _wave_pending: bool = false
 var _wave_dir: Vector2 = Vector2.DOWN
 var _wave_length: float = 100.0
@@ -215,8 +216,10 @@ func _ai(delta: float) -> void:
 				_bonk()
 				return
 			for victim in contacts:
-				if not _charge_hit.has(victim) and global_position.distance_to(victim.global_position) <= charge_width * 0.5 + slam_hit_margin:
+				if not _charge_hit.has(victim) and global_position.distance_to(victim.global_position) <= charge_width * 0.5:
 					_charge_hit.append(victim)
+					if victim is GoldiePlayer and not victim.is_dashing():
+						_charge_struck_hero = true
 					CombatMath.deliver_damage(victim, data.contact_damage, global_position)
 			if _charge_traveled >= _charge_length:
 				if _charge_into_wall:
@@ -334,6 +337,7 @@ func _begin_charge() -> void:
 	phase = Phase.CHARGE
 	_charge_traveled = 0.0
 	_charge_hit.clear()
+	_charge_struck_hero = false
 	if sprite != null:
 		sprite.position = Vector2.ZERO
 	_play(&"charge", true)
@@ -383,6 +387,8 @@ func _bonk() -> void:
 	CombatFx.particles(self, &"star_burst", global_position + Vector2(0, -_frame_size.y * 0.5))
 	_stagger_duration = rest(charge_bonk_time)
 	_end_charge(_stagger_duration)
+	if not phantom and not _charge_struck_hero:
+		offer_riposte(_stagger_duration)
 	if _dizzy == null:
 		_dizzy = CombatFx.attach(self, &"dizzy_stars", Vector2(0, -_frame_size.y * 0.5))
 
@@ -392,6 +398,9 @@ func _bonk() -> void:
 func _start_slam() -> void:
 	moves_started[&"slam"] += 1
 	phase = Phase.SLAM_TELL
+	_slam_bait = target as GoldiePlayer
+	if phantom or not _is_valid_victim(_slam_bait) or global_position.distance_to(_slam_bait.global_position) > slam_radius:
+		_slam_bait = null
 	_phase_left = _tell_time(slam_telegraph)
 	_face_target()
 	anim_state = &"slam"
@@ -410,10 +419,17 @@ func _slam() -> void:
 	anim_state = &"slam"
 	if sprite != null:
 		sprite.play(&"slam")
-	# 公平:角色中心在畫出來的圓圈內(加一點點寬容)才算打中,站在圈外就一定閃得掉。
+	# Use the visible boundary exactly. If the targeted hero escaped the circle or
+	# dashed through impact, allow one strike to interrupt the follow-up sword wave.
+	var evaded := _is_valid_victim(_slam_bait) and (_slam_bait.is_dashing() or
+			global_position.distance_to(_slam_bait.global_position) > slam_radius)
+	_slam_bait = null
+	if evaded:
+		_phase_left = maxf(_phase_left, rest(slam_recover))
+		offer_riposte(_phase_left)
 	var damage := scaled_damage(slam_damage)
 	for victim in victims():
-		if global_position.distance_to(victim.global_position) <= slam_radius + slam_hit_margin:
+		if global_position.distance_to(victim.global_position) <= slam_radius:
 			CombatMath.deliver_damage(victim, damage, global_position)
 	CombatFx.ring(self, global_position, 6.0, slam_radius + 4.0, 0.3, Color(1.0, 0.85, 0.6, 0.95), 3.0, true)
 	CombatFx.ring(self, global_position, 4.0, slam_radius * 0.6, 0.2, Color(1, 1, 1, 0.6), 2.0, true)
@@ -425,6 +441,12 @@ func _slam() -> void:
 	CombatFx.trauma(self, feel.trauma_boss_slam)
 	CombatFx.haptic(feel.haptic_boss_slam)
 	Sfx.play(&"hit")
+
+
+func _on_riposte() -> void:
+	if phase == Phase.SLAM_RECOVER and _wave_pending:
+		_wave_pending = false
+		CombatFx.particles(self, &"dust", global_position, true)
 
 
 # --- 劍氣(第二階段,AS4) ------------------------------------------------------------
@@ -550,6 +572,7 @@ func _on_defeat_started() -> void:
 
 func _cancel_attack() -> void:
 	super()
+	_slam_bait = null
 	_clear_summon_marks()
 	_wave_pending = false
 	if phase in [Phase.CHARGE_TELL, Phase.CHARGE, Phase.SLAM_TELL, Phase.SUMMON_TELL, Phase.WAVE_TELL]:

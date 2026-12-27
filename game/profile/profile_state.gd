@@ -3,13 +3,35 @@ extends RefCounted
 const ROOMS_PER_CHAPTER := 6
 ## Local durable state; derived entitlements are never read as authorization.
 static func defaults() -> Dictionary:
-	return {"selected_character": "golden_knight", "hero_shards": 0,
+	return {"selected_character": "golden_knight", "hero_shards": 0, "battle_routes": {},
 		"ownership": {"earned": [], "legacy": []},
 		"store": {"verified": false, "ad_free": false, "growth_fund_owned": false, "all_heroes": false, "starter_pack_owned": false, "characters": [], "verified_at": 0},
 		"commerce": CommerceState.defaults(),
 		"reward_grants": {}, "daily_trial": {"day": -1, "highest_day": -1, "character_id": "", "state": "", "request_id": "", "run_id": ""},
 		"active_run": {}, "story_run": {}, "endless_checkpoint": {}, "growth_fund_milestones": [],
 		"journey": {"seen_stages": [], "mastery": {"golden_knight": 0, "moon_sage": 0, "forest_ranger": 0, "shield_warden": 0, "storm_weaver": 0, "dawn_knight": 0}, "target_character": "moon_sage", "runs_started": 0, "last_reward": {}}}
+
+## Save only the preferred style per archetype. Starter skills and stat bonuses
+## belong to a single run and are restored exclusively through its checkpoint.
+static func preferred_route(profile: Dictionary, hero: StringName) -> StringName:
+	var known: Variant = profile.get("battle_routes", {})
+	if known is Dictionary:
+		var saved := BuildRoutes.valid_id(known.get(String(hero)), hero)
+		if saved != &"":
+			return saved
+	for id in BuildRoutes.IDS:
+		if BuildRoutes.get_route(id).hero == hero:
+			return id
+	return &""
+
+
+static func remember_route(profile: Dictionary, hero: StringName, selected: Variant) -> void:
+	var id := BuildRoutes.valid_id(selected, hero)
+	if id != &"":
+		if not profile.get("battle_routes") is Dictionary:
+			profile.battle_routes = {}
+		profile.battle_routes[String(hero)] = String(id)
+
 
 static func ids(value: Variant) -> Array[String]:
 	var out: Array[String] = []
@@ -43,6 +65,10 @@ static func sanitize(raw: Variant) -> Dictionary:
 		return out
 	out.selected_character = String(Characters.valid_id(raw.get("selected_character", "golden_knight")))
 	out.hero_shards = number(raw.get("hero_shards", 0))
+	var routes: Variant = raw.get("battle_routes")
+	if routes is Dictionary:
+		for hero in HeroClasses.IDS:
+			remember_route(out, hero, routes.get(String(hero)))
 	var ownership: Variant = raw.get("ownership", {})
 	if ownership is Dictionary:
 		out.ownership.earned = ids(ownership.get("earned", [])).filter(func(id: String) -> bool: return Characters.get_data(id).access == &"earned")
@@ -102,6 +128,10 @@ static func clean_run(raw: Variant) -> Dictionary:
 		"trial": flag(raw.get("trial", false)), "status": "finished" if str(raw.get("status", "")) == "finished" else "active",
 		"cleared": stage_ids(raw.get("cleared", [])), "rewards": number(raw.get("rewards", 0), 15),
 		"endless_wave": number(raw.get("endless_wave", 0), 100000)}
+	# Story and endless may have different styles for the same hero.
+	var route := BuildRoutes.valid_id(raw.get("route"), Characters.archetype(run.character_id))
+	if route != &"":
+		run.route = String(route)
 	# Older v13 saves have no vanguard. Validate access at resume after chapter progress loads.
 	if raw.has("round_table_id"):
 		var vanguard := StringName(str(raw.round_table_id))

@@ -300,6 +300,7 @@ func _advance_lash() -> void:
 			_lash_picture.snag_tip()
 		_phase_left += rest(missed_return_opening)
 		_set_whip_cue(&"opening")
+		offer_riposte(_phase_left)
 	else:
 		_lash_picture = null # The released vine finishes its own recoil.
 

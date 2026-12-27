@@ -42,6 +42,11 @@ UI_THREAT_CLUB,試聽揮棒,Hear Club Swing,こん棒の音を聴く
 UI_THREAT_CLUB_STEP,兩聲木響，走出紅色扇形。,Two wooden knocks—step out of the red arc.,木の音が2回鳴ったら、赤い扇形の外へ避けよう。
 UI_THREAT_BOW,試聽拉弓,Hear Bowstring,弓の音を聴く
 UI_THREAT_BOW_STEP,聽到拉弓聲，橫移走出箭線。,Hear the bowstring draw—sidestep the arrow line.,弓を引く音がしたら、横へ動いて矢筋を外そう。
+UI_THREAT_SWORD_STAR,金色劍星消失前，停步攻擊。反擊黑騎士的重擊可打斷劍氣。,Stop to strike before the gold sword star fades. Counter the Black Knight’s overhead blow to cancel his sword wave.,金の剣星が消える前に止まって攻撃。黒騎士の大振りに反撃すると剣気を止められる。
+UI_SUPPLY_NEXT,%s 補給,%s Supplies,%s 補給
+UI_SUPPLY_DEFAULT,自動,Auto,自動
+UI_SUPPLY_MANUAL,已選,Chosen,選択中
+UI_SUPPLY_SKIP,兩項都有代價，未選就會略過。,Both have a cost. Choose neither to skip.,どちらも代価あり。選ばなければ見送れる。
 UI_THREAT_MUTED,音效已關閉,Sound is muted,効果音がオフです
 UI_SOUND_ON,音效・開,SFX · On,効果音・オン
 UI_SOUND_OFF,音效・關,SFX · Off,効果音・オフ
@@ -544,12 +549,12 @@ UI_REINFORCED_DEPART,挑戰更多敵人,Extra Foes Challenge,強敵増援チャ�
 UI_REINFORCED_HINT,挑戰時，首兩關各多 4 隻敵方稻草人。,Adds 4 extra scarecrows to stages 1-1 & 1-2.,序盤2ステージにかかし兵が4体ずつ増えます。
 COMPANION_SHIELD_ECHO,石中劍的盾影,Shield Echo of Excalibur,岩の剣の盾影
 UI_SHIELD_ECHO_OFF,"借盾試箭（可選）
-下波盾犬同行，迎戰一名弓手","Borrow Shield Echo (Optional)
+下關盾犬同行，迎戰一名弓手","Borrow Shield Echo (Optional)
 Shield pup joins against an archer","盾影を借りる（任意）
 盾犬と弓兵に挑む"
-UI_SHIELD_ECHO_ON,"已借盾影　選路線出發
-面向弓手，見箭線就按護陣","Shield Echo Ready · Pick Style
-Face archer & Guard arrow lines","盾影あり　スタイルを選んで出撃
+UI_SHIELD_ECHO_ON,"已借盾影
+面向弓手，見箭線就按護陣","Shield Echo Ready
+Face archer & Guard arrow lines","盾影あり
 矢筋を見たら護衛！"
 UI_SHIELD_ECHO_COUNTER_HINT,擋下後靠近敵人，再停步反擊,"Block, close in, then stop to counter",防いだら近づき、止まって反撃
 UI_CAMPAIGN_DEPART,前往%s,To %s,%sへ進む

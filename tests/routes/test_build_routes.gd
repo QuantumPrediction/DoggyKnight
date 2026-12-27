@@ -237,3 +237,57 @@ func after_each() -> void:
 	progression = null
 	GameState.reset_run()
 	await wait_frames(2)
+
+
+func test_six_signatures_arrive_by_six_upgrades_and_feed_a_combo() -> void:
+	var offered := watch_signal(EventBus.trick_offered)
+	for id in BuildRoutes.IDS:
+		var route := BuildRoutes.get_route(id)
+		var source := route.signature_source()
+		assert_not_null(source, String(id))
+		assert_eq(route.techniques.size(), 2)
+		assert_ne(route.techniques[0], route.techniques[1])
+		make_run(route.hero)
+		for seed_value in range(1, 13):
+			GameState.reset_run()
+			progression.reset_run()
+			progression.begin_level()
+			progression.rng.seed = seed_value
+			assert_true(progression.choose_route(id))
+			for page in 8:
+				assert_true(progression._grant_upgrade(page))
+				if page == 0:
+					assert_eq(progression.tricks_this_level.back(), route.techniques[0])
+				if page == 5:
+					assert_eq(GameState.active_tricks.count(route.signature_evolution()), 1, String(id))
+					assert_false(GameState.active_tricks.has(source.id))
+					assert_false(GameState.active_tricks.has(source.evolution_partner))
+			assert_true(GameState.active_tricks.count(route.techniques[0]) >= 2)
+			assert_true(GameState.active_tricks.has(route.techniques[1]))
+			assert_eq(progression.tricks_this_level.count(route.signature_evolution()), 1)
+			if route.hero != &"knight":
+				assert_false(GameState.active_tricks.has(&"pounce"))
+		remove_child(progression)
+		progression.queue_free()
+		await wait_frames(1)
+	assert_eq(offered.count, 0)
+
+
+func test_route_uses_actual_inventory_after_a_chest_checkpoint_and_xp_grant() -> void:
+	make_run()
+	assert_true(progression.choose_route(&"vanguard"))
+	EventBus.exp_collected.emit(progression.get_exp_needed())
+	assert_eq(GameState.active_tricks.count(&"arc_rune"), 1)
+	progression.bonus_trick_levels = 1
+	assert_true(progression.offer_bonus_choice())
+	assert_eq(GameState.active_tricks.count(&"pounce"), 3)
+	var checkpoint := AdventureCheckpoint.sanitize(progression.export_checkpoint())
+	GameState.reset_run()
+	progression.reset_run()
+	progression.import_checkpoint(checkpoint)
+	progression.begin_level()
+	var chosen := watch_signal(EventBus.trick_chosen)
+	EventBus.exp_collected.emit(progression.get_exp_needed())
+	EventBus.exp_collected.emit(progression.get_exp_needed())
+	assert_eq(chosen.calls, [[&"zoomies"], [&"meteor_pounce"]])
+	assert_eq(GameState.active_tricks, [&"arc_rune", &"meteor_pounce"])

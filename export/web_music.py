@@ -5,11 +5,8 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
-import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools/audio"))
-from chapter_scores import SCORES
 
 
 
@@ -31,7 +28,6 @@ def build_music_room(site):
         buttons = []
         for kind, label in [("field", "探索"), ("boss", "頭目")]:
             cue = kind if chapter == 1 else f"{kind}_{chapter}"
-            score = SCORES[cue]
             # One full loop for audition. Only this standalone player fades the last bar.
             duration = masters[cue]["core"]["seconds"]
             minutes, seconds = divmod(round(duration), 60)
@@ -44,7 +40,7 @@ def build_music_room(site):
                             "-filter_complex", shape,
                             "-map_metadata", "-1", "-codec:a", "libmp3lame", "-b:a", "192k",
                             str(target / f"{cue}.mp3")], check=True)
-            name = escape(score.title, quote=True)
+            name = escape(masters[cue]["title"], quote=True)
             buttons.append(f'<button type="button" data-cue="{cue}" data-chapter="{chapter}" '
                            f'data-place="{escape(title, quote=True)}" data-kind="{label}" '
                            f'data-title="{name}" aria-pressed="false" '
@@ -59,6 +55,19 @@ def build_music_room(site):
                         f"192x192+{column * 192}+0", "+repage", "-strip", "-define", "webp:lossless=true",
                         str(target / f"{cue}.webp")], check=True)
         shutil.copyfile(ROOT / "assets/sfx" / f"{cue}.wav", target / f"{cue}.wav")
-    first = escape(SCORES["field"].title)
+    first = escape(masters["field"]["title"])
+    quiet = []
+    for cue, label in [("title", "王城"), ("camp", "營火")]:
+        length = masters[cue]["core"]["seconds"]
+        minutes, seconds = divmod(round(length), 60)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(audio / f"{cue}.ogg"),
+                        "-af", f"afade=t=out:st={length-1.25:.4f}:d=1.25", "-map_metadata", "-1",
+                        "-c:a", "libmp3lame", "-b:a", "192k", str(target / f"{cue}.mp3")], check=True)
+        name = escape(masters[cue]["title"], quote=True)
+        cover = "../index.png" if cue == "title" else "../camp/company.webp"
+        quiet.append(f'<button type="button" data-cue="{cue}" data-cover="{cover}" data-place="旅途小憩" '
+                     f'data-kind="{label}" data-title="{name}" aria-pressed="false">'
+                     f'<span>{label}</span>{name}<time>{minutes}:{seconds:02d}</time></button>')
     (target / "index.html").write_text(template.replace("{{TRACKS}}", "\n".join(chapters))
+                                      .replace("{{REST}}", "\n".join(quiet))
                                       .replace("{{FIRST_TITLE}}", first))

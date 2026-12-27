@@ -35,15 +35,30 @@ def campaign(output):
         raise RuntimeError("Campaign completion and save readback do not match")
     upgrades = [row for row in rows if row["type"] == "upgrade"]
     evolutions = [row for row in rows if row["type"] == "evolution"]
-    if not upgrades or not evolutions or any(row["paused"] and not row["event"] for row in upgrades):
-        raise RuntimeError("Missing upgrades/evolutions or paused outside of a player decision")
+    supplies = [row for row in rows if row["type"] == "supply"]
+    attempts = [row for row in rows if row["type"] == "attempt"]
+    cleared = [row["id"] for row in attempts if row["won"]]
+    expected = [f"{chapter}-{level}" for chapter in range(1, 7) for level in range(1, 7)]
+    if cleared != expected or end["chapter_boss_wins"] != 6:
+        raise RuntimeError("A room or chapter boss was missed")
+    if any(row["route"] != "bulwark" for row in attempts if row["id"] != "1-1"):
+        raise RuntimeError("The chosen route was lost after the opening lesson")
+    if any(row["type"] in ("event_offered", "event_chosen") for row in rows):
+        raise RuntimeError("An encounter opened a blocking choice")
+    if not supplies or any(row["paused"] for row in supplies):
+        raise RuntimeError("Missing supplies or paused while applying supplies")
+    if not upgrades or not evolutions or any(row["paused"] or row["event"] for row in upgrades):
+        raise RuntimeError("Missing upgrades/evolutions or paused while growing")
     print("CAMPAIGN_OK", end["rooms_won"], end["chapter_boss_wins"], "grants", len(upgrades),
-          "during decisions", sum(row["event"] for row in upgrades), "evolutions", len(evolutions), flush=True)
+          "supplies", len(supplies), "evolutions", len(evolutions), "pauses", 0,
+          "route", attempts[-1]["route"], "downs", end["downs"], flush=True)
 
 
 def routes(output):
     selected = set()
-    for hero in ("knight", "mage", "archer"):
+    expected = {"knight": ("bulwark", "vanguard"), "mage": ("spellweaver", "mistwalker"),
+                "archer": ("marksman", "outrider")}
+    for hero in expected:
         for option in (0, 1):
             name = f"{hero}-{option}"
             path = output / f"{name}.json"
@@ -54,7 +69,7 @@ def routes(output):
             data = json.loads(path.read_text())
             wins = [row for row in data["attempts"] if row["victory"]]
             route = wins[-1]["route"]
-            if (not data["finished"] or not route or route in selected or data["hero"] != hero
+            if (not data["finished"] or route != expected[hero][option] or route in selected or data["hero"] != hero
                     or [row["level_id"] for row in wins] != [f"1-{i}" for i in range(1, 7)]
                     or any(row["route"] != route for row in wins[1:])):
                 raise RuntimeError(f"{name} failed route continuity: {route}")

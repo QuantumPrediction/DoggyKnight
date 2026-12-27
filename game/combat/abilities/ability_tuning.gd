@@ -41,6 +41,7 @@ extends Resource
 @export var pounce_min_distance: float = 22.0    ## 比這個近就不必撲,直接揮劍
 @export var pounce_time: float = 0.16            ## 撲過去的秒數
 @export var pounce_stop_distance: float = 12.0   ## 撲到離敵人中心多遠停下
+@export var pounce_landing_guard: float = 0.16   ## 落地後短暫防護,不觸發完美閃避
 @export var pounce_cooldown: float = 1.6
 @export var pounce_cooldown_stack_mult: float = 0.85
 @export var pounce_cooldown_min: float = 0.8

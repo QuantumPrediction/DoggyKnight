@@ -314,3 +314,62 @@ func test_ranged_contact_and_star_register_on_the_struck_body() -> void:
 	volley._physics_process(TechniqueVolley.STAR_FLASH + 0.01)
 	assert_eq(enemy.hp, landed_hp)
 	assert_true(volley.is_queued_for_deletion())
+
+
+func test_blocked_gale_and_lightning_contacts_cannot_charge_or_mark_a_combo() -> void:
+	_start()
+	var main := _body(ORIGIN)
+	var stone := spawn(&"gargoyle", ORIGIN + Vector2(31, 0)) as GargoyleEnemy
+	stone.set_physics_process(false)
+	stone.flight.phase = GargoyleFlight.Phase.STONE
+	var hp := stone.hp
+	GameState.active_tricks.assign([&"gale_disc", &"wag", &"starfall", &"arc_rune"])
+	var volley := _cast(Vector3i.ONE, main)
+	_advance(volley, 12)
+	assert_eq(volley.blade_hits, 1, "The stone body still consumes a physical contact")
+	assert_eq(stone.hp, hp)
+	assert_eq(volley.stars.size(), 1, "A blocked blade cannot create the echo star")
+	assert_false(player.synergy_triggers.has(&"avalon_overdrive"))
+	assert_false(player.synergy_triggers.has(&"tailwind_blessing"))
+	assert_false(volley._synergy_chimed)
+	assert_true(player.abilities.landed_pairs.is_empty())
+
+
+func test_charge_limits_share_the_same_rank_between_hit_geometry_and_paint() -> void:
+	_start()
+	var target := _body(ORIGIN)
+	var first := _cast(Vector3i(0, 1, 1), target)
+	var full := _cast(Vector3i(7, 7, 7), target)
+	assert_eq(first.star_radius(false), 18.0)
+	assert_eq(full.ranks, Vector3i(3, 3, 3))
+	assert_eq(full.star_radius(false), 24.0)
+	assert_eq(full.star_radius(true), 18.0)
+	assert_eq(full.travel_left, 56.0)
+	assert_false(full._synergy_chimed)
+	_body(ORIGIN + Vector2(24, 0))
+	_advance(full, 38)
+	assert_true(full._synergy_chimed)
+	assert_true(player.abilities.landed_pairs.has(&"gale_star"))
+
+
+func test_ranged_comet_quake_follows_shake_and_its_evolution_once_per_strike() -> void:
+	for hero: StringName in [&"mage", &"archer"]:
+		_start(hero)
+		GameState.active_tricks.assign([&"starfall", &"shake"])
+		player.abilities.rebuild(GameState.active_tricks)
+		_body(ORIGIN)
+		_body(ORIGIN + Vector2(9, 0))
+		HeroProjectile.launch(player, Vector2.RIGHT, 2.0, true)._physics_process(0.6)
+		for i in player.abilities.shake.interval() - 1:
+			HeroProjectile.launch(player, Vector2.RIGHT)._physics_process(0.6)
+		assert_false(player.synergy_triggers.has(&"comet_quake"))
+		HeroProjectile.launch(player, Vector2.RIGHT)._physics_process(0.6)
+		assert_eq(player.synergy_triggers.get(&"comet_quake"), 1)
+		GameState.active_tricks.assign([&"starfall", &"high_five"])
+		player.abilities.evolve(&"high_five")
+		for i in player.ability_tuning.high_five_every:
+			HeroProjectile.launch(player, Vector2.RIGHT)._physics_process(0.6)
+		assert_eq(player.synergy_triggers.get(&"comet_quake"), 2)
+		remove_child(arena)
+		arena.queue_free()
+		await wait_frames(1)

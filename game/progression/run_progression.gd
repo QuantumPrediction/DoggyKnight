@@ -261,22 +261,20 @@ func _select_upgrade(lesson_page: int) -> TrickData:
 
 	# 沿用種子、權重、職業與流派限制。進化優先,其次是所選流派推薦的把戲。
 	var offer := _deck.draw(difficulty.trick_offer_count, rng, owned)
-	offer = BuildRoutes.guide_offer(offer, _deck, owned, GameState.run_route)
-	offer = AttackTechniques.guide_offer(offer, _deck, owned,
-			GameState.hero_class, GameState.hero_level, GameState.run_route)
+	if offer.is_empty():
+		return null
 	for trick in offer:
 		if trick.is_evolution:
 			return trick
 	var route := BuildRoutes.get_route(GameState.run_route)
 	if route != null and route.hero == GameState.hero_class:
-		for id in route.preferred:
-			for trick in offer:
-				if trick.id == id:
-					return trick
+		return BuildRoutes.guide_offer(offer, _deck, owned, route.id, lesson_page >= 0)[0]
+	offer = AttackTechniques.guide_offer(offer, _deck, owned,
+			GameState.hero_class, GameState.hero_level, &"")
 	for trick in offer:
 		if AttackTechniques.IDS.has(trick.id) and not owned.has(trick.id):
 			return trick
-	return null if offer.is_empty() else offer[0]
+	return offer[0]
 
 
 ## JSON-safe checkpoint of an adventure at a level boundary.

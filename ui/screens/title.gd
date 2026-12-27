@@ -64,6 +64,7 @@ const CHAPTER_LOOKS: Dictionary = {
 var _class_select: HeroClassSelect
 var _class_endless: bool = false
 var _departing_class: StringName = &""
+var departure_route: StringName = &""
 var _departing_character: StringName = &""
 var character_action: Callable
 var retention_action: Callable
@@ -581,6 +582,7 @@ func show_difficulty(on: bool) -> void:
 func close_difficulty() -> bool:
 	if not difficulty_panel.visible:
 		return false
+	departure_route = &""
 	_departing_class = &""
 	_departing_character = &""
 	show_difficulty(false)
@@ -812,6 +814,7 @@ func _confirm_class(id: StringName, reinforced: bool = false) -> void:
 		return
 	_departing_character = Characters.valid_id(id)
 	_departing_class = Characters.archetype(id)
+	departure_route = _class_select.selected_route
 	close_class_select()
 	if _class_endless:
 		GameState.select_character(_departing_character if _departing_character != &"" else _departing_class)
