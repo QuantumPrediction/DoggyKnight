@@ -1,0 +1,527 @@
+{
+  "game_commit": "45980353c8654641530d2a673f2f239723de87f0",
+  "job": 160926229880,
+  "reopen": {
+    "after_sha256": "25cd2ad72de6ff1466859623da54fec260341b449f682c2920a623f83e0ee7fe",
+    "before_sha256": "25cd2ad72de6ff1466859623da54fec260341b449f682c2920a623f83e0ee7fe",
+    "chapter": 6,
+    "chapter_6_locked": false,
+    "chapters_cleared": 6,
+    "class": "knight",
+    "continue_visible": false,
+    "credits_open": false,
+    "departure": 0,
+    "passed": true,
+    "selected": 6
+  },
+  "campaign": {
+    "rooms_won": 36,
+    "chapter_boss_wins": 6,
+    "downs": 0,
+    "complete": true,
+    "return_to_title": true,
+    "overlap_controls": 0,
+    "clipped_result_controls": 0
+  },
+  "rooms": [
+    {
+      "id": "1-1",
+      "route": "",
+      "damage": 0,
+      "won": true
+    },
+    {
+      "id": "1-2",
+      "route": "bulwark",
+      "damage": 3,
+      "won": true
+    },
+    {
+      "id": "1-3",
+      "route": "bulwark",
+      "damage": 14,
+      "won": true
+    },
+    {
+      "id": "1-4",
+      "route": "bulwark",
+      "damage": 2,
+      "won": true
+    },
+    {
+      "id": "1-5",
+      "route": "bulwark",
+      "damage": 9,
+      "won": true
+    },
+    {
+      "id": "1-6",
+      "route": "bulwark",
+      "damage": 11,
+      "won": true
+    },
+    {
+      "id": "2-1",
+      "route": "bulwark",
+      "damage": 10,
+      "won": true
+    },
+    {
+      "id": "2-2",
+      "route": "bulwark",
+      "damage": 10,
+      "won": true
+    },
+    {
+      "id": "2-3",
+      "route": "bulwark",
+      "damage": 14,
+      "won": true
+    },
+    {
+      "id": "2-4",
+      "route": "bulwark",
+      "damage": 7,
+      "won": true
+    },
+    {
+      "id": "2-5",
+      "route": "bulwark",
+      "damage": 12,
+      "won": true
+    },
+    {
+      "id": "2-6",
+      "route": "bulwark",
+      "damage": 3,
+      "won": true
+    },
+    {
+      "id": "3-1",
+      "route": "bulwark",
+      "damage": 8,
+      "won": true
+    },
+    {
+      "id": "3-2",
+      "route": "bulwark",
+      "damage": 32,
+      "won": true
+    },
+    {
+      "id": "3-3",
+      "route": "bulwark",
+      "damage": 13,
+      "won": true
+    },
+    {
+      "id": "3-4",
+      "route": "bulwark",
+      "damage": 38,
+      "won": true
+    },
+    {
+      "id": "3-5",
+      "route": "bulwark",
+      "damage": 8,
+      "won": true
+    },
+    {
+      "id": "3-6",
+      "route": "bulwark",
+      "damage": 11,
+      "won": true
+    },
+    {
+      "id": "4-1",
+      "route": "bulwark",
+      "damage": 9,
+      "won": true
+    },
+    {
+      "id": "4-2",
+      "route": "bulwark",
+      "damage": 0,
+      "won": true
+    },
+    {
+      "id": "4-3",
+      "route": "bulwark",
+      "damage": 4,
+      "won": true
+    },
+    {
+      "id": "4-4",
+      "route": "bulwark",
+      "damage": 0,
+      "won": true
+    },
+    {
+      "id": "4-5",
+      "route": "bulwark",
+      "damage": 4,
+      "won": true
+    },
+    {
+      "id": "4-6",
+      "route": "bulwark",
+      "damage": 7,
+      "won": true
+    },
+    {
+      "id": "5-1",
+      "route": "bulwark",
+      "damage": 60,
+      "won": true
+    },
+    {
+      "id": "5-2",
+      "route": "bulwark",
+      "damage": 22,
+      "won": true
+    },
+    {
+      "id": "5-3",
+      "route": "bulwark",
+      "damage": 14,
+      "won": true
+    },
+    {
+      "id": "5-4",
+      "route": "bulwark",
+      "damage": 26,
+      "won": true
+    },
+    {
+      "id": "5-5",
+      "route": "bulwark",
+      "damage": 9,
+      "won": true
+    },
+    {
+      "id": "5-6",
+      "route": "bulwark",
+      "damage": 40,
+      "won": true
+    },
+    {
+      "id": "6-1",
+      "route": "bulwark",
+      "damage": 0,
+      "won": true
+    },
+    {
+      "id": "6-2",
+      "route": "bulwark",
+      "damage": 0,
+      "won": true
+    },
+    {
+      "id": "6-3",
+      "route": "bulwark",
+      "damage": 18,
+      "won": true
+    },
+    {
+      "id": "6-4",
+      "route": "bulwark",
+      "damage": 19,
+      "won": true
+    },
+    {
+      "id": "6-5",
+      "route": "bulwark",
+      "damage": 13,
+      "won": true
+    },
+    {
+      "id": "6-6",
+      "route": "bulwark",
+      "damage": 8,
+      "won": true
+    }
+  ],
+  "evolutions": [
+    {
+      "chapter": 1,
+      "id": "lion_roar"
+    },
+    {
+      "chapter": 2,
+      "id": "lion_roar"
+    },
+    {
+      "chapter": 2,
+      "id": "meteor_pounce"
+    },
+    {
+      "chapter": 3,
+      "id": "lion_roar"
+    },
+    {
+      "chapter": 4,
+      "id": "lion_roar"
+    },
+    {
+      "chapter": 4,
+      "id": "high_five"
+    },
+    {
+      "chapter": 5,
+      "id": "lion_roar"
+    },
+    {
+      "chapter": 6,
+      "id": "lion_roar"
+    }
+  ],
+  "grants": 121,
+  "supply_checks": 35,
+  "skipped": 1,
+  "paused": 0,
+  "event_menus": 0,
+  "openings": [
+    {
+      "case": "archer-0",
+      "hero": "archer",
+      "route": "marksman",
+      "wins": 6,
+      "complete": true,
+      "downs": 0,
+      "boss_attempts": [
+        {
+          "seconds": 27.95,
+          "vigor": 65,
+          "won": true
+        }
+      ]
+    },
+    {
+      "case": "archer-1",
+      "hero": "archer",
+      "route": "outrider",
+      "wins": 6,
+      "complete": true,
+      "downs": 0,
+      "boss_attempts": [
+        {
+          "seconds": 35.97,
+          "vigor": 85,
+          "won": true
+        }
+      ]
+    },
+    {
+      "case": "knight-0",
+      "hero": "knight",
+      "route": "bulwark",
+      "wins": 6,
+      "complete": true,
+      "downs": 0,
+      "boss_attempts": [
+        {
+          "seconds": 46.98,
+          "vigor": 89,
+          "won": true
+        }
+      ]
+    },
+    {
+      "case": "knight-1",
+      "hero": "knight",
+      "route": "vanguard",
+      "wins": 6,
+      "complete": true,
+      "downs": 3,
+      "boss_attempts": [
+        {
+          "seconds": 35.5,
+          "vigor": 0,
+          "won": false
+        },
+        {
+          "seconds": 31.77,
+          "vigor": 0,
+          "won": false
+        },
+        {
+          "seconds": 35.5,
+          "vigor": 0,
+          "won": false
+        },
+        {
+          "seconds": 42.95,
+          "vigor": 16,
+          "won": true
+        }
+      ]
+    },
+    {
+      "case": "mage-0",
+      "hero": "mage",
+      "route": "spellweaver",
+      "wins": 6,
+      "complete": true,
+      "downs": 0,
+      "boss_attempts": [
+        {
+          "seconds": 28.83,
+          "vigor": 75,
+          "won": true
+        }
+      ]
+    },
+    {
+      "case": "mage-1",
+      "hero": "mage",
+      "route": "mistwalker",
+      "wins": 6,
+      "complete": true,
+      "downs": 0,
+      "boss_attempts": [
+        {
+          "seconds": 38.57,
+          "vigor": 69,
+          "won": true
+        }
+      ]
+    }
+  ],
+  "local_vanguard": [
+    {
+      "case": "23-cautious",
+      "hero": "knight",
+      "route": "vanguard",
+      "wins": 6,
+      "complete": true,
+      "downs": 0,
+      "boss_attempts": [
+        {
+          "seconds": 41.78,
+          "vigor": 75,
+          "won": true
+        }
+      ]
+    },
+    {
+      "case": "23-escape",
+      "hero": "knight",
+      "route": "vanguard",
+      "wins": 6,
+      "complete": true,
+      "downs": 2,
+      "boss_attempts": [
+        {
+          "seconds": 20.25,
+          "vigor": 0,
+          "won": false
+        },
+        {
+          "seconds": 35.43,
+          "vigor": 0,
+          "won": false
+        },
+        {
+          "seconds": 43.12,
+          "vigor": 16,
+          "won": true
+        }
+      ]
+    },
+    {
+      "case": "53-cautious",
+      "hero": "knight",
+      "route": "vanguard",
+      "wins": 6,
+      "complete": true,
+      "downs": 0,
+      "boss_attempts": [
+        {
+          "seconds": 46.75,
+          "vigor": 93,
+          "won": true
+        }
+      ]
+    },
+    {
+      "case": "53-escape",
+      "hero": "knight",
+      "route": "vanguard",
+      "wins": 5,
+      "complete": false,
+      "downs": 5,
+      "boss_attempts": [
+        {
+          "seconds": 35.43,
+          "vigor": 0,
+          "won": false
+        },
+        {
+          "seconds": 32.72,
+          "vigor": 0,
+          "won": false
+        },
+        {
+          "seconds": 35.5,
+          "vigor": 0,
+          "won": false
+        },
+        {
+          "seconds": 35.5,
+          "vigor": 0,
+          "won": false
+        },
+        {
+          "seconds": 35.5,
+          "vigor": 0,
+          "won": false
+        }
+      ]
+    },
+    {
+      "case": "7-cautious",
+      "hero": "knight",
+      "route": "vanguard",
+      "wins": 6,
+      "complete": true,
+      "downs": 0,
+      "boss_attempts": [
+        {
+          "seconds": 51.63,
+          "vigor": 71,
+          "won": true
+        }
+      ]
+    },
+    {
+      "case": "7-escape",
+      "hero": "knight",
+      "route": "vanguard",
+      "wins": 6,
+      "complete": true,
+      "downs": 3,
+      "boss_attempts": [
+        {
+          "seconds": 35.5,
+          "vigor": 0,
+          "won": false
+        },
+        {
+          "seconds": 31.77,
+          "vigor": 0,
+          "won": false
+        },
+        {
+          "seconds": 35.5,
+          "vigor": 0,
+          "won": false
+        },
+        {
+          "seconds": 42.95,
+          "vigor": 16,
+          "won": true
+        }
+      ]
+    }
+  ]
+}
